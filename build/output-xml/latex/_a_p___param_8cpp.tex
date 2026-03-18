@@ -1,0 +1,110 @@
+\doxysection{/\+Users/ywm/\+Desktop/\+Flight/ardupilot/libraries/\+AP\+\_\+\+Param/\+AP\+\_\+\+Param.cpp File Reference}
+\hypertarget{_a_p___param_8cpp}{}\label{_a_p___param_8cpp}\index{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Param/AP\_Param.cpp@{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Param/AP\_Param.cpp}}
+
+
+The \doxylink{namespace_a_p}{AP} variable store.  
+
+
+{\ttfamily \#include "{}AP\+\_\+\+Param.\+h"{}}\newline
+{\ttfamily \#include $<$cmath$>$}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Common/\+AP\+\_\+\+Common.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+HAL/\+AP\+\_\+\+HAL.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Math/\+AP\+\_\+\+Math.\+h$>$}\newline
+{\ttfamily \#include $<$GCS\+\_\+\+MAVLink/\+GCS.\+h$>$}\newline
+{\ttfamily \#include $<$Storage\+Manager/\+Storage\+Manager.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Board\+Config/\+AP\+\_\+\+Board\+Config.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Internal\+Error/\+AP\+\_\+\+Internal\+Error.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Filesystem/\+AP\+\_\+\+Filesystem.\+h$>$}\newline
+{\ttfamily \#include $<$stdio.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+ROMFS/\+AP\+\_\+\+ROMFS.\+h$>$}\newline
+{\ttfamily \#include $<$SITL/\+SITL.\+h$>$}\newline
+{\ttfamily \#include "{}AP\+\_\+\+Param\+\_\+config.\+h"{}}\newline
+\doxysubsubsection*{Namespaces}
+\begin{DoxyCompactItemize}
+\item 
+namespace \mbox{\hyperlink{namespace_a_p}{AP}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{_a_p___param_8cpp_aaddfc4be1dc7825f68dc170c748b0db7}{AP\+\_\+\+PARAM\+\_\+\+STORAGE\+\_\+\+BAK\+\_\+\+ENABLED}}~(HAL\+\_\+\+STORAGE\+\_\+\+SIZE$>$=32768) \&\& !defined(STORAGE\+\_\+\+FLASH\+\_\+\+PAGE)
+\item 
+\#define \mbox{\hyperlink{_a_p___param_8cpp_a432138093c53d7580af9ec5c5dca387f}{ENABLE\+\_\+\+DEBUG}}~0
+\item 
+\#define \mbox{\hyperlink{_a_p___param_8cpp_a06b92efa903befae1497670fc0a7b54f}{FATAL}}(fmt,  args ...)
+\item 
+\#define \mbox{\hyperlink{_a_p___param_8cpp_a323c80a92fab4037fe4440664139c522}{Debug}}(fmt,  args ...)
+\item 
+\#define \mbox{\hyperlink{_a_p___param_8cpp_a502e849192a1e2f7b6f366e3f32bd874}{GCS\+\_\+\+SEND\+\_\+\+PARAM}}(name,  type,  v)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_a_p___param}{AP\+\_\+\+Param}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{namespace_a_p_a10ae077ef5f2ec66a02166eb78f5d8b2}{AP\+::param}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+const AP\+\_\+\+HAL\+::\+HAL \& \mbox{\hyperlink{_a_p___param_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785}{hal}}
+\item 
+static \mbox{\hyperlink{class_a_p___param}{AP\+\_\+\+Param}} \mbox{\hyperlink{_a_p___param_8cpp_a5ddea850711d749907bbc93f6e54af8b}{save\+\_\+dummy}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+The \doxylink{namespace_a_p}{AP} variable store. 
+
+
+
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{_a_p___param_8cpp_aaddfc4be1dc7825f68dc170c748b0db7}\index{AP\_Param.cpp@{AP\_Param.cpp}!AP\_PARAM\_STORAGE\_BAK\_ENABLED@{AP\_PARAM\_STORAGE\_BAK\_ENABLED}}
+\index{AP\_PARAM\_STORAGE\_BAK\_ENABLED@{AP\_PARAM\_STORAGE\_BAK\_ENABLED}!AP\_Param.cpp@{AP\_Param.cpp}}
+\doxysubsubsection{\texorpdfstring{AP\_PARAM\_STORAGE\_BAK\_ENABLED}{AP\_PARAM\_STORAGE\_BAK\_ENABLED}}
+{\footnotesize\ttfamily \label{_a_p___param_8cpp_aaddfc4be1dc7825f68dc170c748b0db7} 
+\#define AP\+\_\+\+PARAM\+\_\+\+STORAGE\+\_\+\+BAK\+\_\+\+ENABLED~(HAL\+\_\+\+STORAGE\+\_\+\+SIZE$>$=32768) \&\& !defined(STORAGE\+\_\+\+FLASH\+\_\+\+PAGE)}
+
+\Hypertarget{_a_p___param_8cpp_a323c80a92fab4037fe4440664139c522}\index{AP\_Param.cpp@{AP\_Param.cpp}!Debug@{Debug}}
+\index{Debug@{Debug}!AP\_Param.cpp@{AP\_Param.cpp}}
+\doxysubsubsection{\texorpdfstring{Debug}{Debug}}
+{\footnotesize\ttfamily \label{_a_p___param_8cpp_a323c80a92fab4037fe4440664139c522} 
+\#define Debug(\begin{DoxyParamCaption}\item[{}]{fmt}{, }\item[{}]{args ...}{}\end{DoxyParamCaption})}
+
+\Hypertarget{_a_p___param_8cpp_a432138093c53d7580af9ec5c5dca387f}\index{AP\_Param.cpp@{AP\_Param.cpp}!ENABLE\_DEBUG@{ENABLE\_DEBUG}}
+\index{ENABLE\_DEBUG@{ENABLE\_DEBUG}!AP\_Param.cpp@{AP\_Param.cpp}}
+\doxysubsubsection{\texorpdfstring{ENABLE\_DEBUG}{ENABLE\_DEBUG}}
+{\footnotesize\ttfamily \label{_a_p___param_8cpp_a432138093c53d7580af9ec5c5dca387f} 
+\#define ENABLE\+\_\+\+DEBUG~0}
+
+\Hypertarget{_a_p___param_8cpp_a06b92efa903befae1497670fc0a7b54f}\index{AP\_Param.cpp@{AP\_Param.cpp}!FATAL@{FATAL}}
+\index{FATAL@{FATAL}!AP\_Param.cpp@{AP\_Param.cpp}}
+\doxysubsubsection{\texorpdfstring{FATAL}{FATAL}}
+{\footnotesize\ttfamily \label{_a_p___param_8cpp_a06b92efa903befae1497670fc0a7b54f} 
+\#define FATAL(\begin{DoxyParamCaption}\item[{}]{fmt}{, }\item[{}]{args ...}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{AP\_HAL::panic(\textcolor{stringliteral}{"{}Bad\ parameter\ table"{}});}
+
+\end{DoxyCode}
+\Hypertarget{_a_p___param_8cpp_a502e849192a1e2f7b6f366e3f32bd874}\index{AP\_Param.cpp@{AP\_Param.cpp}!GCS\_SEND\_PARAM@{GCS\_SEND\_PARAM}}
+\index{GCS\_SEND\_PARAM@{GCS\_SEND\_PARAM}!AP\_Param.cpp@{AP\_Param.cpp}}
+\doxysubsubsection{\texorpdfstring{GCS\_SEND\_PARAM}{GCS\_SEND\_PARAM}}
+{\footnotesize\ttfamily \label{_a_p___param_8cpp_a502e849192a1e2f7b6f366e3f32bd874} 
+\#define GCS\+\_\+\+SEND\+\_\+\+PARAM(\begin{DoxyParamCaption}\item[{}]{name}{, }\item[{}]{type}{, }\item[{}]{v}{}\end{DoxyParamCaption})}
+
+
+
+\doxysubsection{Variable Documentation}
+\Hypertarget{_a_p___param_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785}\index{AP\_Param.cpp@{AP\_Param.cpp}!hal@{hal}}
+\index{hal@{hal}!AP\_Param.cpp@{AP\_Param.cpp}}
+\doxysubsubsection{\texorpdfstring{hal}{hal}}
+{\footnotesize\ttfamily \label{_a_p___param_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785} 
+const AP\+\_\+\+HAL\+::\+HAL\& hal\hspace{0.3cm}{\ttfamily [extern]}}
+
+\Hypertarget{_a_p___param_8cpp_a5ddea850711d749907bbc93f6e54af8b}\index{AP\_Param.cpp@{AP\_Param.cpp}!save\_dummy@{save\_dummy}}
+\index{save\_dummy@{save\_dummy}!AP\_Param.cpp@{AP\_Param.cpp}}
+\doxysubsubsection{\texorpdfstring{save\_dummy}{save\_dummy}}
+{\footnotesize\ttfamily \label{_a_p___param_8cpp_a5ddea850711d749907bbc93f6e54af8b} 
+\mbox{\hyperlink{class_a_p___param}{AP\+\_\+\+Param}} save\+\_\+dummy\hspace{0.3cm}{\ttfamily [static]}}
+

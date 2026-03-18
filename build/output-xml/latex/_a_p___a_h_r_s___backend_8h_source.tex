@@ -1,0 +1,296 @@
+\doxysection{AP\+\_\+\+AHRS\+\_\+\+Backend.\+h}
+\hypertarget{_a_p___a_h_r_s___backend_8h_source}{}\label{_a_p___a_h_r_s___backend_8h_source}\index{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_AHRS/AP\_AHRS\_Backend.h@{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_AHRS/AP\_AHRS\_Backend.h}}
+\mbox{\hyperlink{_a_p___a_h_r_s___backend_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ \ \ This\ program\ is\ free\ software:\ you\ can\ redistribute\ it\ and/or\ modify}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ \ \ it\ under\ the\ terms\ of\ the\ GNU\ General\ Public\ License\ as\ published\ by}}
+\DoxyCodeLine{00006\ \textcolor{comment}{\ \ \ the\ Free\ Software\ Foundation,\ either\ version\ 3\ of\ the\ License,\ or}}
+\DoxyCodeLine{00007\ \textcolor{comment}{\ \ \ (at\ your\ option)\ any\ later\ version.}}
+\DoxyCodeLine{00008\ \textcolor{comment}{}}
+\DoxyCodeLine{00009\ \textcolor{comment}{\ \ \ This\ program\ is\ distributed\ in\ the\ hope\ that\ it\ will\ be\ useful,}}
+\DoxyCodeLine{00010\ \textcolor{comment}{\ \ \ but\ WITHOUT\ ANY\ WARRANTY;\ without\ even\ the\ implied\ warranty\ of}}
+\DoxyCodeLine{00011\ \textcolor{comment}{\ \ \ MERCHANTABILITY\ or\ FITNESS\ FOR\ A\ PARTICULAR\ PURPOSE.\ \ See\ the}}
+\DoxyCodeLine{00012\ \textcolor{comment}{\ \ \ GNU\ General\ Public\ License\ for\ more\ details.}}
+\DoxyCodeLine{00013\ \textcolor{comment}{}}
+\DoxyCodeLine{00014\ \textcolor{comment}{\ \ \ You\ should\ have\ received\ a\ copy\ of\ the\ GNU\ General\ Public\ License}}
+\DoxyCodeLine{00015\ \textcolor{comment}{\ \ \ along\ with\ this\ program.\ \ If\ not,\ see\ <http://www.gnu.org/licenses/>.}}
+\DoxyCodeLine{00016\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00019\ \textcolor{comment}{\ *\ \ AHRS\ (Attitude\ Heading\ Reference\ System)\ interface\ for\ ArduPilot}}
+\DoxyCodeLine{00020\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00021\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#include\ <AP\_Math/AP\_Math.h>}}
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#include\ <inttypes.h>}}
+\DoxyCodeLine{00025\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{_a_p___airspeed_8h}{AP\_Airspeed/AP\_Airspeed.h}}>}}
+\DoxyCodeLine{00026\ \textcolor{preprocessor}{\#include\ <AP\_InertialSensor/AP\_InertialSensor.h>}}
+\DoxyCodeLine{00027\ \textcolor{preprocessor}{\#include\ <AP\_Common/Location.h>}}
+\DoxyCodeLine{00028\ \textcolor{preprocessor}{\#include\ <AP\_NavEKF/AP\_NavEKF\_Source.h>}}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \textcolor{preprocessor}{\#define\ AP\_AHRS\_TRIM\_LIMIT\ 10.0f\ \ \ \ \ \ \ \ }\textcolor{comment}{//\ maximum\ trim\ angle\ in\ degrees}}
+\DoxyCodeLine{00031\ \textcolor{preprocessor}{\#define\ AP\_AHRS\_RP\_P\_MIN\ \ \ 0.05f\ \ \ \ \ \ \ \ }\textcolor{comment}{//\ minimum\ value\ for\ AHRS\_RP\_P\ parameter}}
+\DoxyCodeLine{00032\ \textcolor{preprocessor}{\#define\ AP\_AHRS\_YAW\_P\_MIN\ \ 0.05f\ \ \ \ \ \ \ \ }\textcolor{comment}{//\ minimum\ value\ for\ AHRS\_YAW\_P\ parameter}}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00034\ \textcolor{keyword}{enum\ class}\ \mbox{\hyperlink{_a_p___a_h_r_s___backend_8h_abb4caec8fb8ae46a29b81a5304fd20b6}{GPSUse}}\ :\ uint8\_t\ \{}
+\DoxyCodeLine{00035\ \ \ \ \ \mbox{\hyperlink{_a_p___a_h_r_s___backend_8h_abb4caec8fb8ae46a29b81a5304fd20b6abcfaccebf745acfd5e75351095a5394a}{Disable}}\ =\ 0,}
+\DoxyCodeLine{00036\ \ \ \ \ \mbox{\hyperlink{_a_p___a_h_r_s___backend_8h_abb4caec8fb8ae46a29b81a5304fd20b6a2faec1f9f8cc7f8f40d521c4dd574f49}{Enable}}\ \ =\ 1,}
+\DoxyCodeLine{00037\ \ \ \ \ \mbox{\hyperlink{_a_p___a_h_r_s___backend_8h_abb4caec8fb8ae46a29b81a5304fd20b6a9605b58fbbae3ec411d864a08b2a26e3}{EnableWithHeight}}\ =\ 2,}
+\DoxyCodeLine{00038\ \};}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00040\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_a_p___a_h_r_s___backend_a66e820f4afca81fc66801b73ad200103}{AP\_AHRS\_Backend}}}
+\DoxyCodeLine{00041\ \{}
+\DoxyCodeLine{00042\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00044\ \ \ \ \ \textcolor{comment}{//\ Constructor}}
+\DoxyCodeLine{00045\ \ \ \ \ \mbox{\hyperlink{class_a_p___a_h_r_s___backend_a66e820f4afca81fc66801b73ad200103}{AP\_AHRS\_Backend}}()\ \{\}}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00047\ \ \ \ \ \textcolor{comment}{//\ empty\ virtual\ destructor}}
+\DoxyCodeLine{00048\ \ \ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{class_a_p___a_h_r_s___backend_a9562fa8696d0123c45c45d40a007261b}{\string~AP\_AHRS\_Backend}}()\ \{\}}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00050\ \ \ \ \ \mbox{\hyperlink{class_a_p___a_h_r_s___backend_af7aeb02266422bfd9a8b1680ac1802c6}{CLASS\_NO\_COPY}}(\mbox{\hyperlink{class_a_p___a_h_r_s___backend_a66e820f4afca81fc66801b73ad200103}{AP\_AHRS\_Backend}});}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00052\ \ \ \ \ \textcolor{comment}{//\ structure\ to\ retrieve\ results\ from\ backends:}}
+\DoxyCodeLine{00053\ \ \ \ \ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_a_p___a_h_r_s___backend_1_1_estimates}{Estimates}}\ \{}
+\DoxyCodeLine{00054\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ if\ attitude\_valid\ is\ true\ then\ all\ of\ the}}
+\DoxyCodeLine{00055\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ eulers/quaternion/matrix\ must\ be\ valid:}}
+\DoxyCodeLine{00056\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{struct_a_p___a_h_r_s___backend_1_1_estimates_a00a6c25e394a40113ff67cc8c01fbf11}{attitude\_valid}};}
+\DoxyCodeLine{00057\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{struct_a_p___a_h_r_s___backend_1_1_estimates_afea4d65fe81ef4e8c1bfee86cc119570}{roll\_rad}};}
+\DoxyCodeLine{00058\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{struct_a_p___a_h_r_s___backend_1_1_estimates_a919bd2e6470f7b84d9491c25620376af}{pitch\_rad}};}
+\DoxyCodeLine{00059\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{struct_a_p___a_h_r_s___backend_1_1_estimates_a3c9de4e8d6c1f5e9ca4d1ae07f1fb124}{yaw\_rad}};}
+\DoxyCodeLine{00060\ \ \ \ \ \ \ \ \ Matrix3f\ \mbox{\hyperlink{struct_a_p___a_h_r_s___backend_1_1_estimates_a5cdd53e31088bd74931a5c3dc8194d14}{dcm\_matrix}};}
+\DoxyCodeLine{00061\ \ \ \ \ \ \ \ \ Quaternion\ \mbox{\hyperlink{struct_a_p___a_h_r_s___backend_1_1_estimates_aa1c3699f795b9ea4eecbc5904dbbd1bc}{quaternion}};}
+\DoxyCodeLine{00062\ }
+\DoxyCodeLine{00063\ \ \ \ \ \ \ \ \ Vector3f\ \mbox{\hyperlink{struct_a_p___a_h_r_s___backend_1_1_estimates_af9a8c54de0afd5b5065e337e34101e77}{gyro\_estimate}};}
+\DoxyCodeLine{00064\ \ \ \ \ \ \ \ \ Vector3f\ \mbox{\hyperlink{struct_a_p___a_h_r_s___backend_1_1_estimates_a7da0f875a99b436c77ff128ded5fca53}{gyro\_drift}};}
+\DoxyCodeLine{00065\ \ \ \ \ \ \ \ \ Vector3f\ \mbox{\hyperlink{struct_a_p___a_h_r_s___backend_1_1_estimates_aadbafe8393da44d9d3dc8c7501fc9484}{accel\_ef}};}
+\DoxyCodeLine{00066\ \ \ \ \ \ \ \ \ Vector3f\ \mbox{\hyperlink{struct_a_p___a_h_r_s___backend_1_1_estimates_a358b9633edbb589893a2e2f7fec358cc}{accel\_bias}};}
+\DoxyCodeLine{00067\ }
+\DoxyCodeLine{00068\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ a\ ground\ velocity\ in\ meters/second,\ North/East/Down}}
+\DoxyCodeLine{00069\ \ \ \ \ \ \ \ \ Vector3f\ \mbox{\hyperlink{struct_a_p___a_h_r_s___backend_1_1_estimates_a5d7b168f75becf2e989f2353da8e94c4}{velocity\_NED}};}
+\DoxyCodeLine{00070\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{struct_a_p___a_h_r_s___backend_1_1_estimates_aa322adfd2904ebd5ef0503fdf9027f98}{velocity\_NED\_valid}};}
+\DoxyCodeLine{00071\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ return\ a\ ground\ velocity\ in\ meters/second,\ North/East/Down}}
+\DoxyCodeLine{00072\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{struct_a_p___a_h_r_s___backend_1_1_estimates_aa0d28add0f3c168cad6315754bad5731}{get\_velocity\_NED}}(Vector3f\ \&vel)\ \textcolor{keyword}{const}\ WARN\_IF\_UNUSED\ \{}
+\DoxyCodeLine{00073\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{struct_a_p___a_h_r_s___backend_1_1_estimates_aa322adfd2904ebd5ef0503fdf9027f98}{velocity\_NED\_valid}})\ \{}
+\DoxyCodeLine{00074\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00075\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00076\ \ \ \ \ \ \ \ \ \ \ \ \ vel\ =\ \mbox{\hyperlink{struct_a_p___a_h_r_s___backend_1_1_estimates_a5d7b168f75becf2e989f2353da8e94c4}{velocity\_NED}};}
+\DoxyCodeLine{00077\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00078\ \ \ \ \ \ \ \ \ \};}
+\DoxyCodeLine{00079\ }
+\DoxyCodeLine{00080\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ a\ derivative\ of\ the\ vertical\ position\ in\ m/s\ which\ is}}
+\DoxyCodeLine{00081\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ kinematically\ consistent\ with\ the\ vertical\ position\ is}}
+\DoxyCodeLine{00082\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ required\ by\ some\ control\ loops.}}
+\DoxyCodeLine{00083\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ This\ is\ different\ to\ the\ vertical\ velocity\ from\ the\ EKF}}
+\DoxyCodeLine{00084\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ which\ is\ not\ always\ consistent\ with\ the\ vertical\ position}}
+\DoxyCodeLine{00085\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ due\ to\ the\ various\ errors\ that\ are\ being\ corrected\ for.}}
+\DoxyCodeLine{00086\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{struct_a_p___a_h_r_s___backend_1_1_estimates_a528e92129fe043e2da122c5a507cef61}{vert\_pos\_rate\_D}};}
+\DoxyCodeLine{00087\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{struct_a_p___a_h_r_s___backend_1_1_estimates_a2a74c8b915f597b1cfaed910b3f55343}{vert\_pos\_rate\_D\_valid}};}
+\DoxyCodeLine{00088\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Get\ a\ derivative\ of\ the\ vertical\ position\ in\ m/s\ which\ is}}
+\DoxyCodeLine{00089\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ kinematically\ consistent\ with\ the\ vertical\ position\ is}}
+\DoxyCodeLine{00090\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ required\ by\ some\ control\ loops.}}
+\DoxyCodeLine{00091\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ This\ is\ different\ to\ the\ vertical\ velocity\ from\ the\ EKF}}
+\DoxyCodeLine{00092\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ which\ is\ not\ always\ consistent\ with\ the\ vertical\ position}}
+\DoxyCodeLine{00093\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ due\ to\ the\ various\ errors\ that\ are\ being\ corrected\ for.}}
+\DoxyCodeLine{00094\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{struct_a_p___a_h_r_s___backend_1_1_estimates_a3891d40cfa5af8e7b8d80cd89902b192}{get\_vert\_pos\_rate\_D}}(\textcolor{keywordtype}{float}\ \&velocity)\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00095\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{struct_a_p___a_h_r_s___backend_1_1_estimates_a2a74c8b915f597b1cfaed910b3f55343}{vert\_pos\_rate\_D\_valid}})\ \{}
+\DoxyCodeLine{00096\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00097\ \ \ \ \ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00098\ \ \ \ \ \ \ \ \ \ \ \ \ velocity\ =\ \mbox{\hyperlink{struct_a_p___a_h_r_s___backend_1_1_estimates_a528e92129fe043e2da122c5a507cef61}{vert\_pos\_rate\_D}};}
+\DoxyCodeLine{00099\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00100\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00101\ }
+\DoxyCodeLine{00102\ \ \ \ \ \ \ \ \ Location\ \mbox{\hyperlink{struct_a_p___a_h_r_s___backend_1_1_estimates_a5cf54a77dce3e8b7fc520e52bdb80800}{location}};}
+\DoxyCodeLine{00103\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{struct_a_p___a_h_r_s___backend_1_1_estimates_ae6417f9a52f832a64b992f1369066928}{location\_valid}};}
+\DoxyCodeLine{00104\ }
+\DoxyCodeLine{00105\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{struct_a_p___a_h_r_s___backend_1_1_estimates_ae941101b142461c25db354e9a9c095fb}{get\_location}}(Location\ \&loc)\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00106\ \ \ \ \ \ \ \ \ \ \ \ \ loc\ =\ \mbox{\hyperlink{struct_a_p___a_h_r_s___backend_1_1_estimates_a5cf54a77dce3e8b7fc520e52bdb80800}{location}};}
+\DoxyCodeLine{00107\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{struct_a_p___a_h_r_s___backend_1_1_estimates_ae6417f9a52f832a64b992f1369066928}{location\_valid}};}
+\DoxyCodeLine{00108\ \ \ \ \ \ \ \ \ \};}
+\DoxyCodeLine{00109\ \ \ \ \ \};}
+\DoxyCodeLine{00110\ }
+\DoxyCodeLine{00111\ \ \ \ \ \textcolor{comment}{//\ init\ sets\ up\ INS\ board\ orientation}}
+\DoxyCodeLine{00112\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___a_h_r_s___backend_acb5bfbd56d39d37db34c722ca7864b2f}{init}}();}
+\DoxyCodeLine{00113\ }
+\DoxyCodeLine{00114\ \ \ \ \ \textcolor{comment}{//\ get\ the\ index\ of\ the\ current\ primary\ gyro\ sensor}}
+\DoxyCodeLine{00115\ \ \ \ \ \textcolor{keyword}{virtual}\ uint8\_t\ \mbox{\hyperlink{class_a_p___a_h_r_s___backend_a2ec1110b6bcd94f03189dca35b631c9e}{get\_primary\_gyro\_index}}(\textcolor{keywordtype}{void})\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00116\ \textcolor{preprocessor}{\#if\ AP\_INERTIALSENSOR\_ENABLED}}
+\DoxyCodeLine{00117\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ AP::ins().get\_first\_usable\_gyro();}
+\DoxyCodeLine{00118\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00119\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ 0;}
+\DoxyCodeLine{00120\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00121\ \ \ \ \ \}}
+\DoxyCodeLine{00122\ }
+\DoxyCodeLine{00123\ \ \ \ \ \textcolor{comment}{//\ Methods}}
+\DoxyCodeLine{00124\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___a_h_r_s___backend_a3fcdaf3a6997b70dff2c892daae8d9ba}{update}}()\ =\ 0;}
+\DoxyCodeLine{00125\ }
+\DoxyCodeLine{00126\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___a_h_r_s___backend_af8147b06910a87367c1f8515486df73a}{get\_results}}(\mbox{\hyperlink{struct_a_p___a_h_r_s___backend_1_1_estimates}{Estimates}}\ \&results)\ =\ 0;}
+\DoxyCodeLine{00127\ }
+\DoxyCodeLine{00128\ \ \ \ \ \textcolor{comment}{//\ returns\ false\ if\ we\ fail\ arming\ checks,\ in\ which\ case\ the\ buffer\ will\ be\ populated\ with\ a\ failure\ message}}
+\DoxyCodeLine{00129\ \ \ \ \ \textcolor{comment}{//\ requires\_position\ should\ be\ true\ if\ horizontal\ position\ configuration\ should\ be\ checked}}
+\DoxyCodeLine{00130\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___a_h_r_s___backend_a0db2354f3beaad98b17d514a1911bede}{pre\_arm\_check}}(\textcolor{keywordtype}{bool}\ requires\_position,\ \textcolor{keywordtype}{char}\ *failure\_msg,\ uint8\_t\ failure\_msg\_len)\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00131\ }
+\DoxyCodeLine{00132\ \ \ \ \ \textcolor{comment}{//\ see\ if\ EKF\ lane\ switching\ is\ possible\ to\ avoid\ EKF\ failsafe}}
+\DoxyCodeLine{00133\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___a_h_r_s___backend_aafd8736cb289859ef70f067f4ac4e05b}{check\_lane\_switch}}(\textcolor{keywordtype}{void})\ \{\}}
+\DoxyCodeLine{00134\ }
+\DoxyCodeLine{00135\ \ \ \ \ \textcolor{comment}{//\ request\ EKF\ yaw\ reset\ to\ try\ and\ avoid\ the\ need\ for\ an\ EKF\ lane\ switch\ or\ failsafe}}
+\DoxyCodeLine{00136\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___a_h_r_s___backend_ad9336cdcefbcc69de40f328c7c4f1241}{request\_yaw\_reset}}(\textcolor{keywordtype}{void})\ \{\}}
+\DoxyCodeLine{00137\ }
+\DoxyCodeLine{00138\ \ \ \ \ \textcolor{comment}{//\ set\ position,\ velocity\ and\ yaw\ sources\ to\ either\ 0=primary,\ 1=secondary,\ 2=tertiary}}
+\DoxyCodeLine{00139\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___a_h_r_s___backend_abe8e2e1e96f13fdb5bc3d0b8ecd5f4ae}{set\_posvelyaw\_source\_set}}(AP\_NavEKF\_Source::SourceSetSelection\ source\_set\_idx)\ \{\}}
+\DoxyCodeLine{00140\ }
+\DoxyCodeLine{00141\ \ \ \ \ \textcolor{comment}{//\ reset\ the\ current\ gyro\ drift\ estimate}}
+\DoxyCodeLine{00142\ \ \ \ \ \textcolor{comment}{//\ \ should\ be\ called\ if\ gyro\ offsets\ are\ recalculated}}
+\DoxyCodeLine{00143\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___a_h_r_s___backend_ae056ad0fd76794fc4c97d721c30a60c0}{reset\_gyro\_drift}}(\textcolor{keywordtype}{void})\ =\ 0;}
+\DoxyCodeLine{00144\ }
+\DoxyCodeLine{00145\ \ \ \ \ \textcolor{comment}{//\ reset\ the\ current\ attitude,\ used\ on\ new\ IMU\ calibration}}
+\DoxyCodeLine{00146\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___a_h_r_s___backend_a77f75c509742037c2eac12fb438737c7}{reset}}()\ =\ 0;}
+\DoxyCodeLine{00147\ }
+\DoxyCodeLine{00148\ \ \ \ \ \textcolor{comment}{//\ get\ latest\ altitude\ estimate\ above\ ground\ level\ in\ meters\ and\ validity\ flag}}
+\DoxyCodeLine{00149\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___a_h_r_s___backend_a2bd50979799e0e1345ae03f455812352}{get\_hagl}}(\textcolor{keywordtype}{float}\ \&height)\ \textcolor{keyword}{const}\ WARN\_IF\_UNUSED\ \{\ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};\ \}}
+\DoxyCodeLine{00150\ }
+\DoxyCodeLine{00151\ \ \ \ \ \textcolor{comment}{//\ return\ a\ wind\ estimation\ vector,\ in\ m/s}}
+\DoxyCodeLine{00152\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___a_h_r_s___backend_ab2c0b0d9ca675efe63d59f99c69a8161}{wind\_estimate}}(Vector3f\ \&wind)\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00153\ }
+\DoxyCodeLine{00154\ \ \ \ \ \textcolor{comment}{//\ return\ an\ airspeed\ estimate\ if\ available.\ return\ true}}
+\DoxyCodeLine{00155\ \ \ \ \ \textcolor{comment}{//\ if\ we\ have\ an\ estimate}}
+\DoxyCodeLine{00156\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___a_h_r_s___backend_a9f41ff3c46d94cd26fa1806f1069e6d1}{airspeed\_EAS}}(\textcolor{keywordtype}{float}\ \&airspeed\_ret)\ \textcolor{keyword}{const}\ WARN\_IF\_UNUSED\ \{\ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};\ \}}
+\DoxyCodeLine{00157\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___a_h_r_s___backend_a40cb8ac26db0c45c011231e95ca80a5a}{airspeed\_EAS}}(uint8\_t\ airspeed\_index,\ \textcolor{keywordtype}{float}\ \&airspeed\_ret)\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};\ \}}
+\DoxyCodeLine{00158\ }
+\DoxyCodeLine{00159\ \ \ \ \ \textcolor{comment}{//\ return\ a\ true\ airspeed\ estimate\ (navigation\ airspeed)\ if}}
+\DoxyCodeLine{00160\ \ \ \ \ \textcolor{comment}{//\ available.\ return\ true\ if\ we\ have\ an\ estimate}}
+\DoxyCodeLine{00161\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___a_h_r_s___backend_aadf06b4a8e2eeada94d664b984f21238}{airspeed\_TAS}}(\textcolor{keywordtype}{float}\ \&airspeed\_ret)\ \textcolor{keyword}{const}\ WARN\_IF\_UNUSED\ \{}
+\DoxyCodeLine{00162\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (!\mbox{\hyperlink{class_a_p___a_h_r_s___backend_a9f41ff3c46d94cd26fa1806f1069e6d1}{airspeed\_EAS}}(airspeed\_ret))\ \{}
+\DoxyCodeLine{00163\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00164\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00165\ \ \ \ \ \ \ \ \ airspeed\_ret\ *=\ \mbox{\hyperlink{class_a_p___a_h_r_s___backend_a54021e492180c40343aca0f8b4b0022c}{get\_EAS2TAS}}();}
+\DoxyCodeLine{00166\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00167\ \ \ \ \ \}}
+\DoxyCodeLine{00168\ }
+\DoxyCodeLine{00169\ \ \ \ \ \textcolor{comment}{//\ get\ apparent\ to\ true\ airspeed\ ratio}}
+\DoxyCodeLine{00170\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_p___a_h_r_s___backend_a54021e492180c40343aca0f8b4b0022c}{get\_EAS2TAS}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00171\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_p___a_h_r_s___backend_ae44c7b0ae89742e6fb8f455324184a9c}{get\_TAS2EAS}}(\textcolor{keywordtype}{void})\ \{\ \textcolor{keywordflow}{return}\ 1.0/\mbox{\hyperlink{class_a_p___a_h_r_s___backend_a54021e492180c40343aca0f8b4b0022c}{get\_EAS2TAS}}();\ \}}
+\DoxyCodeLine{00172\ }
+\DoxyCodeLine{00173\ \ \ \ \ \textcolor{comment}{//\ return\ true\ if\ airspeed\ comes\ from\ an\ airspeed\ sensor,\ as}}
+\DoxyCodeLine{00174\ \ \ \ \ \textcolor{comment}{//\ opposed\ to\ an\ IMU\ estimate}}
+\DoxyCodeLine{00175\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___a_h_r_s___backend_ab01422e35d9204c636dd069243d43d87}{airspeed\_sensor\_enabled}}(\textcolor{keywordtype}{void})\ \{}
+\DoxyCodeLine{00176\ \textcolor{preprocessor}{\ \ \ \ \#if\ AP\_AIRSPEED\_ENABLED}}
+\DoxyCodeLine{00177\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{class_a_p___airspeed}{AP\_Airspeed}}\ *\_airspeed\ =\ \mbox{\hyperlink{namespace_a_p_a8d01caed65921a37d8d68f70ac255aa5}{AP::airspeed}}();}
+\DoxyCodeLine{00178\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \_airspeed\ !=\ \textcolor{keyword}{nullptr}\ \&\&\ \_airspeed-\/>\mbox{\hyperlink{class_a_p___airspeed_aaf33aa667bfae26a81099a47e41212ce}{use}}()\ \&\&\ \_airspeed-\/>\mbox{\hyperlink{class_a_p___airspeed_a1f93ae84c30efc1375765b835004e7a9}{healthy}}();}
+\DoxyCodeLine{00179\ \textcolor{preprocessor}{\ \ \ \ \#else}}
+\DoxyCodeLine{00180\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00181\ \textcolor{preprocessor}{\ \ \ \ \#endif}}
+\DoxyCodeLine{00182\ \ \ \ \ \}}
+\DoxyCodeLine{00183\ }
+\DoxyCodeLine{00184\ \ \ \ \ \textcolor{comment}{//\ return\ true\ if\ airspeed\ comes\ from\ a\ specific\ airspeed\ sensor,\ as}}
+\DoxyCodeLine{00185\ \ \ \ \ \textcolor{comment}{//\ opposed\ to\ an\ IMU\ estimate}}
+\DoxyCodeLine{00186\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___a_h_r_s___backend_ad7fc24e8aa5aeec7567aad305ff7b328}{airspeed\_sensor\_enabled}}(uint8\_t\ airspeed\_index)\ \{}
+\DoxyCodeLine{00187\ \textcolor{preprocessor}{\ \ \ \ \#if\ AP\_AIRSPEED\_ENABLED}}
+\DoxyCodeLine{00188\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{class_a_p___airspeed}{AP\_Airspeed}}\ *\_airspeed\ =\ \mbox{\hyperlink{namespace_a_p_a8d01caed65921a37d8d68f70ac255aa5}{AP::airspeed}}();}
+\DoxyCodeLine{00189\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \_airspeed\ !=\ \textcolor{keyword}{nullptr}\ \&\&\ \_airspeed-\/>\mbox{\hyperlink{class_a_p___airspeed_aaf33aa667bfae26a81099a47e41212ce}{use}}(airspeed\_index)\ \&\&\ \_airspeed-\/>\mbox{\hyperlink{class_a_p___airspeed_a1f93ae84c30efc1375765b835004e7a9}{healthy}}(airspeed\_index);}
+\DoxyCodeLine{00190\ \textcolor{preprocessor}{\ \ \ \ \#else}}
+\DoxyCodeLine{00191\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00192\ \textcolor{preprocessor}{\ \ \ \ \#endif}}
+\DoxyCodeLine{00193\ \ \ \ \ \}}
+\DoxyCodeLine{00194\ }
+\DoxyCodeLine{00195\ \ \ \ \ \textcolor{comment}{//\ return\ a\ ground\ vector\ estimate\ in\ meters/second,\ in\ North/East\ order}}
+\DoxyCodeLine{00196\ \ \ \ \ \textcolor{keyword}{virtual}\ Vector2f\ \mbox{\hyperlink{class_a_p___a_h_r_s___backend_ab14878f832fa6700e6d2db4be929d58d}{groundspeed\_vector}}(\textcolor{keywordtype}{void})\ =\ 0;}
+\DoxyCodeLine{00197\ }
+\DoxyCodeLine{00198\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___a_h_r_s___backend_aea5c441e41b515993092da2f9eb209cc}{set\_origin}}(\textcolor{keyword}{const}\ Location\ \&loc)\ \{}
+\DoxyCodeLine{00199\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00200\ \ \ \ \ \}}
+\DoxyCodeLine{00201\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___a_h_r_s___backend_acbece5c78ec6f4dcbf02516fd3a49c07}{get\_origin}}(Location\ \&ret)\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00202\ }
+\DoxyCodeLine{00203\ \ \ \ \ \textcolor{comment}{//\ return\ a\ position\ relative\ to\ origin\ in\ meters,\ North/East/Down}}
+\DoxyCodeLine{00204\ \ \ \ \ \textcolor{comment}{//\ order.\ This\ will\ only\ be\ accurate\ if\ have\_inertial\_nav()\ is}}
+\DoxyCodeLine{00205\ \ \ \ \ \textcolor{comment}{//\ true}}
+\DoxyCodeLine{00206\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___a_h_r_s___backend_a40b79f4f0b53f4caa321652717e67f3c}{get\_relative\_position\_NED\_origin}}(Vector3p\ \&vec)\ \textcolor{keyword}{const}\ WARN\_IF\_UNUSED\ \{}
+\DoxyCodeLine{00207\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00208\ \ \ \ \ \}}
+\DoxyCodeLine{00209\ }
+\DoxyCodeLine{00210\ \ \ \ \ \textcolor{comment}{//\ return\ a\ position\ relative\ to\ origin\ in\ meters,\ North/East}}
+\DoxyCodeLine{00211\ \ \ \ \ \textcolor{comment}{//\ order.\ Return\ true\ if\ estimate\ is\ valid}}
+\DoxyCodeLine{00212\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___a_h_r_s___backend_acd009764b76551da85a7e954444b36e4}{get\_relative\_position\_NE\_origin}}(Vector2p\ \&vecNE)\ \textcolor{keyword}{const}\ WARN\_IF\_UNUSED\ \{}
+\DoxyCodeLine{00213\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00214\ \ \ \ \ \}}
+\DoxyCodeLine{00215\ }
+\DoxyCodeLine{00216\ \ \ \ \ \textcolor{comment}{//\ return\ a\ Down\ position\ relative\ to\ origin\ in\ meters}}
+\DoxyCodeLine{00217\ \ \ \ \ \textcolor{comment}{//\ Return\ true\ if\ estimate\ is\ valid}}
+\DoxyCodeLine{00218\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___a_h_r_s___backend_a493c222a326651f52479a17e01b7b4dd}{get\_relative\_position\_D\_origin}}(postype\_t\ \&posD)\ \textcolor{keyword}{const}\ WARN\_IF\_UNUSED\ \{}
+\DoxyCodeLine{00219\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00220\ \ \ \ \ \}}
+\DoxyCodeLine{00221\ }
+\DoxyCodeLine{00222\ \ \ \ \ \textcolor{comment}{//\ return\ true\ if\ we\ will\ use\ compass\ for\ yaw}}
+\DoxyCodeLine{00223\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___a_h_r_s___backend_a1066b74b14af8497f2e3e65de8ab7880}{use\_compass}}(\textcolor{keywordtype}{void})\ =\ 0;}
+\DoxyCodeLine{00224\ }
+\DoxyCodeLine{00225\ \ \ \ \ \textcolor{comment}{//\ is\ the\ AHRS\ subsystem\ healthy?}}
+\DoxyCodeLine{00226\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___a_h_r_s___backend_a0ceaa614dfbe2f04c8272e78d4ac83d0}{healthy}}(\textcolor{keywordtype}{void})\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00227\ }
+\DoxyCodeLine{00228\ \ \ \ \ \textcolor{comment}{//\ true\ if\ the\ AHRS\ has\ completed\ initialisation}}
+\DoxyCodeLine{00229\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___a_h_r_s___backend_aede49a65a64998d76199baa156a99b01}{initialised}}(\textcolor{keywordtype}{void})\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00230\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00231\ \ \ \ \ \};}
+\DoxyCodeLine{00232\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___a_h_r_s___backend_adb484e7886c88cdc42fd737924394060}{started}}(\textcolor{keywordtype}{void})\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00233\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_p___a_h_r_s___backend_aede49a65a64998d76199baa156a99b01}{initialised}}();}
+\DoxyCodeLine{00234\ \ \ \ \ \};}
+\DoxyCodeLine{00235\ }
+\DoxyCodeLine{00236\ \ \ \ \ \textcolor{comment}{//\ return\ the\ amount\ of\ yaw\ angle\ change\ due\ to\ the\ last\ yaw\ angle\ reset\ in\ radians}}
+\DoxyCodeLine{00237\ \ \ \ \ \textcolor{comment}{//\ returns\ the\ time\ of\ the\ last\ yaw\ angle\ reset\ or\ 0\ if\ no\ reset\ has\ ever\ occurred}}
+\DoxyCodeLine{00238\ \ \ \ \ \textcolor{keyword}{virtual}\ uint32\_t\ \mbox{\hyperlink{class_a_p___a_h_r_s___backend_aac51ffd2c44855f3bd441d426c68c65a}{getLastYawResetAngle}}(\textcolor{keywordtype}{float}\ \&yawAng)\ \{}
+\DoxyCodeLine{00239\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ 0;}
+\DoxyCodeLine{00240\ \ \ \ \ \};}
+\DoxyCodeLine{00241\ }
+\DoxyCodeLine{00242\ \ \ \ \ \textcolor{comment}{//\ return\ the\ amount\ of\ NE\ position\ change\ in\ metres\ due\ to\ the\ last\ reset}}
+\DoxyCodeLine{00243\ \ \ \ \ \textcolor{comment}{//\ returns\ the\ time\ of\ the\ last\ reset\ or\ 0\ if\ no\ reset\ has\ ever\ occurred}}
+\DoxyCodeLine{00244\ \ \ \ \ \textcolor{keyword}{virtual}\ uint32\_t\ \mbox{\hyperlink{class_a_p___a_h_r_s___backend_a9858af5ba40202c718177235e944f6b9}{getLastPosNorthEastReset}}(Vector2f\ \&pos)\ WARN\_IF\_UNUSED\ \{}
+\DoxyCodeLine{00245\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ 0;}
+\DoxyCodeLine{00246\ \ \ \ \ \};}
+\DoxyCodeLine{00247\ }
+\DoxyCodeLine{00248\ \ \ \ \ \textcolor{comment}{//\ return\ the\ amount\ of\ NE\ velocity\ change\ in\ metres/sec\ due\ to\ the\ last\ reset}}
+\DoxyCodeLine{00249\ \ \ \ \ \textcolor{comment}{//\ returns\ the\ time\ of\ the\ last\ reset\ or\ 0\ if\ no\ reset\ has\ ever\ occurred}}
+\DoxyCodeLine{00250\ \ \ \ \ \textcolor{keyword}{virtual}\ uint32\_t\ \mbox{\hyperlink{class_a_p___a_h_r_s___backend_aac435b8a150b0838b963a713a7b6661f}{getLastVelNorthEastReset}}(Vector2f\ \&vel)\ \textcolor{keyword}{const}\ WARN\_IF\_UNUSED\ \{}
+\DoxyCodeLine{00251\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ 0;}
+\DoxyCodeLine{00252\ \ \ \ \ \};}
+\DoxyCodeLine{00253\ }
+\DoxyCodeLine{00254\ \ \ \ \ \textcolor{comment}{//\ return\ the\ amount\ of\ vertical\ position\ change\ due\ to\ the\ last\ reset\ in\ meters}}
+\DoxyCodeLine{00255\ \ \ \ \ \textcolor{comment}{//\ returns\ the\ time\ of\ the\ last\ reset\ or\ 0\ if\ no\ reset\ has\ ever\ occurred}}
+\DoxyCodeLine{00256\ \ \ \ \ \textcolor{keyword}{virtual}\ uint32\_t\ \mbox{\hyperlink{class_a_p___a_h_r_s___backend_a031dbbec4a2b8c5afa0e74ec2e3a5d94}{getLastPosDownReset}}(\textcolor{keywordtype}{float}\ \&posDelta)\ WARN\_IF\_UNUSED\ \{}
+\DoxyCodeLine{00257\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ 0;}
+\DoxyCodeLine{00258\ \ \ \ \ \};}
+\DoxyCodeLine{00259\ }
+\DoxyCodeLine{00260\ \ \ \ \ \textcolor{comment}{//\ Resets\ the\ baro\ so\ that\ it\ reads\ zero\ at\ the\ current\ height}}
+\DoxyCodeLine{00261\ \ \ \ \ \textcolor{comment}{//\ Resets\ the\ EKF\ height\ to\ zero}}
+\DoxyCodeLine{00262\ \ \ \ \ \textcolor{comment}{//\ Adjusts\ the\ EKf\ origin\ height\ so\ that\ the\ EKF\ height\ +\ origin\ height\ is\ the\ same\ as\ before}}
+\DoxyCodeLine{00263\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___a_h_r_s___backend_ad5b10db78758639cf3e3d7c818cb2d75}{resetHeightDatum}}(\textcolor{keywordtype}{void})\ \{\ \}}
+\DoxyCodeLine{00264\ }
+\DoxyCodeLine{00265\ \ \ \ \ \textcolor{comment}{//\ return\ the\ innovations\ for\ the\ specified\ instance}}
+\DoxyCodeLine{00266\ \ \ \ \ \textcolor{comment}{//\ An\ out\ of\ range\ instance\ (eg\ -\/1)\ returns\ data\ for\ the\ primary\ instance}}
+\DoxyCodeLine{00267\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___a_h_r_s___backend_afd860ed12ac9d64c35b2e5320a5252f4}{get\_innovations}}(Vector3f\ \&velInnov,\ Vector3f\ \&posInnov,\ Vector3f\ \&magInnov,\ \textcolor{keywordtype}{float}\ \&tasInnov,\ \textcolor{keywordtype}{float}\ \&yawInnov)\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00268\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00269\ \ \ \ \ \}}
+\DoxyCodeLine{00270\ }
+\DoxyCodeLine{00271\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___a_h_r_s___backend_a82bcc13507e6e5e1aa744fd88029e062}{get\_filter\_status}}(\textcolor{keyword}{union}\ nav\_filter\_status\ \&\mbox{\hyperlink{routing_8cpp_acdef7b92239f1e607ef6caa33a16d2ed}{status}})\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00272\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00273\ \ \ \ \ \}}
+\DoxyCodeLine{00274\ }
+\DoxyCodeLine{00275\ \ \ \ \ \textcolor{comment}{//\ get\_variances\ -\/\ provides\ the\ innovations\ normalised\ using\ the\ innovation\ variance\ where\ a\ value\ of\ 0}}
+\DoxyCodeLine{00276\ \ \ \ \ \textcolor{comment}{//\ indicates\ perfect\ consistency\ between\ the\ measurement\ and\ the\ EKF\ solution\ and\ a\ value\ of\ 1\ is\ the\ maximum}}
+\DoxyCodeLine{00277\ \ \ \ \ \textcolor{comment}{//\ inconsistency\ that\ will\ be\ accepted\ by\ the\ filter}}
+\DoxyCodeLine{00278\ \ \ \ \ \textcolor{comment}{//\ boolean\ false\ is\ returned\ if\ variances\ are\ not\ available}}
+\DoxyCodeLine{00279\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___a_h_r_s___backend_a7bec76505b2e7c8313d642dcc7a6ddb7}{get\_variances}}(\textcolor{keywordtype}{float}\ \&velVar,\ \textcolor{keywordtype}{float}\ \&posVar,\ \textcolor{keywordtype}{float}\ \&hgtVar,\ Vector3f\ \&magVar,\ \textcolor{keywordtype}{float}\ \&tasVar)\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00280\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00281\ \ \ \ \ \}}
+\DoxyCodeLine{00282\ }
+\DoxyCodeLine{00283\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___a_h_r_s___backend_a26cced7bb21c32bede1f13758c047c96}{send\_ekf\_status\_report}}(\textcolor{keyword}{class}\ \mbox{\hyperlink{class_g_c_s___m_a_v_l_i_n_k}{GCS\_MAVLINK}}\ \&link)\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00284\ }
+\DoxyCodeLine{00285\ \ \ \ \ \textcolor{comment}{//\ Set\ to\ true\ if\ the\ terrain\ underneath\ is\ stable\ enough\ to\ be\ used\ as\ a\ height\ reference}}
+\DoxyCodeLine{00286\ \ \ \ \ \textcolor{comment}{//\ this\ is\ not\ related\ to\ terrain\ following}}
+\DoxyCodeLine{00287\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___a_h_r_s___backend_a05b3b67137ad72c3c7c4b5fc15feb8c1}{set\_terrain\_hgt\_stable}}(\textcolor{keywordtype}{bool}\ stable)\ \{\}}
+\DoxyCodeLine{00288\ }
+\DoxyCodeLine{00289\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___a_h_r_s___backend_af0236c74fbcb8d458b1c89833d002f61}{get\_control\_limits}}(\textcolor{keywordtype}{float}\ \&ekfGndSpdLimit,\ \textcolor{keywordtype}{float}\ \&controlScaleXY)\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00290\ \};}
+
+\end{DoxyCode}

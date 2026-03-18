@@ -1,0 +1,147 @@
+\doxysection{/\+Users/ywm/\+Desktop/\+Flight/ardupilot/libraries/\+AP\+\_\+\+Baro/\+AP\+\_\+\+Baro\+\_\+\+MS5611.cpp File Reference}
+\hypertarget{_a_p___baro___m_s5611_8cpp}{}\label{_a_p___baro___m_s5611_8cpp}\index{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Baro/AP\_Baro\_MS5611.cpp@{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Baro/AP\_Baro\_MS5611.cpp}}
+{\ttfamily \#include "{}AP\+\_\+\+Baro\+\_\+\+MS5611.\+h"{}}\newline
+{\ttfamily \#include $<$stdio.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Math/\+AP\+\_\+\+Math.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Math/crc.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Board\+Config/\+AP\+\_\+\+Board\+Config.\+h$>$}\newline
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{_a_p___baro___m_s5611_8cpp_afad5f4c68159bc113583a418b2f1453c}{ADDR\+\_\+\+CMD\+\_\+\+CONVERT\+\_\+\+D1\+\_\+\+OSR256}}~0x40
+\item 
+\#define \mbox{\hyperlink{_a_p___baro___m_s5611_8cpp_ac62d84ccd09fc2cf1f6e840956e953e3}{ADDR\+\_\+\+CMD\+\_\+\+CONVERT\+\_\+\+D1\+\_\+\+OSR512}}~0x42
+\item 
+\#define \mbox{\hyperlink{_a_p___baro___m_s5611_8cpp_a0b9dc6e71b437deea8e3e68f98d1b8b9}{ADDR\+\_\+\+CMD\+\_\+\+CONVERT\+\_\+\+D1\+\_\+\+OSR1024}}~0x44
+\item 
+\#define \mbox{\hyperlink{_a_p___baro___m_s5611_8cpp_aa42c476f4acca99088ae0e9126a4bf8c}{ADDR\+\_\+\+CMD\+\_\+\+CONVERT\+\_\+\+D1\+\_\+\+OSR2048}}~0x46
+\item 
+\#define \mbox{\hyperlink{_a_p___baro___m_s5611_8cpp_ace59cba9d21dae18a65c652a5bfeb765}{ADDR\+\_\+\+CMD\+\_\+\+CONVERT\+\_\+\+D1\+\_\+\+OSR4096}}~0x48
+\item 
+\#define \mbox{\hyperlink{_a_p___baro___m_s5611_8cpp_a9c074b91c57706c9a572d132e8583866}{ADDR\+\_\+\+CMD\+\_\+\+CONVERT\+\_\+\+D2\+\_\+\+OSR256}}~0x50
+\item 
+\#define \mbox{\hyperlink{_a_p___baro___m_s5611_8cpp_aa2e1302fd7115cd29eec1fc704751012}{ADDR\+\_\+\+CMD\+\_\+\+CONVERT\+\_\+\+D2\+\_\+\+OSR512}}~0x52
+\item 
+\#define \mbox{\hyperlink{_a_p___baro___m_s5611_8cpp_a7bf730bc8806e6e0d345903eec8fa458}{ADDR\+\_\+\+CMD\+\_\+\+CONVERT\+\_\+\+D2\+\_\+\+OSR1024}}~0x54
+\item 
+\#define \mbox{\hyperlink{_a_p___baro___m_s5611_8cpp_a76c49e66b44121b2c5ac454a130da48b}{ADDR\+\_\+\+CMD\+\_\+\+CONVERT\+\_\+\+D2\+\_\+\+OSR2048}}~0x56
+\item 
+\#define \mbox{\hyperlink{_a_p___baro___m_s5611_8cpp_a3ebe558d5d9871dabbf157f35da07f02}{ADDR\+\_\+\+CMD\+\_\+\+CONVERT\+\_\+\+D2\+\_\+\+OSR4096}}~0x58
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+const AP\+\_\+\+HAL\+::\+HAL \& \mbox{\hyperlink{_a_p___baro___m_s5611_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785}{hal}}
+\item 
+static const uint8\+\_\+t \mbox{\hyperlink{_a_p___baro___m_s5611_8cpp_aca9f74992fb7872e19aca2565fe3aa00}{CMD\+\_\+\+MS56\+XX\+\_\+\+RESET}} = 0x1E
+\item 
+static const uint8\+\_\+t \mbox{\hyperlink{_a_p___baro___m_s5611_8cpp_afdcfa11ca73dcfc94060c6a5e2cacb85}{CMD\+\_\+\+MS56\+XX\+\_\+\+READ\+\_\+\+ADC}} = 0x00
+\item 
+static const uint8\+\_\+t \mbox{\hyperlink{_a_p___baro___m_s5611_8cpp_ab48290ef8388855c7dcd32536d307842}{CMD\+\_\+\+MS56\+XX\+\_\+\+PROM}} = 0x\+A0
+\item 
+static const uint8\+\_\+t \mbox{\hyperlink{_a_p___baro___m_s5611_8cpp_ab3590ab8644328943b29d6782e3c5b35}{ADDR\+\_\+\+CMD\+\_\+\+CONVERT\+\_\+\+PRESSURE}} = \mbox{\hyperlink{_a_p___baro___m_s5611_8cpp_a0b9dc6e71b437deea8e3e68f98d1b8b9}{ADDR\+\_\+\+CMD\+\_\+\+CONVERT\+\_\+\+D1\+\_\+\+OSR1024}}
+\item 
+static const uint8\+\_\+t \mbox{\hyperlink{_a_p___baro___m_s5611_8cpp_abc468bd7290eb8738dc939b3091bdc83}{ADDR\+\_\+\+CMD\+\_\+\+CONVERT\+\_\+\+TEMPERATURE}} = \mbox{\hyperlink{_a_p___baro___m_s5611_8cpp_a7bf730bc8806e6e0d345903eec8fa458}{ADDR\+\_\+\+CMD\+\_\+\+CONVERT\+\_\+\+D2\+\_\+\+OSR1024}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{_a_p___baro___m_s5611_8cpp_a0b9dc6e71b437deea8e3e68f98d1b8b9}\index{AP\_Baro\_MS5611.cpp@{AP\_Baro\_MS5611.cpp}!ADDR\_CMD\_CONVERT\_D1\_OSR1024@{ADDR\_CMD\_CONVERT\_D1\_OSR1024}}
+\index{ADDR\_CMD\_CONVERT\_D1\_OSR1024@{ADDR\_CMD\_CONVERT\_D1\_OSR1024}!AP\_Baro\_MS5611.cpp@{AP\_Baro\_MS5611.cpp}}
+\doxysubsubsection{\texorpdfstring{ADDR\_CMD\_CONVERT\_D1\_OSR1024}{ADDR\_CMD\_CONVERT\_D1\_OSR1024}}
+{\footnotesize\ttfamily \label{_a_p___baro___m_s5611_8cpp_a0b9dc6e71b437deea8e3e68f98d1b8b9} 
+\#define ADDR\+\_\+\+CMD\+\_\+\+CONVERT\+\_\+\+D1\+\_\+\+OSR1024~0x44}
+
+\Hypertarget{_a_p___baro___m_s5611_8cpp_aa42c476f4acca99088ae0e9126a4bf8c}\index{AP\_Baro\_MS5611.cpp@{AP\_Baro\_MS5611.cpp}!ADDR\_CMD\_CONVERT\_D1\_OSR2048@{ADDR\_CMD\_CONVERT\_D1\_OSR2048}}
+\index{ADDR\_CMD\_CONVERT\_D1\_OSR2048@{ADDR\_CMD\_CONVERT\_D1\_OSR2048}!AP\_Baro\_MS5611.cpp@{AP\_Baro\_MS5611.cpp}}
+\doxysubsubsection{\texorpdfstring{ADDR\_CMD\_CONVERT\_D1\_OSR2048}{ADDR\_CMD\_CONVERT\_D1\_OSR2048}}
+{\footnotesize\ttfamily \label{_a_p___baro___m_s5611_8cpp_aa42c476f4acca99088ae0e9126a4bf8c} 
+\#define ADDR\+\_\+\+CMD\+\_\+\+CONVERT\+\_\+\+D1\+\_\+\+OSR2048~0x46}
+
+\Hypertarget{_a_p___baro___m_s5611_8cpp_afad5f4c68159bc113583a418b2f1453c}\index{AP\_Baro\_MS5611.cpp@{AP\_Baro\_MS5611.cpp}!ADDR\_CMD\_CONVERT\_D1\_OSR256@{ADDR\_CMD\_CONVERT\_D1\_OSR256}}
+\index{ADDR\_CMD\_CONVERT\_D1\_OSR256@{ADDR\_CMD\_CONVERT\_D1\_OSR256}!AP\_Baro\_MS5611.cpp@{AP\_Baro\_MS5611.cpp}}
+\doxysubsubsection{\texorpdfstring{ADDR\_CMD\_CONVERT\_D1\_OSR256}{ADDR\_CMD\_CONVERT\_D1\_OSR256}}
+{\footnotesize\ttfamily \label{_a_p___baro___m_s5611_8cpp_afad5f4c68159bc113583a418b2f1453c} 
+\#define ADDR\+\_\+\+CMD\+\_\+\+CONVERT\+\_\+\+D1\+\_\+\+OSR256~0x40}
+
+\Hypertarget{_a_p___baro___m_s5611_8cpp_ace59cba9d21dae18a65c652a5bfeb765}\index{AP\_Baro\_MS5611.cpp@{AP\_Baro\_MS5611.cpp}!ADDR\_CMD\_CONVERT\_D1\_OSR4096@{ADDR\_CMD\_CONVERT\_D1\_OSR4096}}
+\index{ADDR\_CMD\_CONVERT\_D1\_OSR4096@{ADDR\_CMD\_CONVERT\_D1\_OSR4096}!AP\_Baro\_MS5611.cpp@{AP\_Baro\_MS5611.cpp}}
+\doxysubsubsection{\texorpdfstring{ADDR\_CMD\_CONVERT\_D1\_OSR4096}{ADDR\_CMD\_CONVERT\_D1\_OSR4096}}
+{\footnotesize\ttfamily \label{_a_p___baro___m_s5611_8cpp_ace59cba9d21dae18a65c652a5bfeb765} 
+\#define ADDR\+\_\+\+CMD\+\_\+\+CONVERT\+\_\+\+D1\+\_\+\+OSR4096~0x48}
+
+\Hypertarget{_a_p___baro___m_s5611_8cpp_ac62d84ccd09fc2cf1f6e840956e953e3}\index{AP\_Baro\_MS5611.cpp@{AP\_Baro\_MS5611.cpp}!ADDR\_CMD\_CONVERT\_D1\_OSR512@{ADDR\_CMD\_CONVERT\_D1\_OSR512}}
+\index{ADDR\_CMD\_CONVERT\_D1\_OSR512@{ADDR\_CMD\_CONVERT\_D1\_OSR512}!AP\_Baro\_MS5611.cpp@{AP\_Baro\_MS5611.cpp}}
+\doxysubsubsection{\texorpdfstring{ADDR\_CMD\_CONVERT\_D1\_OSR512}{ADDR\_CMD\_CONVERT\_D1\_OSR512}}
+{\footnotesize\ttfamily \label{_a_p___baro___m_s5611_8cpp_ac62d84ccd09fc2cf1f6e840956e953e3} 
+\#define ADDR\+\_\+\+CMD\+\_\+\+CONVERT\+\_\+\+D1\+\_\+\+OSR512~0x42}
+
+\Hypertarget{_a_p___baro___m_s5611_8cpp_a7bf730bc8806e6e0d345903eec8fa458}\index{AP\_Baro\_MS5611.cpp@{AP\_Baro\_MS5611.cpp}!ADDR\_CMD\_CONVERT\_D2\_OSR1024@{ADDR\_CMD\_CONVERT\_D2\_OSR1024}}
+\index{ADDR\_CMD\_CONVERT\_D2\_OSR1024@{ADDR\_CMD\_CONVERT\_D2\_OSR1024}!AP\_Baro\_MS5611.cpp@{AP\_Baro\_MS5611.cpp}}
+\doxysubsubsection{\texorpdfstring{ADDR\_CMD\_CONVERT\_D2\_OSR1024}{ADDR\_CMD\_CONVERT\_D2\_OSR1024}}
+{\footnotesize\ttfamily \label{_a_p___baro___m_s5611_8cpp_a7bf730bc8806e6e0d345903eec8fa458} 
+\#define ADDR\+\_\+\+CMD\+\_\+\+CONVERT\+\_\+\+D2\+\_\+\+OSR1024~0x54}
+
+\Hypertarget{_a_p___baro___m_s5611_8cpp_a76c49e66b44121b2c5ac454a130da48b}\index{AP\_Baro\_MS5611.cpp@{AP\_Baro\_MS5611.cpp}!ADDR\_CMD\_CONVERT\_D2\_OSR2048@{ADDR\_CMD\_CONVERT\_D2\_OSR2048}}
+\index{ADDR\_CMD\_CONVERT\_D2\_OSR2048@{ADDR\_CMD\_CONVERT\_D2\_OSR2048}!AP\_Baro\_MS5611.cpp@{AP\_Baro\_MS5611.cpp}}
+\doxysubsubsection{\texorpdfstring{ADDR\_CMD\_CONVERT\_D2\_OSR2048}{ADDR\_CMD\_CONVERT\_D2\_OSR2048}}
+{\footnotesize\ttfamily \label{_a_p___baro___m_s5611_8cpp_a76c49e66b44121b2c5ac454a130da48b} 
+\#define ADDR\+\_\+\+CMD\+\_\+\+CONVERT\+\_\+\+D2\+\_\+\+OSR2048~0x56}
+
+\Hypertarget{_a_p___baro___m_s5611_8cpp_a9c074b91c57706c9a572d132e8583866}\index{AP\_Baro\_MS5611.cpp@{AP\_Baro\_MS5611.cpp}!ADDR\_CMD\_CONVERT\_D2\_OSR256@{ADDR\_CMD\_CONVERT\_D2\_OSR256}}
+\index{ADDR\_CMD\_CONVERT\_D2\_OSR256@{ADDR\_CMD\_CONVERT\_D2\_OSR256}!AP\_Baro\_MS5611.cpp@{AP\_Baro\_MS5611.cpp}}
+\doxysubsubsection{\texorpdfstring{ADDR\_CMD\_CONVERT\_D2\_OSR256}{ADDR\_CMD\_CONVERT\_D2\_OSR256}}
+{\footnotesize\ttfamily \label{_a_p___baro___m_s5611_8cpp_a9c074b91c57706c9a572d132e8583866} 
+\#define ADDR\+\_\+\+CMD\+\_\+\+CONVERT\+\_\+\+D2\+\_\+\+OSR256~0x50}
+
+\Hypertarget{_a_p___baro___m_s5611_8cpp_a3ebe558d5d9871dabbf157f35da07f02}\index{AP\_Baro\_MS5611.cpp@{AP\_Baro\_MS5611.cpp}!ADDR\_CMD\_CONVERT\_D2\_OSR4096@{ADDR\_CMD\_CONVERT\_D2\_OSR4096}}
+\index{ADDR\_CMD\_CONVERT\_D2\_OSR4096@{ADDR\_CMD\_CONVERT\_D2\_OSR4096}!AP\_Baro\_MS5611.cpp@{AP\_Baro\_MS5611.cpp}}
+\doxysubsubsection{\texorpdfstring{ADDR\_CMD\_CONVERT\_D2\_OSR4096}{ADDR\_CMD\_CONVERT\_D2\_OSR4096}}
+{\footnotesize\ttfamily \label{_a_p___baro___m_s5611_8cpp_a3ebe558d5d9871dabbf157f35da07f02} 
+\#define ADDR\+\_\+\+CMD\+\_\+\+CONVERT\+\_\+\+D2\+\_\+\+OSR4096~0x58}
+
+\Hypertarget{_a_p___baro___m_s5611_8cpp_aa2e1302fd7115cd29eec1fc704751012}\index{AP\_Baro\_MS5611.cpp@{AP\_Baro\_MS5611.cpp}!ADDR\_CMD\_CONVERT\_D2\_OSR512@{ADDR\_CMD\_CONVERT\_D2\_OSR512}}
+\index{ADDR\_CMD\_CONVERT\_D2\_OSR512@{ADDR\_CMD\_CONVERT\_D2\_OSR512}!AP\_Baro\_MS5611.cpp@{AP\_Baro\_MS5611.cpp}}
+\doxysubsubsection{\texorpdfstring{ADDR\_CMD\_CONVERT\_D2\_OSR512}{ADDR\_CMD\_CONVERT\_D2\_OSR512}}
+{\footnotesize\ttfamily \label{_a_p___baro___m_s5611_8cpp_aa2e1302fd7115cd29eec1fc704751012} 
+\#define ADDR\+\_\+\+CMD\+\_\+\+CONVERT\+\_\+\+D2\+\_\+\+OSR512~0x52}
+
+
+
+\doxysubsection{Variable Documentation}
+\Hypertarget{_a_p___baro___m_s5611_8cpp_ab3590ab8644328943b29d6782e3c5b35}\index{AP\_Baro\_MS5611.cpp@{AP\_Baro\_MS5611.cpp}!ADDR\_CMD\_CONVERT\_PRESSURE@{ADDR\_CMD\_CONVERT\_PRESSURE}}
+\index{ADDR\_CMD\_CONVERT\_PRESSURE@{ADDR\_CMD\_CONVERT\_PRESSURE}!AP\_Baro\_MS5611.cpp@{AP\_Baro\_MS5611.cpp}}
+\doxysubsubsection{\texorpdfstring{ADDR\_CMD\_CONVERT\_PRESSURE}{ADDR\_CMD\_CONVERT\_PRESSURE}}
+{\footnotesize\ttfamily \label{_a_p___baro___m_s5611_8cpp_ab3590ab8644328943b29d6782e3c5b35} 
+const uint8\+\_\+t ADDR\+\_\+\+CMD\+\_\+\+CONVERT\+\_\+\+PRESSURE = \mbox{\hyperlink{_a_p___baro___m_s5611_8cpp_a0b9dc6e71b437deea8e3e68f98d1b8b9}{ADDR\+\_\+\+CMD\+\_\+\+CONVERT\+\_\+\+D1\+\_\+\+OSR1024}}\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{_a_p___baro___m_s5611_8cpp_abc468bd7290eb8738dc939b3091bdc83}\index{AP\_Baro\_MS5611.cpp@{AP\_Baro\_MS5611.cpp}!ADDR\_CMD\_CONVERT\_TEMPERATURE@{ADDR\_CMD\_CONVERT\_TEMPERATURE}}
+\index{ADDR\_CMD\_CONVERT\_TEMPERATURE@{ADDR\_CMD\_CONVERT\_TEMPERATURE}!AP\_Baro\_MS5611.cpp@{AP\_Baro\_MS5611.cpp}}
+\doxysubsubsection{\texorpdfstring{ADDR\_CMD\_CONVERT\_TEMPERATURE}{ADDR\_CMD\_CONVERT\_TEMPERATURE}}
+{\footnotesize\ttfamily \label{_a_p___baro___m_s5611_8cpp_abc468bd7290eb8738dc939b3091bdc83} 
+const uint8\+\_\+t ADDR\+\_\+\+CMD\+\_\+\+CONVERT\+\_\+\+TEMPERATURE = \mbox{\hyperlink{_a_p___baro___m_s5611_8cpp_a7bf730bc8806e6e0d345903eec8fa458}{ADDR\+\_\+\+CMD\+\_\+\+CONVERT\+\_\+\+D2\+\_\+\+OSR1024}}\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{_a_p___baro___m_s5611_8cpp_ab48290ef8388855c7dcd32536d307842}\index{AP\_Baro\_MS5611.cpp@{AP\_Baro\_MS5611.cpp}!CMD\_MS56XX\_PROM@{CMD\_MS56XX\_PROM}}
+\index{CMD\_MS56XX\_PROM@{CMD\_MS56XX\_PROM}!AP\_Baro\_MS5611.cpp@{AP\_Baro\_MS5611.cpp}}
+\doxysubsubsection{\texorpdfstring{CMD\_MS56XX\_PROM}{CMD\_MS56XX\_PROM}}
+{\footnotesize\ttfamily \label{_a_p___baro___m_s5611_8cpp_ab48290ef8388855c7dcd32536d307842} 
+const uint8\+\_\+t CMD\+\_\+\+MS56\+XX\+\_\+\+PROM = 0x\+A0\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{_a_p___baro___m_s5611_8cpp_afdcfa11ca73dcfc94060c6a5e2cacb85}\index{AP\_Baro\_MS5611.cpp@{AP\_Baro\_MS5611.cpp}!CMD\_MS56XX\_READ\_ADC@{CMD\_MS56XX\_READ\_ADC}}
+\index{CMD\_MS56XX\_READ\_ADC@{CMD\_MS56XX\_READ\_ADC}!AP\_Baro\_MS5611.cpp@{AP\_Baro\_MS5611.cpp}}
+\doxysubsubsection{\texorpdfstring{CMD\_MS56XX\_READ\_ADC}{CMD\_MS56XX\_READ\_ADC}}
+{\footnotesize\ttfamily \label{_a_p___baro___m_s5611_8cpp_afdcfa11ca73dcfc94060c6a5e2cacb85} 
+const uint8\+\_\+t CMD\+\_\+\+MS56\+XX\+\_\+\+READ\+\_\+\+ADC = 0x00\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{_a_p___baro___m_s5611_8cpp_aca9f74992fb7872e19aca2565fe3aa00}\index{AP\_Baro\_MS5611.cpp@{AP\_Baro\_MS5611.cpp}!CMD\_MS56XX\_RESET@{CMD\_MS56XX\_RESET}}
+\index{CMD\_MS56XX\_RESET@{CMD\_MS56XX\_RESET}!AP\_Baro\_MS5611.cpp@{AP\_Baro\_MS5611.cpp}}
+\doxysubsubsection{\texorpdfstring{CMD\_MS56XX\_RESET}{CMD\_MS56XX\_RESET}}
+{\footnotesize\ttfamily \label{_a_p___baro___m_s5611_8cpp_aca9f74992fb7872e19aca2565fe3aa00} 
+const uint8\+\_\+t CMD\+\_\+\+MS56\+XX\+\_\+\+RESET = 0x1E\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{_a_p___baro___m_s5611_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785}\index{AP\_Baro\_MS5611.cpp@{AP\_Baro\_MS5611.cpp}!hal@{hal}}
+\index{hal@{hal}!AP\_Baro\_MS5611.cpp@{AP\_Baro\_MS5611.cpp}}
+\doxysubsubsection{\texorpdfstring{hal}{hal}}
+{\footnotesize\ttfamily \label{_a_p___baro___m_s5611_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785} 
+const AP\+\_\+\+HAL\+::\+HAL\& hal\hspace{0.3cm}{\ttfamily [extern]}}
+

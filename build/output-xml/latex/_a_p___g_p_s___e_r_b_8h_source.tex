@@ -1,0 +1,163 @@
+\doxysection{AP\+\_\+\+GPS\+\_\+\+ERB.\+h}
+\hypertarget{_a_p___g_p_s___e_r_b_8h_source}{}\label{_a_p___g_p_s___e_r_b_8h_source}\index{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_GPS/AP\_GPS\_ERB.h@{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_GPS/AP\_GPS\_ERB.h}}
+\mbox{\hyperlink{_a_p___g_p_s___e_r_b_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ \ \ This\ program\ is\ free\ software:\ you\ can\ redistribute\ it\ and/or\ modify}}
+\DoxyCodeLine{00003\ \textcolor{comment}{\ \ \ it\ under\ the\ terms\ of\ the\ GNU\ General\ Public\ License\ as\ published\ by}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ \ \ the\ Free\ Software\ Foundation,\ either\ version\ 3\ of\ the\ License,\ or}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ \ \ (at\ your\ option)\ any\ later\ version.}}
+\DoxyCodeLine{00006\ \textcolor{comment}{}}
+\DoxyCodeLine{00007\ \textcolor{comment}{\ \ \ This\ program\ is\ distributed\ in\ the\ hope\ that\ it\ will\ be\ useful,}}
+\DoxyCodeLine{00008\ \textcolor{comment}{\ \ \ but\ WITHOUT\ ANY\ WARRANTY;\ without\ even\ the\ implied\ warranty\ of}}
+\DoxyCodeLine{00009\ \textcolor{comment}{\ \ \ MERCHANTABILITY\ or\ FITNESS\ FOR\ A\ PARTICULAR\ PURPOSE.\ \ See\ the}}
+\DoxyCodeLine{00010\ \textcolor{comment}{\ \ \ GNU\ General\ Public\ License\ for\ more\ details.}}
+\DoxyCodeLine{00011\ \textcolor{comment}{}}
+\DoxyCodeLine{00012\ \textcolor{comment}{\ \ \ You\ should\ have\ received\ a\ copy\ of\ the\ GNU\ General\ Public\ License}}
+\DoxyCodeLine{00013\ \textcolor{comment}{\ \ \ along\ with\ this\ program.\ \ If\ not,\ see\ <http://www.gnu.org/licenses/>.}}
+\DoxyCodeLine{00014\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \textcolor{comment}{//}}
+\DoxyCodeLine{00017\ \textcolor{comment}{//\ \ Emlid\ Reach\ Binary\ (ERB)\ GPS\ driver\ for\ ArduPilot.}}
+\DoxyCodeLine{00018\ \textcolor{comment}{//\ \ ERB\ protocol:\ http://files.emlid.com/ERB.pdf}}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00022\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_a_p___g_p_s_8h}{AP\_GPS.h}}"{}}}
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_g_p_s___backend_8h}{GPS\_Backend.h}}"{}}}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ \textcolor{preprocessor}{\#if\ AP\_GPS\_ERB\_ENABLED}}
+\DoxyCodeLine{00026\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_a_p___g_p_s___e_r_b}{AP\_GPS\_ERB}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{class_a_p___g_p_s___e_r_b_a1f6b8c2739d6ff735c9e9610473cc726}{AP\_GPS\_Backend}}}
+\DoxyCodeLine{00027\ \{}
+\DoxyCodeLine{00028\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keyword}{using\ }\mbox{\hyperlink{class_a_p___g_p_s___backend_a1f6b8c2739d6ff735c9e9610473cc726}{AP\_GPS\_Backend::AP\_GPS\_Backend}};}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ \ \ \ \ \textcolor{comment}{//\ Methods}}
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___g_p_s___e_r_b_acb1854e2e1a5e42ad36e2c9a29df2e2d}{read}}()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ \ \ \ \ \mbox{\hyperlink{class_a_p___g_p_s_a7409121ce557236dce2fd541309af5fc}{AP\_GPS::GPS\_Status}}\ \mbox{\hyperlink{class_a_p___g_p_s___e_r_b_a69dd78acc0b38e238c7a314ff8400c4a}{highest\_supported\_status}}(\textcolor{keywordtype}{void})\textcolor{keyword}{\ override\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_p___g_p_s_a7409121ce557236dce2fd541309af5fcad9d2de41647dead30787d7b4f0c81539}{AP\_GPS::GPS\_OK\_FIX\_3D\_RTK\_FIXED}};\ \}}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \textcolor{preprocessor}{\#if\ HAL\_GCS\_ENABLED}}
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___g_p_s___e_r_b_a9e782c06cb39d4edd0a9aa6f7e7ab310}{supports\_mavlink\_gps\_rtk\_message}}()\textcolor{keyword}{\ const\ override\ }\{\ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};\ \}}
+\DoxyCodeLine{00039\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___g_p_s___e_r_b_a4ddd7b585ea06578c407d19d6d3964c5}{\_detect}}(\textcolor{keyword}{struct}\ \mbox{\hyperlink{struct_e_r_b__detect__state}{ERB\_detect\_state}}\ \&\mbox{\hyperlink{class_a_p___g_p_s___backend_a1ce21c1512a3332a4d0c781871b9ea70}{state}},\ uint8\_t\ data);}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00043\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *\mbox{\hyperlink{class_a_p___g_p_s___e_r_b_a3260f582b2c75ff60b0d590343b763e2}{name}}()\textcolor{keyword}{\ const\ override\ }\{\ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}ERB"{}};\ \}}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00045\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00046\ \ \ \ \ \textcolor{keyword}{struct\ }\mbox{\hyperlink{union_a_p___g_p_s___e_r_b_1_1_p_a_c_k_e_d}{PACKED}}\ \mbox{\hyperlink{struct_a_p___g_p_s___e_r_b_1_1erb__header}{erb\_header}}\ \{}
+\DoxyCodeLine{00047\ \ \ \ \ \ \ \ \ uint8\_t\ \mbox{\hyperlink{struct_a_p___g_p_s___e_r_b_1_1erb__header_abcb4ec9c8d490a93ee906ebba062175d}{preamble1}};}
+\DoxyCodeLine{00048\ \ \ \ \ \ \ \ \ uint8\_t\ \mbox{\hyperlink{struct_a_p___g_p_s___e_r_b_1_1erb__header_af781584b94410debf12057d5fee5c138}{preamble2}};}
+\DoxyCodeLine{00049\ \ \ \ \ \ \ \ \ uint8\_t\ \mbox{\hyperlink{struct_a_p___g_p_s___e_r_b_1_1erb__header_aaec4a6a73432447ab5622987e8bf4643}{msg\_id}};}
+\DoxyCodeLine{00050\ \ \ \ \ \ \ \ \ uint16\_t\ \mbox{\hyperlink{struct_a_p___g_p_s___e_r_b_1_1erb__header_a1922a931ebe6fccdb8ad7af6f931c02f}{length}};}
+\DoxyCodeLine{00051\ \ \ \ \ \};}
+\DoxyCodeLine{00052\ \ \ \ \ \textcolor{keyword}{struct\ }\mbox{\hyperlink{union_a_p___g_p_s___e_r_b_1_1_p_a_c_k_e_d}{PACKED}}\ \mbox{\hyperlink{struct_a_p___g_p_s___e_r_b_1_1erb__ver}{erb\_ver}}\ \{}
+\DoxyCodeLine{00053\ \ \ \ \ \ \ \ \ uint32\_t\ \mbox{\hyperlink{struct_a_p___g_p_s___e_r_b_1_1erb__ver_a899f82e6b9f667d5e083ee8864f0121d}{time}};\ \ \ \ \ \ }
+\DoxyCodeLine{00054\ \ \ \ \ \ \ \ \ uint8\_t\ \mbox{\hyperlink{struct_a_p___g_p_s___e_r_b_1_1erb__ver_a262027a799f8a6bce146996872278dbe}{ver\_high}};}
+\DoxyCodeLine{00055\ \ \ \ \ \ \ \ \ uint8\_t\ \mbox{\hyperlink{struct_a_p___g_p_s___e_r_b_1_1erb__ver_a93d8ac62449ba87cfe63d5196a436851}{ver\_medium}};}
+\DoxyCodeLine{00056\ \ \ \ \ \ \ \ \ uint8\_t\ \mbox{\hyperlink{struct_a_p___g_p_s___e_r_b_1_1erb__ver_af3553f07e0e25132754a7fc296b66695}{ver\_low}};}
+\DoxyCodeLine{00057\ \ \ \ \ \};}
+\DoxyCodeLine{00058\ \ \ \ \ \textcolor{keyword}{struct\ }\mbox{\hyperlink{union_a_p___g_p_s___e_r_b_1_1_p_a_c_k_e_d}{PACKED}}\ \mbox{\hyperlink{struct_a_p___g_p_s___e_r_b_1_1erb__pos}{erb\_pos}}\ \{}
+\DoxyCodeLine{00059\ \ \ \ \ \ \ \ \ uint32\_t\ \mbox{\hyperlink{struct_a_p___g_p_s___e_r_b_1_1erb__pos_afe3ddbc889e0a6d2fe333dce04073dd9}{time}};\ \ \ \ \ \ }
+\DoxyCodeLine{00060\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{struct_a_p___g_p_s___e_r_b_1_1erb__pos_a4006e401295dfa065d14807a1e6c29d6}{longitude}};}
+\DoxyCodeLine{00061\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{struct_a_p___g_p_s___e_r_b_1_1erb__pos_ab8729bc58ffc6b3e7840777f5869f762}{latitude}};}
+\DoxyCodeLine{00062\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{struct_a_p___g_p_s___e_r_b_1_1erb__pos_a2315b9aca7d5d7a85dae87cfb57ef62d}{altitude\_ellipsoid}};\ \ \ \ }
+\DoxyCodeLine{00063\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{struct_a_p___g_p_s___e_r_b_1_1erb__pos_abe587f489c32129e9f1e28bb27a3a790}{altitude\_msl}};\ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00064\ \ \ \ \ \ \ \ \ uint32\_t\ \mbox{\hyperlink{struct_a_p___g_p_s___e_r_b_1_1erb__pos_a4afe95b323bcb534331aa98e09084f2f}{horizontal\_accuracy}};\ }
+\DoxyCodeLine{00065\ \ \ \ \ \ \ \ \ uint32\_t\ \mbox{\hyperlink{struct_a_p___g_p_s___e_r_b_1_1erb__pos_aee2acae9f926369194c6a512c6f6b52c}{vertical\_accuracy}};\ \ \ }
+\DoxyCodeLine{00066\ \ \ \ \ \};}
+\DoxyCodeLine{00067\ \ \ \ \ \textcolor{keyword}{struct\ }\mbox{\hyperlink{union_a_p___g_p_s___e_r_b_1_1_p_a_c_k_e_d}{PACKED}}\ \mbox{\hyperlink{struct_a_p___g_p_s___e_r_b_1_1erb__stat}{erb\_stat}}\ \{}
+\DoxyCodeLine{00068\ \ \ \ \ \ \ \ \ uint32\_t\ \mbox{\hyperlink{struct_a_p___g_p_s___e_r_b_1_1erb__stat_a8f67be73403ffc635ecb40b1dfb1a51c}{time}};\ \ \ \ \ \ }
+\DoxyCodeLine{00069\ \ \ \ \ \ \ \ \ uint16\_t\ \mbox{\hyperlink{struct_a_p___g_p_s___e_r_b_1_1erb__stat_a6251c7a543855361e4bd71b76dad2869}{week}};}
+\DoxyCodeLine{00070\ \ \ \ \ \ \ \ \ uint8\_t\ \mbox{\hyperlink{struct_a_p___g_p_s___e_r_b_1_1erb__stat_a92293a99be858a5b20e528a7e50e940f}{fix\_type}};\ \ \ }
+\DoxyCodeLine{00071\ \ \ \ \ \ \ \ \ uint8\_t\ \mbox{\hyperlink{struct_a_p___g_p_s___e_r_b_1_1erb__stat_a2d0ceff640b7764fbda531ba4fbf0eaa}{fix\_status}};}
+\DoxyCodeLine{00072\ \ \ \ \ \ \ \ \ uint8\_t\ \mbox{\hyperlink{struct_a_p___g_p_s___e_r_b_1_1erb__stat_a55096288954750fb8c9ecd9b8889a575}{satellites}};}
+\DoxyCodeLine{00073\ \ \ \ \ \};}
+\DoxyCodeLine{00074\ \ \ \ \ \textcolor{keyword}{struct\ }\mbox{\hyperlink{union_a_p___g_p_s___e_r_b_1_1_p_a_c_k_e_d}{PACKED}}\ \mbox{\hyperlink{struct_a_p___g_p_s___e_r_b_1_1erb__dops}{erb\_dops}}\ \{}
+\DoxyCodeLine{00075\ \ \ \ \ \ \ \ \ uint32\_t\ \mbox{\hyperlink{struct_a_p___g_p_s___e_r_b_1_1erb__dops_a8d5df859d99e4f470ea491a950e45886}{time}};\ \ \ \ \ \ }
+\DoxyCodeLine{00076\ \ \ \ \ \ \ \ \ uint16\_t\ \mbox{\hyperlink{struct_a_p___g_p_s___e_r_b_1_1erb__dops_af3b2c3aaad191a2b01aee2c9983538c5}{gDOP}};\ \ \ \ \ \ }
+\DoxyCodeLine{00077\ \ \ \ \ \ \ \ \ uint16\_t\ \mbox{\hyperlink{struct_a_p___g_p_s___e_r_b_1_1erb__dops_ae00bcfeb86546ce8b5ea4b61290b7644}{pDOP}};\ \ \ \ \ \ }
+\DoxyCodeLine{00078\ \ \ \ \ \ \ \ \ uint16\_t\ \mbox{\hyperlink{struct_a_p___g_p_s___e_r_b_1_1erb__dops_aae5e90eed0099ac3fa93faa755e4a004}{vDOP}};\ \ \ \ \ \ }
+\DoxyCodeLine{00079\ \ \ \ \ \ \ \ \ uint16\_t\ \mbox{\hyperlink{struct_a_p___g_p_s___e_r_b_1_1erb__dops_a0d2d80bdd4a479fd9d71f02614d65196}{hDOP}};\ \ \ \ \ \ }
+\DoxyCodeLine{00080\ \ \ \ \ \};}
+\DoxyCodeLine{00081\ \ \ \ \ \textcolor{keyword}{struct\ }\mbox{\hyperlink{union_a_p___g_p_s___e_r_b_1_1_p_a_c_k_e_d}{PACKED}}\ \mbox{\hyperlink{struct_a_p___g_p_s___e_r_b_1_1erb__vel}{erb\_vel}}\ \{}
+\DoxyCodeLine{00082\ \ \ \ \ \ \ \ \ uint32\_t\ \mbox{\hyperlink{struct_a_p___g_p_s___e_r_b_1_1erb__vel_a3c579f8826137cdb292425b34d50d7c7}{time}};\ \ \ \ \ \ }
+\DoxyCodeLine{00083\ \ \ \ \ \ \ \ \ int32\_t\ \mbox{\hyperlink{struct_a_p___g_p_s___e_r_b_1_1erb__vel_ac18f25cbdd2fbaa230caa8c94d236395}{vel\_north}};\ \ }
+\DoxyCodeLine{00084\ \ \ \ \ \ \ \ \ int32\_t\ \mbox{\hyperlink{struct_a_p___g_p_s___e_r_b_1_1erb__vel_a9b980aee411fbaecaa1ceb4f7a652a43}{vel\_east}};\ \ \ }
+\DoxyCodeLine{00085\ \ \ \ \ \ \ \ \ int32\_t\ \mbox{\hyperlink{struct_a_p___g_p_s___e_r_b_1_1erb__vel_a057424d57ca877359e55a918fc78b117}{vel\_down}};\ \ \ }
+\DoxyCodeLine{00086\ \ \ \ \ \ \ \ \ uint32\_t\ \mbox{\hyperlink{struct_a_p___g_p_s___e_r_b_1_1erb__vel_aacd6ea2b990589951149c6f9b4814442}{speed\_2d}};\ \ }
+\DoxyCodeLine{00087\ \ \ \ \ \ \ \ \ int32\_t\ \mbox{\hyperlink{struct_a_p___g_p_s___e_r_b_1_1erb__vel_a8b05494023f28f040495e1a7fe94fb1e}{heading\_2d}};\ }
+\DoxyCodeLine{00088\ \ \ \ \ \ \ \ \ uint32\_t\ \mbox{\hyperlink{struct_a_p___g_p_s___e_r_b_1_1erb__vel_a5ab744a2ebadadafc8bf39eab6555120}{speed\_accuracy}};\ }
+\DoxyCodeLine{00089\ \ \ \ \ \};}
+\DoxyCodeLine{00090\ \ \ \ \ \textcolor{keyword}{struct\ }\mbox{\hyperlink{union_a_p___g_p_s___e_r_b_1_1_p_a_c_k_e_d}{PACKED}}\ \mbox{\hyperlink{struct_a_p___g_p_s___e_r_b_1_1erb__rtk}{erb\_rtk}}\ \{}
+\DoxyCodeLine{00091\ \ \ \ \ \ \ \ \ uint8\_t\ \mbox{\hyperlink{struct_a_p___g_p_s___e_r_b_1_1erb__rtk_a42afc7f70986865df7b60ff8d596c476}{base\_num\_sats}};\ \ \ \ \ \ \ }
+\DoxyCodeLine{00092\ \ \ \ \ \ \ \ \ uint16\_t\ \mbox{\hyperlink{struct_a_p___g_p_s___e_r_b_1_1erb__rtk_aa31328544ec92378a65366a6879fdc21}{age\_cs}};\ \ \ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00093\ \ \ \ \ \ \ \ \ int32\_t\ \mbox{\hyperlink{struct_a_p___g_p_s___e_r_b_1_1erb__rtk_a4af6909e34b0ef47dfd6445da3e5f0be}{baseline\_N\_mm}};\ \ \ \ \ \ \ }
+\DoxyCodeLine{00094\ \ \ \ \ \ \ \ \ int32\_t\ \mbox{\hyperlink{struct_a_p___g_p_s___e_r_b_1_1erb__rtk_a12046525f882977fa7849b176355ceec}{baseline\_E\_mm}};\ \ \ \ \ \ \ }
+\DoxyCodeLine{00095\ \ \ \ \ \ \ \ \ int32\_t\ \mbox{\hyperlink{struct_a_p___g_p_s___e_r_b_1_1erb__rtk_a0636c6df18c1a2ac61afb6b5a315a35c}{baseline\_D\_mm}};\ \ \ \ \ \ \ }
+\DoxyCodeLine{00096\ \ \ \ \ \ \ \ \ uint16\_t\ \mbox{\hyperlink{struct_a_p___g_p_s___e_r_b_1_1erb__rtk_a4840e7f01dd8b1bb187ff0e4b9f007f4}{ar\_ratio}};\ \ \ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00097\ \ \ \ \ \ \ \ \ uint16\_t\ \mbox{\hyperlink{struct_a_p___g_p_s___e_r_b_1_1erb__rtk_a919a4b24449f69176fb57839de3904a3}{base\_week\_number}};\ \ \ }
+\DoxyCodeLine{00098\ \ \ \ \ \ \ \ \ uint32\_t\ \mbox{\hyperlink{struct_a_p___g_p_s___e_r_b_1_1erb__rtk_a796f20aed46f074b920f85db71f0021c}{base\_time\_week\_ms}};\ \ }
+\DoxyCodeLine{00099\ \ \ \ \ \};}
+\DoxyCodeLine{00100\ }
+\DoxyCodeLine{00101\ \ \ \ \ \textcolor{comment}{//\ Receive\ buffer}}
+\DoxyCodeLine{00102\ \ \ \ \ \textcolor{keyword}{union\ }\mbox{\hyperlink{union_a_p___g_p_s___e_r_b_1_1_p_a_c_k_e_d}{PACKED}}\ \{}
+\DoxyCodeLine{00103\ \ \ \ \ \ \ \ \ DEFINE\_BYTE\_ARRAY\_METHODS}
+\DoxyCodeLine{00104\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_a_p___g_p_s___e_r_b_1_1erb__ver}{erb\_ver}}\ \mbox{\hyperlink{union_a_p___g_p_s___e_r_b_1_1_p_a_c_k_e_d_a3dd7abc9660d3b11bbf008600931d4b1}{ver}};}
+\DoxyCodeLine{00105\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_a_p___g_p_s___e_r_b_1_1erb__pos}{erb\_pos}}\ \mbox{\hyperlink{union_a_p___g_p_s___e_r_b_1_1_p_a_c_k_e_d_a7b398588f89d2206edc2f94ff2aced0b}{pos}};}
+\DoxyCodeLine{00106\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_a_p___g_p_s___e_r_b_1_1erb__stat}{erb\_stat}}\ \mbox{\hyperlink{union_a_p___g_p_s___e_r_b_1_1_p_a_c_k_e_d_a5fd7b29c9a307897413c9ca865de341d}{stat}};}
+\DoxyCodeLine{00107\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_a_p___g_p_s___e_r_b_1_1erb__dops}{erb\_dops}}\ \mbox{\hyperlink{union_a_p___g_p_s___e_r_b_1_1_p_a_c_k_e_d_ab75e79d365d681b9b7287e5c5d709709}{dops}};}
+\DoxyCodeLine{00108\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_a_p___g_p_s___e_r_b_1_1erb__vel}{erb\_vel}}\ \mbox{\hyperlink{union_a_p___g_p_s___e_r_b_1_1_p_a_c_k_e_d_af24ac5d62ea5a8915b2df52cb17ced96}{vel}};}
+\DoxyCodeLine{00109\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_a_p___g_p_s___e_r_b_1_1erb__rtk}{erb\_rtk}}\ \mbox{\hyperlink{union_a_p___g_p_s___e_r_b_1_1_p_a_c_k_e_d_a33922fb364cdac3e3bb4ab10056279ed}{rtk}};}
+\DoxyCodeLine{00110\ \ \ \ \ \}\ \mbox{\hyperlink{class_a_p___g_p_s___e_r_b_ac953c9557ee0488b5806c3bab2100f88}{\_buffer}};}
+\DoxyCodeLine{00111\ }
+\DoxyCodeLine{00112\ \ \ \ \ \textcolor{keyword}{enum}\ \mbox{\hyperlink{class_a_p___g_p_s___e_r_b_a786979553f260f45ffdd4183d4544697}{erb\_protocol\_bytes}}\ \{}
+\DoxyCodeLine{00113\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___g_p_s___e_r_b_a786979553f260f45ffdd4183d4544697a91ba0eb6bafc988b134bfd23dfe7022d}{PREAMBLE1}}\ =\ 0x45,}
+\DoxyCodeLine{00114\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___g_p_s___e_r_b_a786979553f260f45ffdd4183d4544697a0d7948e215532fa2f5d55f56ce29935d}{PREAMBLE2}}\ =\ 0x52,}
+\DoxyCodeLine{00115\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___g_p_s___e_r_b_a786979553f260f45ffdd4183d4544697afeda9e62922008f60f9e2986e01f4fa6}{MSG\_VER}}\ =\ 0x01,}
+\DoxyCodeLine{00116\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___g_p_s___e_r_b_a786979553f260f45ffdd4183d4544697a0ace3cc57ff762a96e7b1e44ca31b621}{MSG\_POS}}\ =\ 0x02,}
+\DoxyCodeLine{00117\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___g_p_s___e_r_b_a786979553f260f45ffdd4183d4544697a9fecaf0006cac6bf7e9843b847bee802}{MSG\_STAT}}\ =\ 0x03,}
+\DoxyCodeLine{00118\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___g_p_s___e_r_b_a786979553f260f45ffdd4183d4544697a0fc4c6a9687732b69583a30268d83fa8}{MSG\_DOPS}}\ =\ 0x04,}
+\DoxyCodeLine{00119\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___g_p_s___e_r_b_a786979553f260f45ffdd4183d4544697a66aa888a8eca7cc931da9687c4dfb7f1}{MSG\_VEL}}\ =\ 0x05,}
+\DoxyCodeLine{00120\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___g_p_s___e_r_b_a786979553f260f45ffdd4183d4544697af8099bfc8c9e40f329e69f5a47c4be25}{MSG\_RTK}}\ =\ 0x07,}
+\DoxyCodeLine{00121\ \ \ \ \ \};}
+\DoxyCodeLine{00122\ }
+\DoxyCodeLine{00123\ \ \ \ \ \textcolor{keyword}{enum}\ \mbox{\hyperlink{class_a_p___g_p_s___e_r_b_a6cde06de3285332cd76539bfd5c3ae6a}{erb\_fix\_type}}\ \{}
+\DoxyCodeLine{00124\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___g_p_s___e_r_b_a6cde06de3285332cd76539bfd5c3ae6aa1bc628788eb106e40f7b8f1c03b44ee7}{FIX\_NONE}}\ =\ 0x00,}
+\DoxyCodeLine{00125\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___g_p_s___e_r_b_a6cde06de3285332cd76539bfd5c3ae6aaadf3c77b174f74a1ac912d5617b4316b}{FIX\_SINGLE}}\ =\ 0x01,}
+\DoxyCodeLine{00126\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___g_p_s___e_r_b_a6cde06de3285332cd76539bfd5c3ae6aa9d9d3373e5d65ba6ac6112746544771b}{FIX\_FLOAT}}\ =\ 0x02,}
+\DoxyCodeLine{00127\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___g_p_s___e_r_b_a6cde06de3285332cd76539bfd5c3ae6aa1f028d01c4bcf7feb0e9e3712d1b27a1}{FIX\_FIX}}\ =\ 0x03,}
+\DoxyCodeLine{00128\ \ \ \ \ \};}
+\DoxyCodeLine{00129\ }
+\DoxyCodeLine{00130\ \ \ \ \ \textcolor{comment}{//\ Packet\ checksum\ accumulators}}
+\DoxyCodeLine{00131\ \ \ \ \ uint8\_t\ \mbox{\hyperlink{class_a_p___g_p_s___e_r_b_a6c1f6bcabe0ae8cef71068305b44f03c}{\_ck\_a}};}
+\DoxyCodeLine{00132\ \ \ \ \ uint8\_t\ \mbox{\hyperlink{class_a_p___g_p_s___e_r_b_a53ac32ba88d7b501dedbafc3fa5c6c91}{\_ck\_b}};}
+\DoxyCodeLine{00133\ }
+\DoxyCodeLine{00134\ \ \ \ \ \textcolor{comment}{//\ State\ machine\ state}}
+\DoxyCodeLine{00135\ \ \ \ \ uint8\_t\ \mbox{\hyperlink{class_a_p___g_p_s___e_r_b_a4b09c1184642cf33785cfb9562354f41}{\_step}};}
+\DoxyCodeLine{00136\ \ \ \ \ uint8\_t\ \mbox{\hyperlink{class_a_p___g_p_s___e_r_b_abd977bb63cef08ccb2ac30a3bf7ded10}{\_msg\_id}};}
+\DoxyCodeLine{00137\ \ \ \ \ uint16\_t\ \mbox{\hyperlink{class_a_p___g_p_s___e_r_b_a429053895cecba8474b9be683fb0c8f9}{\_payload\_length}};}
+\DoxyCodeLine{00138\ \ \ \ \ uint16\_t\ \mbox{\hyperlink{class_a_p___g_p_s___e_r_b_a55daf19b66d39a664e057d001a4faf80}{\_payload\_counter}};}
+\DoxyCodeLine{00139\ }
+\DoxyCodeLine{00140\ \ \ \ \ \textcolor{comment}{//\ 8\ bit\ count\ of\ fix\ messages\ processed,\ used\ for\ periodic\ processing}}
+\DoxyCodeLine{00141\ \ \ \ \ uint8\_t\ \mbox{\hyperlink{class_a_p___g_p_s___e_r_b_a7f746f6071badda1af41a6cad4795693}{\_fix\_count}};}
+\DoxyCodeLine{00142\ }
+\DoxyCodeLine{00143\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{class_a_p___g_p_s___e_r_b_ab8aa1dc9ed5eaeff4228b32d4e5bbe74}{\_last\_pos\_time}};}
+\DoxyCodeLine{00144\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{class_a_p___g_p_s___e_r_b_acf0411f2690f40afc5d5f686ac0221cc}{\_last\_vel\_time}};}
+\DoxyCodeLine{00145\ }
+\DoxyCodeLine{00146\ \ \ \ \ \textcolor{comment}{//\ do\ we\ have\ new\ position\ information?}}
+\DoxyCodeLine{00147\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___g_p_s___e_r_b_a29f80826482be5ba51254f47027e9dbb}{\_new\_position}}:1;}
+\DoxyCodeLine{00148\ \ \ \ \ \textcolor{comment}{//\ do\ we\ have\ new\ speed\ information?}}
+\DoxyCodeLine{00149\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___g_p_s___e_r_b_aa739a9c7bb49eaff23b690289f036532}{\_new\_speed}}:1;}
+\DoxyCodeLine{00150\ }
+\DoxyCodeLine{00151\ \ \ \ \ \textcolor{comment}{//\ Buffer\ parse\ \&\ GPS\ state\ update}}
+\DoxyCodeLine{00152\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___g_p_s___e_r_b_a5f2422b7fa7cfd94f6dfe7825b25a14a}{\_parse\_gps}}();}
+\DoxyCodeLine{00153\ }
+\DoxyCodeLine{00154\ \ \ \ \ \textcolor{comment}{//\ used\ to\ update\ fix\ between\ status\ and\ position\ packets}}
+\DoxyCodeLine{00155\ \ \ \ \ \mbox{\hyperlink{class_a_p___g_p_s_a7409121ce557236dce2fd541309af5fc}{AP\_GPS::GPS\_Status}}\ \mbox{\hyperlink{class_a_p___g_p_s___e_r_b_a3aecab167fcabc8200fc996f5b663ed6}{next\_fix}}\ =\ \mbox{\hyperlink{class_a_p___g_p_s_a7409121ce557236dce2fd541309af5fca4166c675325c7b3e3e83c7c3ec1fbafb}{AP\_GPS::NO\_FIX}};}
+\DoxyCodeLine{00156\ \};}
+\DoxyCodeLine{00157\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

@@ -1,0 +1,89 @@
+\doxysection{GCS\+\_\+\+MAVLink.\+h}
+\hypertarget{_g_c_s___m_a_v_link_8h_source}{}\label{_g_c_s___m_a_v_link_8h_source}\index{/Users/ywm/Desktop/Flight/ardupilot/libraries/GCS\_MAVLink/GCS\_MAVLink.h@{/Users/ywm/Desktop/Flight/ardupilot/libraries/GCS\_MAVLink/GCS\_MAVLink.h}}
+\mbox{\hyperlink{_g_c_s___m_a_v_link_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <AP\_HAL/AP\_HAL\_Boards.h>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <AP\_Networking/AP\_Networking\_Config.h>}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{comment}{//\ we\ have\ separate\ helpers\ disabled\ to\ make\ it\ possible}}
+\DoxyCodeLine{00009\ \textcolor{comment}{//\ to\ select\ MAVLink\ 1.0\ in\ the\ arduino\ GUI\ build}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#define\ MAVLINK\_SEPARATE\_HELPERS}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#define\ MAVLINK\_NO\_CONVERSION\_HELPERS}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#define\ MAVLINK\_SEND\_UART\_BYTES(chan,\ buf,\ len)\ comm\_send\_buffer(chan,\ buf,\ len)}}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#define\ MAVLINK\_START\_UART\_SEND(chan,\ size)\ comm\_send\_lock(chan,\ size)}}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#define\ MAVLINK\_END\_UART\_SEND(chan,\ size)\ comm\_send\_unlock(chan)}}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#ifndef\ MAVLINK\_COMM\_NUM\_BUFFERS}}
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#if\ CONFIG\_HAL\_BOARD\ ==\ HAL\_BOARD\_SITL}}
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#define\ MAVLINK\_COMM\_NUM\_BUFFERS\ 16}}
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#elif\ HAL\_PROGRAM\_SIZE\_LIMIT\_KB\ >\ 1024}}
+\DoxyCodeLine{00022\ \textcolor{comment}{//\ allow\ 8\ telemetry\ ports,\ allowing\ for\ extra\ networking\ or\ CAN\ ports}}
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#define\ MAVLINK\_COMM\_NUM\_BUFFERS\ 8}}
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00025\ \textcolor{comment}{//\ allow\ five\ telemetry\ ports}}
+\DoxyCodeLine{00026\ \textcolor{preprocessor}{\#define\ MAVLINK\_COMM\_NUM\_BUFFERS\ 5}}
+\DoxyCodeLine{00027\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00028\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ MAVLINK\_COMM\_NUM\_BUFFERS}}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \textcolor{keyword}{typedef}\ uint32\_t\ \mbox{\hyperlink{_g_c_s___m_a_v_link_8h_a38bef524f2cf1be6ba5eeb5a738ee5d9}{mavlink\_channel\_mask\_t}};}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ \textcolor{preprocessor}{\#define\ MAVLINK\_GET\_CHANNEL\_BUFFER\ 1}}
+\DoxyCodeLine{00033\ \textcolor{preprocessor}{\#define\ MAVLINK\_GET\_CHANNEL\_STATUS\ 1}}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00036\ \textcolor{comment}{\ \ The\ MAVLink\ protocol\ code\ generator\ does\ its\ own\ alignment,\ so}}
+\DoxyCodeLine{00037\ \textcolor{comment}{\ \ alignment\ cast\ warnings\ can\ be\ ignored}}
+\DoxyCodeLine{00038\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00039\ \textcolor{preprocessor}{\#pragma\ GCC\ diagnostic\ push}}
+\DoxyCodeLine{00040\ \textcolor{preprocessor}{\#pragma\ GCC\ diagnostic\ ignored\ "{}-\/Wcast-\/align"{}}}
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00042\ \textcolor{preprocessor}{\#if\ defined(\_\_GNUC\_\_)\ \&\&\ \_\_GNUC\_\_\ >=\ 9}}
+\DoxyCodeLine{00043\ \textcolor{preprocessor}{\#pragma\ GCC\ diagnostic\ ignored\ "{}-\/Waddress-\/of-\/packed-\/member"{}}}
+\DoxyCodeLine{00044\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00046\ \textcolor{preprocessor}{\#include\ "{}include/mavlink/v2.0/all/version.h"{}}}
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00048\ \textcolor{preprocessor}{\#define\ MAVLINK\_MAX\_PAYLOAD\_LEN\ 255}}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00050\ \textcolor{preprocessor}{\#include\ "{}include/mavlink/v2.0/mavlink\_types.h"{}}}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00053\ \textcolor{keyword}{extern}\ AP\_HAL::UARTDriver\ \ \ *\mbox{\hyperlink{_g_c_s___m_a_v_link_8cpp_a720a8c1ac96dc598d2715e7f567c9376}{mavlink\_comm\_port}}[\mbox{\hyperlink{_g_c_s___m_a_v_link_8h_aff625e94451bf446bdd56f5d0e081077}{MAVLINK\_COMM\_NUM\_BUFFERS}}];}
+\DoxyCodeLine{00054\ \textcolor{keyword}{extern}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{_g_c_s___m_a_v_link_8cpp_a0757a9df823da0368303c5e9ea47969d}{gcs\_alternative\_active}}[\mbox{\hyperlink{_g_c_s___m_a_v_link_8h_aff625e94451bf446bdd56f5d0e081077}{MAVLINK\_COMM\_NUM\_BUFFERS}}];}
+\DoxyCodeLine{00055\ }
+\DoxyCodeLine{00057\ \textcolor{keyword}{extern}\ mavlink\_system\_t\ \mbox{\hyperlink{routing_8cpp_a5123629902b8b0dcf1d5cb7336558801}{mavlink\_system}};}
+\DoxyCodeLine{00058\ }
+\DoxyCodeLine{00062\ \textcolor{keyword}{static}\ \textcolor{keyword}{inline}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{_g_c_s___m_a_v_link_8h_a17ee8d1ce05b7d160ccc6a78b92b774f}{valid\_channel}}(mavlink\_channel\_t\ chan)}
+\DoxyCodeLine{00063\ \{}
+\DoxyCodeLine{00064\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{static\_cast<}\textcolor{keywordtype}{int}\textcolor{keyword}{>}(chan)\ <\ \mbox{\hyperlink{_g_c_s___m_a_v_link_8h_aff625e94451bf446bdd56f5d0e081077}{MAVLINK\_COMM\_NUM\_BUFFERS}};}
+\DoxyCodeLine{00065\ \}}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00067\ mavlink\_message\_t*\ \mbox{\hyperlink{_g_c_s___m_a_v_link_8h_aabf8c32bb79687894bf3a47dbc70df4e}{mavlink\_get\_channel\_buffer}}(uint8\_t\ chan);}
+\DoxyCodeLine{00068\ mavlink\_status\_t*\ \mbox{\hyperlink{_g_c_s___m_a_v_link_8h_ada3ae8cdc964d419709c1a75a3ea941c}{mavlink\_get\_channel\_status}}(uint8\_t\ chan);}
+\DoxyCodeLine{00069\ }
+\DoxyCodeLine{00070\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{_g_c_s___m_a_v_link_8h_a0d47977e011c7c40f906819990b1584d}{comm\_send\_buffer}}(mavlink\_channel\_t\ chan,\ \textcolor{keyword}{const}\ uint8\_t\ *buf,\ uint8\_t\ len);}
+\DoxyCodeLine{00071\ }
+\DoxyCodeLine{00076\ uint16\_t\ \mbox{\hyperlink{_g_c_s___m_a_v_link_8h_a2a0fd455fd37f642e9eb67373a14b7d9}{comm\_get\_txspace}}(mavlink\_channel\_t\ chan);}
+\DoxyCodeLine{00077\ }
+\DoxyCodeLine{00078\ \textcolor{preprocessor}{\#define\ MAVLINK\_USE\_CONVENIENCE\_FUNCTIONS}}
+\DoxyCodeLine{00079\ }
+\DoxyCodeLine{00080\ \textcolor{preprocessor}{\#pragma\ GCC\ diagnostic\ push}}
+\DoxyCodeLine{00081\ \textcolor{comment}{//\ mavlink\ relies\ on\ strncpy()\ supporting\ deliberate\ truncation}}
+\DoxyCodeLine{00082\ \textcolor{preprocessor}{\#if\ !defined(\_\_clang\_\_)\ \ }\textcolor{comment}{//\ avoid\ -\/Wunknown-\/warning-\/option}}
+\DoxyCodeLine{00083\ \textcolor{preprocessor}{\#pragma\ GCC\ diagnostic\ ignored\ "{}-\/Wstringop-\/truncation"{}}}
+\DoxyCodeLine{00084\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ clang}}
+\DoxyCodeLine{00085\ \textcolor{preprocessor}{\#include\ "{}include/mavlink/v2.0/all/mavlink.h"{}}}
+\DoxyCodeLine{00086\ \textcolor{preprocessor}{\#pragma\ GCC\ diagnostic\ pop}}
+\DoxyCodeLine{00087\ }
+\DoxyCodeLine{00088\ \textcolor{comment}{//\ lock\ and\ unlock\ a\ channel,\ for\ multi-\/threaded\ mavlink\ send}}
+\DoxyCodeLine{00089\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{_g_c_s___m_a_v_link_8h_aeea736eaa595fb47e35a06bb4baf109b}{comm\_send\_lock}}(mavlink\_channel\_t\ chan,\ uint16\_t\ size);}
+\DoxyCodeLine{00090\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{_g_c_s___m_a_v_link_8h_a2c39595b434d5ddb96d401ff870633eb}{comm\_send\_unlock}}(mavlink\_channel\_t\ chan);}
+\DoxyCodeLine{00091\ HAL\_Semaphore\ \&\mbox{\hyperlink{_g_c_s___m_a_v_link_8h_a20ccd3eaad1ff1f74517302f2854ee73}{comm\_chan\_lock}}(mavlink\_channel\_t\ chan);}
+\DoxyCodeLine{00092\ }
+\DoxyCodeLine{00093\ \textcolor{preprocessor}{\#pragma\ GCC\ diagnostic\ pop}}
+
+\end{DoxyCode}

@@ -1,0 +1,244 @@
+\doxysection{/\+Users/ywm/\+Desktop/\+Flight/ardupilot/libraries/\+GCS\+\_\+\+MAVLink/\+GCS\+\_\+\+MAVLink\+\_\+\+Parameters.cpp File Reference}
+\hypertarget{_g_c_s___m_a_v_link___parameters_8cpp}{}\label{_g_c_s___m_a_v_link___parameters_8cpp}\index{/Users/ywm/Desktop/Flight/ardupilot/libraries/GCS\_MAVLink/GCS\_MAVLink\_Parameters.cpp@{/Users/ywm/Desktop/Flight/ardupilot/libraries/GCS\_MAVLink/GCS\_MAVLink\_Parameters.cpp}}
+{\ttfamily \#include "{}GCS\+\_\+config.\+h"{}}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Param/\+AP\+\_\+\+Param.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Vehicle/\+AP\+\_\+\+Vehicle\+\_\+\+Type.\+h$>$}\newline
+{\ttfamily \#include "{}GCS.\+h"{}}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Airspeed/\+AP\+\_\+\+Airspeed\+\_\+config.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+AIS/\+AP\+\_\+\+AIS\+\_\+config.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Batt\+Monitor/\+AP\+\_\+\+Batt\+Monitor\+\_\+config.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Compass/\+AP\+\_\+\+Compass\+\_\+config.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+GPS/\+AP\+\_\+\+GPS\+\_\+config.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Landing/\+AP\+\_\+\+Landing\+\_\+config.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Mount/\+AP\+\_\+\+Mount\+\_\+config.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Optical\+Flow/\+AP\+\_\+\+Optical\+Flow\+\_\+config.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Range\+Finder/\+AP\+\_\+\+Range\+Finder\+\_\+config.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+RPM/\+AP\+\_\+\+RPM\+\_\+config.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Terrain/\+AP\+\_\+\+Terrain\+\_\+config.\+h$>$}\newline
+{\ttfamily \#include $<$RC\+\_\+\+Channel/\+RC\+\_\+\+Channel\+\_\+config.\+h$>$}\newline
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{_g_c_s___m_a_v_link___parameters_8cpp_a6176d6effa0ebe0dd53a1041eb1feea3}{DRATE}}(x)
+\item 
+\#define \mbox{\hyperlink{_g_c_s___m_a_v_link___parameters_8cpp_a1efb06b6f6401297770b6b6e29417e2e}{MAV\+\_\+\+STREAM\+\_\+\+ENTRY}}(stream\+\_\+name)
+\item 
+\#define \mbox{\hyperlink{_g_c_s___m_a_v_link___parameters_8cpp_a0302aae3b482e58d990116d286be92b5}{MAV\+\_\+\+STREAM\+\_\+\+TERMINATOR}}~\{ (streams)0, nullptr, 0 \}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+static const uint8\+\_\+t \mbox{\hyperlink{_g_c_s___m_a_v_link___parameters_8cpp_ad7d673c2ce472c8e413c194b6ec6790d}{default\+\_\+rates}} \mbox{[}$\,$\mbox{]}
+\item 
+static const \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991}{ap\+\_\+message}} \mbox{\hyperlink{_g_c_s___m_a_v_link___parameters_8cpp_a924dbd2c7afe200d85d417d0a1b7f6ff}{STREAM\+\_\+\+RAW\+\_\+\+SENSORS\+\_\+msgs}} \mbox{[}$\,$\mbox{]}
+\item 
+static const \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991}{ap\+\_\+message}} \mbox{\hyperlink{_g_c_s___m_a_v_link___parameters_8cpp_ad4db3c0e81237aeecfe568245ad4fac4}{STREAM\+\_\+\+EXTENDED\+\_\+\+STATUS\+\_\+msgs}} \mbox{[}$\,$\mbox{]}
+\item 
+static const \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991}{ap\+\_\+message}} \mbox{\hyperlink{_g_c_s___m_a_v_link___parameters_8cpp_a3a422574c20d8940076ee31e7bcf3588}{STREAM\+\_\+\+POSITION\+\_\+msgs}} \mbox{[}$\,$\mbox{]}
+\item 
+static const \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991}{ap\+\_\+message}} \mbox{\hyperlink{_g_c_s___m_a_v_link___parameters_8cpp_aa003cd5a879537368575c22630f80400}{STREAM\+\_\+\+RAW\+\_\+\+CONTROLLER\+\_\+msgs}} \mbox{[}$\,$\mbox{]}
+\item 
+static const \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991}{ap\+\_\+message}} \mbox{\hyperlink{_g_c_s___m_a_v_link___parameters_8cpp_a969db2c9f3dcb94b0c4d0baf13d2be73}{STREAM\+\_\+\+RC\+\_\+\+CHANNELS\+\_\+msgs}} \mbox{[}$\,$\mbox{]}
+\item 
+static const \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991}{ap\+\_\+message}} \mbox{\hyperlink{_g_c_s___m_a_v_link___parameters_8cpp_a131546913f9bca76fa4e5efabbbea584}{STREAM\+\_\+\+EXTRA1\+\_\+msgs}} \mbox{[}$\,$\mbox{]}
+\item 
+static const \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991}{ap\+\_\+message}} \mbox{\hyperlink{_g_c_s___m_a_v_link___parameters_8cpp_a556dfdfd6d856f75d198efddf3ca9b28}{STREAM\+\_\+\+EXTRA2\+\_\+msgs}} \mbox{[}$\,$\mbox{]}
+\item 
+static const \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991}{ap\+\_\+message}} \mbox{\hyperlink{_g_c_s___m_a_v_link___parameters_8cpp_a0ed8c20437cae4fa852a5a0f89127c3b}{STREAM\+\_\+\+EXTRA3\+\_\+msgs}} \mbox{[}$\,$\mbox{]}
+\item 
+static const \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991}{ap\+\_\+message}} \mbox{\hyperlink{_g_c_s___m_a_v_link___parameters_8cpp_ae85d88fcbe39434255bbb47341e15eec}{STREAM\+\_\+\+PARAMS\+\_\+msgs}} \mbox{[}$\,$\mbox{]}
+\item 
+static const \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991}{ap\+\_\+message}} \mbox{\hyperlink{_g_c_s___m_a_v_link___parameters_8cpp_afac1907b9073c913acc82df5777cc98c}{STREAM\+\_\+\+ADSB\+\_\+msgs}} \mbox{[}$\,$\mbox{]}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{_g_c_s___m_a_v_link___parameters_8cpp_a6176d6effa0ebe0dd53a1041eb1feea3}\index{GCS\_MAVLink\_Parameters.cpp@{GCS\_MAVLink\_Parameters.cpp}!DRATE@{DRATE}}
+\index{DRATE@{DRATE}!GCS\_MAVLink\_Parameters.cpp@{GCS\_MAVLink\_Parameters.cpp}}
+\doxysubsubsection{\texorpdfstring{DRATE}{DRATE}}
+{\footnotesize\ttfamily \label{_g_c_s___m_a_v_link___parameters_8cpp_a6176d6effa0ebe0dd53a1041eb1feea3} 
+\#define DRATE(\begin{DoxyParamCaption}\item[{}]{x}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{(float(\mbox{\hyperlink{_g_c_s___m_a_v_link___parameters_8cpp_ad7d673c2ce472c8e413c194b6ec6790d}{default\_rates}}[x]))}
+
+\end{DoxyCode}
+\Hypertarget{_g_c_s___m_a_v_link___parameters_8cpp_a1efb06b6f6401297770b6b6e29417e2e}\index{GCS\_MAVLink\_Parameters.cpp@{GCS\_MAVLink\_Parameters.cpp}!MAV\_STREAM\_ENTRY@{MAV\_STREAM\_ENTRY}}
+\index{MAV\_STREAM\_ENTRY@{MAV\_STREAM\_ENTRY}!GCS\_MAVLink\_Parameters.cpp@{GCS\_MAVLink\_Parameters.cpp}}
+\doxysubsubsection{\texorpdfstring{MAV\_STREAM\_ENTRY}{MAV\_STREAM\_ENTRY}}
+{\footnotesize\ttfamily \label{_g_c_s___m_a_v_link___parameters_8cpp_a1efb06b6f6401297770b6b6e29417e2e} 
+\#define MAV\+\_\+\+STREAM\+\_\+\+ENTRY(\begin{DoxyParamCaption}\item[{}]{stream\+\_\+name}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \ \ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ GCS\_MAVLINK::stream\_name,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ stream\_name\ \#\#\ \_msgs,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ ARRAY\_SIZE(stream\_name\ \#\#\ \_msgs)\ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \}}
+
+\end{DoxyCode}
+\Hypertarget{_g_c_s___m_a_v_link___parameters_8cpp_a0302aae3b482e58d990116d286be92b5}\index{GCS\_MAVLink\_Parameters.cpp@{GCS\_MAVLink\_Parameters.cpp}!MAV\_STREAM\_TERMINATOR@{MAV\_STREAM\_TERMINATOR}}
+\index{MAV\_STREAM\_TERMINATOR@{MAV\_STREAM\_TERMINATOR}!GCS\_MAVLink\_Parameters.cpp@{GCS\_MAVLink\_Parameters.cpp}}
+\doxysubsubsection{\texorpdfstring{MAV\_STREAM\_TERMINATOR}{MAV\_STREAM\_TERMINATOR}}
+{\footnotesize\ttfamily \label{_g_c_s___m_a_v_link___parameters_8cpp_a0302aae3b482e58d990116d286be92b5} 
+\#define MAV\+\_\+\+STREAM\+\_\+\+TERMINATOR~\{ (streams)0, nullptr, 0 \}}
+
+
+
+\doxysubsection{Variable Documentation}
+\Hypertarget{_g_c_s___m_a_v_link___parameters_8cpp_ad7d673c2ce472c8e413c194b6ec6790d}\index{GCS\_MAVLink\_Parameters.cpp@{GCS\_MAVLink\_Parameters.cpp}!default\_rates@{default\_rates}}
+\index{default\_rates@{default\_rates}!GCS\_MAVLink\_Parameters.cpp@{GCS\_MAVLink\_Parameters.cpp}}
+\doxysubsubsection{\texorpdfstring{default\_rates}{default\_rates}}
+{\footnotesize\ttfamily \label{_g_c_s___m_a_v_link___parameters_8cpp_ad7d673c2ce472c8e413c194b6ec6790d} 
+const uint8\+\_\+t default\+\_\+rates\mbox{[}$\,$\mbox{]}\hspace{0.3cm}{\ttfamily [static]}}
+
+{\bfseries Initial value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\{}
+\DoxyCodeLine{\ \ \ \ AP\_MAV\_DEFAULT\_STREAM\_RATE\_RAW\_SENS,}
+\DoxyCodeLine{\ \ \ \ AP\_MAV\_DEFAULT\_STREAM\_RATE\_EXT\_STAT,}
+\DoxyCodeLine{\ \ \ \ AP\_MAV\_DEFAULT\_STREAM\_RATE\_RC\_CHAN,}
+\DoxyCodeLine{\ \ \ \ AP\_MAV\_DEFAULT\_STREAM\_RATE\_RAW\_CTRL,}
+\DoxyCodeLine{\ \ \ \ AP\_MAV\_DEFAULT\_STREAM\_RATE\_POSITION,}
+\DoxyCodeLine{\ \ \ \ AP\_MAV\_DEFAULT\_STREAM\_RATE\_EXTRA1,}
+\DoxyCodeLine{\ \ \ \ AP\_MAV\_DEFAULT\_STREAM\_RATE\_EXTRA2,}
+\DoxyCodeLine{\ \ \ \ AP\_MAV\_DEFAULT\_STREAM\_RATE\_EXTRA3,}
+\DoxyCodeLine{\ \ \ \ AP\_MAV\_DEFAULT\_STREAM\_RATE\_PARAMS,}
+\DoxyCodeLine{\ \ \ \ AP\_MAV\_DEFAULT\_STREAM\_RATE\_ADSB,}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+\Hypertarget{_g_c_s___m_a_v_link___parameters_8cpp_afac1907b9073c913acc82df5777cc98c}\index{GCS\_MAVLink\_Parameters.cpp@{GCS\_MAVLink\_Parameters.cpp}!STREAM\_ADSB\_msgs@{STREAM\_ADSB\_msgs}}
+\index{STREAM\_ADSB\_msgs@{STREAM\_ADSB\_msgs}!GCS\_MAVLink\_Parameters.cpp@{GCS\_MAVLink\_Parameters.cpp}}
+\doxysubsubsection{\texorpdfstring{STREAM\_ADSB\_msgs}{STREAM\_ADSB\_msgs}}
+{\footnotesize\ttfamily \label{_g_c_s___m_a_v_link___parameters_8cpp_afac1907b9073c913acc82df5777cc98c} 
+const \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991}{ap\+\_\+message}} STREAM\+\_\+\+ADSB\+\_\+msgs\mbox{[}$\,$\mbox{]}\hspace{0.3cm}{\ttfamily [static]}}
+
+{\bfseries Initial value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{=\ \{}
+\DoxyCodeLine{\ \ \ \ \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991a9ed648daa77cef3377e0d2591ce92859}{MSG\_ADSB\_VEHICLE}},}
+\DoxyCodeLine{}
+\DoxyCodeLine{}
+\DoxyCodeLine{}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+\Hypertarget{_g_c_s___m_a_v_link___parameters_8cpp_ad4db3c0e81237aeecfe568245ad4fac4}\index{GCS\_MAVLink\_Parameters.cpp@{GCS\_MAVLink\_Parameters.cpp}!STREAM\_EXTENDED\_STATUS\_msgs@{STREAM\_EXTENDED\_STATUS\_msgs}}
+\index{STREAM\_EXTENDED\_STATUS\_msgs@{STREAM\_EXTENDED\_STATUS\_msgs}!GCS\_MAVLink\_Parameters.cpp@{GCS\_MAVLink\_Parameters.cpp}}
+\doxysubsubsection{\texorpdfstring{STREAM\_EXTENDED\_STATUS\_msgs}{STREAM\_EXTENDED\_STATUS\_msgs}}
+{\footnotesize\ttfamily \label{_g_c_s___m_a_v_link___parameters_8cpp_ad4db3c0e81237aeecfe568245ad4fac4} 
+const \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991}{ap\+\_\+message}} STREAM\+\_\+\+EXTENDED\+\_\+\+STATUS\+\_\+msgs\mbox{[}$\,$\mbox{]}\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{_g_c_s___m_a_v_link___parameters_8cpp_a131546913f9bca76fa4e5efabbbea584}\index{GCS\_MAVLink\_Parameters.cpp@{GCS\_MAVLink\_Parameters.cpp}!STREAM\_EXTRA1\_msgs@{STREAM\_EXTRA1\_msgs}}
+\index{STREAM\_EXTRA1\_msgs@{STREAM\_EXTRA1\_msgs}!GCS\_MAVLink\_Parameters.cpp@{GCS\_MAVLink\_Parameters.cpp}}
+\doxysubsubsection{\texorpdfstring{STREAM\_EXTRA1\_msgs}{STREAM\_EXTRA1\_msgs}}
+{\footnotesize\ttfamily \label{_g_c_s___m_a_v_link___parameters_8cpp_a131546913f9bca76fa4e5efabbbea584} 
+const \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991}{ap\+\_\+message}} STREAM\+\_\+\+EXTRA1\+\_\+msgs\mbox{[}$\,$\mbox{]}\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{_g_c_s___m_a_v_link___parameters_8cpp_a556dfdfd6d856f75d198efddf3ca9b28}\index{GCS\_MAVLink\_Parameters.cpp@{GCS\_MAVLink\_Parameters.cpp}!STREAM\_EXTRA2\_msgs@{STREAM\_EXTRA2\_msgs}}
+\index{STREAM\_EXTRA2\_msgs@{STREAM\_EXTRA2\_msgs}!GCS\_MAVLink\_Parameters.cpp@{GCS\_MAVLink\_Parameters.cpp}}
+\doxysubsubsection{\texorpdfstring{STREAM\_EXTRA2\_msgs}{STREAM\_EXTRA2\_msgs}}
+{\footnotesize\ttfamily \label{_g_c_s___m_a_v_link___parameters_8cpp_a556dfdfd6d856f75d198efddf3ca9b28} 
+const \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991}{ap\+\_\+message}} STREAM\+\_\+\+EXTRA2\+\_\+msgs\mbox{[}$\,$\mbox{]}\hspace{0.3cm}{\ttfamily [static]}}
+
+{\bfseries Initial value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{=\ \{}
+\DoxyCodeLine{}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ MSG\_VFR\_HUD}
+\DoxyCodeLine{}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+\Hypertarget{_g_c_s___m_a_v_link___parameters_8cpp_a0ed8c20437cae4fa852a5a0f89127c3b}\index{GCS\_MAVLink\_Parameters.cpp@{GCS\_MAVLink\_Parameters.cpp}!STREAM\_EXTRA3\_msgs@{STREAM\_EXTRA3\_msgs}}
+\index{STREAM\_EXTRA3\_msgs@{STREAM\_EXTRA3\_msgs}!GCS\_MAVLink\_Parameters.cpp@{GCS\_MAVLink\_Parameters.cpp}}
+\doxysubsubsection{\texorpdfstring{STREAM\_EXTRA3\_msgs}{STREAM\_EXTRA3\_msgs}}
+{\footnotesize\ttfamily \label{_g_c_s___m_a_v_link___parameters_8cpp_a0ed8c20437cae4fa852a5a0f89127c3b} 
+const \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991}{ap\+\_\+message}} STREAM\+\_\+\+EXTRA3\+\_\+msgs\mbox{[}$\,$\mbox{]}\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{_g_c_s___m_a_v_link___parameters_8cpp_ae85d88fcbe39434255bbb47341e15eec}\index{GCS\_MAVLink\_Parameters.cpp@{GCS\_MAVLink\_Parameters.cpp}!STREAM\_PARAMS\_msgs@{STREAM\_PARAMS\_msgs}}
+\index{STREAM\_PARAMS\_msgs@{STREAM\_PARAMS\_msgs}!GCS\_MAVLink\_Parameters.cpp@{GCS\_MAVLink\_Parameters.cpp}}
+\doxysubsubsection{\texorpdfstring{STREAM\_PARAMS\_msgs}{STREAM\_PARAMS\_msgs}}
+{\footnotesize\ttfamily \label{_g_c_s___m_a_v_link___parameters_8cpp_ae85d88fcbe39434255bbb47341e15eec} 
+const \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991}{ap\+\_\+message}} STREAM\+\_\+\+PARAMS\+\_\+msgs\mbox{[}$\,$\mbox{]}\hspace{0.3cm}{\ttfamily [static]}}
+
+{\bfseries Initial value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{=\ \{}
+\DoxyCodeLine{\ \ \ \ \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991a1d5ca2d41c5912a2b2d745603598e06b}{MSG\_NEXT\_PARAM}},}
+\DoxyCodeLine{\ \ \ \ \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991a939c81dd432357b2b7a2e76a20709f6c}{MSG\_AVAILABLE\_MODES}}}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+\Hypertarget{_g_c_s___m_a_v_link___parameters_8cpp_a3a422574c20d8940076ee31e7bcf3588}\index{GCS\_MAVLink\_Parameters.cpp@{GCS\_MAVLink\_Parameters.cpp}!STREAM\_POSITION\_msgs@{STREAM\_POSITION\_msgs}}
+\index{STREAM\_POSITION\_msgs@{STREAM\_POSITION\_msgs}!GCS\_MAVLink\_Parameters.cpp@{GCS\_MAVLink\_Parameters.cpp}}
+\doxysubsubsection{\texorpdfstring{STREAM\_POSITION\_msgs}{STREAM\_POSITION\_msgs}}
+{\footnotesize\ttfamily \label{_g_c_s___m_a_v_link___parameters_8cpp_a3a422574c20d8940076ee31e7bcf3588} 
+const \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991}{ap\+\_\+message}} STREAM\+\_\+\+POSITION\+\_\+msgs\mbox{[}$\,$\mbox{]}\hspace{0.3cm}{\ttfamily [static]}}
+
+{\bfseries Initial value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{=\ \{}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ MSG\_LOCATION,}
+\DoxyCodeLine{\ \ \ \ \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991a272283e2882b1fe0dd3672e9d28853c3}{MSG\_LOCAL\_POSITION}}}
+\DoxyCodeLine{}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+\Hypertarget{_g_c_s___m_a_v_link___parameters_8cpp_aa003cd5a879537368575c22630f80400}\index{GCS\_MAVLink\_Parameters.cpp@{GCS\_MAVLink\_Parameters.cpp}!STREAM\_RAW\_CONTROLLER\_msgs@{STREAM\_RAW\_CONTROLLER\_msgs}}
+\index{STREAM\_RAW\_CONTROLLER\_msgs@{STREAM\_RAW\_CONTROLLER\_msgs}!GCS\_MAVLink\_Parameters.cpp@{GCS\_MAVLink\_Parameters.cpp}}
+\doxysubsubsection{\texorpdfstring{STREAM\_RAW\_CONTROLLER\_msgs}{STREAM\_RAW\_CONTROLLER\_msgs}}
+{\footnotesize\ttfamily \label{_g_c_s___m_a_v_link___parameters_8cpp_aa003cd5a879537368575c22630f80400} 
+const \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991}{ap\+\_\+message}} STREAM\+\_\+\+RAW\+\_\+\+CONTROLLER\+\_\+msgs\mbox{[}$\,$\mbox{]}\hspace{0.3cm}{\ttfamily [static]}}
+
+{\bfseries Initial value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{=\ \{}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+\Hypertarget{_g_c_s___m_a_v_link___parameters_8cpp_a924dbd2c7afe200d85d417d0a1b7f6ff}\index{GCS\_MAVLink\_Parameters.cpp@{GCS\_MAVLink\_Parameters.cpp}!STREAM\_RAW\_SENSORS\_msgs@{STREAM\_RAW\_SENSORS\_msgs}}
+\index{STREAM\_RAW\_SENSORS\_msgs@{STREAM\_RAW\_SENSORS\_msgs}!GCS\_MAVLink\_Parameters.cpp@{GCS\_MAVLink\_Parameters.cpp}}
+\doxysubsubsection{\texorpdfstring{STREAM\_RAW\_SENSORS\_msgs}{STREAM\_RAW\_SENSORS\_msgs}}
+{\footnotesize\ttfamily \label{_g_c_s___m_a_v_link___parameters_8cpp_a924dbd2c7afe200d85d417d0a1b7f6ff} 
+const \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991}{ap\+\_\+message}} STREAM\+\_\+\+RAW\+\_\+\+SENSORS\+\_\+msgs\mbox{[}$\,$\mbox{]}\hspace{0.3cm}{\ttfamily [static]}}
+
+{\bfseries Initial value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{=\ \{}
+\DoxyCodeLine{\ \ \ \ \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991ac4581ddf59eacccb739fe968d8ccdeb1}{MSG\_RAW\_IMU}},}
+\DoxyCodeLine{\ \ \ \ \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991a670942393e2610f590949912ed3d1df8}{MSG\_SCALED\_IMU2}},}
+\DoxyCodeLine{\ \ \ \ \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991ad022ac06a04612e3ccac40b3b1f6f15a}{MSG\_SCALED\_IMU3}},}
+\DoxyCodeLine{\ \ \ \ \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991a620e330b9e238577b3c088dce5d5337d}{MSG\_SCALED\_PRESSURE}},}
+\DoxyCodeLine{\ \ \ \ \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991a01fbfb12e47029f9621c94ff2c64e614}{MSG\_SCALED\_PRESSURE2}},}
+\DoxyCodeLine{\ \ \ \ \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991a1e77ebaf5b0b961a589efe3fc0fef2fd}{MSG\_SCALED\_PRESSURE3}},}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991a63401d08a3c53b9c434ab47fc0f5c181}{MSG\_AIRSPEED}},}
+\DoxyCodeLine{}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+\Hypertarget{_g_c_s___m_a_v_link___parameters_8cpp_a969db2c9f3dcb94b0c4d0baf13d2be73}\index{GCS\_MAVLink\_Parameters.cpp@{GCS\_MAVLink\_Parameters.cpp}!STREAM\_RC\_CHANNELS\_msgs@{STREAM\_RC\_CHANNELS\_msgs}}
+\index{STREAM\_RC\_CHANNELS\_msgs@{STREAM\_RC\_CHANNELS\_msgs}!GCS\_MAVLink\_Parameters.cpp@{GCS\_MAVLink\_Parameters.cpp}}
+\doxysubsubsection{\texorpdfstring{STREAM\_RC\_CHANNELS\_msgs}{STREAM\_RC\_CHANNELS\_msgs}}
+{\footnotesize\ttfamily \label{_g_c_s___m_a_v_link___parameters_8cpp_a969db2c9f3dcb94b0c4d0baf13d2be73} 
+const \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991}{ap\+\_\+message}} STREAM\+\_\+\+RC\+\_\+\+CHANNELS\+\_\+msgs\mbox{[}$\,$\mbox{]}\hspace{0.3cm}{\ttfamily [static]}}
+
+{\bfseries Initial value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{=\ \{}
+\DoxyCodeLine{\ \ \ \ \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991a817773171d33c6e3c664d8f408d3e2fa}{MSG\_SERVO\_OUTPUT\_RAW}},}
+\DoxyCodeLine{}
+\DoxyCodeLine{}
+\DoxyCodeLine{}
+\DoxyCodeLine{}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ }
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}

@@ -1,0 +1,82 @@
+\doxysection{AP\+\_\+\+Compass\+\_\+\+MMC5xx3.\+h}
+\hypertarget{_a_p___compass___m_m_c5xx3_8h_source}{}\label{_a_p___compass___m_m_c5xx3_8h_source}\index{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Compass/AP\_Compass\_MMC5xx3.h@{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Compass/AP\_Compass\_MMC5xx3.h}}
+\mbox{\hyperlink{_a_p___compass___m_m_c5xx3_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ *\ This\ file\ is\ free\ software:\ you\ can\ redistribute\ it\ and/or\ modify\ it}}
+\DoxyCodeLine{00003\ \textcolor{comment}{\ *\ under\ the\ terms\ of\ the\ GNU\ General\ Public\ License\ as\ published\ by\ the}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ *\ Free\ Software\ Foundation,\ either\ version\ 3\ of\ the\ License,\ or}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ *\ (at\ your\ option)\ any\ later\ version.}}
+\DoxyCodeLine{00006\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00007\ \textcolor{comment}{\ *\ This\ file\ is\ distributed\ in\ the\ hope\ that\ it\ will\ be\ useful,\ but}}
+\DoxyCodeLine{00008\ \textcolor{comment}{\ *\ WITHOUT\ ANY\ WARRANTY;\ without\ even\ the\ implied\ warranty\ of}}
+\DoxyCodeLine{00009\ \textcolor{comment}{\ *\ MERCHANTABILITY\ or\ FITNESS\ FOR\ A\ PARTICULAR\ PURPOSE.}}
+\DoxyCodeLine{00010\ \textcolor{comment}{\ *\ See\ the\ GNU\ General\ Public\ License\ for\ more\ details.}}
+\DoxyCodeLine{00011\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00012\ \textcolor{comment}{\ *\ You\ should\ have\ received\ a\ copy\ of\ the\ GNU\ General\ Public\ License\ along}}
+\DoxyCodeLine{00013\ \textcolor{comment}{\ *\ with\ this\ program.\ \ If\ not,\ see\ <http://www.gnu.org/licenses/>.}}
+\DoxyCodeLine{00014\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_a_p___compass__config_8h}{AP\_Compass\_config.h}}"{}}}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#if\ AP\_COMPASS\_MMC5XX3\_ENABLED}}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#include\ <AP\_Common/AP\_Common.h>}}
+\DoxyCodeLine{00022\ \textcolor{preprocessor}{\#include\ <AP\_HAL/AP\_HAL.h>}}
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#include\ <AP\_HAL/Device.h>}}
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#include\ <AP\_Math/AP\_Math.h>}}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_a_p___compass_8h}{AP\_Compass.h}}"{}}}
+\DoxyCodeLine{00027\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_a_p___compass___backend_8h}{AP\_Compass\_Backend.h}}"{}}}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00029\ \textcolor{preprocessor}{\#ifndef\ HAL\_COMPASS\_MMC5xx3\_I2C\_ADDR}}
+\DoxyCodeLine{00030\ \textcolor{preprocessor}{\#\ define\ HAL\_COMPASS\_MMC5xx3\_I2C\_ADDR\ 0x30}}
+\DoxyCodeLine{00031\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \textcolor{keyword}{class\ }AP\_Compass\_MMC5XX3\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{class_a_p___compass___backend}{AP\_Compass\_Backend}}}
+\DoxyCodeLine{00034\ \{}
+\DoxyCodeLine{00035\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00036\ \ \ \ \ \textcolor{keyword}{static}\ AP\_Compass\_Backend\ *probe(AP\_HAL::OwnPtr<AP\_HAL::Device>\ dev,}
+\DoxyCodeLine{00037\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ force\_external,}
+\DoxyCodeLine{00038\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{enum}\ Rotation\ rotation);}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00040\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___compass___backend_a4ad0e616103be3703829b829ab590a53}{read}}()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *name\ =\ \textcolor{stringliteral}{"{}MMC5983"{}};}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00044\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00045\ \ \ \ \ AP\_Compass\_MMC5XX3(AP\_HAL::OwnPtr<AP\_HAL::Device>\ dev,}
+\DoxyCodeLine{00046\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ force\_external,}
+\DoxyCodeLine{00047\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{enum}\ Rotation\ rotation);}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00049\ \ \ \ \ AP\_HAL::OwnPtr<AP\_HAL::Device>\ dev;}
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00051\ \ \ \ \ \textcolor{keyword}{enum\ class}\ MMCState\ \{}
+\DoxyCodeLine{00052\ \ \ \ \ \ \ \ \ STATE\_SET,}
+\DoxyCodeLine{00053\ \ \ \ \ \ \ \ \ STATE\_SET\_MEASURE,}
+\DoxyCodeLine{00054\ \ \ \ \ \ \ \ \ STATE\_SET\_WAIT,}
+\DoxyCodeLine{00055\ \ \ \ \ \ \ \ \ STATE\_RESET\_MEASURE,}
+\DoxyCodeLine{00056\ \ \ \ \ \ \ \ \ STATE\_RESET\_WAIT,}
+\DoxyCodeLine{00057\ \ \ \ \ \ \ \ \ STATE\_MEASURE,}
+\DoxyCodeLine{00058\ \ \ \ \ \}\ state;}
+\DoxyCodeLine{00059\ \ \ \ \ }
+\DoxyCodeLine{00063\ \ \ \ \ \textcolor{keywordtype}{bool}\ init();}
+\DoxyCodeLine{00064\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{_b_a_r_o__generic_8cpp_a0d88807102c8d96e37cb4751f0d5a7d3}{timer}}();}
+\DoxyCodeLine{00065\ \ \ \ \ \textcolor{keywordtype}{void}\ accumulate\_field(Vector3f\ \&field);}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00067\ \ \ \ \ \textcolor{keywordtype}{bool}\ force\_external;}
+\DoxyCodeLine{00068\ \ \ \ \ Vector3f\ offset;}
+\DoxyCodeLine{00069\ \ \ \ \ uint16\_t\ measure\_count;}
+\DoxyCodeLine{00070\ \ \ \ \ \textcolor{keywordtype}{bool}\ have\_initial\_offset;}
+\DoxyCodeLine{00071\ \ \ \ \ uint32\_t\ refill\_start\_ms;}
+\DoxyCodeLine{00072\ \ \ \ \ uint32\_t\ last\_sample\_ms;}
+\DoxyCodeLine{00073\ \ \ \ \ }
+\DoxyCodeLine{00074\ \ \ \ \ uint8\_t\ data0[6];}
+\DoxyCodeLine{00075\ \ \ \ \ }
+\DoxyCodeLine{00076\ \ \ \ \ \textcolor{keyword}{enum}\ Rotation\ rotation;}
+\DoxyCodeLine{00077\ \};}
+\DoxyCodeLine{00078\ }
+\DoxyCodeLine{00079\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ AP\_COMPASS\_MMC5XX3\_ENABLED}}
+
+\end{DoxyCode}

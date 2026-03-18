@@ -1,0 +1,106 @@
+\doxysection{/\+Users/ywm/\+Desktop/\+Flight/ardupilot/libraries/\+AC\+\_\+\+WPNav/\+AC\+\_\+\+Loiter.cpp File Reference}
+\hypertarget{_a_c___loiter_8cpp}{}\label{_a_c___loiter_8cpp}\index{/Users/ywm/Desktop/Flight/ardupilot/libraries/AC\_WPNav/AC\_Loiter.cpp@{/Users/ywm/Desktop/Flight/ardupilot/libraries/AC\_WPNav/AC\_Loiter.cpp}}
+{\ttfamily \#include $<$AP\+\_\+\+HAL/\+AP\+\_\+\+HAL.\+h$>$}\newline
+{\ttfamily \#include "{}AC\+\_\+\+Loiter.\+h"{}}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Vehicle/\+AP\+\_\+\+Vehicle\+\_\+\+Type.\+h$>$}\newline
+{\ttfamily \#include $<$AC\+\_\+\+Avoidance/\+AC\+\_\+\+Avoid.\+h$>$}\newline
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{_a_c___loiter_8cpp_ab8df4ad1df40fd56c19900a34d379360}{LOITER\+\_\+\+SPEED\+\_\+\+DEFAULT\+\_\+\+MS}}~12.\+5
+\item 
+\#define \mbox{\hyperlink{_a_c___loiter_8cpp_a539d35e56762f10fd7d530fb49d9bccb}{LOITER\+\_\+\+BRAKE\+\_\+\+ACCEL\+\_\+\+DEFAULT\+\_\+\+MSS}}~2.\+5
+\item 
+\#define \mbox{\hyperlink{_a_c___loiter_8cpp_adc76294fa63c6d870672d28c18e17ce5}{LOITER\+\_\+\+BRAKE\+\_\+\+JERK\+\_\+\+DEFAULT\+\_\+\+MSSS}}~5.\+0
+\item 
+\#define \mbox{\hyperlink{_a_c___loiter_8cpp_afb3220199686ff5f1730dca21cb02be3}{LOITER\+\_\+\+SPEED\+\_\+\+MIN\+\_\+\+MS}}~0.\+2
+\item 
+\#define \mbox{\hyperlink{_a_c___loiter_8cpp_a45beb80e894866c522175cd79d3a8c94}{LOITER\+\_\+\+ACCEL\+\_\+\+MAX\+\_\+\+DEFAULT\+\_\+\+MSS}}~5.\+0
+\item 
+\#define \mbox{\hyperlink{_a_c___loiter_8cpp_a44435fde9838916303ea42033c1899e9}{LOITER\+\_\+\+BRAKE\+\_\+\+START\+\_\+\+DELAY\+\_\+\+DEFAULT\+\_\+S}}~1.\+0
+\item 
+\#define \mbox{\hyperlink{_a_c___loiter_8cpp_af1f149c46f03a5439202f348dd502e9f}{LOITER\+\_\+\+VEL\+\_\+\+CORRECTION\+\_\+\+MAX\+\_\+\+MS}}~2.\+0
+\item 
+\#define \mbox{\hyperlink{_a_c___loiter_8cpp_a8fd667b7b9d50672c91b94f3d17e4d6a}{LOITER\+\_\+\+POS\+\_\+\+CORRECTION\+\_\+\+MAX\+\_\+M}}~2.\+0
+\item 
+\#define \mbox{\hyperlink{_a_c___loiter_8cpp_a1723b76813c42dccbbf094a4bc9daac7}{LOITER\+\_\+\+ACTIVE\+\_\+\+TIMEOUT\+\_\+\+MS}}~200
+\item 
+\#define \mbox{\hyperlink{_a_c___loiter_8cpp_a8ebab831a60c67bd87943fc74f9a5109}{LOITER\+\_\+\+DEFAULT\+\_\+\+OPTIONS}}~1
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+const AP\+\_\+\+HAL\+::\+HAL \& \mbox{\hyperlink{_a_c___loiter_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785}{hal}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{_a_c___loiter_8cpp_a45beb80e894866c522175cd79d3a8c94}\index{AC\_Loiter.cpp@{AC\_Loiter.cpp}!LOITER\_ACCEL\_MAX\_DEFAULT\_MSS@{LOITER\_ACCEL\_MAX\_DEFAULT\_MSS}}
+\index{LOITER\_ACCEL\_MAX\_DEFAULT\_MSS@{LOITER\_ACCEL\_MAX\_DEFAULT\_MSS}!AC\_Loiter.cpp@{AC\_Loiter.cpp}}
+\doxysubsubsection{\texorpdfstring{LOITER\_ACCEL\_MAX\_DEFAULT\_MSS}{LOITER\_ACCEL\_MAX\_DEFAULT\_MSS}}
+{\footnotesize\ttfamily \label{_a_c___loiter_8cpp_a45beb80e894866c522175cd79d3a8c94} 
+\#define LOITER\+\_\+\+ACCEL\+\_\+\+MAX\+\_\+\+DEFAULT\+\_\+\+MSS~5.\+0}
+
+\Hypertarget{_a_c___loiter_8cpp_a1723b76813c42dccbbf094a4bc9daac7}\index{AC\_Loiter.cpp@{AC\_Loiter.cpp}!LOITER\_ACTIVE\_TIMEOUT\_MS@{LOITER\_ACTIVE\_TIMEOUT\_MS}}
+\index{LOITER\_ACTIVE\_TIMEOUT\_MS@{LOITER\_ACTIVE\_TIMEOUT\_MS}!AC\_Loiter.cpp@{AC\_Loiter.cpp}}
+\doxysubsubsection{\texorpdfstring{LOITER\_ACTIVE\_TIMEOUT\_MS}{LOITER\_ACTIVE\_TIMEOUT\_MS}}
+{\footnotesize\ttfamily \label{_a_c___loiter_8cpp_a1723b76813c42dccbbf094a4bc9daac7} 
+\#define LOITER\+\_\+\+ACTIVE\+\_\+\+TIMEOUT\+\_\+\+MS~200}
+
+\Hypertarget{_a_c___loiter_8cpp_a539d35e56762f10fd7d530fb49d9bccb}\index{AC\_Loiter.cpp@{AC\_Loiter.cpp}!LOITER\_BRAKE\_ACCEL\_DEFAULT\_MSS@{LOITER\_BRAKE\_ACCEL\_DEFAULT\_MSS}}
+\index{LOITER\_BRAKE\_ACCEL\_DEFAULT\_MSS@{LOITER\_BRAKE\_ACCEL\_DEFAULT\_MSS}!AC\_Loiter.cpp@{AC\_Loiter.cpp}}
+\doxysubsubsection{\texorpdfstring{LOITER\_BRAKE\_ACCEL\_DEFAULT\_MSS}{LOITER\_BRAKE\_ACCEL\_DEFAULT\_MSS}}
+{\footnotesize\ttfamily \label{_a_c___loiter_8cpp_a539d35e56762f10fd7d530fb49d9bccb} 
+\#define LOITER\+\_\+\+BRAKE\+\_\+\+ACCEL\+\_\+\+DEFAULT\+\_\+\+MSS~2.\+5}
+
+\Hypertarget{_a_c___loiter_8cpp_adc76294fa63c6d870672d28c18e17ce5}\index{AC\_Loiter.cpp@{AC\_Loiter.cpp}!LOITER\_BRAKE\_JERK\_DEFAULT\_MSSS@{LOITER\_BRAKE\_JERK\_DEFAULT\_MSSS}}
+\index{LOITER\_BRAKE\_JERK\_DEFAULT\_MSSS@{LOITER\_BRAKE\_JERK\_DEFAULT\_MSSS}!AC\_Loiter.cpp@{AC\_Loiter.cpp}}
+\doxysubsubsection{\texorpdfstring{LOITER\_BRAKE\_JERK\_DEFAULT\_MSSS}{LOITER\_BRAKE\_JERK\_DEFAULT\_MSSS}}
+{\footnotesize\ttfamily \label{_a_c___loiter_8cpp_adc76294fa63c6d870672d28c18e17ce5} 
+\#define LOITER\+\_\+\+BRAKE\+\_\+\+JERK\+\_\+\+DEFAULT\+\_\+\+MSSS~5.\+0}
+
+\Hypertarget{_a_c___loiter_8cpp_a44435fde9838916303ea42033c1899e9}\index{AC\_Loiter.cpp@{AC\_Loiter.cpp}!LOITER\_BRAKE\_START\_DELAY\_DEFAULT\_S@{LOITER\_BRAKE\_START\_DELAY\_DEFAULT\_S}}
+\index{LOITER\_BRAKE\_START\_DELAY\_DEFAULT\_S@{LOITER\_BRAKE\_START\_DELAY\_DEFAULT\_S}!AC\_Loiter.cpp@{AC\_Loiter.cpp}}
+\doxysubsubsection{\texorpdfstring{LOITER\_BRAKE\_START\_DELAY\_DEFAULT\_S}{LOITER\_BRAKE\_START\_DELAY\_DEFAULT\_S}}
+{\footnotesize\ttfamily \label{_a_c___loiter_8cpp_a44435fde9838916303ea42033c1899e9} 
+\#define LOITER\+\_\+\+BRAKE\+\_\+\+START\+\_\+\+DELAY\+\_\+\+DEFAULT\+\_\+S~1.\+0}
+
+\Hypertarget{_a_c___loiter_8cpp_a8ebab831a60c67bd87943fc74f9a5109}\index{AC\_Loiter.cpp@{AC\_Loiter.cpp}!LOITER\_DEFAULT\_OPTIONS@{LOITER\_DEFAULT\_OPTIONS}}
+\index{LOITER\_DEFAULT\_OPTIONS@{LOITER\_DEFAULT\_OPTIONS}!AC\_Loiter.cpp@{AC\_Loiter.cpp}}
+\doxysubsubsection{\texorpdfstring{LOITER\_DEFAULT\_OPTIONS}{LOITER\_DEFAULT\_OPTIONS}}
+{\footnotesize\ttfamily \label{_a_c___loiter_8cpp_a8ebab831a60c67bd87943fc74f9a5109} 
+\#define LOITER\+\_\+\+DEFAULT\+\_\+\+OPTIONS~1}
+
+\Hypertarget{_a_c___loiter_8cpp_a8fd667b7b9d50672c91b94f3d17e4d6a}\index{AC\_Loiter.cpp@{AC\_Loiter.cpp}!LOITER\_POS\_CORRECTION\_MAX\_M@{LOITER\_POS\_CORRECTION\_MAX\_M}}
+\index{LOITER\_POS\_CORRECTION\_MAX\_M@{LOITER\_POS\_CORRECTION\_MAX\_M}!AC\_Loiter.cpp@{AC\_Loiter.cpp}}
+\doxysubsubsection{\texorpdfstring{LOITER\_POS\_CORRECTION\_MAX\_M}{LOITER\_POS\_CORRECTION\_MAX\_M}}
+{\footnotesize\ttfamily \label{_a_c___loiter_8cpp_a8fd667b7b9d50672c91b94f3d17e4d6a} 
+\#define LOITER\+\_\+\+POS\+\_\+\+CORRECTION\+\_\+\+MAX\+\_\+M~2.\+0}
+
+\Hypertarget{_a_c___loiter_8cpp_ab8df4ad1df40fd56c19900a34d379360}\index{AC\_Loiter.cpp@{AC\_Loiter.cpp}!LOITER\_SPEED\_DEFAULT\_MS@{LOITER\_SPEED\_DEFAULT\_MS}}
+\index{LOITER\_SPEED\_DEFAULT\_MS@{LOITER\_SPEED\_DEFAULT\_MS}!AC\_Loiter.cpp@{AC\_Loiter.cpp}}
+\doxysubsubsection{\texorpdfstring{LOITER\_SPEED\_DEFAULT\_MS}{LOITER\_SPEED\_DEFAULT\_MS}}
+{\footnotesize\ttfamily \label{_a_c___loiter_8cpp_ab8df4ad1df40fd56c19900a34d379360} 
+\#define LOITER\+\_\+\+SPEED\+\_\+\+DEFAULT\+\_\+\+MS~12.\+5}
+
+\Hypertarget{_a_c___loiter_8cpp_afb3220199686ff5f1730dca21cb02be3}\index{AC\_Loiter.cpp@{AC\_Loiter.cpp}!LOITER\_SPEED\_MIN\_MS@{LOITER\_SPEED\_MIN\_MS}}
+\index{LOITER\_SPEED\_MIN\_MS@{LOITER\_SPEED\_MIN\_MS}!AC\_Loiter.cpp@{AC\_Loiter.cpp}}
+\doxysubsubsection{\texorpdfstring{LOITER\_SPEED\_MIN\_MS}{LOITER\_SPEED\_MIN\_MS}}
+{\footnotesize\ttfamily \label{_a_c___loiter_8cpp_afb3220199686ff5f1730dca21cb02be3} 
+\#define LOITER\+\_\+\+SPEED\+\_\+\+MIN\+\_\+\+MS~0.\+2}
+
+\Hypertarget{_a_c___loiter_8cpp_af1f149c46f03a5439202f348dd502e9f}\index{AC\_Loiter.cpp@{AC\_Loiter.cpp}!LOITER\_VEL\_CORRECTION\_MAX\_MS@{LOITER\_VEL\_CORRECTION\_MAX\_MS}}
+\index{LOITER\_VEL\_CORRECTION\_MAX\_MS@{LOITER\_VEL\_CORRECTION\_MAX\_MS}!AC\_Loiter.cpp@{AC\_Loiter.cpp}}
+\doxysubsubsection{\texorpdfstring{LOITER\_VEL\_CORRECTION\_MAX\_MS}{LOITER\_VEL\_CORRECTION\_MAX\_MS}}
+{\footnotesize\ttfamily \label{_a_c___loiter_8cpp_af1f149c46f03a5439202f348dd502e9f} 
+\#define LOITER\+\_\+\+VEL\+\_\+\+CORRECTION\+\_\+\+MAX\+\_\+\+MS~2.\+0}
+
+
+
+\doxysubsection{Variable Documentation}
+\Hypertarget{_a_c___loiter_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785}\index{AC\_Loiter.cpp@{AC\_Loiter.cpp}!hal@{hal}}
+\index{hal@{hal}!AC\_Loiter.cpp@{AC\_Loiter.cpp}}
+\doxysubsubsection{\texorpdfstring{hal}{hal}}
+{\footnotesize\ttfamily \label{_a_c___loiter_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785} 
+const AP\+\_\+\+HAL\+::\+HAL\& hal\hspace{0.3cm}{\ttfamily [extern]}}
+

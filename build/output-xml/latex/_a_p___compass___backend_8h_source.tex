@@ -1,0 +1,162 @@
+\doxysection{AP\+\_\+\+Compass\+\_\+\+Backend.\+h}
+\hypertarget{_a_p___compass___backend_8h_source}{}\label{_a_p___compass___backend_8h_source}\index{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Compass/AP\_Compass\_Backend.h@{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Compass/AP\_Compass\_Backend.h}}
+\mbox{\hyperlink{_a_p___compass___backend_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ \ \ This\ program\ is\ free\ software:\ you\ can\ redistribute\ it\ and/or\ modify}}
+\DoxyCodeLine{00003\ \textcolor{comment}{\ \ \ it\ under\ the\ terms\ of\ the\ GNU\ General\ Public\ License\ as\ published\ by}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ \ \ the\ Free\ Software\ Foundation,\ either\ version\ 3\ of\ the\ License,\ or}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ \ \ (at\ your\ option)\ any\ later\ version.}}
+\DoxyCodeLine{00006\ \textcolor{comment}{}}
+\DoxyCodeLine{00007\ \textcolor{comment}{\ \ \ This\ program\ is\ distributed\ in\ the\ hope\ that\ it\ will\ be\ useful,}}
+\DoxyCodeLine{00008\ \textcolor{comment}{\ \ \ but\ WITHOUT\ ANY\ WARRANTY;\ without\ even\ the\ implied\ warranty\ of}}
+\DoxyCodeLine{00009\ \textcolor{comment}{\ \ \ MERCHANTABILITY\ or\ FITNESS\ FOR\ A\ PARTICULAR\ PURPOSE.\ \ See\ the}}
+\DoxyCodeLine{00010\ \textcolor{comment}{\ \ \ GNU\ General\ Public\ License\ for\ more\ details.}}
+\DoxyCodeLine{00011\ \textcolor{comment}{}}
+\DoxyCodeLine{00012\ \textcolor{comment}{\ \ \ You\ should\ have\ received\ a\ copy\ of\ the\ GNU\ General\ Public\ License}}
+\DoxyCodeLine{00013\ \textcolor{comment}{\ \ \ along\ with\ this\ program.\ \ If\ not,\ see\ <http://www.gnu.org/licenses/>.}}
+\DoxyCodeLine{00014\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00017\ \textcolor{comment}{\ \ Compass\ driver\ backend\ class.\ Each\ supported\ compass\ sensor\ type}}
+\DoxyCodeLine{00018\ \textcolor{comment}{\ \ needs\ to\ have\ an\ object\ derived\ from\ this\ class.}}
+\DoxyCodeLine{00019\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00022\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_a_p___compass__config_8h}{AP\_Compass\_config.h}}"{}}}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#if\ AP\_COMPASS\_EXTERNALAHRS\_ENABLED}}
+\DoxyCodeLine{00025\ \textcolor{preprocessor}{\#include\ <AP\_ExternalAHRS/AP\_ExternalAHRS.h>}}
+\DoxyCodeLine{00026\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ \textcolor{preprocessor}{\#if\ AP\_COMPASS\_MSP\_ENABLED}}
+\DoxyCodeLine{00029\ \textcolor{preprocessor}{\#include\ <AP\_MSP/msp.h>}}
+\DoxyCodeLine{00030\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ \textcolor{preprocessor}{\#include\ <AP\_Math/AP\_Math.h>}}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00034\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_compass}{Compass}};\ \ \textcolor{comment}{//\ forward\ declaration}}
+\DoxyCodeLine{00035\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_a_p___compass___backend_aea87b2cf34b41d1bdafccc3d04ced53b}{AP\_Compass\_Backend}}}
+\DoxyCodeLine{00036\ \{}
+\DoxyCodeLine{00037\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00038\ \ \ \ \ \mbox{\hyperlink{class_a_p___compass___backend_aea87b2cf34b41d1bdafccc3d04ced53b}{AP\_Compass\_Backend}}();}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00040\ \ \ \ \ \textcolor{comment}{//\ we\ declare\ a\ virtual\ destructor\ so\ that\ drivers\ can}}
+\DoxyCodeLine{00041\ \ \ \ \ \textcolor{comment}{//\ override\ with\ a\ custom\ destructor\ if\ need\ be.}}
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{class_a_p___compass___backend_a4b1d3a037c7db469e614745711d15411}{\string~AP\_Compass\_Backend}}(\textcolor{keywordtype}{void})\ \{\}}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00044\ \ \ \ \ \textcolor{comment}{//\ read\ sensor\ data}}
+\DoxyCodeLine{00045\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___compass___backend_a4ad0e616103be3703829b829ab590a53}{read}}(\textcolor{keywordtype}{void})\ =\ 0;}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00047\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00048\ \textcolor{comment}{\ \ \ \ \ \ device\ driver\ IDs.\ These\ are\ used\ to\ fill\ in\ the\ devtype\ field}}
+\DoxyCodeLine{00049\ \textcolor{comment}{\ \ \ \ \ \ of\ the\ device\ ID,\ which\ shows\ up\ as\ COMPASS*ID*\ parameters\ to}}
+\DoxyCodeLine{00050\ \textcolor{comment}{\ \ \ \ \ \ users.\ The\ values\ are\ chosen\ for\ compatibility\ with\ existing\ PX4}}
+\DoxyCodeLine{00051\ \textcolor{comment}{\ \ \ \ \ \ drivers.}}
+\DoxyCodeLine{00052\ \textcolor{comment}{\ \ \ \ \ \ If\ a\ change\ is\ made\ to\ a\ driver\ that\ would\ make\ existing}}
+\DoxyCodeLine{00053\ \textcolor{comment}{\ \ \ \ \ \ calibration\ values\ invalid\ then\ this\ number\ must\ be\ changed.}}
+\DoxyCodeLine{00054\ \textcolor{comment}{\ \ \ \ \ */}}
+\DoxyCodeLine{00055\ \ \ \ \ \textcolor{keyword}{enum}\ \mbox{\hyperlink{class_a_p___compass___backend_a12f08b25f833331e02b4811f90461d26}{DevTypes}}\ \{}
+\DoxyCodeLine{00056\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___compass___backend_a12f08b25f833331e02b4811f90461d26a6babe4a528ec2e90d33ba34ec65c2d25}{DEVTYPE\_HMC5883\_OLD}}\ =\ 0x01,}
+\DoxyCodeLine{00057\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___compass___backend_a12f08b25f833331e02b4811f90461d26aa6f0a9082aa20eb5c2f41e99a56529b8}{DEVTYPE\_HMC5883}}\ =\ 0x07,}
+\DoxyCodeLine{00058\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___compass___backend_a12f08b25f833331e02b4811f90461d26a31a923f83fa688a01ccd79abf05812f6}{DEVTYPE\_LSM303D}}\ =\ 0x02,}
+\DoxyCodeLine{00059\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___compass___backend_a12f08b25f833331e02b4811f90461d26a88768cb4f79e3abe83dddf2f9d51bb02}{DEVTYPE\_AK8963}}\ \ =\ 0x04,}
+\DoxyCodeLine{00060\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___compass___backend_a12f08b25f833331e02b4811f90461d26a92acd0b04e12d74385047878edd87b47}{DEVTYPE\_BMM150}}\ \ =\ 0x05,}
+\DoxyCodeLine{00061\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___compass___backend_a12f08b25f833331e02b4811f90461d26a1542219918aed5cd35c4cb1a148948ee}{DEVTYPE\_LSM9DS1}}\ =\ 0x06,}
+\DoxyCodeLine{00062\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___compass___backend_a12f08b25f833331e02b4811f90461d26add499092d7834d66bdbb8d95f1664fee}{DEVTYPE\_LIS3MDL}}\ =\ 0x08,}
+\DoxyCodeLine{00063\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___compass___backend_a12f08b25f833331e02b4811f90461d26a597908f8113a5630af124798cdc45c01}{DEVTYPE\_AK09916}}\ =\ 0x09,}
+\DoxyCodeLine{00064\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___compass___backend_a12f08b25f833331e02b4811f90461d26aff02fb6a144e89a9d52383655abc31b0}{DEVTYPE\_IST8310}}\ =\ 0x0A,}
+\DoxyCodeLine{00065\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___compass___backend_a12f08b25f833331e02b4811f90461d26ade6d5ce333e328ff9f17c42ef1b8e892}{DEVTYPE\_ICM20948}}\ =\ 0x0B,}
+\DoxyCodeLine{00066\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___compass___backend_a12f08b25f833331e02b4811f90461d26a843378f742e6f8c88bbf2bfef56ecbfd}{DEVTYPE\_MMC3416}}\ =\ 0x0C,}
+\DoxyCodeLine{00067\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___compass___backend_a12f08b25f833331e02b4811f90461d26ac33d77a8bdf743141b10f10ccb367282}{DEVTYPE\_QMC5883L}}\ =\ 0x0D,}
+\DoxyCodeLine{00068\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___compass___backend_a12f08b25f833331e02b4811f90461d26a4556ff0d57078d02ac78d61172c57846}{DEVTYPE\_MAG3110}}\ \ =\ 0x0E,}
+\DoxyCodeLine{00069\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___compass___backend_a12f08b25f833331e02b4811f90461d26ae67053a691f4113a94b763921d6fbfff}{DEVTYPE\_SITL}}\ \ =\ 0x0F,}
+\DoxyCodeLine{00070\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___compass___backend_a12f08b25f833331e02b4811f90461d26a15becc2bc5c404cdf340bd1cb802cee8}{DEVTYPE\_IST8308}}\ =\ 0x10,}
+\DoxyCodeLine{00071\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___compass___backend_a12f08b25f833331e02b4811f90461d26a57a65a1fb1f79d94fba6fe507b547f22}{DEVTYPE\_RM3100}}\ =\ 0x11,}
+\DoxyCodeLine{00072\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___compass___backend_a12f08b25f833331e02b4811f90461d26aff1ec8e1c01888b840b6d7234ceac28d}{DEVTYPE\_RM3100\_2}}\ =\ 0x12,\ \textcolor{comment}{//\ unused,\ past\ mistake}}
+\DoxyCodeLine{00073\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___compass___backend_a12f08b25f833331e02b4811f90461d26a7bad3f7c268c4355e2d28f8e803057ae}{DEVTYPE\_MMC5983}}\ =\ 0x13,}
+\DoxyCodeLine{00074\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___compass___backend_a12f08b25f833331e02b4811f90461d26a5a8527c4f93a8d89ac8d0f860fdeabf0}{DEVTYPE\_AK09918}}\ =\ 0x14,}
+\DoxyCodeLine{00075\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___compass___backend_a12f08b25f833331e02b4811f90461d26a809f6d7ef31fcf8143416be66e775475}{DEVTYPE\_AK09915}}\ =\ 0x15,}
+\DoxyCodeLine{00076\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___compass___backend_a12f08b25f833331e02b4811f90461d26aebd5f231abfb60190477c42cffcb8bf2}{DEVTYPE\_QMC5883P}}\ =\ 0x16,}
+\DoxyCodeLine{00077\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___compass___backend_a12f08b25f833331e02b4811f90461d26afcf7e745399c3e5714f6f0f6f9b08294}{DEVTYPE\_BMM350}}\ =\ 0x17,}
+\DoxyCodeLine{00078\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___compass___backend_a12f08b25f833331e02b4811f90461d26ab9635297750d54ade158e4563d4d7a07}{DEVTYPE\_IIS2MDC}}\ =\ 0x18,}
+\DoxyCodeLine{00079\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___compass___backend_a12f08b25f833331e02b4811f90461d26a1e5e1ddeb2539ebc72a561ea5c5ab193}{DEVTYPE\_LIS2MDL}}\ =\ 0x19,}
+\DoxyCodeLine{00080\ \ \ \ \ \};}
+\DoxyCodeLine{00081\ }
+\DoxyCodeLine{00082\ \textcolor{preprocessor}{\#if\ AP\_COMPASS\_MSP\_ENABLED}}
+\DoxyCodeLine{00083\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ handle\_msp(\textcolor{keyword}{const}\ MSP::msp\_compass\_data\_message\_t\ \&pkt)\ \{\}}
+\DoxyCodeLine{00084\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00085\ }
+\DoxyCodeLine{00086\ \textcolor{preprocessor}{\#if\ AP\_COMPASS\_EXTERNALAHRS\_ENABLED}}
+\DoxyCodeLine{00087\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ handle\_external(\textcolor{keyword}{const}\ AP\_ExternalAHRS::mag\_data\_message\_t\ \&pkt)\ \{\}}
+\DoxyCodeLine{00088\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00089\ \ \ \ \ }
+\DoxyCodeLine{00090\ \textcolor{keyword}{protected}:}
+\DoxyCodeLine{00091\ }
+\DoxyCodeLine{00092\ \ \ \ \ \textcolor{comment}{//\ this\ backend's\ instance\ number}}
+\DoxyCodeLine{00093\ \ \ \ \ uint8\_t\ \mbox{\hyperlink{class_a_p___compass___backend_af80f7814cae0f95a202de2099427f806}{instance}};}
+\DoxyCodeLine{00094\ }
+\DoxyCodeLine{00095\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00096\ \textcolor{comment}{\ \ \ \ \ *\ A\ compass\ measurement\ is\ expected\ to\ pass\ through\ the\ following\ functions:}}
+\DoxyCodeLine{00097\ \textcolor{comment}{\ \ \ \ \ *\ 1.\ rotate\_field\ -\/\ this\ rotates\ the\ measurement\ in-\/place\ from\ sensor\ frame}}
+\DoxyCodeLine{00098\ \textcolor{comment}{\ \ \ \ \ *\ \ \ \ \ \ to\ body\ frame}}
+\DoxyCodeLine{00099\ \textcolor{comment}{\ \ \ \ \ *\ 2.\ publish\_raw\_field\ -\/\ this\ provides\ an\ uncorrected\ point-\/sample\ for}}
+\DoxyCodeLine{00100\ \textcolor{comment}{\ \ \ \ \ *\ \ \ \ \ \ calibration\ libraries}}
+\DoxyCodeLine{00101\ \textcolor{comment}{\ \ \ \ \ *\ 3.\ correct\_field\ -\/\ this\ corrects\ the\ measurement\ in-\/place\ for\ hard\ iron,}}
+\DoxyCodeLine{00102\ \textcolor{comment}{\ \ \ \ \ *\ \ \ \ \ \ soft\ iron,\ motor\ interference,\ and\ non-\/orthogonality\ errors}}
+\DoxyCodeLine{00103\ \textcolor{comment}{\ \ \ \ \ *\ 4.\ publish\_filtered\_field\ -\/\ legacy\ filtered\ magnetic\ field}}
+\DoxyCodeLine{00104\ \textcolor{comment}{\ \ \ \ \ *}}
+\DoxyCodeLine{00105\ \textcolor{comment}{\ \ \ \ \ *\ All\ those\ functions\ expect\ the\ mag\ field\ to\ be\ in\ milligauss.}}
+\DoxyCodeLine{00106\ \textcolor{comment}{\ \ \ \ \ */}}
+\DoxyCodeLine{00107\ }
+\DoxyCodeLine{00108\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___compass___backend_a3f5b9a58111b75e5fa161c9010ad0100}{rotate\_field}}(Vector3f\ \&mag);}
+\DoxyCodeLine{00109\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___compass___backend_adc297e755518ff990d831d078e2555ed}{publish\_raw\_field}}(\textcolor{keyword}{const}\ Vector3f\ \&mag);}
+\DoxyCodeLine{00110\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___compass___backend_a046b842acdd5239d5c52a2dcaa1d997e}{correct\_field}}(Vector3f\ \&mag);}
+\DoxyCodeLine{00111\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___compass___backend_a37d16a443176048b30979628cdec773e}{publish\_filtered\_field}}(\textcolor{keyword}{const}\ Vector3f\ \&mag);}
+\DoxyCodeLine{00112\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___compass___backend_a0a430b3169fb68fe73f235ba04f3ff6b}{set\_last\_update\_usec}}(uint32\_t\ last\_update);}
+\DoxyCodeLine{00113\ }
+\DoxyCodeLine{00114\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___compass___backend_ae72bea5264f016c9318bd35c32aa0c89}{accumulate\_sample}}(Vector3f\ \&field,}
+\DoxyCodeLine{00115\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint32\_t\ max\_samples\ =\ 10);}
+\DoxyCodeLine{00116\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___compass___backend_adf956b4bea8ead2c72daf7a5151a9e38}{drain\_accumulated\_samples}}(\textcolor{keyword}{const}\ Vector3f\ *scale\ =\ NULL);}
+\DoxyCodeLine{00117\ }
+\DoxyCodeLine{00118\ \ \ \ \ \textcolor{comment}{//\ register\ compass\ instance\ with\ the\ frontend}}
+\DoxyCodeLine{00119\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___compass___backend_a67f06bd74ad52641a4f969107650c7a4}{register\_compass}}(int32\_t\ dev\_id)\ WARN\_IF\_UNUSED;}
+\DoxyCodeLine{00120\ }
+\DoxyCodeLine{00121\ \ \ \ \ \textcolor{comment}{//\ set\ dev\_id\ for\ an\ instance}}
+\DoxyCodeLine{00122\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___compass___backend_a9068ca2ce03cabb65541d8e0e81ed236}{set\_dev\_id}}(uint32\_t\ dev\_id);}
+\DoxyCodeLine{00123\ }
+\DoxyCodeLine{00124\ \ \ \ \ \textcolor{comment}{//\ save\ dev\_id,\ used\ by\ SITL}}
+\DoxyCodeLine{00125\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___compass___backend_ac89cab7be86189f998263cbfc1841df2}{save\_dev\_id}}();}
+\DoxyCodeLine{00126\ }
+\DoxyCodeLine{00127\ \ \ \ \ \textcolor{comment}{//\ set\ external\ state\ for\ an\ instance}}
+\DoxyCodeLine{00128\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___compass___backend_a75169e014b93fdc92d89cd3bbfe17434}{set\_external}}(\textcolor{keywordtype}{bool}\ external);}
+\DoxyCodeLine{00129\ }
+\DoxyCodeLine{00130\ \ \ \ \ \textcolor{comment}{//\ tell\ if\ instance\ is\ an\ external\ compass}}
+\DoxyCodeLine{00131\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___compass___backend_ae27db2d380175614bfd1397983094657}{is\_external}}();}
+\DoxyCodeLine{00132\ }
+\DoxyCodeLine{00133\ \ \ \ \ \textcolor{comment}{//\ set\ rotation\ of\ an\ instance}}
+\DoxyCodeLine{00134\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___compass___backend_a6f9b424d92e27799e044ec2eeaf235d2}{set\_rotation}}(\textcolor{keyword}{enum}\ Rotation\ rotation);}
+\DoxyCodeLine{00135\ }
+\DoxyCodeLine{00136\ \ \ \ \ \textcolor{comment}{//\ get\ board\ orientation\ (for\ SITL)}}
+\DoxyCodeLine{00137\ \ \ \ \ \textcolor{keyword}{enum}\ Rotation\ \mbox{\hyperlink{class_a_p___compass___backend_a1dcbba48502e57c6cde9b99017eda2e5}{get\_board\_orientation}}(\textcolor{keywordtype}{void})\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00138\ \ \ \ \ }
+\DoxyCodeLine{00139\ \ \ \ \ \textcolor{comment}{//\ access\ to\ frontend}}
+\DoxyCodeLine{00140\ \ \ \ \ \mbox{\hyperlink{class_compass}{Compass}}\ \&\mbox{\hyperlink{class_a_p___compass___backend_ae87e2d589e3a9717544ca9ff39abf8e0}{\_compass}};}
+\DoxyCodeLine{00141\ }
+\DoxyCodeLine{00142\ \ \ \ \ \textcolor{comment}{//\ semaphore\ for\ access\ to\ shared\ frontend\ data}}
+\DoxyCodeLine{00143\ \ \ \ \ HAL\_Semaphore\ \mbox{\hyperlink{class_a_p___compass___backend_a789f644b293b8617dec070b7ac8c3086}{\_sem}};}
+\DoxyCodeLine{00144\ }
+\DoxyCodeLine{00145\ \ \ \ \ \textcolor{comment}{//\ Check\ that\ the\ compass\ field\ is\ valid\ by\ using\ a\ mean\ filter\ on\ the\ vector\ length}}
+\DoxyCodeLine{00146\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___compass___backend_a7fe1ee6efc80500e3b2a9b9d569fa9fd}{field\_ok}}(\textcolor{keyword}{const}\ Vector3f\ \&field);}
+\DoxyCodeLine{00147\ \ \ \ \ }
+\DoxyCodeLine{00148\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{class_a_p___compass___backend_a70dfaf1a7166572a736c8490209140fb}{get\_error\_count}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_p___compass___backend_ab0e3babea86f44fade970ae60decb3af}{\_error\_count}};\ \}}
+\DoxyCodeLine{00149\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00150\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___compass___backend_a2c550915f5cf24723480581d863c7b8c}{apply\_corrections}}(Vector3f\ \&mag,\ uint8\_t\ i);}
+\DoxyCodeLine{00151\ \ \ \ \ }
+\DoxyCodeLine{00152\ \ \ \ \ \textcolor{comment}{//\ mean\ field\ length\ for\ range\ filter}}
+\DoxyCodeLine{00153\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_p___compass___backend_a3552f20d374cdc9b15155fc6ae8282b3}{\_mean\_field\_length}};}
+\DoxyCodeLine{00154\ \ \ \ \ \textcolor{comment}{//\ number\ of\ dropped\ samples.\ Not\ used\ for\ now,\ but\ can\ be\ usable\ to\ choose\ more\ reliable\ sensor}}
+\DoxyCodeLine{00155\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{class_a_p___compass___backend_ab0e3babea86f44fade970ae60decb3af}{\_error\_count}};}
+\DoxyCodeLine{00156\ \};}
+
+\end{DoxyCode}

@@ -1,0 +1,677 @@
+\doxysection{/\+Users/ywm/\+Desktop/\+Flight/ardupilot/libraries/\+AP\+\_\+\+Param/\+AP\+\_\+\+Param.h File Reference}
+\hypertarget{_a_p___param_8h}{}\label{_a_p___param_8h}\index{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Param/AP\_Param.h@{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Param/AP\_Param.h}}
+
+
+A system for managing and storing variables that are of general interest to the system.  
+
+
+{\ttfamily \#include $<$stddef.\+h$>$}\newline
+{\ttfamily \#include $<$string.\+h$>$}\newline
+{\ttfamily \#include $<$stdint.\+h$>$}\newline
+{\ttfamily \#include $<$cmath$>$}\newline
+{\ttfamily \#include $<$type\+\_\+traits$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+HAL/\+AP\+\_\+\+HAL.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+HAL/utility/\+Ring\+Buffer.\+h$>$}\newline
+{\ttfamily \#include $<$Storage\+Manager/\+Storage\+Manager.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Scripting/\+AP\+\_\+\+Scripting\+\_\+config.\+h$>$}\newline
+{\ttfamily \#include "{}AP\+\_\+\+Param\+\_\+config.\+h"{}}\newline
+{\ttfamily \#include "{}float.\+h"{}}\newline
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{class_a_p___param}{AP\+\_\+\+Param}}
+\item 
+struct \mbox{\hyperlink{struct_a_p___param_1_1_group_info}{AP\+\_\+\+Param\+::\+Group\+Info}}
+\item 
+struct \mbox{\hyperlink{struct_a_p___param_1_1_info}{AP\+\_\+\+Param\+::\+Info}}
+\item 
+struct \mbox{\hyperlink{struct_a_p___param_1_1_conversion_info}{AP\+\_\+\+Param\+::\+Conversion\+Info}}
+\item 
+struct \mbox{\hyperlink{struct_a_p___param_1_1defaults__table__struct}{AP\+\_\+\+Param\+::defaults\+\_\+table\+\_\+struct}}
+\item 
+struct \mbox{\hyperlink{struct_a_p___param_1_1_param_token}{AP\+\_\+\+Param\+::\+Param\+Token}}
+\item 
+struct \mbox{\hyperlink{struct_a_p___param_1_1_group_nesting}{AP\+\_\+\+Param\+::\+Group\+Nesting}}
+\item 
+struct \mbox{\hyperlink{struct_a_p___param_1_1_g2_object_conversion}{AP\+\_\+\+Param\+::\+G2\+Object\+Conversion}}
+\item 
+struct \mbox{\hyperlink{struct_a_p___param_1_1_top_level_object_conversion}{AP\+\_\+\+Param\+::\+Top\+Level\+Object\+Conversion}}
+\item 
+struct \mbox{\hyperlink{struct_a_p___param_1_1_e_e_p_r_o_m__header}{AP\+\_\+\+Param\+::\+EEPROM\+\_\+header}}
+\item 
+struct \mbox{\hyperlink{struct_a_p___param_1_1_param__header}{AP\+\_\+\+Param\+::\+Param\+\_\+header}}
+\item 
+struct \mbox{\hyperlink{struct_a_p___param_1_1param__override}{AP\+\_\+\+Param\+::param\+\_\+override}}
+\item 
+struct \mbox{\hyperlink{struct_a_p___param_1_1param__save}{AP\+\_\+\+Param\+::param\+\_\+save}}
+\item 
+struct \mbox{\hyperlink{struct_a_p___param_1_1defaults__list}{AP\+\_\+\+Param\+::defaults\+\_\+list}}
+\item 
+class \mbox{\hyperlink{class_a_p___param_t_base}{AP\+\_\+\+Param\+TBase$<$ T, PT $>$}}
+\item 
+class \mbox{\hyperlink{class_a_p___param_t}{AP\+\_\+\+Param\+T$<$ T, PT $>$}}
+\item 
+class \mbox{\hyperlink{class_a_p___param_t_3_01float_00_01_a_p___p_a_r_a_m___f_l_o_a_t_01_4}{AP\+\_\+\+Param\+T$<$ float, AP\+\_\+\+PARAM\+\_\+\+FLOAT $>$}}
+\item 
+class \mbox{\hyperlink{class_a_p___param_v}{AP\+\_\+\+Param\+V$<$ T, PT $>$}}
+\item 
+class \mbox{\hyperlink{class_a_p___enum}{AP\+\_\+\+Enum$<$ eclass $>$}}
+\item 
+class \mbox{\hyperlink{class_a_p___enum16}{AP\+\_\+\+Enum16$<$ eclass $>$}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Namespaces}
+\begin{DoxyCompactItemize}
+\item 
+namespace \mbox{\hyperlink{namespace_a_p}{AP}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{_a_p___param_8h_aa3bb4b668e5fbde18d86c993e24b2624}{AP\+\_\+\+MAX\+\_\+\+NAME\+\_\+\+SIZE}}~16
+\item 
+\#define \mbox{\hyperlink{_a_p___param_8h_aa766834676a5cad0ce863d95e3f66032}{AP\+\_\+\+PARAM\+\_\+\+KEY\+\_\+\+DUMP}}~0
+\item 
+\#define \mbox{\hyperlink{_a_p___param_8h_a922ca05a91ee7e4e0b50a3bc7f053e5d}{AP\+\_\+\+PARAM\+\_\+\+DEFAULTS\+\_\+\+ENABLED}}~1
+\item 
+\#define \mbox{\hyperlink{_a_p___param_8h_af6fabb3693660a2e8ca8e8c8026dade6}{AP\+\_\+\+PARAM\+\_\+\+MAX\+\_\+\+EMBEDDED\+\_\+\+PARAM}}~0
+\item 
+\#define \mbox{\hyperlink{_a_p___param_8h_ab0a4f93237f8936d67b45b333c1525b5}{AP\+\_\+\+PARAM\+\_\+\+DYNAMIC\+\_\+\+ENABLED}}~AP\+\_\+\+SCRIPTING\+\_\+\+ENABLED
+\item 
+\#define \mbox{\hyperlink{_a_p___param_8h_ab3e49d174efa1d897bfad6304ffbfe85}{AP\+\_\+\+PARAM\+\_\+\+MAX\+\_\+\+DYNAMIC}}~10
+\item 
+\#define \mbox{\hyperlink{_a_p___param_8h_a1bb4fc5860bce40a8f90444dabb1c739}{AP\+\_\+\+PARAM\+\_\+\+DYNAMIC\+\_\+\+KEY\+\_\+\+BASE}}~300
+\item 
+\#define \mbox{\hyperlink{_a_p___param_8h_a2cc26cf62866190adce4d3d9daee2705}{AP\+\_\+\+PARAM\+\_\+\+FLAG\+\_\+\+NESTED\+\_\+\+OFFSET}}~(1$<$$<$0)
+\item 
+\#define \mbox{\hyperlink{_a_p___param_8h_a19b6b43a0e44f07bb75d4bcbafcf2d52}{AP\+\_\+\+PARAM\+\_\+\+FLAG\+\_\+\+POINTER}}~(1$<$$<$1)
+\item 
+\#define \mbox{\hyperlink{_a_p___param_8h_ae25c1c7495435989f8be5781c86be078}{AP\+\_\+\+PARAM\+\_\+\+FLAG\+\_\+\+ENABLE}}~(1$<$$<$2)
+\item 
+\#define \mbox{\hyperlink{_a_p___param_8h_a18ebaf95bed3f2b7385a88d1b65ed57c}{AP\+\_\+\+PARAM\+\_\+\+FLAG\+\_\+\+NO\+\_\+\+SHIFT}}~(1$<$$<$3)
+\item 
+\#define \mbox{\hyperlink{_a_p___param_8h_a7797b16b07224835efbb7f93c20bfc37}{AP\+\_\+\+PARAM\+\_\+\+FLAG\+\_\+\+INFO\+\_\+\+POINTER}}~(1$<$$<$4)
+\item 
+\#define \mbox{\hyperlink{_a_p___param_8h_a834a5e253c11160e503baa56010811ec}{AP\+\_\+\+PARAM\+\_\+\+FLAG\+\_\+\+INTERNAL\+\_\+\+USE\+\_\+\+ONLY}}~(1$<$$<$5)
+\item 
+\#define \mbox{\hyperlink{_a_p___param_8h_a876dbfccb8800455b6fee21aba43ed16}{AP\+\_\+\+PARAM\+\_\+\+FLAG\+\_\+\+HIDDEN}}~(1$<$$<$6)
+\item 
+\#define \mbox{\hyperlink{_a_p___param_8h_a680243ae7a79bce0cdb8e1df75e88216}{AP\+\_\+\+PARAM\+\_\+\+FLAG\+\_\+\+DEFAULT\+\_\+\+POINTER}}~(1$<$$<$7)
+\item 
+\#define \mbox{\hyperlink{_a_p___param_8h_a73ea5bdd7b1e2dc56217b7197e7d145e}{AP\+\_\+\+PARAM\+\_\+\+FRAME\+\_\+\+TYPE\+\_\+\+SHIFT}}~8
+\item 
+\#define \mbox{\hyperlink{_a_p___param_8h_afdcffd80a5fa249148be6d8fdc63cb3c}{AP\+\_\+\+PARAM\+\_\+\+FRAME\+\_\+\+COPTER}}~(1$<$$<$0)
+\item 
+\#define \mbox{\hyperlink{_a_p___param_8h_a3e9b3c0ae77600ea4c525da857c90846}{AP\+\_\+\+PARAM\+\_\+\+FRAME\+\_\+\+ROVER}}~(1$<$$<$1)
+\item 
+\#define \mbox{\hyperlink{_a_p___param_8h_a5def49b63b71690b19ea5a19ee3b4788}{AP\+\_\+\+PARAM\+\_\+\+FRAME\+\_\+\+PLANE}}~(1$<$$<$2)
+\item 
+\#define \mbox{\hyperlink{_a_p___param_8h_aaccf2c99c335d606cf6a851c02835e46}{AP\+\_\+\+PARAM\+\_\+\+FRAME\+\_\+\+SUB}}~(1$<$$<$3)
+\item 
+\#define \mbox{\hyperlink{_a_p___param_8h_a9838c03b98e6652d227f617eb2757dd9}{AP\+\_\+\+PARAM\+\_\+\+FRAME\+\_\+\+TRICOPTER}}~(1$<$$<$4)
+\item 
+\#define \mbox{\hyperlink{_a_p___param_8h_ac1328ddd823ea908dfe71e10c9a36a2e}{AP\+\_\+\+PARAM\+\_\+\+FRAME\+\_\+\+HELI}}~(1$<$$<$5)
+\item 
+\#define \mbox{\hyperlink{_a_p___param_8h_abdeb64e8a55f7ae469128b38beeb139c}{AP\+\_\+\+PARAM\+\_\+\+FRAME\+\_\+\+BLIMP}}~(1$<$$<$6)
+\item 
+\#define \mbox{\hyperlink{_a_p___param_8h_a3227bf334e418bb2e80d550e6bfe940a}{AP\+\_\+\+VAROFFSET}}(clazz,  element)
+\item 
+\#define \mbox{\hyperlink{_a_p___param_8h_aa54474261654344f4cfc8cfa9011d519}{AP\+\_\+\+CLASSTYPE}}(clazz,  element)
+\item 
+\#define \mbox{\hyperlink{_a_p___param_8h_ac24e2eb16c2194e975d27e47ddcb7f1c}{AP\+\_\+\+GROUPINFO\+\_\+\+FLAGS}}(name,  idx,  clazz,  element,  def,  flags)
+\item 
+\#define \mbox{\hyperlink{_a_p___param_8h_a752a6a1d27589c64a386ab2818e7057d}{AP\+\_\+\+GROUPINFO\+\_\+\+FRAME}}(name,  idx,  clazz,  element,  def,  frame\+\_\+flags)
+\item 
+\#define \mbox{\hyperlink{_a_p___param_8h_a044f103a40a9e98a9df7c2354310fc60}{AP\+\_\+\+GROUPINFO\+\_\+\+FLAGS\+\_\+\+FRAME}}(name,  idx,  clazz,  element,  def,  flags,  frame\+\_\+flags)
+\item 
+\#define \mbox{\hyperlink{_a_p___param_8h_ae6f6624e36fa425cd5697c9fb76ce8f7}{AP\+\_\+\+GROUPINFO\+\_\+\+FLAGS\+\_\+\+DEFAULT\+\_\+\+POINTER}}(name,  idx,  clazz,  element,  def)
+\item 
+\#define \mbox{\hyperlink{_a_p___param_8h_a78a408c84f2a1bafde256ac650142e4d}{AP\+\_\+\+GROUPINFO}}(name,  idx,  clazz,  element,  def)
+\item 
+\#define \mbox{\hyperlink{_a_p___param_8h_a0a8f85b5d68c3b15980239a2a6c1d4fb}{AP\+\_\+\+NESTEDGROUPINFO}}(clazz,  idx)
+\item 
+\#define \mbox{\hyperlink{_a_p___param_8h_a16c360358c5d6a08d34f60921fd916a9}{AP\+\_\+\+SUBGROUPINFO}}(element,  name,  idx,  thisclazz,  elclazz)
+\item 
+\#define \mbox{\hyperlink{_a_p___param_8h_a1fc3014cf5831692db5dfaf5000c327e}{AP\+\_\+\+SUBGROUPEXTENSION}}(name,  idx,  clazz,  vinfo)
+\item 
+\#define \mbox{\hyperlink{_a_p___param_8h_a60f8a358134ca570faa6e18ad73db3bc}{AP\+\_\+\+SUBGROUPPTR}}(element,  name,  idx,  thisclazz,  elclazz)
+\item 
+\#define \mbox{\hyperlink{_a_p___param_8h_a9a7da31e8fac7e97f025ccf847cc0f73}{AP\+\_\+\+SUBGROUPVARPTR}}(element,  name,  idx,  thisclazz,  var\+\_\+info)
+\item 
+\#define \mbox{\hyperlink{_a_p___param_8h_a0f9acb038a5283b964b862aea8cc5051}{AP\+\_\+\+GROUPEND}}~\{ "{}"{}, 0,       \{ group\+\_\+info \+: nullptr \}, 0, 0x\+FF, \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9aa8690dbba25af279994dcbc242a55d377}{AP\+\_\+\+PARAM\+\_\+\+NONE}} \}
+\item 
+\#define \mbox{\hyperlink{_a_p___param_8h_a9ad88001e533f71e6dad7b3af87dcde8}{GSCALAR}}(v,  name,  def)
+\item 
+\#define \mbox{\hyperlink{_a_p___param_8h_ae33342fc616c749837f458e3670adf9f}{GARRAY}}(v,  index,  name,  def)
+\item 
+\#define \mbox{\hyperlink{_a_p___param_8h_a62d7ae1b4c6ac0f54ac9e6ea856da341}{ASCALAR}}(v,  name,  def)
+\item 
+\#define \mbox{\hyperlink{_a_p___param_8h_ab7dde9d2597cfb5be482fa9c964d0781}{GGROUP}}(v,  name,  class)
+\item 
+\#define \mbox{\hyperlink{_a_p___param_8h_a129dd0de376d8533f33cb563dc734a95}{GOBJECT}}(v,  name,  class)
+\item 
+\#define \mbox{\hyperlink{_a_p___param_8h_adcbf7176ee6f8509a5703e2d3c4fe008}{GOBJECTPTR}}(v,  name,  class)
+\item 
+\#define \mbox{\hyperlink{_a_p___param_8h_a613512126432ee0828334a95f913aa67}{GOBJECTVARPTR}}(v,  name,  var\+\_\+info\+\_\+ptr)
+\item 
+\#define \mbox{\hyperlink{_a_p___param_8h_a8dd5c2bc9949fcb80328a4d06f1c3533}{GOBJECTN}}(v,  pname,  name,  class)
+\item 
+\#define \mbox{\hyperlink{_a_p___param_8h_a18cd0039ea78411ca58a5c4e3c1b7d10}{PARAM\+\_\+\+VEHICLE\+\_\+\+INFO}}~\{ "{}"{},   (const void \texorpdfstring{$\ast$}{*})\&\mbox{\hyperlink{test__find__by__name_8cpp_a3affdf44cfeedad7e5cb2805ef34a93c}{AP\+\_\+\+PARAM\+\_\+\+VEHICLE\+\_\+\+NAME}},         \{group\+\_\+info \+: AP\+\_\+\+Vehicle\+::var\+\_\+info\}, 0,                                                  Parameters\+::k\+\_\+param\+\_\+vehicle,        \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9aa490b5a43eccfbe00965b45cb52ddd273}{AP\+\_\+\+PARAM\+\_\+\+GROUP}} \}
+\item 
+\#define \mbox{\hyperlink{_a_p___param_8h_a884f2de9ef9b3ba0cf6e1822ae8231b0}{AP\+\_\+\+VAREND}}~\{ "{}"{},   nullptr,                                      \{group\+\_\+info \+: nullptr \},             0,                                                  0,                                  \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9aa8690dbba25af279994dcbc242a55d377}{AP\+\_\+\+PARAM\+\_\+\+NONE}} \}
+\item 
+\#define \mbox{\hyperlink{_a_p___param_8h_a88ed630e7f49caee615b26a407b2b18b}{AP\+\_\+\+GROUP\+\_\+\+ELEM\+\_\+\+IDX}}(subgrp\+\_\+idx,  grp\+\_\+idx)
+\item 
+\#define \mbox{\hyperlink{_a_p___param_8h_af6c1239849d323d8fd5c163463cbc599}{AP\+\_\+\+PARAMDEF}}(\+\_\+t,  \+\_\+suffix,  \+\_\+pt)
+\item 
+\#define \mbox{\hyperlink{_a_p___param_8h_a6a25bc7681724e4bdc2228ab099b2411}{AP\+\_\+\+PARAMDEFV}}(\+\_\+t,  \+\_\+suffix,  \+\_\+pt)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+enum \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\+\_\+var\+\_\+type}} \{ \newline
+\mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9aa8690dbba25af279994dcbc242a55d377}{AP\+\_\+\+PARAM\+\_\+\+NONE}} = 0
+, \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9aae846a3e359a88214fe754f3862bc9347}{AP\+\_\+\+PARAM\+\_\+\+INT8}} = 1
+, \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9aa0b4d6edc70defa90b393a877f6178d42}{AP\+\_\+\+PARAM\+\_\+\+INT16}} = 2
+, \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9aa4cc8155d0281f24ea7d8069ad6004395}{AP\+\_\+\+PARAM\+\_\+\+INT32}} = 3
+, \newline
+\mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9aa6b298bc938d9667ff3d25c0e8b94c349}{AP\+\_\+\+PARAM\+\_\+\+FLOAT}} = 4
+, \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9aa846f7330cec6d6a4b9adb1b08346ba67}{AP\+\_\+\+PARAM\+\_\+\+VECTOR3F}} = 5
+, \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9aa490b5a43eccfbe00965b45cb52ddd273}{AP\+\_\+\+PARAM\+\_\+\+GROUP}} = 6
+ \}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_a_p___param}{AP\+\_\+\+Param}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{namespace_a_p_a10ae077ef5f2ec66a02166eb78f5d8b2}{AP\+::param}} ()
+\item 
+\mbox{\hyperlink{_a_p___param_8h_a8d33e2c949cdb12026e4a5ec12c56b72}{AP\+\_\+\+PARAMDEF}} (float, Float, \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9aa6b298bc938d9667ff3d25c0e8b94c349}{AP\+\_\+\+PARAM\+\_\+\+FLOAT}})
+\item 
+\mbox{\hyperlink{_a_p___param_8h_a315a3f5b523ecf749488b2bd3d1a6fcc}{AP\+\_\+\+PARAMDEF}} (int8\+\_\+t, Int8, \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9aae846a3e359a88214fe754f3862bc9347}{AP\+\_\+\+PARAM\+\_\+\+INT8}})
+\item 
+\mbox{\hyperlink{_a_p___param_8h_ae6b5b9220a07009f4b58d90c5e76d8fb}{AP\+\_\+\+PARAMDEF}} (int16\+\_\+t, Int16, \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9aa0b4d6edc70defa90b393a877f6178d42}{AP\+\_\+\+PARAM\+\_\+\+INT16}})
+\item 
+\mbox{\hyperlink{_a_p___param_8h_a197e8c46b10daccc1294893bea5dffd1}{AP\+\_\+\+PARAMDEF}} (int32\+\_\+t, Int32, \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9aa4cc8155d0281f24ea7d8069ad6004395}{AP\+\_\+\+PARAM\+\_\+\+INT32}})
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+A system for managing and storing variables that are of general interest to the system. 
+
+
+
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{_a_p___param_8h_aa54474261654344f4cfc8cfa9011d519}\index{AP\_Param.h@{AP\_Param.h}!AP\_CLASSTYPE@{AP\_CLASSTYPE}}
+\index{AP\_CLASSTYPE@{AP\_CLASSTYPE}!AP\_Param.h@{AP\_Param.h}}
+\doxysubsubsection{\texorpdfstring{AP\_CLASSTYPE}{AP\_CLASSTYPE}}
+{\footnotesize\ttfamily \label{_a_p___param_8h_aa54474261654344f4cfc8cfa9011d519} 
+\#define AP\+\_\+\+CLASSTYPE(\begin{DoxyParamCaption}\item[{}]{clazz}{, }\item[{}]{element}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{((uint8\_t)(std::remove\_reference<\textcolor{keyword}{decltype}(clazz::element)>::type::vtype))}
+
+\end{DoxyCode}
+\Hypertarget{_a_p___param_8h_a88ed630e7f49caee615b26a407b2b18b}\index{AP\_Param.h@{AP\_Param.h}!AP\_GROUP\_ELEM\_IDX@{AP\_GROUP\_ELEM\_IDX}}
+\index{AP\_GROUP\_ELEM\_IDX@{AP\_GROUP\_ELEM\_IDX}!AP\_Param.h@{AP\_Param.h}}
+\doxysubsubsection{\texorpdfstring{AP\_GROUP\_ELEM\_IDX}{AP\_GROUP\_ELEM\_IDX}}
+{\footnotesize\ttfamily \label{_a_p___param_8h_a88ed630e7f49caee615b26a407b2b18b} 
+\#define AP\+\_\+\+GROUP\+\_\+\+ELEM\+\_\+\+IDX(\begin{DoxyParamCaption}\item[{}]{subgrp\+\_\+idx}{, }\item[{}]{grp\+\_\+idx}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{(grp\_idx\ <<\ 6\ |\ subgrp\_idx)}
+
+\end{DoxyCode}
+\Hypertarget{_a_p___param_8h_a0f9acb038a5283b964b862aea8cc5051}\index{AP\_Param.h@{AP\_Param.h}!AP\_GROUPEND@{AP\_GROUPEND}}
+\index{AP\_GROUPEND@{AP\_GROUPEND}!AP\_Param.h@{AP\_Param.h}}
+\doxysubsubsection{\texorpdfstring{AP\_GROUPEND}{AP\_GROUPEND}}
+{\footnotesize\ttfamily \label{_a_p___param_8h_a0f9acb038a5283b964b862aea8cc5051} 
+\#define AP\+\_\+\+GROUPEND~\{ "{}"{}, 0,       \{ group\+\_\+info \+: nullptr \}, 0, 0x\+FF, \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9aa8690dbba25af279994dcbc242a55d377}{AP\+\_\+\+PARAM\+\_\+\+NONE}} \}}
+
+\Hypertarget{_a_p___param_8h_a78a408c84f2a1bafde256ac650142e4d}\index{AP\_Param.h@{AP\_Param.h}!AP\_GROUPINFO@{AP\_GROUPINFO}}
+\index{AP\_GROUPINFO@{AP\_GROUPINFO}!AP\_Param.h@{AP\_Param.h}}
+\doxysubsubsection{\texorpdfstring{AP\_GROUPINFO}{AP\_GROUPINFO}}
+{\footnotesize\ttfamily \label{_a_p___param_8h_a78a408c84f2a1bafde256ac650142e4d} 
+\#define AP\+\_\+\+GROUPINFO(\begin{DoxyParamCaption}\item[{}]{name}{, }\item[{}]{idx}{, }\item[{}]{clazz}{, }\item[{}]{element}{, }\item[{}]{def}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\mbox{\hyperlink{_a_p___param_8h_ac24e2eb16c2194e975d27e47ddcb7f1c}{AP\_GROUPINFO\_FLAGS}}(name,\ idx,\ clazz,\ element,\ def,\ 0)}
+
+\end{DoxyCode}
+\Hypertarget{_a_p___param_8h_ac24e2eb16c2194e975d27e47ddcb7f1c}\index{AP\_Param.h@{AP\_Param.h}!AP\_GROUPINFO\_FLAGS@{AP\_GROUPINFO\_FLAGS}}
+\index{AP\_GROUPINFO\_FLAGS@{AP\_GROUPINFO\_FLAGS}!AP\_Param.h@{AP\_Param.h}}
+\doxysubsubsection{\texorpdfstring{AP\_GROUPINFO\_FLAGS}{AP\_GROUPINFO\_FLAGS}}
+{\footnotesize\ttfamily \label{_a_p___param_8h_ac24e2eb16c2194e975d27e47ddcb7f1c} 
+\#define AP\+\_\+\+GROUPINFO\+\_\+\+FLAGS(\begin{DoxyParamCaption}\item[{}]{name}{, }\item[{}]{idx}{, }\item[{}]{clazz}{, }\item[{}]{element}{, }\item[{}]{def}{, }\item[{}]{flags}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\{\ name,\ \mbox{\hyperlink{_a_p___param_8h_a3227bf334e418bb2e80d550e6bfe940a}{AP\_VAROFFSET}}(clazz,\ element),\ \{def\_value\ :\ def\},\ flags,\ idx,\ \mbox{\hyperlink{_a_p___param_8h_aa54474261654344f4cfc8cfa9011d519}{AP\_CLASSTYPE}}(clazz,\ element)\}}
+
+\end{DoxyCode}
+\Hypertarget{_a_p___param_8h_ae6f6624e36fa425cd5697c9fb76ce8f7}\index{AP\_Param.h@{AP\_Param.h}!AP\_GROUPINFO\_FLAGS\_DEFAULT\_POINTER@{AP\_GROUPINFO\_FLAGS\_DEFAULT\_POINTER}}
+\index{AP\_GROUPINFO\_FLAGS\_DEFAULT\_POINTER@{AP\_GROUPINFO\_FLAGS\_DEFAULT\_POINTER}!AP\_Param.h@{AP\_Param.h}}
+\doxysubsubsection{\texorpdfstring{AP\_GROUPINFO\_FLAGS\_DEFAULT\_POINTER}{AP\_GROUPINFO\_FLAGS\_DEFAULT\_POINTER}}
+{\footnotesize\ttfamily \label{_a_p___param_8h_ae6f6624e36fa425cd5697c9fb76ce8f7} 
+\#define AP\+\_\+\+GROUPINFO\+\_\+\+FLAGS\+\_\+\+DEFAULT\+\_\+\+POINTER(\begin{DoxyParamCaption}\item[{}]{name}{, }\item[{}]{idx}{, }\item[{}]{clazz}{, }\item[{}]{element}{, }\item[{}]{def}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\{\ \ name,\ \mbox{\hyperlink{_a_p___param_8h_a3227bf334e418bb2e80d550e6bfe940a}{AP\_VAROFFSET}}(clazz,\ element),\ \{def\_value\_offset\ :\ \mbox{\hyperlink{_a_p___param_8h_a3227bf334e418bb2e80d550e6bfe940a}{AP\_VAROFFSET}}(clazz,\ element)\ -\/\ \mbox{\hyperlink{_a_p___param_8h_a3227bf334e418bb2e80d550e6bfe940a}{AP\_VAROFFSET}}(clazz,\ def)\},\ \mbox{\hyperlink{_a_p___param_8h_a680243ae7a79bce0cdb8e1df75e88216}{AP\_PARAM\_FLAG\_DEFAULT\_POINTER}},\ idx,\ \mbox{\hyperlink{_a_p___param_8h_aa54474261654344f4cfc8cfa9011d519}{AP\_CLASSTYPE}}(clazz,\ element)\ \}}
+
+\end{DoxyCode}
+\Hypertarget{_a_p___param_8h_a044f103a40a9e98a9df7c2354310fc60}\index{AP\_Param.h@{AP\_Param.h}!AP\_GROUPINFO\_FLAGS\_FRAME@{AP\_GROUPINFO\_FLAGS\_FRAME}}
+\index{AP\_GROUPINFO\_FLAGS\_FRAME@{AP\_GROUPINFO\_FLAGS\_FRAME}!AP\_Param.h@{AP\_Param.h}}
+\doxysubsubsection{\texorpdfstring{AP\_GROUPINFO\_FLAGS\_FRAME}{AP\_GROUPINFO\_FLAGS\_FRAME}}
+{\footnotesize\ttfamily \label{_a_p___param_8h_a044f103a40a9e98a9df7c2354310fc60} 
+\#define AP\+\_\+\+GROUPINFO\+\_\+\+FLAGS\+\_\+\+FRAME(\begin{DoxyParamCaption}\item[{}]{name}{, }\item[{}]{idx}{, }\item[{}]{clazz}{, }\item[{}]{element}{, }\item[{}]{def}{, }\item[{}]{flags}{, }\item[{}]{frame\+\_\+flags}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\mbox{\hyperlink{_a_p___param_8h_ac24e2eb16c2194e975d27e47ddcb7f1c}{AP\_GROUPINFO\_FLAGS}}(name,\ idx,\ clazz,\ element,\ def,\ flags|((frame\_flags)<<\mbox{\hyperlink{_a_p___param_8h_a73ea5bdd7b1e2dc56217b7197e7d145e}{AP\_PARAM\_FRAME\_TYPE\_SHIFT}})\ )}
+
+\end{DoxyCode}
+\Hypertarget{_a_p___param_8h_a752a6a1d27589c64a386ab2818e7057d}\index{AP\_Param.h@{AP\_Param.h}!AP\_GROUPINFO\_FRAME@{AP\_GROUPINFO\_FRAME}}
+\index{AP\_GROUPINFO\_FRAME@{AP\_GROUPINFO\_FRAME}!AP\_Param.h@{AP\_Param.h}}
+\doxysubsubsection{\texorpdfstring{AP\_GROUPINFO\_FRAME}{AP\_GROUPINFO\_FRAME}}
+{\footnotesize\ttfamily \label{_a_p___param_8h_a752a6a1d27589c64a386ab2818e7057d} 
+\#define AP\+\_\+\+GROUPINFO\+\_\+\+FRAME(\begin{DoxyParamCaption}\item[{}]{name}{, }\item[{}]{idx}{, }\item[{}]{clazz}{, }\item[{}]{element}{, }\item[{}]{def}{, }\item[{}]{frame\+\_\+flags}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\mbox{\hyperlink{_a_p___param_8h_ac24e2eb16c2194e975d27e47ddcb7f1c}{AP\_GROUPINFO\_FLAGS}}(name,\ idx,\ clazz,\ element,\ def,\ (frame\_flags)<<\mbox{\hyperlink{_a_p___param_8h_a73ea5bdd7b1e2dc56217b7197e7d145e}{AP\_PARAM\_FRAME\_TYPE\_SHIFT}}\ )}
+
+\end{DoxyCode}
+\Hypertarget{_a_p___param_8h_aa3bb4b668e5fbde18d86c993e24b2624}\index{AP\_Param.h@{AP\_Param.h}!AP\_MAX\_NAME\_SIZE@{AP\_MAX\_NAME\_SIZE}}
+\index{AP\_MAX\_NAME\_SIZE@{AP\_MAX\_NAME\_SIZE}!AP\_Param.h@{AP\_Param.h}}
+\doxysubsubsection{\texorpdfstring{AP\_MAX\_NAME\_SIZE}{AP\_MAX\_NAME\_SIZE}}
+{\footnotesize\ttfamily \label{_a_p___param_8h_aa3bb4b668e5fbde18d86c993e24b2624} 
+\#define AP\+\_\+\+MAX\+\_\+\+NAME\+\_\+\+SIZE~16}
+
+\Hypertarget{_a_p___param_8h_a0a8f85b5d68c3b15980239a2a6c1d4fb}\index{AP\_Param.h@{AP\_Param.h}!AP\_NESTEDGROUPINFO@{AP\_NESTEDGROUPINFO}}
+\index{AP\_NESTEDGROUPINFO@{AP\_NESTEDGROUPINFO}!AP\_Param.h@{AP\_Param.h}}
+\doxysubsubsection{\texorpdfstring{AP\_NESTEDGROUPINFO}{AP\_NESTEDGROUPINFO}}
+{\footnotesize\ttfamily \label{_a_p___param_8h_a0a8f85b5d68c3b15980239a2a6c1d4fb} 
+\#define AP\+\_\+\+NESTEDGROUPINFO(\begin{DoxyParamCaption}\item[{}]{clazz}{, }\item[{}]{idx}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\{\ \textcolor{stringliteral}{"{}"{}},\ 0,\ \{\ group\_info\ :\ clazz::var\_info\ \},\ 0,\ idx,\ \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9aa490b5a43eccfbe00965b45cb52ddd273}{AP\_PARAM\_GROUP}}\ \}}
+
+\end{DoxyCode}
+\Hypertarget{_a_p___param_8h_a922ca05a91ee7e4e0b50a3bc7f053e5d}\index{AP\_Param.h@{AP\_Param.h}!AP\_PARAM\_DEFAULTS\_ENABLED@{AP\_PARAM\_DEFAULTS\_ENABLED}}
+\index{AP\_PARAM\_DEFAULTS\_ENABLED@{AP\_PARAM\_DEFAULTS\_ENABLED}!AP\_Param.h@{AP\_Param.h}}
+\doxysubsubsection{\texorpdfstring{AP\_PARAM\_DEFAULTS\_ENABLED}{AP\_PARAM\_DEFAULTS\_ENABLED}}
+{\footnotesize\ttfamily \label{_a_p___param_8h_a922ca05a91ee7e4e0b50a3bc7f053e5d} 
+\#define AP\+\_\+\+PARAM\+\_\+\+DEFAULTS\+\_\+\+ENABLED~1}
+
+\Hypertarget{_a_p___param_8h_ab0a4f93237f8936d67b45b333c1525b5}\index{AP\_Param.h@{AP\_Param.h}!AP\_PARAM\_DYNAMIC\_ENABLED@{AP\_PARAM\_DYNAMIC\_ENABLED}}
+\index{AP\_PARAM\_DYNAMIC\_ENABLED@{AP\_PARAM\_DYNAMIC\_ENABLED}!AP\_Param.h@{AP\_Param.h}}
+\doxysubsubsection{\texorpdfstring{AP\_PARAM\_DYNAMIC\_ENABLED}{AP\_PARAM\_DYNAMIC\_ENABLED}}
+{\footnotesize\ttfamily \label{_a_p___param_8h_ab0a4f93237f8936d67b45b333c1525b5} 
+\#define AP\+\_\+\+PARAM\+\_\+\+DYNAMIC\+\_\+\+ENABLED~AP\+\_\+\+SCRIPTING\+\_\+\+ENABLED}
+
+\Hypertarget{_a_p___param_8h_a1bb4fc5860bce40a8f90444dabb1c739}\index{AP\_Param.h@{AP\_Param.h}!AP\_PARAM\_DYNAMIC\_KEY\_BASE@{AP\_PARAM\_DYNAMIC\_KEY\_BASE}}
+\index{AP\_PARAM\_DYNAMIC\_KEY\_BASE@{AP\_PARAM\_DYNAMIC\_KEY\_BASE}!AP\_Param.h@{AP\_Param.h}}
+\doxysubsubsection{\texorpdfstring{AP\_PARAM\_DYNAMIC\_KEY\_BASE}{AP\_PARAM\_DYNAMIC\_KEY\_BASE}}
+{\footnotesize\ttfamily \label{_a_p___param_8h_a1bb4fc5860bce40a8f90444dabb1c739} 
+\#define AP\+\_\+\+PARAM\+\_\+\+DYNAMIC\+\_\+\+KEY\+\_\+\+BASE~300}
+
+\Hypertarget{_a_p___param_8h_a680243ae7a79bce0cdb8e1df75e88216}\index{AP\_Param.h@{AP\_Param.h}!AP\_PARAM\_FLAG\_DEFAULT\_POINTER@{AP\_PARAM\_FLAG\_DEFAULT\_POINTER}}
+\index{AP\_PARAM\_FLAG\_DEFAULT\_POINTER@{AP\_PARAM\_FLAG\_DEFAULT\_POINTER}!AP\_Param.h@{AP\_Param.h}}
+\doxysubsubsection{\texorpdfstring{AP\_PARAM\_FLAG\_DEFAULT\_POINTER}{AP\_PARAM\_FLAG\_DEFAULT\_POINTER}}
+{\footnotesize\ttfamily \label{_a_p___param_8h_a680243ae7a79bce0cdb8e1df75e88216} 
+\#define AP\+\_\+\+PARAM\+\_\+\+FLAG\+\_\+\+DEFAULT\+\_\+\+POINTER~(1$<$$<$7)}
+
+\Hypertarget{_a_p___param_8h_ae25c1c7495435989f8be5781c86be078}\index{AP\_Param.h@{AP\_Param.h}!AP\_PARAM\_FLAG\_ENABLE@{AP\_PARAM\_FLAG\_ENABLE}}
+\index{AP\_PARAM\_FLAG\_ENABLE@{AP\_PARAM\_FLAG\_ENABLE}!AP\_Param.h@{AP\_Param.h}}
+\doxysubsubsection{\texorpdfstring{AP\_PARAM\_FLAG\_ENABLE}{AP\_PARAM\_FLAG\_ENABLE}}
+{\footnotesize\ttfamily \label{_a_p___param_8h_ae25c1c7495435989f8be5781c86be078} 
+\#define AP\+\_\+\+PARAM\+\_\+\+FLAG\+\_\+\+ENABLE~(1$<$$<$2)}
+
+\Hypertarget{_a_p___param_8h_a876dbfccb8800455b6fee21aba43ed16}\index{AP\_Param.h@{AP\_Param.h}!AP\_PARAM\_FLAG\_HIDDEN@{AP\_PARAM\_FLAG\_HIDDEN}}
+\index{AP\_PARAM\_FLAG\_HIDDEN@{AP\_PARAM\_FLAG\_HIDDEN}!AP\_Param.h@{AP\_Param.h}}
+\doxysubsubsection{\texorpdfstring{AP\_PARAM\_FLAG\_HIDDEN}{AP\_PARAM\_FLAG\_HIDDEN}}
+{\footnotesize\ttfamily \label{_a_p___param_8h_a876dbfccb8800455b6fee21aba43ed16} 
+\#define AP\+\_\+\+PARAM\+\_\+\+FLAG\+\_\+\+HIDDEN~(1$<$$<$6)}
+
+\Hypertarget{_a_p___param_8h_a7797b16b07224835efbb7f93c20bfc37}\index{AP\_Param.h@{AP\_Param.h}!AP\_PARAM\_FLAG\_INFO\_POINTER@{AP\_PARAM\_FLAG\_INFO\_POINTER}}
+\index{AP\_PARAM\_FLAG\_INFO\_POINTER@{AP\_PARAM\_FLAG\_INFO\_POINTER}!AP\_Param.h@{AP\_Param.h}}
+\doxysubsubsection{\texorpdfstring{AP\_PARAM\_FLAG\_INFO\_POINTER}{AP\_PARAM\_FLAG\_INFO\_POINTER}}
+{\footnotesize\ttfamily \label{_a_p___param_8h_a7797b16b07224835efbb7f93c20bfc37} 
+\#define AP\+\_\+\+PARAM\+\_\+\+FLAG\+\_\+\+INFO\+\_\+\+POINTER~(1$<$$<$4)}
+
+\Hypertarget{_a_p___param_8h_a834a5e253c11160e503baa56010811ec}\index{AP\_Param.h@{AP\_Param.h}!AP\_PARAM\_FLAG\_INTERNAL\_USE\_ONLY@{AP\_PARAM\_FLAG\_INTERNAL\_USE\_ONLY}}
+\index{AP\_PARAM\_FLAG\_INTERNAL\_USE\_ONLY@{AP\_PARAM\_FLAG\_INTERNAL\_USE\_ONLY}!AP\_Param.h@{AP\_Param.h}}
+\doxysubsubsection{\texorpdfstring{AP\_PARAM\_FLAG\_INTERNAL\_USE\_ONLY}{AP\_PARAM\_FLAG\_INTERNAL\_USE\_ONLY}}
+{\footnotesize\ttfamily \label{_a_p___param_8h_a834a5e253c11160e503baa56010811ec} 
+\#define AP\+\_\+\+PARAM\+\_\+\+FLAG\+\_\+\+INTERNAL\+\_\+\+USE\+\_\+\+ONLY~(1$<$$<$5)}
+
+\Hypertarget{_a_p___param_8h_a2cc26cf62866190adce4d3d9daee2705}\index{AP\_Param.h@{AP\_Param.h}!AP\_PARAM\_FLAG\_NESTED\_OFFSET@{AP\_PARAM\_FLAG\_NESTED\_OFFSET}}
+\index{AP\_PARAM\_FLAG\_NESTED\_OFFSET@{AP\_PARAM\_FLAG\_NESTED\_OFFSET}!AP\_Param.h@{AP\_Param.h}}
+\doxysubsubsection{\texorpdfstring{AP\_PARAM\_FLAG\_NESTED\_OFFSET}{AP\_PARAM\_FLAG\_NESTED\_OFFSET}}
+{\footnotesize\ttfamily \label{_a_p___param_8h_a2cc26cf62866190adce4d3d9daee2705} 
+\#define AP\+\_\+\+PARAM\+\_\+\+FLAG\+\_\+\+NESTED\+\_\+\+OFFSET~(1$<$$<$0)}
+
+\Hypertarget{_a_p___param_8h_a18ebaf95bed3f2b7385a88d1b65ed57c}\index{AP\_Param.h@{AP\_Param.h}!AP\_PARAM\_FLAG\_NO\_SHIFT@{AP\_PARAM\_FLAG\_NO\_SHIFT}}
+\index{AP\_PARAM\_FLAG\_NO\_SHIFT@{AP\_PARAM\_FLAG\_NO\_SHIFT}!AP\_Param.h@{AP\_Param.h}}
+\doxysubsubsection{\texorpdfstring{AP\_PARAM\_FLAG\_NO\_SHIFT}{AP\_PARAM\_FLAG\_NO\_SHIFT}}
+{\footnotesize\ttfamily \label{_a_p___param_8h_a18ebaf95bed3f2b7385a88d1b65ed57c} 
+\#define AP\+\_\+\+PARAM\+\_\+\+FLAG\+\_\+\+NO\+\_\+\+SHIFT~(1$<$$<$3)}
+
+\Hypertarget{_a_p___param_8h_a19b6b43a0e44f07bb75d4bcbafcf2d52}\index{AP\_Param.h@{AP\_Param.h}!AP\_PARAM\_FLAG\_POINTER@{AP\_PARAM\_FLAG\_POINTER}}
+\index{AP\_PARAM\_FLAG\_POINTER@{AP\_PARAM\_FLAG\_POINTER}!AP\_Param.h@{AP\_Param.h}}
+\doxysubsubsection{\texorpdfstring{AP\_PARAM\_FLAG\_POINTER}{AP\_PARAM\_FLAG\_POINTER}}
+{\footnotesize\ttfamily \label{_a_p___param_8h_a19b6b43a0e44f07bb75d4bcbafcf2d52} 
+\#define AP\+\_\+\+PARAM\+\_\+\+FLAG\+\_\+\+POINTER~(1$<$$<$1)}
+
+\Hypertarget{_a_p___param_8h_abdeb64e8a55f7ae469128b38beeb139c}\index{AP\_Param.h@{AP\_Param.h}!AP\_PARAM\_FRAME\_BLIMP@{AP\_PARAM\_FRAME\_BLIMP}}
+\index{AP\_PARAM\_FRAME\_BLIMP@{AP\_PARAM\_FRAME\_BLIMP}!AP\_Param.h@{AP\_Param.h}}
+\doxysubsubsection{\texorpdfstring{AP\_PARAM\_FRAME\_BLIMP}{AP\_PARAM\_FRAME\_BLIMP}}
+{\footnotesize\ttfamily \label{_a_p___param_8h_abdeb64e8a55f7ae469128b38beeb139c} 
+\#define AP\+\_\+\+PARAM\+\_\+\+FRAME\+\_\+\+BLIMP~(1$<$$<$6)}
+
+\Hypertarget{_a_p___param_8h_afdcffd80a5fa249148be6d8fdc63cb3c}\index{AP\_Param.h@{AP\_Param.h}!AP\_PARAM\_FRAME\_COPTER@{AP\_PARAM\_FRAME\_COPTER}}
+\index{AP\_PARAM\_FRAME\_COPTER@{AP\_PARAM\_FRAME\_COPTER}!AP\_Param.h@{AP\_Param.h}}
+\doxysubsubsection{\texorpdfstring{AP\_PARAM\_FRAME\_COPTER}{AP\_PARAM\_FRAME\_COPTER}}
+{\footnotesize\ttfamily \label{_a_p___param_8h_afdcffd80a5fa249148be6d8fdc63cb3c} 
+\#define AP\+\_\+\+PARAM\+\_\+\+FRAME\+\_\+\+COPTER~(1$<$$<$0)}
+
+\Hypertarget{_a_p___param_8h_ac1328ddd823ea908dfe71e10c9a36a2e}\index{AP\_Param.h@{AP\_Param.h}!AP\_PARAM\_FRAME\_HELI@{AP\_PARAM\_FRAME\_HELI}}
+\index{AP\_PARAM\_FRAME\_HELI@{AP\_PARAM\_FRAME\_HELI}!AP\_Param.h@{AP\_Param.h}}
+\doxysubsubsection{\texorpdfstring{AP\_PARAM\_FRAME\_HELI}{AP\_PARAM\_FRAME\_HELI}}
+{\footnotesize\ttfamily \label{_a_p___param_8h_ac1328ddd823ea908dfe71e10c9a36a2e} 
+\#define AP\+\_\+\+PARAM\+\_\+\+FRAME\+\_\+\+HELI~(1$<$$<$5)}
+
+\Hypertarget{_a_p___param_8h_a5def49b63b71690b19ea5a19ee3b4788}\index{AP\_Param.h@{AP\_Param.h}!AP\_PARAM\_FRAME\_PLANE@{AP\_PARAM\_FRAME\_PLANE}}
+\index{AP\_PARAM\_FRAME\_PLANE@{AP\_PARAM\_FRAME\_PLANE}!AP\_Param.h@{AP\_Param.h}}
+\doxysubsubsection{\texorpdfstring{AP\_PARAM\_FRAME\_PLANE}{AP\_PARAM\_FRAME\_PLANE}}
+{\footnotesize\ttfamily \label{_a_p___param_8h_a5def49b63b71690b19ea5a19ee3b4788} 
+\#define AP\+\_\+\+PARAM\+\_\+\+FRAME\+\_\+\+PLANE~(1$<$$<$2)}
+
+\Hypertarget{_a_p___param_8h_a3e9b3c0ae77600ea4c525da857c90846}\index{AP\_Param.h@{AP\_Param.h}!AP\_PARAM\_FRAME\_ROVER@{AP\_PARAM\_FRAME\_ROVER}}
+\index{AP\_PARAM\_FRAME\_ROVER@{AP\_PARAM\_FRAME\_ROVER}!AP\_Param.h@{AP\_Param.h}}
+\doxysubsubsection{\texorpdfstring{AP\_PARAM\_FRAME\_ROVER}{AP\_PARAM\_FRAME\_ROVER}}
+{\footnotesize\ttfamily \label{_a_p___param_8h_a3e9b3c0ae77600ea4c525da857c90846} 
+\#define AP\+\_\+\+PARAM\+\_\+\+FRAME\+\_\+\+ROVER~(1$<$$<$1)}
+
+\Hypertarget{_a_p___param_8h_aaccf2c99c335d606cf6a851c02835e46}\index{AP\_Param.h@{AP\_Param.h}!AP\_PARAM\_FRAME\_SUB@{AP\_PARAM\_FRAME\_SUB}}
+\index{AP\_PARAM\_FRAME\_SUB@{AP\_PARAM\_FRAME\_SUB}!AP\_Param.h@{AP\_Param.h}}
+\doxysubsubsection{\texorpdfstring{AP\_PARAM\_FRAME\_SUB}{AP\_PARAM\_FRAME\_SUB}}
+{\footnotesize\ttfamily \label{_a_p___param_8h_aaccf2c99c335d606cf6a851c02835e46} 
+\#define AP\+\_\+\+PARAM\+\_\+\+FRAME\+\_\+\+SUB~(1$<$$<$3)}
+
+\Hypertarget{_a_p___param_8h_a9838c03b98e6652d227f617eb2757dd9}\index{AP\_Param.h@{AP\_Param.h}!AP\_PARAM\_FRAME\_TRICOPTER@{AP\_PARAM\_FRAME\_TRICOPTER}}
+\index{AP\_PARAM\_FRAME\_TRICOPTER@{AP\_PARAM\_FRAME\_TRICOPTER}!AP\_Param.h@{AP\_Param.h}}
+\doxysubsubsection{\texorpdfstring{AP\_PARAM\_FRAME\_TRICOPTER}{AP\_PARAM\_FRAME\_TRICOPTER}}
+{\footnotesize\ttfamily \label{_a_p___param_8h_a9838c03b98e6652d227f617eb2757dd9} 
+\#define AP\+\_\+\+PARAM\+\_\+\+FRAME\+\_\+\+TRICOPTER~(1$<$$<$4)}
+
+\Hypertarget{_a_p___param_8h_a73ea5bdd7b1e2dc56217b7197e7d145e}\index{AP\_Param.h@{AP\_Param.h}!AP\_PARAM\_FRAME\_TYPE\_SHIFT@{AP\_PARAM\_FRAME\_TYPE\_SHIFT}}
+\index{AP\_PARAM\_FRAME\_TYPE\_SHIFT@{AP\_PARAM\_FRAME\_TYPE\_SHIFT}!AP\_Param.h@{AP\_Param.h}}
+\doxysubsubsection{\texorpdfstring{AP\_PARAM\_FRAME\_TYPE\_SHIFT}{AP\_PARAM\_FRAME\_TYPE\_SHIFT}}
+{\footnotesize\ttfamily \label{_a_p___param_8h_a73ea5bdd7b1e2dc56217b7197e7d145e} 
+\#define AP\+\_\+\+PARAM\+\_\+\+FRAME\+\_\+\+TYPE\+\_\+\+SHIFT~8}
+
+\Hypertarget{_a_p___param_8h_aa766834676a5cad0ce863d95e3f66032}\index{AP\_Param.h@{AP\_Param.h}!AP\_PARAM\_KEY\_DUMP@{AP\_PARAM\_KEY\_DUMP}}
+\index{AP\_PARAM\_KEY\_DUMP@{AP\_PARAM\_KEY\_DUMP}!AP\_Param.h@{AP\_Param.h}}
+\doxysubsubsection{\texorpdfstring{AP\_PARAM\_KEY\_DUMP}{AP\_PARAM\_KEY\_DUMP}}
+{\footnotesize\ttfamily \label{_a_p___param_8h_aa766834676a5cad0ce863d95e3f66032} 
+\#define AP\+\_\+\+PARAM\+\_\+\+KEY\+\_\+\+DUMP~0}
+
+\Hypertarget{_a_p___param_8h_ab3e49d174efa1d897bfad6304ffbfe85}\index{AP\_Param.h@{AP\_Param.h}!AP\_PARAM\_MAX\_DYNAMIC@{AP\_PARAM\_MAX\_DYNAMIC}}
+\index{AP\_PARAM\_MAX\_DYNAMIC@{AP\_PARAM\_MAX\_DYNAMIC}!AP\_Param.h@{AP\_Param.h}}
+\doxysubsubsection{\texorpdfstring{AP\_PARAM\_MAX\_DYNAMIC}{AP\_PARAM\_MAX\_DYNAMIC}}
+{\footnotesize\ttfamily \label{_a_p___param_8h_ab3e49d174efa1d897bfad6304ffbfe85} 
+\#define AP\+\_\+\+PARAM\+\_\+\+MAX\+\_\+\+DYNAMIC~10}
+
+\Hypertarget{_a_p___param_8h_af6fabb3693660a2e8ca8e8c8026dade6}\index{AP\_Param.h@{AP\_Param.h}!AP\_PARAM\_MAX\_EMBEDDED\_PARAM@{AP\_PARAM\_MAX\_EMBEDDED\_PARAM}}
+\index{AP\_PARAM\_MAX\_EMBEDDED\_PARAM@{AP\_PARAM\_MAX\_EMBEDDED\_PARAM}!AP\_Param.h@{AP\_Param.h}}
+\doxysubsubsection{\texorpdfstring{AP\_PARAM\_MAX\_EMBEDDED\_PARAM}{AP\_PARAM\_MAX\_EMBEDDED\_PARAM}}
+{\footnotesize\ttfamily \label{_a_p___param_8h_af6fabb3693660a2e8ca8e8c8026dade6} 
+\#define AP\+\_\+\+PARAM\+\_\+\+MAX\+\_\+\+EMBEDDED\+\_\+\+PARAM~0}
+
+\Hypertarget{_a_p___param_8h_af6c1239849d323d8fd5c163463cbc599}\index{AP\_Param.h@{AP\_Param.h}!AP\_PARAMDEF@{AP\_PARAMDEF}}
+\index{AP\_PARAMDEF@{AP\_PARAMDEF}!AP\_Param.h@{AP\_Param.h}}
+\doxysubsubsection{\texorpdfstring{AP\_PARAMDEF}{AP\_PARAMDEF}}
+{\footnotesize\ttfamily \label{_a_p___param_8h_af6c1239849d323d8fd5c163463cbc599} 
+\#define AP\+\_\+\+PARAMDEF(\begin{DoxyParamCaption}\item[{}]{\+\_\+t}{, }\item[{}]{\+\_\+suffix}{, }\item[{}]{\+\_\+pt}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{typedef}\ \mbox{\hyperlink{class_a_p___param_t}{AP\_ParamT<\_t,\ \_pt>}}\ AP\_\ \#\#\ \_suffix;}
+
+\end{DoxyCode}
+Convenience macro for defining instances of the \doxylink{class_a_p___param_t}{AP\+\_\+\+ParamT} template. \Hypertarget{_a_p___param_8h_a6a25bc7681724e4bdc2228ab099b2411}\index{AP\_Param.h@{AP\_Param.h}!AP\_PARAMDEFV@{AP\_PARAMDEFV}}
+\index{AP\_PARAMDEFV@{AP\_PARAMDEFV}!AP\_Param.h@{AP\_Param.h}}
+\doxysubsubsection{\texorpdfstring{AP\_PARAMDEFV}{AP\_PARAMDEFV}}
+{\footnotesize\ttfamily \label{_a_p___param_8h_a6a25bc7681724e4bdc2228ab099b2411} 
+\#define AP\+\_\+\+PARAMDEFV(\begin{DoxyParamCaption}\item[{}]{\+\_\+t}{, }\item[{}]{\+\_\+suffix}{, }\item[{}]{\+\_\+pt}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\textcolor{keyword}{typedef}\ \mbox{\hyperlink{class_a_p___param_v}{AP\_ParamV<\_t,\ \_pt>}}\ AP\_\ \#\#\ \_suffix;}
+
+\end{DoxyCode}
+\Hypertarget{_a_p___param_8h_a1fc3014cf5831692db5dfaf5000c327e}\index{AP\_Param.h@{AP\_Param.h}!AP\_SUBGROUPEXTENSION@{AP\_SUBGROUPEXTENSION}}
+\index{AP\_SUBGROUPEXTENSION@{AP\_SUBGROUPEXTENSION}!AP\_Param.h@{AP\_Param.h}}
+\doxysubsubsection{\texorpdfstring{AP\_SUBGROUPEXTENSION}{AP\_SUBGROUPEXTENSION}}
+{\footnotesize\ttfamily \label{_a_p___param_8h_a1fc3014cf5831692db5dfaf5000c327e} 
+\#define AP\+\_\+\+SUBGROUPEXTENSION(\begin{DoxyParamCaption}\item[{}]{name}{, }\item[{}]{idx}{, }\item[{}]{clazz}{, }\item[{}]{vinfo}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\{\ name,\ 0,\ \{\ group\_info\ :\ clazz::vinfo\ \},\ \mbox{\hyperlink{_a_p___param_8h_a2cc26cf62866190adce4d3d9daee2705}{AP\_PARAM\_FLAG\_NESTED\_OFFSET}},\ idx,\ \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9aa490b5a43eccfbe00965b45cb52ddd273}{AP\_PARAM\_GROUP}}\ \}}
+
+\end{DoxyCode}
+\Hypertarget{_a_p___param_8h_a16c360358c5d6a08d34f60921fd916a9}\index{AP\_Param.h@{AP\_Param.h}!AP\_SUBGROUPINFO@{AP\_SUBGROUPINFO}}
+\index{AP\_SUBGROUPINFO@{AP\_SUBGROUPINFO}!AP\_Param.h@{AP\_Param.h}}
+\doxysubsubsection{\texorpdfstring{AP\_SUBGROUPINFO}{AP\_SUBGROUPINFO}}
+{\footnotesize\ttfamily \label{_a_p___param_8h_a16c360358c5d6a08d34f60921fd916a9} 
+\#define AP\+\_\+\+SUBGROUPINFO(\begin{DoxyParamCaption}\item[{}]{element}{, }\item[{}]{name}{, }\item[{}]{idx}{, }\item[{}]{thisclazz}{, }\item[{}]{elclazz}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\{\ name,\ \mbox{\hyperlink{_a_p___param_8h_a3227bf334e418bb2e80d550e6bfe940a}{AP\_VAROFFSET}}(thisclazz,\ element),\ \{\ group\_info\ :\ elclazz::var\_info\ \},\ \mbox{\hyperlink{_a_p___param_8h_a2cc26cf62866190adce4d3d9daee2705}{AP\_PARAM\_FLAG\_NESTED\_OFFSET}},\ idx,\ \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9aa490b5a43eccfbe00965b45cb52ddd273}{AP\_PARAM\_GROUP}}\ \}}
+
+\end{DoxyCode}
+\Hypertarget{_a_p___param_8h_a60f8a358134ca570faa6e18ad73db3bc}\index{AP\_Param.h@{AP\_Param.h}!AP\_SUBGROUPPTR@{AP\_SUBGROUPPTR}}
+\index{AP\_SUBGROUPPTR@{AP\_SUBGROUPPTR}!AP\_Param.h@{AP\_Param.h}}
+\doxysubsubsection{\texorpdfstring{AP\_SUBGROUPPTR}{AP\_SUBGROUPPTR}}
+{\footnotesize\ttfamily \label{_a_p___param_8h_a60f8a358134ca570faa6e18ad73db3bc} 
+\#define AP\+\_\+\+SUBGROUPPTR(\begin{DoxyParamCaption}\item[{}]{element}{, }\item[{}]{name}{, }\item[{}]{idx}{, }\item[{}]{thisclazz}{, }\item[{}]{elclazz}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\{\ name,\ \mbox{\hyperlink{_a_p___param_8h_a3227bf334e418bb2e80d550e6bfe940a}{AP\_VAROFFSET}}(thisclazz,\ element),\ \{\ group\_info\ :\ elclazz::var\_info\ \},\ \mbox{\hyperlink{_a_p___param_8h_a19b6b43a0e44f07bb75d4bcbafcf2d52}{AP\_PARAM\_FLAG\_POINTER}},\ idx,\ \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9aa490b5a43eccfbe00965b45cb52ddd273}{AP\_PARAM\_GROUP}}\ \}}
+
+\end{DoxyCode}
+\Hypertarget{_a_p___param_8h_a9a7da31e8fac7e97f025ccf847cc0f73}\index{AP\_Param.h@{AP\_Param.h}!AP\_SUBGROUPVARPTR@{AP\_SUBGROUPVARPTR}}
+\index{AP\_SUBGROUPVARPTR@{AP\_SUBGROUPVARPTR}!AP\_Param.h@{AP\_Param.h}}
+\doxysubsubsection{\texorpdfstring{AP\_SUBGROUPVARPTR}{AP\_SUBGROUPVARPTR}}
+{\footnotesize\ttfamily \label{_a_p___param_8h_a9a7da31e8fac7e97f025ccf847cc0f73} 
+\#define AP\+\_\+\+SUBGROUPVARPTR(\begin{DoxyParamCaption}\item[{}]{element}{, }\item[{}]{name}{, }\item[{}]{idx}{, }\item[{}]{thisclazz}{, }\item[{}]{var\+\_\+info}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\{\ name,\ \mbox{\hyperlink{_a_p___param_8h_a3227bf334e418bb2e80d550e6bfe940a}{AP\_VAROFFSET}}(thisclazz,\ element),\ \{\ group\_info\_ptr\ :\ \&var\_info\ \},\ \mbox{\hyperlink{_a_p___param_8h_a19b6b43a0e44f07bb75d4bcbafcf2d52}{AP\_PARAM\_FLAG\_POINTER}}\ |\ \mbox{\hyperlink{_a_p___param_8h_a7797b16b07224835efbb7f93c20bfc37}{AP\_PARAM\_FLAG\_INFO\_POINTER}},\ idx,\ \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9aa490b5a43eccfbe00965b45cb52ddd273}{AP\_PARAM\_GROUP}}\ \}}
+
+\end{DoxyCode}
+\Hypertarget{_a_p___param_8h_a884f2de9ef9b3ba0cf6e1822ae8231b0}\index{AP\_Param.h@{AP\_Param.h}!AP\_VAREND@{AP\_VAREND}}
+\index{AP\_VAREND@{AP\_VAREND}!AP\_Param.h@{AP\_Param.h}}
+\doxysubsubsection{\texorpdfstring{AP\_VAREND}{AP\_VAREND}}
+{\footnotesize\ttfamily \label{_a_p___param_8h_a884f2de9ef9b3ba0cf6e1822ae8231b0} 
+\#define AP\+\_\+\+VAREND~\{ "{}"{},   nullptr,                                      \{group\+\_\+info \+: nullptr \},             0,                                                  0,                                  \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9aa8690dbba25af279994dcbc242a55d377}{AP\+\_\+\+PARAM\+\_\+\+NONE}} \}}
+
+\Hypertarget{_a_p___param_8h_a3227bf334e418bb2e80d550e6bfe940a}\index{AP\_Param.h@{AP\_Param.h}!AP\_VAROFFSET@{AP\_VAROFFSET}}
+\index{AP\_VAROFFSET@{AP\_VAROFFSET}!AP\_Param.h@{AP\_Param.h}}
+\doxysubsubsection{\texorpdfstring{AP\_VAROFFSET}{AP\_VAROFFSET}}
+{\footnotesize\ttfamily \label{_a_p___param_8h_a3227bf334e418bb2e80d550e6bfe940a} 
+\#define AP\+\_\+\+VAROFFSET(\begin{DoxyParamCaption}\item[{}]{clazz}{, }\item[{}]{element}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{((void)\textcolor{keyword}{sizeof}(std::declval<clazz>().element),\ (ptrdiff\_t)\_\_builtin\_offsetof(clazz,\ element))}
+
+\end{DoxyCode}
+\Hypertarget{_a_p___param_8h_a62d7ae1b4c6ac0f54ac9e6ea856da341}\index{AP\_Param.h@{AP\_Param.h}!ASCALAR@{ASCALAR}}
+\index{ASCALAR@{ASCALAR}!AP\_Param.h@{AP\_Param.h}}
+\doxysubsubsection{\texorpdfstring{ASCALAR}{ASCALAR}}
+{\footnotesize\ttfamily \label{_a_p___param_8h_a62d7ae1b4c6ac0f54ac9e6ea856da341} 
+\#define ASCALAR(\begin{DoxyParamCaption}\item[{}]{v}{, }\item[{}]{name}{, }\item[{}]{def}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\{\ name,\ (\textcolor{keyword}{const}\ \textcolor{keywordtype}{void}\ *)\&\mbox{\hyperlink{test__find__by__name_8cpp_a3affdf44cfeedad7e5cb2805ef34a93c}{AP\_PARAM\_VEHICLE\_NAME}}.aparm.v,\ \{def\_value\ :\ def\},\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_parameters}{Parameters}}::k\_param\_\ \#\#\ v,\ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{test__find__by__name_8cpp_a3affdf44cfeedad7e5cb2805ef34a93c}{AP\_PARAM\_VEHICLE\_NAME}}.aparm.v.vtype\ \}}
+
+\end{DoxyCode}
+\Hypertarget{_a_p___param_8h_ae33342fc616c749837f458e3670adf9f}\index{AP\_Param.h@{AP\_Param.h}!GARRAY@{GARRAY}}
+\index{GARRAY@{GARRAY}!AP\_Param.h@{AP\_Param.h}}
+\doxysubsubsection{\texorpdfstring{GARRAY}{GARRAY}}
+{\footnotesize\ttfamily \label{_a_p___param_8h_ae33342fc616c749837f458e3670adf9f} 
+\#define GARRAY(\begin{DoxyParamCaption}\item[{}]{v}{, }\item[{}]{index}{, }\item[{}]{name}{, }\item[{}]{def}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\{\ name,\ \&\mbox{\hyperlink{test__find__by__name_8cpp_a3affdf44cfeedad7e5cb2805ef34a93c}{AP\_PARAM\_VEHICLE\_NAME}}.g.v[index],\ \ \ \ \ \ \ \ \ \ \ \ \{def\_value\ :\ def\},\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Parameters::k\_param\_\ \#\#\ v\ \#\#\ index,\ \mbox{\hyperlink{test__find__by__name_8cpp_a3affdf44cfeedad7e5cb2805ef34a93c}{AP\_PARAM\_VEHICLE\_NAME}}.g.v[index].vtype\ \}}
+
+\end{DoxyCode}
+\Hypertarget{_a_p___param_8h_ab7dde9d2597cfb5be482fa9c964d0781}\index{AP\_Param.h@{AP\_Param.h}!GGROUP@{GGROUP}}
+\index{GGROUP@{GGROUP}!AP\_Param.h@{AP\_Param.h}}
+\doxysubsubsection{\texorpdfstring{GGROUP}{GGROUP}}
+{\footnotesize\ttfamily \label{_a_p___param_8h_ab7dde9d2597cfb5be482fa9c964d0781} 
+\#define GGROUP(\begin{DoxyParamCaption}\item[{}]{v}{, }\item[{}]{name}{, }\item[{}]{class}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\{\ name,\ \&\mbox{\hyperlink{test__find__by__name_8cpp_a3affdf44cfeedad7e5cb2805ef34a93c}{AP\_PARAM\_VEHICLE\_NAME}}.g.v,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{group\_info\ :\ class::var\_info\},\ \ \ \ \ \ 0,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Parameters::k\_param\_\ \#\#\ v,\ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9aa490b5a43eccfbe00965b45cb52ddd273}{AP\_PARAM\_GROUP}}\ \}}
+
+\end{DoxyCode}
+\Hypertarget{_a_p___param_8h_a129dd0de376d8533f33cb563dc734a95}\index{AP\_Param.h@{AP\_Param.h}!GOBJECT@{GOBJECT}}
+\index{GOBJECT@{GOBJECT}!AP\_Param.h@{AP\_Param.h}}
+\doxysubsubsection{\texorpdfstring{GOBJECT}{GOBJECT}}
+{\footnotesize\ttfamily \label{_a_p___param_8h_a129dd0de376d8533f33cb563dc734a95} 
+\#define GOBJECT(\begin{DoxyParamCaption}\item[{}]{v}{, }\item[{}]{name}{, }\item[{}]{class}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\{\ name,\ (\textcolor{keyword}{const}\ \textcolor{keywordtype}{void}\ *)\&\mbox{\hyperlink{test__find__by__name_8cpp_a3affdf44cfeedad7e5cb2805ef34a93c}{AP\_PARAM\_VEHICLE\_NAME}}.v,\ \ \ \ \ \ \ \{group\_info\ :\ class::var\_info\},\ \ \ \ \ \ 0,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_parameters}{Parameters}}::k\_param\_\ \#\#\ v,\ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9aa490b5a43eccfbe00965b45cb52ddd273}{AP\_PARAM\_GROUP}}\ \}}
+
+\end{DoxyCode}
+\Hypertarget{_a_p___param_8h_a8dd5c2bc9949fcb80328a4d06f1c3533}\index{AP\_Param.h@{AP\_Param.h}!GOBJECTN@{GOBJECTN}}
+\index{GOBJECTN@{GOBJECTN}!AP\_Param.h@{AP\_Param.h}}
+\doxysubsubsection{\texorpdfstring{GOBJECTN}{GOBJECTN}}
+{\footnotesize\ttfamily \label{_a_p___param_8h_a8dd5c2bc9949fcb80328a4d06f1c3533} 
+\#define GOBJECTN(\begin{DoxyParamCaption}\item[{}]{v}{, }\item[{}]{pname}{, }\item[{}]{name}{, }\item[{}]{class}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\{\ name,\ (\textcolor{keyword}{const}\ \textcolor{keywordtype}{void}\ *)\&\mbox{\hyperlink{test__find__by__name_8cpp_a3affdf44cfeedad7e5cb2805ef34a93c}{AP\_PARAM\_VEHICLE\_NAME}}.v,\ \ \ \ \ \ \ \{group\_info\ :\ class::var\_info\},\ \ \ \ \ \ 0,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_parameters}{Parameters}}::k\_param\_\ \#\#\ pname,\ \ \ \ \ \ \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9aa490b5a43eccfbe00965b45cb52ddd273}{AP\_PARAM\_GROUP}}\ \}}
+
+\end{DoxyCode}
+\Hypertarget{_a_p___param_8h_adcbf7176ee6f8509a5703e2d3c4fe008}\index{AP\_Param.h@{AP\_Param.h}!GOBJECTPTR@{GOBJECTPTR}}
+\index{GOBJECTPTR@{GOBJECTPTR}!AP\_Param.h@{AP\_Param.h}}
+\doxysubsubsection{\texorpdfstring{GOBJECTPTR}{GOBJECTPTR}}
+{\footnotesize\ttfamily \label{_a_p___param_8h_adcbf7176ee6f8509a5703e2d3c4fe008} 
+\#define GOBJECTPTR(\begin{DoxyParamCaption}\item[{}]{v}{, }\item[{}]{name}{, }\item[{}]{class}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\{\ name,\ (\textcolor{keyword}{const}\ \textcolor{keywordtype}{void}\ *)\&\mbox{\hyperlink{test__find__by__name_8cpp_a3affdf44cfeedad7e5cb2805ef34a93c}{AP\_PARAM\_VEHICLE\_NAME}}.v,\ \ \ \ \ \ \ \{group\_info\ :\ class::var\_info\},\ \ \ \ \ \ \mbox{\hyperlink{_a_p___param_8h_a19b6b43a0e44f07bb75d4bcbafcf2d52}{AP\_PARAM\_FLAG\_POINTER}},\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_parameters}{Parameters}}::k\_param\_\ \#\#\ v,\ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9aa490b5a43eccfbe00965b45cb52ddd273}{AP\_PARAM\_GROUP}}\ \}}
+
+\end{DoxyCode}
+\Hypertarget{_a_p___param_8h_a613512126432ee0828334a95f913aa67}\index{AP\_Param.h@{AP\_Param.h}!GOBJECTVARPTR@{GOBJECTVARPTR}}
+\index{GOBJECTVARPTR@{GOBJECTVARPTR}!AP\_Param.h@{AP\_Param.h}}
+\doxysubsubsection{\texorpdfstring{GOBJECTVARPTR}{GOBJECTVARPTR}}
+{\footnotesize\ttfamily \label{_a_p___param_8h_a613512126432ee0828334a95f913aa67} 
+\#define GOBJECTVARPTR(\begin{DoxyParamCaption}\item[{}]{v}{, }\item[{}]{name}{, }\item[{}]{var\+\_\+info\+\_\+ptr}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\{\ name,\ (\textcolor{keyword}{const}\ \textcolor{keywordtype}{void}\ *)\&\mbox{\hyperlink{test__find__by__name_8cpp_a3affdf44cfeedad7e5cb2805ef34a93c}{AP\_PARAM\_VEHICLE\_NAME}}.v,\ \ \ \ \ \ \ \{group\_info\_ptr\ :\ var\_info\_ptr\},\ \ \ \ \ \mbox{\hyperlink{_a_p___param_8h_a19b6b43a0e44f07bb75d4bcbafcf2d52}{AP\_PARAM\_FLAG\_POINTER}}\ |\ \mbox{\hyperlink{_a_p___param_8h_a7797b16b07224835efbb7f93c20bfc37}{AP\_PARAM\_FLAG\_INFO\_POINTER}},\ \mbox{\hyperlink{class_parameters}{Parameters}}::k\_param\_\ \#\#\ v,\ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9aa490b5a43eccfbe00965b45cb52ddd273}{AP\_PARAM\_GROUP}}\ \}}
+
+\end{DoxyCode}
+\Hypertarget{_a_p___param_8h_a9ad88001e533f71e6dad7b3af87dcde8}\index{AP\_Param.h@{AP\_Param.h}!GSCALAR@{GSCALAR}}
+\index{GSCALAR@{GSCALAR}!AP\_Param.h@{AP\_Param.h}}
+\doxysubsubsection{\texorpdfstring{GSCALAR}{GSCALAR}}
+{\footnotesize\ttfamily \label{_a_p___param_8h_a9ad88001e533f71e6dad7b3af87dcde8} 
+\#define GSCALAR(\begin{DoxyParamCaption}\item[{}]{v}{, }\item[{}]{name}{, }\item[{}]{def}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\{\ name,\ \&\mbox{\hyperlink{test__find__by__name_8cpp_a3affdf44cfeedad7e5cb2805ef34a93c}{AP\_PARAM\_VEHICLE\_NAME}}.g.v,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{def\_value\ :\ def\},\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Parameters::k\_param\_\ \#\#\ v,\ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{test__find__by__name_8cpp_a3affdf44cfeedad7e5cb2805ef34a93c}{AP\_PARAM\_VEHICLE\_NAME}}.g.v.vtype\ \}}
+
+\end{DoxyCode}
+\Hypertarget{_a_p___param_8h_a18cd0039ea78411ca58a5c4e3c1b7d10}\index{AP\_Param.h@{AP\_Param.h}!PARAM\_VEHICLE\_INFO@{PARAM\_VEHICLE\_INFO}}
+\index{PARAM\_VEHICLE\_INFO@{PARAM\_VEHICLE\_INFO}!AP\_Param.h@{AP\_Param.h}}
+\doxysubsubsection{\texorpdfstring{PARAM\_VEHICLE\_INFO}{PARAM\_VEHICLE\_INFO}}
+{\footnotesize\ttfamily \label{_a_p___param_8h_a18cd0039ea78411ca58a5c4e3c1b7d10} 
+\#define PARAM\+\_\+\+VEHICLE\+\_\+\+INFO~\{ "{}"{},   (const void \texorpdfstring{$\ast$}{*})\&\mbox{\hyperlink{test__find__by__name_8cpp_a3affdf44cfeedad7e5cb2805ef34a93c}{AP\+\_\+\+PARAM\+\_\+\+VEHICLE\+\_\+\+NAME}},         \{group\+\_\+info \+: AP\+\_\+\+Vehicle\+::var\+\_\+info\}, 0,                                                  Parameters\+::k\+\_\+param\+\_\+vehicle,        \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9aa490b5a43eccfbe00965b45cb52ddd273}{AP\+\_\+\+PARAM\+\_\+\+GROUP}} \}}
+
+
+
+\doxysubsection{Enumeration Type Documentation}
+\Hypertarget{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a}\index{AP\_Param.h@{AP\_Param.h}!ap\_var\_type@{ap\_var\_type}}
+\index{ap\_var\_type@{ap\_var\_type}!AP\_Param.h@{AP\_Param.h}}
+\doxysubsubsection{\texorpdfstring{ap\_var\_type}{ap\_var\_type}}
+{\footnotesize\ttfamily \label{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a} 
+enum \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\+\_\+var\+\_\+type}}}
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{AP\_PARAM\_NONE@{AP\_PARAM\_NONE}!AP\_Param.h@{AP\_Param.h}}\index{AP\_Param.h@{AP\_Param.h}!AP\_PARAM\_NONE@{AP\_PARAM\_NONE}}}\Hypertarget{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9aa8690dbba25af279994dcbc242a55d377}\label{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9aa8690dbba25af279994dcbc242a55d377} 
+AP\+\_\+\+PARAM\+\_\+\+NONE&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{AP\_PARAM\_INT8@{AP\_PARAM\_INT8}!AP\_Param.h@{AP\_Param.h}}\index{AP\_Param.h@{AP\_Param.h}!AP\_PARAM\_INT8@{AP\_PARAM\_INT8}}}\Hypertarget{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9aae846a3e359a88214fe754f3862bc9347}\label{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9aae846a3e359a88214fe754f3862bc9347} 
+AP\+\_\+\+PARAM\+\_\+\+INT8&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{AP\_PARAM\_INT16@{AP\_PARAM\_INT16}!AP\_Param.h@{AP\_Param.h}}\index{AP\_Param.h@{AP\_Param.h}!AP\_PARAM\_INT16@{AP\_PARAM\_INT16}}}\Hypertarget{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9aa0b4d6edc70defa90b393a877f6178d42}\label{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9aa0b4d6edc70defa90b393a877f6178d42} 
+AP\+\_\+\+PARAM\+\_\+\+INT16&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{AP\_PARAM\_INT32@{AP\_PARAM\_INT32}!AP\_Param.h@{AP\_Param.h}}\index{AP\_Param.h@{AP\_Param.h}!AP\_PARAM\_INT32@{AP\_PARAM\_INT32}}}\Hypertarget{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9aa4cc8155d0281f24ea7d8069ad6004395}\label{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9aa4cc8155d0281f24ea7d8069ad6004395} 
+AP\+\_\+\+PARAM\+\_\+\+INT32&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{AP\_PARAM\_FLOAT@{AP\_PARAM\_FLOAT}!AP\_Param.h@{AP\_Param.h}}\index{AP\_Param.h@{AP\_Param.h}!AP\_PARAM\_FLOAT@{AP\_PARAM\_FLOAT}}}\Hypertarget{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9aa6b298bc938d9667ff3d25c0e8b94c349}\label{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9aa6b298bc938d9667ff3d25c0e8b94c349} 
+AP\+\_\+\+PARAM\+\_\+\+FLOAT&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{AP\_PARAM\_VECTOR3F@{AP\_PARAM\_VECTOR3F}!AP\_Param.h@{AP\_Param.h}}\index{AP\_Param.h@{AP\_Param.h}!AP\_PARAM\_VECTOR3F@{AP\_PARAM\_VECTOR3F}}}\Hypertarget{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9aa846f7330cec6d6a4b9adb1b08346ba67}\label{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9aa846f7330cec6d6a4b9adb1b08346ba67} 
+AP\+\_\+\+PARAM\+\_\+\+VECTOR3F&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{AP\_PARAM\_GROUP@{AP\_PARAM\_GROUP}!AP\_Param.h@{AP\_Param.h}}\index{AP\_Param.h@{AP\_Param.h}!AP\_PARAM\_GROUP@{AP\_PARAM\_GROUP}}}\Hypertarget{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9aa490b5a43eccfbe00965b45cb52ddd273}\label{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9aa490b5a43eccfbe00965b45cb52ddd273} 
+AP\+\_\+\+PARAM\+\_\+\+GROUP&\\
+\hline
+
+\end{DoxyEnumFields}
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{_a_p___param_8h_a8d33e2c949cdb12026e4a5ec12c56b72}\index{AP\_Param.h@{AP\_Param.h}!AP\_PARAMDEF@{AP\_PARAMDEF}}
+\index{AP\_PARAMDEF@{AP\_PARAMDEF}!AP\_Param.h@{AP\_Param.h}}
+\doxysubsubsection{\texorpdfstring{AP\_PARAMDEF()}{AP\_PARAMDEF()}\hspace{0.1cm}{\footnotesize\ttfamily [1/4]}}
+{\footnotesize\ttfamily \label{_a_p___param_8h_a8d33e2c949cdb12026e4a5ec12c56b72} 
+AP\+\_\+\+PARAMDEF (\begin{DoxyParamCaption}\item[{float}]{}{, }\item[{Float}]{}{, }\item[{\mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9aa6b298bc938d9667ff3d25c0e8b94c349}{AP\+\_\+\+PARAM\+\_\+\+FLOAT}}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{_a_p___param_8h_ae6b5b9220a07009f4b58d90c5e76d8fb}\index{AP\_Param.h@{AP\_Param.h}!AP\_PARAMDEF@{AP\_PARAMDEF}}
+\index{AP\_PARAMDEF@{AP\_PARAMDEF}!AP\_Param.h@{AP\_Param.h}}
+\doxysubsubsection{\texorpdfstring{AP\_PARAMDEF()}{AP\_PARAMDEF()}\hspace{0.1cm}{\footnotesize\ttfamily [2/4]}}
+{\footnotesize\ttfamily \label{_a_p___param_8h_ae6b5b9220a07009f4b58d90c5e76d8fb} 
+AP\+\_\+\+PARAMDEF (\begin{DoxyParamCaption}\item[{int16\+\_\+t}]{}{, }\item[{Int16}]{}{, }\item[{\mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9aa0b4d6edc70defa90b393a877f6178d42}{AP\+\_\+\+PARAM\+\_\+\+INT16}}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{_a_p___param_8h_a197e8c46b10daccc1294893bea5dffd1}\index{AP\_Param.h@{AP\_Param.h}!AP\_PARAMDEF@{AP\_PARAMDEF}}
+\index{AP\_PARAMDEF@{AP\_PARAMDEF}!AP\_Param.h@{AP\_Param.h}}
+\doxysubsubsection{\texorpdfstring{AP\_PARAMDEF()}{AP\_PARAMDEF()}\hspace{0.1cm}{\footnotesize\ttfamily [3/4]}}
+{\footnotesize\ttfamily \label{_a_p___param_8h_a197e8c46b10daccc1294893bea5dffd1} 
+AP\+\_\+\+PARAMDEF (\begin{DoxyParamCaption}\item[{int32\+\_\+t}]{}{, }\item[{Int32}]{}{, }\item[{\mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9aa4cc8155d0281f24ea7d8069ad6004395}{AP\+\_\+\+PARAM\+\_\+\+INT32}}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{_a_p___param_8h_a315a3f5b523ecf749488b2bd3d1a6fcc}\index{AP\_Param.h@{AP\_Param.h}!AP\_PARAMDEF@{AP\_PARAMDEF}}
+\index{AP\_PARAMDEF@{AP\_PARAMDEF}!AP\_Param.h@{AP\_Param.h}}
+\doxysubsubsection{\texorpdfstring{AP\_PARAMDEF()}{AP\_PARAMDEF()}\hspace{0.1cm}{\footnotesize\ttfamily [4/4]}}
+{\footnotesize\ttfamily \label{_a_p___param_8h_a315a3f5b523ecf749488b2bd3d1a6fcc} 
+AP\+\_\+\+PARAMDEF (\begin{DoxyParamCaption}\item[{int8\+\_\+t}]{}{, }\item[{Int8}]{}{, }\item[{\mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9aae846a3e359a88214fe754f3862bc9347}{AP\+\_\+\+PARAM\+\_\+\+INT8}}}]{}{}\end{DoxyParamCaption})}
+

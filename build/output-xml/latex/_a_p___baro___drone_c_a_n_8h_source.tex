@@ -1,0 +1,58 @@
+\doxysection{AP\+\_\+\+Baro\+\_\+\+Drone\+CAN.\+h}
+\hypertarget{_a_p___baro___drone_c_a_n_8h_source}{}\label{_a_p___baro___drone_c_a_n_8h_source}\index{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Baro/AP\_Baro\_DroneCAN.h@{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Baro/AP\_Baro\_DroneCAN.h}}
+\mbox{\hyperlink{_a_p___baro___drone_c_a_n_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_a_p___baro___backend_8h}{AP\_Baro\_Backend.h}}"{}}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#if\ AP\_BARO\_DRONECAN\_ENABLED}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <AP\_DroneCAN/AP\_DroneCAN.h>}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#if\ AP\_TEST\_DRONECAN\_DRIVERS}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <SITL/SITL.h>}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{keyword}{class\ }AP\_Baro\_DroneCAN\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{class_a_p___baro___backend}{AP\_Baro\_Backend}}\ \{}
+\DoxyCodeLine{00013\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00014\ \ \ \ \ AP\_Baro\_DroneCAN(AP\_Baro\ \&baro);}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___baro___backend_a27149c1b07d599cf5a60baeb75e662d9}{update}}()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ subscribe\_msgs(AP\_DroneCAN*\ ap\_dronecan);}
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{keyword}{static}\ AP\_Baro\_DroneCAN*\ get\_dronecan\_backend(AP\_DroneCAN*\ ap\_dronecan,\ uint8\_t\ node\_id,\ \textcolor{keywordtype}{bool}\ create\_new);}
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{keyword}{static}\ AP\_Baro\_Backend*\ probe(AP\_Baro\ \&baro);}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ handle\_pressure(AP\_DroneCAN\ *ap\_dronecan,\ \textcolor{keyword}{const}\ CanardRxTransfer\&\ transfer,\ \textcolor{keyword}{const}\ uavcan\_equipment\_air\_data\_StaticPressure\ \&msg);}
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ handle\_temperature(AP\_DroneCAN\ *ap\_dronecan,\ \textcolor{keyword}{const}\ CanardRxTransfer\&\ transfer,\ \textcolor{keyword}{const}\ uavcan\_equipment\_air\_data\_StaticTemperature\ \&msg);}
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#if\ AP\_TEST\_DRONECAN\_DRIVERS}}
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{keywordtype}{void}\ update\_healthy\_flag(uint8\_t\ instance)\textcolor{keyword}{\ override\ }\{\ \_frontend.sensors[instance].healthy\ =\ !AP::sitl()-\/>baro[instance].disable;\ \};}
+\DoxyCodeLine{00026\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00027\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \_update\_and\_wrap\_accumulator(\textcolor{keywordtype}{float}\ *accum,\ \textcolor{keywordtype}{float}\ val,\ uint8\_t\ *count,\ \textcolor{keyword}{const}\ uint8\_t\ max\_count);}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ \ \ \ \ uint8\_t\ \_instance;}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keywordtype}{bool}\ new\_pressure;}
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{keywordtype}{float}\ \_pressure;}
+\DoxyCodeLine{00035\ \ \ \ \ \textcolor{keywordtype}{float}\ \_temperature;}
+\DoxyCodeLine{00036\ \ \ \ \ uint8\_t\ \ \_pressure\_count;}
+\DoxyCodeLine{00037\ \ \ \ \ HAL\_Semaphore\ \_sem\_baro;}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00039\ \ \ \ \ AP\_DroneCAN*\ \_ap\_dronecan;}
+\DoxyCodeLine{00040\ \ \ \ \ uint8\_t\ \_node\_id;}
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{comment}{//\ Module\ Detection\ Registry}}
+\DoxyCodeLine{00043\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{struct\ }DetectedModules\ \{}
+\DoxyCodeLine{00044\ \ \ \ \ \ \ \ \ AP\_DroneCAN*\ ap\_dronecan;}
+\DoxyCodeLine{00045\ \ \ \ \ \ \ \ \ uint8\_t\ node\_id;}
+\DoxyCodeLine{00046\ \ \ \ \ \ \ \ \ AP\_Baro\_DroneCAN*\ driver;}
+\DoxyCodeLine{00047\ \ \ \ \ \}\ \_detected\_modules[\mbox{\hyperlink{_a_p___baro_8h_a491240a089a6a7ba869b45f3e6aaa571}{BARO\_MAX\_DRIVERS}}];}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00049\ \ \ \ \ \textcolor{keyword}{static}\ HAL\_Semaphore\ \_sem\_registry;}
+\DoxyCodeLine{00050\ \};}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00052\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ AP\_BARO\_DRONECAN\_ENABLED}}
+
+\end{DoxyCode}

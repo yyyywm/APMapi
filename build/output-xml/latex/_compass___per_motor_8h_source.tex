@@ -1,0 +1,72 @@
+\doxysection{Compass\+\_\+\+Per\+Motor.\+h}
+\hypertarget{_compass___per_motor_8h_source}{}\label{_compass___per_motor_8h_source}\index{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Compass/Compass\_PerMotor.h@{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Compass/Compass\_PerMotor.h}}
+\mbox{\hyperlink{_compass___per_motor_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ \ per-\/motor\ compass\ compensation}}
+\DoxyCodeLine{00003\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <AP\_Math/AP\_Math.h>}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_compass}{Compass}};}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \textcolor{comment}{//\ per-\/motor\ compass\ compensation\ class.\ Currently\ tied\ to\ quadcopters}}
+\DoxyCodeLine{00011\ \textcolor{comment}{//\ only,\ and\ single\ magnetometer}}
+\DoxyCodeLine{00012\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_compass___per_motor_a9d37fdcf922a19b346235c6a0d46e830}{Compass\_PerMotor}}\ \{}
+\DoxyCodeLine{00013\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00014\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_a_p___param_1_1_group_info}{AP\_Param::GroupInfo}}\ \mbox{\hyperlink{class_compass___per_motor_a0a52cea8ab8beba8d4da2e8c825e683b}{var\_info}}[];}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \ \ \ \ \mbox{\hyperlink{class_compass___per_motor_a9d37fdcf922a19b346235c6a0d46e830}{Compass\_PerMotor}}(\mbox{\hyperlink{class_compass}{Compass}}\ \&\_compass);}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_compass___per_motor_a208c627d7f6d194f99673fb178942da7}{enabled}}(\textcolor{keywordtype}{void})\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00019\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_compass___per_motor_a31ba4c5fc85b8d5182d7484e0c5a72b6}{enable}}.get()\ !=\ 0;}
+\DoxyCodeLine{00020\ \ \ \ \ \}}
+\DoxyCodeLine{00021\ \ \ \ \ }
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_compass___per_motor_a55421c220f5d5c7e3aa75d63615410e3}{set\_voltage}}(\textcolor{keywordtype}{float}\ \_voltage)\ \{}
+\DoxyCodeLine{00023\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ simple\ low-\/pass\ on\ voltage}}
+\DoxyCodeLine{00024\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_compass___per_motor_a57a5701473b6cad4e662c9374fa424f6}{voltage}}\ =\ 0.9f\ *\ \mbox{\hyperlink{class_compass___per_motor_a57a5701473b6cad4e662c9374fa424f6}{voltage}}\ +\ 0.1f\ *\ \_voltage;}
+\DoxyCodeLine{00025\ \ \ \ \ \}}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_compass___per_motor_a2e0e0f50c7b157910aa3a3e29c479c75}{calibration\_start}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00028\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_compass___per_motor_a91a33130e4b31852a049cd084991528b}{calibration\_update}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_compass___per_motor_a88d6a0f83f7b87cd99e1670de0d30625}{calibration\_end}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_compass___per_motor_a1cc4f7d17ff6846b041e1cd3669ce164}{compensate}}(Vector3f\ \&offset);}
+\DoxyCodeLine{00031\ \ \ \ \ }
+\DoxyCodeLine{00032\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00033\ \ \ \ \ \mbox{\hyperlink{class_compass}{Compass}}\ \&\mbox{\hyperlink{class_compass___per_motor_aca31524b0b1403f780e2c1b4481af830}{compass}};}
+\DoxyCodeLine{00034\ \ \ \ \ AP\_Int8\ \mbox{\hyperlink{class_compass___per_motor_a31ba4c5fc85b8d5182d7484e0c5a72b6}{enable}};}
+\DoxyCodeLine{00035\ \ \ \ \ AP\_Float\ \mbox{\hyperlink{class_compass___per_motor_aa383535c771c1cfb7b0f9cac1b555e5d}{expo}};}
+\DoxyCodeLine{00036\ \ \ \ \ AP\_Vector3f\ \mbox{\hyperlink{class_compass___per_motor_addaa7e48a8bd4ab31f12c6a9c53f34bc}{compensation}}[4];}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{comment}{//\ base\ field\ on\ test\ start}}
+\DoxyCodeLine{00039\ \ \ \ \ Vector3f\ \mbox{\hyperlink{class_compass___per_motor_afec0f6da6025b613e027c56f0423bfb0}{base\_field}};}
+\DoxyCodeLine{00040\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00041\ \ \ \ \ \textcolor{comment}{//\ sum\ of\ calibration\ field\ samples}}
+\DoxyCodeLine{00042\ \ \ \ \ Vector3f\ \mbox{\hyperlink{class_compass___per_motor_a84ab701926177a9884ed39efb6a9167f}{field\_sum}}[4];}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00044\ \ \ \ \ \textcolor{comment}{//\ sum\ of\ output\ (voltage*scaledpwm)\ in\ calibration}}
+\DoxyCodeLine{00045\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_compass___per_motor_a95ee29bca365fe80cb0604d06bca2c8a}{output\_sum}}[4];}
+\DoxyCodeLine{00046\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00047\ \ \ \ \ \textcolor{comment}{//\ count\ of\ calibration\ accumulation}}
+\DoxyCodeLine{00048\ \ \ \ \ uint16\_t\ \mbox{\hyperlink{class_compass___per_motor_af75a5c9ea74289ba7625bc6ce72fd836}{count}}[4];}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00050\ \ \ \ \ \textcolor{comment}{//\ time\ a\ motor\ started\ in\ milliseconds}}
+\DoxyCodeLine{00051\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{class_compass___per_motor_adb0bd03f8c5d1c5597d68d0b37ce7b06}{start\_ms}}[4];}
+\DoxyCodeLine{00052\ \ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00053\ \ \ \ \ \textcolor{comment}{//\ battery\ voltage}}
+\DoxyCodeLine{00054\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_compass___per_motor_a57a5701473b6cad4e662c9374fa424f6}{voltage}};}
+\DoxyCodeLine{00055\ }
+\DoxyCodeLine{00056\ \ \ \ \ \textcolor{comment}{//\ is\ calibration\ running?}}
+\DoxyCodeLine{00057\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_compass___per_motor_a2f72c5d00159e19e4c9bd90936669f62}{running}};}
+\DoxyCodeLine{00058\ }
+\DoxyCodeLine{00059\ \ \ \ \ \textcolor{comment}{//\ get\ scaled\ motor\ ouput}}
+\DoxyCodeLine{00060\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_compass___per_motor_a41ea83015e16d104a92b0243a3385d96}{scaled\_output}}(uint8\_t\ motor);}
+\DoxyCodeLine{00061\ }
+\DoxyCodeLine{00062\ \ \ \ \ \textcolor{comment}{//\ map\ of\ motors}}
+\DoxyCodeLine{00063\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_compass___per_motor_a7a1adf0bcf6f84d5e2067036920a5bdc}{have\_motor\_map}};}
+\DoxyCodeLine{00064\ \ \ \ \ uint8\_t\ \mbox{\hyperlink{class_compass___per_motor_a1d48a20cc1f97496071909fa687c1dfc}{motor\_map}}[4];}
+\DoxyCodeLine{00065\ \};}
+\DoxyCodeLine{00066\ }
+
+\end{DoxyCode}

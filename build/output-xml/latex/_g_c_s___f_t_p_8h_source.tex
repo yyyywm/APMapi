@@ -1,0 +1,124 @@
+\doxysection{GCS\+\_\+\+FTP.\+h}
+\hypertarget{_g_c_s___f_t_p_8h_source}{}\label{_g_c_s___f_t_p_8h_source}\index{/Users/ywm/Desktop/Flight/ardupilot/libraries/GCS\_MAVLink/GCS\_FTP.h@{/Users/ywm/Desktop/Flight/ardupilot/libraries/GCS\_MAVLink/GCS\_FTP.h}}
+\mbox{\hyperlink{_g_c_s___f_t_p_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ \ implementation\ of\ FILE\_TRANSFER\_PROTOCOL\ MAVLink\ sub-\/protocol}}
+\DoxyCodeLine{00003\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_g_c_s__config_8h}{GCS\_config.h}}"{}}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#if\ AP\_MAVLINK\_FTP\_ENABLED}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_g_c_s_8h}{GCS.h}}"{}}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#ifndef\ AP\_MAVLINK\_FTP\_MAX\_SESSIONS}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#define\ AP\_MAVLINK\_FTP\_MAX\_SESSIONS\ 5}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_g_c_s___f_t_p}{GCS\_FTP}}\ \{}
+\DoxyCodeLine{00018\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_g_c_s___f_t_p_a69980512234fb28442c5dbe1b96472d4}{handle\_file\_transfer\_protocol}}(\textcolor{keyword}{const}\ mavlink\_message\_t\ \&msg,\ mavlink\_channel\_t\ chan);}
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{keyword}{static}\ uint32\_t\ \mbox{\hyperlink{class_g_c_s___f_t_p_ab118919353abc435c0d3ac48e7535f9c}{get\_last\_send\_ms}}(mavlink\_channel\_t\ chan);}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00022\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keyword}{enum\ class}\ \mbox{\hyperlink{class_g_c_s___f_t_p_a20f6109033e307c9abdac37440836028}{FTP\_OP}}\ :\ uint8\_t\ \{}
+\DoxyCodeLine{00024\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_g_c_s___f_t_p_a20f6109033e307c9abdac37440836028a6adf97f83acf6453d4a6a4b1070f3754}{None}}\ =\ MAV\_FTP\_OPCODE\_NONE,}
+\DoxyCodeLine{00025\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_g_c_s___f_t_p_a20f6109033e307c9abdac37440836028a935957a305ea262131d8557c01b86743}{TerminateSession}}\ =\ MAV\_FTP\_OPCODE\_TERMINATESESSION,}
+\DoxyCodeLine{00026\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_g_c_s___f_t_p_a20f6109033e307c9abdac37440836028a91f0dd313ac47a326bff8824efc4271b}{ResetSessions}}\ =\ MAV\_FTP\_OPCODE\_RESETSESSION,}
+\DoxyCodeLine{00027\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_g_c_s___f_t_p_a20f6109033e307c9abdac37440836028ab7d3aa194943aa16f20889f042086069}{ListDirectory}}\ =\ MAV\_FTP\_OPCODE\_LISTDIRECTORY,}
+\DoxyCodeLine{00028\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_g_c_s___f_t_p_a20f6109033e307c9abdac37440836028a6d4456168c368cf8ac46203f71904c41}{OpenFileRO}}\ =\ MAV\_FTP\_OPCODE\_OPENFILERO,}
+\DoxyCodeLine{00029\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_g_c_s___f_t_p_a20f6109033e307c9abdac37440836028a9793e97d7800c4d457a5ddacf2871fba}{ReadFile}}\ =\ MAV\_FTP\_OPCODE\_READFILE,}
+\DoxyCodeLine{00030\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_g_c_s___f_t_p_a20f6109033e307c9abdac37440836028af83dd7896428e470a486020feb820863}{CreateFile}}\ =\ MAV\_FTP\_OPCODE\_CREATEFILE,}
+\DoxyCodeLine{00031\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_g_c_s___f_t_p_a20f6109033e307c9abdac37440836028a0305fc2edef33839fdf17bba2f9d98fe}{WriteFile}}\ =\ MAV\_FTP\_OPCODE\_WRITEFILE,}
+\DoxyCodeLine{00032\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_g_c_s___f_t_p_a20f6109033e307c9abdac37440836028a87f93bf54d00ef4fc27e6dbbdade3bcc}{RemoveFile}}\ =\ MAV\_FTP\_OPCODE\_REMOVEFILE,}
+\DoxyCodeLine{00033\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_g_c_s___f_t_p_a20f6109033e307c9abdac37440836028a9d6dd5a5d10f3ce4345deddd81dc164f}{CreateDirectory}}\ =\ MAV\_FTP\_OPCODE\_CREATEDIRECTORY,}
+\DoxyCodeLine{00034\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_g_c_s___f_t_p_a20f6109033e307c9abdac37440836028a745ec75b94e8bd9b34b1f89f46040bae}{RemoveDirectory}}\ =\ MAV\_FTP\_OPCODE\_REMOVEDIRECTORY,}
+\DoxyCodeLine{00035\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_g_c_s___f_t_p_a20f6109033e307c9abdac37440836028abd40c424dcdaca4525cfc3ef7c8aa680}{OpenFileWO}}\ =\ MAV\_FTP\_OPCODE\_OPENFILEWO,}
+\DoxyCodeLine{00036\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_g_c_s___f_t_p_a20f6109033e307c9abdac37440836028ad5d54878a579c6582072c068c0c3be76}{TruncateFile}}\ =\ MAV\_FTP\_OPCODE\_TRUNCATEFILE,}
+\DoxyCodeLine{00037\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_g_c_s___f_t_p_a20f6109033e307c9abdac37440836028a904a8304056d77e4547744781b7ceb50}{Rename}}\ =\ MAV\_FTP\_OPCODE\_RENAME,}
+\DoxyCodeLine{00038\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_g_c_s___f_t_p_a20f6109033e307c9abdac37440836028a11f6dd888c1abbd353f52bbcf1256b7f}{CalcFileCRC32}}\ =\ MAV\_FTP\_OPCODE\_CALCFILECRC,}
+\DoxyCodeLine{00039\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_g_c_s___f_t_p_a20f6109033e307c9abdac37440836028ab0a0e8ffebbbc3eed43722f1751e7a7f}{BurstReadFile}}\ =\ MAV\_FTP\_OPCODE\_BURSTREADFILE,}
+\DoxyCodeLine{00040\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_g_c_s___f_t_p_a20f6109033e307c9abdac37440836028ab25d8b2099e52bb9300aca6661601b8b}{Ack}}\ =\ MAV\_FTP\_OPCODE\_ACK,}
+\DoxyCodeLine{00041\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_g_c_s___f_t_p_a20f6109033e307c9abdac37440836028ac16538fc669daf2632d00a74dab67dfa}{Nack}}\ =\ MAV\_FTP\_OPCODE\_NAK,}
+\DoxyCodeLine{00042\ \ \ \ \ \};}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00044\ \ \ \ \ \textcolor{keyword}{enum\ class}\ \mbox{\hyperlink{class_g_c_s___f_t_p_a7237caab31579baa69f794a7fdaad5be}{FTP\_ERROR}}\ :\ uint8\_t\ \{}
+\DoxyCodeLine{00045\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_g_c_s___f_t_p_a20f6109033e307c9abdac37440836028a6adf97f83acf6453d4a6a4b1070f3754}{None}}\ =\ MAV\_FTP\_ERR\_NONE,}
+\DoxyCodeLine{00046\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_g_c_s___f_t_p_a7237caab31579baa69f794a7fdaad5beaceaa0734f0b3c738120c67344d8f3ec1}{Fail}}\ =\ MAV\_FTP\_ERR\_FAIL,}
+\DoxyCodeLine{00047\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_g_c_s___f_t_p_a7237caab31579baa69f794a7fdaad5bea7ae91b730d6ab91df1c2e6b656dfaecf}{FailErrno}}\ =\ MAV\_FTP\_ERR\_FAILERRNO,}
+\DoxyCodeLine{00048\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_g_c_s___f_t_p_a7237caab31579baa69f794a7fdaad5bea0a86fcdcc2094e925e3166b9710f8d82}{InvalidDataSize}}\ =\ MAV\_FTP\_ERR\_INVALIDDATASIZE,}
+\DoxyCodeLine{00049\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_g_c_s___f_t_p_a7237caab31579baa69f794a7fdaad5bea082b94968d127d17abb24a69da6cda56}{InvalidSession}}\ =\ MAV\_FTP\_ERR\_INVALIDSESSION,}
+\DoxyCodeLine{00050\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_g_c_s___f_t_p_a7237caab31579baa69f794a7fdaad5bea2d4bb70a9d29181fe0a29f02023d394b}{NoSessionsAvailable}}\ =\ MAV\_FTP\_ERR\_NOSESSIONSAVAILABLE,}
+\DoxyCodeLine{00051\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_g_c_s___f_t_p_a7237caab31579baa69f794a7fdaad5bea9556e151da49cd4bcf0352857cb33509}{EndOfFile}}\ =\ MAV\_FTP\_ERR\_EOF,}
+\DoxyCodeLine{00052\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_g_c_s___f_t_p_a7237caab31579baa69f794a7fdaad5beae186ae062361df4aeb3f0c5420542d8e}{UnknownCommand}}\ =\ MAV\_FTP\_ERR\_UNKNOWNCOMMAND,}
+\DoxyCodeLine{00053\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_g_c_s___f_t_p_a7237caab31579baa69f794a7fdaad5beaea1776502570f06ddc0569c079cb9ee2}{FileExists}}\ =\ MAV\_FTP\_ERR\_FILEEXISTS,}
+\DoxyCodeLine{00054\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_g_c_s___f_t_p_a7237caab31579baa69f794a7fdaad5bea07b15a02a7ed4e09d46ea06d10d0e0cd}{FileProtected}}\ =\ MAV\_FTP\_ERR\_FILEPROTECTED,}
+\DoxyCodeLine{00055\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_g_c_s___f_t_p_a7237caab31579baa69f794a7fdaad5bea2767828026039e8ba7b38973cbb701f2}{FileNotFound}}\ =\ MAV\_FTP\_ERR\_FILENOTFOUND,}
+\DoxyCodeLine{00056\ \ \ \ \ \};}
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00058\ \ \ \ \ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_g_c_s___f_t_p_1_1_transaction}{Transaction}}\ \{}
+\DoxyCodeLine{00059\ \ \ \ \ \ \ \ \ uint32\_t\ \mbox{\hyperlink{struct_g_c_s___f_t_p_1_1_transaction_a3687d3896dae367a0d3f50c72cab1b83}{offset}};}
+\DoxyCodeLine{00060\ \ \ \ \ \ \ \ \ mavlink\_channel\_t\ \mbox{\hyperlink{struct_g_c_s___f_t_p_1_1_transaction_a893a2f02f62ccc8b78dd128c0dc5cbed}{chan}};\ \ \ \ \ \ \ \ }
+\DoxyCodeLine{00061\ \ \ \ \ \ \ \ \ uint16\_t\ \mbox{\hyperlink{struct_g_c_s___f_t_p_1_1_transaction_adaa44179f5f0b1986daa109c030e07cf}{seq\_number}};}
+\DoxyCodeLine{00062\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_g_c_s___f_t_p_a20f6109033e307c9abdac37440836028}{FTP\_OP}}\ \mbox{\hyperlink{struct_g_c_s___f_t_p_1_1_transaction_ac59cd3673278e075a2d74b786f24d454}{opcode}};}
+\DoxyCodeLine{00063\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_g_c_s___f_t_p_a20f6109033e307c9abdac37440836028}{FTP\_OP}}\ \mbox{\hyperlink{struct_g_c_s___f_t_p_1_1_transaction_a3d77b85ca048cbf9f504f8d1c4b1c006}{req\_opcode}};}
+\DoxyCodeLine{00064\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \mbox{\hyperlink{struct_g_c_s___f_t_p_1_1_transaction_ac4d3e791776918dd670795b24ccfac2f}{burst\_complete}};}
+\DoxyCodeLine{00065\ \ \ \ \ \ \ \ \ uint8\_t\ \mbox{\hyperlink{struct_g_c_s___f_t_p_1_1_transaction_a6e2e6c6fe7987dc6060ce31a46925d59}{size}};}
+\DoxyCodeLine{00066\ \ \ \ \ \ \ \ \ uint8\_t\ \mbox{\hyperlink{struct_g_c_s___f_t_p_1_1_transaction_a81b4ec0074a83f75213193c2d1153a5f}{session}};}
+\DoxyCodeLine{00067\ \ \ \ \ \ \ \ \ uint8\_t\ \mbox{\hyperlink{struct_g_c_s___f_t_p_1_1_transaction_ab28f83c6b09cb8e87cbd96c0c5b97a39}{sysid}};}
+\DoxyCodeLine{00068\ \ \ \ \ \ \ \ \ uint8\_t\ \mbox{\hyperlink{struct_g_c_s___f_t_p_1_1_transaction_a806b0cd1be7b01d63b9f4ea3d112b761}{compid}};}
+\DoxyCodeLine{00069\ \ \ \ \ \ \ \ \ uint8\_t\ \mbox{\hyperlink{struct_g_c_s___f_t_p_1_1_transaction_ab94f9dcc57609aea9fc2472c10c63402}{data}}[239];}
+\DoxyCodeLine{00070\ \ \ \ \ \};}
+\DoxyCodeLine{00071\ }
+\DoxyCodeLine{00072\ \ \ \ \ \textcolor{keyword}{enum\ class}\ \mbox{\hyperlink{class_g_c_s___f_t_p_a897b45ea18f18f51a5b7cd65561663e8}{FTP\_FILE\_MODE}}\ \{}
+\DoxyCodeLine{00073\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_g_c_s___f_t_p_a897b45ea18f18f51a5b7cd65561663e8a7a1a5f3e79fdc91edf2f5ead9d66abb4}{Read}},}
+\DoxyCodeLine{00074\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_g_c_s___f_t_p_a897b45ea18f18f51a5b7cd65561663e8a1129c0e4d43f2d121652a7302712cff6}{Write}},}
+\DoxyCodeLine{00075\ \ \ \ \ \};}
+\DoxyCodeLine{00076\ }
+\DoxyCodeLine{00077\ \ \ \ \ ObjectBuffer<Transaction>\ \mbox{\hyperlink{class_g_c_s___f_t_p_ac12b2bb7ee185a7f7319a0539a8fa4dd}{requests}}\{\mbox{\hyperlink{_g_c_s___f_t_p_8h_ac508c3e2cc9e7ba2c917183a4d7251a2}{AP\_MAVLINK\_FTP\_MAX\_SESSIONS}}\};}
+\DoxyCodeLine{00078\ }
+\DoxyCodeLine{00079\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_g_c_s___f_t_p_ab1ccd160336323d9c5c96b16698cd43c}{initialised}};}
+\DoxyCodeLine{00080\ }
+\DoxyCodeLine{00081\ \ \ \ \ \textcolor{comment}{//\ session\ specific\ info}}
+\DoxyCodeLine{00082\ \ \ \ \ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_g_c_s___f_t_p_1_1_session}{Session}}\ \{}
+\DoxyCodeLine{00083\ \ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00084\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_g_c_s___f_t_p_1_1_session_aed29723cfd8a9365a43a63e4b9741669}{fd}}\ =\ -\/1;}
+\DoxyCodeLine{00085\ \ \ \ \ \ \ \ \ uint32\_t\ \mbox{\hyperlink{class_g_c_s___f_t_p_1_1_session_a8ae6977cc41a1e5a128a4ed3857533e5}{last\_send\_ms}};}
+\DoxyCodeLine{00086\ \ \ \ \ \ \ \ \ int16\_t\ \mbox{\hyperlink{class_g_c_s___f_t_p_1_1_session_a1a23c8244aad5c51710130925a76fd44}{session\_id}};}
+\DoxyCodeLine{00087\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_g_c_s___f_t_p_a897b45ea18f18f51a5b7cd65561663e8}{FTP\_FILE\_MODE}}\ \mbox{\hyperlink{class_g_c_s___f_t_p_1_1_session_a1840ad24c60af813a692da81cab76c16}{mode}};\ \textcolor{comment}{//\ work\ around\ AP\_Filesystem\ not\ supporting\ file\ modes}}
+\DoxyCodeLine{00088\ \ \ \ \ \ \ \ \ mavlink\_channel\_t\ \mbox{\hyperlink{class_g_c_s___f_t_p_1_1_session_aca2ca92322e62f5167b77143c8007e1c}{chan}};}
+\DoxyCodeLine{00089\ \ \ \ \ \ \ \ \ uint8\_t\ \mbox{\hyperlink{class_g_c_s___f_t_p_1_1_session_aa76b9fc712d5718f283d9e81f2006027}{sysid}};}
+\DoxyCodeLine{00090\ \ \ \ \ \ \ \ \ uint8\_t\ \mbox{\hyperlink{class_g_c_s___f_t_p_1_1_session_affad3464015af039f1caa23aa5a895fa}{compid}};}
+\DoxyCodeLine{00091\ }
+\DoxyCodeLine{00092\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_g_c_s___f_t_p_1_1_session_a89a43131b7fdc3333a05bf0cc1300786}{check\_name\_len}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{struct_g_c_s___f_t_p_1_1_transaction}{Transaction}}\ \&request);}
+\DoxyCodeLine{00093\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_g_c_s___f_t_p_1_1_session_ac1db998298c0419a9bb58e2e32ac3ba2}{gen\_dir\_entry}}(\textcolor{keywordtype}{char}\ *dest,\ \textcolor{keywordtype}{size\_t}\ space,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *\ path,\ \textcolor{keyword}{const}\ \textcolor{keyword}{struct}\ dirent\ *\ entry);\ \textcolor{comment}{//\ FTP\ helper\ for\ emitting\ a\ dir\ response}}
+\DoxyCodeLine{00094\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_g_c_s___f_t_p_1_1_session_abaa05e83637b070069468cce0c6cebd0}{list\_dir}}(\mbox{\hyperlink{struct_g_c_s___f_t_p_1_1_transaction}{Transaction}}\ \&request,\ \mbox{\hyperlink{struct_g_c_s___f_t_p_1_1_transaction}{Transaction}}\ \&response);}
+\DoxyCodeLine{00095\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_g_c_s___f_t_p_1_1_session_aff57e2d153ad28d7ae90368867c5c758}{push\_reply}}(\mbox{\hyperlink{struct_g_c_s___f_t_p_1_1_transaction}{Transaction}}\ \&reply);}
+\DoxyCodeLine{00096\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_g_c_s___f_t_p_1_1_session_afa5a25f62e95457c34c6996ca4e5f90c}{handle\_request}}(\mbox{\hyperlink{struct_g_c_s___f_t_p_1_1_transaction}{Transaction}}\ \&request,\ \mbox{\hyperlink{struct_g_c_s___f_t_p_1_1_transaction}{Transaction}}\ \&reply);}
+\DoxyCodeLine{00097\ }
+\DoxyCodeLine{00098\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{class_g_c_s___f_t_p_1_1_session_ab34646aa68fe079ff39a1f10a887a4b2}{close}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00099\ \ \ \ \ \};}
+\DoxyCodeLine{00100\ \ \ \ \ \mbox{\hyperlink{class_g_c_s___f_t_p_1_1_session}{Session}}\ \mbox{\hyperlink{class_g_c_s___f_t_p_a030a35222d127fb2251373e19e639b65}{sessions}}[\mbox{\hyperlink{_g_c_s___f_t_p_8h_ac508c3e2cc9e7ba2c917183a4d7251a2}{AP\_MAVLINK\_FTP\_MAX\_SESSIONS}}];}
+\DoxyCodeLine{00101\ }
+\DoxyCodeLine{00102\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_g_c_s___f_t_p_ae0f0fb4a66d459495284ab56532c499c}{init}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00103\ }
+\DoxyCodeLine{00104\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_g_c_s___f_t_p_ab1022f092a256b9be4b374810d806155}{send\_reply}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{struct_g_c_s___f_t_p_1_1_transaction}{Transaction}}\ \&reply);}
+\DoxyCodeLine{00105\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_g_c_s___f_t_p_a17f2360b81d0450354516687957d8350}{error}}(\mbox{\hyperlink{struct_g_c_s___f_t_p_1_1_transaction}{Transaction}}\ \&response,\ \mbox{\hyperlink{class_g_c_s___f_t_p_a7237caab31579baa69f794a7fdaad5be}{FTP\_ERROR}}\ \mbox{\hyperlink{class_g_c_s___f_t_p_a17f2360b81d0450354516687957d8350}{error}});}
+\DoxyCodeLine{00106\ }
+\DoxyCodeLine{00107\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00108\ \textcolor{comment}{\ \ \ \ \ \ setup\ reply\ packet\ to\ reply\ to\ the\ request}}
+\DoxyCodeLine{00109\ \textcolor{comment}{\ \ \ \ \ */}}
+\DoxyCodeLine{00110\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_g_c_s___f_t_p_af4593c7079f946158c6ddee35e2e9563}{setup\_reply}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{struct_g_c_s___f_t_p_1_1_transaction}{Transaction}}\ \&request,\ \mbox{\hyperlink{struct_g_c_s___f_t_p_1_1_transaction}{Transaction}}\ \&reply);}
+\DoxyCodeLine{00111\ }
+\DoxyCodeLine{00112\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_g_c_s___f_t_p_ad688c1f2d4d7ed58d587f525e52491ba}{worker}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00113\ }
+\DoxyCodeLine{00114\ \ \ \ \ \textcolor{comment}{//\ GCS\_FTP\ instance\ created\ by\ static\ handle\_file\_transfer\_protocol()}}
+\DoxyCodeLine{00115\ \ \ \ \ \textcolor{keyword}{static}\ \mbox{\hyperlink{class_g_c_s___f_t_p}{GCS\_FTP}}\ *\mbox{\hyperlink{class_g_c_s___f_t_p_a0adf8c5591f72563d639fd84e24c901d}{ftp}};}
+\DoxyCodeLine{00116\ \};}
+\DoxyCodeLine{00117\ }
+\DoxyCodeLine{00118\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ AP\_MAVLINK\_FTP\_ENABLED}}
+
+\end{DoxyCode}

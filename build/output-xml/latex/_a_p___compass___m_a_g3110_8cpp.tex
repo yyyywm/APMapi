@@ -1,0 +1,139 @@
+\doxysection{/\+Users/ywm/\+Desktop/\+Flight/ardupilot/libraries/\+AP\+\_\+\+Compass/\+AP\+\_\+\+Compass\+\_\+\+MAG3110.cpp File Reference}
+\hypertarget{_a_p___compass___m_a_g3110_8cpp}{}\label{_a_p___compass___m_a_g3110_8cpp}\index{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Compass/AP\_Compass\_MAG3110.cpp@{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Compass/AP\_Compass\_MAG3110.cpp}}
+{\ttfamily \#include "{}AP\+\_\+\+Compass\+\_\+\+MAG3110.\+h"{}}\newline
+{\ttfamily \#include $<$utility$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+HAL/\+AP\+\_\+\+HAL.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Math/\+AP\+\_\+\+Math.\+h$>$}\newline
+{\ttfamily \#include $<$stdio.\+h$>$}\newline
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{_a_p___compass___m_a_g3110_8cpp_a8715502ccd0439a3fc3905dd8fb56cb8}{MAG3110\+\_\+\+ENABLE\+\_\+\+LEN\+\_\+\+FILTER}}~0
+\item 
+\#define \mbox{\hyperlink{_a_p___compass___m_a_g3110_8cpp_acc7d9336a6ac9013306402b27bd15c29}{MAG3110\+\_\+\+MAG\+\_\+\+REG\+\_\+\+STATUS}}~0x00
+\item 
+\#define \mbox{\hyperlink{_a_p___compass___m_a_g3110_8cpp_a02a26f63c451abcb01a1a6dcb596b2d2}{MAG3110\+\_\+\+MAG\+\_\+\+REG\+\_\+\+HXL}}~0x01
+\item 
+\#define \mbox{\hyperlink{_a_p___compass___m_a_g3110_8cpp_a55a9502d80043c29a221866d9db09483}{MAG3110\+\_\+\+MAG\+\_\+\+REG\+\_\+\+HXH}}~0x02
+\item 
+\#define \mbox{\hyperlink{_a_p___compass___m_a_g3110_8cpp_a144090cfc662ed5b96b10e87cf5d3b74}{MAG3110\+\_\+\+MAG\+\_\+\+REG\+\_\+\+HYL}}~0x03
+\item 
+\#define \mbox{\hyperlink{_a_p___compass___m_a_g3110_8cpp_a84244eeee088e65abb8d77f27999f939}{MAG3110\+\_\+\+MAG\+\_\+\+REG\+\_\+\+HYH}}~0x04
+\item 
+\#define \mbox{\hyperlink{_a_p___compass___m_a_g3110_8cpp_a36c14daffe384cb3b979513e6b916181}{MAG3110\+\_\+\+MAG\+\_\+\+REG\+\_\+\+HZL}}~0x05
+\item 
+\#define \mbox{\hyperlink{_a_p___compass___m_a_g3110_8cpp_a0d3bd4f3e728b596b985530d6cc63251}{MAG3110\+\_\+\+MAG\+\_\+\+REG\+\_\+\+HZH}}~0x06
+\item 
+\#define \mbox{\hyperlink{_a_p___compass___m_a_g3110_8cpp_a79fec5eca3c9a9f700436b6a1be0b3bc}{MAG3110\+\_\+\+MAG\+\_\+\+REG\+\_\+\+WHO\+\_\+\+AM\+\_\+I}}~0x07
+\item 
+\#define \mbox{\hyperlink{_a_p___compass___m_a_g3110_8cpp_aa908da5de84110510bfb1a929b1bb43e}{MAG3110\+\_\+\+MAG\+\_\+\+REG\+\_\+\+SYSMODE}}~0x08
+\item 
+\#define \mbox{\hyperlink{_a_p___compass___m_a_g3110_8cpp_a0c2c46db3dfdd7fbcb80c81d7aadf2b7}{MAG3110\+\_\+\+MAG\+\_\+\+REG\+\_\+\+CTRL\+\_\+\+REG1}}~0x10
+\item 
+\#define \mbox{\hyperlink{_a_p___compass___m_a_g3110_8cpp_a906853bb67194ea2de34b472eb254e45}{MAG3110\+\_\+\+MAG\+\_\+\+REG\+\_\+\+CTRL\+\_\+\+REG2}}~0x11
+\item 
+\#define \mbox{\hyperlink{_a_p___compass___m_a_g3110_8cpp_a13c8a83b4e2782075c4a154225cbbbb8}{BIT\+\_\+\+STATUS\+\_\+\+REG\+\_\+\+DATA\+\_\+\+READY}}~(1 $<$$<$ 3)
+\item 
+\#define \mbox{\hyperlink{_a_p___compass___m_a_g3110_8cpp_af91ea782523c15cb13ede694b43d1510}{MAG\+\_\+\+SCALE}}~(1.\+0f/10000 / 0.\+0001f \texorpdfstring{$\ast$}{*} 1000)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+const AP\+\_\+\+HAL\+::\+HAL \& \mbox{\hyperlink{_a_p___compass___m_a_g3110_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785}{hal}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{_a_p___compass___m_a_g3110_8cpp_a13c8a83b4e2782075c4a154225cbbbb8}\index{AP\_Compass\_MAG3110.cpp@{AP\_Compass\_MAG3110.cpp}!BIT\_STATUS\_REG\_DATA\_READY@{BIT\_STATUS\_REG\_DATA\_READY}}
+\index{BIT\_STATUS\_REG\_DATA\_READY@{BIT\_STATUS\_REG\_DATA\_READY}!AP\_Compass\_MAG3110.cpp@{AP\_Compass\_MAG3110.cpp}}
+\doxysubsubsection{\texorpdfstring{BIT\_STATUS\_REG\_DATA\_READY}{BIT\_STATUS\_REG\_DATA\_READY}}
+{\footnotesize\ttfamily \label{_a_p___compass___m_a_g3110_8cpp_a13c8a83b4e2782075c4a154225cbbbb8} 
+\#define BIT\+\_\+\+STATUS\+\_\+\+REG\+\_\+\+DATA\+\_\+\+READY~(1 $<$$<$ 3)}
+
+\Hypertarget{_a_p___compass___m_a_g3110_8cpp_a8715502ccd0439a3fc3905dd8fb56cb8}\index{AP\_Compass\_MAG3110.cpp@{AP\_Compass\_MAG3110.cpp}!MAG3110\_ENABLE\_LEN\_FILTER@{MAG3110\_ENABLE\_LEN\_FILTER}}
+\index{MAG3110\_ENABLE\_LEN\_FILTER@{MAG3110\_ENABLE\_LEN\_FILTER}!AP\_Compass\_MAG3110.cpp@{AP\_Compass\_MAG3110.cpp}}
+\doxysubsubsection{\texorpdfstring{MAG3110\_ENABLE\_LEN\_FILTER}{MAG3110\_ENABLE\_LEN\_FILTER}}
+{\footnotesize\ttfamily \label{_a_p___compass___m_a_g3110_8cpp_a8715502ccd0439a3fc3905dd8fb56cb8} 
+\#define MAG3110\+\_\+\+ENABLE\+\_\+\+LEN\+\_\+\+FILTER~0}
+
+\Hypertarget{_a_p___compass___m_a_g3110_8cpp_a0c2c46db3dfdd7fbcb80c81d7aadf2b7}\index{AP\_Compass\_MAG3110.cpp@{AP\_Compass\_MAG3110.cpp}!MAG3110\_MAG\_REG\_CTRL\_REG1@{MAG3110\_MAG\_REG\_CTRL\_REG1}}
+\index{MAG3110\_MAG\_REG\_CTRL\_REG1@{MAG3110\_MAG\_REG\_CTRL\_REG1}!AP\_Compass\_MAG3110.cpp@{AP\_Compass\_MAG3110.cpp}}
+\doxysubsubsection{\texorpdfstring{MAG3110\_MAG\_REG\_CTRL\_REG1}{MAG3110\_MAG\_REG\_CTRL\_REG1}}
+{\footnotesize\ttfamily \label{_a_p___compass___m_a_g3110_8cpp_a0c2c46db3dfdd7fbcb80c81d7aadf2b7} 
+\#define MAG3110\+\_\+\+MAG\+\_\+\+REG\+\_\+\+CTRL\+\_\+\+REG1~0x10}
+
+\Hypertarget{_a_p___compass___m_a_g3110_8cpp_a906853bb67194ea2de34b472eb254e45}\index{AP\_Compass\_MAG3110.cpp@{AP\_Compass\_MAG3110.cpp}!MAG3110\_MAG\_REG\_CTRL\_REG2@{MAG3110\_MAG\_REG\_CTRL\_REG2}}
+\index{MAG3110\_MAG\_REG\_CTRL\_REG2@{MAG3110\_MAG\_REG\_CTRL\_REG2}!AP\_Compass\_MAG3110.cpp@{AP\_Compass\_MAG3110.cpp}}
+\doxysubsubsection{\texorpdfstring{MAG3110\_MAG\_REG\_CTRL\_REG2}{MAG3110\_MAG\_REG\_CTRL\_REG2}}
+{\footnotesize\ttfamily \label{_a_p___compass___m_a_g3110_8cpp_a906853bb67194ea2de34b472eb254e45} 
+\#define MAG3110\+\_\+\+MAG\+\_\+\+REG\+\_\+\+CTRL\+\_\+\+REG2~0x11}
+
+\Hypertarget{_a_p___compass___m_a_g3110_8cpp_a55a9502d80043c29a221866d9db09483}\index{AP\_Compass\_MAG3110.cpp@{AP\_Compass\_MAG3110.cpp}!MAG3110\_MAG\_REG\_HXH@{MAG3110\_MAG\_REG\_HXH}}
+\index{MAG3110\_MAG\_REG\_HXH@{MAG3110\_MAG\_REG\_HXH}!AP\_Compass\_MAG3110.cpp@{AP\_Compass\_MAG3110.cpp}}
+\doxysubsubsection{\texorpdfstring{MAG3110\_MAG\_REG\_HXH}{MAG3110\_MAG\_REG\_HXH}}
+{\footnotesize\ttfamily \label{_a_p___compass___m_a_g3110_8cpp_a55a9502d80043c29a221866d9db09483} 
+\#define MAG3110\+\_\+\+MAG\+\_\+\+REG\+\_\+\+HXH~0x02}
+
+\Hypertarget{_a_p___compass___m_a_g3110_8cpp_a02a26f63c451abcb01a1a6dcb596b2d2}\index{AP\_Compass\_MAG3110.cpp@{AP\_Compass\_MAG3110.cpp}!MAG3110\_MAG\_REG\_HXL@{MAG3110\_MAG\_REG\_HXL}}
+\index{MAG3110\_MAG\_REG\_HXL@{MAG3110\_MAG\_REG\_HXL}!AP\_Compass\_MAG3110.cpp@{AP\_Compass\_MAG3110.cpp}}
+\doxysubsubsection{\texorpdfstring{MAG3110\_MAG\_REG\_HXL}{MAG3110\_MAG\_REG\_HXL}}
+{\footnotesize\ttfamily \label{_a_p___compass___m_a_g3110_8cpp_a02a26f63c451abcb01a1a6dcb596b2d2} 
+\#define MAG3110\+\_\+\+MAG\+\_\+\+REG\+\_\+\+HXL~0x01}
+
+\Hypertarget{_a_p___compass___m_a_g3110_8cpp_a84244eeee088e65abb8d77f27999f939}\index{AP\_Compass\_MAG3110.cpp@{AP\_Compass\_MAG3110.cpp}!MAG3110\_MAG\_REG\_HYH@{MAG3110\_MAG\_REG\_HYH}}
+\index{MAG3110\_MAG\_REG\_HYH@{MAG3110\_MAG\_REG\_HYH}!AP\_Compass\_MAG3110.cpp@{AP\_Compass\_MAG3110.cpp}}
+\doxysubsubsection{\texorpdfstring{MAG3110\_MAG\_REG\_HYH}{MAG3110\_MAG\_REG\_HYH}}
+{\footnotesize\ttfamily \label{_a_p___compass___m_a_g3110_8cpp_a84244eeee088e65abb8d77f27999f939} 
+\#define MAG3110\+\_\+\+MAG\+\_\+\+REG\+\_\+\+HYH~0x04}
+
+\Hypertarget{_a_p___compass___m_a_g3110_8cpp_a144090cfc662ed5b96b10e87cf5d3b74}\index{AP\_Compass\_MAG3110.cpp@{AP\_Compass\_MAG3110.cpp}!MAG3110\_MAG\_REG\_HYL@{MAG3110\_MAG\_REG\_HYL}}
+\index{MAG3110\_MAG\_REG\_HYL@{MAG3110\_MAG\_REG\_HYL}!AP\_Compass\_MAG3110.cpp@{AP\_Compass\_MAG3110.cpp}}
+\doxysubsubsection{\texorpdfstring{MAG3110\_MAG\_REG\_HYL}{MAG3110\_MAG\_REG\_HYL}}
+{\footnotesize\ttfamily \label{_a_p___compass___m_a_g3110_8cpp_a144090cfc662ed5b96b10e87cf5d3b74} 
+\#define MAG3110\+\_\+\+MAG\+\_\+\+REG\+\_\+\+HYL~0x03}
+
+\Hypertarget{_a_p___compass___m_a_g3110_8cpp_a0d3bd4f3e728b596b985530d6cc63251}\index{AP\_Compass\_MAG3110.cpp@{AP\_Compass\_MAG3110.cpp}!MAG3110\_MAG\_REG\_HZH@{MAG3110\_MAG\_REG\_HZH}}
+\index{MAG3110\_MAG\_REG\_HZH@{MAG3110\_MAG\_REG\_HZH}!AP\_Compass\_MAG3110.cpp@{AP\_Compass\_MAG3110.cpp}}
+\doxysubsubsection{\texorpdfstring{MAG3110\_MAG\_REG\_HZH}{MAG3110\_MAG\_REG\_HZH}}
+{\footnotesize\ttfamily \label{_a_p___compass___m_a_g3110_8cpp_a0d3bd4f3e728b596b985530d6cc63251} 
+\#define MAG3110\+\_\+\+MAG\+\_\+\+REG\+\_\+\+HZH~0x06}
+
+\Hypertarget{_a_p___compass___m_a_g3110_8cpp_a36c14daffe384cb3b979513e6b916181}\index{AP\_Compass\_MAG3110.cpp@{AP\_Compass\_MAG3110.cpp}!MAG3110\_MAG\_REG\_HZL@{MAG3110\_MAG\_REG\_HZL}}
+\index{MAG3110\_MAG\_REG\_HZL@{MAG3110\_MAG\_REG\_HZL}!AP\_Compass\_MAG3110.cpp@{AP\_Compass\_MAG3110.cpp}}
+\doxysubsubsection{\texorpdfstring{MAG3110\_MAG\_REG\_HZL}{MAG3110\_MAG\_REG\_HZL}}
+{\footnotesize\ttfamily \label{_a_p___compass___m_a_g3110_8cpp_a36c14daffe384cb3b979513e6b916181} 
+\#define MAG3110\+\_\+\+MAG\+\_\+\+REG\+\_\+\+HZL~0x05}
+
+\Hypertarget{_a_p___compass___m_a_g3110_8cpp_acc7d9336a6ac9013306402b27bd15c29}\index{AP\_Compass\_MAG3110.cpp@{AP\_Compass\_MAG3110.cpp}!MAG3110\_MAG\_REG\_STATUS@{MAG3110\_MAG\_REG\_STATUS}}
+\index{MAG3110\_MAG\_REG\_STATUS@{MAG3110\_MAG\_REG\_STATUS}!AP\_Compass\_MAG3110.cpp@{AP\_Compass\_MAG3110.cpp}}
+\doxysubsubsection{\texorpdfstring{MAG3110\_MAG\_REG\_STATUS}{MAG3110\_MAG\_REG\_STATUS}}
+{\footnotesize\ttfamily \label{_a_p___compass___m_a_g3110_8cpp_acc7d9336a6ac9013306402b27bd15c29} 
+\#define MAG3110\+\_\+\+MAG\+\_\+\+REG\+\_\+\+STATUS~0x00}
+
+\Hypertarget{_a_p___compass___m_a_g3110_8cpp_aa908da5de84110510bfb1a929b1bb43e}\index{AP\_Compass\_MAG3110.cpp@{AP\_Compass\_MAG3110.cpp}!MAG3110\_MAG\_REG\_SYSMODE@{MAG3110\_MAG\_REG\_SYSMODE}}
+\index{MAG3110\_MAG\_REG\_SYSMODE@{MAG3110\_MAG\_REG\_SYSMODE}!AP\_Compass\_MAG3110.cpp@{AP\_Compass\_MAG3110.cpp}}
+\doxysubsubsection{\texorpdfstring{MAG3110\_MAG\_REG\_SYSMODE}{MAG3110\_MAG\_REG\_SYSMODE}}
+{\footnotesize\ttfamily \label{_a_p___compass___m_a_g3110_8cpp_aa908da5de84110510bfb1a929b1bb43e} 
+\#define MAG3110\+\_\+\+MAG\+\_\+\+REG\+\_\+\+SYSMODE~0x08}
+
+\Hypertarget{_a_p___compass___m_a_g3110_8cpp_a79fec5eca3c9a9f700436b6a1be0b3bc}\index{AP\_Compass\_MAG3110.cpp@{AP\_Compass\_MAG3110.cpp}!MAG3110\_MAG\_REG\_WHO\_AM\_I@{MAG3110\_MAG\_REG\_WHO\_AM\_I}}
+\index{MAG3110\_MAG\_REG\_WHO\_AM\_I@{MAG3110\_MAG\_REG\_WHO\_AM\_I}!AP\_Compass\_MAG3110.cpp@{AP\_Compass\_MAG3110.cpp}}
+\doxysubsubsection{\texorpdfstring{MAG3110\_MAG\_REG\_WHO\_AM\_I}{MAG3110\_MAG\_REG\_WHO\_AM\_I}}
+{\footnotesize\ttfamily \label{_a_p___compass___m_a_g3110_8cpp_a79fec5eca3c9a9f700436b6a1be0b3bc} 
+\#define MAG3110\+\_\+\+MAG\+\_\+\+REG\+\_\+\+WHO\+\_\+\+AM\+\_\+I~0x07}
+
+\Hypertarget{_a_p___compass___m_a_g3110_8cpp_af91ea782523c15cb13ede694b43d1510}\index{AP\_Compass\_MAG3110.cpp@{AP\_Compass\_MAG3110.cpp}!MAG\_SCALE@{MAG\_SCALE}}
+\index{MAG\_SCALE@{MAG\_SCALE}!AP\_Compass\_MAG3110.cpp@{AP\_Compass\_MAG3110.cpp}}
+\doxysubsubsection{\texorpdfstring{MAG\_SCALE}{MAG\_SCALE}}
+{\footnotesize\ttfamily \label{_a_p___compass___m_a_g3110_8cpp_af91ea782523c15cb13ede694b43d1510} 
+\#define MAG\+\_\+\+SCALE~(1.\+0f/10000 / 0.\+0001f \texorpdfstring{$\ast$}{*} 1000)}
+
+
+
+\doxysubsection{Variable Documentation}
+\Hypertarget{_a_p___compass___m_a_g3110_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785}\index{AP\_Compass\_MAG3110.cpp@{AP\_Compass\_MAG3110.cpp}!hal@{hal}}
+\index{hal@{hal}!AP\_Compass\_MAG3110.cpp@{AP\_Compass\_MAG3110.cpp}}
+\doxysubsubsection{\texorpdfstring{hal}{hal}}
+{\footnotesize\ttfamily \label{_a_p___compass___m_a_g3110_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785} 
+const AP\+\_\+\+HAL\+::\+HAL\& hal\hspace{0.3cm}{\ttfamily [extern]}}
+

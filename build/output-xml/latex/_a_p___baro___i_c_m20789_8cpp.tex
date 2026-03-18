@@ -1,0 +1,127 @@
+\doxysection{/\+Users/ywm/\+Desktop/\+Flight/ardupilot/libraries/\+AP\+\_\+\+Baro/\+AP\+\_\+\+Baro\+\_\+\+ICM20789.cpp File Reference}
+\hypertarget{_a_p___baro___i_c_m20789_8cpp}{}\label{_a_p___baro___i_c_m20789_8cpp}\index{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Baro/AP\_Baro\_ICM20789.cpp@{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Baro/AP\_Baro\_ICM20789.cpp}}
+{\ttfamily \#include "{}AP\+\_\+\+Baro\+\_\+\+ICM20789.\+h"{}}\newline
+{\ttfamily \#include $<$AP\+\_\+\+HAL/\+AP\+\_\+\+HAL.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+HAL/\+Device.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Common/\+AP\+\_\+\+Common.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Board\+Config/\+AP\+\_\+\+Board\+Config.\+h$>$}\newline
+{\ttfamily \#include $<$stdio.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Math/\+AP\+\_\+\+Math.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Logger/\+AP\+\_\+\+Logger.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Inertial\+Sensor/\+AP\+\_\+\+Inertial\+Sensor\+\_\+\+Invensense\+\_\+registers.\+h$>$}\newline
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{_a_p___baro___i_c_m20789_8cpp_abb5cb2e091eb277a6b9e001419fd24d8}{CMD\+\_\+\+READ\+\_\+\+PT\+\_\+\+MODE\+\_\+1}}~0x401A
+\item 
+\#define \mbox{\hyperlink{_a_p___baro___i_c_m20789_8cpp_aec7291f8f878714e05a11dfff7261037}{CMD\+\_\+\+READ\+\_\+\+PT\+\_\+\+MODE\+\_\+3}}~0x5059
+\item 
+\#define \mbox{\hyperlink{_a_p___baro___i_c_m20789_8cpp_a6c342b8a379409fd70df15a6b4f239aa}{CMD\+\_\+\+READ\+\_\+\+TP\+\_\+\+MODE\+\_\+1}}~0x609C
+\item 
+\#define \mbox{\hyperlink{_a_p___baro___i_c_m20789_8cpp_a08eb534c69de7c04d2b558d9d5df2355}{CMD\+\_\+\+READ\+\_\+\+TP\+\_\+\+MODE\+\_\+3}}~0x70\+DF
+\item 
+\#define \mbox{\hyperlink{_a_p___baro___i_c_m20789_8cpp_a1c898d48abc7546c2c707cf01e0eb23f}{CONVERSION\+\_\+\+INTERVAL\+\_\+\+MODE\+\_\+1}}~2000
+\item 
+\#define \mbox{\hyperlink{_a_p___baro___i_c_m20789_8cpp_a0d3c037b607e81954cc2c180c46ab72a}{CONVERSION\+\_\+\+INTERVAL\+\_\+\+MODE\+\_\+3}}~20000
+\item 
+\#define \mbox{\hyperlink{_a_p___baro___i_c_m20789_8cpp_aadfb1a23e6fff22c756aa99d17a03fed}{CMD\+\_\+\+READ\+\_\+\+PT}}~\mbox{\hyperlink{_a_p___baro___i_c_m20789_8cpp_aec7291f8f878714e05a11dfff7261037}{CMD\+\_\+\+READ\+\_\+\+PT\+\_\+\+MODE\+\_\+3}}
+\item 
+\#define \mbox{\hyperlink{_a_p___baro___i_c_m20789_8cpp_a4c06f2afa9fbda2c38ab8f8708f04e95}{CONVERSION\+\_\+\+INTERVAL}}~\mbox{\hyperlink{_a_p___baro___i_c_m20789_8cpp_a0d3c037b607e81954cc2c180c46ab72a}{CONVERSION\+\_\+\+INTERVAL\+\_\+\+MODE\+\_\+3}}
+\item 
+\#define \mbox{\hyperlink{_a_p___baro___i_c_m20789_8cpp_a55ad5f0011b3bd15dca8d20377ad0196}{CMD\+\_\+\+SOFT\+\_\+\+RESET}}~0x805D
+\item 
+\#define \mbox{\hyperlink{_a_p___baro___i_c_m20789_8cpp_ae664c66915cfa247a7eff19830b1739a}{CMD\+\_\+\+READ\+\_\+\+ID}}~0x\+EFC8
+\item 
+\#define \mbox{\hyperlink{_a_p___baro___i_c_m20789_8cpp_a2a32548d54714ac156cda96d73125e4a}{BARO\+\_\+\+ICM20789\+\_\+\+DEBUG}}~0
+\item 
+\#define \mbox{\hyperlink{_a_p___baro___i_c_m20789_8cpp_a6342d87e4f91ba01444a8783f2fbc08c}{debug}}(fmt,  args...)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+const AP\+\_\+\+HAL\+::\+HAL \& \mbox{\hyperlink{_a_p___baro___i_c_m20789_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785}{hal}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{_a_p___baro___i_c_m20789_8cpp_a2a32548d54714ac156cda96d73125e4a}\index{AP\_Baro\_ICM20789.cpp@{AP\_Baro\_ICM20789.cpp}!BARO\_ICM20789\_DEBUG@{BARO\_ICM20789\_DEBUG}}
+\index{BARO\_ICM20789\_DEBUG@{BARO\_ICM20789\_DEBUG}!AP\_Baro\_ICM20789.cpp@{AP\_Baro\_ICM20789.cpp}}
+\doxysubsubsection{\texorpdfstring{BARO\_ICM20789\_DEBUG}{BARO\_ICM20789\_DEBUG}}
+{\footnotesize\ttfamily \label{_a_p___baro___i_c_m20789_8cpp_a2a32548d54714ac156cda96d73125e4a} 
+\#define BARO\+\_\+\+ICM20789\+\_\+\+DEBUG~0}
+
+\Hypertarget{_a_p___baro___i_c_m20789_8cpp_ae664c66915cfa247a7eff19830b1739a}\index{AP\_Baro\_ICM20789.cpp@{AP\_Baro\_ICM20789.cpp}!CMD\_READ\_ID@{CMD\_READ\_ID}}
+\index{CMD\_READ\_ID@{CMD\_READ\_ID}!AP\_Baro\_ICM20789.cpp@{AP\_Baro\_ICM20789.cpp}}
+\doxysubsubsection{\texorpdfstring{CMD\_READ\_ID}{CMD\_READ\_ID}}
+{\footnotesize\ttfamily \label{_a_p___baro___i_c_m20789_8cpp_ae664c66915cfa247a7eff19830b1739a} 
+\#define CMD\+\_\+\+READ\+\_\+\+ID~0x\+EFC8}
+
+\Hypertarget{_a_p___baro___i_c_m20789_8cpp_aadfb1a23e6fff22c756aa99d17a03fed}\index{AP\_Baro\_ICM20789.cpp@{AP\_Baro\_ICM20789.cpp}!CMD\_READ\_PT@{CMD\_READ\_PT}}
+\index{CMD\_READ\_PT@{CMD\_READ\_PT}!AP\_Baro\_ICM20789.cpp@{AP\_Baro\_ICM20789.cpp}}
+\doxysubsubsection{\texorpdfstring{CMD\_READ\_PT}{CMD\_READ\_PT}}
+{\footnotesize\ttfamily \label{_a_p___baro___i_c_m20789_8cpp_aadfb1a23e6fff22c756aa99d17a03fed} 
+\#define CMD\+\_\+\+READ\+\_\+\+PT~\mbox{\hyperlink{_a_p___baro___i_c_m20789_8cpp_aec7291f8f878714e05a11dfff7261037}{CMD\+\_\+\+READ\+\_\+\+PT\+\_\+\+MODE\+\_\+3}}}
+
+\Hypertarget{_a_p___baro___i_c_m20789_8cpp_abb5cb2e091eb277a6b9e001419fd24d8}\index{AP\_Baro\_ICM20789.cpp@{AP\_Baro\_ICM20789.cpp}!CMD\_READ\_PT\_MODE\_1@{CMD\_READ\_PT\_MODE\_1}}
+\index{CMD\_READ\_PT\_MODE\_1@{CMD\_READ\_PT\_MODE\_1}!AP\_Baro\_ICM20789.cpp@{AP\_Baro\_ICM20789.cpp}}
+\doxysubsubsection{\texorpdfstring{CMD\_READ\_PT\_MODE\_1}{CMD\_READ\_PT\_MODE\_1}}
+{\footnotesize\ttfamily \label{_a_p___baro___i_c_m20789_8cpp_abb5cb2e091eb277a6b9e001419fd24d8} 
+\#define CMD\+\_\+\+READ\+\_\+\+PT\+\_\+\+MODE\+\_\+1~0x401A}
+
+\Hypertarget{_a_p___baro___i_c_m20789_8cpp_aec7291f8f878714e05a11dfff7261037}\index{AP\_Baro\_ICM20789.cpp@{AP\_Baro\_ICM20789.cpp}!CMD\_READ\_PT\_MODE\_3@{CMD\_READ\_PT\_MODE\_3}}
+\index{CMD\_READ\_PT\_MODE\_3@{CMD\_READ\_PT\_MODE\_3}!AP\_Baro\_ICM20789.cpp@{AP\_Baro\_ICM20789.cpp}}
+\doxysubsubsection{\texorpdfstring{CMD\_READ\_PT\_MODE\_3}{CMD\_READ\_PT\_MODE\_3}}
+{\footnotesize\ttfamily \label{_a_p___baro___i_c_m20789_8cpp_aec7291f8f878714e05a11dfff7261037} 
+\#define CMD\+\_\+\+READ\+\_\+\+PT\+\_\+\+MODE\+\_\+3~0x5059}
+
+\Hypertarget{_a_p___baro___i_c_m20789_8cpp_a6c342b8a379409fd70df15a6b4f239aa}\index{AP\_Baro\_ICM20789.cpp@{AP\_Baro\_ICM20789.cpp}!CMD\_READ\_TP\_MODE\_1@{CMD\_READ\_TP\_MODE\_1}}
+\index{CMD\_READ\_TP\_MODE\_1@{CMD\_READ\_TP\_MODE\_1}!AP\_Baro\_ICM20789.cpp@{AP\_Baro\_ICM20789.cpp}}
+\doxysubsubsection{\texorpdfstring{CMD\_READ\_TP\_MODE\_1}{CMD\_READ\_TP\_MODE\_1}}
+{\footnotesize\ttfamily \label{_a_p___baro___i_c_m20789_8cpp_a6c342b8a379409fd70df15a6b4f239aa} 
+\#define CMD\+\_\+\+READ\+\_\+\+TP\+\_\+\+MODE\+\_\+1~0x609C}
+
+\Hypertarget{_a_p___baro___i_c_m20789_8cpp_a08eb534c69de7c04d2b558d9d5df2355}\index{AP\_Baro\_ICM20789.cpp@{AP\_Baro\_ICM20789.cpp}!CMD\_READ\_TP\_MODE\_3@{CMD\_READ\_TP\_MODE\_3}}
+\index{CMD\_READ\_TP\_MODE\_3@{CMD\_READ\_TP\_MODE\_3}!AP\_Baro\_ICM20789.cpp@{AP\_Baro\_ICM20789.cpp}}
+\doxysubsubsection{\texorpdfstring{CMD\_READ\_TP\_MODE\_3}{CMD\_READ\_TP\_MODE\_3}}
+{\footnotesize\ttfamily \label{_a_p___baro___i_c_m20789_8cpp_a08eb534c69de7c04d2b558d9d5df2355} 
+\#define CMD\+\_\+\+READ\+\_\+\+TP\+\_\+\+MODE\+\_\+3~0x70\+DF}
+
+\Hypertarget{_a_p___baro___i_c_m20789_8cpp_a55ad5f0011b3bd15dca8d20377ad0196}\index{AP\_Baro\_ICM20789.cpp@{AP\_Baro\_ICM20789.cpp}!CMD\_SOFT\_RESET@{CMD\_SOFT\_RESET}}
+\index{CMD\_SOFT\_RESET@{CMD\_SOFT\_RESET}!AP\_Baro\_ICM20789.cpp@{AP\_Baro\_ICM20789.cpp}}
+\doxysubsubsection{\texorpdfstring{CMD\_SOFT\_RESET}{CMD\_SOFT\_RESET}}
+{\footnotesize\ttfamily \label{_a_p___baro___i_c_m20789_8cpp_a55ad5f0011b3bd15dca8d20377ad0196} 
+\#define CMD\+\_\+\+SOFT\+\_\+\+RESET~0x805D}
+
+\Hypertarget{_a_p___baro___i_c_m20789_8cpp_a4c06f2afa9fbda2c38ab8f8708f04e95}\index{AP\_Baro\_ICM20789.cpp@{AP\_Baro\_ICM20789.cpp}!CONVERSION\_INTERVAL@{CONVERSION\_INTERVAL}}
+\index{CONVERSION\_INTERVAL@{CONVERSION\_INTERVAL}!AP\_Baro\_ICM20789.cpp@{AP\_Baro\_ICM20789.cpp}}
+\doxysubsubsection{\texorpdfstring{CONVERSION\_INTERVAL}{CONVERSION\_INTERVAL}}
+{\footnotesize\ttfamily \label{_a_p___baro___i_c_m20789_8cpp_a4c06f2afa9fbda2c38ab8f8708f04e95} 
+\#define CONVERSION\+\_\+\+INTERVAL~\mbox{\hyperlink{_a_p___baro___i_c_m20789_8cpp_a0d3c037b607e81954cc2c180c46ab72a}{CONVERSION\+\_\+\+INTERVAL\+\_\+\+MODE\+\_\+3}}}
+
+\Hypertarget{_a_p___baro___i_c_m20789_8cpp_a1c898d48abc7546c2c707cf01e0eb23f}\index{AP\_Baro\_ICM20789.cpp@{AP\_Baro\_ICM20789.cpp}!CONVERSION\_INTERVAL\_MODE\_1@{CONVERSION\_INTERVAL\_MODE\_1}}
+\index{CONVERSION\_INTERVAL\_MODE\_1@{CONVERSION\_INTERVAL\_MODE\_1}!AP\_Baro\_ICM20789.cpp@{AP\_Baro\_ICM20789.cpp}}
+\doxysubsubsection{\texorpdfstring{CONVERSION\_INTERVAL\_MODE\_1}{CONVERSION\_INTERVAL\_MODE\_1}}
+{\footnotesize\ttfamily \label{_a_p___baro___i_c_m20789_8cpp_a1c898d48abc7546c2c707cf01e0eb23f} 
+\#define CONVERSION\+\_\+\+INTERVAL\+\_\+\+MODE\+\_\+1~2000}
+
+\Hypertarget{_a_p___baro___i_c_m20789_8cpp_a0d3c037b607e81954cc2c180c46ab72a}\index{AP\_Baro\_ICM20789.cpp@{AP\_Baro\_ICM20789.cpp}!CONVERSION\_INTERVAL\_MODE\_3@{CONVERSION\_INTERVAL\_MODE\_3}}
+\index{CONVERSION\_INTERVAL\_MODE\_3@{CONVERSION\_INTERVAL\_MODE\_3}!AP\_Baro\_ICM20789.cpp@{AP\_Baro\_ICM20789.cpp}}
+\doxysubsubsection{\texorpdfstring{CONVERSION\_INTERVAL\_MODE\_3}{CONVERSION\_INTERVAL\_MODE\_3}}
+{\footnotesize\ttfamily \label{_a_p___baro___i_c_m20789_8cpp_a0d3c037b607e81954cc2c180c46ab72a} 
+\#define CONVERSION\+\_\+\+INTERVAL\+\_\+\+MODE\+\_\+3~20000}
+
+\Hypertarget{_a_p___baro___i_c_m20789_8cpp_a6342d87e4f91ba01444a8783f2fbc08c}\index{AP\_Baro\_ICM20789.cpp@{AP\_Baro\_ICM20789.cpp}!debug@{debug}}
+\index{debug@{debug}!AP\_Baro\_ICM20789.cpp@{AP\_Baro\_ICM20789.cpp}}
+\doxysubsubsection{\texorpdfstring{debug}{debug}}
+{\footnotesize\ttfamily \label{_a_p___baro___i_c_m20789_8cpp_a6342d87e4f91ba01444a8783f2fbc08c} 
+\#define debug(\begin{DoxyParamCaption}\item[{}]{fmt}{, }\item[{}]{args...}{}\end{DoxyParamCaption})}
+
+
+
+\doxysubsection{Variable Documentation}
+\Hypertarget{_a_p___baro___i_c_m20789_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785}\index{AP\_Baro\_ICM20789.cpp@{AP\_Baro\_ICM20789.cpp}!hal@{hal}}
+\index{hal@{hal}!AP\_Baro\_ICM20789.cpp@{AP\_Baro\_ICM20789.cpp}}
+\doxysubsubsection{\texorpdfstring{hal}{hal}}
+{\footnotesize\ttfamily \label{_a_p___baro___i_c_m20789_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785} 
+const AP\+\_\+\+HAL\+::\+HAL\& hal\hspace{0.3cm}{\ttfamily [extern]}}
+

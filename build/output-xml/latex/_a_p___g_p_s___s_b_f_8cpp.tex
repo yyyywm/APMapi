@@ -1,0 +1,91 @@
+\doxysection{/\+Users/ywm/\+Desktop/\+Flight/ardupilot/libraries/\+AP\+\_\+\+GPS/\+AP\+\_\+\+GPS\+\_\+\+SBF.cpp File Reference}
+\hypertarget{_a_p___g_p_s___s_b_f_8cpp}{}\label{_a_p___g_p_s___s_b_f_8cpp}\index{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_GPS/AP\_GPS\_SBF.cpp@{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_GPS/AP\_GPS\_SBF.cpp}}
+{\ttfamily \#include "{}AP\+\_\+\+GPS.\+h"{}}\newline
+{\ttfamily \#include "{}AP\+\_\+\+GPS\+\_\+\+SBF.\+h"{}}\newline
+{\ttfamily \#include $<$GCS\+\_\+\+MAVLink/\+GCS.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Internal\+Error/\+AP\+\_\+\+Internal\+Error.\+h$>$}\newline
+{\ttfamily \#include $<$stdio.\+h$>$}\newline
+{\ttfamily \#include $<$ctype.\+h$>$}\newline
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{_a_p___g_p_s___s_b_f_8cpp_a617d2bde11eedf942ff92b0599134b65}{SBF\+\_\+\+DEBUGGING}}~0
+\item 
+\#define \mbox{\hyperlink{_a_p___g_p_s___s_b_f_8cpp_a323c80a92fab4037fe4440664139c522}{Debug}}(fmt,  args ...)
+\item 
+\#define \mbox{\hyperlink{_a_p___g_p_s___s_b_f_8cpp_a161db1169b0a642525bbc3310130e8ed}{GPS\+\_\+\+SBF\+\_\+\+STREAM\+\_\+\+NUMBER}}~1
+\item 
+\#define \mbox{\hyperlink{_a_p___g_p_s___s_b_f_8cpp_a62c665b044ff267d0cff190cca38dd7d}{SBF\+\_\+\+EXCESS\+\_\+\+COMMAND\+\_\+\+BYTES}}~5
+\item 
+\#define \mbox{\hyperlink{_a_p___g_p_s___s_b_f_8cpp_a1c53529bac2a8a4f1e3feda76e3b78c1}{RX\+\_\+\+ERROR\+\_\+\+MASK}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+static bool \mbox{\hyperlink{_a_p___g_p_s___s_b_f_8cpp_ab31a3fe592102aea6ed8f417b110d3ac}{is\+\_\+\+DNU}} (double value)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+const AP\+\_\+\+HAL\+::\+HAL \& \mbox{\hyperlink{_a_p___g_p_s___s_b_f_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785}{hal}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{_a_p___g_p_s___s_b_f_8cpp_a323c80a92fab4037fe4440664139c522}\index{AP\_GPS\_SBF.cpp@{AP\_GPS\_SBF.cpp}!Debug@{Debug}}
+\index{Debug@{Debug}!AP\_GPS\_SBF.cpp@{AP\_GPS\_SBF.cpp}}
+\doxysubsubsection{\texorpdfstring{Debug}{Debug}}
+{\footnotesize\ttfamily \label{_a_p___g_p_s___s_b_f_8cpp_a323c80a92fab4037fe4440664139c522} 
+\#define Debug(\begin{DoxyParamCaption}\item[{}]{fmt}{, }\item[{}]{args ...}{}\end{DoxyParamCaption})}
+
+\Hypertarget{_a_p___g_p_s___s_b_f_8cpp_a161db1169b0a642525bbc3310130e8ed}\index{AP\_GPS\_SBF.cpp@{AP\_GPS\_SBF.cpp}!GPS\_SBF\_STREAM\_NUMBER@{GPS\_SBF\_STREAM\_NUMBER}}
+\index{GPS\_SBF\_STREAM\_NUMBER@{GPS\_SBF\_STREAM\_NUMBER}!AP\_GPS\_SBF.cpp@{AP\_GPS\_SBF.cpp}}
+\doxysubsubsection{\texorpdfstring{GPS\_SBF\_STREAM\_NUMBER}{GPS\_SBF\_STREAM\_NUMBER}}
+{\footnotesize\ttfamily \label{_a_p___g_p_s___s_b_f_8cpp_a161db1169b0a642525bbc3310130e8ed} 
+\#define GPS\+\_\+\+SBF\+\_\+\+STREAM\+\_\+\+NUMBER~1}
+
+\Hypertarget{_a_p___g_p_s___s_b_f_8cpp_a1c53529bac2a8a4f1e3feda76e3b78c1}\index{AP\_GPS\_SBF.cpp@{AP\_GPS\_SBF.cpp}!RX\_ERROR\_MASK@{RX\_ERROR\_MASK}}
+\index{RX\_ERROR\_MASK@{RX\_ERROR\_MASK}!AP\_GPS\_SBF.cpp@{AP\_GPS\_SBF.cpp}}
+\doxysubsubsection{\texorpdfstring{RX\_ERROR\_MASK}{RX\_ERROR\_MASK}}
+{\footnotesize\ttfamily \label{_a_p___g_p_s___s_b_f_8cpp_a1c53529bac2a8a4f1e3feda76e3b78c1} 
+\#define RX\+\_\+\+ERROR\+\_\+\+MASK}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ (CONGESTION\ \ \ \ |\ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ MISSEDEVENT\ \ \ |\ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ CPUOVERLOAD\ \ \ |\ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ INVALIDCONFIG\ |\ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ OUTOFGEOFENCE)}
+
+\end{DoxyCode}
+\Hypertarget{_a_p___g_p_s___s_b_f_8cpp_a617d2bde11eedf942ff92b0599134b65}\index{AP\_GPS\_SBF.cpp@{AP\_GPS\_SBF.cpp}!SBF\_DEBUGGING@{SBF\_DEBUGGING}}
+\index{SBF\_DEBUGGING@{SBF\_DEBUGGING}!AP\_GPS\_SBF.cpp@{AP\_GPS\_SBF.cpp}}
+\doxysubsubsection{\texorpdfstring{SBF\_DEBUGGING}{SBF\_DEBUGGING}}
+{\footnotesize\ttfamily \label{_a_p___g_p_s___s_b_f_8cpp_a617d2bde11eedf942ff92b0599134b65} 
+\#define SBF\+\_\+\+DEBUGGING~0}
+
+\Hypertarget{_a_p___g_p_s___s_b_f_8cpp_a62c665b044ff267d0cff190cca38dd7d}\index{AP\_GPS\_SBF.cpp@{AP\_GPS\_SBF.cpp}!SBF\_EXCESS\_COMMAND\_BYTES@{SBF\_EXCESS\_COMMAND\_BYTES}}
+\index{SBF\_EXCESS\_COMMAND\_BYTES@{SBF\_EXCESS\_COMMAND\_BYTES}!AP\_GPS\_SBF.cpp@{AP\_GPS\_SBF.cpp}}
+\doxysubsubsection{\texorpdfstring{SBF\_EXCESS\_COMMAND\_BYTES}{SBF\_EXCESS\_COMMAND\_BYTES}}
+{\footnotesize\ttfamily \label{_a_p___g_p_s___s_b_f_8cpp_a62c665b044ff267d0cff190cca38dd7d} 
+\#define SBF\+\_\+\+EXCESS\+\_\+\+COMMAND\+\_\+\+BYTES~5}
+
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{_a_p___g_p_s___s_b_f_8cpp_ab31a3fe592102aea6ed8f417b110d3ac}\index{AP\_GPS\_SBF.cpp@{AP\_GPS\_SBF.cpp}!is\_DNU@{is\_DNU}}
+\index{is\_DNU@{is\_DNU}!AP\_GPS\_SBF.cpp@{AP\_GPS\_SBF.cpp}}
+\doxysubsubsection{\texorpdfstring{is\_DNU()}{is\_DNU()}}
+{\footnotesize\ttfamily \label{_a_p___g_p_s___s_b_f_8cpp_ab31a3fe592102aea6ed8f417b110d3ac} 
+static bool is\+\_\+\+DNU (\begin{DoxyParamCaption}\item[{double}]{value}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+\doxysubsection{Variable Documentation}
+\Hypertarget{_a_p___g_p_s___s_b_f_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785}\index{AP\_GPS\_SBF.cpp@{AP\_GPS\_SBF.cpp}!hal@{hal}}
+\index{hal@{hal}!AP\_GPS\_SBF.cpp@{AP\_GPS\_SBF.cpp}}
+\doxysubsubsection{\texorpdfstring{hal}{hal}}
+{\footnotesize\ttfamily \label{_a_p___g_p_s___s_b_f_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785} 
+const AP\+\_\+\+HAL\+::\+HAL\& hal\hspace{0.3cm}{\ttfamily [extern]}}
+

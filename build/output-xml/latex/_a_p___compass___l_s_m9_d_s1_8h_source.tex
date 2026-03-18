@@ -1,0 +1,57 @@
+\doxysection{AP\+\_\+\+Compass\+\_\+\+LSM9\+DS1.\+h}
+\hypertarget{_a_p___compass___l_s_m9_d_s1_8h_source}{}\label{_a_p___compass___l_s_m9_d_s1_8h_source}\index{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Compass/AP\_Compass\_LSM9DS1.h@{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Compass/AP\_Compass\_LSM9DS1.h}}
+\mbox{\hyperlink{_a_p___compass___l_s_m9_d_s1_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_a_p___compass__config_8h}{AP\_Compass\_config.h}}"{}}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#if\ AP\_COMPASS\_LSM9DS1\_ENABLED}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <AP\_Common/AP\_Common.h>}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <AP\_HAL/AP\_HAL.h>}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <AP\_HAL/Device.h>}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <AP\_Math/AP\_Math.h>}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_a_p___compass___backend_8h}{AP\_Compass\_Backend.h}}"{}}}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_a_p___compass___l_s_m9_d_s1_a59970794de127d37180eabb042242786}{AP\_Compass\_LSM9DS1}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{class_a_p___compass___backend_aea87b2cf34b41d1bdafccc3d04ced53b}{AP\_Compass\_Backend}}}
+\DoxyCodeLine{00015\ \{}
+\DoxyCodeLine{00016\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00017\ \ \ \ \ \textcolor{keyword}{static}\ \mbox{\hyperlink{class_a_p___compass___backend_aea87b2cf34b41d1bdafccc3d04ced53b}{AP\_Compass\_Backend}}\ *\mbox{\hyperlink{class_a_p___compass___l_s_m9_d_s1_a44af1a49edf778b3fb8fa3a43c6b623f}{probe}}(AP\_HAL::OwnPtr<AP\_HAL::Device>\ dev,}
+\DoxyCodeLine{00018\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{enum}\ Rotation\ rotation);}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *\mbox{\hyperlink{class_a_p___compass___l_s_m9_d_s1_a4a2dc630528ffed6d0fbbdf7c9031fa2}{name}}\ =\ \textcolor{stringliteral}{"{}LSM9DS1"{}};}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___compass___l_s_m9_d_s1_a639d6e480dcea731bd4fa395e1b297b1}{read}}()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00024\ \ \ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{class_a_p___compass___l_s_m9_d_s1_a34ecb19c00e6d8a94210be07e3538712}{\string~AP\_Compass\_LSM9DS1}}()\ \{\}}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00027\ \ \ \ \ \mbox{\hyperlink{class_a_p___compass___l_s_m9_d_s1_a59970794de127d37180eabb042242786}{AP\_Compass\_LSM9DS1}}(AP\_HAL::OwnPtr<AP\_HAL::Device>\ dev,}
+\DoxyCodeLine{00028\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{enum}\ Rotation\ rotation);}
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___compass___l_s_m9_d_s1_a01945f7b84f830cc1f750eea31073978}{init}}();}
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___compass___l_s_m9_d_s1_a05c5430f40819e5f01b2d7fe94c4509f}{\_check\_id}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00031\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___compass___l_s_m9_d_s1_a24a8e2e0e0f8df126c8a9d9fb8fe1068}{\_configure}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00032\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___compass___l_s_m9_d_s1_a9e04617c44f3decfaa377d46d457d6cb}{\_set\_scale}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___compass___l_s_m9_d_s1_a81e4ff91c51dfd221c2a98c897257791}{\_update}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ \ \ \ \ uint8\_t\ \mbox{\hyperlink{class_a_p___compass___l_s_m9_d_s1_ae74365a5a18c6744c636911e0be6ae03}{\_register\_read}}(uint8\_t\ reg);}
+\DoxyCodeLine{00036\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___compass___l_s_m9_d_s1_a95dd7a0ce48fa8061601f86bbc4fa7b3}{\_register\_write}}(uint8\_t\ reg,\ uint8\_t\ val);}
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___compass___l_s_m9_d_s1_a2701fb83d95d0b790721de5ed86e19ca}{\_register\_modify}}(uint8\_t\ reg,\ uint8\_t\ clearbits,\ uint8\_t\ setbits);}
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___compass___l_s_m9_d_s1_ac77db94e396f098c3548eafe0b6be5cf}{\_block\_read}}(uint8\_t\ reg,\ uint8\_t\ *buf,\ uint32\_t\ size);}
+\DoxyCodeLine{00039\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___compass___l_s_m9_d_s1_a5edf1c69a0d57605162e123cb1eac0db}{\_dump\_registers}}();}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ \ \ \ \ AP\_HAL::OwnPtr<AP\_HAL::Device>\ \mbox{\hyperlink{class_a_p___compass___l_s_m9_d_s1_ac43a5e375863a980292870c2c45daa81}{\_dev}};}
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_p___compass___l_s_m9_d_s1_a40a56b52e511f2fca44649d6cb9a1a23}{\_scaling}};}
+\DoxyCodeLine{00043\ \ \ \ \ \textcolor{keyword}{enum}\ Rotation\ \mbox{\hyperlink{class_a_p___compass___l_s_m9_d_s1_a1551a4014df85fed56ce68afe70f3327}{\_rotation}};}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00045\ \ \ \ \ \textcolor{keyword}{struct\ }PACKED\ \mbox{\hyperlink{struct_a_p___compass___l_s_m9_d_s1_1_1sample__regs}{sample\_regs}}\ \{}
+\DoxyCodeLine{00046\ \ \ \ \ \ \ \ \ uint8\_t\ \mbox{\hyperlink{struct_a_p___compass___l_s_m9_d_s1_1_1sample__regs_ac1a0216c0f774e500e76ebc0b7cc670a}{status}};}
+\DoxyCodeLine{00047\ \ \ \ \ \ \ \ \ int16\_t\ \mbox{\hyperlink{struct_a_p___compass___l_s_m9_d_s1_1_1sample__regs_a1461e6b2651474f768fce3fe13eb5637}{val}}[3];}
+\DoxyCodeLine{00048\ \ \ \ \ \};}
+\DoxyCodeLine{00049\ \};}
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00051\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

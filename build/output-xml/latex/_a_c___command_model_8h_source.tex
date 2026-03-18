@@ -1,0 +1,41 @@
+\doxysection{AC\+\_\+\+Command\+Model.\+h}
+\hypertarget{_a_c___command_model_8h_source}{}\label{_a_c___command_model_8h_source}\index{/Users/ywm/Desktop/Flight/ardupilot/libraries/AC\_AttitudeControl/AC\_CommandModel.h@{/Users/ywm/Desktop/Flight/ardupilot/libraries/AC\_AttitudeControl/AC\_CommandModel.h}}
+\mbox{\hyperlink{_a_c___command_model_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{_a_p___param_8h}{AP\_Param/AP\_Param.h}}>}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00009\ \textcolor{comment}{\ \ Command\ model\ parameters}}
+\DoxyCodeLine{00010\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_a_c___command_model_adba0d5431ced4e7ff29dfe038d36e10b}{AC\_CommandModel}}\ \{}
+\DoxyCodeLine{00013\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00014\ \ \ \ \ \mbox{\hyperlink{class_a_c___command_model_adba0d5431ced4e7ff29dfe038d36e10b}{AC\_CommandModel}}(\textcolor{keywordtype}{float}\ initial\_rate,\ \textcolor{keywordtype}{float}\ initial\_expo,\ \textcolor{keywordtype}{float}\ initial\_tc);}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \ \ \ \ \textcolor{comment}{//\ Accessors\ for\ parameters}}
+\DoxyCodeLine{00017\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___command_model_aac37e40ebd82c2a7c5b037273b0c836b}{get\_rate\_tc}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___command_model_a1b1fcc30d42daaf9425ed5e409970763}{rate\_tc}};\ \}}
+\DoxyCodeLine{00018\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___command_model_a51314c1c5317691b964878e22a765c1c}{get\_rate}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___command_model_a0ddcf0a6fce7b3499b0d00a993baee8e}{rate}};\ \}}
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___command_model_ae5cb6c1899225f4b7d79c7f11b6c7866}{get\_expo}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___command_model_a658cd128c529fa2a66ac04cc68b29828}{expo}};\ \}}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{comment}{//\ Set\ the\ max\ rate}}
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___command_model_a0aea61e09d7e7597cc47eb9bca08f18c}{set\_rate}}(\textcolor{keywordtype}{float}\ input)\ \{\ \mbox{\hyperlink{class_a_c___command_model_a0ddcf0a6fce7b3499b0d00a993baee8e}{rate}}.set(input);\ \}}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00024\ \ \ \ \ \textcolor{comment}{//\ var\_info\ for\ holding\ Parameter\ information}}
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_a_p___param_1_1_group_info}{AP\_Param::GroupInfo}}\ \mbox{\hyperlink{class_a_c___command_model_aa21657aa001e4fcde0cbb4822bc415cc}{var\_info}}[];}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \textcolor{keyword}{protected}:}
+\DoxyCodeLine{00028\ \ \ \ \ AP\_Float\ \mbox{\hyperlink{class_a_c___command_model_a1b1fcc30d42daaf9425ed5e409970763}{rate\_tc}};\ \ \ \ \ \ \ \textcolor{comment}{//\ rate\ time\ constant}}
+\DoxyCodeLine{00029\ \ \ \ \ AP\_Float\ \mbox{\hyperlink{class_a_c___command_model_a0ddcf0a6fce7b3499b0d00a993baee8e}{rate}};\ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ maximum\ rate}}
+\DoxyCodeLine{00030\ \ \ \ \ AP\_Float\ \mbox{\hyperlink{class_a_c___command_model_a658cd128c529fa2a66ac04cc68b29828}{expo}};\ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ expo\ shaping}}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___command_model_ad71bc8581ba20b7fce63c130c3f5a5d9}{default\_rate\_tc}};}
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___command_model_ab35c6f57443183dce980118a9b91dcd3}{default\_rate}};}
+\DoxyCodeLine{00035\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___command_model_affa3d64477a8ffcb7f11f0ddbacc59c2}{default\_expo}};}
+\DoxyCodeLine{00036\ \};}
+\DoxyCodeLine{00037\ }
+
+\end{DoxyCode}

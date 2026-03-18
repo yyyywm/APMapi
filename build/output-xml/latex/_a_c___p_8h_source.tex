@@ -1,0 +1,47 @@
+\doxysection{AC\+\_\+\+P.\+h}
+\hypertarget{_a_c___p_8h_source}{}\label{_a_c___p_8h_source}\index{/Users/ywm/Desktop/Flight/ardupilot/libraries/AC\_PID/AC\_P.h@{/Users/ywm/Desktop/Flight/ardupilot/libraries/AC\_PID/AC\_P.h}}
+\mbox{\hyperlink{_a_c___p_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <AP\_Common/AP\_Common.h>}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{_a_p___param_8h}{AP\_Param/AP\_Param.h}}>}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <stdlib.h>}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <cmath>}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00013\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_a_c___p_a86b4d2f7dc92d0f986f0334cca2a3a5d}{AC\_P}}\ \{}
+\DoxyCodeLine{00014\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00024\ \ \ \ \ \mbox{\hyperlink{class_a_c___p_a86b4d2f7dc92d0f986f0334cca2a3a5d}{AC\_P}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{float}\ \&initial\_p\ =\ 0.0f)\ :}
+\DoxyCodeLine{00025\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___p_a4a3c8ed0e4be44ec8c206bf39da87f93}{default\_kp}}(initial\_p)}
+\DoxyCodeLine{00026\ \ \ \ \ \{}
+\DoxyCodeLine{00027\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___param_a5f6dcfce1c0a79cf5bd81283e22f3201}{AP\_Param::setup\_object\_defaults}}(\textcolor{keyword}{this},\ \mbox{\hyperlink{class_a_c___p_a3461dede871691a2cf8aeabdcfd66137}{var\_info}});}
+\DoxyCodeLine{00028\ \ \ \ \ \}}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \ \ \ \ \mbox{\hyperlink{class_a_c___p_ad3119ee6ea23c6adc81a0d641cad2dc7}{CLASS\_NO\_COPY}}(\mbox{\hyperlink{class_a_c___p_a86b4d2f7dc92d0f986f0334cca2a3a5d}{AC\_P}});}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00039\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___p_a7fd01b39a158855248caea5f76b366e7}{get\_p}}(\textcolor{keywordtype}{float}\ error)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ \ \ \ \ \textcolor{comment}{//\ Loads\ controller\ configuration\ from\ EEPROM,\ including\ gains\ and\ filter\ frequencies.\ (not\ used)}}
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___p_a56ad903223cddc05001261b392103f44}{load\_gains}}();}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00044\ \ \ \ \ \textcolor{comment}{//\ Saves\ controller\ configuration\ from\ EEPROM.\ Used\ by\ autotune\ to\ save\ gains\ before\ tuning.}}
+\DoxyCodeLine{00045\ \ \ \ \ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___p_ac4b7fac705bba7deb0a0640cc9182003}{save\_gains}}();}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00050\ \ \ \ \ \textcolor{comment}{//\ accessors}}
+\DoxyCodeLine{00051\ \ \ \ \ AP\_Float\ \ \ \ \&\mbox{\hyperlink{class_a_c___p_a42d133adda51940f14079d1dfff7bafe}{kP}}()\ \{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___p_a63bf64432b2bff0b7a204f2be2cb612a}{\_kp}};\ \}}
+\DoxyCodeLine{00052\ \ \ \ \ \textcolor{keyword}{const}\ AP\_Float\ \&\mbox{\hyperlink{class_a_c___p_af08b461fee27c90be9604a33b9976904}{kP}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___p_a63bf64432b2bff0b7a204f2be2cb612a}{\_kp}};\ \}}
+\DoxyCodeLine{00053\ \ \ \ \ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___p_a5967d9d9977115b7edc73c65a41dfbff}{set\_kP}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{float}\ v)\ \{\ \mbox{\hyperlink{class_a_c___p_a63bf64432b2bff0b7a204f2be2cb612a}{\_kp}}.set(v);\ \}}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00055\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_a_p___param_1_1_group_info}{AP\_Param::GroupInfo}}\ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___p_a3461dede871691a2cf8aeabdcfd66137}{var\_info}}[];}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00057\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00058\ \ \ \ \ AP\_Float\ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___p_a63bf64432b2bff0b7a204f2be2cb612a}{\_kp}};}
+\DoxyCodeLine{00059\ }
+\DoxyCodeLine{00060\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___p_a4a3c8ed0e4be44ec8c206bf39da87f93}{default\_kp}};}
+\DoxyCodeLine{00061\ \};}
+
+\end{DoxyCode}

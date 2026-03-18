@@ -1,0 +1,79 @@
+\doxysection{AP\+\_\+\+Airspeed\+\_\+\+NMEA.\+h}
+\hypertarget{_a_p___airspeed___n_m_e_a_8h_source}{}\label{_a_p___airspeed___n_m_e_a_8h_source}\index{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Airspeed/AP\_Airspeed\_NMEA.h@{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Airspeed/AP\_Airspeed\_NMEA.h}}
+\mbox{\hyperlink{_a_p___airspeed___n_m_e_a_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_a_p___airspeed__config_8h}{AP\_Airspeed\_config.h}}"{}}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#if\ AP\_AIRSPEED\_NMEA\_ENABLED}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_a_p___airspeed___backend_8h}{AP\_Airspeed\_Backend.h}}"{}}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <AP\_HAL/AP\_HAL.h>}}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_a_p___airspeed___n_m_e_a}{AP\_Airspeed\_NMEA}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{class_a_p___airspeed___n_m_e_a_ae516abd17f17185ed9b84ac57f422fdd}{AP\_Airspeed\_Backend}}}
+\DoxyCodeLine{00011\ \{}
+\DoxyCodeLine{00012\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \ \ \ \ \textcolor{keyword}{using\ }\mbox{\hyperlink{class_a_p___airspeed___backend_ae516abd17f17185ed9b84ac57f422fdd}{AP\_Airspeed\_Backend::AP\_Airspeed\_Backend}};}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \ \ \ \ \textcolor{comment}{//\ probe\ and\ initialise\ the\ sensor}}
+\DoxyCodeLine{00017\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___airspeed___n_m_e_a_ae5f167771b7256f988981a3a3fa7eccf}{init}}(\textcolor{keywordtype}{void})\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{comment}{//\ this\ reads\ airspeed\ directly}}
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___airspeed___n_m_e_a_a57508d9bf52e84cd94e7e7fb4fba128d}{has\_airspeed}}()\textcolor{keyword}{\ override\ }\{\textcolor{keywordflow}{return}\ \textcolor{keyword}{true};\}}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{comment}{//\ read\ the\ from\ the\ sensor}}
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___airspeed___n_m_e_a_ab2339e074495100c44cc64b9d2a26576}{get\_airspeed}}(\textcolor{keywordtype}{float}\ \&\mbox{\hyperlink{_airspeed_8cpp_abfed87a61c42e885ee14d5222b47583f}{airspeed}})\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{comment}{//\ return\ the\ current\ temperature\ in\ degrees\ C}}
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___airspeed___n_m_e_a_af973facf140acb991e19be446842fa74}{get\_temperature}}(\textcolor{keywordtype}{float}\ \&\mbox{\hyperlink{_airspeed_8cpp_afc1d28cfbce795d6ea954ebe725241f5}{temperature}})\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00029\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{comment}{//\ pointer\ to\ serial\ uart}}
+\DoxyCodeLine{00031\ \ \ \ \ AP\_HAL::UARTDriver\ *\mbox{\hyperlink{class_a_p___airspeed___n_m_e_a_a61b883ec638ba8173139d90efd0c3e5e}{\_uart}}\ =\ \textcolor{keyword}{nullptr};\ }
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{comment}{//\ add\ a\ single\ character\ to\ the\ buffer\ and\ attempt\ to\ decode}}
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{comment}{//\ returns\ true\ if\ a\ complete\ sentence\ was\ successfully\ decoded}}
+\DoxyCodeLine{00035\ \ \ \ \ \textcolor{comment}{//\ distance\ should\ be\ pulled\ directly\ from\ \_distance\_m\ member}}
+\DoxyCodeLine{00036\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___airspeed___n_m_e_a_a4cd14038ceedd48657afa4548117e69e}{decode}}(\textcolor{keywordtype}{char}\ c);}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{comment}{//\ decode\ the\ just-\/completed\ term}}
+\DoxyCodeLine{00039\ \ \ \ \ \textcolor{comment}{//\ returns\ true\ if\ new\ sentence\ has\ just\ passed\ checksum\ test\ and\ is\ validated}}
+\DoxyCodeLine{00040\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___airspeed___n_m_e_a_a48467c9ae66f32269784ff4c490058a0}{decode\_latest\_term}}();}
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{comment}{//\ enum\ for\ handled\ messages}}
+\DoxyCodeLine{00043\ \ \ \ \ \textcolor{keyword}{enum}\ \mbox{\hyperlink{class_a_p___airspeed___n_m_e_a_a5d7f7130e132ceb5d539f9b969324f9a}{sentence\_types}}\ :\ uint8\_t\ \{}
+\DoxyCodeLine{00044\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___airspeed___n_m_e_a_a5d7f7130e132ceb5d539f9b969324f9aaf350a9647cf05aeb37766c90b9219848}{TPYE\_MTW}}\ =\ 0,}
+\DoxyCodeLine{00045\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___airspeed___n_m_e_a_a5d7f7130e132ceb5d539f9b969324f9aa456428bcf5b1033e3c6f04b25d4b14ea}{TYPE\_VHW}},}
+\DoxyCodeLine{00046\ \ \ \ \ \};}
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00049\ \ \ \ \ \textcolor{comment}{//\ message\ decoding\ related\ members}}
+\DoxyCodeLine{00050\ \ \ \ \ \textcolor{keywordtype}{char}\ \mbox{\hyperlink{class_a_p___airspeed___n_m_e_a_aaa2412d79a4dd6add95b0abdd5a62c0a}{\_term}}[15];\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ buffer\ for\ the\ current\ term\ within\ the\ current\ sentence}}
+\DoxyCodeLine{00051\ \ \ \ \ uint8\_t\ \mbox{\hyperlink{class_a_p___airspeed___n_m_e_a_ac35f2375b6b0a2049fff293e3b9f763c}{\_term\_offset}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ offset\ within\ the\ \_term\ buffer\ where\ the\ next\ character\ should\ be\ placed}}
+\DoxyCodeLine{00052\ \ \ \ \ uint8\_t\ \mbox{\hyperlink{class_a_p___airspeed___n_m_e_a_a790ea53bdbd0cd43880f323b230a7c19}{\_term\_number}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ term\ index\ within\ the\ current\ sentence}}
+\DoxyCodeLine{00053\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_p___airspeed___n_m_e_a_a84758ac9ee6b82a511180325c77829d1}{\_speed}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ speed\ in\ m/s}}
+\DoxyCodeLine{00054\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_p___airspeed___n_m_e_a_af0fe9329cb0aea94df89b3eca11af09f}{\_temp}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ temp\ in\ deg\ c}}
+\DoxyCodeLine{00055\ \ \ \ \ uint8\_t\ \mbox{\hyperlink{class_a_p___airspeed___n_m_e_a_a97d9f6686546198167d0d9192ef191f5}{\_checksum}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ checksum\ accumulator}}
+\DoxyCodeLine{00056\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___airspeed___n_m_e_a_a9817166e57b90429accd22207580d273}{\_term\_is\_checksum}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ current\ term\ is\ the\ checksum}}
+\DoxyCodeLine{00057\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___airspeed___n_m_e_a_a2c4e3a709447924ff9995c64a8d04f86}{\_sentence\_done}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ has\ the\ current\ term\ already\ been\ decoded}}
+\DoxyCodeLine{00058\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___airspeed___n_m_e_a_a31fcecf2d754dba54feea6e45c82de8f}{\_sentence\_valid}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ is\ the\ decodeing\ valid\ so\ far}}
+\DoxyCodeLine{00059\ \ \ \ \ \mbox{\hyperlink{class_a_p___airspeed___n_m_e_a_a5d7f7130e132ceb5d539f9b969324f9a}{sentence\_types}}\ \mbox{\hyperlink{class_a_p___airspeed___n_m_e_a_a4ce2bb5b2fcbfcd8f56318b67be8fec2}{\_sentence\_type}};\ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ the\ sentence\ type\ currently\ being\ processed}}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00061\ \ \ \ \ \textcolor{comment}{//\ Store\ the\ temp\ ready\ for\ a\ temp\ request}}
+\DoxyCodeLine{00062\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_p___airspeed___n_m_e_a_a6b0d397d275bb1ed5eaa68fc9b94b682}{\_temp\_sum}};}
+\DoxyCodeLine{00063\ \ \ \ \ uint16\_t\ \mbox{\hyperlink{class_a_p___airspeed___n_m_e_a_aa27c9fd1a09a483811dc4fa23a3ec522}{\_temp\_count}};}
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00065\ \ \ \ \ \textcolor{comment}{//\ store\ last\ sent\ speed\ and\ temp\ as\ update\ rate\ is\ slow}}
+\DoxyCodeLine{00066\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_p___airspeed___n_m_e_a_a812f87916d0b3603b2b708f34a05d79f}{\_last\_temp}};}
+\DoxyCodeLine{00067\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_p___airspeed___n_m_e_a_ada2b76ce69d0ecaebf0b573869f46d47}{\_last\_speed}};}
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00069\ \ \ \ \ \textcolor{comment}{//\ time\ last\ message\ was\ received}}
+\DoxyCodeLine{00070\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{class_a_p___airspeed___n_m_e_a_ae85068a0636c5380cef53dbe96836ae7}{\_last\_update\_ms}};}
+\DoxyCodeLine{00071\ \};}
+\DoxyCodeLine{00072\ }
+\DoxyCodeLine{00073\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ AP\_AIRSPEED\_NMEA\_ENABLED}}
+
+\end{DoxyCode}

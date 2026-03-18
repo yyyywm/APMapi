@@ -1,0 +1,210 @@
+\doxysection{Log\+Structure.\+h}
+\hypertarget{_a_c___attitude_control_2_log_structure_8h_source}{}\label{_a_c___attitude_control_2_log_structure_8h_source}\index{/Users/ywm/Desktop/Flight/ardupilot/libraries/AC\_AttitudeControl/LogStructure.h@{/Users/ywm/Desktop/Flight/ardupilot/libraries/AC\_AttitudeControl/LogStructure.h}}
+\mbox{\hyperlink{_a_c___attitude_control_2_log_structure_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ <AP\_Logger/LogStructure.h>}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#define\ LOG\_IDS\_FROM\_AC\_ATTITUDECONTROL\ \(\backslash\)}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\ \ \ \ LOG\_PSCN\_MSG,\ \(\backslash\)}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\ \ \ \ LOG\_PSCE\_MSG,\ \(\backslash\)}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\ \ \ \ LOG\_PSCD\_MSG,\ \(\backslash\)}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\ \ \ \ LOG\_PSON\_MSG,\ \(\backslash\)}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\ \ \ \ LOG\_PSOE\_MSG,\ \(\backslash\)}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\ \ \ \ LOG\_PSOD\_MSG,\ \(\backslash\)}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\ \ \ \ LOG\_PSOT\_MSG,\ \(\backslash\)}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\ \ \ \ LOG\_ANG\_MSG}}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \textcolor{comment}{//\ @LoggerMessage:\ PSCN}}
+\DoxyCodeLine{00016\ \textcolor{comment}{//\ @Description:\ Position\ Control\ North}}
+\DoxyCodeLine{00017\ \textcolor{comment}{//\ @Field:\ TimeUS:\ Time\ since\ system\ startup}}
+\DoxyCodeLine{00018\ \textcolor{comment}{//\ @Field:\ DPN:\ Desired\ position\ relative\ to\ EKF\ origin}}
+\DoxyCodeLine{00019\ \textcolor{comment}{//\ @Field:\ TPN:\ Target\ position\ relative\ to\ EKF\ origin}}
+\DoxyCodeLine{00020\ \textcolor{comment}{//\ @Field:\ PN:\ Position\ relative\ to\ EKF\ origin}}
+\DoxyCodeLine{00021\ \textcolor{comment}{//\ @Field:\ DVN:\ Desired\ velocity\ North}}
+\DoxyCodeLine{00022\ \textcolor{comment}{//\ @Field:\ TVN:\ Target\ velocity\ North}}
+\DoxyCodeLine{00023\ \textcolor{comment}{//\ @Field:\ VN:\ Velocity\ North}}
+\DoxyCodeLine{00024\ \textcolor{comment}{//\ @Field:\ DAN:\ Desired\ acceleration\ North}}
+\DoxyCodeLine{00025\ \textcolor{comment}{//\ @Field:\ TAN:\ Target\ acceleration\ North}}
+\DoxyCodeLine{00026\ \textcolor{comment}{//\ @Field:\ AN:\ Acceleration\ North}}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ \textcolor{comment}{//\ @LoggerMessage:\ PSCE}}
+\DoxyCodeLine{00029\ \textcolor{comment}{//\ @Description:\ Position\ Control\ East}}
+\DoxyCodeLine{00030\ \textcolor{comment}{//\ @Field:\ TimeUS:\ Time\ since\ system\ startup}}
+\DoxyCodeLine{00031\ \textcolor{comment}{//\ @Field:\ DPE:\ Desired\ position\ relative\ to\ EKF\ origin\ +\ Offsets}}
+\DoxyCodeLine{00032\ \textcolor{comment}{//\ @Field:\ TPE:\ Target\ position\ relative\ to\ EKF\ origin}}
+\DoxyCodeLine{00033\ \textcolor{comment}{//\ @Field:\ PE:\ Position\ relative\ to\ EKF\ origin}}
+\DoxyCodeLine{00034\ \textcolor{comment}{//\ @Field:\ DVE:\ Desired\ velocity\ East}}
+\DoxyCodeLine{00035\ \textcolor{comment}{//\ @Field:\ TVE:\ Target\ velocity\ East}}
+\DoxyCodeLine{00036\ \textcolor{comment}{//\ @Field:\ VE:\ Velocity\ East}}
+\DoxyCodeLine{00037\ \textcolor{comment}{//\ @Field:\ DAE:\ Desired\ acceleration\ East}}
+\DoxyCodeLine{00038\ \textcolor{comment}{//\ @Field:\ TAE:\ Target\ acceleration\ East}}
+\DoxyCodeLine{00039\ \textcolor{comment}{//\ @Field:\ AE:\ Acceleration\ East}}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ \textcolor{comment}{//\ @LoggerMessage:\ PSCD}}
+\DoxyCodeLine{00042\ \textcolor{comment}{//\ @Description:\ Position\ Control\ Down}}
+\DoxyCodeLine{00043\ \textcolor{comment}{//\ @Field:\ TimeUS:\ Time\ since\ system\ startup}}
+\DoxyCodeLine{00044\ \textcolor{comment}{//\ @Field:\ DPD:\ Desired\ position\ relative\ to\ EKF\ origin\ +\ Offsets}}
+\DoxyCodeLine{00045\ \textcolor{comment}{//\ @Field:\ TPD:\ Target\ position\ relative\ to\ EKF\ origin}}
+\DoxyCodeLine{00046\ \textcolor{comment}{//\ @Field:\ PD:\ Position\ relative\ to\ EKF\ origin}}
+\DoxyCodeLine{00047\ \textcolor{comment}{//\ @Field:\ DVD:\ Desired\ velocity\ Down}}
+\DoxyCodeLine{00048\ \textcolor{comment}{//\ @Field:\ TVD:\ Target\ velocity\ Down}}
+\DoxyCodeLine{00049\ \textcolor{comment}{//\ @Field:\ VD:\ Velocity\ Down}}
+\DoxyCodeLine{00050\ \textcolor{comment}{//\ @Field:\ DAD:\ Desired\ acceleration\ Down}}
+\DoxyCodeLine{00051\ \textcolor{comment}{//\ @Field:\ TAD:\ Target\ acceleration\ Down}}
+\DoxyCodeLine{00052\ \textcolor{comment}{//\ @Field:\ AD:\ Acceleration\ Down}}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00055\ \textcolor{comment}{//\ position\ controller\ per-\/axis\ logging}}
+\DoxyCodeLine{00056\ \textcolor{keyword}{struct\ }PACKED\ \mbox{\hyperlink{structlog___p_s_cx}{log\_PSCx}}\ \{}
+\DoxyCodeLine{00057\ \ \ \ \ \mbox{\hyperlink{structlog___p_s_cx_a5b6aae52b501c21473907d7f0565384a}{LOG\_PACKET\_HEADER}};}
+\DoxyCodeLine{00058\ \ \ \ \ uint64\_t\ \mbox{\hyperlink{structlog___p_s_cx_aa67ceca89ea299e6fa21a86793986ced}{time\_us}};}
+\DoxyCodeLine{00059\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structlog___p_s_cx_a88392d9fcb02f50d249cf6e31a3bada7}{pos\_desired}};}
+\DoxyCodeLine{00060\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structlog___p_s_cx_ada1813ee605dfcb3659fadf61b67f600}{pos\_target}};}
+\DoxyCodeLine{00061\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structlog___p_s_cx_a0b9c1d9943b464807be04af49908ed42}{pos}};}
+\DoxyCodeLine{00062\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structlog___p_s_cx_affd87a4d292fb6d820960fe72ef26b90}{vel\_desired}};}
+\DoxyCodeLine{00063\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structlog___p_s_cx_aabd85e8a1735e2409c3100c11392157a}{vel\_target}};}
+\DoxyCodeLine{00064\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structlog___p_s_cx_ace27d0a90bef4e7d39cf7ea1e2f50e52}{vel}};}
+\DoxyCodeLine{00065\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structlog___p_s_cx_a6fc129870236c013eecc357f9e1d4b67}{accel\_desired}};}
+\DoxyCodeLine{00066\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structlog___p_s_cx_a5a4ad0d66ad21549c3b8ba4d14b0d528}{accel\_target}};}
+\DoxyCodeLine{00067\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structlog___p_s_cx_a5f44bdf380b3f37d85e533752fcac462}{accel}};}
+\DoxyCodeLine{00068\ \};}
+\DoxyCodeLine{00069\ }
+\DoxyCodeLine{00070\ \textcolor{comment}{//\ @LoggerMessage:\ PSON}}
+\DoxyCodeLine{00071\ \textcolor{comment}{//\ @Description:\ Position\ Control\ Offsets\ North}}
+\DoxyCodeLine{00072\ \textcolor{comment}{//\ @Field:\ TimeUS:\ Time\ since\ system\ startup}}
+\DoxyCodeLine{00073\ \textcolor{comment}{//\ @Field:\ TPON:\ Target\ position\ offset\ North}}
+\DoxyCodeLine{00074\ \textcolor{comment}{//\ @Field:\ PON:\ Position\ offset\ North}}
+\DoxyCodeLine{00075\ \textcolor{comment}{//\ @Field:\ TVON:\ Target\ velocity\ offset\ North}}
+\DoxyCodeLine{00076\ \textcolor{comment}{//\ @Field:\ VON:\ Velocity\ offset\ North}}
+\DoxyCodeLine{00077\ \textcolor{comment}{//\ @Field:\ TAON:\ Target\ acceleration\ offset\ North}}
+\DoxyCodeLine{00078\ \textcolor{comment}{//\ @Field:\ AON:\ Acceleration\ offset\ North}}
+\DoxyCodeLine{00079\ }
+\DoxyCodeLine{00080\ \textcolor{comment}{//\ @LoggerMessage:\ PSOE}}
+\DoxyCodeLine{00081\ \textcolor{comment}{//\ @Description:\ Position\ Control\ Offsets\ East}}
+\DoxyCodeLine{00082\ \textcolor{comment}{//\ @Field:\ TimeUS:\ Time\ since\ system\ startup}}
+\DoxyCodeLine{00083\ \textcolor{comment}{//\ @Field:\ TPOE:\ Target\ position\ offset\ East}}
+\DoxyCodeLine{00084\ \textcolor{comment}{//\ @Field:\ POE:\ Position\ offset\ East}}
+\DoxyCodeLine{00085\ \textcolor{comment}{//\ @Field:\ TVOE:\ Target\ velocity\ offset\ East}}
+\DoxyCodeLine{00086\ \textcolor{comment}{//\ @Field:\ VOE:\ Velocity\ offset\ East}}
+\DoxyCodeLine{00087\ \textcolor{comment}{//\ @Field:\ TAOE:\ Target\ acceleration\ offset\ East}}
+\DoxyCodeLine{00088\ \textcolor{comment}{//\ @Field:\ AOE:\ Acceleration\ offset\ East}}
+\DoxyCodeLine{00089\ }
+\DoxyCodeLine{00090\ \textcolor{comment}{//\ @LoggerMessage:\ PSOD}}
+\DoxyCodeLine{00091\ \textcolor{comment}{//\ @Description:\ Position\ Control\ Offsets\ Down}}
+\DoxyCodeLine{00092\ \textcolor{comment}{//\ @Field:\ TimeUS:\ Time\ since\ system\ startup}}
+\DoxyCodeLine{00093\ \textcolor{comment}{//\ @Field:\ TPOD:\ Target\ position\ offset\ Down}}
+\DoxyCodeLine{00094\ \textcolor{comment}{//\ @Field:\ POD:\ Position\ offset\ Down}}
+\DoxyCodeLine{00095\ \textcolor{comment}{//\ @Field:\ TVOD:\ Target\ velocity\ offset\ Down}}
+\DoxyCodeLine{00096\ \textcolor{comment}{//\ @Field:\ VOD:\ Velocity\ offset\ Down}}
+\DoxyCodeLine{00097\ \textcolor{comment}{//\ @Field:\ TAOD:\ Target\ acceleration\ offset\ Down}}
+\DoxyCodeLine{00098\ \textcolor{comment}{//\ @Field:\ AOD:\ Acceleration\ offset\ Down}}
+\DoxyCodeLine{00099\ }
+\DoxyCodeLine{00100\ \textcolor{comment}{//\ @LoggerMessage:\ PSOT}}
+\DoxyCodeLine{00101\ \textcolor{comment}{//\ @Description:\ Position\ Control\ Offsets\ Terrain\ (Down)}}
+\DoxyCodeLine{00102\ \textcolor{comment}{//\ @Field:\ TimeUS:\ Time\ since\ system\ startup}}
+\DoxyCodeLine{00103\ \textcolor{comment}{//\ @Field:\ TPOT:\ Target\ position\ offset\ Terrain}}
+\DoxyCodeLine{00104\ \textcolor{comment}{//\ @Field:\ POT:\ Position\ offset\ Terrain}}
+\DoxyCodeLine{00105\ \textcolor{comment}{//\ @Field:\ TVOT:\ Target\ velocity\ offset\ Terrain}}
+\DoxyCodeLine{00106\ \textcolor{comment}{//\ @Field:\ VOT:\ Velocity\ offset\ Terrain}}
+\DoxyCodeLine{00107\ \textcolor{comment}{//\ @Field:\ TAOT:\ Target\ acceleration\ offset\ Terrain}}
+\DoxyCodeLine{00108\ \textcolor{comment}{//\ @Field:\ AOT:\ Acceleration\ offset\ Terrain}}
+\DoxyCodeLine{00109\ }
+\DoxyCodeLine{00110\ \textcolor{comment}{//\ position\ controller\ per-\/axis\ offset\ logging}}
+\DoxyCodeLine{00111\ \textcolor{keyword}{struct\ }PACKED\ \mbox{\hyperlink{structlog___p_s_ox}{log\_PSOx}}\ \{}
+\DoxyCodeLine{00112\ \ \ \ \ \mbox{\hyperlink{structlog___p_s_ox_ae8d3476a3bd8a7940081048157b0d224}{LOG\_PACKET\_HEADER}};}
+\DoxyCodeLine{00113\ \ \ \ \ uint64\_t\ \mbox{\hyperlink{structlog___p_s_ox_a592fd7c5c2d4d6c6605ad1fdf2394213}{time\_us}};}
+\DoxyCodeLine{00114\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structlog___p_s_ox_a3b795f0d851bbb46ff29f78aec6c024b}{pos\_target\_offset}};}
+\DoxyCodeLine{00115\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structlog___p_s_ox_a36eca967e7386984a12b419f9eda0867}{pos\_offset}};}
+\DoxyCodeLine{00116\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structlog___p_s_ox_a1bb43217eef99fc8039453f417585b01}{vel\_target\_offset}};}
+\DoxyCodeLine{00117\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structlog___p_s_ox_a92ef9863805af6e57cb95788da3fa7fb}{vel\_offset}};}
+\DoxyCodeLine{00118\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structlog___p_s_ox_a37b5344b95048e7f8c54db6005b5d83c}{accel\_target\_offset}};}
+\DoxyCodeLine{00119\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structlog___p_s_ox_ab25cbde02532dbfee3f3f84f370ad956}{accel\_offset}};}
+\DoxyCodeLine{00120\ \};}
+\DoxyCodeLine{00121\ }
+\DoxyCodeLine{00122\ \textcolor{comment}{//\ @LoggerMessage:\ RATE}}
+\DoxyCodeLine{00123\ \textcolor{comment}{//\ @Description:\ Desired\ and\ achieved\ vehicle\ attitude\ rates.\ Not\ logged\ in\ Fixed\ Wing\ Plane\ modes.}}
+\DoxyCodeLine{00124\ \textcolor{comment}{//\ @Field:\ TimeUS:\ Time\ since\ system\ startup}}
+\DoxyCodeLine{00125\ \textcolor{comment}{//\ @Field:\ RDes:\ vehicle\ desired\ roll\ rate}}
+\DoxyCodeLine{00126\ \textcolor{comment}{//\ @Field:\ R:\ achieved\ vehicle\ roll\ rate}}
+\DoxyCodeLine{00127\ \textcolor{comment}{//\ @Field:\ ROut:\ normalized\ output\ for\ Roll}}
+\DoxyCodeLine{00128\ \textcolor{comment}{//\ @Field:\ PDes:\ vehicle\ desired\ pitch\ rate}}
+\DoxyCodeLine{00129\ \textcolor{comment}{//\ @Field:\ P:\ vehicle\ pitch\ rate}}
+\DoxyCodeLine{00130\ \textcolor{comment}{//\ @Field:\ POut:\ normalized\ output\ for\ Pitch}}
+\DoxyCodeLine{00131\ \textcolor{comment}{//\ @Field:\ YDes:\ vehicle\ desired\ yaw\ rate}}
+\DoxyCodeLine{00132\ \textcolor{comment}{//\ @Field:\ Y:\ achieved\ vehicle\ yaw\ rate}}
+\DoxyCodeLine{00133\ \textcolor{comment}{//\ @Field:\ YOut:\ normalized\ output\ for\ Yaw}}
+\DoxyCodeLine{00134\ \textcolor{comment}{//\ @Field:\ ADes:\ desired\ vehicle\ vertical\ acceleration}}
+\DoxyCodeLine{00135\ \textcolor{comment}{//\ @Field:\ A:\ achieved\ vehicle\ vertical\ acceleration}}
+\DoxyCodeLine{00136\ \textcolor{comment}{//\ @Field:\ AOut:\ percentage\ of\ vertical\ thrust\ output\ current\ being\ used}}
+\DoxyCodeLine{00137\ \textcolor{comment}{//\ @Field:\ AOutSlew:\ vertical\ thrust\ output\ slew\ rate}}
+\DoxyCodeLine{00138\ \textcolor{keyword}{struct\ }PACKED\ \mbox{\hyperlink{structlog___rate}{log\_Rate}}\ \{}
+\DoxyCodeLine{00139\ \ \ \ \ \mbox{\hyperlink{structlog___rate_afccd0f19fdf909ec6c18b09f4eb63a64}{LOG\_PACKET\_HEADER}};}
+\DoxyCodeLine{00140\ \ \ \ \ uint64\_t\ \mbox{\hyperlink{structlog___rate_ac64908961fb4b34fe8a6316bde8bfe48}{time\_us}};}
+\DoxyCodeLine{00141\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \mbox{\hyperlink{structlog___rate_ab14198617bdfdd38c44c589d969fc402}{control\_roll}};}
+\DoxyCodeLine{00142\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \mbox{\hyperlink{structlog___rate_a934c2c1d56557b25c1daf23c51778158}{roll}};}
+\DoxyCodeLine{00143\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \mbox{\hyperlink{structlog___rate_a99df4fbbaa34c6101812784a0b61d01d}{roll\_out}};}
+\DoxyCodeLine{00144\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \mbox{\hyperlink{structlog___rate_ad66ef4a40707a09efe684cae99e8ba51}{control\_pitch}};}
+\DoxyCodeLine{00145\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \mbox{\hyperlink{structlog___rate_ad8371293687a20fc1fcabafa5171fb73}{pitch}};}
+\DoxyCodeLine{00146\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \mbox{\hyperlink{structlog___rate_a2985ebe5c7ce00418e27a6a00da31414}{pitch\_out}};}
+\DoxyCodeLine{00147\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \mbox{\hyperlink{structlog___rate_ab6bb57fdfa9e57fe9b73bfb4eb860f86}{control\_yaw}};}
+\DoxyCodeLine{00148\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \mbox{\hyperlink{structlog___rate_a7e24db4eb7df9524e38f8560bf711aa1}{yaw}};}
+\DoxyCodeLine{00149\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \mbox{\hyperlink{structlog___rate_a64b1adf8869aceec464b0d7cb18c1597}{yaw\_out}};}
+\DoxyCodeLine{00150\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \mbox{\hyperlink{structlog___rate_a7455e4076d5bb0748edcb16f0078b319}{control\_accel}};}
+\DoxyCodeLine{00151\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \mbox{\hyperlink{structlog___rate_a8365012afce5de4d5ca369b1cb72da7a}{accel}};}
+\DoxyCodeLine{00152\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \mbox{\hyperlink{structlog___rate_a3a8b7c77ea49f5802cb01e283dceec17}{accel\_out}};}
+\DoxyCodeLine{00153\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \mbox{\hyperlink{structlog___rate_a634a3804cf336826560472488def2a83}{throttle\_slew}};}
+\DoxyCodeLine{00154\ \};}
+\DoxyCodeLine{00155\ }
+\DoxyCodeLine{00156\ \textcolor{comment}{//\ @LoggerMessage:\ ANG}}
+\DoxyCodeLine{00157\ \textcolor{comment}{//\ @Description:\ Attitude\ control\ attitude}}
+\DoxyCodeLine{00158\ \textcolor{comment}{//\ @Field:\ TimeUS:\ Timestamp\ of\ the\ current\ Attitude\ loop}}
+\DoxyCodeLine{00159\ \textcolor{comment}{//\ @Field:\ DesRoll:\ vehicle\ desired\ roll}}
+\DoxyCodeLine{00160\ \textcolor{comment}{//\ @Field:\ Roll:\ achieved\ vehicle\ roll}}
+\DoxyCodeLine{00161\ \textcolor{comment}{//\ @Field:\ DesPitch:\ vehicle\ desired\ pitch}}
+\DoxyCodeLine{00162\ \textcolor{comment}{//\ @Field:\ Pitch:\ achieved\ vehicle\ pitch}}
+\DoxyCodeLine{00163\ \textcolor{comment}{//\ @Field:\ DesYaw:\ vehicle\ desired\ yaw}}
+\DoxyCodeLine{00164\ \textcolor{comment}{//\ @Field:\ Yaw:\ achieved\ vehicle\ yaw}}
+\DoxyCodeLine{00165\ \textcolor{comment}{//\ @Field:\ Dt:\ attitude\ delta\ time}}
+\DoxyCodeLine{00166\ \textcolor{keyword}{struct\ }PACKED\ \mbox{\hyperlink{structlog___a_n_g}{log\_ANG}}\ \{}
+\DoxyCodeLine{00167\ \ \ \ \ \mbox{\hyperlink{structlog___a_n_g_af91d35bc38233428b2b727e7c2618714}{LOG\_PACKET\_HEADER}};}
+\DoxyCodeLine{00168\ \ \ \ \ uint64\_t\ \mbox{\hyperlink{structlog___a_n_g_aad659e489aa30846da2092c7ae12c389}{time\_us}};}
+\DoxyCodeLine{00169\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structlog___a_n_g_a7719784b109a1cfa3074cd3df9a26b75}{control\_roll}};}
+\DoxyCodeLine{00170\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structlog___a_n_g_a930329d8011e71ddf6194036b27a5982}{roll}};}
+\DoxyCodeLine{00171\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structlog___a_n_g_a3318780b024bf9f7fdfe4521556bcb17}{control\_pitch}};}
+\DoxyCodeLine{00172\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structlog___a_n_g_a8bf0d434ec9a340838c845d3a9d82a8e}{pitch}};}
+\DoxyCodeLine{00173\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structlog___a_n_g_aaaa4de7ea7322a7805cdb7e7b48b608c}{control\_yaw}};}
+\DoxyCodeLine{00174\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structlog___a_n_g_af43216acac56db59389f7d89ff8f4552}{yaw}};}
+\DoxyCodeLine{00175\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structlog___a_n_g_ad8b581bc25bce6e8efc4356dfabfe785}{sensor\_dt}};}
+\DoxyCodeLine{00176\ \};}
+\DoxyCodeLine{00177\ }
+\DoxyCodeLine{00178\ \textcolor{preprocessor}{\#define\ PSCx\_FMT\ "{}Qfffffffff"{}}}
+\DoxyCodeLine{00179\ \textcolor{preprocessor}{\#define\ PSCx\_UNITS\ "{}smmmnnnooo"{}}}
+\DoxyCodeLine{00180\ \textcolor{preprocessor}{\#define\ PSCx\_MULTS\ "{}F000000000"{}}}
+\DoxyCodeLine{00181\ }
+\DoxyCodeLine{00182\ \textcolor{preprocessor}{\#define\ PSOx\_FMT\ "{}Qffffff"{}}}
+\DoxyCodeLine{00183\ \textcolor{preprocessor}{\#define\ PSOx\_UNITS\ "{}smmnnoo"{}}}
+\DoxyCodeLine{00184\ \textcolor{preprocessor}{\#define\ PSOx\_MULTS\ "{}F000000"{}}}
+\DoxyCodeLine{00185\ }
+\DoxyCodeLine{00186\ \textcolor{preprocessor}{\#define\ LOG\_STRUCTURE\_FROM\_AC\_ATTITUDECONTROL\ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00187\ \textcolor{preprocessor}{\ \ \ \ \{\ LOG\_PSCN\_MSG,\ sizeof(log\_PSCx),\ \(\backslash\)}}
+\DoxyCodeLine{00188\ \textcolor{preprocessor}{\ \ \ \ \ \ "{}PSCN"{},\ PSCx\_FMT,\ "{}TimeUS,DPN,TPN,PN,DVN,TVN,VN,DAN,TAN,AN"{},\ PSCx\_UNITS,\ PSCx\_MULTS\ \},\ \(\backslash\)}}
+\DoxyCodeLine{00189\ \textcolor{preprocessor}{\ \ \ \ \{\ LOG\_PSCE\_MSG,\ sizeof(log\_PSCx),\ \(\backslash\)}}
+\DoxyCodeLine{00190\ \textcolor{preprocessor}{\ \ \ \ \ \ "{}PSCE"{},\ PSCx\_FMT,\ "{}TimeUS,DPE,TPE,PE,DVE,TVE,VE,DAE,TAE,AE"{},\ PSCx\_UNITS,\ PSCx\_MULTS\ \},\ \(\backslash\)}}
+\DoxyCodeLine{00191\ \textcolor{preprocessor}{\ \ \ \ \{\ LOG\_PSCD\_MSG,\ sizeof(log\_PSCx),\ \(\backslash\)}}
+\DoxyCodeLine{00192\ \textcolor{preprocessor}{\ \ \ \ \ \ "{}PSCD"{},\ PSCx\_FMT,\ "{}TimeUS,DPD,TPD,PD,DVD,TVD,VD,DAD,TAD,AD"{},\ PSCx\_UNITS,\ PSCx\_MULTS\ \},\ \(\backslash\)}}
+\DoxyCodeLine{00193\ \textcolor{preprocessor}{\ \ \ \ \{\ LOG\_PSON\_MSG,\ sizeof(log\_PSOx),\ \(\backslash\)}}
+\DoxyCodeLine{00194\ \textcolor{preprocessor}{\ \ \ \ \ \ "{}PSON"{},\ PSOx\_FMT,\ "{}TimeUS,TPON,PON,TVON,VON,TAON,AON"{},\ PSOx\_UNITS,\ PSOx\_MULTS\ \},\ \(\backslash\)}}
+\DoxyCodeLine{00195\ \textcolor{preprocessor}{\ \ \ \ \{\ LOG\_PSOE\_MSG,\ sizeof(log\_PSOx),\ \(\backslash\)}}
+\DoxyCodeLine{00196\ \textcolor{preprocessor}{\ \ \ \ \ \ "{}PSOE"{},\ PSOx\_FMT,\ "{}TimeUS,TPOE,POE,TVOE,VOE,TAOE,AOE"{},\ PSOx\_UNITS,\ PSOx\_MULTS\ \},\ \(\backslash\)}}
+\DoxyCodeLine{00197\ \textcolor{preprocessor}{\ \ \ \ \{\ LOG\_PSOD\_MSG,\ sizeof(log\_PSOx),\ \(\backslash\)}}
+\DoxyCodeLine{00198\ \textcolor{preprocessor}{\ \ \ \ \ \ "{}PSOD"{},\ PSOx\_FMT,\ "{}TimeUS,TPOD,POD,TVOD,VOD,TAOD,AOD"{},\ PSOx\_UNITS,\ PSOx\_MULTS\ \},\ \(\backslash\)}}
+\DoxyCodeLine{00199\ \textcolor{preprocessor}{\ \ \ \ \{\ LOG\_PSOT\_MSG,\ sizeof(log\_PSOx),\ \(\backslash\)}}
+\DoxyCodeLine{00200\ \textcolor{preprocessor}{\ \ \ \ \ \ "{}PSOT"{},\ PSOx\_FMT,\ "{}TimeUS,TPOT,POT,TVOT,VOT,TAOT,AOT"{},\ PSOx\_UNITS,\ PSOx\_MULTS\ \},\ \(\backslash\)}}
+\DoxyCodeLine{00201\ \textcolor{preprocessor}{\ \ \ \ \{\ LOG\_RATE\_MSG,\ sizeof(log\_Rate),\ \(\backslash\)}}
+\DoxyCodeLine{00202\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ "{}RATE"{},\ "{}Qfffffffffffff"{},\ \ "{}TimeUS,RDes,R,ROut,PDes,P,POut,YDes,Y,YOut,ADes,A,AOut,AOutSlew"{},\ "{}skk-\/kk-\/kk-\/oo-\/-\/"{},\ "{}F?????????BB-\/-\/"{}\ ,\ true\ \},\ \(\backslash\)}}
+\DoxyCodeLine{00203\ \textcolor{preprocessor}{\ \ \ \ \{\ LOG\_ANG\_MSG,\ sizeof(log\_ANG),\(\backslash\)}}
+\DoxyCodeLine{00204\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ "{}ANG"{},\ "{}Qfffffff"{},\ "{}TimeUS,DesRoll,Roll,DesPitch,Pitch,DesYaw,Yaw,Dt"{},\ "{}sddddhhs"{},\ "{}F0000000"{}\ ,\ true\ \}}}
+
+\end{DoxyCode}

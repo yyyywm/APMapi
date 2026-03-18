@@ -1,0 +1,186 @@
+\doxysection{/\+Users/ywm/\+Desktop/\+Flight/ardupilot/libraries/\+AP\+\_\+\+Motors/examples/\+AP\+\_\+\+Motors\+\_\+test/\+AP\+\_\+\+Motors\+\_\+test.cpp File Reference}
+\hypertarget{_a_p___motors__test_8cpp}{}\label{_a_p___motors__test_8cpp}\index{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Motors/examples/AP\_Motors\_test/AP\_Motors\_test.cpp@{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Motors/examples/AP\_Motors\_test/AP\_Motors\_test.cpp}}
+{\ttfamily \#include $<$AP\+\_\+\+HAL/\+AP\+\_\+\+HAL.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Batt\+Monitor/\+AP\+\_\+\+Batt\+Monitor.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Motors/\+AP\+\_\+\+Motors.\+h$>$}\newline
+{\ttfamily \#include $<$SRV\+\_\+\+Channel/\+SRV\+\_\+\+Channel.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+ESC\+\_\+\+Telem/\+AP\+\_\+\+ESC\+\_\+\+Telem.\+h$>$}\newline
+{\ttfamily \#include $<$stdio.\+h$>$}\newline
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{_a_p___motors__test_8cpp_a1c6d5de492ac61ad29aec7aa9a436bbf}{VERSION}}~"{}AP\+\_\+\+Motors library test ver 1.\+2"{}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{_a_p___motors__test_8cpp_a4fc01d736fe50cf5b977f755b675f11d}{setup}} ()
+\item 
+void \mbox{\hyperlink{_a_p___motors__test_8cpp_afe461d27b9c48d5921c00d521181f12f}{loop}} ()
+\item 
+void \mbox{\hyperlink{_a_p___motors__test_8cpp_a57a49546fb6c5b2c9b423caa333e82b1}{motor\+\_\+order\+\_\+test}} ()
+\item 
+void \mbox{\hyperlink{_a_p___motors__test_8cpp_a7f47bb79f883994514efee9d8de3ec0c}{stability\+\_\+test}} ()
+\item 
+void \mbox{\hyperlink{_a_p___motors__test_8cpp_a1f08b35b02317dc83a8acfc5e1861364}{update\+\_\+motors}} ()
+\item 
+void \mbox{\hyperlink{_a_p___motors__test_8cpp_a1fe47fb7a9f2e182737d55832a64043c}{print\+\_\+all\+\_\+motors}} ()
+\item 
+void \mbox{\hyperlink{_a_p___motors__test_8cpp_a7526beecfd55080dc7d7ddf259c2a3ef}{print\+\_\+motor\+\_\+matrix}} (uint8\+\_\+t frame\+\_\+class, uint8\+\_\+t frame\+\_\+type)
+\item 
+void \mbox{\hyperlink{_a_p___motors__test_8cpp_af08cc2a51940f357c8a2084b4eb65423}{print\+\_\+motor\+\_\+tri}} (uint8\+\_\+t frame\+\_\+class, uint8\+\_\+t frame\+\_\+type)
+\item 
+\mbox{\hyperlink{_a_p___motors__test_8cpp_aa754b8f19697c092a3eb48905d6561e3}{AP\+\_\+\+HAL\+\_\+\+MAIN}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+const AP\+\_\+\+HAL\+::\+HAL \& \mbox{\hyperlink{_a_p___motors__test_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785}{hal}} = AP\+\_\+\+HAL\+::get\+\_\+\+HAL()
+\item 
+SRV\+\_\+\+Channels \mbox{\hyperlink{_a_p___motors__test_8cpp_af65d068552d618d94fb04bb3949ff218}{srvs}}
+\item 
+AP\+\_\+\+Batt\+Monitor \mbox{\hyperlink{_a_p___motors__test_8cpp_aa75252aca7f240407517f672a5bf41bc}{\+\_\+battmonitor}} \{0, nullptr, nullptr\}
+\item 
+\mbox{\hyperlink{class_a_p___motors}{AP\+\_\+\+Motors}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{_a_p___motors__test_8cpp_ae9423e0933058bde714e7a4c915a7df9}{motors}}
+\item 
+\mbox{\hyperlink{class_a_p___motors_heli}{AP\+\_\+\+Motors\+Heli}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{_a_p___motors__test_8cpp_ab5240a6535549135aa4aa2ad12958824}{motors\+\_\+heli}}
+\item 
+\mbox{\hyperlink{class_a_p___motors_matrix}{AP\+\_\+\+Motors\+Matrix}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{_a_p___motors__test_8cpp_aa9517c8f31b32c78339108ce673e9685}{motors\+\_\+matrix}}
+\item 
+\mbox{\hyperlink{class_a_p___motors_tri}{AP\+\_\+\+Motors\+Tri}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{_a_p___motors__test_8cpp_a1bdf4b74a79003d6fb8eebcb9c6592c6}{motors\+\_\+tri}}
+\item 
+bool \mbox{\hyperlink{_a_p___motors__test_8cpp_a341dd829de07807a1e26d570f6eeb08d}{thrust\+\_\+boost}} = false
+\item 
+uint8\+\_\+t \mbox{\hyperlink{_a_p___motors__test_8cpp_a3d15f665be32d774b82e264f3845069e}{num\+\_\+outputs}}
+\item 
+bool \mbox{\hyperlink{_a_p___motors__test_8cpp_a9f1b4767fb817db64a94128b97b08d01}{first\+\_\+layout}} = true
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{_a_p___motors__test_8cpp_a1c6d5de492ac61ad29aec7aa9a436bbf}\index{AP\_Motors\_test.cpp@{AP\_Motors\_test.cpp}!VERSION@{VERSION}}
+\index{VERSION@{VERSION}!AP\_Motors\_test.cpp@{AP\_Motors\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{VERSION}{VERSION}}
+{\footnotesize\ttfamily \label{_a_p___motors__test_8cpp_a1c6d5de492ac61ad29aec7aa9a436bbf} 
+\#define VERSION~"{}AP\+\_\+\+Motors library test ver 1.\+2"{}}
+
+
+
+\doxysubsection{Function Documentation}
+\Hypertarget{_a_p___motors__test_8cpp_aa754b8f19697c092a3eb48905d6561e3}\index{AP\_Motors\_test.cpp@{AP\_Motors\_test.cpp}!AP\_HAL\_MAIN@{AP\_HAL\_MAIN}}
+\index{AP\_HAL\_MAIN@{AP\_HAL\_MAIN}!AP\_Motors\_test.cpp@{AP\_Motors\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{AP\_HAL\_MAIN()}{AP\_HAL\_MAIN()}}
+{\footnotesize\ttfamily \label{_a_p___motors__test_8cpp_aa754b8f19697c092a3eb48905d6561e3} 
+AP\+\_\+\+HAL\+\_\+\+MAIN (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{_a_p___motors__test_8cpp_afe461d27b9c48d5921c00d521181f12f}\index{AP\_Motors\_test.cpp@{AP\_Motors\_test.cpp}!loop@{loop}}
+\index{loop@{loop}!AP\_Motors\_test.cpp@{AP\_Motors\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{loop()}{loop()}}
+{\footnotesize\ttfamily \label{_a_p___motors__test_8cpp_afe461d27b9c48d5921c00d521181f12f} 
+void loop (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{_a_p___motors__test_8cpp_a57a49546fb6c5b2c9b423caa333e82b1}\index{AP\_Motors\_test.cpp@{AP\_Motors\_test.cpp}!motor\_order\_test@{motor\_order\_test}}
+\index{motor\_order\_test@{motor\_order\_test}!AP\_Motors\_test.cpp@{AP\_Motors\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{motor\_order\_test()}{motor\_order\_test()}}
+{\footnotesize\ttfamily \label{_a_p___motors__test_8cpp_a57a49546fb6c5b2c9b423caa333e82b1} 
+void motor\+\_\+order\+\_\+test (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{_a_p___motors__test_8cpp_a1fe47fb7a9f2e182737d55832a64043c}\index{AP\_Motors\_test.cpp@{AP\_Motors\_test.cpp}!print\_all\_motors@{print\_all\_motors}}
+\index{print\_all\_motors@{print\_all\_motors}!AP\_Motors\_test.cpp@{AP\_Motors\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{print\_all\_motors()}{print\_all\_motors()}}
+{\footnotesize\ttfamily \label{_a_p___motors__test_8cpp_a1fe47fb7a9f2e182737d55832a64043c} 
+void print\+\_\+all\+\_\+motors (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{_a_p___motors__test_8cpp_a7526beecfd55080dc7d7ddf259c2a3ef}\index{AP\_Motors\_test.cpp@{AP\_Motors\_test.cpp}!print\_motor\_matrix@{print\_motor\_matrix}}
+\index{print\_motor\_matrix@{print\_motor\_matrix}!AP\_Motors\_test.cpp@{AP\_Motors\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{print\_motor\_matrix()}{print\_motor\_matrix()}}
+{\footnotesize\ttfamily \label{_a_p___motors__test_8cpp_a7526beecfd55080dc7d7ddf259c2a3ef} 
+void print\+\_\+motor\+\_\+matrix (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{frame\+\_\+class}{, }\item[{uint8\+\_\+t}]{frame\+\_\+type}{}\end{DoxyParamCaption})}
+
+\Hypertarget{_a_p___motors__test_8cpp_af08cc2a51940f357c8a2084b4eb65423}\index{AP\_Motors\_test.cpp@{AP\_Motors\_test.cpp}!print\_motor\_tri@{print\_motor\_tri}}
+\index{print\_motor\_tri@{print\_motor\_tri}!AP\_Motors\_test.cpp@{AP\_Motors\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{print\_motor\_tri()}{print\_motor\_tri()}}
+{\footnotesize\ttfamily \label{_a_p___motors__test_8cpp_af08cc2a51940f357c8a2084b4eb65423} 
+void print\+\_\+motor\+\_\+tri (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{frame\+\_\+class}{, }\item[{uint8\+\_\+t}]{frame\+\_\+type}{}\end{DoxyParamCaption})}
+
+\Hypertarget{_a_p___motors__test_8cpp_a4fc01d736fe50cf5b977f755b675f11d}\index{AP\_Motors\_test.cpp@{AP\_Motors\_test.cpp}!setup@{setup}}
+\index{setup@{setup}!AP\_Motors\_test.cpp@{AP\_Motors\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{setup()}{setup()}}
+{\footnotesize\ttfamily \label{_a_p___motors__test_8cpp_a4fc01d736fe50cf5b977f755b675f11d} 
+void setup (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{_a_p___motors__test_8cpp_a7f47bb79f883994514efee9d8de3ec0c}\index{AP\_Motors\_test.cpp@{AP\_Motors\_test.cpp}!stability\_test@{stability\_test}}
+\index{stability\_test@{stability\_test}!AP\_Motors\_test.cpp@{AP\_Motors\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{stability\_test()}{stability\_test()}}
+{\footnotesize\ttfamily \label{_a_p___motors__test_8cpp_a7f47bb79f883994514efee9d8de3ec0c} 
+void stability\+\_\+test (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{_a_p___motors__test_8cpp_a1f08b35b02317dc83a8acfc5e1861364}\index{AP\_Motors\_test.cpp@{AP\_Motors\_test.cpp}!update\_motors@{update\_motors}}
+\index{update\_motors@{update\_motors}!AP\_Motors\_test.cpp@{AP\_Motors\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{update\_motors()}{update\_motors()}}
+{\footnotesize\ttfamily \label{_a_p___motors__test_8cpp_a1f08b35b02317dc83a8acfc5e1861364} 
+void update\+\_\+motors (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+\doxysubsection{Variable Documentation}
+\Hypertarget{_a_p___motors__test_8cpp_aa75252aca7f240407517f672a5bf41bc}\index{AP\_Motors\_test.cpp@{AP\_Motors\_test.cpp}!\_battmonitor@{\_battmonitor}}
+\index{\_battmonitor@{\_battmonitor}!AP\_Motors\_test.cpp@{AP\_Motors\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{\_battmonitor}{\_battmonitor}}
+{\footnotesize\ttfamily \label{_a_p___motors__test_8cpp_aa75252aca7f240407517f672a5bf41bc} 
+AP\+\_\+\+Batt\+Monitor \+\_\+battmonitor \{0, nullptr, nullptr\}}
+
+\Hypertarget{_a_p___motors__test_8cpp_a9f1b4767fb817db64a94128b97b08d01}\index{AP\_Motors\_test.cpp@{AP\_Motors\_test.cpp}!first\_layout@{first\_layout}}
+\index{first\_layout@{first\_layout}!AP\_Motors\_test.cpp@{AP\_Motors\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{first\_layout}{first\_layout}}
+{\footnotesize\ttfamily \label{_a_p___motors__test_8cpp_a9f1b4767fb817db64a94128b97b08d01} 
+bool first\+\_\+layout = true}
+
+\Hypertarget{_a_p___motors__test_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785}\index{AP\_Motors\_test.cpp@{AP\_Motors\_test.cpp}!hal@{hal}}
+\index{hal@{hal}!AP\_Motors\_test.cpp@{AP\_Motors\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{hal}{hal}}
+{\footnotesize\ttfamily \label{_a_p___motors__test_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785} 
+const AP\+\_\+\+HAL\+::\+HAL\& hal = AP\+\_\+\+HAL\+::get\+\_\+\+HAL()}
+
+\Hypertarget{_a_p___motors__test_8cpp_ae9423e0933058bde714e7a4c915a7df9}\index{AP\_Motors\_test.cpp@{AP\_Motors\_test.cpp}!motors@{motors}}
+\index{motors@{motors}!AP\_Motors\_test.cpp@{AP\_Motors\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{motors}{motors}}
+{\footnotesize\ttfamily \label{_a_p___motors__test_8cpp_ae9423e0933058bde714e7a4c915a7df9} 
+\mbox{\hyperlink{class_a_p___motors}{AP\+\_\+\+Motors}}\texorpdfstring{$\ast$}{*} motors}
+
+\Hypertarget{_a_p___motors__test_8cpp_ab5240a6535549135aa4aa2ad12958824}\index{AP\_Motors\_test.cpp@{AP\_Motors\_test.cpp}!motors\_heli@{motors\_heli}}
+\index{motors\_heli@{motors\_heli}!AP\_Motors\_test.cpp@{AP\_Motors\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{motors\_heli}{motors\_heli}}
+{\footnotesize\ttfamily \label{_a_p___motors__test_8cpp_ab5240a6535549135aa4aa2ad12958824} 
+\mbox{\hyperlink{class_a_p___motors_heli}{AP\+\_\+\+Motors\+Heli}}\texorpdfstring{$\ast$}{*} motors\+\_\+heli}
+
+\Hypertarget{_a_p___motors__test_8cpp_aa9517c8f31b32c78339108ce673e9685}\index{AP\_Motors\_test.cpp@{AP\_Motors\_test.cpp}!motors\_matrix@{motors\_matrix}}
+\index{motors\_matrix@{motors\_matrix}!AP\_Motors\_test.cpp@{AP\_Motors\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{motors\_matrix}{motors\_matrix}}
+{\footnotesize\ttfamily \label{_a_p___motors__test_8cpp_aa9517c8f31b32c78339108ce673e9685} 
+\mbox{\hyperlink{class_a_p___motors_matrix}{AP\+\_\+\+Motors\+Matrix}}\texorpdfstring{$\ast$}{*} motors\+\_\+matrix}
+
+\Hypertarget{_a_p___motors__test_8cpp_a1bdf4b74a79003d6fb8eebcb9c6592c6}\index{AP\_Motors\_test.cpp@{AP\_Motors\_test.cpp}!motors\_tri@{motors\_tri}}
+\index{motors\_tri@{motors\_tri}!AP\_Motors\_test.cpp@{AP\_Motors\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{motors\_tri}{motors\_tri}}
+{\footnotesize\ttfamily \label{_a_p___motors__test_8cpp_a1bdf4b74a79003d6fb8eebcb9c6592c6} 
+\mbox{\hyperlink{class_a_p___motors_tri}{AP\+\_\+\+Motors\+Tri}}\texorpdfstring{$\ast$}{*} motors\+\_\+tri}
+
+\Hypertarget{_a_p___motors__test_8cpp_a3d15f665be32d774b82e264f3845069e}\index{AP\_Motors\_test.cpp@{AP\_Motors\_test.cpp}!num\_outputs@{num\_outputs}}
+\index{num\_outputs@{num\_outputs}!AP\_Motors\_test.cpp@{AP\_Motors\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{num\_outputs}{num\_outputs}}
+{\footnotesize\ttfamily \label{_a_p___motors__test_8cpp_a3d15f665be32d774b82e264f3845069e} 
+uint8\+\_\+t num\+\_\+outputs}
+
+\Hypertarget{_a_p___motors__test_8cpp_af65d068552d618d94fb04bb3949ff218}\index{AP\_Motors\_test.cpp@{AP\_Motors\_test.cpp}!srvs@{srvs}}
+\index{srvs@{srvs}!AP\_Motors\_test.cpp@{AP\_Motors\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{srvs}{srvs}}
+{\footnotesize\ttfamily \label{_a_p___motors__test_8cpp_af65d068552d618d94fb04bb3949ff218} 
+SRV\+\_\+\+Channels srvs}
+
+\Hypertarget{_a_p___motors__test_8cpp_a341dd829de07807a1e26d570f6eeb08d}\index{AP\_Motors\_test.cpp@{AP\_Motors\_test.cpp}!thrust\_boost@{thrust\_boost}}
+\index{thrust\_boost@{thrust\_boost}!AP\_Motors\_test.cpp@{AP\_Motors\_test.cpp}}
+\doxysubsubsection{\texorpdfstring{thrust\_boost}{thrust\_boost}}
+{\footnotesize\ttfamily \label{_a_p___motors__test_8cpp_a341dd829de07807a1e26d570f6eeb08d} 
+bool thrust\+\_\+boost = false}
+

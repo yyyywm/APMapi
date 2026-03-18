@@ -1,0 +1,224 @@
+\doxysection{AC\+\_\+\+Circle.\+h}
+\hypertarget{_a_c___circle_8h_source}{}\label{_a_c___circle_8h_source}\index{/Users/ywm/Desktop/Flight/ardupilot/libraries/AC\_WPNav/AC\_Circle.h@{/Users/ywm/Desktop/Flight/ardupilot/libraries/AC\_WPNav/AC\_Circle.h}}
+\mbox{\hyperlink{_a_c___circle_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ <AP\_Common/AP\_Common.h>}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{_a_p___param_8h}{AP\_Param/AP\_Param.h}}>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <AP\_Math/AP\_Math.h>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{_a_c___pos_control_8h}{AC\_AttitudeControl/AC\_PosControl.h}}>}\ \ \ \ \ \ \textcolor{comment}{//\ Position\ control\ library}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_a_c___circle_a934ba65724b41111163dfe39bf890dbe}{AC\_Circle}}}
+\DoxyCodeLine{00009\ \{}
+\DoxyCodeLine{00010\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00013\ \ \ \ \ \mbox{\hyperlink{class_a_c___circle_a934ba65724b41111163dfe39bf890dbe}{AC\_Circle}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{class_a_p___a_h_r_s___view}{AP\_AHRS\_View}}\&\ \mbox{\hyperlink{_b_a_r_o__generic_8cpp_a82e1ddfe4434568cad8c0e1902b52737}{ahrs}},\ \mbox{\hyperlink{class_a_c___pos_control}{AC\_PosControl}}\&\ pos\_control);}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \ \ \ \ \textcolor{comment}{//\ Initializes\ circle\ flight\ using\ a\ center\ position\ in\ centimeters\ relative\ to\ the\ EKF\ origin.}}
+\DoxyCodeLine{00016\ \ \ \ \ \textcolor{comment}{//\ See\ init\_NED\_m()\ for\ full\ details.}}
+\DoxyCodeLine{00017\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___circle_a59f968494900c05f8b934c570597f35b}{init\_NEU\_cm}}(\textcolor{keyword}{const}\ Vector3p\&\ center\_neu\_cm,\ \textcolor{keywordtype}{bool}\ is\_terrain\_alt,\ \textcolor{keywordtype}{float}\ rate\_degs);}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{comment}{//\ Initializes\ circle\ flight\ mode\ using\ a\ specified\ center\ position\ in\ meters.}}
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{comment}{//\ Parameters:}}
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{comment}{//\ \ -\/\ center\_ned\_m:\ Center\ of\ the\ circle\ in\ NED\ frame\ (meters,\ relative\ to\ EKF\ origin)}}
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{comment}{//\ -\/\ is\_terrain\_alt:\ If\ true,\ center\_ned\_m.z\ is\ interpreted\ as\ relative\ to\ terrain;\ otherwise,\ above\ EKF\ origin}}
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{comment}{//\ \ -\/\ rate\_degs:\ Desired\ turn\ rate\ in\ degrees\ per\ second\ (positive\ =\ clockwise,\ negative\ =\ counter-\/clockwise)}}
+\DoxyCodeLine{00024\ \ \ \ \ \textcolor{comment}{//\ Caller\ must\ preconfigure\ the\ position\ controller's\ speed\ and\ acceleration\ settings\ before\ calling.}}
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___circle_aacd253d7b5978c7a08ac9fcb04dccb7a}{init\_NED\_m}}(\textcolor{keyword}{const}\ Vector3p\&\ center\_ned\_m,\ \textcolor{keywordtype}{bool}\ is\_terrain\_alt,\ \textcolor{keywordtype}{float}\ rate\_degs);}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \ \ \ \ \textcolor{comment}{//\ Initializes\ the\ circle\ flight\ mode\ using\ the\ current\ stopping\ point\ as\ a\ reference.}}
+\DoxyCodeLine{00028\ \ \ \ \ \textcolor{comment}{//\ If\ the\ INIT\_AT\_CENTER\ option\ is\ not\ set,\ the\ circle\ center\ is\ projected\ one\ radius\ ahead\ along\ the\ vehicle's\ heading.}}
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{comment}{//\ Caller\ must\ configure\ position\ controller\ speeds\ and\ accelerations\ beforehand.}}
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___circle_a20eefa0e2e7172498728dbf1f5eed4af}{init}}();}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ \ \ \ \ \textcolor{comment}{//\ Sets\ the\ circle\ center\ using\ a\ Location\ object.}}
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{comment}{//\ Automatically\ determines\ whether\ the\ location\ uses\ terrain-\/relative\ or\ origin-\/relative\ altitude.}}
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{comment}{//\ If\ conversion\ fails,\ defaults\ to\ current\ position\ and\ logs\ a\ navigation\ error.}}
+\DoxyCodeLine{00035\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___circle_aa5211fe4ea55e6d68d3539cbca424417}{set\_center}}(\textcolor{keyword}{const}\ Location\&\ center);}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{comment}{//\ Sets\ the\ circle\ center\ using\ a\ NED\ position\ vector\ in\ meters\ from\ the\ EKF\ origin.}}
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{comment}{//\ -\/\ is\_terrain\_alt:\ If\ true,\ center\_ned\_m.z\ is\ interpreted\ as\ relative\ to\ terrain;\ otherwise,\ above\ EKF\ origin}}
+\DoxyCodeLine{00039\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___circle_a70a6398ba73a4b7bc17ceedb38e9c254}{set\_center\_NED\_m}}(\textcolor{keyword}{const}\ Vector3p\&\ center\_ned\_m,\ \textcolor{keywordtype}{bool}\ is\_terrain\_alt)\ \{\ \mbox{\hyperlink{class_a_c___circle_a0411958b8c9f4265fdebd98bb86bcab2}{\_center\_ned\_m}}\ =\ center\_ned\_m;\ \mbox{\hyperlink{class_a_c___circle_a0a1075a02e66fc00395c1cd358b072df}{\_is\_terrain\_alt}}\ =\ is\_terrain\_alt;\ \}}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ \ \ \ \ \textcolor{comment}{//\ Returns\ the\ circle\ center\ in\ centimeters\ from\ the\ EKF\ origin.}}
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{comment}{//\ See\ get\_center\_NED\_m()\ for\ full\ details.}}
+\DoxyCodeLine{00043\ \ \ \ \ \textcolor{keyword}{const}\ Vector3p\ \mbox{\hyperlink{class_a_c___circle_a2952879b5513fd0d862b045dbba70fc5}{get\_center\_NEU\_cm}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ Vector3p(\mbox{\hyperlink{class_a_c___circle_a0411958b8c9f4265fdebd98bb86bcab2}{\_center\_ned\_m}}.x,\ \mbox{\hyperlink{class_a_c___circle_a0411958b8c9f4265fdebd98bb86bcab2}{\_center\_ned\_m}}.y,\ -\/\mbox{\hyperlink{class_a_c___circle_a0411958b8c9f4265fdebd98bb86bcab2}{\_center\_ned\_m}}.z)\ *\ 100.0;\ \}}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00045\ \ \ \ \ \textcolor{comment}{//\ Returns\ the\ circle\ center\ in\ meters\ from\ the\ EKF\ origin.}}
+\DoxyCodeLine{00046\ \ \ \ \ \textcolor{comment}{//\ Altitude\ frame\ is\ determined\ by\ \`{}center\_is\_terrain\_alt()`.}}
+\DoxyCodeLine{00047\ \ \ \ \ \textcolor{keyword}{const}\ Vector3p\&\ \mbox{\hyperlink{class_a_c___circle_aed01092a07366556ec7219a7df4dc9b7}{get\_center\_NED\_m}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___circle_a0411958b8c9f4265fdebd98bb86bcab2}{\_center\_ned\_m}};\ \}}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00049\ \ \ \ \ \textcolor{comment}{//\ Returns\ true\ if\ the\ circle\ center\ altitude\ is\ relative\ to\ terrain\ height.}}
+\DoxyCodeLine{00050\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_c___circle_aa475919803725fc632e6eca5f14851b6}{center\_is\_terrain\_alt}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___circle_a0a1075a02e66fc00395c1cd358b072df}{\_is\_terrain\_alt}};\ \}}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00052\ \ \ \ \ \textcolor{comment}{//\ Returns\ the\ circle\ radius\ in\ centimeters.}}
+\DoxyCodeLine{00053\ \ \ \ \ \textcolor{comment}{//\ See\ get\_radius\_m()\ for\ full\ details.}}
+\DoxyCodeLine{00054\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___circle_adfcfc313ebd58ddc140744c1a1e4c2f0}{get\_radius\_cm}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___circle_ab80f23ff2f9dfb7481dc18d2784bc7b8}{get\_radius\_m}}()\ *\ 100.0;\ \}}
+\DoxyCodeLine{00055\ }
+\DoxyCodeLine{00056\ \ \ \ \ \textcolor{comment}{//\ Returns\ the\ circle\ radius\ in\ meters.}}
+\DoxyCodeLine{00057\ \ \ \ \ \textcolor{comment}{//\ If\ \`{}\_radius\_m`\ is\ non-\/positive,\ falls\ back\ to\ the\ RADIUS\ parameter.}}
+\DoxyCodeLine{00058\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___circle_ab80f23ff2f9dfb7481dc18d2784bc7b8}{get\_radius\_m}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ is\_positive(\mbox{\hyperlink{class_a_c___circle_ab365f2beaae8f018c0f67e0ea4f53162}{\_radius\_m}})\ ?\ \mbox{\hyperlink{class_a_c___circle_ab365f2beaae8f018c0f67e0ea4f53162}{\_radius\_m}}\ :\ \mbox{\hyperlink{class_a_c___circle_aa55a5f43717d808be3b9515c72e081ae}{\_radius\_parm\_m}};\ \}}
+\DoxyCodeLine{00059\ }
+\DoxyCodeLine{00060\ \ \ \ \ \textcolor{comment}{//\ Sets\ the\ circle\ radius\ in\ centimeters.}}
+\DoxyCodeLine{00061\ \ \ \ \ \textcolor{comment}{//\ See\ set\_radius\_m()\ for\ full\ details.}}
+\DoxyCodeLine{00062\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___circle_a1459b547ff815d42e1dbad493b948992}{set\_radius\_cm}}(\textcolor{keywordtype}{float}\ radius\_cm);}
+\DoxyCodeLine{00063\ }
+\DoxyCodeLine{00064\ \ \ \ \ \textcolor{comment}{//\ Sets\ the\ circle\ radius\ in\ meters.}}
+\DoxyCodeLine{00065\ \ \ \ \ \textcolor{comment}{//\ Radius\ is\ constrained\ to\ AC\_CIRCLE\_RADIUS\_MAX\_M.}}
+\DoxyCodeLine{00066\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___circle_aa82ec25641d64c9ff23aafe431df0a37}{set\_radius\_m}}(\textcolor{keywordtype}{float}\ radius\_m);}
+\DoxyCodeLine{00067\ }
+\DoxyCodeLine{00068\ \ \ \ \ \textcolor{comment}{//\ Returns\ the\ configured\ circle\ turn\ rate\ in\ degrees\ per\ second\ from\ the\ RATE\ parameter.}}
+\DoxyCodeLine{00069\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___circle_a4ffae480cff588f138c4f39814614cc8}{get\_rate\_degs}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___circle_a52960cb85857c3636070ba5fb9661ed7}{\_rate\_parm\_degs}};\ \}}
+\DoxyCodeLine{00070\ }
+\DoxyCodeLine{00071\ \ \ \ \ \textcolor{comment}{//\ Returns\ the\ current\ angular\ velocity\ in\ degrees\ per\ second.}}
+\DoxyCodeLine{00072\ \ \ \ \ \textcolor{comment}{//\ May\ be\ lower\ than\ the\ configured\ maximum\ due\ to\ ramp\ constraints.}}
+\DoxyCodeLine{00073\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___circle_a0733153813e7fb08d2ff7b5a5da57a12}{get\_rate\_current}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ degrees(\mbox{\hyperlink{class_a_c___circle_a6945b69e778de36a2676b5331b017ec2}{\_angular\_vel\_rads}});\ \}}
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00075\ \ \ \ \ \textcolor{comment}{//\ Sets\ the\ target\ circle\ rate\ in\ degrees\ per\ second.}}
+\DoxyCodeLine{00076\ \ \ \ \ \textcolor{comment}{//\ Positive\ values\ result\ in\ clockwise\ rotation;\ negative\ for\ counter-\/clockwise.}}
+\DoxyCodeLine{00077\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___circle_ac30a4ecca7b22265e475eb81b7c91efb}{set\_rate\_degs}}(\textcolor{keywordtype}{float}\ rate\_degs);}
+\DoxyCodeLine{00078\ }
+\DoxyCodeLine{00079\ \ \ \ \ \textcolor{comment}{//\ Returns\ the\ total\ angle,\ in\ radians,\ that\ the\ vehicle\ has\ traveled\ along\ the\ circular\ path.}}
+\DoxyCodeLine{00080\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___circle_a7a78f11bbc2eafad6e310b70a7d99125}{get\_angle\_total\_rad}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___circle_a7c689e790b5179dd7dfa12d1aea2a83c}{\_angle\_total\_rad}};\ \}}
+\DoxyCodeLine{00081\ }
+\DoxyCodeLine{00082\ \ \ \ \ \textcolor{comment}{//\ Updates\ the\ circle\ controller\ using\ a\ climb\ rate\ in\ cm/s.}}
+\DoxyCodeLine{00083\ \ \ \ \ \textcolor{comment}{//\ See\ update\_ms()\ for\ full\ implementation\ details.}}
+\DoxyCodeLine{00084\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_c___circle_afe6044d565da4c04816ca1a1c3304ff3}{update\_cms}}(\textcolor{keywordtype}{float}\ climb\_rate\_cms\ =\ 0.0f)\ WARN\_IF\_UNUSED;}
+\DoxyCodeLine{00085\ }
+\DoxyCodeLine{00086\ \ \ \ \ \textcolor{comment}{//\ Updates\ the\ circle\ controller\ using\ a\ climb\ rate\ in\ m/s.}}
+\DoxyCodeLine{00087\ \ \ \ \ \textcolor{comment}{//\ Computes\ new\ angular\ position,\ yaw,\ and\ vertical\ trajectory,\ then\ updates\ the\ position\ controller.}}
+\DoxyCodeLine{00088\ \ \ \ \ \textcolor{comment}{//\ Returns\ false\ if\ terrain\ data\ is\ required\ but\ unavailable.}}
+\DoxyCodeLine{00089\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_c___circle_ae5675884d25929206fd721a79cbe0850}{update\_ms}}(\textcolor{keywordtype}{float}\ climb\_rate\_ms\ =\ 0.0f)\ WARN\_IF\_UNUSED;}
+\DoxyCodeLine{00090\ }
+\DoxyCodeLine{00091\ \ \ \ \ \textcolor{comment}{//\ Returns\ the\ desired\ roll\ angle\ in\ centidegrees\ from\ the\ position\ controller.}}
+\DoxyCodeLine{00092\ \ \ \ \ \textcolor{comment}{//\ Should\ be\ passed\ to\ the\ attitude\ controller\ as\ a\ stabilization\ input.}}
+\DoxyCodeLine{00093\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___circle_a0a772689c99941bfc097dc3fc64c9156}{get\_roll\_cd}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ rad\_to\_cd(\mbox{\hyperlink{class_a_c___circle_abeb77ccbd8e575400521b59294502b62}{\_pos\_control}}.get\_roll\_rad());\ \}}
+\DoxyCodeLine{00094\ }
+\DoxyCodeLine{00095\ \ \ \ \ \textcolor{comment}{//\ Returns\ the\ desired\ pitch\ angle\ in\ centidegrees\ from\ the\ position\ controller.}}
+\DoxyCodeLine{00096\ \ \ \ \ \textcolor{comment}{//\ Should\ be\ passed\ to\ the\ attitude\ controller\ as\ a\ stabilization\ input.}}
+\DoxyCodeLine{00097\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___circle_a9431afdb805954b45000e795c15dd374}{get\_pitch\_cd}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ rad\_to\_cd(\mbox{\hyperlink{class_a_c___circle_abeb77ccbd8e575400521b59294502b62}{\_pos\_control}}.get\_pitch\_rad());\ \}}
+\DoxyCodeLine{00098\ }
+\DoxyCodeLine{00099\ \ \ \ \ \textcolor{comment}{//\ Returns\ the\ desired\ yaw\ angle\ in\ centidegrees\ computed\ by\ the\ circle\ controller.}}
+\DoxyCodeLine{00100\ \ \ \ \ \textcolor{comment}{//\ May\ be\ oriented\ toward\ the\ circle\ center\ or\ along\ the\ path\ depending\ on\ configuration.}}
+\DoxyCodeLine{00101\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___circle_a068d6d70b3c9d69f271ba6ba7bae61f5}{get\_yaw\_cd}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ rad\_to\_cd(\mbox{\hyperlink{class_a_c___circle_a5ff0c49ac9aaacc334fda9a2f5344153}{\_yaw\_rad}});\ \}}
+\DoxyCodeLine{00102\ }
+\DoxyCodeLine{00103\ \ \ \ \ \textcolor{comment}{//\ Returns\ the\ desired\ yaw\ angle\ in\ radians.}}
+\DoxyCodeLine{00104\ \ \ \ \ \textcolor{comment}{//\ Used\ for\ directional\ control\ based\ on\ circle\ configuration.}}
+\DoxyCodeLine{00105\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___circle_ae3c35742fd6f1961ccde611250c60b3d}{get\_yaw\_rad}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___circle_a5ff0c49ac9aaacc334fda9a2f5344153}{\_yaw\_rad}};\ \}}
+\DoxyCodeLine{00106\ }
+\DoxyCodeLine{00107\ \ \ \ \ \textcolor{comment}{//\ Returns\ the\ desired\ thrust\ vector\ (unit\ vector\ in\ body\ frame)\ from\ the\ position\ controller.}}
+\DoxyCodeLine{00108\ \ \ \ \ \textcolor{comment}{//\ Can\ be\ used\ by\ the\ attitude\ controller\ to\ align\ thrust\ direction.}}
+\DoxyCodeLine{00109\ \ \ \ \ Vector3f\ \mbox{\hyperlink{class_a_c___circle_a48914a1d3be771d26b5cf3983fba8f0a}{get\_thrust\_vector}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___circle_abeb77ccbd8e575400521b59294502b62}{\_pos\_control}}.get\_thrust\_vector();\ \}}
+\DoxyCodeLine{00110\ }
+\DoxyCodeLine{00111\ \ \ \ \ \textcolor{comment}{//\ Returns\ true\ if\ the\ circle\ controller's\ update()\ function\ has\ run\ recently.}}
+\DoxyCodeLine{00112\ \ \ \ \ \textcolor{comment}{//\ Used\ by\ vehicle\ code\ to\ determine\ if\ yaw\ and\ position\ outputs\ are\ valid.}}
+\DoxyCodeLine{00113\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_c___circle_a8ece94a048d00840c8346253463d0e3f}{is\_active}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00114\ }
+\DoxyCodeLine{00115\ \ \ \ \ \textcolor{comment}{//\ Returns\ the\ closest\ point\ on\ the\ circle\ to\ the\ vehicle's\ current\ position\ in\ centimeters.}}
+\DoxyCodeLine{00116\ \ \ \ \ \textcolor{comment}{//\ See\ get\_closest\_point\_on\_circle\_NED\_m()\ for\ full\ details.}}
+\DoxyCodeLine{00117\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___circle_a95233b1ea2ae5f615d8c517241179ce7}{get\_closest\_point\_on\_circle\_NEU\_cm}}(Vector3f\&\ result\_neu\_cm,\ \textcolor{keywordtype}{float}\&\ dist\_cm)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00118\ }
+\DoxyCodeLine{00119\ \ \ \ \ \textcolor{comment}{//\ Returns\ the\ closest\ point\ on\ the\ circle\ to\ the\ vehicle's\ stopping\ point\ in\ meters.}}
+\DoxyCodeLine{00120\ \ \ \ \ \textcolor{comment}{//\ The\ result\ vector\ is\ updated\ with\ the\ NED\ position\ of\ the\ closest\ point\ on\ the\ circle.}}
+\DoxyCodeLine{00121\ \ \ \ \ \textcolor{comment}{//\ The\ altitude\ (z)\ is\ set\ to\ match\ the\ circle\ center's\ altitude.}}
+\DoxyCodeLine{00122\ \ \ \ \ \textcolor{comment}{//\ dist\_m\ is\ updated\ with\ the\ 3D\ distance\ to\ the\ circle\ edge\ from\ the\ stopping\ point.}}
+\DoxyCodeLine{00123\ \ \ \ \ \textcolor{comment}{//\ If\ the\ vehicle\ is\ at\ the\ center,\ the\ point\ directly\ behind\ the\ vehicle\ (based\ on\ yaw)\ is\ returned.}}
+\DoxyCodeLine{00124\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___circle_a7cf002933890a251f538997e7ef1cf00}{get\_closest\_point\_on\_circle\_NED\_m}}(Vector3p\&\ result\_ned\_m,\ \textcolor{keywordtype}{float}\&\ dist\_m)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00125\ }
+\DoxyCodeLine{00126\ \ \ \ \ \textcolor{comment}{//\ Returns\ the\ horizontal\ distance\ to\ the\ circle\ target\ in\ meters.}}
+\DoxyCodeLine{00127\ \ \ \ \ \textcolor{comment}{//\ Calculated\ using\ the\ position\ controller’s\ NE\ position\ error\ norm.}}
+\DoxyCodeLine{00128\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___circle_adee9d585965baff4047931077bc83d18}{get\_distance\_to\_target\_m}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___circle_abeb77ccbd8e575400521b59294502b62}{\_pos\_control}}.get\_pos\_error\_NE\_m();\ \}}
+\DoxyCodeLine{00129\ }
+\DoxyCodeLine{00130\ \ \ \ \ \textcolor{comment}{//\ Returns\ the\ bearing\ from\ the\ vehicle\ to\ the\ circle\ target\ in\ radians.}}
+\DoxyCodeLine{00131\ \ \ \ \ \textcolor{comment}{//\ Bearing\ is\ measured\ clockwise\ from\ North\ (0\ =\ North).}}
+\DoxyCodeLine{00132\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___circle_a12c6afcd145aac45cccf02e0237762af}{get\_bearing\_to\_target\_rad}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___circle_abeb77ccbd8e575400521b59294502b62}{\_pos\_control}}.get\_bearing\_to\_target\_rad();\ \}}
+\DoxyCodeLine{00133\ }
+\DoxyCodeLine{00134\ \ \ \ \ \textcolor{comment}{//\ Returns\ true\ if\ pilot\ stick\ control\ of\ circle\ radius\ and\ rate\ is\ enabled.}}
+\DoxyCodeLine{00135\ \ \ \ \ \textcolor{comment}{//\ See\ pilot\_control\_enabled()\ for\ flag\ logic.}}
+\DoxyCodeLine{00136\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_c___circle_a314c052d752c3cb2770dfe2dc46570ff}{pilot\_control\_enabled}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ (\mbox{\hyperlink{class_a_c___circle_a35a158478c1220312974977f1fdcba2b}{\_options}}.get()\ \&\ \mbox{\hyperlink{class_a_c___circle_aa196bf9d96ea5c5bb2d60be30b26400ca08ab222c0b2627878784200a48bc68e6}{CircleOptions::MANUAL\_CONTROL}})\ !=\ 0;\ \}}
+\DoxyCodeLine{00137\ }
+\DoxyCodeLine{00138\ \ \ \ \ \textcolor{comment}{//\ Returns\ true\ if\ the\ mount\ ROI\ is\ fixed\ at\ the\ circle\ center.}}
+\DoxyCodeLine{00139\ \ \ \ \ \textcolor{comment}{//\ See\ roi\_at\_center()\ for\ flag\ logic.}}
+\DoxyCodeLine{00140\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_c___circle_a1dac2ab0f9740e446c14eefbf91287aa}{roi\_at\_center}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ (\mbox{\hyperlink{class_a_c___circle_a35a158478c1220312974977f1fdcba2b}{\_options}}.get()\ \&\ \mbox{\hyperlink{class_a_c___circle_aa196bf9d96ea5c5bb2d60be30b26400ca5da98bb5a764a1158c37f510a1040cc3}{CircleOptions::ROI\_AT\_CENTER}})\ !=\ 0;\ \}}
+\DoxyCodeLine{00141\ }
+\DoxyCodeLine{00142\ \ \ \ \ \textcolor{comment}{//\ Sets\ rangefinder\ terrain\ offset\ (in\ centimeters)\ above\ EKF\ origin.}}
+\DoxyCodeLine{00143\ \ \ \ \ \textcolor{comment}{//\ See\ set\_rangefinder\_terrain\_U\_m()\ for\ full\ details.}}
+\DoxyCodeLine{00144\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___circle_a3b7f6031a2e90ee75f2e37dd67da335f}{set\_rangefinder\_terrain\_U\_cm}}(\textcolor{keywordtype}{bool}\ use,\ \textcolor{keywordtype}{bool}\ healthy,\ \textcolor{keywordtype}{float}\ terrain\_u\_cm)\ \{\ \mbox{\hyperlink{class_a_c___circle_a868aa1bf340ea3ada3dc27e1133204e6}{\_rangefinder\_available}}\ =\ use;\ \mbox{\hyperlink{class_a_c___circle_aa6839ecdef276e6343cfeceb7b17becd}{\_rangefinder\_healthy}}\ =\ healthy;\ \mbox{\hyperlink{class_a_c___circle_a46739376f1a85c8ffe32c93e3c7e3b88}{\_rangefinder\_terrain\_u\_m}}\ =\ terrain\_u\_cm\ *\ 0.01;\}}
+\DoxyCodeLine{00145\ }
+\DoxyCodeLine{00146\ \ \ \ \ \textcolor{comment}{//\ Sets\ rangefinder\ terrain\ offset\ (in\ meters)\ above\ EKF\ origin.}}
+\DoxyCodeLine{00147\ \ \ \ \ \textcolor{comment}{//\ Used\ for\ terrain-\/relative\ altitude\ tracking\ during\ circular\ flight.}}
+\DoxyCodeLine{00148\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___circle_ae4c1f80a5e70b10be87c52ae4d4eaa7d}{set\_rangefinder\_terrain\_U\_m}}(\textcolor{keywordtype}{bool}\ use,\ \textcolor{keywordtype}{bool}\ healthy,\ \textcolor{keywordtype}{float}\ terrain\_u\_m)\ \{\ \mbox{\hyperlink{class_a_c___circle_a868aa1bf340ea3ada3dc27e1133204e6}{\_rangefinder\_available}}\ =\ use;\ \mbox{\hyperlink{class_a_c___circle_aa6839ecdef276e6343cfeceb7b17becd}{\_rangefinder\_healthy}}\ =\ healthy;\ \mbox{\hyperlink{class_a_c___circle_a46739376f1a85c8ffe32c93e3c7e3b88}{\_rangefinder\_terrain\_u\_m}}\ =\ terrain\_u\_m;\}}
+\DoxyCodeLine{00149\ }
+\DoxyCodeLine{00150\ \ \ \ \ \textcolor{comment}{//\ Checks\ if\ the\ circle\ radius\ parameter\ has\ changed.}}
+\DoxyCodeLine{00151\ \ \ \ \ \textcolor{comment}{//\ If\ so,\ updates\ internal\ \`{}\_radius\_m`\ and\ stores\ the\ new\ parameter\ value.}}
+\DoxyCodeLine{00152\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___circle_a276a797d26da4c1f0a90a5214a279817}{check\_param\_change}}();}
+\DoxyCodeLine{00153\ }
+\DoxyCodeLine{00154\ \ \ \ \ \textcolor{comment}{//\ perform\ any\ required\ parameter\ conversions}}
+\DoxyCodeLine{00155\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___circle_a9aa7918bbbd182a2491d837629449f2b}{convert\_parameters}}();}
+\DoxyCodeLine{00156\ }
+\DoxyCodeLine{00157\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_a_p___param_1_1_group_info}{AP\_Param::GroupInfo}}\ \mbox{\hyperlink{class_a_c___circle_a0934773a1d81ccd3ad931fd3b79f3309}{var\_info}}[];}
+\DoxyCodeLine{00158\ }
+\DoxyCodeLine{00159\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00160\ }
+\DoxyCodeLine{00161\ \ \ \ \ \textcolor{comment}{//\ Calculates\ angular\ velocity\ and\ acceleration\ limits\ based\ on\ the\ configured\ radius\ and\ rate.}}
+\DoxyCodeLine{00162\ \ \ \ \ \textcolor{comment}{//\ Should\ be\ called\ whenever\ radius\ or\ rate\ changes.}}
+\DoxyCodeLine{00163\ \ \ \ \ \textcolor{comment}{//\ If\ \`{}init\_velocity`\ is\ true,\ resets\ angular\ velocity\ to\ zero\ (used\ on\ controller\ startup).}}
+\DoxyCodeLine{00164\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___circle_a158b85e4c80f553ccce4250565a3b23f}{calc\_velocities}}(\textcolor{keywordtype}{bool}\ init\_velocity);}
+\DoxyCodeLine{00165\ }
+\DoxyCodeLine{00166\ \ \ \ \ \textcolor{comment}{//\ Sets\ the\ initial\ angle\ around\ the\ circle\ and\ resets\ the\ accumulated\ angle.}}
+\DoxyCodeLine{00167\ \ \ \ \ \textcolor{comment}{//\ If\ \`{}use\_heading`\ is\ true,\ uses\ vehicle\ heading\ to\ initialize\ angle\ for\ minimal\ yaw\ motion.}}
+\DoxyCodeLine{00168\ \ \ \ \ \textcolor{comment}{//\ If\ false,\ uses\ position\ relative\ to\ circle\ center\ to\ set\ angle.}}
+\DoxyCodeLine{00169\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___circle_a068f730ad380c70882516caa8807108e}{init\_start\_angle}}(\textcolor{keywordtype}{bool}\ use\_heading);}
+\DoxyCodeLine{00170\ }
+\DoxyCodeLine{00171\ \ \ \ \ \textcolor{comment}{//\ Returns\ the\ expected\ source\ of\ terrain\ data\ for\ the\ circle\ controller.}}
+\DoxyCodeLine{00172\ \ \ \ \ \textcolor{comment}{//\ Used\ to\ determine\ whether\ terrain\ offset\ comes\ from\ rangefinder,\ terrain\ database,\ or\ is\ unavailable.}}
+\DoxyCodeLine{00173\ \ \ \ \ \textcolor{keyword}{enum\ class}\ \mbox{\hyperlink{class_a_c___circle_a4daf6bbaaa9706c20f5f16146d4d5ef5}{TerrainSource}}\ \{}
+\DoxyCodeLine{00174\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___circle_a4daf6bbaaa9706c20f5f16146d4d5ef5af6f3bae60393a30c0eb2d3dbfcac4120}{TERRAIN\_UNAVAILABLE}},}
+\DoxyCodeLine{00175\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___circle_a4daf6bbaaa9706c20f5f16146d4d5ef5a6691e79ffe1df559123f662c8e2a15c3}{TERRAIN\_FROM\_RANGEFINDER}},}
+\DoxyCodeLine{00176\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___circle_a4daf6bbaaa9706c20f5f16146d4d5ef5a0cd598254a2009d89afbadf9b539c958}{TERRAIN\_FROM\_TERRAINDATABASE}},}
+\DoxyCodeLine{00177\ \ \ \ \ \};}
+\DoxyCodeLine{00178\ \ \ \ \ \mbox{\hyperlink{class_a_c___circle_a4daf6bbaaa9706c20f5f16146d4d5ef5}{AC\_Circle::TerrainSource}}\ \mbox{\hyperlink{class_a_c___circle_a66c3efb3a4abf983981c60bcc674f5f3}{get\_terrain\_source}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00179\ }
+\DoxyCodeLine{00180\ \ \ \ \ \textcolor{comment}{//\ Returns\ terrain\ offset\ in\ meters\ above\ the\ EKF\ origin\ at\ the\ current\ position.}}
+\DoxyCodeLine{00181\ \ \ \ \ \textcolor{comment}{//\ Positive\ values\ indicate\ terrain\ is\ above\ the\ EKF\ origin\ altitude.}}
+\DoxyCodeLine{00182\ \ \ \ \ \textcolor{comment}{//\ Terrain\ source\ may\ be\ rangefinder\ or\ terrain\ database.}}
+\DoxyCodeLine{00183\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_c___circle_a68f205f0b8668ea989f93e6a5a69cc6b}{get\_terrain\_U\_m}}(\textcolor{keywordtype}{float}\&\ terrain\_u\_m);}
+\DoxyCodeLine{00184\ }
+\DoxyCodeLine{00185\ \ \ \ \ \textcolor{comment}{//\ references\ to\ inertial\ nav\ and\ ahrs\ libraries}}
+\DoxyCodeLine{00186\ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{class_a_p___a_h_r_s___view}{AP\_AHRS\_View}}\&\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___circle_a7c59a39af9022072c0cb4c5979f718a7}{\_ahrs}};}
+\DoxyCodeLine{00187\ \ \ \ \ \mbox{\hyperlink{class_a_c___pos_control}{AC\_PosControl}}\&\ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___circle_abeb77ccbd8e575400521b59294502b62}{\_pos\_control}};}
+\DoxyCodeLine{00188\ }
+\DoxyCodeLine{00189\ \ \ \ \ \textcolor{keyword}{enum}\ \mbox{\hyperlink{class_a_c___circle_aa196bf9d96ea5c5bb2d60be30b26400c}{CircleOptions}}\ \{}
+\DoxyCodeLine{00190\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___circle_aa196bf9d96ea5c5bb2d60be30b26400ca08ab222c0b2627878784200a48bc68e6}{MANUAL\_CONTROL}}\ \ \ \ \ \ \ \ \ \ \ =\ 1U\ <<\ 0,\ \textcolor{comment}{//\ Enables\ pilot\ stick\ input\ to\ adjust\ circle\ radius\ and\ turn\ rate.}}
+\DoxyCodeLine{00191\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___circle_aa196bf9d96ea5c5bb2d60be30b26400ca62c1226718659a53ab0524fac1e36b9b}{FACE\_DIRECTION\_OF\_TRAVEL}}\ =\ 1U\ <<\ 1,\ \textcolor{comment}{//\ Yaw\ aligns\ with\ direction\ of\ travel\ (tangent\ to\ circle\ path).}}
+\DoxyCodeLine{00192\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___circle_aa196bf9d96ea5c5bb2d60be30b26400ca984ded924c33a07865fe30c12ebba50b}{INIT\_AT\_CENTER}}\ \ \ \ \ \ \ \ \ \ \ =\ 1U\ <<\ 2,\ \textcolor{comment}{//\ Initializes\ circle\ with\ center\ at\ current\ position\ (instead\ of\ radius\ ahead).}}
+\DoxyCodeLine{00193\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___circle_aa196bf9d96ea5c5bb2d60be30b26400ca5da98bb5a764a1158c37f510a1040cc3}{ROI\_AT\_CENTER}}\ \ \ \ \ \ \ \ \ \ \ \ =\ 1U\ <<\ 3,\ \textcolor{comment}{//\ Sets\ camera\ mount\ ROI\ to\ circle\ center\ during\ circle\ mode.}}
+\DoxyCodeLine{00194\ \ \ \ \ \};}
+\DoxyCodeLine{00195\ }
+\DoxyCodeLine{00196\ \ \ \ \ \textcolor{comment}{//\ parameters}}
+\DoxyCodeLine{00197\ \ \ \ \ AP\_Float\ \mbox{\hyperlink{class_a_c___circle_aa55a5f43717d808be3b9515c72e081ae}{\_radius\_parm\_m}};\ \ \ \ \ \ \textcolor{comment}{//\ Circle\ radius\ in\ meters,\ loaded\ from\ parameters.}}
+\DoxyCodeLine{00198\ \ \ \ \ AP\_Float\ \mbox{\hyperlink{class_a_c___circle_a52960cb85857c3636070ba5fb9661ed7}{\_rate\_parm\_degs}};\ \ \ \ \ \textcolor{comment}{//\ Circle\ rotation\ rate\ in\ degrees\ per\ second,\ loaded\ from\ parameters.}}
+\DoxyCodeLine{00199\ \ \ \ \ AP\_Int16\ \mbox{\hyperlink{class_a_c___circle_a35a158478c1220312974977f1fdcba2b}{\_options}};\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Bitmask\ of\ CircleOptions\ (e.g.\ manual\ control,\ ROI\ at\ center,\ etc.).}}
+\DoxyCodeLine{00200\ }
+\DoxyCodeLine{00201\ \ \ \ \ \textcolor{comment}{//\ internal\ variables}}
+\DoxyCodeLine{00202\ \ \ \ \ Vector3p\ \mbox{\hyperlink{class_a_c___circle_a0411958b8c9f4265fdebd98bb86bcab2}{\_center\_ned\_m}};\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Center\ of\ the\ circle\ in\ meters\ from\ EKF\ origin\ (NED\ frame).}}
+\DoxyCodeLine{00203\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \mbox{\hyperlink{class_a_c___circle_ab365f2beaae8f018c0f67e0ea4f53162}{\_radius\_m}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Current\ circle\ radius\ in\ meters.}}
+\DoxyCodeLine{00204\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \mbox{\hyperlink{class_a_c___circle_a3be40be6169c87973479abce273eb82e}{\_rotation\_rate\_max\_rads}};\ \ \ \textcolor{comment}{//\ Requested\ circle\ turn\ rate\ in\ rad/s\ (+ve\ =\ CW,\ -\/ve\ =\ CCW).}}
+\DoxyCodeLine{00205\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \mbox{\hyperlink{class_a_c___circle_a5ff0c49ac9aaacc334fda9a2f5344153}{\_yaw\_rad}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Desired\ yaw\ heading\ in\ radians\ (typically\ toward\ circle\ center\ or\ tangent).}}
+\DoxyCodeLine{00206\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \mbox{\hyperlink{class_a_c___circle_a71c9e1c9c41330a6cf62cca554e4f9aa}{\_angle\_rad}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Current\ angular\ position\ around\ the\ circle\ in\ radians\ (0\ =\ due\ north\ of\ center).}}
+\DoxyCodeLine{00207\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \mbox{\hyperlink{class_a_c___circle_a7c689e790b5179dd7dfa12d1aea2a83c}{\_angle\_total\_rad}};\ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Accumulated\ angle\ travelled\ in\ radians\ (used\ for\ full\ rotations).}}
+\DoxyCodeLine{00208\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \mbox{\hyperlink{class_a_c___circle_a6945b69e778de36a2676b5331b017ec2}{\_angular\_vel\_rads}};\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Current\ angular\ velocity\ in\ rad/s.}}
+\DoxyCodeLine{00209\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \mbox{\hyperlink{class_a_c___circle_ae152727125e4df20360f66e884d38542}{\_angular\_vel\_max\_rads}};\ \ \ \ \ \textcolor{comment}{//\ Maximum\ allowed\ angular\ velocity\ in\ rad/s.}}
+\DoxyCodeLine{00210\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \mbox{\hyperlink{class_a_c___circle_af7d021816f1699e123fd90a7cfc43dc3}{\_angular\_accel\_radss}};\ \ \ \ \ \ \textcolor{comment}{//\ Angular\ acceleration\ limit\ in\ rad/s².}}
+\DoxyCodeLine{00211\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{class_a_c___circle_adbb0410b338491ff6197ce643a6f53e1}{\_last\_update\_ms}};\ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Timestamp\ (in\ milliseconds)\ of\ the\ last\ update()\ call.}}
+\DoxyCodeLine{00212\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \mbox{\hyperlink{class_a_c___circle_a788ec7cd1660f4f75c5b0726e205a491}{\_last\_radius\_param\_m}};\ \ \ \ \ \ \textcolor{comment}{//\ Cached\ copy\ of\ radius\ parameter\ (m)\ to\ detect\ parameter\ changes.}}
+\DoxyCodeLine{00213\ }
+\DoxyCodeLine{00214\ \ \ \ \ \textcolor{comment}{//\ terrain\ following\ variables}}
+\DoxyCodeLine{00215\ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \mbox{\hyperlink{class_a_c___circle_a0a1075a02e66fc00395c1cd358b072df}{\_is\_terrain\_alt}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ True\ if\ \_center\_ned\_m.z\ is\ relative\ to\ terrain\ height;\ false\ if\ relative\ to\ EKF\ origin.}}
+\DoxyCodeLine{00216\ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \mbox{\hyperlink{class_a_c___circle_a868aa1bf340ea3ada3dc27e1133204e6}{\_rangefinder\_available}};\ \ \ \ \ \ \ \ \textcolor{comment}{//\ True\ if\ rangefinder\ is\ available\ and\ enabled.}}
+\DoxyCodeLine{00217\ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \mbox{\hyperlink{class_a_c___circle_aa6839ecdef276e6343cfeceb7b17becd}{\_rangefinder\_healthy}};\ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ True\ if\ rangefinder\ reading\ is\ within\ valid\ operating\ range.}}
+\DoxyCodeLine{00218\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___circle_a46739376f1a85c8ffe32c93e3c7e3b88}{\_rangefinder\_terrain\_u\_m}};\ \textcolor{comment}{//\ Terrain\ height\ above\ EKF\ origin\ (meters),\ from\ rangefinder\ or\ terrain\ database.}}
+\DoxyCodeLine{00219\ \};}
+
+\end{DoxyCode}

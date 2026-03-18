@@ -1,0 +1,56 @@
+\doxysection{AP\+\_\+\+Compass\+\_\+\+Drone\+CAN.\+h}
+\hypertarget{_a_p___compass___drone_c_a_n_8h_source}{}\label{_a_p___compass___drone_c_a_n_8h_source}\index{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Compass/AP\_Compass\_DroneCAN.h@{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Compass/AP\_Compass\_DroneCAN.h}}
+\mbox{\hyperlink{_a_p___compass___drone_c_a_n_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_a_p___compass_8h}{AP\_Compass.h}}"{}}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#if\ AP\_COMPASS\_DRONECAN\_ENABLED}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_a_p___compass___backend_8h}{AP\_Compass\_Backend.h}}"{}}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <AP\_DroneCAN/AP\_DroneCAN.h>}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{keyword}{class\ }AP\_Compass\_DroneCAN\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{class_a_p___compass___backend}{AP\_Compass\_Backend}}\ \{}
+\DoxyCodeLine{00012\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00013\ \ \ \ \ AP\_Compass\_DroneCAN(AP\_DroneCAN*\ ap\_dronecan,\ uint32\_t\ devid);}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \ \ \ \ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___compass___backend_a4ad0e616103be3703829b829ab590a53}{read}}(\textcolor{keywordtype}{void})\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ subscribe\_msgs(AP\_DroneCAN*\ ap\_dronecan);}
+\DoxyCodeLine{00018\ \ \ \ \ \textcolor{keyword}{static}\ AP\_Compass\_Backend*\ probe(uint8\_t\ index);}
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{keyword}{static}\ uint32\_t\ get\_detected\_devid(uint8\_t\ index)\ \{\ \textcolor{keywordflow}{return}\ \_detected\_modules[index].devid;\ \}}
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ handle\_magnetic\_field(AP\_DroneCAN\ *ap\_dronecan,\ \textcolor{keyword}{const}\ CanardRxTransfer\&\ transfer,\ \textcolor{keyword}{const}\ uavcan\_equipment\_ahrs\_MagneticFieldStrength\&\ msg);}
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ handle\_magnetic\_field\_2(AP\_DroneCAN\ *ap\_dronecan,\ \textcolor{keyword}{const}\ CanardRxTransfer\&\ transfer,\ \textcolor{keyword}{const}\ uavcan\_equipment\_ahrs\_MagneticFieldStrength2\ \&msg);}
+\DoxyCodeLine{00022\ \textcolor{preprocessor}{\#if\ AP\_COMPASS\_DRONECAN\_HIRES\_ENABLED}}
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ handle\_magnetic\_field\_hires(AP\_DroneCAN\ *ap\_dronecan,\ \textcolor{keyword}{const}\ CanardRxTransfer\&\ transfer,\ \textcolor{keyword}{const}\ dronecan\_sensors\_magnetometer\_MagneticFieldStrengthHiRes\ \&msg);}
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00027\ \ \ \ \ \textcolor{keywordtype}{bool}\ init();}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{comment}{//\ callback\ for\ DroneCAN\ messages}}
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keywordtype}{void}\ handle\_mag\_msg(\textcolor{keyword}{const}\ Vector3f\ \&mag);}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ \ \ \ \ \textcolor{keyword}{static}\ AP\_Compass\_DroneCAN*\ get\_dronecan\_backend(AP\_DroneCAN*\ ap\_dronecan,\ uint8\_t\ node\_id,\ uint8\_t\ sensor\_id);}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00034\ \ \ \ \ uint8\_t\ \ \_instance;}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00036\ \ \ \ \ uint32\_t\ \_devid;}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{comment}{//\ Module\ Detection\ Registry}}
+\DoxyCodeLine{00039\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{struct\ }DetectedModules\ \{}
+\DoxyCodeLine{00040\ \ \ \ \ \ \ \ \ AP\_DroneCAN*\ ap\_dronecan;}
+\DoxyCodeLine{00041\ \ \ \ \ \ \ \ \ uint8\_t\ node\_id;}
+\DoxyCodeLine{00042\ \ \ \ \ \ \ \ \ uint8\_t\ sensor\_id;}
+\DoxyCodeLine{00043\ \ \ \ \ \ \ \ \ AP\_Compass\_DroneCAN\ *driver;}
+\DoxyCodeLine{00044\ \ \ \ \ \ \ \ \ uint32\_t\ devid;}
+\DoxyCodeLine{00045\ \ \ \ \ \}\ \_detected\_modules[\mbox{\hyperlink{_a_p___compass_8h_ac7d508d710c75a3814c23c4e91464cdd}{MAX\_CONNECTED\_MAGS}}];}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00047\ \ \ \ \ \textcolor{keyword}{static}\ HAL\_Semaphore\ \_sem\_registry;}
+\DoxyCodeLine{00048\ \};}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00050\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ AP\_COMPASS\_DRONECAN\_ENABLED}}
+
+\end{DoxyCode}

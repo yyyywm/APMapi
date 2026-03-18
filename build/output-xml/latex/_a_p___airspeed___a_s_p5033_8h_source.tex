@@ -1,0 +1,64 @@
+\doxysection{AP\+\_\+\+Airspeed\+\_\+\+ASP5033.\+h}
+\hypertarget{_a_p___airspeed___a_s_p5033_8h_source}{}\label{_a_p___airspeed___a_s_p5033_8h_source}\index{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Airspeed/AP\_Airspeed\_ASP5033.h@{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Airspeed/AP\_Airspeed\_ASP5033.h}}
+\mbox{\hyperlink{_a_p___airspeed___a_s_p5033_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ \ \ This\ program\ is\ free\ software:\ you\ can\ redistribute\ it\ and/or\ modify}}
+\DoxyCodeLine{00003\ \textcolor{comment}{\ \ \ it\ under\ the\ terms\ of\ the\ GNU\ General\ Public\ License\ as\ published\ by}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ \ \ the\ Free\ Software\ Foundation,\ either\ version\ 3\ of\ the\ License,\ or}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ \ \ (at\ your\ option)\ any\ later\ version.}}
+\DoxyCodeLine{00006\ \textcolor{comment}{}}
+\DoxyCodeLine{00007\ \textcolor{comment}{\ \ \ This\ program\ is\ distributed\ in\ the\ hope\ that\ it\ will\ be\ useful,}}
+\DoxyCodeLine{00008\ \textcolor{comment}{\ \ \ but\ WITHOUT\ ANY\ WARRANTY;\ without\ even\ the\ implied\ warranty\ of}}
+\DoxyCodeLine{00009\ \textcolor{comment}{\ \ \ MERCHANTABILITY\ or\ FITNESS\ FOR\ A\ PARTICULAR\ PURPOSE.\ \ See\ the}}
+\DoxyCodeLine{00010\ \textcolor{comment}{\ \ \ GNU\ General\ Public\ License\ for\ more\ details.}}
+\DoxyCodeLine{00011\ \textcolor{comment}{}}
+\DoxyCodeLine{00012\ \textcolor{comment}{\ \ \ You\ should\ have\ received\ a\ copy\ of\ the\ GNU\ General\ Public\ License}}
+\DoxyCodeLine{00013\ \textcolor{comment}{\ \ \ along\ with\ this\ program.\ \ If\ not,\ see\ <http://www.gnu.org/licenses/>.}}
+\DoxyCodeLine{00014\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_a_p___airspeed__config_8h}{AP\_Airspeed\_config.h}}"{}}}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#if\ AP\_AIRSPEED\_ASP5033\_ENABLED}}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00021\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00022\ \textcolor{comment}{\ \ backend\ driver\ for\ airspeed\ from\ I2C}}
+\DoxyCodeLine{00023\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_a_p___airspeed___backend_8h}{AP\_Airspeed\_Backend.h}}"{}}}
+\DoxyCodeLine{00025\ \textcolor{preprocessor}{\#include\ <AP\_HAL/I2CDevice.h>}}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_a_p___airspeed___a_s_p5033}{AP\_Airspeed\_ASP5033}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{class_a_p___airspeed___a_s_p5033_ae516abd17f17185ed9b84ac57f422fdd}{AP\_Airspeed\_Backend}}}
+\DoxyCodeLine{00028\ \{}
+\DoxyCodeLine{00029\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keyword}{using\ }\mbox{\hyperlink{class_a_p___airspeed___backend_ae516abd17f17185ed9b84ac57f422fdd}{AP\_Airspeed\_Backend::AP\_Airspeed\_Backend}};}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ \ \ \ \ \mbox{\hyperlink{class_a_p___airspeed___a_s_p5033_ad2999479f76c4ecbb03946b857c775f0}{\string~AP\_Airspeed\_ASP5033}}(\textcolor{keywordtype}{void})\ \{}
+\DoxyCodeLine{00033\ \ \ \ \ \ \ \ \ \textcolor{keyword}{delete}\ \mbox{\hyperlink{class_a_p___airspeed___a_s_p5033_a3ee9e90a6c535dd115ab25a681f32c90}{dev}};}
+\DoxyCodeLine{00034\ \ \ \ \ \}}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00036\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___airspeed___a_s_p5033_aadd941cf606690d480d7e0248fc47df3}{init}}()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{comment}{//\ return\ the\ current\ differential\_pressure\ in\ Pascal}}
+\DoxyCodeLine{00039\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___airspeed___a_s_p5033_a5b84c68d5d2fc870151aa33d8df645a6}{get\_differential\_pressure}}(\textcolor{keywordtype}{float}\ \&\_pressure)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ \ \ \ \ \textcolor{comment}{//\ return\ the\ current\ temperature\ in\ degrees\ C,\ if\ available}}
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___airspeed___a_s_p5033_a702f64958f299a5cb839e02b77e7acae}{get\_temperature}}(\textcolor{keywordtype}{float}\ \&\_temperature)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00044\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00045\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___airspeed___a_s_p5033_aecd7af50299a50aa17c4525ea5ac667b}{timer}}();}
+\DoxyCodeLine{00046\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___airspeed___a_s_p5033_aeab42ad4ec337189e7b5b6f2e3ddf6cc}{confirm\_sensor\_id}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00047\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_p___airspeed___a_s_p5033_a4aa0b5b00ccc4214fb367e7fe1e5e13e}{temp\_sum}};}
+\DoxyCodeLine{00048\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_p___airspeed___a_s_p5033_ae6dbf224665d33758069d690b4c460ab}{press\_sum}};}
+\DoxyCodeLine{00049\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_p___airspeed___a_s_p5033_a8aab4d5133633567a85e35ba6b9d62cc}{last\_pressure}};}
+\DoxyCodeLine{00050\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_p___airspeed___a_s_p5033_a98136a5337307f956249c7eef21914b4}{last\_temperature}};}
+\DoxyCodeLine{00051\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{class_a_p___airspeed___a_s_p5033_aefbe0f9c89e7a123243154daf703ffdf}{press\_count}};}
+\DoxyCodeLine{00052\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{class_a_p___airspeed___a_s_p5033_ab8752650e6422abd3874234a6a2f3058}{temp\_count}};}
+\DoxyCodeLine{00053\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{class_a_p___airspeed___a_s_p5033_a95c9bf4cbb8bcdff51e3c0f7f04b6d6d}{last\_sample\_ms}};}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00055\ \ \ \ \ AP\_HAL::I2CDevice\ *\mbox{\hyperlink{class_a_p___airspeed___a_s_p5033_a3ee9e90a6c535dd115ab25a681f32c90}{dev}};}
+\DoxyCodeLine{00056\ \};}
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00058\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ AP\_AIRSPEED\_ASP5033\_ENABLED}}
+
+\end{DoxyCode}

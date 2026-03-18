@@ -1,0 +1,416 @@
+\doxysection{AP\+\_\+\+Motors\+\_\+\+Class.\+h}
+\hypertarget{_a_p___motors___class_8h_source}{}\label{_a_p___motors___class_8h_source}\index{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Motors/AP\_Motors\_Class.h@{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Motors/AP\_Motors\_Class.h}}
+\mbox{\hyperlink{_a_p___motors___class_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_a_p___motors__config_8h}{AP\_Motors\_config.h}}"{}}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <AP\_Common/AP\_Common.h>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <AP\_Math/AP\_Math.h>}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <Filter/Filter.h>}\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ filter\ library}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <Filter/DerivativeFilter.h>}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{_g_c_s___m_a_v_link_8h}{GCS\_MAVLink/GCS\_MAVLink.h}}>}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <AP\_Logger/AP\_Logger\_config.h>}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ <SRV\_Channel/SRV\_Channel\_config.h>}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{comment}{//\ offsets\ for\ motors\ in\ motor\_out\ and\ \_motor\_filtered\ arrays}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_MOT\_1\ 0U}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_MOT\_2\ 1U}}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_MOT\_3\ 2U}}
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_MOT\_4\ 3U}}
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_MOT\_5\ 4U}}
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_MOT\_6\ 5U}}
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_MOT\_7\ 6U}}
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_MOT\_8\ 7U}}
+\DoxyCodeLine{00022\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_MOT\_9\ 8U}}
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_MOT\_10\ 9U}}
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_MOT\_11\ 10U}}
+\DoxyCodeLine{00025\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_MOT\_12\ 11U}}
+\DoxyCodeLine{00026\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_MOT\_13\ 12U}}
+\DoxyCodeLine{00027\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_MOT\_14\ 13U}}
+\DoxyCodeLine{00028\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_MOT\_15\ 14U}}
+\DoxyCodeLine{00029\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_MOT\_16\ 15U}}
+\DoxyCodeLine{00030\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_MOT\_17\ 16U}}
+\DoxyCodeLine{00031\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_MOT\_18\ 17U}}
+\DoxyCodeLine{00032\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_MOT\_19\ 18U}}
+\DoxyCodeLine{00033\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_MOT\_20\ 19U}}
+\DoxyCodeLine{00034\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_MOT\_21\ 20U}}
+\DoxyCodeLine{00035\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_MOT\_22\ 21U}}
+\DoxyCodeLine{00036\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_MOT\_23\ 22U}}
+\DoxyCodeLine{00037\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_MOT\_24\ 23U}}
+\DoxyCodeLine{00038\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_MOT\_25\ 24U}}
+\DoxyCodeLine{00039\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_MOT\_26\ 25U}}
+\DoxyCodeLine{00040\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_MOT\_27\ 26U}}
+\DoxyCodeLine{00041\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_MOT\_28\ 27U}}
+\DoxyCodeLine{00042\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_MOT\_29\ 28U}}
+\DoxyCodeLine{00043\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_MOT\_30\ 29U}}
+\DoxyCodeLine{00044\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_MOT\_31\ 30U}}
+\DoxyCodeLine{00045\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_MOT\_32\ 31U}}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00047\ \textcolor{comment}{//\ motor\ update\ rate}}
+\DoxyCodeLine{00048\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_SPEED\_DEFAULT\ \ \ \ \ 490\ }\textcolor{comment}{//\ default\ output\ rate\ to\ the\ motors}}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00051\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_a_p___motors_aa630e82170b1410de5ee1b590cc07713}{AP\_Motors}}\ \{}
+\DoxyCodeLine{00052\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00054\ \ \ \ \ \textcolor{keyword}{enum}\ \mbox{\hyperlink{class_a_p___motors_a67c3d8b0e216ff11e444992571fa10c3}{motor\_frame\_class}}\ \{}
+\DoxyCodeLine{00055\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a67c3d8b0e216ff11e444992571fa10c3a9b6d7c778a455a2c0b38e65282d4eadb}{MOTOR\_FRAME\_UNDEFINED}}\ =\ 0,}
+\DoxyCodeLine{00056\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a67c3d8b0e216ff11e444992571fa10c3aff8539961fe2c5ca7a64d5e75654e26a}{MOTOR\_FRAME\_QUAD}}\ =\ 1,}
+\DoxyCodeLine{00057\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a67c3d8b0e216ff11e444992571fa10c3ac21375cba0061a48e76100f85787100b}{MOTOR\_FRAME\_HEXA}}\ =\ 2,}
+\DoxyCodeLine{00058\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a67c3d8b0e216ff11e444992571fa10c3a286d13bb7729681289b089a4134af039}{MOTOR\_FRAME\_OCTA}}\ =\ 3,}
+\DoxyCodeLine{00059\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a67c3d8b0e216ff11e444992571fa10c3acd963f0d29884b5d1745bcda50377c93}{MOTOR\_FRAME\_OCTAQUAD}}\ =\ 4,}
+\DoxyCodeLine{00060\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a67c3d8b0e216ff11e444992571fa10c3a19eef9ab0b67b1e5f63cd52ef578b6e3}{MOTOR\_FRAME\_Y6}}\ =\ 5,}
+\DoxyCodeLine{00061\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a67c3d8b0e216ff11e444992571fa10c3a7191c8771005a12bbda261b3aecc51e5}{MOTOR\_FRAME\_HELI}}\ =\ 6,}
+\DoxyCodeLine{00062\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a67c3d8b0e216ff11e444992571fa10c3aa4fb2007beb9498480de3b8ab22877b1}{MOTOR\_FRAME\_TRI}}\ =\ 7,}
+\DoxyCodeLine{00063\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a67c3d8b0e216ff11e444992571fa10c3ae41f026ee61c9bec251b7914982e0442}{MOTOR\_FRAME\_SINGLE}}\ =\ 8,}
+\DoxyCodeLine{00064\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a67c3d8b0e216ff11e444992571fa10c3a805c4799bcfeecd8715a38dbc2d3968a}{MOTOR\_FRAME\_COAX}}\ =\ 9,}
+\DoxyCodeLine{00065\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a67c3d8b0e216ff11e444992571fa10c3ae4de4c40d9e07899a7bb2118adab82be}{MOTOR\_FRAME\_TAILSITTER}}\ =\ 10,}
+\DoxyCodeLine{00066\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a67c3d8b0e216ff11e444992571fa10c3ae4bf0ecfd518fe98c48174e63784d2dc}{MOTOR\_FRAME\_HELI\_DUAL}}\ =\ 11,}
+\DoxyCodeLine{00067\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a67c3d8b0e216ff11e444992571fa10c3a3d0d6ee873e20ce30ce5c3bac0bff1f6}{MOTOR\_FRAME\_DODECAHEXA}}\ =\ 12,}
+\DoxyCodeLine{00068\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a67c3d8b0e216ff11e444992571fa10c3a041c4279b5f92b03b44eba7403768b25}{MOTOR\_FRAME\_HELI\_QUAD}}\ =\ 13,}
+\DoxyCodeLine{00069\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a67c3d8b0e216ff11e444992571fa10c3a63f41946155e834ae1e618f06cb809aa}{MOTOR\_FRAME\_DECA}}\ =\ 14,}
+\DoxyCodeLine{00070\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a67c3d8b0e216ff11e444992571fa10c3ab63be75e285701309bfbb72284001fef}{MOTOR\_FRAME\_SCRIPTING\_MATRIX}}\ =\ 15,}
+\DoxyCodeLine{00071\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a67c3d8b0e216ff11e444992571fa10c3aeb054d34cfd22bf9f6cb872e8ed1b103}{MOTOR\_FRAME\_6DOF\_SCRIPTING}}\ =\ 16,}
+\DoxyCodeLine{00072\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a67c3d8b0e216ff11e444992571fa10c3a31cc94ad3a4042acb8c25b50767397a8}{MOTOR\_FRAME\_DYNAMIC\_SCRIPTING\_MATRIX}}\ =\ 17,}
+\DoxyCodeLine{00073\ \ \ \ \ \};}
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00075\ \ \ \ \ \textcolor{comment}{//\ return\ string\ corresponding\ to\ frame\_class}}
+\DoxyCodeLine{00076\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{class_a_p___motors_a48cb81c5d5eca7fb0bdd935b009c5afc}{get\_frame\_string}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00077\ }
+\DoxyCodeLine{00078\ \ \ \ \ \textcolor{keyword}{enum}\ \mbox{\hyperlink{class_a_p___motors_aafc151f2cc805a1b17e9ec2cbe36037c}{motor\_frame\_type}}\ \{}
+\DoxyCodeLine{00079\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_aafc151f2cc805a1b17e9ec2cbe36037ca6e03ed854a4113c51d040eb92ff22e8a}{MOTOR\_FRAME\_TYPE\_PLUS}}\ =\ 0,}
+\DoxyCodeLine{00080\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_aafc151f2cc805a1b17e9ec2cbe36037ca2c15ec26fa56887f3b5dfbe54ad0e774}{MOTOR\_FRAME\_TYPE\_X}}\ =\ 1,}
+\DoxyCodeLine{00081\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_aafc151f2cc805a1b17e9ec2cbe36037ca208990c6e407d055616eb4a35482d952}{MOTOR\_FRAME\_TYPE\_V}}\ =\ 2,}
+\DoxyCodeLine{00082\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_aafc151f2cc805a1b17e9ec2cbe36037caec5badd48c6be27f3502104f582f574b}{MOTOR\_FRAME\_TYPE\_H}}\ =\ 3,}
+\DoxyCodeLine{00083\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_aafc151f2cc805a1b17e9ec2cbe36037cacbd3dd41b785b5dcdcc81d7be3a1e273}{MOTOR\_FRAME\_TYPE\_VTAIL}}\ =\ 4,}
+\DoxyCodeLine{00084\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_aafc151f2cc805a1b17e9ec2cbe36037ca320db4f0c8bf73ceeb43d12424e9862b}{MOTOR\_FRAME\_TYPE\_ATAIL}}\ =\ 5,}
+\DoxyCodeLine{00085\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_aafc151f2cc805a1b17e9ec2cbe36037caec36bd7fdd39f90d1f3d2862b0812665}{MOTOR\_FRAME\_TYPE\_PLUSREV}}\ =\ 6,\ \textcolor{comment}{//\ plus\ with\ reversed\ motor\ direction}}
+\DoxyCodeLine{00086\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_aafc151f2cc805a1b17e9ec2cbe36037ca40effb2ffe4dd56616346d6164156355}{MOTOR\_FRAME\_TYPE\_Y6B}}\ =\ 10,}
+\DoxyCodeLine{00087\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_aafc151f2cc805a1b17e9ec2cbe36037ca7d55a3a11e3c3edda4abd63f794a23a4}{MOTOR\_FRAME\_TYPE\_Y6F}}\ =\ 11,\ \textcolor{comment}{//\ for\ FireFlyY6}}
+\DoxyCodeLine{00088\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_aafc151f2cc805a1b17e9ec2cbe36037caab3c8b01108f58f62d8c736e01a3f400}{MOTOR\_FRAME\_TYPE\_BF\_X}}\ =\ 12,\ \textcolor{comment}{//\ X\ frame,\ betaflight\ ordering}}
+\DoxyCodeLine{00089\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_aafc151f2cc805a1b17e9ec2cbe36037ca67ac9980d271961975d5bd901a7b7b6e}{MOTOR\_FRAME\_TYPE\_DJI\_X}}\ =\ 13,\ \textcolor{comment}{//\ X\ frame,\ DJI\ ordering}}
+\DoxyCodeLine{00090\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_aafc151f2cc805a1b17e9ec2cbe36037caab83eaee42c5fc22772ad0163bc69677}{MOTOR\_FRAME\_TYPE\_CW\_X}}\ =\ 14,\ \textcolor{comment}{//\ X\ frame,\ clockwise\ ordering}}
+\DoxyCodeLine{00091\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_aafc151f2cc805a1b17e9ec2cbe36037caf874fff201f3811d5fc68bbda6ffb3bd}{MOTOR\_FRAME\_TYPE\_I}}\ =\ 15,\ \textcolor{comment}{//\ (sideways\ H)\ octo\ only}}
+\DoxyCodeLine{00092\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_aafc151f2cc805a1b17e9ec2cbe36037ca4b17c6bc52c2e90788cab7141f584f22}{MOTOR\_FRAME\_TYPE\_NYT\_PLUS}}\ =\ 16,\ \textcolor{comment}{//\ plus\ frame,\ no\ differential\ torque\ for\ yaw}}
+\DoxyCodeLine{00093\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_aafc151f2cc805a1b17e9ec2cbe36037ca0d8f783a0087d2cfabdeedb92fe7e87a}{MOTOR\_FRAME\_TYPE\_NYT\_X}}\ =\ 17,\ \textcolor{comment}{//\ X\ frame,\ no\ differential\ torque\ for\ yaw}}
+\DoxyCodeLine{00094\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_aafc151f2cc805a1b17e9ec2cbe36037ca23fce72bd9ffd7eb776bfab599fc5c4c}{MOTOR\_FRAME\_TYPE\_BF\_X\_REV}}\ =\ 18,\ \textcolor{comment}{//\ X\ frame,\ betaflight\ ordering,\ reversed\ motors}}
+\DoxyCodeLine{00095\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_aafc151f2cc805a1b17e9ec2cbe36037cafe7043051ac3fba733c2b70eaf8ce2fc}{MOTOR\_FRAME\_TYPE\_Y4}}\ =\ 19,\ \textcolor{comment}{//Y4\ Quadrotor\ frame}}
+\DoxyCodeLine{00096\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_aafc151f2cc805a1b17e9ec2cbe36037ca8ffa762f28f47dba6983edf2fbbe83d9}{MOTOR\_FRAME\_TYPE\_X\_COR}}\ =\ 20,\ \textcolor{comment}{//\ X8\ co-\/rotating,\ old\ motor\ ordering}}
+\DoxyCodeLine{00097\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_aafc151f2cc805a1b17e9ec2cbe36037ca7be6473d1bf5bb76af2f42cb80989dae}{MOTOR\_FRAME\_TYPE\_CW\_X\_COR}}\ =\ 21,\ \textcolor{comment}{//\ X8\ co-\/rotating,\ clockwise\ motor\ ordering}}
+\DoxyCodeLine{00098\ \ \ \ \ \};}
+\DoxyCodeLine{00099\ }
+\DoxyCodeLine{00100\ }
+\DoxyCodeLine{00101\ \ \ \ \ \textcolor{comment}{//\ returns\ a\ formatted\ string\ into\ buffer,\ e.g.\ "{}QUAD/X"{}}}
+\DoxyCodeLine{00102\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___motors_ac2edc1f45e9b0eaabd2a8631ed766b7e}{get\_frame\_and\_type\_string}}(\textcolor{keywordtype}{char}\ *buffer,\ uint8\_t\ buflen)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00103\ }
+\DoxyCodeLine{00104\ \ \ \ \ \textcolor{comment}{//\ Constructor}}
+\DoxyCodeLine{00105\ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_aa630e82170b1410de5ee1b590cc07713}{AP\_Motors}}(uint16\_t\ speed\_hz\ =\ \mbox{\hyperlink{_a_p___motors___class_8h_a519bb8a88917f3d7b8298c223e4509c3}{AP\_MOTORS\_SPEED\_DEFAULT}});}
+\DoxyCodeLine{00106\ }
+\DoxyCodeLine{00107\ \ \ \ \ \textcolor{comment}{//\ singleton\ support}}
+\DoxyCodeLine{00108\ \ \ \ \ \textcolor{keyword}{static}\ \mbox{\hyperlink{class_a_p___motors_aa630e82170b1410de5ee1b590cc07713}{AP\_Motors}}\ \ \ \ *\mbox{\hyperlink{class_a_p___motors_a2de05a9acb65cfe589d043e9f35cc0c0}{get\_singleton}}(\textcolor{keywordtype}{void})\ \{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_p___motors_a1b5bcbc16ef3ab3aa7c6cd4a8c354e8c}{\_singleton}};\ \}}
+\DoxyCodeLine{00109\ }
+\DoxyCodeLine{00110\ \ \ \ \ \textcolor{comment}{//\ check\ initialisation\ succeeded}}
+\DoxyCodeLine{00111\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a6d97fa8cc44d3c460ad4e5d1f065e74a}{arming\_checks}}(\textcolor{keywordtype}{size\_t}\ buflen,\ \textcolor{keywordtype}{char}\ *buffer)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00112\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_aee846eb9a4b2262ab91f5701a550c846}{motor\_test\_checks}}(\textcolor{keywordtype}{size\_t}\ buflen,\ \textcolor{keywordtype}{char}\ *buffer)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00113\ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a1d624c6828c0843a8475a122d47afaac}{initialised\_ok}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_p___motors_ab63632852bb1232dacee76eb04057f00}{\_initialised\_ok}};\ \}}
+\DoxyCodeLine{00114\ \ \ \ \ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_aa6dd949317fd0d3e44e10b00a4cdece5}{set\_initialised\_ok}}(\textcolor{keywordtype}{bool}\ val)\ \{\ \mbox{\hyperlink{class_a_p___motors_ab63632852bb1232dacee76eb04057f00}{\_initialised\_ok}}\ =\ val;\ \}}
+\DoxyCodeLine{00115\ }
+\DoxyCodeLine{00116\ \ \ \ \ \textcolor{comment}{//\ arm,\ disarm\ or\ check\ status\ status\ of\ motors}}
+\DoxyCodeLine{00117\ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a67a133570ae075a874c6522b23c5261b}{armed}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_p___motors_af6c8b956895054c6333b69760c44ddf5}{\_armed}};\ \}}
+\DoxyCodeLine{00118\ \ \ \ \ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a67a133570ae075a874c6522b23c5261b}{armed}}(\textcolor{keywordtype}{bool}\ arm);}
+\DoxyCodeLine{00119\ }
+\DoxyCodeLine{00120\ \ \ \ \ \textcolor{comment}{//\ set\ motor\ interlock\ status}}
+\DoxyCodeLine{00121\ \ \ \ \ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a45f727989d07e54b640ad76d908a6941}{set\_interlock}}(\textcolor{keywordtype}{bool}\ set)\ \{\ \mbox{\hyperlink{class_a_p___motors_a3c804cd2c455cb37ded2149c43d66a27}{\_interlock}}\ =\ set;\}}
+\DoxyCodeLine{00122\ }
+\DoxyCodeLine{00123\ \ \ \ \ \textcolor{comment}{//\ get\ motor\ interlock\ status.\ \ true\ means\ motors\ run,\ false\ motors\ don't\ run}}
+\DoxyCodeLine{00124\ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a5b54fc2816fd4760fd3047cb8e9684aa}{get\_interlock}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_p___motors_a3c804cd2c455cb37ded2149c43d66a27}{\_interlock}};\ \}}
+\DoxyCodeLine{00125\ }
+\DoxyCodeLine{00126\ \ \ \ \ \textcolor{comment}{//\ get/set\ spoolup\ block}}
+\DoxyCodeLine{00127\ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a747a7b04acca696286b6b05a57d31ace}{get\_spoolup\_block}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_p___motors_a3992f71bba5a538759ca991f00d4e98a}{\_spoolup\_block}};\ \}}
+\DoxyCodeLine{00128\ \ \ \ \ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a15e19bf469deda5aca7527240979761f}{set\_spoolup\_block}}(\textcolor{keywordtype}{bool}\ set)\ \{\ \mbox{\hyperlink{class_a_p___motors_a3992f71bba5a538759ca991f00d4e98a}{\_spoolup\_block}}\ =\ set;\ \}}
+\DoxyCodeLine{00129\ }
+\DoxyCodeLine{00130\ \ \ \ \ \textcolor{comment}{//\ set\_roll,\ set\_pitch,\ set\_yaw,\ set\_throttle}}
+\DoxyCodeLine{00131\ \ \ \ \ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a6d8205956720e8f6afb1d2c403f66b64}{set\_roll}}(\textcolor{keywordtype}{float}\ roll\_in)\ \{\ \mbox{\hyperlink{class_a_p___motors_a191acbe0acedd563d2740eb25d150a17}{\_roll\_in}}\ =\ roll\_in;\ \};\ \ \ \ \ \ \ \ \textcolor{comment}{//\ range\ -\/1\ \string~\ +1}}
+\DoxyCodeLine{00132\ \ \ \ \ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a05d0f562b9d7e7ddcea011b45805e676}{set\_roll\_ff}}(\textcolor{keywordtype}{float}\ roll\_in)\ \{\ \mbox{\hyperlink{class_a_p___motors_a31932da372a0d7127d04df7f73d89799}{\_roll\_in\_ff}}\ =\ roll\_in;\ \};\ \ \ \ \textcolor{comment}{//\ range\ -\/1\ \string~\ +1}}
+\DoxyCodeLine{00133\ \ \ \ \ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a81b4dce8b2b85b5e7042f7ccb6744afc}{set\_pitch}}(\textcolor{keywordtype}{float}\ pitch\_in)\ \{\ \mbox{\hyperlink{class_a_p___motors_a1f4b25d114f7a8612364bb020e77cc67}{\_pitch\_in}}\ =\ pitch\_in;\ \};\ \ \ \ \textcolor{comment}{//\ range\ -\/1\ \string~\ +1}}
+\DoxyCodeLine{00134\ \ \ \ \ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a36fa31eb5ca272ccfe99005ab03501df}{set\_pitch\_ff}}(\textcolor{keywordtype}{float}\ pitch\_in)\ \{\ \mbox{\hyperlink{class_a_p___motors_a7b6a010a68f9018df5c2fa9d94de06cd}{\_pitch\_in\_ff}}\ =\ pitch\_in;\ \};\ \ \textcolor{comment}{//\ range\ -\/1\ \string~\ +1}}
+\DoxyCodeLine{00135\ \ \ \ \ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_aeffa3aa472e13049df93f68ea7c2994b}{set\_yaw}}(\textcolor{keywordtype}{float}\ yaw\_in)\ \{\ \mbox{\hyperlink{class_a_p___motors_ad4cc725aa3bc4553ed41ce186b5e520a}{\_yaw\_in}}\ =\ yaw\_in;\ \};\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ range\ -\/1\ \string~\ +1}}
+\DoxyCodeLine{00136\ \ \ \ \ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a19192a7f3fd6eb60b67164186d65905f}{set\_yaw\_ff}}(\textcolor{keywordtype}{float}\ yaw\_in)\ \{\ \mbox{\hyperlink{class_a_p___motors_af6e971d54639748f3eaf83808335ef03}{\_yaw\_in\_ff}}\ =\ yaw\_in;\ \};\ \ \ \ \ \ \textcolor{comment}{//\ range\ -\/1\ \string~\ +1}}
+\DoxyCodeLine{00137\ \ \ \ \ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a56d079ad89f5a4d2cacf014c8958a527}{set\_throttle}}(\textcolor{keywordtype}{float}\ throttle\_in)\ \{\ \mbox{\hyperlink{class_a_p___motors_a9a7557ad22f599c217ae7fe237f0ddae}{\_throttle\_in}}\ =\ throttle\_in;\ \};\ \ \ \textcolor{comment}{//\ range\ 0\ \string~\ 1}}
+\DoxyCodeLine{00138\ \ \ \ \ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a8f1c08d3e3ec39c1ce43a30f8045770c}{set\_throttle\_avg\_max}}(\textcolor{keywordtype}{float}\ throttle\_avg\_max)\ \{\ \mbox{\hyperlink{class_a_p___motors_af371ace0ef5ccc581b3a8a8712ea2111}{\_throttle\_avg\_max}}\ =\ constrain\_float(throttle\_avg\_max,\ 0.0f,\ 1.0f);\ \};\ \ \ \textcolor{comment}{//\ range\ 0\ \string~\ 1}}
+\DoxyCodeLine{00139\ \ \ \ \ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a663672b4ada40c46d343e3f62b51b820}{set\_throttle\_filter\_cutoff}}(\textcolor{keywordtype}{float}\ filt\_hz)\ \{\ \mbox{\hyperlink{class_a_p___motors_ab3685c6a458e9d7d763f5b24054484d0}{\_throttle\_filter}}.set\_cutoff\_frequency(filt\_hz);\ \}}
+\DoxyCodeLine{00140\ \ \ \ \ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a54a2e8bbdea2ee954a3c777acf29c69d}{set\_slew\_filter\_cutoff}}(\textcolor{keywordtype}{float}\ filt\_hz)\ \{\ \mbox{\hyperlink{class_a_p___motors_aabc4cb7fc33edb9636d3774a74a6a0c2}{\_throttle\_slew\_filter}}.set\_cutoff\_frequency(filt\_hz);\ \}}
+\DoxyCodeLine{00141\ \ \ \ \ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a2f066dd3e3af8b0c8a0a36ec426fb7ab}{set\_forward}}(\textcolor{keywordtype}{float}\ forward\_in)\ \{\ \mbox{\hyperlink{class_a_p___motors_a08fc2aea427bb0ca9482cd9d6f306316}{\_forward\_in}}\ =\ forward\_in;\ \};\ \textcolor{comment}{//\ range\ -\/1\ \string~\ +1}}
+\DoxyCodeLine{00142\ \ \ \ \ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_ad7f3a42d59c13a46b08255d81da8d305}{set\_lateral}}(\textcolor{keywordtype}{float}\ lateral\_in)\ \{\ \mbox{\hyperlink{class_a_p___motors_a2cccdf469c7e4013bffe86043b25599c}{\_lateral\_in}}\ =\ lateral\_in;\ \};\ \ \ \ \ \textcolor{comment}{//\ range\ -\/1\ \string~\ +1}}
+\DoxyCodeLine{00143\ }
+\DoxyCodeLine{00144\ \ \ \ \ \textcolor{comment}{//\ for\ 6DoF\ vehicles,\ sets\ the\ roll\ and\ pitch\ offset,\ this\ rotates\ the\ thrust\ vector\ in\ body\ frame}}
+\DoxyCodeLine{00145\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a3e41a383080023ed2009ff57ecc25313}{set\_roll\_pitch}}(\textcolor{keywordtype}{float}\ roll\_deg,\ \textcolor{keywordtype}{float}\ pitch\_deg)\ \{\};}
+\DoxyCodeLine{00146\ }
+\DoxyCodeLine{00147\ \ \ \ \ \textcolor{comment}{//\ accessors\ for\ roll,\ pitch,\ yaw\ and\ throttle\ inputs\ to\ motors}}
+\DoxyCodeLine{00148\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a9d6fff42778f7a4337b549c76cedfd75}{get\_roll}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_p___motors_a191acbe0acedd563d2740eb25d150a17}{\_roll\_in}};\ \}}
+\DoxyCodeLine{00149\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_aa7fc381a9ffc6718dcd098684b61d4d2}{get\_roll\_ff}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_p___motors_a31932da372a0d7127d04df7f73d89799}{\_roll\_in\_ff}};\ \}}
+\DoxyCodeLine{00150\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a761e52f1a7a67a6d22cb581d6c08de08}{get\_pitch}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_p___motors_a1f4b25d114f7a8612364bb020e77cc67}{\_pitch\_in}};\ \}}
+\DoxyCodeLine{00151\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a5c85be15af1cfac4790561869a1ad553}{get\_pitch\_ff}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_p___motors_a7b6a010a68f9018df5c2fa9d94de06cd}{\_pitch\_in\_ff}};\ \}}
+\DoxyCodeLine{00152\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a9386115b33c9fdb54505d66439963ab4}{get\_yaw}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_p___motors_ad4cc725aa3bc4553ed41ce186b5e520a}{\_yaw\_in}};\ \}}
+\DoxyCodeLine{00153\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_ad23fb25e730de293bb96b0856d469dac}{get\_yaw\_ff}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_p___motors_af6e971d54639748f3eaf83808335ef03}{\_yaw\_in\_ff}};\ \}}
+\DoxyCodeLine{00154\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a18a5b7f16341a421c9059b071da8cdf0}{get\_throttle\_out}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_p___motors_a3be8d1c96de3c2060f37ab363c416543}{\_throttle\_out}};\ \}}
+\DoxyCodeLine{00155\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_aa5200288d0f7a247821609e03337aa69}{get\_thrust}}(uint8\_t\ motor\_num,\ \textcolor{keywordtype}{float}\&\ thr\_out)\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};\ \}}
+\DoxyCodeLine{00156\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_ace7da3aa75603744bcf7167a5915f966}{get\_raw\_motor\_throttle}}(uint8\_t\ motor\_num,\ \textcolor{keywordtype}{float}\&\ thr\_out)\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};\ \}}
+\DoxyCodeLine{00157\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_aca41dad63592a9ac1fd8b8e8ae10cec2}{get\_throttle\_in}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_p___motors_a9a7557ad22f599c217ae7fe237f0ddae}{\_throttle\_in}};\ \}}
+\DoxyCodeLine{00158\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a7ba8503cfea374e85ff327dbe892f786}{get\_throttle}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ constrain\_float(\mbox{\hyperlink{class_a_p___motors_ab3685c6a458e9d7d763f5b24054484d0}{\_throttle\_filter}}.get(),\ 0.0f,\ 1.0f);\ \}}
+\DoxyCodeLine{00159\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a4a98cf442d7435c6f5a77e4092b290e1}{get\_throttle\_bidirectional}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ constrain\_float(2\ *\ (\mbox{\hyperlink{class_a_p___motors_ab3685c6a458e9d7d763f5b24054484d0}{\_throttle\_filter}}.get()\ -\/\ 0.5f),\ -\/1.0f,\ 1.0f);\ \}}
+\DoxyCodeLine{00160\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a1e77d5799cf84a2c84fb98d17d35cebc}{get\_throttle\_slew\_rate}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_p___motors_a314f4efcd75115e07c6689e770ae79a2}{\_throttle\_slew\_rate}};\ \}}
+\DoxyCodeLine{00161\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a7d469c6517b6204f03150119821b135e}{get\_forward}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_p___motors_a08fc2aea427bb0ca9482cd9d6f306316}{\_forward\_in}};\ \}}
+\DoxyCodeLine{00162\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a68e5a1a72af1d181a69d3f1a69da5a90}{get\_lateral}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_p___motors_a2cccdf469c7e4013bffe86043b25599c}{\_lateral\_in}};\ \}}
+\DoxyCodeLine{00163\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a6641c5398dea1388547dff3db5d95a86}{get\_throttle\_hover}}()\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00164\ }
+\DoxyCodeLine{00165\ \ \ \ \ \textcolor{comment}{//\ motor\ failure\ handling}}
+\DoxyCodeLine{00166\ \ \ \ \ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_ade19d94afbbe1ac777c1dd023994ee86}{set\_thrust\_boost}}(\textcolor{keywordtype}{bool}\ enable)\ \{\ \mbox{\hyperlink{class_a_p___motors_a084258e98d50121d121b19e31e31bee5}{\_thrust\_boost}}\ =\ enable;\ \}}
+\DoxyCodeLine{00167\ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a7639f3eff8a90f0fb3f4c49284161722}{get\_thrust\_boost}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_p___motors_a084258e98d50121d121b19e31e31bee5}{\_thrust\_boost}};\ \}}
+\DoxyCodeLine{00168\ \ \ \ \ \textcolor{keyword}{virtual}\ uint8\_t\ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_aff7446a6ede4872c7785fb8bbb7e9ee8}{get\_lost\_motor}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ 0;\ \}}
+\DoxyCodeLine{00169\ }
+\DoxyCodeLine{00170\ \ \ \ \ \textcolor{comment}{//\ desired\ spool\ states}}
+\DoxyCodeLine{00171\ \ \ \ \ \textcolor{keyword}{enum\ class}\ \mbox{\hyperlink{class_a_p___motors_ab25bd74b948cf11cc459665619016b99}{DesiredSpoolState}}\ :\ uint8\_t\ \{}
+\DoxyCodeLine{00172\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_ab25bd74b948cf11cc459665619016b99a7e129e38b98ca1e41fa3861938d6c0e2}{SHUT\_DOWN}}\ =\ 0,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ all\ motors\ should\ move\ to\ stop}}
+\DoxyCodeLine{00173\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_ab25bd74b948cf11cc459665619016b99adcf419d8df609385bfcde58697857178}{GROUND\_IDLE}}\ =\ 1,\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ all\ motors\ should\ move\ to\ ground\ idle}}
+\DoxyCodeLine{00174\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_ab25bd74b948cf11cc459665619016b99aa70e75e89c86a67aea72b59d4f6fcedb}{THROTTLE\_UNLIMITED}}\ =\ 2,\ \ \ \ \ \textcolor{comment}{//\ motors\ should\ move\ to\ being\ a\ state\ where\ throttle\ is\ unconstrained\ (e.g.\ by\ start\ up\ procedure)}}
+\DoxyCodeLine{00175\ \ \ \ \ \};}
+\DoxyCodeLine{00176\ }
+\DoxyCodeLine{00177\ \ \ \ \ \textcolor{comment}{//\ set\_desired\_spool\_state\ -\/\ apply\ safety\ constraints\ and\ set\ desired\ spool\ state}}
+\DoxyCodeLine{00178\ \ \ \ \ \textcolor{comment}{//\ Pure\ virtual\ -\/\ each\ vehicle\ type\ must\ implement\ appropriate\ safety\ logic}}
+\DoxyCodeLine{00179\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___motors_af31a0cfaf7d47f1159f634253d4ff9a0}{set\_desired\_spool\_state}}(\textcolor{keyword}{enum}\ \mbox{\hyperlink{class_a_p___motors_ab25bd74b948cf11cc459665619016b99}{DesiredSpoolState}}\ spool)\ =\ 0;}
+\DoxyCodeLine{00180\ }
+\DoxyCodeLine{00181\ \ \ \ \ \textcolor{keyword}{enum}\ \mbox{\hyperlink{class_a_p___motors_ab25bd74b948cf11cc459665619016b99}{DesiredSpoolState}}\ \mbox{\hyperlink{class_a_p___motors_ab72dcf1a3eadf23de889b667fa746cb7}{get\_desired\_spool\_state}}(\textcolor{keywordtype}{void})\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_p___motors_aef72fccfe10aa917d1d0b8a456ec4022}{\_spool\_desired}};\ \}}
+\DoxyCodeLine{00182\ }
+\DoxyCodeLine{00183\ \ \ \ \ \textcolor{comment}{//\ spool\ states}}
+\DoxyCodeLine{00184\ \ \ \ \ \textcolor{keyword}{enum\ class}\ \mbox{\hyperlink{class_a_p___motors_a100eeeda368fceb91a74f6ec4176bb11}{SpoolState}}\ :\ uint8\_t\ \{}
+\DoxyCodeLine{00185\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_ab25bd74b948cf11cc459665619016b99a7e129e38b98ca1e41fa3861938d6c0e2}{SHUT\_DOWN}}\ =\ 0,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ all\ motors\ stop}}
+\DoxyCodeLine{00186\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_ab25bd74b948cf11cc459665619016b99adcf419d8df609385bfcde58697857178}{GROUND\_IDLE}}\ =\ 1,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ all\ motors\ at\ ground\ idle}}
+\DoxyCodeLine{00187\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a100eeeda368fceb91a74f6ec4176bb11a6113eb55b67576efc0e9d9d323778a9c}{SPOOLING\_UP}}\ =\ 2,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ increasing\ maximum\ throttle\ while\ stabilizing}}
+\DoxyCodeLine{00188\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_ab25bd74b948cf11cc459665619016b99aa70e75e89c86a67aea72b59d4f6fcedb}{THROTTLE\_UNLIMITED}}\ =\ 3,\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ throttle\ is\ no\ longer\ constrained\ by\ start\ up\ procedure}}
+\DoxyCodeLine{00189\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a100eeeda368fceb91a74f6ec4176bb11a40badbb2bca8336d5c737768cc0db265}{SPOOLING\_DOWN}}\ =\ 4,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ decreasing\ maximum\ throttle\ while\ stabilizing}}
+\DoxyCodeLine{00190\ \ \ \ \ \};}
+\DoxyCodeLine{00191\ }
+\DoxyCodeLine{00192\ \ \ \ \ \textcolor{comment}{//\ get\_spool\_state\ -\/\ get\ current\ spool\ state}}
+\DoxyCodeLine{00193\ \ \ \ \ \textcolor{keyword}{enum}\ \mbox{\hyperlink{class_a_p___motors_a100eeeda368fceb91a74f6ec4176bb11}{SpoolState}}\ \ \mbox{\hyperlink{class_a_p___motors_aed461b51c1823babe3ffcf64e298f6be}{get\_spool\_state}}(\textcolor{keywordtype}{void})\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_p___motors_aeb6348556f3e0f7ba016c8acaa0e4adc}{\_spool\_state}};\ \}}
+\DoxyCodeLine{00194\ }
+\DoxyCodeLine{00195\ \ \ \ \ \textcolor{comment}{//\ set\_dt\_s\ /\ get\_dt\_s\ -\/\ dt\ is\ the\ time\ since\ the\ last\ time\ (in\ seconds)\ the\ motor\ mixers\ were\ updated}}
+\DoxyCodeLine{00196\ \ \ \ \ \textcolor{comment}{//\ \ \ \_dt\ should\ be\ set\ based\ on\ the\ time\ of\ the\ last\ IMU\ read\ used\ by\ these\ controllers}}
+\DoxyCodeLine{00197\ \ \ \ \ \textcolor{comment}{//\ \ \ the\ motor\ mixers\ should\ run\ on\ each\ loop\ to\ ensure\ normal\ operation}}
+\DoxyCodeLine{00198\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___motors_a7c19a07152055653c195bcf103749a4d}{set\_dt\_s}}(\textcolor{keywordtype}{float}\ dt\_s)\ \{\ \mbox{\hyperlink{class_a_p___motors_ad343274f8ea59c52fa9a80f3e5444ecd}{\_dt\_s}}\ =\ dt\_s;\ \}}
+\DoxyCodeLine{00199\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_p___motors_ad58b2e8258d9c54a82c88d5e5e68d494}{get\_dt\_s}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_p___motors_ad343274f8ea59c52fa9a80f3e5444ecd}{\_dt\_s}};\ \}}
+\DoxyCodeLine{00200\ }
+\DoxyCodeLine{00201\ \ \ \ \ \textcolor{comment}{//\ structure\ for\ holding\ motor\ limit\ flags}}
+\DoxyCodeLine{00202\ \ \ \ \ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_a_p___motors_1_1_a_p___motors__limit}{AP\_Motors\_limit}}\ \{}
+\DoxyCodeLine{00203\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{struct_a_p___motors_1_1_a_p___motors__limit_aab5d837b1dba97ce081478af57f63ce2}{roll}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ we\ have\ reached\ roll\ or\ pitch\ limit}}
+\DoxyCodeLine{00204\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{struct_a_p___motors_1_1_a_p___motors__limit_aa97af39fbb03d91e8eb0b566beadd4fe}{pitch}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ we\ have\ reached\ roll\ or\ pitch\ limit}}
+\DoxyCodeLine{00205\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{struct_a_p___motors_1_1_a_p___motors__limit_a44fcc5cc1c9a35b07f6a1add36edbac6}{yaw}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ we\ have\ reached\ yaw\ limit}}
+\DoxyCodeLine{00206\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{struct_a_p___motors_1_1_a_p___motors__limit_afd0229f4c5b9f51c174b3581dea3f51c}{throttle\_lower}};\ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ we\ have\ reached\ throttle's\ lower\ limit}}
+\DoxyCodeLine{00207\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{struct_a_p___motors_1_1_a_p___motors__limit_ac52a828197746fda049c092888a10c40}{throttle\_upper}};\ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ we\ have\ reached\ throttle's\ upper\ limit}}
+\DoxyCodeLine{00208\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{struct_a_p___motors_1_1_a_p___motors__limit_a95d9647a3941809b585f3f17e10a93b8}{set\_all}}(\textcolor{keywordtype}{bool}\ flag);\ \ \ \ \ \ \textcolor{comment}{//\ set\ all\ limits}}
+\DoxyCodeLine{00209\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{struct_a_p___motors_1_1_a_p___motors__limit_a3498240af2e7d1f2df7aee86e3a52509}{set\_rpy}}(\textcolor{keywordtype}{bool}\ flag);\ \ \ \ \ \ \textcolor{comment}{//\ set\ limits\ for\ roll\ pitch\ yaw}}
+\DoxyCodeLine{00210\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{struct_a_p___motors_1_1_a_p___motors__limit_adddaaec926832179e367cdc5c1360138}{set\_throttle}}(\textcolor{keywordtype}{bool}\ flag);\ \textcolor{comment}{//\ set\ limits\ for\ throttle\ upper\ and\ lower}}
+\DoxyCodeLine{00211\ \ \ \ \ \}\ \mbox{\hyperlink{class_a_p___motors_aafeb2d0a52ac147cb7a06d82cbd9ec2a}{limit}};}
+\DoxyCodeLine{00212\ }
+\DoxyCodeLine{00213\ \textcolor{preprocessor}{\#if\ AP\_SCRIPTING\_ENABLED}}
+\DoxyCodeLine{00214\ \ \ \ \ \textcolor{comment}{//\ set\ limit\ flag\ for\ pitch,\ roll\ and\ yaw}}
+\DoxyCodeLine{00215\ \ \ \ \ \textcolor{keywordtype}{void}\ set\_external\_limits(\textcolor{keywordtype}{bool}\ roll,\ \textcolor{keywordtype}{bool}\ pitch,\ \textcolor{keywordtype}{bool}\ yaw,\ \textcolor{keywordtype}{bool}\ throttle\_lower,\ \textcolor{keywordtype}{bool}\ throttle\_upper);}
+\DoxyCodeLine{00216\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00217\ }
+\DoxyCodeLine{00218\ \ \ \ \ \textcolor{comment}{//}}
+\DoxyCodeLine{00219\ \ \ \ \ \textcolor{comment}{//\ virtual\ functions\ that\ should\ be\ implemented\ by\ child\ classes}}
+\DoxyCodeLine{00220\ \ \ \ \ \textcolor{comment}{//}}
+\DoxyCodeLine{00221\ }
+\DoxyCodeLine{00222\ \ \ \ \ \textcolor{comment}{//\ set\ update\ rate\ to\ motors\ -\/\ a\ value\ in\ hertz}}
+\DoxyCodeLine{00223\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_abfb9df67b34a07be13a9738a490d5d25}{set\_update\_rate}}(\ uint16\_t\ speed\_hz\ )\ \{\ \mbox{\hyperlink{class_a_p___motors_a54a436586a970d55788b909fc69d7a0c}{\_speed\_hz}}\ =\ speed\_hz;\ \}}
+\DoxyCodeLine{00224\ }
+\DoxyCodeLine{00225\ \ \ \ \ \textcolor{comment}{//\ init}}
+\DoxyCodeLine{00226\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a9eaa9fa1422a29a54fbf11181cff8f53}{init}}(\mbox{\hyperlink{class_a_p___motors_a67c3d8b0e216ff11e444992571fa10c3}{motor\_frame\_class}}\ frame\_class,\ \mbox{\hyperlink{class_a_p___motors_aafc151f2cc805a1b17e9ec2cbe36037c}{motor\_frame\_type}}\ frame\_type)\ =\ 0;}
+\DoxyCodeLine{00227\ }
+\DoxyCodeLine{00228\ \ \ \ \ \textcolor{comment}{//\ set\ frame\ class\ (i.e.\ quad,\ hexa,\ heli)\ and\ type\ (i.e.\ x,\ plus)}}
+\DoxyCodeLine{00229\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_aa23d72bdc6027a836f9dff4b5e01890c}{set\_frame\_class\_and\_type}}(\mbox{\hyperlink{class_a_p___motors_a67c3d8b0e216ff11e444992571fa10c3}{motor\_frame\_class}}\ frame\_class,\ \mbox{\hyperlink{class_a_p___motors_aafc151f2cc805a1b17e9ec2cbe36037c}{motor\_frame\_type}}\ frame\_type)\ =\ 0;}
+\DoxyCodeLine{00230\ }
+\DoxyCodeLine{00231\ \ \ \ \ \textcolor{comment}{//\ output\ -\/\ sends\ commands\ to\ the\ motors}}
+\DoxyCodeLine{00232\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_aef6e3e2e3dc838fb5321b1db06ec2b1e}{output}}()\ =\ 0;}
+\DoxyCodeLine{00233\ }
+\DoxyCodeLine{00234\ \ \ \ \ \textcolor{comment}{//\ output\_min\ -\/\ sends\ minimum\ values\ out\ to\ the\ motors}}
+\DoxyCodeLine{00235\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a1723c951c204124f0dda760afc2f9a14}{output\_min}}()\ =\ 0;}
+\DoxyCodeLine{00236\ }
+\DoxyCodeLine{00237\ \ \ \ \ \textcolor{comment}{//\ output\_test\_seq\ -\/\ spin\ a\ motor\ at\ the\ pwm\ value\ specified}}
+\DoxyCodeLine{00238\ \ \ \ \ \textcolor{comment}{//\ \ motor\_seq\ is\ the\ motor's\ sequence\ number\ from\ 1\ to\ the\ number\ of\ motors\ on\ the\ frame}}
+\DoxyCodeLine{00239\ \ \ \ \ \textcolor{comment}{//\ \ pwm\ value\ is\ an\ actual\ pwm\ value\ that\ will\ be\ output,\ normally\ in\ the\ range\ of\ 1000\ \string~\ 2000}}
+\DoxyCodeLine{00240\ \ \ \ \ \textcolor{comment}{//\ \ return\ true\ if\ output\ was\ successful,\ false\ if\ not\ possible}}
+\DoxyCodeLine{00241\ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a6772eab1f4840ef305a5fece0c581b5d}{output\_test\_seq}}(uint8\_t\ motor\_seq,\ int16\_t\ pwm);}
+\DoxyCodeLine{00242\ }
+\DoxyCodeLine{00243\ \ \ \ \ \textcolor{comment}{//\ get\_motor\_mask\ -\/\ returns\ a\ bitmask\ of\ which\ outputs\ are\ being\ used\ for\ motors\ (1\ means\ being\ used)}}
+\DoxyCodeLine{00244\ \ \ \ \ \textcolor{comment}{//\ \ this\ can\ be\ used\ to\ ensure\ other\ pwm\ outputs\ (i.e.\ for\ servos)\ do\ not\ conflict}}
+\DoxyCodeLine{00245\ \ \ \ \ \textcolor{keyword}{virtual}\ uint32\_t\ \ \ \ \mbox{\hyperlink{class_a_p___motors_ad6a40afd86d50f2d779272ee397e9582}{get\_motor\_mask}}()\ =\ 0;}
+\DoxyCodeLine{00246\ }
+\DoxyCodeLine{00247\ \ \ \ \ \textcolor{comment}{//\ pilot\ input\ in\ the\ -\/1\ \string~\ +1\ range\ for\ roll,\ pitch\ and\ yaw.\ 0\string~1\ range\ for\ throttle}}
+\DoxyCodeLine{00248\ \ \ \ \ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_ab08651387c5db24d745bb23f16270ad1}{set\_radio\_passthrough}}(\textcolor{keywordtype}{float}\ roll\_input,\ \textcolor{keywordtype}{float}\ pitch\_input,\ \textcolor{keywordtype}{float}\ throttle\_input,\ \textcolor{keywordtype}{float}\ yaw\_input);}
+\DoxyCodeLine{00249\ }
+\DoxyCodeLine{00250\ \ \ \ \ \textcolor{comment}{//\ return\ the\ roll\ factor\ of\ any\ motor,\ this\ is\ used\ for\ tilt\ rotors\ and\ tail\ sitters}}
+\DoxyCodeLine{00251\ \ \ \ \ \textcolor{comment}{//\ using\ copter\ motors\ for\ forward\ flight}}
+\DoxyCodeLine{00252\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a003f082ee6445c39cb896ce551eddc02}{get\_roll\_factor}}(uint8\_t\ i)\ \{\ \textcolor{keywordflow}{return}\ 0.0f;\ \}}
+\DoxyCodeLine{00253\ }
+\DoxyCodeLine{00254\ \ \ \ \ \textcolor{comment}{//\ return\ the\ pitch\ factor\ of\ any\ motor}}
+\DoxyCodeLine{00255\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_ade5b0fa257dec62fab61a22b9d6de617}{get\_pitch\_factor}}(uint8\_t\ i)\ \{\ \textcolor{keywordflow}{return}\ 0.0f;\ \}}
+\DoxyCodeLine{00256\ }
+\DoxyCodeLine{00257\ \ \ \ \ \textcolor{comment}{//\ return\ whether\ a\ motor\ is\ enabled\ or\ not}}
+\DoxyCodeLine{00258\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_ad4a93199ee490632f7b63d6f6f63fc54}{is\_motor\_enabled}}(uint8\_t\ i)\ \{\ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};\ \}}
+\DoxyCodeLine{00259\ }
+\DoxyCodeLine{00260\ \ \ \ \ \textcolor{comment}{//\ This\ function\ required\ for\ tradheli.\ Tradheli\ initializes\ targets\ when\ going\ from\ unarmed\ to\ armed\ state.}}
+\DoxyCodeLine{00261\ \ \ \ \ \textcolor{comment}{//\ This\ function\ is\ overriden\ in\ motors\_heli\ class.\ \ \ Always\ true\ for\ multicopters.}}
+\DoxyCodeLine{00262\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___motors_af0074799cdb5f87b2db00e01a4556e1b}{init\_targets\_on\_arming}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};\ \}}
+\DoxyCodeLine{00263\ }
+\DoxyCodeLine{00264\ \ \ \ \ \textcolor{comment}{//\ returns\ true\ if\ the\ configured\ PWM\ type\ is\ digital\ and\ should\ have\ fixed\ endpoints}}
+\DoxyCodeLine{00265\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___motors_a94c072ec64aaa56e6a4eb5e8b73322b1}{is\_digital\_pwm\_type}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00266\ }
+\DoxyCodeLine{00267\ \ \ \ \ \textcolor{comment}{//\ returns\ true\ is\ pwm\ type\ is\ brushed}}
+\DoxyCodeLine{00268\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___motors_a4a29d17ab23563e5ce8906651ef5d136}{is\_brushed\_pwm\_type}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_p___motors_aacaddacbc76c70ae7f8251510e0e6ac4}{\_pwm\_type}}\ ==\ \mbox{\hyperlink{class_a_p___motors_a78d9073e04558be4c34a011e20eb8d90a09f84fa1a2116a4dda0b802eb5e5ed69}{PWMType::BRUSHED}};\ \}}
+\DoxyCodeLine{00269\ }
+\DoxyCodeLine{00270\ \ \ \ \ \textcolor{comment}{//\ returns\ true\ is\ pwm\ type\ is\ normal}}
+\DoxyCodeLine{00271\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___motors_affa88f330bf7f40eaf2ffa354ec4ebc3}{is\_normal\_pwm\_type}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ (\mbox{\hyperlink{class_a_p___motors_aacaddacbc76c70ae7f8251510e0e6ac4}{\_pwm\_type}}\ ==\ \mbox{\hyperlink{class_a_p___motors_a78d9073e04558be4c34a011e20eb8d90a1e23852820b9154316c7c06e2b7ba051}{PWMType::NORMAL}})\ ||\ (\mbox{\hyperlink{class_a_p___motors_aacaddacbc76c70ae7f8251510e0e6ac4}{\_pwm\_type}}\ ==\ \mbox{\hyperlink{class_a_p___motors_a78d9073e04558be4c34a011e20eb8d90a5393cb0583e763ac818ce035d419bbf2}{PWMType::PWM\_RANGE}})\ ||\ (\mbox{\hyperlink{class_a_p___motors_aacaddacbc76c70ae7f8251510e0e6ac4}{\_pwm\_type}}\ ==\ \mbox{\hyperlink{class_a_p___motors_a78d9073e04558be4c34a011e20eb8d90aab63075c5247bb8018d6ea839b7e607e}{PWMType::PWM\_ANGLE}});\ \}}
+\DoxyCodeLine{00272\ }
+\DoxyCodeLine{00273\ \ \ \ \ MAV\_TYPE\ \mbox{\hyperlink{class_a_p___motors_a8c3f56f34080090dcda751a4cdf9cd50}{get\_frame\_mav\_type}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_p___motors_ae0d87b2d97a5847884e4925b1a52a872}{\_mav\_type}};\ \}}
+\DoxyCodeLine{00274\ }
+\DoxyCodeLine{00275\ \ \ \ \ \textcolor{comment}{//\ direct\ motor\ write}}
+\DoxyCodeLine{00276\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_aaa7607c19a1ce444330aee972dd925ef}{rc\_write}}(uint8\_t\ chan,\ uint16\_t\ pwm);}
+\DoxyCodeLine{00277\ }
+\DoxyCodeLine{00278\ \textcolor{preprocessor}{\#if\ AP\_SCRIPTING\_ENABLED}}
+\DoxyCodeLine{00279\ \ \ \ \ \textcolor{keywordtype}{void}\ set\_frame\_string(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *\ str);}
+\DoxyCodeLine{00280\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00281\ }
+\DoxyCodeLine{00282\ \textcolor{preprocessor}{\#if\ HAL\_LOGGING\_ENABLED}}
+\DoxyCodeLine{00283\ \ \ \ \ \textcolor{comment}{//\ write\ log,\ to\ be\ called\ at\ 10hz}}
+\DoxyCodeLine{00284\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ Log\_Write()\ \{\};}
+\DoxyCodeLine{00285\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00286\ }
+\DoxyCodeLine{00287\ \ \ \ \ \textcolor{keyword}{enum}\ \mbox{\hyperlink{class_a_p___motors_a49e58c7c2c9d95662f8dfcca7c307d8b}{MotorOptions}}\ :\ uint8\_t\ \{}
+\DoxyCodeLine{00288\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a49e58c7c2c9d95662f8dfcca7c307d8ba2adcf5a942d3372eb0037aaefdcc004a}{BATT\_RAW\_VOLTAGE}}\ =\ (1\ <<\ 0U)}
+\DoxyCodeLine{00289\ \ \ \ \ \};}
+\DoxyCodeLine{00290\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___motors_a53a8b77d0ba8591df910514d10aa12a1}{has\_option}}(\mbox{\hyperlink{class_a_p___motors_a49e58c7c2c9d95662f8dfcca7c307d8b}{MotorOptions}}\ option)\ \{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_p___motors_adcfeece8ae2b450fb710b88cab34033e}{\_options}}.get()\ \&\ uint8\_t(option);\ \}}
+\DoxyCodeLine{00291\ }
+\DoxyCodeLine{00292\ \textcolor{keyword}{protected}:}
+\DoxyCodeLine{00293\ \ \ \ \ \textcolor{comment}{//\ output\ functions\ that\ should\ be\ overloaded\ by\ child\ classes}}
+\DoxyCodeLine{00294\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a617a5bb4ec5549a934f0ece9200872a7}{output\_armed\_stabilizing}}()\ =\ 0;}
+\DoxyCodeLine{00295\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a51384f220b671edba943b329dfa1bc7b}{rc\_write\_angle}}(uint8\_t\ chan,\ int16\_t\ angle\_cd);}
+\DoxyCodeLine{00296\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a3d84a895c644d34e7fe78d7301ccf534}{rc\_set\_freq}}(uint32\_t\ \mbox{\hyperlink{class_a_p___motors_a5a71bdf75331d9af799b1ee0ef95834d}{mask}},\ uint16\_t\ freq\_hz);}
+\DoxyCodeLine{00297\ }
+\DoxyCodeLine{00298\ }
+\DoxyCodeLine{00299\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00300\ \textcolor{comment}{\ \ \ \ \ \ map\ an\ internal\ motor\ mask\ to\ real\ motor\ mask,\ accounting\ for}}
+\DoxyCodeLine{00301\ \textcolor{comment}{\ \ \ \ \ \ SERVOn\_FUNCTION\ mappings,\ and\ allowing\ for\ multiple\ outputs\ per}}
+\DoxyCodeLine{00302\ \textcolor{comment}{\ \ \ \ \ \ motor\ number}}
+\DoxyCodeLine{00303\ \textcolor{comment}{\ \ \ \ */}}
+\DoxyCodeLine{00304\ \ \ \ \ uint32\_t\ \ \ \ \mbox{\hyperlink{class_a_p___motors_aa280993d255dc9ec475c6ffbb9f3a7a8}{motor\_mask\_to\_srv\_channel\_mask}}(uint32\_t\ \mbox{\hyperlink{class_a_p___motors_a5a71bdf75331d9af799b1ee0ef95834d}{mask}})\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00305\ }
+\DoxyCodeLine{00306\ \ \ \ \ \textcolor{comment}{//\ add\ a\ motor\ to\ the\ motor\ map}}
+\DoxyCodeLine{00307\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___motors_ad0a73edfaa0d7b5c4f325a823c7781f4}{add\_motor\_num}}(int8\_t\ motor\_num);}
+\DoxyCodeLine{00308\ \ \ \ \ }
+\DoxyCodeLine{00309\ \ \ \ \ \textcolor{comment}{//\ update\ the\ throttle\ input\ filter}}
+\DoxyCodeLine{00310\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___motors_a0b3a909f1dc8dbf4326f8663c3ff4725}{update\_throttle\_filter}}()\ =\ 0;}
+\DoxyCodeLine{00311\ }
+\DoxyCodeLine{00312\ \ \ \ \ \textcolor{comment}{//\ save\ parameters\ as\ part\ of\ disarming}}
+\DoxyCodeLine{00313\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___motors_a56d032390df0e7934ccf838a0694a2b1}{save\_params\_on\_disarm}}()\ \{\}}
+\DoxyCodeLine{00314\ }
+\DoxyCodeLine{00315\ \ \ \ \ \textcolor{comment}{//\ internal\ variables}}
+\DoxyCodeLine{00316\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_ad343274f8ea59c52fa9a80f3e5444ecd}{\_dt\_s}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ time\ difference\ (in\ seconds)\ since\ the\ last\ loop\ time}}
+\DoxyCodeLine{00317\ \ \ \ \ uint16\_t\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a54a436586a970d55788b909fc69d7a0c}{\_speed\_hz}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ speed\ in\ hz\ to\ send\ updates\ to\ motors}}
+\DoxyCodeLine{00318\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a191acbe0acedd563d2740eb25d150a17}{\_roll\_in}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ desired\ roll\ control\ from\ attitude\ controllers,\ -\/1\ \string~\ +1}}
+\DoxyCodeLine{00319\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a31932da372a0d7127d04df7f73d89799}{\_roll\_in\_ff}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ desired\ roll\ feed\ forward\ control\ from\ attitude\ controllers,\ -\/1\ \string~\ +1}}
+\DoxyCodeLine{00320\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a1f4b25d114f7a8612364bb020e77cc67}{\_pitch\_in}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ desired\ pitch\ control\ from\ attitude\ controller,\ -\/1\ \string~\ +1}}
+\DoxyCodeLine{00321\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a7b6a010a68f9018df5c2fa9d94de06cd}{\_pitch\_in\_ff}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ desired\ pitch\ feed\ forward\ control\ from\ attitude\ controller,\ -\/1\ \string~\ +1}}
+\DoxyCodeLine{00322\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_ad4cc725aa3bc4553ed41ce186b5e520a}{\_yaw\_in}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ desired\ yaw\ control\ from\ attitude\ controller,\ -\/1\ \string~\ +1}}
+\DoxyCodeLine{00323\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_af6e971d54639748f3eaf83808335ef03}{\_yaw\_in\_ff}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ desired\ yaw\ feed\ forward\ control\ from\ attitude\ controller,\ -\/1\ \string~\ +1}}
+\DoxyCodeLine{00324\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a9a7557ad22f599c217ae7fe237f0ddae}{\_throttle\_in}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ last\ throttle\ input\ from\ set\_throttle\ caller}}
+\DoxyCodeLine{00325\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a3be8d1c96de3c2060f37ab363c416543}{\_throttle\_out}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ throttle\ after\ mixing\ is\ complete}}
+\DoxyCodeLine{00326\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a314f4efcd75115e07c6689e770ae79a2}{\_throttle\_slew\_rate}};\ \ \ \ \ \ \ \ \textcolor{comment}{//\ throttle\ slew\ rate\ from\ input}}
+\DoxyCodeLine{00327\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a08fc2aea427bb0ca9482cd9d6f306316}{\_forward\_in}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ last\ forward\ input\ from\ set\_forward\ caller}}
+\DoxyCodeLine{00328\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a2cccdf469c7e4013bffe86043b25599c}{\_lateral\_in}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ last\ lateral\ input\ from\ set\_lateral\ caller}}
+\DoxyCodeLine{00329\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_af371ace0ef5ccc581b3a8a8712ea2111}{\_throttle\_avg\_max}};\ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ last\ throttle\ input\ from\ set\_throttle\_avg\_max}}
+\DoxyCodeLine{00330\ \ \ \ \ LowPassFilterFloat\ \ \mbox{\hyperlink{class_a_p___motors_ab3685c6a458e9d7d763f5b24054484d0}{\_throttle\_filter}};\ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ pilot\ throttle\ input\ filter}}
+\DoxyCodeLine{00331\ \ \ \ \ DerivativeFilterFloat\_Size7\ \ \mbox{\hyperlink{class_a_p___motors_a91dbf8eb9c6e09bf002ce538495baca5}{\_throttle\_slew}};\ \ \ \ \textcolor{comment}{//\ throttle\ output\ slew\ detector}}
+\DoxyCodeLine{00332\ \ \ \ \ LowPassFilterFloat\ \ \mbox{\hyperlink{class_a_p___motors_aabc4cb7fc33edb9636d3774a74a6a0c2}{\_throttle\_slew\_filter}};\ \ \ \ \ \ \textcolor{comment}{//\ filter\ for\ the\ output\ of\ the\ throttle\ slew}}
+\DoxyCodeLine{00333\ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_ab25bd74b948cf11cc459665619016b99}{DesiredSpoolState}}\ \ \ \mbox{\hyperlink{class_a_p___motors_aef72fccfe10aa917d1d0b8a456ec4022}{\_spool\_desired}};\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ desired\ spool\ state}}
+\DoxyCodeLine{00334\ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a100eeeda368fceb91a74f6ec4176bb11}{SpoolState}}\ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_aeb6348556f3e0f7ba016c8acaa0e4adc}{\_spool\_state}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ current\ spool\ mode}}
+\DoxyCodeLine{00335\ }
+\DoxyCodeLine{00336\ \ \ \ \ \textcolor{comment}{//\ mask\ of\ what\ channels\ need\ fast\ output}}
+\DoxyCodeLine{00337\ \ \ \ \ uint32\_t\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a6a6d47498ce453dd8d505e8842cadcf1}{\_motor\_fast\_mask}};}
+\DoxyCodeLine{00338\ }
+\DoxyCodeLine{00339\ \ \ \ \ \textcolor{comment}{//\ Used\ with\ PWMType::PWM\_RANGE\ and\ PWMType::PWM\_ANGLE}}
+\DoxyCodeLine{00340\ \ \ \ \ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00341\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Mask\ of\ motors\ using\ scaled\ output}}
+\DoxyCodeLine{00342\ \ \ \ \ \ \ \ \ uint32\_t\ \mbox{\hyperlink{class_a_p___motors_a5a71bdf75331d9af799b1ee0ef95834d}{mask}};}
+\DoxyCodeLine{00343\ }
+\DoxyCodeLine{00344\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Offset\ used\ to\ convert\ from\ PWM\ to\ scaled\ value}}
+\DoxyCodeLine{00345\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_p___motors_a7f9c4330b282b7ecc886da7beed959ae}{offset}};}
+\DoxyCodeLine{00346\ \ \ \ \ \}\ \mbox{\hyperlink{class_a_p___motors_ab9b972e9bd8f25bf69440eafa12a5733}{\_motor\_pwm\_scaled}};}
+\DoxyCodeLine{00347\ }
+\DoxyCodeLine{00348\ \ \ \ \ }
+\DoxyCodeLine{00349\ \ \ \ \ \textcolor{comment}{//\ pass\ through\ variables}}
+\DoxyCodeLine{00350\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_p___motors_a6627b714d7c1240521ae88004462cb11}{\_roll\_radio\_passthrough}};\ \ \ \ \ \textcolor{comment}{//\ roll\ input\ from\ pilot\ in\ -\/1\ \string~\ +1\ range.\ \ used\ for\ setup\ and\ providing\ servo\ feedback\ while\ landed}}
+\DoxyCodeLine{00351\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_p___motors_ac34130aec7fac1efb41c8faa00b8fa83}{\_pitch\_radio\_passthrough}};\ \ \ \ \textcolor{comment}{//\ pitch\ input\ from\ pilot\ in\ -\/1\ \string~\ +1\ range.\ \ used\ for\ setup\ and\ providing\ servo\ feedback\ while\ landed}}
+\DoxyCodeLine{00352\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_p___motors_a6712c59a48d46d6af2c7dd6b11a57abb}{\_throttle\_radio\_passthrough}};\ \textcolor{comment}{//\ throttle/collective\ input\ from\ pilot\ in\ 0\ \string~\ 1\ range.\ \ used\ for\ setup\ and\ providing\ servo\ feedback\ while\ landed}}
+\DoxyCodeLine{00353\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_p___motors_aa4803e71998315a2c7fbcdf6321fbe32}{\_yaw\_radio\_passthrough}};\ \ \ \ \ \ \textcolor{comment}{//\ yaw\ input\ from\ pilot\ in\ -\/1\ \string~\ +1\ range.\ \ used\ for\ setup\ and\ providing\ servo\ feedback\ while\ landed}}
+\DoxyCodeLine{00354\ }
+\DoxyCodeLine{00355\ \ \ \ \ \textcolor{keyword}{enum\ class}\ \mbox{\hyperlink{class_a_p___motors_a78d9073e04558be4c34a011e20eb8d90}{PWMType}}\ :\ uint8\_t\ \{}
+\DoxyCodeLine{00356\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a78d9073e04558be4c34a011e20eb8d90a1e23852820b9154316c7c06e2b7ba051}{NORMAL}}\ \ \ \ \ =\ 0,}
+\DoxyCodeLine{00357\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a78d9073e04558be4c34a011e20eb8d90ae875b67b322212bf81da51e697bc4450}{ONESHOT}}\ \ \ \ =\ 1,}
+\DoxyCodeLine{00358\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a78d9073e04558be4c34a011e20eb8d90ae56100e1a79de34c84c9b98897d30055}{ONESHOT125}}\ =\ 2,}
+\DoxyCodeLine{00359\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a78d9073e04558be4c34a011e20eb8d90a09f84fa1a2116a4dda0b802eb5e5ed69}{BRUSHED}}\ \ \ \ =\ 3,}
+\DoxyCodeLine{00360\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a78d9073e04558be4c34a011e20eb8d90a3129cdbef0863d4350354ce6828a2881}{DSHOT150}}\ \ \ =\ 4,}
+\DoxyCodeLine{00361\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a78d9073e04558be4c34a011e20eb8d90adc4d152b16faad2ae67825fedb78d76f}{DSHOT300}}\ \ \ =\ 5,}
+\DoxyCodeLine{00362\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a78d9073e04558be4c34a011e20eb8d90af871df4bf8478469da9d858d986e0f9e}{DSHOT600}}\ \ \ =\ 6,}
+\DoxyCodeLine{00363\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a78d9073e04558be4c34a011e20eb8d90ac921517686276364cd8ee23530cb3ae8}{DSHOT1200}}\ \ =\ 7,}
+\DoxyCodeLine{00364\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a78d9073e04558be4c34a011e20eb8d90a5393cb0583e763ac818ce035d419bbf2}{PWM\_RANGE}}\ \ =\ 8,}
+\DoxyCodeLine{00365\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a78d9073e04558be4c34a011e20eb8d90aab63075c5247bb8018d6ea839b7e607e}{PWM\_ANGLE}}\ \ =\ 9,}
+\DoxyCodeLine{00366\ \ \ \ \ \};}
+\DoxyCodeLine{00367\ }
+\DoxyCodeLine{00368\ \ \ \ \ \mbox{\hyperlink{class_a_p___enum}{AP\_Enum<PWMType>}}\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_aacaddacbc76c70ae7f8251510e0e6ac4}{\_pwm\_type}};\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ PWM\ output\ type}}
+\DoxyCodeLine{00369\ }
+\DoxyCodeLine{00370\ \ \ \ \ \textcolor{comment}{//\ motor\ failure\ handling}}
+\DoxyCodeLine{00371\ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a084258e98d50121d121b19e31e31bee5}{\_thrust\_boost}};\ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ true\ if\ thrust\ boost\ is\ enabled\ to\ handle\ motor\ failure}}
+\DoxyCodeLine{00372\ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_a9ae24aa26e537a047b5c152ff47abc99}{\_thrust\_balanced}};\ \ \ \ \ \ \ \textcolor{comment}{//\ true\ when\ output\ thrust\ is\ well\ balanced}}
+\DoxyCodeLine{00373\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_ae63aaa92af8ec2ac407a0e6593bdae2c}{\_thrust\_boost\_ratio}};\ \ \ \ \textcolor{comment}{//\ choice\ between\ highest\ and\ second\ highest\ motor\ output\ for\ output\ mixing\ (0\ \string~\ 1).\ Zero\ is\ normal\ operation}}
+\DoxyCodeLine{00374\ }
+\DoxyCodeLine{00375\ \ \ \ \ \textcolor{comment}{//\ motor\ options}}
+\DoxyCodeLine{00376\ \ \ \ \ AP\_Int16\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_adcfeece8ae2b450fb710b88cab34033e}{\_options}};}
+\DoxyCodeLine{00377\ }
+\DoxyCodeLine{00378\ \ \ \ \ MAV\_TYPE\ \mbox{\hyperlink{class_a_p___motors_ae0d87b2d97a5847884e4925b1a52a872}{\_mav\_type}};\ \textcolor{comment}{//\ MAV\_TYPE\_GENERIC\ =\ 0;}}
+\DoxyCodeLine{00379\ }
+\DoxyCodeLine{00380\ \ \ \ \ \textcolor{comment}{//\ return\ string\ corresponding\ to\ frame\_class}}
+\DoxyCodeLine{00381\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{class_a_p___motors_ad04b06b48e8f4bc89724eecc0463867e}{\_get\_frame\_string}}()\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00382\ }
+\DoxyCodeLine{00383\ \ \ \ \ \textcolor{comment}{//\ return\ string\ corresponding\ to\ frame\_type}}
+\DoxyCodeLine{00384\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{class_a_p___motors_a59d4f4d410fafdcf7b15c72cdfcca851}{get\_type\_string}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}"{}};\ \}}
+\DoxyCodeLine{00385\ }
+\DoxyCodeLine{00386\ \ \ \ \ \textcolor{comment}{//\ output\_test\_seq\ -\/\ spin\ a\ motor\ at\ the\ pwm\ value\ specified}}
+\DoxyCodeLine{00387\ \ \ \ \ \textcolor{comment}{//\ \ motor\_seq\ is\ the\ motor's\ sequence\ number\ from\ 1\ to\ the\ number\ of\ motors\ on\ the\ frame}}
+\DoxyCodeLine{00388\ \ \ \ \ \textcolor{comment}{//\ \ pwm\ value\ is\ an\ actual\ pwm\ value\ that\ will\ be\ output,\ normally\ in\ the\ range\ of\ 1000\ \string~\ 2000}}
+\DoxyCodeLine{00389\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___motors_ad1b9cc6e3a08dfcd191d1d706aa61ca0}{\_output\_test\_seq}}(uint8\_t\ motor\_seq,\ int16\_t\ pwm)\ =\ 0;}
+\DoxyCodeLine{00390\ }
+\DoxyCodeLine{00391\ \textcolor{preprocessor}{\#if\ AP\_SCRIPTING\_ENABLED}}
+\DoxyCodeLine{00392\ \ \ \ \ \textcolor{comment}{//\ Custom\ frame\ string\ set\ from\ scripting}}
+\DoxyCodeLine{00393\ \ \ \ \ \textcolor{keywordtype}{char}*\ custom\_frame\_string;}
+\DoxyCodeLine{00394\ }
+\DoxyCodeLine{00395\ \ \ \ \ \textcolor{comment}{//\ external\ limits\ from\ scripting}}
+\DoxyCodeLine{00396\ \ \ \ \ \mbox{\hyperlink{struct_a_p___motors_1_1_a_p___motors__limit}{AP\_Motors\_limit}}\ external\_limits;}
+\DoxyCodeLine{00397\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00398\ }
+\DoxyCodeLine{00399\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00400\ }
+\DoxyCodeLine{00401\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___motors_af6c8b956895054c6333b69760c44ddf5}{\_armed}};\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 0\ if\ disarmed,\ 1\ if\ armed}}
+\DoxyCodeLine{00402\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___motors_a3c804cd2c455cb37ded2149c43d66a27}{\_interlock}};\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ 1\ if\ the\ motor\ interlock\ is\ enabled\ (i.e.\ motors\ run),\ 0\ if\ disabled\ (motors\ don't\ run)}}
+\DoxyCodeLine{00403\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___motors_ab63632852bb1232dacee76eb04057f00}{\_initialised\_ok}};\ \ \ \ \textcolor{comment}{//\ 1\ if\ initialisation\ was\ successful}}
+\DoxyCodeLine{00404\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___motors_a3992f71bba5a538759ca991f00d4e98a}{\_spoolup\_block}};\ \ \ \ \ \textcolor{comment}{//\ true\ if\ spoolup\ is\ blocked}}
+\DoxyCodeLine{00405\ }
+\DoxyCodeLine{00406\ \ \ \ \ \textcolor{keyword}{static}\ \mbox{\hyperlink{class_a_p___motors_aa630e82170b1410de5ee1b590cc07713}{AP\_Motors}}\ *\mbox{\hyperlink{class_a_p___motors_a1b5bcbc16ef3ab3aa7c6cd4a8c354e8c}{\_singleton}};}
+\DoxyCodeLine{00407\ \};}
+\DoxyCodeLine{00408\ }
+\DoxyCodeLine{00409\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespace_a_p}{AP}}\ \{}
+\DoxyCodeLine{00410\ \ \ \ \ \mbox{\hyperlink{class_a_p___motors}{AP\_Motors}}\ *\mbox{\hyperlink{namespace_a_p_a304a59803176ebedc7e4a280c614075b}{motors}}();}
+\DoxyCodeLine{00411\ \};}
+
+\end{DoxyCode}

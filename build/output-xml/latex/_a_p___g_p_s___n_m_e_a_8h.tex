@@ -1,0 +1,37 @@
+\doxysection{/\+Users/ywm/\+Desktop/\+Flight/ardupilot/libraries/\+AP\+\_\+\+GPS/\+AP\+\_\+\+GPS\+\_\+\+NMEA.h File Reference}
+\hypertarget{_a_p___g_p_s___n_m_e_a_8h}{}\label{_a_p___g_p_s___n_m_e_a_8h}\index{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_GPS/AP\_GPS\_NMEA.h@{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_GPS/AP\_GPS\_NMEA.h}}
+
+
+NMEA protocol parser.  
+
+
+{\ttfamily \#include "{}AP\+\_\+\+GPS.\+h"{}}\newline
+{\ttfamily \#include "{}GPS\+\_\+\+Backend.\+h"{}}\newline
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{class_a_p___g_p_s___n_m_e_a}{AP\+\_\+\+GPS\+\_\+\+NMEA}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{_a_p___g_p_s___n_m_e_a_8h_ac689e8f0a43a8356808dd84cf6e49405}{NMEA\+\_\+\+UNICORE\+\_\+\+SETUP}}~"{}CONFIG COM1 230400 8 n 1\textbackslash{}r\textbackslash{}n\+CONFIG COM2 230400 8 n 1\textbackslash{}r\textbackslash{}n\+CONFIG COM3 230400 8 n 1\textbackslash{}r\textbackslash{}n\+GPGGA 0.\+2\textbackslash{}r\textbackslash{}n"{}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+NMEA protocol parser. 
+
+This is a lightweight NMEA parser, derived originally from the Tiny\+GPS parser by Mikal Hart. It is frugal in its use of memory and tries to avoid unnecessary arithmetic.
+
+The parser handles GPGGA, GPRMC and GPVTG messages, and attempts to be robust in the face of occasional corruption in the input stream. It makes a basic effort to configure GPS\textquotesingle{} that are likely to be connected in NMEA mode (Si\+RF, Media\+Tek and ublox) to emit the correct message stream, but does not validate that the correct stream is being received. In particular, a unit emitting just GPRMC will show as having a fix even though no altitude data is being received.
+
+GPVTG data is parsed, but as the message may not contain the the qualifier field (this is common with e.\+g. older Si\+RF units) it is not considered a source of fix-\/valid information. 
+
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{_a_p___g_p_s___n_m_e_a_8h_ac689e8f0a43a8356808dd84cf6e49405}\index{AP\_GPS\_NMEA.h@{AP\_GPS\_NMEA.h}!NMEA\_UNICORE\_SETUP@{NMEA\_UNICORE\_SETUP}}
+\index{NMEA\_UNICORE\_SETUP@{NMEA\_UNICORE\_SETUP}!AP\_GPS\_NMEA.h@{AP\_GPS\_NMEA.h}}
+\doxysubsubsection{\texorpdfstring{NMEA\_UNICORE\_SETUP}{NMEA\_UNICORE\_SETUP}}
+{\footnotesize\ttfamily \label{_a_p___g_p_s___n_m_e_a_8h_ac689e8f0a43a8356808dd84cf6e49405} 
+\#define NMEA\+\_\+\+UNICORE\+\_\+\+SETUP~"{}CONFIG COM1 230400 8 n 1\textbackslash{}r\textbackslash{}n\+CONFIG COM2 230400 8 n 1\textbackslash{}r\textbackslash{}n\+CONFIG COM3 230400 8 n 1\textbackslash{}r\textbackslash{}n\+GPGGA 0.\+2\textbackslash{}r\textbackslash{}n"{}}
+

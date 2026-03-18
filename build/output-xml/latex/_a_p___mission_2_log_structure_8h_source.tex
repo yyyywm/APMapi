@@ -1,0 +1,65 @@
+\doxysection{Log\+Structure.\+h}
+\hypertarget{_a_p___mission_2_log_structure_8h_source}{}\label{_a_p___mission_2_log_structure_8h_source}\index{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Mission/LogStructure.h@{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Mission/LogStructure.h}}
+\mbox{\hyperlink{_a_p___mission_2_log_structure_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ <AP\_Logger/LogStructure.h>}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#define\ LOG\_IDS\_FROM\_MISSION\ \(\backslash\)}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\ \ \ \ LOG\_MISE\_MSG,\ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\ \ \ \ LOG\_CMD\_MSG}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{comment}{//\ @LoggerMessage:\ CMD}}
+\DoxyCodeLine{00010\ \textcolor{comment}{//\ @Description:\ Uploaded\ mission\ command\ information}}
+\DoxyCodeLine{00011\ \textcolor{comment}{//\ @Field:\ TimeUS:\ Time\ since\ system\ startup}}
+\DoxyCodeLine{00012\ \textcolor{comment}{//\ @Field:\ CTot:\ Total\ number\ of\ mission\ commands}}
+\DoxyCodeLine{00013\ \textcolor{comment}{//\ @Field:\ CNum:\ This\ command's\ offset\ in\ mission}}
+\DoxyCodeLine{00014\ \textcolor{comment}{//\ @Field:\ CId:\ Command\ type}}
+\DoxyCodeLine{00015\ \textcolor{comment}{//\ @Field:\ Prm1:\ Parameter\ 1}}
+\DoxyCodeLine{00016\ \textcolor{comment}{//\ @Field:\ Prm2:\ Parameter\ 2}}
+\DoxyCodeLine{00017\ \textcolor{comment}{//\ @Field:\ Prm3:\ Parameter\ 3}}
+\DoxyCodeLine{00018\ \textcolor{comment}{//\ @Field:\ Prm4:\ Parameter\ 4}}
+\DoxyCodeLine{00019\ \textcolor{comment}{//\ @Field:\ Lat:\ Command\ latitude}}
+\DoxyCodeLine{00020\ \textcolor{comment}{//\ @Field:\ Lng:\ Command\ longitude}}
+\DoxyCodeLine{00021\ \textcolor{comment}{//\ @Field:\ Alt:\ Command\ altitude}}
+\DoxyCodeLine{00022\ \textcolor{comment}{//\ @Field:\ Frame:\ Frame\ used\ for\ position}}
+\DoxyCodeLine{00023\ \textcolor{keyword}{struct\ }PACKED\ \mbox{\hyperlink{structlog___c_m_d}{log\_CMD}}\ \{}
+\DoxyCodeLine{00024\ \ \ \ \ \mbox{\hyperlink{structlog___c_m_d_a65aecc1e4aaa1dd35a56539f6c98a7a5}{LOG\_PACKET\_HEADER}};}
+\DoxyCodeLine{00025\ \ \ \ \ uint64\_t\ \mbox{\hyperlink{structlog___c_m_d_aa5d5a40f0934e0b276e11b8b651384ea}{time\_us}};}
+\DoxyCodeLine{00026\ \ \ \ \ uint16\_t\ \mbox{\hyperlink{structlog___c_m_d_acf6b9d4cbfd35ff3b799a8744581141e}{command\_total}};}
+\DoxyCodeLine{00027\ \ \ \ \ uint16\_t\ \mbox{\hyperlink{structlog___c_m_d_a01821e5f6617ee1d83e35be8eb06122a}{sequence}};}
+\DoxyCodeLine{00028\ \ \ \ \ uint16\_t\ \mbox{\hyperlink{structlog___c_m_d_ab0cd7735fc2d6ab4d8f72a1ce01e0ce6}{command}};}
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structlog___c_m_d_a06331f2ace0662385b20d3ac9ab52e24}{param1}};}
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structlog___c_m_d_ab8d6dc55b94934ec52e36b67a841648c}{param2}};}
+\DoxyCodeLine{00031\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structlog___c_m_d_a9bbc95e4e05d5c5dbbf5b958a71804d4}{param3}};}
+\DoxyCodeLine{00032\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structlog___c_m_d_ab83950309f01e7fbf8c9e7b9e34cc33f}{param4}};}
+\DoxyCodeLine{00033\ \ \ \ \ int32\_t\ \mbox{\hyperlink{structlog___c_m_d_a3fa54e49d3177b51fffc3b52f76b6517}{latitude}};}
+\DoxyCodeLine{00034\ \ \ \ \ int32\_t\ \mbox{\hyperlink{structlog___c_m_d_a89ff1b0bbe7731e05ec8fedda989d1bc}{longitude}};}
+\DoxyCodeLine{00035\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{structlog___c_m_d_abd9d75e3a80aec2b655ba1a17cbd591d}{altitude}};}
+\DoxyCodeLine{00036\ \ \ \ \ uint8\_t\ \mbox{\hyperlink{structlog___c_m_d_abb259bd04bd2bfa65bf4d712b3d3bd13}{frame}};}
+\DoxyCodeLine{00037\ \};}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00039\ \textcolor{comment}{//\ @LoggerMessage:\ MISE}}
+\DoxyCodeLine{00040\ \textcolor{comment}{//\ @Description:\ Executed\ mission\ command\ information;\ emitted\ when\ we\ start\ to\ run\ an\ item}}
+\DoxyCodeLine{00041\ \textcolor{comment}{//\ @Field:\ TimeUS:\ Time\ since\ system\ startup}}
+\DoxyCodeLine{00042\ \textcolor{comment}{//\ @Field:\ CTot:\ Total\ number\ of\ mission\ commands}}
+\DoxyCodeLine{00043\ \textcolor{comment}{//\ @Field:\ CNum:\ This\ command's\ offset\ in\ mission}}
+\DoxyCodeLine{00044\ \textcolor{comment}{//\ @Field:\ CId:\ Command\ type}}
+\DoxyCodeLine{00045\ \textcolor{comment}{//\ @Field:\ Prm1:\ Parameter\ 1}}
+\DoxyCodeLine{00046\ \textcolor{comment}{//\ @Field:\ Prm2:\ Parameter\ 2}}
+\DoxyCodeLine{00047\ \textcolor{comment}{//\ @Field:\ Prm3:\ Parameter\ 3}}
+\DoxyCodeLine{00048\ \textcolor{comment}{//\ @Field:\ Prm4:\ Parameter\ 4}}
+\DoxyCodeLine{00049\ \textcolor{comment}{//\ @Field:\ Lat:\ Command\ latitude}}
+\DoxyCodeLine{00050\ \textcolor{comment}{//\ @Field:\ Lng:\ Command\ longitude}}
+\DoxyCodeLine{00051\ \textcolor{comment}{//\ @Field:\ Alt:\ Command\ altitude}}
+\DoxyCodeLine{00052\ \textcolor{comment}{//\ @Field:\ Frame:\ Frame\ used\ for\ position}}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00054\ \textcolor{comment}{//\ note\ we\ currently\ reuse\ the\ same\ structure\ for\ CMD\ and\ MISE.}}
+\DoxyCodeLine{00055\ \textcolor{preprocessor}{\#define\ LOG\_STRUCTURE\_FROM\_MISSION\ \ \ \ \ \ \(\backslash\)}}
+\DoxyCodeLine{00056\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \{\ LOG\_CMD\_MSG,\ sizeof(log\_CMD),\ \(\backslash\)}}
+\DoxyCodeLine{00057\ \textcolor{preprocessor}{\ \ \ \ \ \ "{}CMD"{},\ "{}QHHHffffLLfB"{},"{}TimeUS,CTot,CNum,CId,Prm1,Prm2,Prm3,Prm4,Lat,Lng,Alt,Frame"{},\ "{}s-\/-\/-\/-\/-\/-\/-\/DUm-\/"{},\ "{}F-\/-\/-\/-\/-\/-\/-\/GG0-\/"{}\ \},\ \(\backslash\)}}
+\DoxyCodeLine{00058\ \textcolor{preprocessor}{\ \ \ \ \ \ \ \ \{\ LOG\_MISE\_MSG,\ sizeof(log\_CMD),\ \(\backslash\)}}
+\DoxyCodeLine{00059\ \textcolor{preprocessor}{\ \ \ \ \ \ "{}MISE"{},\ "{}QHHHffffLLfB"{},"{}TimeUS,CTot,CNum,CId,Prm1,Prm2,Prm3,Prm4,Lat,Lng,Alt,Frame"{},\ "{}s-\/-\/-\/-\/-\/-\/-\/DUm-\/"{},\ "{}F-\/-\/-\/-\/-\/-\/-\/GG0-\/"{}\ \},}}
+
+\end{DoxyCode}

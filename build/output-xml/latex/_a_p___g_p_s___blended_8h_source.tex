@@ -1,0 +1,79 @@
+\doxysection{AP\+\_\+\+GPS\+\_\+\+Blended.\+h}
+\hypertarget{_a_p___g_p_s___blended_8h_source}{}\label{_a_p___g_p_s___blended_8h_source}\index{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_GPS/AP\_GPS\_Blended.h@{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_GPS/AP\_GPS\_Blended.h}}
+\mbox{\hyperlink{_a_p___g_p_s___blended_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ \ \ This\ program\ is\ free\ software:\ you\ can\ redistribute\ it\ and/or\ modify}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ \ \ it\ under\ the\ terms\ of\ the\ GNU\ General\ Public\ License\ as\ published\ by}}
+\DoxyCodeLine{00006\ \textcolor{comment}{\ \ \ the\ Free\ Software\ Foundation,\ either\ version\ 3\ of\ the\ License,\ or}}
+\DoxyCodeLine{00007\ \textcolor{comment}{\ \ \ (at\ your\ option)\ any\ later\ version.}}
+\DoxyCodeLine{00008\ \textcolor{comment}{}}
+\DoxyCodeLine{00009\ \textcolor{comment}{\ \ \ This\ program\ is\ distributed\ in\ the\ hope\ that\ it\ will\ be\ useful,}}
+\DoxyCodeLine{00010\ \textcolor{comment}{\ \ \ but\ WITHOUT\ ANY\ WARRANTY;\ without\ even\ the\ implied\ warranty\ of}}
+\DoxyCodeLine{00011\ \textcolor{comment}{\ \ \ MERCHANTABILITY\ or\ FITNESS\ FOR\ A\ PARTICULAR\ PURPOSE.\ \ See\ the}}
+\DoxyCodeLine{00012\ \textcolor{comment}{\ \ \ GNU\ General\ Public\ License\ for\ more\ details.}}
+\DoxyCodeLine{00013\ \textcolor{comment}{}}
+\DoxyCodeLine{00014\ \textcolor{comment}{\ \ \ You\ should\ have\ received\ a\ copy\ of\ the\ GNU\ General\ Public\ License}}
+\DoxyCodeLine{00015\ \textcolor{comment}{\ \ \ along\ with\ this\ program.\ \ If\ not,\ see\ <http://www.gnu.org/licenses/>.}}
+\DoxyCodeLine{00016\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_a_p___g_p_s__config_8h}{AP\_GPS\_config.h}}"{}}}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00022\ \textcolor{preprocessor}{\#if\ AP\_GPS\_BLENDED\_ENABLED}}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_a_p___g_p_s_8h}{AP\_GPS.h}}"{}}}
+\DoxyCodeLine{00025\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_g_p_s___backend_8h}{GPS\_Backend.h}}"{}}}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \textcolor{keyword}{class\ }AP\_GPS\_Blended\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{class_a_p___g_p_s___backend}{AP\_GPS\_Backend}}}
+\DoxyCodeLine{00028\ \{}
+\DoxyCodeLine{00029\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ \ \ \ \ AP\_GPS\_Blended(AP\_GPS\ \&\_gps,\ AP\_GPS::Params\ \&\_params,\ AP\_GPS::GPS\_State\ \&\_state,\ \textcolor{keyword}{class}\ AP\_GPS::GPS\_timing\ \&\_timing)\ :}
+\DoxyCodeLine{00032\ \ \ \ \ \ \ \ \ AP\_GPS\_Backend(\_gps,\ \_params,\ \_state,\ nullptr),}
+\DoxyCodeLine{00033\ \ \ \ \ \ \ \ \ timing\{\_timing\}}
+\DoxyCodeLine{00034\ \ \ \ \ \ \ \ \ \{\ \}}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00036\ \ \ \ \ \textcolor{comment}{//\ pre-\/arm\ check\ of\ GPS\ blending.\ \ False\ if\ blending\ is\ unhealthy,}}
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{comment}{//\ True\ if\ healthy\ or\ blending\ is\ not\ being\ used}}
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___g_p_s___backend_a7fe9c23afd9cb1b88b61ce33bf0dd37c}{is\_healthy}}()\textcolor{keyword}{\ const\ override\ }\{}
+\DoxyCodeLine{00039\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ (\_blend\_health\_counter\ <\ 50);}
+\DoxyCodeLine{00040\ \ \ \ \ \}}
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___g_p_s___backend_a4da5fd4a69edd3a0a393e74cc0ca391a}{read}}()\textcolor{keyword}{\ override\ }\{\ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};\ \}}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00044\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *\mbox{\hyperlink{class_a_p___g_p_s___backend_a72d8044ad1facf211ad1d4c46605c0c2}{name}}()\textcolor{keyword}{\ const\ override\ }\{\ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}Blended"{}};\ \}}
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00046\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___g_p_s___backend_a537b2420185215ce22358e93f8c73e62}{get\_lag}}(\textcolor{keywordtype}{float}\ \&lag\_sec)\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00047\ \ \ \ \ \textcolor{keyword}{const}\ Vector3f\ \&get\_antenna\_offset()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00048\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \_blended\_antenna\_offset;}
+\DoxyCodeLine{00049\ \ \ \ \ \}}
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00051\ \ \ \ \ \textcolor{comment}{//\ calculate\ the\ blend\ weight.\ \ Returns\ true\ if\ blend\ could\ be}}
+\DoxyCodeLine{00052\ \ \ \ \ \textcolor{comment}{//\ calculated,\ false\ if\ not}}
+\DoxyCodeLine{00053\ \ \ \ \ \textcolor{keywordtype}{bool}\ calc\_weights(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00054\ \ \ \ \ \textcolor{comment}{//\ calculate\ the\ blended\ state}}
+\DoxyCodeLine{00055\ \ \ \ \ \textcolor{keywordtype}{void}\ calc\_state(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00057\ \ \ \ \ \textcolor{keywordtype}{void}\ zero\_health\_counter()\ \{}
+\DoxyCodeLine{00058\ \ \ \ \ \ \ \ \ \_blend\_health\_counter\ =\ 0;}
+\DoxyCodeLine{00059\ \ \ \ \ \}}
+\DoxyCodeLine{00060\ }
+\DoxyCodeLine{00061\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00062\ }
+\DoxyCodeLine{00063\ \ \ \ \ \textcolor{comment}{//\ GPS\ blending\ and\ switching}}
+\DoxyCodeLine{00064\ \ \ \ \ Vector3f\ \_blended\_antenna\_offset;\ \textcolor{comment}{//\ blended\ antenna\ offset}}
+\DoxyCodeLine{00065\ \ \ \ \ \textcolor{keywordtype}{float}\ \_blended\_lag\_sec;\ \textcolor{comment}{//\ blended\ receiver\ lag\ in\ seconds}}
+\DoxyCodeLine{00066\ \ \ \ \ \textcolor{keywordtype}{float}\ \_blend\_weights[\mbox{\hyperlink{_a_p___g_p_s__config_8h_a6012722790893e4ac6b414c0b2fcd2dd}{GPS\_MAX\_RECEIVERS}}];\ \textcolor{comment}{//\ blend\ weight\ for\ each\ GPS.\ The\ blend\ weights\ must\ sum\ to\ 1.0\ across\ all\ instances.}}
+\DoxyCodeLine{00067\ \ \ \ \ uint8\_t\ \_blend\_health\_counter;\ \ \textcolor{comment}{//\ 0\ =\ perfectly\ health,\ 100\ =\ very\ unhealthy}}
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00069\ \ \ \ \ AP\_GPS::GPS\_timing\ \&timing;}
+\DoxyCodeLine{00070\ \ \ \ \ \textcolor{keywordtype}{bool}\ \_calc\_weights(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00071\ \};}
+\DoxyCodeLine{00072\ }
+\DoxyCodeLine{00073\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ AP\_GPS\_BLENDED\_ENABLED}}
+
+\end{DoxyCode}

@@ -1,0 +1,79 @@
+\doxysection{AP\+\_\+\+Compass\+\_\+\+QMC5883\+L.\+h}
+\hypertarget{_a_p___compass___q_m_c5883_l_8h_source}{}\label{_a_p___compass___q_m_c5883_l_8h_source}\index{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Compass/AP\_Compass\_QMC5883L.h@{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Compass/AP\_Compass\_QMC5883L.h}}
+\mbox{\hyperlink{_a_p___compass___q_m_c5883_l_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ *\ Copyright\ (C)\ 2016\ \ Emlid\ Ltd.\ All\ rights\ reserved.}}
+\DoxyCodeLine{00003\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ *\ This\ file\ is\ free\ software:\ you\ can\ redistribute\ it\ and/or\ modify\ it}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ *\ under\ the\ terms\ of\ the\ GNU\ General\ Public\ License\ as\ published\ by\ the}}
+\DoxyCodeLine{00006\ \textcolor{comment}{\ *\ Free\ Software\ Foundation,\ either\ version\ 3\ of\ the\ License,\ or}}
+\DoxyCodeLine{00007\ \textcolor{comment}{\ *\ (at\ your\ option)\ any\ later\ version.}}
+\DoxyCodeLine{00008\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00009\ \textcolor{comment}{\ *\ This\ file\ is\ distributed\ in\ the\ hope\ that\ it\ will\ be\ useful,\ but}}
+\DoxyCodeLine{00010\ \textcolor{comment}{\ *\ WITHOUT\ ANY\ WARRANTY;\ without\ even\ the\ implied\ warranty\ of}}
+\DoxyCodeLine{00011\ \textcolor{comment}{\ *\ MERCHANTABILITY\ or\ FITNESS\ FOR\ A\ PARTICULAR\ PURPOSE.}}
+\DoxyCodeLine{00012\ \textcolor{comment}{\ *\ See\ the\ GNU\ General\ Public\ License\ for\ more\ details.}}
+\DoxyCodeLine{00013\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00014\ \textcolor{comment}{\ *\ You\ should\ have\ received\ a\ copy\ of\ the\ GNU\ General\ Public\ License\ along}}
+\DoxyCodeLine{00015\ \textcolor{comment}{\ *\ with\ this\ program.\ \ If\ not,\ see\ <http://www.gnu.org/licenses/>.}}
+\DoxyCodeLine{00016\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_a_p___compass__config_8h}{AP\_Compass\_config.h}}"{}}}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#if\ AP\_COMPASS\_QMC5883L\_ENABLED}}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#include\ <AP\_Common/AP\_Common.h>}}
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#include\ <AP\_HAL/AP\_HAL.h>}}
+\DoxyCodeLine{00025\ \textcolor{preprocessor}{\#include\ <AP\_HAL/Device.h>}}
+\DoxyCodeLine{00026\ \textcolor{preprocessor}{\#include\ <AP\_Math/AP\_Math.h>}}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_a_p___compass_8h}{AP\_Compass.h}}"{}}}
+\DoxyCodeLine{00029\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_a_p___compass___backend_8h}{AP\_Compass\_Backend.h}}"{}}}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ \textcolor{preprocessor}{\#ifndef\ HAL\_COMPASS\_QMC5883L\_I2C\_ADDR}}
+\DoxyCodeLine{00032\ \textcolor{preprocessor}{\#define\ HAL\_COMPASS\_QMC5883L\_I2C\_ADDR\ 0x0D}}
+\DoxyCodeLine{00033\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00036\ \textcolor{comment}{\ \ setup\ default\ orientations}}
+\DoxyCodeLine{00037\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00038\ \textcolor{preprocessor}{\#ifndef\ HAL\_COMPASS\_QMC5883L\_ORIENTATION\_EXTERNAL}}
+\DoxyCodeLine{00039\ \textcolor{preprocessor}{\#define\ HAL\_COMPASS\_QMC5883L\_ORIENTATION\_EXTERNAL\ ROTATION\_ROLL\_180}}
+\DoxyCodeLine{00040\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00042\ \textcolor{preprocessor}{\#ifndef\ HAL\_COMPASS\_QMC5883L\_ORIENTATION\_INTERNAL}}
+\DoxyCodeLine{00043\ \textcolor{preprocessor}{\#define\ HAL\_COMPASS\_QMC5883L\_ORIENTATION\_INTERNAL\ ROTATION\_ROLL\_180\_YAW\_270}}
+\DoxyCodeLine{00044\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00046\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_a_p___compass___q_m_c5883_l_a77c51067a3506e589eb62bdca955a43d}{AP\_Compass\_QMC5883L}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{class_a_p___compass___backend_aea87b2cf34b41d1bdafccc3d04ced53b}{AP\_Compass\_Backend}}}
+\DoxyCodeLine{00047\ \{}
+\DoxyCodeLine{00048\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00049\ \ \ \ \ \textcolor{keyword}{static}\ \mbox{\hyperlink{class_a_p___compass___backend_aea87b2cf34b41d1bdafccc3d04ced53b}{AP\_Compass\_Backend}}\ *\mbox{\hyperlink{class_a_p___compass___q_m_c5883_l_a91ff09644bc7728339e8576fc39f6f04}{probe}}(AP\_HAL::OwnPtr<AP\_HAL::Device>\ dev,}
+\DoxyCodeLine{00050\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ force\_external,}
+\DoxyCodeLine{00051\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{enum}\ Rotation\ rotation);}
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00053\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___compass___q_m_c5883_l_ab0daa04694aee6255e9e721f6df3143d}{read}}()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00055\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *\mbox{\hyperlink{class_a_p___compass___q_m_c5883_l_a77c5ec6b8f38c6b913b80daf0fceede7}{name}}\ =\ \textcolor{stringliteral}{"{}QMC5883L"{}};}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00057\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00058\ \ \ \ \ \mbox{\hyperlink{class_a_p___compass___q_m_c5883_l_a77c51067a3506e589eb62bdca955a43d}{AP\_Compass\_QMC5883L}}(AP\_HAL::OwnPtr<AP\_HAL::Device>\ dev,}
+\DoxyCodeLine{00059\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ force\_external,}
+\DoxyCodeLine{00060\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{enum}\ Rotation\ rotation);}
+\DoxyCodeLine{00061\ }
+\DoxyCodeLine{00062\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___compass___q_m_c5883_l_afcb07ee0bceaa9926f6c7c68496dcf2f}{\_dump\_registers}}();}
+\DoxyCodeLine{00063\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___compass___q_m_c5883_l_afcefc63141e81dbc194d3f465887b615}{\_check\_whoami}}();}
+\DoxyCodeLine{00064\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___compass___q_m_c5883_l_ae5604bfb0238991f8e5b24796aa525ec}{timer}}();}
+\DoxyCodeLine{00065\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___compass___q_m_c5883_l_ab9bfbc6e35c505a30635a0854e089816}{init}}();}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00067\ \ \ \ \ AP\_HAL::OwnPtr<AP\_HAL::Device>\ \mbox{\hyperlink{class_a_p___compass___q_m_c5883_l_aa0c984783001956e84fcda0f8696d0d2}{\_dev}};}
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00069\ \ \ \ \ \textcolor{keyword}{enum}\ Rotation\ \mbox{\hyperlink{class_a_p___compass___q_m_c5883_l_ad74d3e9b14b30360b5153d8f7a548a79}{\_rotation}};}
+\DoxyCodeLine{00070\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___compass___q_m_c5883_l_a0d86d822539c5231ff89718ea2ff1124}{\_force\_external}};}
+\DoxyCodeLine{00071\ \};}
+\DoxyCodeLine{00072\ }
+\DoxyCodeLine{00073\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ AP\_COMPASS\_QMC5883L\_ENABLED}}
+
+\end{DoxyCode}

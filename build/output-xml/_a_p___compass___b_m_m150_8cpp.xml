@@ -1,0 +1,973 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.13.2" xml:lang="en-US">
+  <compounddef id="_a_p___compass___b_m_m150_8cpp" kind="file" language="C++">
+    <compoundname>AP_Compass_BMM150.cpp</compoundname>
+    <includes refid="_a_p___compass___b_m_m150_8h" local="yes">AP_Compass_BMM150.h</includes>
+    <includes local="no">AP_HAL/AP_HAL.h</includes>
+    <includes local="no">utility</includes>
+    <includes local="no">AP_HAL/utility/sparse-endian.h</includes>
+    <includes local="no">AP_Math/AP_Math.h</includes>
+    <includes local="no">stdio.h</includes>
+    <incdepgraph>
+      <node id="7">
+        <label>AP_AHRS/AP_AHRS_config.h</label>
+        <link refid="_a_p___a_h_r_s__config_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="19">
+        <label>AP_Compass.h</label>
+        <link refid="_a_p___compass_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="34" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="39" relation="include">
+        </childnode>
+        <childnode refid="40" relation="include">
+        </childnode>
+        <childnode refid="41" relation="include">
+        </childnode>
+        <childnode refid="42" relation="include">
+        </childnode>
+        <childnode refid="43" relation="include">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass_BMM150.cpp</label>
+        <link refid="_a_p___compass___b_m_m150_8cpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="44" relation="include">
+        </childnode>
+        <childnode refid="45" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="46" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>AP_Compass_BMM150.h</label>
+        <link refid="_a_p___compass___b_m_m150_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="40" relation="include">
+        </childnode>
+      </node>
+      <node id="40">
+        <label>AP_Compass_Backend.h</label>
+        <link refid="_a_p___compass___backend_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>AP_Compass_config.h</label>
+        <link refid="_a_p___compass__config_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="43">
+        <label>CompassCalibrator.h</label>
+        <link refid="_compass_calibrator_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="41">
+        <label>Compass_PerMotor.h</label>
+        <link refid="_compass___per_motor_8h"/>
+        <childnode refid="18" relation="include">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>AP_GPS/AP_GPS_config.h</label>
+        <link refid="_a_p___g_p_s__config_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+      </node>
+      <node id="12">
+        <label>AP_Mission/AP_Mission_config.h</label>
+        <link refid="_a_p___mission__config_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="22">
+        <label>AP_Param/AP_Param.h</label>
+        <link refid="_a_p___param_8h"/>
+        <childnode refid="23" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
+        </childnode>
+        <childnode refid="25" relation="include">
+        </childnode>
+        <childnode refid="26" relation="include">
+        </childnode>
+        <childnode refid="27" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="28" relation="include">
+        </childnode>
+        <childnode refid="29" relation="include">
+        </childnode>
+        <childnode refid="30" relation="include">
+        </childnode>
+        <childnode refid="31" relation="include">
+        </childnode>
+        <childnode refid="33" relation="include">
+        </childnode>
+      </node>
+      <node id="31">
+        <label>AP_Param_config.h</label>
+        <link refid="_a_p___param__config_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="32" relation="include">
+        </childnode>
+      </node>
+      <node id="34">
+        <label>GCS_MAVLink/GCS_MAVLink.h</label>
+        <link refid="_g_c_s___m_a_v_link_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="35" relation="include">
+        </childnode>
+        <childnode refid="36" relation="include">
+        </childnode>
+        <childnode refid="37" relation="include">
+        </childnode>
+        <childnode refid="38" relation="include">
+        </childnode>
+      </node>
+      <node id="10">
+        <label>GCS_MAVLink/GCS_config.h</label>
+        <link refid="_g_c_s__config_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+      </node>
+      <node id="13">
+        <label>AP_Arming/AP_Arming_config.h</label>
+      </node>
+      <node id="15">
+        <label>AP_Common/AP_Common.h</label>
+      </node>
+      <node id="42">
+        <label>AP_Common/TSIndex.h</label>
+      </node>
+      <node id="21">
+        <label>AP_Declination/AP_Declination.h</label>
+      </node>
+      <node id="39">
+        <label>AP_ExternalAHRS/AP_ExternalAHRS.h</label>
+      </node>
+      <node id="5">
+        <label>AP_ExternalAHRS/AP_ExternalAHRS_config.h</label>
+      </node>
+      <node id="32">
+        <label>AP_Filesystem/AP_Filesystem_config.h</label>
+      </node>
+      <node id="16">
+        <label>AP_HAL/AP_HAL.h</label>
+      </node>
+      <node id="4">
+        <label>AP_HAL/AP_HAL_Boards.h</label>
+      </node>
+      <node id="17">
+        <label>AP_HAL/Device.h</label>
+      </node>
+      <node id="28">
+        <label>AP_HAL/utility/RingBuffer.h</label>
+      </node>
+      <node id="45">
+        <label>AP_HAL/utility/sparse-endian.h</label>
+      </node>
+      <node id="8">
+        <label>AP_InertialSensor/AP_InertialSensor_config.h</label>
+      </node>
+      <node id="6">
+        <label>AP_MSP/msp.h</label>
+      </node>
+      <node id="18">
+        <label>AP_Math/AP_Math.h</label>
+      </node>
+      <node id="35">
+        <label>AP_Networking/AP_Networking_Config.h</label>
+      </node>
+      <node id="14">
+        <label>AP_RangeFinder/AP_RangeFinder_config.h</label>
+      </node>
+      <node id="11">
+        <label>AP_Relay/AP_Relay_config.h</label>
+      </node>
+      <node id="30">
+        <label>AP_Scripting/AP_Scripting_config.h</label>
+      </node>
+      <node id="29">
+        <label>StorageManager/StorageManager.h</label>
+      </node>
+      <node id="26">
+        <label>cmath</label>
+      </node>
+      <node id="33">
+        <label>float.h</label>
+      </node>
+      <node id="38">
+        <label>include/mavlink/v2.0/all/mavlink.h</label>
+      </node>
+      <node id="36">
+        <label>include/mavlink/v2.0/all/version.h</label>
+      </node>
+      <node id="37">
+        <label>include/mavlink/v2.0/mavlink_types.h</label>
+      </node>
+      <node id="20">
+        <label>inttypes.h</label>
+      </node>
+      <node id="23">
+        <label>stddef.h</label>
+      </node>
+      <node id="25">
+        <label>stdint.h</label>
+      </node>
+      <node id="46">
+        <label>stdio.h</label>
+      </node>
+      <node id="24">
+        <label>string.h</label>
+      </node>
+      <node id="27">
+        <label>type_traits</label>
+      </node>
+      <node id="44">
+        <label>utility</label>
+      </node>
+    </incdepgraph>
+    <sectiondef kind="define">
+      <memberdef kind="define" id="_a_p___compass___b_m_m150_8cpp_1af14422dfb7b1fd3e4f2007a4b8bc265e" prot="public" static="no">
+        <name>CHIP_ID_REG</name>
+        <initializer>0x40</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass_BMM150.cpp" line="29" column="9" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass_BMM150.cpp" bodystart="29" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="_a_p___compass___b_m_m150_8cpp_1aa08dfcdeef0930a7dc4b87e07fff2d81" prot="public" static="no">
+        <name>CHIP_ID_VAL</name>
+        <initializer>0x32</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass_BMM150.cpp" line="30" column="9" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass_BMM150.cpp" bodystart="30" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="_a_p___compass___b_m_m150_8cpp_1a62678346a1f5c1782f338920b7fbde17" prot="public" static="no">
+        <name>POWER_AND_OPERATIONS_REG</name>
+        <initializer>0x4B</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass_BMM150.cpp" line="32" column="9" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass_BMM150.cpp" bodystart="32" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="_a_p___compass___b_m_m150_8cpp_1ae383241e3c027034cc2cec849b415e9b" prot="public" static="no">
+        <name>POWER_CONTROL_VAL</name>
+        <initializer>(1 &lt;&lt; 0)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass_BMM150.cpp" line="33" column="9" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass_BMM150.cpp" bodystart="33" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="_a_p___compass___b_m_m150_8cpp_1a74625341a79e3484830c401d8947443c" prot="public" static="no">
+        <name>SOFT_RESET</name>
+        <initializer>(1 &lt;&lt; 7 | 1 &lt;&lt; 1)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass_BMM150.cpp" line="34" column="9" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass_BMM150.cpp" bodystart="34" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="_a_p___compass___b_m_m150_8cpp_1a783cccb4458a31c3c5e930894f87efe8" prot="public" static="no">
+        <name>OP_MODE_SELF_TEST_ODR_REG</name>
+        <initializer>0x4C</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass_BMM150.cpp" line="36" column="9" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass_BMM150.cpp" bodystart="36" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="_a_p___compass___b_m_m150_8cpp_1aa045b6864425ecb90f2c253e8440d21c" prot="public" static="no">
+        <name>NORMAL_MODE</name>
+        <initializer>(0 &lt;&lt; 1)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass_BMM150.cpp" line="37" column="9" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass_BMM150.cpp" bodystart="37" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="_a_p___compass___b_m_m150_8cpp_1a7a873e3940c3657221c7cde297b75b9a" prot="public" static="no">
+        <name>ODR_30HZ</name>
+        <initializer>(1 &lt;&lt; 3 | 1 &lt;&lt; 4 | 1 &lt;&lt; 5)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass_BMM150.cpp" line="38" column="9" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass_BMM150.cpp" bodystart="38" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="_a_p___compass___b_m_m150_8cpp_1abfc8907d512d0e24f84986a8f4676c34" prot="public" static="no">
+        <name>ODR_20HZ</name>
+        <initializer>(1 &lt;&lt; 3 | 0 &lt;&lt; 4 | 1 &lt;&lt; 5)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass_BMM150.cpp" line="39" column="9" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass_BMM150.cpp" bodystart="39" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="_a_p___compass___b_m_m150_8cpp_1a9980a89c0935ab279db166d088838f03" prot="public" static="no">
+        <name>DATA_X_LSB_REG</name>
+        <initializer>0x42</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass_BMM150.cpp" line="41" column="9" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass_BMM150.cpp" bodystart="41" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="_a_p___compass___b_m_m150_8cpp_1ad419fb056aca9e54e752984f2e5297c7" prot="public" static="no">
+        <name>REPETITIONS_XY_REG</name>
+        <initializer>0x51</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass_BMM150.cpp" line="43" column="9" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass_BMM150.cpp" bodystart="43" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="_a_p___compass___b_m_m150_8cpp_1adff36841611ad81812cda1c1904f4b5a" prot="public" static="no">
+        <name>REPETITIONS_Z_REG</name>
+        <initializer>0X52</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass_BMM150.cpp" line="44" column="9" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass_BMM150.cpp" bodystart="44" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="_a_p___compass___b_m_m150_8cpp_1a7e74f20d3312a3447f04f52ae889a675" prot="public" static="no">
+        <name>DIG_X1_REG</name>
+        <initializer>0x5D</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass_BMM150.cpp" line="47" column="9" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass_BMM150.cpp" bodystart="47" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="_a_p___compass___b_m_m150_8cpp_1a9e2d90d896042401dc05d84006bcb41c" prot="public" static="no">
+        <name>DIG_Y1_REG</name>
+        <initializer>0x5E</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass_BMM150.cpp" line="48" column="9" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass_BMM150.cpp" bodystart="48" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="_a_p___compass___b_m_m150_8cpp_1aea9631b05834c57e35d4aefa5f42be10" prot="public" static="no">
+        <name>DIG_Z4_LSB_REG</name>
+        <initializer>0x62</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass_BMM150.cpp" line="49" column="9" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass_BMM150.cpp" bodystart="49" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="_a_p___compass___b_m_m150_8cpp_1a01e626463d7c5794c5f5417ee076c4c4" prot="public" static="no">
+        <name>DIG_Z4_MSB_REG</name>
+        <initializer>0x63</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass_BMM150.cpp" line="50" column="9" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass_BMM150.cpp" bodystart="50" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="_a_p___compass___b_m_m150_8cpp_1afd1c4c31225aec47f90a261ad382d526" prot="public" static="no">
+        <name>DIG_X2_REG</name>
+        <initializer>0x64</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass_BMM150.cpp" line="51" column="9" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass_BMM150.cpp" bodystart="51" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="_a_p___compass___b_m_m150_8cpp_1a65e12bea9e46f9ddcec41d23b18165ea" prot="public" static="no">
+        <name>DIG_Y2_REG</name>
+        <initializer>0x65</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass_BMM150.cpp" line="52" column="9" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass_BMM150.cpp" bodystart="52" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="_a_p___compass___b_m_m150_8cpp_1aa6593297d48088066c1fda969de608e4" prot="public" static="no">
+        <name>DIG_Z2_LSB_REG</name>
+        <initializer>0x68</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass_BMM150.cpp" line="53" column="9" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass_BMM150.cpp" bodystart="53" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="_a_p___compass___b_m_m150_8cpp_1ae55361a1b9c3cdb605e337f5b2fc333e" prot="public" static="no">
+        <name>DIG_Z2_MSB_REG</name>
+        <initializer>0x69</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass_BMM150.cpp" line="54" column="9" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass_BMM150.cpp" bodystart="54" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="_a_p___compass___b_m_m150_8cpp_1a848f1400296b2357977e348a3439020f" prot="public" static="no">
+        <name>DIG_Z1_LSB_REG</name>
+        <initializer>0x6A</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass_BMM150.cpp" line="55" column="9" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass_BMM150.cpp" bodystart="55" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="_a_p___compass___b_m_m150_8cpp_1a9ca02a13b9f85f4f4a52dc4b9cd176db" prot="public" static="no">
+        <name>DIG_Z1_MSB_REG</name>
+        <initializer>0x6B</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass_BMM150.cpp" line="56" column="9" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass_BMM150.cpp" bodystart="56" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="_a_p___compass___b_m_m150_8cpp_1a1925146137deb976f9c21d0d14919130" prot="public" static="no">
+        <name>DIG_XYZ1_LSB_REG</name>
+        <initializer>0x6C</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass_BMM150.cpp" line="57" column="9" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass_BMM150.cpp" bodystart="57" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="_a_p___compass___b_m_m150_8cpp_1a6b3d00ceb3d81984dd84e5946bf1c988" prot="public" static="no">
+        <name>DIG_XYZ1_MSB_REG</name>
+        <initializer>0x6D</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass_BMM150.cpp" line="58" column="9" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass_BMM150.cpp" bodystart="58" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="_a_p___compass___b_m_m150_8cpp_1a8355875ef56433e78835630075e5a250" prot="public" static="no">
+        <name>DIG_Z3_LSB_REG</name>
+        <initializer>0x6E</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass_BMM150.cpp" line="59" column="9" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass_BMM150.cpp" bodystart="59" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="_a_p___compass___b_m_m150_8cpp_1a51404ccc611c97bb66f1df69d4c79062" prot="public" static="no">
+        <name>DIG_Z3_MSB_REG</name>
+        <initializer>0x6F</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass_BMM150.cpp" line="60" column="9" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass_BMM150.cpp" bodystart="60" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="_a_p___compass___b_m_m150_8cpp_1a31ee00087cd3f3835a0b25e1977498e8" prot="public" static="no">
+        <name>DIG_XY2_REG</name>
+        <initializer>0x70</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass_BMM150.cpp" line="61" column="9" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass_BMM150.cpp" bodystart="61" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="_a_p___compass___b_m_m150_8cpp_1a67ee8972e1c07c1ed4a20eb754415988" prot="public" static="no">
+        <name>DIG_XY1_REG</name>
+        <initializer>0x71</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass_BMM150.cpp" line="62" column="9" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass_BMM150.cpp" bodystart="62" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="_a_p___compass___b_m_m150_8cpp_1ab2ec47d1ebc5a50b796b41fd695dbcf3" prot="public" static="no">
+        <name>MEASURE_TIME_USEC</name>
+        <initializer>16667</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass_BMM150.cpp" line="64" column="9" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass_BMM150.cpp" bodystart="64" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="var">
+      <memberdef kind="variable" id="_a_p___compass___b_m_m150_8cpp_1ae08c3ca4ba26b63cda0bb3e3c6c02785" prot="public" static="no" extern="yes" mutable="no">
+        <type>const AP_HAL::HAL &amp;</type>
+        <definition>const AP_HAL::HAL&amp; hal</definition>
+        <argsstring></argsstring>
+        <name>hal</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass_BMM150.cpp" line="66" column="26" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/examples/GPS_AUTO_test/GPS_AUTO_test.cpp" bodystart="34" bodyend="-1" declfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass_BMM150.cpp" declline="66" declcolumn="26"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="comment">/*</highlight></codeline>
+<codeline lineno="2"><highlight class="comment"><sp/>*<sp/>Copyright<sp/>(C)<sp/>2016<sp/><sp/>Intel<sp/>Corporation.<sp/>All<sp/>rights<sp/>reserved.</highlight></codeline>
+<codeline lineno="3"><highlight class="comment"><sp/>*</highlight></codeline>
+<codeline lineno="4"><highlight class="comment"><sp/>*<sp/>This<sp/>file<sp/>is<sp/>free<sp/>software:<sp/>you<sp/>can<sp/>redistribute<sp/>it<sp/>and/or<sp/>modify<sp/>it</highlight></codeline>
+<codeline lineno="5"><highlight class="comment"><sp/>*<sp/>under<sp/>the<sp/>terms<sp/>of<sp/>the<sp/>GNU<sp/>General<sp/>Public<sp/>License<sp/>as<sp/>published<sp/>by<sp/>the</highlight></codeline>
+<codeline lineno="6"><highlight class="comment"><sp/>*<sp/>Free<sp/>Software<sp/>Foundation,<sp/>either<sp/>version<sp/>3<sp/>of<sp/>the<sp/>License,<sp/>or</highlight></codeline>
+<codeline lineno="7"><highlight class="comment"><sp/>*<sp/>(at<sp/>your<sp/>option)<sp/>any<sp/>later<sp/>version.</highlight></codeline>
+<codeline lineno="8"><highlight class="comment"><sp/>*</highlight></codeline>
+<codeline lineno="9"><highlight class="comment"><sp/>*<sp/>This<sp/>file<sp/>is<sp/>distributed<sp/>in<sp/>the<sp/>hope<sp/>that<sp/>it<sp/>will<sp/>be<sp/>useful,<sp/>but</highlight></codeline>
+<codeline lineno="10"><highlight class="comment"><sp/>*<sp/>WITHOUT<sp/>ANY<sp/>WARRANTY;<sp/>without<sp/>even<sp/>the<sp/>implied<sp/>warranty<sp/>of</highlight></codeline>
+<codeline lineno="11"><highlight class="comment"><sp/>*<sp/>MERCHANTABILITY<sp/>or<sp/>FITNESS<sp/>FOR<sp/>A<sp/>PARTICULAR<sp/>PURPOSE.</highlight></codeline>
+<codeline lineno="12"><highlight class="comment"><sp/>*<sp/>See<sp/>the<sp/>GNU<sp/>General<sp/>Public<sp/>License<sp/>for<sp/>more<sp/>details.</highlight></codeline>
+<codeline lineno="13"><highlight class="comment"><sp/>*</highlight></codeline>
+<codeline lineno="14"><highlight class="comment"><sp/>*<sp/>You<sp/>should<sp/>have<sp/>received<sp/>a<sp/>copy<sp/>of<sp/>the<sp/>GNU<sp/>General<sp/>Public<sp/>License<sp/>along</highlight></codeline>
+<codeline lineno="15"><highlight class="comment"><sp/>*<sp/>with<sp/>this<sp/>program.<sp/><sp/>If<sp/>not,<sp/>see<sp/>&lt;http://www.gnu.org/licenses/&gt;.</highlight></codeline>
+<codeline lineno="16"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="_a_p___compass___b_m_m150_8h" kindref="compound">AP_Compass_BMM150.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="18"><highlight class="normal"></highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>AP_COMPASS_BMM150_ENABLED</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="20"><highlight class="normal"></highlight></codeline>
+<codeline lineno="21"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;AP_HAL/AP_HAL.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="22"><highlight class="normal"></highlight></codeline>
+<codeline lineno="23"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;utility&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="24"><highlight class="normal"></highlight></codeline>
+<codeline lineno="25"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;AP_HAL/utility/sparse-endian.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="26"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;AP_Math/AP_Math.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="27"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdio.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="28"><highlight class="normal"></highlight></codeline>
+<codeline lineno="29"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>CHIP_ID_REG<sp/>0x40</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="30"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>CHIP_ID_VAL<sp/>0x32</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="31"><highlight class="normal"></highlight></codeline>
+<codeline lineno="32"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>POWER_AND_OPERATIONS_REG<sp/>0x4B</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="33"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>POWER_CONTROL_VAL<sp/>(1<sp/>&lt;&lt;<sp/>0)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="34"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>SOFT_RESET<sp/>(1<sp/>&lt;&lt;<sp/>7<sp/>|<sp/>1<sp/>&lt;&lt;<sp/>1)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="35"><highlight class="normal"></highlight></codeline>
+<codeline lineno="36"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>OP_MODE_SELF_TEST_ODR_REG<sp/>0x4C</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="37"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>NORMAL_MODE<sp/>(0<sp/>&lt;&lt;<sp/>1)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="38"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ODR_30HZ<sp/>(1<sp/>&lt;&lt;<sp/>3<sp/>|<sp/>1<sp/>&lt;&lt;<sp/>4<sp/>|<sp/>1<sp/>&lt;&lt;<sp/>5)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="39"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ODR_20HZ<sp/>(1<sp/>&lt;&lt;<sp/>3<sp/>|<sp/>0<sp/>&lt;&lt;<sp/>4<sp/>|<sp/>1<sp/>&lt;&lt;<sp/>5)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="40"><highlight class="normal"></highlight></codeline>
+<codeline lineno="41"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>DATA_X_LSB_REG<sp/>0x42</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="42"><highlight class="normal"></highlight></codeline>
+<codeline lineno="43"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>REPETITIONS_XY_REG<sp/>0x51</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="44"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>REPETITIONS_Z_REG<sp/>0X52</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="45"><highlight class="normal"></highlight></codeline>
+<codeline lineno="46"><highlight class="normal"></highlight><highlight class="comment">/*<sp/>Trim<sp/>registers<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="47"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>DIG_X1_REG<sp/>0x5D</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="48"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>DIG_Y1_REG<sp/>0x5E</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="49"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>DIG_Z4_LSB_REG<sp/>0x62</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="50"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>DIG_Z4_MSB_REG<sp/>0x63</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="51"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>DIG_X2_REG<sp/>0x64</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="52"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>DIG_Y2_REG<sp/>0x65</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="53"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>DIG_Z2_LSB_REG<sp/>0x68</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="54"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>DIG_Z2_MSB_REG<sp/>0x69</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="55"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>DIG_Z1_LSB_REG<sp/>0x6A</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="56"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>DIG_Z1_MSB_REG<sp/>0x6B</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="57"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>DIG_XYZ1_LSB_REG<sp/>0x6C</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="58"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>DIG_XYZ1_MSB_REG<sp/>0x6D</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="59"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>DIG_Z3_LSB_REG<sp/>0x6E</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="60"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>DIG_Z3_MSB_REG<sp/>0x6F</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="61"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>DIG_XY2_REG<sp/>0x70</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="62"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>DIG_XY1_REG<sp/>0x71</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="63"><highlight class="normal"></highlight></codeline>
+<codeline lineno="64"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>MEASURE_TIME_USEC<sp/>16667</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="65"><highlight class="normal"></highlight></codeline>
+<codeline lineno="66"><highlight class="normal"></highlight><highlight class="keyword">extern</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>AP_HAL::HAL<sp/>&amp;<ref refid="_a_p___g_p_s_8cpp_1a240c1a4ae2a70d1855f91e4a0b1ac938" kindref="member">hal</ref>;</highlight></codeline>
+<codeline lineno="67"><highlight class="normal"></highlight></codeline>
+<codeline lineno="68"><highlight class="normal"><ref refid="class_a_p___compass___backend" kindref="compound">AP_Compass_Backend</ref><sp/>*<ref refid="class_a_p___compass___b_m_m150_1a092a9832f133170667ab82d8333bac67" kindref="member">AP_Compass_BMM150::probe</ref>(AP_HAL::OwnPtr&lt;AP_HAL::Device&gt;<sp/>dev,<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>force_external,<sp/></highlight><highlight class="keyword">enum</highlight><highlight class="normal"><sp/>Rotation<sp/>rotation)</highlight></codeline>
+<codeline lineno="69"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="70"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!dev)<sp/>{</highlight></codeline>
+<codeline lineno="71"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="72"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="73"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_a_p___compass___b_m_m150_1a1f8fc013b21735de2eb0c74ddd4c7798" kindref="member">AP_Compass_BMM150</ref><sp/>*sensor<sp/>=<sp/>NEW_NOTHROW<sp/><ref refid="class_a_p___compass___b_m_m150_1a1f8fc013b21735de2eb0c74ddd4c7798" kindref="member">AP_Compass_BMM150</ref>(std::move(dev),<sp/>force_external,<sp/>rotation);</highlight></codeline>
+<codeline lineno="74"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!sensor<sp/>||<sp/>!sensor-&gt;<ref refid="class_a_p___compass___b_m_m150_1abbf9a3c627c7226835bc4ec7a346f221" kindref="member">init</ref>())<sp/>{</highlight></codeline>
+<codeline lineno="75"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">delete</highlight><highlight class="normal"><sp/>sensor;</highlight></codeline>
+<codeline lineno="76"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="77"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="78"><highlight class="normal"></highlight></codeline>
+<codeline lineno="79"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>sensor;</highlight></codeline>
+<codeline lineno="80"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="81"><highlight class="normal"></highlight></codeline>
+<codeline lineno="82"><highlight class="normal"><ref refid="class_a_p___compass___b_m_m150_1a1f8fc013b21735de2eb0c74ddd4c7798" kindref="member">AP_Compass_BMM150::AP_Compass_BMM150</ref>(AP_HAL::OwnPtr&lt;AP_HAL::Device&gt;<sp/>dev,<sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>force_external,<sp/></highlight><highlight class="keyword">enum</highlight><highlight class="normal"><sp/>Rotation<sp/>rotation)</highlight></codeline>
+<codeline lineno="83"><highlight class="normal"><sp/><sp/><sp/><sp/>:<sp/>_dev(std::move(dev)),<sp/>_rotation(rotation),<sp/>_force_external(force_external)</highlight></codeline>
+<codeline lineno="84"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="85"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="86"><highlight class="normal"></highlight></codeline>
+<codeline lineno="87"><highlight class="normal"></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="class_a_p___compass___b_m_m150_1a4bb79c52946190d7e4c00e3f45106395" kindref="member">AP_Compass_BMM150::_load_trim_values</ref>()</highlight></codeline>
+<codeline lineno="88"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="89"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="90"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>int8_t<sp/>dig_x1;</highlight></codeline>
+<codeline lineno="91"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>int8_t<sp/>dig_y1;</highlight></codeline>
+<codeline lineno="92"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/>rsv[3];</highlight></codeline>
+<codeline lineno="93"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>le16_t<sp/>dig_z4;</highlight></codeline>
+<codeline lineno="94"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>int8_t<sp/>dig_x2;</highlight></codeline>
+<codeline lineno="95"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>int8_t<sp/>dig_y2;</highlight></codeline>
+<codeline lineno="96"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/>rsv2[2];</highlight></codeline>
+<codeline lineno="97"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>le16_t<sp/>dig_z2;</highlight></codeline>
+<codeline lineno="98"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>le16_t<sp/>dig_z1;</highlight></codeline>
+<codeline lineno="99"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>le16_t<sp/>dig_xyz1;</highlight></codeline>
+<codeline lineno="100"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>le16_t<sp/>dig_z3;</highlight></codeline>
+<codeline lineno="101"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>int8_t<sp/>dig_xy2;</highlight></codeline>
+<codeline lineno="102"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/>dig_xy1;</highlight></codeline>
+<codeline lineno="103"><highlight class="normal"><sp/><sp/><sp/><sp/>}<sp/>PACKED<sp/>trim_registers,<sp/>trim_registers2;</highlight></codeline>
+<codeline lineno="104"><highlight class="normal"></highlight></codeline>
+<codeline lineno="105"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>read<sp/>the<sp/>registers<sp/>twice<sp/>to<sp/>confirm<sp/>we<sp/>have<sp/>the<sp/>right</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="106"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>values.<sp/>There<sp/>is<sp/>no<sp/>CRC<sp/>in<sp/>the<sp/>registers<sp/>and<sp/>these<sp/>values<sp/>are</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="107"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>vital<sp/>to<sp/>correct<sp/>operation</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="108"><highlight class="normal"><sp/><sp/><sp/><sp/>int8_t<sp/>tries<sp/>=<sp/>4;</highlight></codeline>
+<codeline lineno="109"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">while</highlight><highlight class="normal"><sp/>(tries--)<sp/>{</highlight></codeline>
+<codeline lineno="110"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!<ref refid="class_a_p___compass___b_m_m150_1a28552f35e5050e731783aaf4d2cac6bd" kindref="member">_dev</ref>-&gt;read_registers(<ref refid="_a_p___compass___b_m_m150_8cpp_1a7e74f20d3312a3447f04f52ae889a675" kindref="member">DIG_X1_REG</ref>,<sp/>(uint8_t<sp/>*)&amp;trim_registers,</highlight></codeline>
+<codeline lineno="111"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(trim_registers)))<sp/>{</highlight></codeline>
+<codeline lineno="112"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">continue</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="113"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="114"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!<ref refid="class_a_p___compass___b_m_m150_1a28552f35e5050e731783aaf4d2cac6bd" kindref="member">_dev</ref>-&gt;read_registers(<ref refid="_a_p___compass___b_m_m150_8cpp_1a7e74f20d3312a3447f04f52ae889a675" kindref="member">DIG_X1_REG</ref>,<sp/>(uint8_t<sp/>*)&amp;trim_registers2,</highlight></codeline>
+<codeline lineno="115"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(trim_registers)))<sp/>{</highlight></codeline>
+<codeline lineno="116"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">continue</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="117"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="118"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(memcmp(&amp;trim_registers,<sp/>&amp;trim_registers2,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(trim_registers))<sp/>==<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="119"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="120"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="121"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="122"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(-1<sp/>==<sp/>tries)<sp/>{</highlight></codeline>
+<codeline lineno="123"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>DEV_PRINTF(</highlight><highlight class="stringliteral">&quot;BMM150:<sp/>Failed<sp/>to<sp/>load<sp/>trim<sp/>registers\n&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="124"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="125"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="126"><highlight class="normal"></highlight></codeline>
+<codeline lineno="127"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_a_p___compass___b_m_m150_1adc0b2891436ca0b951a3f9ce308e9c54" kindref="member">_dig</ref>.x1<sp/>=<sp/>trim_registers.dig_x1;</highlight></codeline>
+<codeline lineno="128"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_a_p___compass___b_m_m150_1adc0b2891436ca0b951a3f9ce308e9c54" kindref="member">_dig</ref>.x2<sp/>=<sp/>trim_registers.dig_x2;</highlight></codeline>
+<codeline lineno="129"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_a_p___compass___b_m_m150_1adc0b2891436ca0b951a3f9ce308e9c54" kindref="member">_dig</ref>.xy1<sp/>=<sp/>trim_registers.dig_xy1;</highlight></codeline>
+<codeline lineno="130"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_a_p___compass___b_m_m150_1adc0b2891436ca0b951a3f9ce308e9c54" kindref="member">_dig</ref>.xy2<sp/>=<sp/>trim_registers.dig_xy2;</highlight></codeline>
+<codeline lineno="131"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_a_p___compass___b_m_m150_1adc0b2891436ca0b951a3f9ce308e9c54" kindref="member">_dig</ref>.xyz1<sp/>=<sp/>le16toh(trim_registers.dig_xyz1);</highlight></codeline>
+<codeline lineno="132"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_a_p___compass___b_m_m150_1adc0b2891436ca0b951a3f9ce308e9c54" kindref="member">_dig</ref>.y1<sp/>=<sp/>trim_registers.dig_y1;</highlight></codeline>
+<codeline lineno="133"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_a_p___compass___b_m_m150_1adc0b2891436ca0b951a3f9ce308e9c54" kindref="member">_dig</ref>.y2<sp/>=<sp/>trim_registers.dig_y2;</highlight></codeline>
+<codeline lineno="134"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_a_p___compass___b_m_m150_1adc0b2891436ca0b951a3f9ce308e9c54" kindref="member">_dig</ref>.z1<sp/>=<sp/>le16toh(trim_registers.dig_z1);</highlight></codeline>
+<codeline lineno="135"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_a_p___compass___b_m_m150_1adc0b2891436ca0b951a3f9ce308e9c54" kindref="member">_dig</ref>.z2<sp/>=<sp/>le16toh(trim_registers.dig_z2);</highlight></codeline>
+<codeline lineno="136"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_a_p___compass___b_m_m150_1adc0b2891436ca0b951a3f9ce308e9c54" kindref="member">_dig</ref>.z3<sp/>=<sp/>le16toh(trim_registers.dig_z3);</highlight></codeline>
+<codeline lineno="137"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_a_p___compass___b_m_m150_1adc0b2891436ca0b951a3f9ce308e9c54" kindref="member">_dig</ref>.z4<sp/>=<sp/>le16toh(trim_registers.dig_z4);</highlight></codeline>
+<codeline lineno="138"><highlight class="normal"></highlight></codeline>
+<codeline lineno="139"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="140"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="141"><highlight class="normal"></highlight></codeline>
+<codeline lineno="142"><highlight class="normal"></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="class_a_p___compass___b_m_m150_1abbf9a3c627c7226835bc4ec7a346f221" kindref="member">AP_Compass_BMM150::init</ref>()</highlight></codeline>
+<codeline lineno="143"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="144"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/>val<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="145"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="146"><highlight class="normal"></highlight></codeline>
+<codeline lineno="147"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_a_p___compass___b_m_m150_1a28552f35e5050e731783aaf4d2cac6bd" kindref="member">_dev</ref>-&gt;get_semaphore()-&gt;take_blocking();</highlight></codeline>
+<codeline lineno="148"><highlight class="normal"></highlight></codeline>
+<codeline lineno="149"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>10<sp/>retries<sp/>for<sp/>init</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="150"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_a_p___compass___b_m_m150_1a28552f35e5050e731783aaf4d2cac6bd" kindref="member">_dev</ref>-&gt;set_retries(10);</highlight></codeline>
+<codeline lineno="151"><highlight class="normal"></highlight></codeline>
+<codeline lineno="152"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>use<sp/>checked<sp/>registers<sp/>to<sp/>cope<sp/>with<sp/>bus<sp/>errors</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="153"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_a_p___compass___b_m_m150_1a28552f35e5050e731783aaf4d2cac6bd" kindref="member">_dev</ref>-&gt;setup_checked_registers(4);</highlight></codeline>
+<codeline lineno="154"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="155"><highlight class="normal"><sp/><sp/><sp/><sp/>int8_t<sp/>boot_tries<sp/>=<sp/>4;</highlight></codeline>
+<codeline lineno="156"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">while</highlight><highlight class="normal"><sp/>(boot_tries--)<sp/>{</highlight></codeline>
+<codeline lineno="157"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>Do<sp/>a<sp/>soft<sp/>reset<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="158"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ret<sp/>=<sp/><ref refid="class_a_p___compass___b_m_m150_1a28552f35e5050e731783aaf4d2cac6bd" kindref="member">_dev</ref>-&gt;write_register(<ref refid="_a_p___compass___b_m_m150_8cpp_1a62678346a1f5c1782f338920b7fbde17" kindref="member">POWER_AND_OPERATIONS_REG</ref>,<sp/><ref refid="_a_p___compass___b_m_m150_8cpp_1a74625341a79e3484830c401d8947443c" kindref="member">SOFT_RESET</ref>);</highlight></codeline>
+<codeline lineno="159"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="_a_p___g_p_s_8cpp_1a240c1a4ae2a70d1855f91e4a0b1ac938" kindref="member">hal</ref>.scheduler-&gt;delay(2);</highlight></codeline>
+<codeline lineno="160"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!ret)<sp/>{</highlight></codeline>
+<codeline lineno="161"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">continue</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="162"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="163"><highlight class="normal"></highlight></codeline>
+<codeline lineno="164"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>Change<sp/>power<sp/>state<sp/>from<sp/>suspend<sp/>mode<sp/>to<sp/>sleep<sp/>mode<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="165"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ret<sp/>=<sp/><ref refid="class_a_p___compass___b_m_m150_1a28552f35e5050e731783aaf4d2cac6bd" kindref="member">_dev</ref>-&gt;write_register(<ref refid="_a_p___compass___b_m_m150_8cpp_1a62678346a1f5c1782f338920b7fbde17" kindref="member">POWER_AND_OPERATIONS_REG</ref>,<sp/><ref refid="_a_p___compass___b_m_m150_8cpp_1ae383241e3c027034cc2cec849b415e9b" kindref="member">POWER_CONTROL_VAL</ref>,<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="166"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="_a_p___g_p_s_8cpp_1a240c1a4ae2a70d1855f91e4a0b1ac938" kindref="member">hal</ref>.scheduler-&gt;delay(2);</highlight></codeline>
+<codeline lineno="167"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!ret)<sp/>{</highlight></codeline>
+<codeline lineno="168"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">continue</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="169"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="170"><highlight class="normal"></highlight></codeline>
+<codeline lineno="171"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ret<sp/>=<sp/><ref refid="class_a_p___compass___b_m_m150_1a28552f35e5050e731783aaf4d2cac6bd" kindref="member">_dev</ref>-&gt;read_registers(<ref refid="_a_p___compass___b_m_m150_8cpp_1af14422dfb7b1fd3e4f2007a4b8bc265e" kindref="member">CHIP_ID_REG</ref>,<sp/>&amp;val,<sp/>1);</highlight></codeline>
+<codeline lineno="172"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!ret)<sp/>{</highlight></codeline>
+<codeline lineno="173"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">continue</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="174"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="175"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(val<sp/>==<sp/><ref refid="_a_p___compass___b_m_m150_8cpp_1aa08dfcdeef0930a7dc4b87e07fff2d81" kindref="member">CHIP_ID_VAL</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="176"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>found<sp/>it</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="177"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="178"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="179"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(boot_tries<sp/>==<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="180"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>DEV_PRINTF(</highlight><highlight class="stringliteral">&quot;BMM150:<sp/>Wrong<sp/>chip<sp/>ID<sp/>0x%02x<sp/>should<sp/>be<sp/>0x%02x\n&quot;</highlight><highlight class="normal">,<sp/>val,<sp/><ref refid="_a_p___compass___b_m_m150_8cpp_1aa08dfcdeef0930a7dc4b87e07fff2d81" kindref="member">CHIP_ID_VAL</ref>);</highlight></codeline>
+<codeline lineno="181"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="182"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="183"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(-1<sp/>==<sp/>boot_tries)<sp/>{</highlight></codeline>
+<codeline lineno="184"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">goto</highlight><highlight class="normal"><sp/>bus_error;</highlight></codeline>
+<codeline lineno="185"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="186"><highlight class="normal"></highlight></codeline>
+<codeline lineno="187"><highlight class="normal"><sp/><sp/><sp/><sp/>ret<sp/>=<sp/><ref refid="class_a_p___compass___b_m_m150_1a4bb79c52946190d7e4c00e3f45106395" kindref="member">_load_trim_values</ref>();</highlight></codeline>
+<codeline lineno="188"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!ret)<sp/>{</highlight></codeline>
+<codeline lineno="189"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">goto</highlight><highlight class="normal"><sp/>bus_error;</highlight></codeline>
+<codeline lineno="190"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="191"><highlight class="normal"></highlight></codeline>
+<codeline lineno="192"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*</highlight></codeline>
+<codeline lineno="193"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>Recommended<sp/>preset<sp/>for<sp/>high<sp/>accuracy:</highlight></codeline>
+<codeline lineno="194"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>-<sp/>Rep<sp/>X/Y<sp/>=<sp/>47</highlight></codeline>
+<codeline lineno="195"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>-<sp/>Rep<sp/>Z<sp/>=<sp/>83</highlight></codeline>
+<codeline lineno="196"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>-<sp/>ODR<sp/>=<sp/>20</highlight></codeline>
+<codeline lineno="197"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*<sp/>But<sp/>we<sp/>are<sp/>going<sp/>to<sp/>use<sp/>30Hz<sp/>of<sp/>ODR</highlight></codeline>
+<codeline lineno="198"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="199"><highlight class="normal"><sp/><sp/><sp/><sp/>ret<sp/>=<sp/><ref refid="class_a_p___compass___b_m_m150_1a28552f35e5050e731783aaf4d2cac6bd" kindref="member">_dev</ref>-&gt;write_register(<ref refid="_a_p___compass___b_m_m150_8cpp_1ad419fb056aca9e54e752984f2e5297c7" kindref="member">REPETITIONS_XY_REG</ref>,<sp/>(47<sp/>-<sp/>1)<sp/>/<sp/>2,<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="200"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!ret)<sp/>{</highlight></codeline>
+<codeline lineno="201"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">goto</highlight><highlight class="normal"><sp/>bus_error;</highlight></codeline>
+<codeline lineno="202"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="203"><highlight class="normal"><sp/><sp/><sp/><sp/>ret<sp/>=<sp/><ref refid="class_a_p___compass___b_m_m150_1a28552f35e5050e731783aaf4d2cac6bd" kindref="member">_dev</ref>-&gt;write_register(<ref refid="_a_p___compass___b_m_m150_8cpp_1adff36841611ad81812cda1c1904f4b5a" kindref="member">REPETITIONS_Z_REG</ref>,<sp/>83<sp/>-<sp/>1,<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="204"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!ret)<sp/>{</highlight></codeline>
+<codeline lineno="205"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">goto</highlight><highlight class="normal"><sp/>bus_error;</highlight></codeline>
+<codeline lineno="206"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="207"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>Change<sp/>operation<sp/>mode<sp/>from<sp/>sleep<sp/>to<sp/>normal<sp/>and<sp/>set<sp/>ODR<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="208"><highlight class="normal"><sp/><sp/><sp/><sp/>ret<sp/>=<sp/><ref refid="class_a_p___compass___b_m_m150_1a28552f35e5050e731783aaf4d2cac6bd" kindref="member">_dev</ref>-&gt;write_register(<ref refid="_a_p___compass___b_m_m150_8cpp_1a783cccb4458a31c3c5e930894f87efe8" kindref="member">OP_MODE_SELF_TEST_ODR_REG</ref>,<sp/><ref refid="_a_p___compass___b_m_m150_8cpp_1aa045b6864425ecb90f2c253e8440d21c" kindref="member">NORMAL_MODE</ref><sp/>|<sp/><ref refid="_a_p___compass___b_m_m150_8cpp_1a7a873e3940c3657221c7cde297b75b9a" kindref="member">ODR_30HZ</ref>,<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="209"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!ret)<sp/>{</highlight></codeline>
+<codeline lineno="210"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">goto</highlight><highlight class="normal"><sp/>bus_error;</highlight></codeline>
+<codeline lineno="211"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="212"><highlight class="normal"></highlight></codeline>
+<codeline lineno="213"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_a_p___compass___b_m_m150_1a28552f35e5050e731783aaf4d2cac6bd" kindref="member">_dev</ref>-&gt;get_semaphore()-&gt;give();</highlight></codeline>
+<codeline lineno="214"><highlight class="normal"></highlight></codeline>
+<codeline lineno="215"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>register<sp/>the<sp/>compass<sp/>instance<sp/>in<sp/>the<sp/>frontend<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="216"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_a_p___compass___b_m_m150_1a28552f35e5050e731783aaf4d2cac6bd" kindref="member">_dev</ref>-&gt;set_device_type(<ref refid="class_a_p___compass___backend_1a12f08b25f833331e02b4811f90461d26a92acd0b04e12d74385047878edd87b47" kindref="member">DEVTYPE_BMM150</ref>);</highlight></codeline>
+<codeline lineno="217"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!<ref refid="class_a_p___compass___backend_1a67f06bd74ad52641a4f969107650c7a4" kindref="member">register_compass</ref>(<ref refid="class_a_p___compass___b_m_m150_1a28552f35e5050e731783aaf4d2cac6bd" kindref="member">_dev</ref>-&gt;get_bus_id()))<sp/>{</highlight></codeline>
+<codeline lineno="218"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="219"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="220"><highlight class="normal"></highlight></codeline>
+<codeline lineno="221"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_a_p___compass___backend_1a6f9b424d92e27799e044ec2eeaf235d2" kindref="member">set_rotation</ref>(<ref refid="class_a_p___compass___b_m_m150_1a4dfb8c66f6e913f683ef5b96c2b7e90e" kindref="member">_rotation</ref>);</highlight></codeline>
+<codeline lineno="222"><highlight class="normal"></highlight></codeline>
+<codeline lineno="223"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="class_a_p___compass___b_m_m150_1a781ee464990b4e5a1dd6f546d5295d7e" kindref="member">_force_external</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="224"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_a_p___compass___backend_1a75169e014b93fdc92d89cd3bbfe17434" kindref="member">set_external</ref>(</highlight><highlight class="keyword">true</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="225"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="226"><highlight class="normal"></highlight></codeline>
+<codeline lineno="227"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>2<sp/>retries<sp/>for<sp/>run</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="228"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_a_p___compass___b_m_m150_1a28552f35e5050e731783aaf4d2cac6bd" kindref="member">_dev</ref>-&gt;set_retries(2);</highlight></codeline>
+<codeline lineno="229"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="230"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_a_p___compass___b_m_m150_1a28552f35e5050e731783aaf4d2cac6bd" kindref="member">_dev</ref>-&gt;register_periodic_callback(<ref refid="_a_p___compass___b_m_m150_8cpp_1ab2ec47d1ebc5a50b796b41fd695dbcf3" kindref="member">MEASURE_TIME_USEC</ref>,</highlight></codeline>
+<codeline lineno="231"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>FUNCTOR_BIND_MEMBER(&amp;<ref refid="class_a_p___compass___b_m_m150_1a96b1e2aac46938ae46e0f1b99a87b963" kindref="member">AP_Compass_BMM150::_update</ref>,<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal">));</highlight></codeline>
+<codeline lineno="232"><highlight class="normal"></highlight></codeline>
+<codeline lineno="233"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_a_p___compass___b_m_m150_1a7914ad2239fdb12d4d0c3343bf80a493" kindref="member">_last_read_ms</ref><sp/>=<sp/>AP_HAL::millis();</highlight></codeline>
+<codeline lineno="234"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight></codeline>
+<codeline lineno="235"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="236"><highlight class="normal"></highlight></codeline>
+<codeline lineno="237"><highlight class="normal">bus_error:</highlight></codeline>
+<codeline lineno="238"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_a_p___compass___b_m_m150_1a28552f35e5050e731783aaf4d2cac6bd" kindref="member">_dev</ref>-&gt;get_semaphore()-&gt;give();</highlight></codeline>
+<codeline lineno="239"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="240"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="241"><highlight class="normal"></highlight></codeline>
+<codeline lineno="242"><highlight class="normal"></highlight><highlight class="comment">/*</highlight></codeline>
+<codeline lineno="243"><highlight class="comment"><sp/>*<sp/>Compensation<sp/>algorithm<sp/>got<sp/>from<sp/>https://github.com/BoschSensortec/BMM050_driver</highlight></codeline>
+<codeline lineno="244"><highlight class="comment"><sp/>*<sp/>this<sp/>is<sp/>not<sp/>explained<sp/>in<sp/>datasheet.</highlight></codeline>
+<codeline lineno="245"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="246"><highlight class="normal">int16_t<sp/><ref refid="class_a_p___compass___b_m_m150_1af067bf1da3f4fae26b5e25680e67831c" kindref="member">AP_Compass_BMM150::_compensate_xy</ref>(int16_t<sp/>xy,<sp/>uint32_t<sp/>rhall,<sp/>int32_t<sp/>txy1,<sp/>int32_t<sp/>txy2)</highlight><highlight class="keyword"><sp/>const</highlight></codeline>
+<codeline lineno="247"><highlight class="keyword"></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="248"><highlight class="normal"><sp/><sp/><sp/><sp/>int32_t<sp/>inter<sp/>=<sp/>((int32_t)<ref refid="class_a_p___compass___b_m_m150_1adc0b2891436ca0b951a3f9ce308e9c54" kindref="member">_dig</ref>.xyz1)<sp/>&lt;&lt;<sp/>14;</highlight></codeline>
+<codeline lineno="249"><highlight class="normal"><sp/><sp/><sp/><sp/>inter<sp/>/=<sp/>rhall;</highlight></codeline>
+<codeline lineno="250"><highlight class="normal"><sp/><sp/><sp/><sp/>inter<sp/>-=<sp/>0x4000;</highlight></codeline>
+<codeline lineno="251"><highlight class="normal"></highlight></codeline>
+<codeline lineno="252"><highlight class="normal"><sp/><sp/><sp/><sp/>int32_t<sp/>val<sp/>=<sp/><ref refid="class_a_p___compass___b_m_m150_1adc0b2891436ca0b951a3f9ce308e9c54" kindref="member">_dig</ref>.xy2<sp/>*<sp/>((inter<sp/>*<sp/>inter)<sp/>&gt;&gt;<sp/>7);</highlight></codeline>
+<codeline lineno="253"><highlight class="normal"><sp/><sp/><sp/><sp/>val<sp/>+=<sp/>(inter<sp/>*<sp/>(((uint32_t)<ref refid="class_a_p___compass___b_m_m150_1adc0b2891436ca0b951a3f9ce308e9c54" kindref="member">_dig</ref>.xy1)<sp/>&lt;&lt;<sp/>7));</highlight></codeline>
+<codeline lineno="254"><highlight class="normal"><sp/><sp/><sp/><sp/>val<sp/>&gt;&gt;=<sp/>9;</highlight></codeline>
+<codeline lineno="255"><highlight class="normal"><sp/><sp/><sp/><sp/>val<sp/>+=<sp/>0x100000;</highlight></codeline>
+<codeline lineno="256"><highlight class="normal"><sp/><sp/><sp/><sp/>val<sp/>*=<sp/>(txy2<sp/>+<sp/>0xA0);</highlight></codeline>
+<codeline lineno="257"><highlight class="normal"><sp/><sp/><sp/><sp/>val<sp/>&gt;&gt;=<sp/>12;</highlight></codeline>
+<codeline lineno="258"><highlight class="normal"><sp/><sp/><sp/><sp/>val<sp/>*=<sp/>xy;</highlight></codeline>
+<codeline lineno="259"><highlight class="normal"><sp/><sp/><sp/><sp/>val<sp/>&gt;&gt;=<sp/>13;</highlight></codeline>
+<codeline lineno="260"><highlight class="normal"><sp/><sp/><sp/><sp/>val<sp/>+=<sp/>(txy1<sp/>&lt;&lt;<sp/>3);</highlight></codeline>
+<codeline lineno="261"><highlight class="normal"></highlight></codeline>
+<codeline lineno="262"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>val;</highlight></codeline>
+<codeline lineno="263"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="264"><highlight class="normal"></highlight></codeline>
+<codeline lineno="265"><highlight class="normal">int16_t<sp/><ref refid="class_a_p___compass___b_m_m150_1a3be7cdeec50640eb46b8e4d2c6c05699" kindref="member">AP_Compass_BMM150::_compensate_z</ref>(int16_t<sp/>z,<sp/>uint32_t<sp/>rhall)</highlight><highlight class="keyword"><sp/>const</highlight></codeline>
+<codeline lineno="266"><highlight class="keyword"></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="267"><highlight class="normal"><sp/><sp/><sp/><sp/>int32_t<sp/>dividend<sp/>=<sp/>int32_t(z<sp/>-<sp/><ref refid="class_a_p___compass___b_m_m150_1adc0b2891436ca0b951a3f9ce308e9c54" kindref="member">_dig</ref>.z4)<sp/>&lt;&lt;<sp/>15;</highlight></codeline>
+<codeline lineno="268"><highlight class="normal"><sp/><sp/><sp/><sp/>int32_t<sp/>dividend2<sp/>=<sp/>dividend<sp/>-<sp/>((<ref refid="class_a_p___compass___b_m_m150_1adc0b2891436ca0b951a3f9ce308e9c54" kindref="member">_dig</ref>.z3<sp/>*<sp/>(int32_t(rhall)<sp/>-<sp/>int32_t(<ref refid="class_a_p___compass___b_m_m150_1adc0b2891436ca0b951a3f9ce308e9c54" kindref="member">_dig</ref>.xyz1)))<sp/>&gt;&gt;<sp/>2);</highlight></codeline>
+<codeline lineno="269"><highlight class="normal"></highlight></codeline>
+<codeline lineno="270"><highlight class="normal"><sp/><sp/><sp/><sp/>int32_t<sp/>divisor<sp/>=<sp/>int32_t(<ref refid="class_a_p___compass___b_m_m150_1adc0b2891436ca0b951a3f9ce308e9c54" kindref="member">_dig</ref>.z1)<sp/>*<sp/>(rhall<sp/>&lt;&lt;<sp/>1);</highlight></codeline>
+<codeline lineno="271"><highlight class="normal"><sp/><sp/><sp/><sp/>divisor<sp/>+=<sp/>0x8000;</highlight></codeline>
+<codeline lineno="272"><highlight class="normal"><sp/><sp/><sp/><sp/>divisor<sp/>&gt;&gt;=<sp/>16;</highlight></codeline>
+<codeline lineno="273"><highlight class="normal"><sp/><sp/><sp/><sp/>divisor<sp/>+=<sp/><ref refid="class_a_p___compass___b_m_m150_1adc0b2891436ca0b951a3f9ce308e9c54" kindref="member">_dig</ref>.z2;</highlight></codeline>
+<codeline lineno="274"><highlight class="normal"></highlight></codeline>
+<codeline lineno="275"><highlight class="normal"><sp/><sp/><sp/><sp/>int16_t<sp/>ret<sp/>=<sp/>constrain_int32(dividend2<sp/>/<sp/>divisor,<sp/>-0x8000,<sp/>0x8000);</highlight></codeline>
+<codeline lineno="276"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>0</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="277"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">static</highlight><highlight class="normal"><sp/>uint8_t<sp/>counter;</highlight></codeline>
+<codeline lineno="278"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(counter++<sp/>==<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="279"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>printf(</highlight><highlight class="stringliteral">&quot;ret=%d<sp/>z=%d<sp/>rhall=%u<sp/>z1=%d<sp/>z2=%d<sp/>z3=%d<sp/>z4=%d<sp/>xyz1=%d<sp/>dividend=%d<sp/>dividend2=%d<sp/>divisor=%d\n&quot;</highlight><highlight class="normal">,</highlight></codeline>
+<codeline lineno="280"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ret,<sp/>z,<sp/>rhall,<sp/><ref refid="class_a_p___compass___b_m_m150_1adc0b2891436ca0b951a3f9ce308e9c54" kindref="member">_dig</ref>.z1,<sp/><ref refid="class_a_p___compass___b_m_m150_1adc0b2891436ca0b951a3f9ce308e9c54" kindref="member">_dig</ref>.z2,<sp/><ref refid="class_a_p___compass___b_m_m150_1adc0b2891436ca0b951a3f9ce308e9c54" kindref="member">_dig</ref>.z3,<sp/><ref refid="class_a_p___compass___b_m_m150_1adc0b2891436ca0b951a3f9ce308e9c54" kindref="member">_dig</ref>.z4,<sp/><ref refid="class_a_p___compass___b_m_m150_1adc0b2891436ca0b951a3f9ce308e9c54" kindref="member">_dig</ref>.xyz1,<sp/>dividend,<sp/>dividend2,<sp/>divisor);</highlight></codeline>
+<codeline lineno="281"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="282"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="283"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>ret;</highlight></codeline>
+<codeline lineno="284"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="285"><highlight class="normal"></highlight></codeline>
+<codeline lineno="286"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_a_p___compass___b_m_m150_1a96b1e2aac46938ae46e0f1b99a87b963" kindref="member">AP_Compass_BMM150::_update</ref>()</highlight></codeline>
+<codeline lineno="287"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="288"><highlight class="normal"><sp/><sp/><sp/><sp/>le16_t<sp/>data[4];</highlight></codeline>
+<codeline lineno="289"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>ret<sp/>=<sp/><ref refid="class_a_p___compass___b_m_m150_1a28552f35e5050e731783aaf4d2cac6bd" kindref="member">_dev</ref>-&gt;read_registers(<ref refid="_a_p___compass___b_m_m150_8cpp_1a9980a89c0935ab279db166d088838f03" kindref="member">DATA_X_LSB_REG</ref>,<sp/>(uint8_t<sp/>*)<sp/>&amp;data,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(data));</highlight></codeline>
+<codeline lineno="290"><highlight class="normal"></highlight></codeline>
+<codeline lineno="291"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>Checking<sp/>data<sp/>ready<sp/>status<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="292"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!ret<sp/>||<sp/>!(data[3]<sp/>&amp;<sp/>0x1))<sp/>{</highlight></codeline>
+<codeline lineno="293"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_a_p___compass___b_m_m150_1a28552f35e5050e731783aaf4d2cac6bd" kindref="member">_dev</ref>-&gt;check_next_register();</highlight></codeline>
+<codeline lineno="294"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint32_t<sp/>now<sp/>=<sp/>AP_HAL::millis();</highlight></codeline>
+<codeline lineno="295"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(now<sp/>-<sp/><ref refid="class_a_p___compass___b_m_m150_1a7914ad2239fdb12d4d0c3343bf80a493" kindref="member">_last_read_ms</ref><sp/>&gt;<sp/>250)<sp/>{</highlight></codeline>
+<codeline lineno="296"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>cope<sp/>with<sp/>power<sp/>cycle<sp/>to<sp/>sensor</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="297"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_a_p___compass___b_m_m150_1a7914ad2239fdb12d4d0c3343bf80a493" kindref="member">_last_read_ms</ref><sp/>=<sp/>now;</highlight></codeline>
+<codeline lineno="298"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_a_p___compass___b_m_m150_1a28552f35e5050e731783aaf4d2cac6bd" kindref="member">_dev</ref>-&gt;write_register(<ref refid="_a_p___compass___b_m_m150_8cpp_1a62678346a1f5c1782f338920b7fbde17" kindref="member">POWER_AND_OPERATIONS_REG</ref>,<sp/><ref refid="_a_p___compass___b_m_m150_8cpp_1a74625341a79e3484830c401d8947443c" kindref="member">SOFT_RESET</ref>);</highlight></codeline>
+<codeline lineno="299"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="class_a_p___compass___b_m_m150_1a28552f35e5050e731783aaf4d2cac6bd" kindref="member">_dev</ref>-&gt;write_register(<ref refid="_a_p___compass___b_m_m150_8cpp_1a62678346a1f5c1782f338920b7fbde17" kindref="member">POWER_AND_OPERATIONS_REG</ref>,<sp/><ref refid="_a_p___compass___b_m_m150_8cpp_1ae383241e3c027034cc2cec849b415e9b" kindref="member">POWER_CONTROL_VAL</ref>,<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="300"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="301"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="302"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="303"><highlight class="normal"></highlight></codeline>
+<codeline lineno="304"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint16_t<sp/>rhall<sp/>=<sp/>le16toh(data[3])<sp/>&gt;&gt;<sp/>2;</highlight></codeline>
+<codeline lineno="305"><highlight class="normal"></highlight></codeline>
+<codeline lineno="306"><highlight class="normal"><sp/><sp/><sp/><sp/>Vector3f<sp/>raw_field<sp/>=<sp/>Vector3f{</highlight></codeline>
+<codeline lineno="307"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(float)<sp/><ref refid="class_a_p___compass___b_m_m150_1af067bf1da3f4fae26b5e25680e67831c" kindref="member">_compensate_xy</ref>(((int16_t)le16toh(data[0]))<sp/>&gt;&gt;<sp/>3,</highlight></codeline>
+<codeline lineno="308"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>rhall,<sp/><ref refid="class_a_p___compass___b_m_m150_1adc0b2891436ca0b951a3f9ce308e9c54" kindref="member">_dig</ref>.x1,<sp/><ref refid="class_a_p___compass___b_m_m150_1adc0b2891436ca0b951a3f9ce308e9c54" kindref="member">_dig</ref>.x2),</highlight></codeline>
+<codeline lineno="309"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(float)<sp/><ref refid="class_a_p___compass___b_m_m150_1af067bf1da3f4fae26b5e25680e67831c" kindref="member">_compensate_xy</ref>(((int16_t)le16toh(data[1]))<sp/>&gt;&gt;<sp/>3,</highlight></codeline>
+<codeline lineno="310"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>rhall,<sp/><ref refid="class_a_p___compass___b_m_m150_1adc0b2891436ca0b951a3f9ce308e9c54" kindref="member">_dig</ref>.y1,<sp/><ref refid="class_a_p___compass___b_m_m150_1adc0b2891436ca0b951a3f9ce308e9c54" kindref="member">_dig</ref>.y2),</highlight></codeline>
+<codeline lineno="311"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(float)<sp/><ref refid="class_a_p___compass___b_m_m150_1a3be7cdeec50640eb46b8e4d2c6c05699" kindref="member">_compensate_z</ref>(((int16_t)le16toh(data[2]))<sp/>&gt;&gt;<sp/>1,<sp/>rhall)};</highlight></codeline>
+<codeline lineno="312"><highlight class="normal"></highlight></codeline>
+<codeline lineno="313"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>apply<sp/>sensitivity<sp/>scale<sp/>16<sp/>LSB/uT<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="314"><highlight class="normal"><sp/><sp/><sp/><sp/>raw_field<sp/>/=<sp/>16;</highlight></codeline>
+<codeline lineno="315"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>convert<sp/>uT<sp/>to<sp/>milligauss<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="316"><highlight class="normal"><sp/><sp/><sp/><sp/>raw_field<sp/>*=<sp/>10;</highlight></codeline>
+<codeline lineno="317"><highlight class="normal"></highlight></codeline>
+<codeline lineno="318"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_a_p___compass___b_m_m150_1a7914ad2239fdb12d4d0c3343bf80a493" kindref="member">_last_read_ms</ref><sp/>=<sp/>AP_HAL::millis();</highlight></codeline>
+<codeline lineno="319"><highlight class="normal"></highlight></codeline>
+<codeline lineno="320"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_a_p___compass___backend_1ae72bea5264f016c9318bd35c32aa0c89" kindref="member">accumulate_sample</ref>(raw_field);</highlight></codeline>
+<codeline lineno="321"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_a_p___compass___b_m_m150_1a28552f35e5050e731783aaf4d2cac6bd" kindref="member">_dev</ref>-&gt;check_next_register();</highlight></codeline>
+<codeline lineno="322"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="323"><highlight class="normal"></highlight></codeline>
+<codeline lineno="324"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="class_a_p___compass___b_m_m150_1a3818f1d50b0d1095a33b6991f3a46a99" kindref="member">AP_Compass_BMM150::read</ref>()</highlight></codeline>
+<codeline lineno="325"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="326"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="class_a_p___compass___backend_1adf956b4bea8ead2c72daf7a5151a9e38" kindref="member">drain_accumulated_samples</ref>();</highlight></codeline>
+<codeline lineno="327"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="328"><highlight class="normal"></highlight></codeline>
+<codeline lineno="329"><highlight class="normal"></highlight></codeline>
+<codeline lineno="330"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/><sp/></highlight><highlight class="comment">//<sp/>AP_COMPASS_BMM150_ENABLED</highlight><highlight class="normal"></highlight></codeline>
+    </programlisting>
+    <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass_BMM150.cpp"/>
+  </compounddef>
+</doxygen>

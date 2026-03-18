@@ -1,0 +1,171 @@
+\doxysection{GCS\+\_\+\+MAVLINK\+\_\+\+In\+Progress Class Reference}
+\hypertarget{class_g_c_s___m_a_v_l_i_n_k___in_progress}{}\label{class_g_c_s___m_a_v_l_i_n_k___in_progress}\index{GCS\_MAVLINK\_InProgress@{GCS\_MAVLINK\_InProgress}}
+
+
+{\ttfamily \#include $<$GCS.\+h$>$}
+
+\doxysubsubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+enum class \mbox{\hyperlink{class_g_c_s___m_a_v_l_i_n_k___in_progress_adfc6b7043e79a2d851e3b93a85e2f196}{Type}} \{ \mbox{\hyperlink{class_g_c_s___m_a_v_l_i_n_k___in_progress_adfc6b7043e79a2d851e3b93a85e2f196ab50339a10e1de285ac99d4c3990b8693}{NONE}}
+, \mbox{\hyperlink{class_g_c_s___m_a_v_l_i_n_k___in_progress_adfc6b7043e79a2d851e3b93a85e2f196aaf181b7383e600e285fb89ce6e515bc5}{AIRSPEED\+\_\+\+CAL}}
+, \mbox{\hyperlink{class_g_c_s___m_a_v_l_i_n_k___in_progress_adfc6b7043e79a2d851e3b93a85e2f196a307caccddab867579d9666cd867d3777}{SD\+\_\+\+FORMAT}}
+ \}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+bool \mbox{\hyperlink{class_g_c_s___m_a_v_l_i_n_k___in_progress_a86a207db2f7bf4578e213b24edac67c6}{conclude}} (MAV\+\_\+\+RESULT result)
+\item 
+bool \mbox{\hyperlink{class_g_c_s___m_a_v_l_i_n_k___in_progress_a6b2df353fef0adbb04dc94f646b25a5d}{send\+\_\+in\+\_\+progress}} ()
+\item 
+void \mbox{\hyperlink{class_g_c_s___m_a_v_l_i_n_k___in_progress_a507e65269938a0c2f55810e8c8d672d7}{abort}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static class \mbox{\hyperlink{class_g_c_s___m_a_v_l_i_n_k___in_progress}{GCS\+\_\+\+MAVLINK\+\_\+\+In\+Progress}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_g_c_s___m_a_v_l_i_n_k___in_progress_ae2e7845420b327c48c4fc5633bd8098a}{get\+\_\+task}} (MAV\+\_\+\+CMD cmd, \mbox{\hyperlink{class_g_c_s___m_a_v_l_i_n_k___in_progress_adfc6b7043e79a2d851e3b93a85e2f196}{Type}} t, uint8\+\_\+t sysid, uint8\+\_\+t compid, mavlink\+\_\+channel\+\_\+t \mbox{\hyperlink{class_g_c_s___m_a_v_l_i_n_k___in_progress_ae364253a1ec7423e748509716a56a68f}{chan}})
+\item 
+static void \mbox{\hyperlink{class_g_c_s___m_a_v_l_i_n_k___in_progress_aa7b04d15447524390ea6969e385883d2}{check\+\_\+tasks}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_g_c_s___m_a_v_l_i_n_k___in_progress_adfc6b7043e79a2d851e3b93a85e2f196}{Type}} \mbox{\hyperlink{class_g_c_s___m_a_v_l_i_n_k___in_progress_ad97e59e04892f323c97a91e8722fb4a4}{task}}
+\item 
+MAV\+\_\+\+CMD \mbox{\hyperlink{class_g_c_s___m_a_v_l_i_n_k___in_progress_a76c8f937c1ed448fe5f3e1bb7021d9a2}{mav\+\_\+cmd}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+bool \mbox{\hyperlink{class_g_c_s___m_a_v_l_i_n_k___in_progress_aec8c919f044ee2632f4ecc0fec0e4e2d}{send\+\_\+ack}} (MAV\+\_\+\+RESULT result)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+uint8\+\_\+t \mbox{\hyperlink{class_g_c_s___m_a_v_l_i_n_k___in_progress_ae9c58f90542db919081e9d093bf026da}{requesting\+\_\+sysid}}
+\item 
+uint8\+\_\+t \mbox{\hyperlink{class_g_c_s___m_a_v_l_i_n_k___in_progress_ad755be349a420b06acd616d6e12e3362}{requesting\+\_\+compid}}
+\item 
+mavlink\+\_\+channel\+\_\+t \mbox{\hyperlink{class_g_c_s___m_a_v_l_i_n_k___in_progress_ae364253a1ec7423e748509716a56a68f}{chan}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+static \mbox{\hyperlink{class_g_c_s___m_a_v_l_i_n_k___in_progress}{GCS\+\_\+\+MAVLINK\+\_\+\+In\+Progress}} \mbox{\hyperlink{class_g_c_s___m_a_v_l_i_n_k___in_progress_afc672fb8fd39b5cb355b2b03b84d35a4}{in\+\_\+progress\+\_\+tasks}} \mbox{[}1\mbox{]}
+\item 
+static uint32\+\_\+t \mbox{\hyperlink{class_g_c_s___m_a_v_l_i_n_k___in_progress_a11c95d76abc9a104fb01b6c4e0a2149f}{last\+\_\+check\+\_\+ms}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Member Enumeration Documentation}
+\Hypertarget{class_g_c_s___m_a_v_l_i_n_k___in_progress_adfc6b7043e79a2d851e3b93a85e2f196}\index{GCS\_MAVLINK\_InProgress@{GCS\_MAVLINK\_InProgress}!Type@{Type}}
+\index{Type@{Type}!GCS\_MAVLINK\_InProgress@{GCS\_MAVLINK\_InProgress}}
+\doxysubsubsection{\texorpdfstring{Type}{Type}}
+{\footnotesize\ttfamily \label{class_g_c_s___m_a_v_l_i_n_k___in_progress_adfc6b7043e79a2d851e3b93a85e2f196} 
+enum class \mbox{\hyperlink{class_g_c_s___m_a_v_l_i_n_k___in_progress_adfc6b7043e79a2d851e3b93a85e2f196}{GCS\+\_\+\+MAVLINK\+\_\+\+In\+Progress\+::\+Type}}\hspace{0.3cm}{\ttfamily [strong]}}
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{NONE@{NONE}!GCS\_MAVLINK\_InProgress@{GCS\_MAVLINK\_InProgress}}\index{GCS\_MAVLINK\_InProgress@{GCS\_MAVLINK\_InProgress}!NONE@{NONE}}}\Hypertarget{class_g_c_s___m_a_v_l_i_n_k___in_progress_adfc6b7043e79a2d851e3b93a85e2f196ab50339a10e1de285ac99d4c3990b8693}\label{class_g_c_s___m_a_v_l_i_n_k___in_progress_adfc6b7043e79a2d851e3b93a85e2f196ab50339a10e1de285ac99d4c3990b8693} 
+NONE&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{AIRSPEED\_CAL@{AIRSPEED\_CAL}!GCS\_MAVLINK\_InProgress@{GCS\_MAVLINK\_InProgress}}\index{GCS\_MAVLINK\_InProgress@{GCS\_MAVLINK\_InProgress}!AIRSPEED\_CAL@{AIRSPEED\_CAL}}}\Hypertarget{class_g_c_s___m_a_v_l_i_n_k___in_progress_adfc6b7043e79a2d851e3b93a85e2f196aaf181b7383e600e285fb89ce6e515bc5}\label{class_g_c_s___m_a_v_l_i_n_k___in_progress_adfc6b7043e79a2d851e3b93a85e2f196aaf181b7383e600e285fb89ce6e515bc5} 
+AIRSPEED\+\_\+\+CAL&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{SD\_FORMAT@{SD\_FORMAT}!GCS\_MAVLINK\_InProgress@{GCS\_MAVLINK\_InProgress}}\index{GCS\_MAVLINK\_InProgress@{GCS\_MAVLINK\_InProgress}!SD\_FORMAT@{SD\_FORMAT}}}\Hypertarget{class_g_c_s___m_a_v_l_i_n_k___in_progress_adfc6b7043e79a2d851e3b93a85e2f196a307caccddab867579d9666cd867d3777}\label{class_g_c_s___m_a_v_l_i_n_k___in_progress_adfc6b7043e79a2d851e3b93a85e2f196a307caccddab867579d9666cd867d3777} 
+SD\+\_\+\+FORMAT&\\
+\hline
+
+\end{DoxyEnumFields}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_g_c_s___m_a_v_l_i_n_k___in_progress_a507e65269938a0c2f55810e8c8d672d7}\index{GCS\_MAVLINK\_InProgress@{GCS\_MAVLINK\_InProgress}!abort@{abort}}
+\index{abort@{abort}!GCS\_MAVLINK\_InProgress@{GCS\_MAVLINK\_InProgress}}
+\doxysubsubsection{\texorpdfstring{abort()}{abort()}}
+{\footnotesize\ttfamily \label{class_g_c_s___m_a_v_l_i_n_k___in_progress_a507e65269938a0c2f55810e8c8d672d7} 
+void GCS\+\_\+\+MAVLINK\+\_\+\+In\+Progress\+::abort (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_g_c_s___m_a_v_l_i_n_k___in_progress_aa7b04d15447524390ea6969e385883d2}\index{GCS\_MAVLINK\_InProgress@{GCS\_MAVLINK\_InProgress}!check\_tasks@{check\_tasks}}
+\index{check\_tasks@{check\_tasks}!GCS\_MAVLINK\_InProgress@{GCS\_MAVLINK\_InProgress}}
+\doxysubsubsection{\texorpdfstring{check\_tasks()}{check\_tasks()}}
+{\footnotesize\ttfamily \label{class_g_c_s___m_a_v_l_i_n_k___in_progress_aa7b04d15447524390ea6969e385883d2} 
+void GCS\+\_\+\+MAVLINK\+\_\+\+In\+Progress\+::check\+\_\+tasks (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{class_g_c_s___m_a_v_l_i_n_k___in_progress_a86a207db2f7bf4578e213b24edac67c6}\index{GCS\_MAVLINK\_InProgress@{GCS\_MAVLINK\_InProgress}!conclude@{conclude}}
+\index{conclude@{conclude}!GCS\_MAVLINK\_InProgress@{GCS\_MAVLINK\_InProgress}}
+\doxysubsubsection{\texorpdfstring{conclude()}{conclude()}}
+{\footnotesize\ttfamily \label{class_g_c_s___m_a_v_l_i_n_k___in_progress_a86a207db2f7bf4578e213b24edac67c6} 
+bool GCS\+\_\+\+MAVLINK\+\_\+\+In\+Progress\+::conclude (\begin{DoxyParamCaption}\item[{MAV\+\_\+\+RESULT}]{result}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_g_c_s___m_a_v_l_i_n_k___in_progress_ae2e7845420b327c48c4fc5633bd8098a}\index{GCS\_MAVLINK\_InProgress@{GCS\_MAVLINK\_InProgress}!get\_task@{get\_task}}
+\index{get\_task@{get\_task}!GCS\_MAVLINK\_InProgress@{GCS\_MAVLINK\_InProgress}}
+\doxysubsubsection{\texorpdfstring{get\_task()}{get\_task()}}
+{\footnotesize\ttfamily \label{class_g_c_s___m_a_v_l_i_n_k___in_progress_ae2e7845420b327c48c4fc5633bd8098a} 
+\mbox{\hyperlink{class_g_c_s___m_a_v_l_i_n_k___in_progress}{GCS\+\_\+\+MAVLINK\+\_\+\+In\+Progress}} \texorpdfstring{$\ast$}{*} GCS\+\_\+\+MAVLINK\+\_\+\+In\+Progress\+::get\+\_\+task (\begin{DoxyParamCaption}\item[{MAV\+\_\+\+CMD}]{cmd}{, }\item[{\mbox{\hyperlink{class_g_c_s___m_a_v_l_i_n_k___in_progress_adfc6b7043e79a2d851e3b93a85e2f196}{GCS\+\_\+\+MAVLINK\+\_\+\+In\+Progress\+::\+Type}}}]{t}{, }\item[{uint8\+\_\+t}]{sysid}{, }\item[{uint8\+\_\+t}]{compid}{, }\item[{mavlink\+\_\+channel\+\_\+t}]{chan}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{class_g_c_s___m_a_v_l_i_n_k___in_progress_aec8c919f044ee2632f4ecc0fec0e4e2d}\index{GCS\_MAVLINK\_InProgress@{GCS\_MAVLINK\_InProgress}!send\_ack@{send\_ack}}
+\index{send\_ack@{send\_ack}!GCS\_MAVLINK\_InProgress@{GCS\_MAVLINK\_InProgress}}
+\doxysubsubsection{\texorpdfstring{send\_ack()}{send\_ack()}}
+{\footnotesize\ttfamily \label{class_g_c_s___m_a_v_l_i_n_k___in_progress_aec8c919f044ee2632f4ecc0fec0e4e2d} 
+bool GCS\+\_\+\+MAVLINK\+\_\+\+In\+Progress\+::send\+\_\+ack (\begin{DoxyParamCaption}\item[{MAV\+\_\+\+RESULT}]{result}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_g_c_s___m_a_v_l_i_n_k___in_progress_a6b2df353fef0adbb04dc94f646b25a5d}\index{GCS\_MAVLINK\_InProgress@{GCS\_MAVLINK\_InProgress}!send\_in\_progress@{send\_in\_progress}}
+\index{send\_in\_progress@{send\_in\_progress}!GCS\_MAVLINK\_InProgress@{GCS\_MAVLINK\_InProgress}}
+\doxysubsubsection{\texorpdfstring{send\_in\_progress()}{send\_in\_progress()}}
+{\footnotesize\ttfamily \label{class_g_c_s___m_a_v_l_i_n_k___in_progress_a6b2df353fef0adbb04dc94f646b25a5d} 
+bool GCS\+\_\+\+MAVLINK\+\_\+\+In\+Progress\+::send\+\_\+in\+\_\+progress (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{class_g_c_s___m_a_v_l_i_n_k___in_progress_ae364253a1ec7423e748509716a56a68f}\index{GCS\_MAVLINK\_InProgress@{GCS\_MAVLINK\_InProgress}!chan@{chan}}
+\index{chan@{chan}!GCS\_MAVLINK\_InProgress@{GCS\_MAVLINK\_InProgress}}
+\doxysubsubsection{\texorpdfstring{chan}{chan}}
+{\footnotesize\ttfamily \label{class_g_c_s___m_a_v_l_i_n_k___in_progress_ae364253a1ec7423e748509716a56a68f} 
+mavlink\+\_\+channel\+\_\+t GCS\+\_\+\+MAVLINK\+\_\+\+In\+Progress\+::chan\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_g_c_s___m_a_v_l_i_n_k___in_progress_afc672fb8fd39b5cb355b2b03b84d35a4}\index{GCS\_MAVLINK\_InProgress@{GCS\_MAVLINK\_InProgress}!in\_progress\_tasks@{in\_progress\_tasks}}
+\index{in\_progress\_tasks@{in\_progress\_tasks}!GCS\_MAVLINK\_InProgress@{GCS\_MAVLINK\_InProgress}}
+\doxysubsubsection{\texorpdfstring{in\_progress\_tasks}{in\_progress\_tasks}}
+{\footnotesize\ttfamily \label{class_g_c_s___m_a_v_l_i_n_k___in_progress_afc672fb8fd39b5cb355b2b03b84d35a4} 
+\mbox{\hyperlink{class_g_c_s___m_a_v_l_i_n_k___in_progress}{GCS\+\_\+\+MAVLINK\+\_\+\+In\+Progress}} GCS\+\_\+\+MAVLINK\+\_\+\+In\+Progress\+::in\+\_\+progress\+\_\+tasks\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{class_g_c_s___m_a_v_l_i_n_k___in_progress_a11c95d76abc9a104fb01b6c4e0a2149f}\index{GCS\_MAVLINK\_InProgress@{GCS\_MAVLINK\_InProgress}!last\_check\_ms@{last\_check\_ms}}
+\index{last\_check\_ms@{last\_check\_ms}!GCS\_MAVLINK\_InProgress@{GCS\_MAVLINK\_InProgress}}
+\doxysubsubsection{\texorpdfstring{last\_check\_ms}{last\_check\_ms}}
+{\footnotesize\ttfamily \label{class_g_c_s___m_a_v_l_i_n_k___in_progress_a11c95d76abc9a104fb01b6c4e0a2149f} 
+uint32\+\_\+t GCS\+\_\+\+MAVLINK\+\_\+\+In\+Progress\+::last\+\_\+check\+\_\+ms\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{class_g_c_s___m_a_v_l_i_n_k___in_progress_a76c8f937c1ed448fe5f3e1bb7021d9a2}\index{GCS\_MAVLINK\_InProgress@{GCS\_MAVLINK\_InProgress}!mav\_cmd@{mav\_cmd}}
+\index{mav\_cmd@{mav\_cmd}!GCS\_MAVLINK\_InProgress@{GCS\_MAVLINK\_InProgress}}
+\doxysubsubsection{\texorpdfstring{mav\_cmd}{mav\_cmd}}
+{\footnotesize\ttfamily \label{class_g_c_s___m_a_v_l_i_n_k___in_progress_a76c8f937c1ed448fe5f3e1bb7021d9a2} 
+MAV\+\_\+\+CMD GCS\+\_\+\+MAVLINK\+\_\+\+In\+Progress\+::mav\+\_\+cmd}
+
+\Hypertarget{class_g_c_s___m_a_v_l_i_n_k___in_progress_ad755be349a420b06acd616d6e12e3362}\index{GCS\_MAVLINK\_InProgress@{GCS\_MAVLINK\_InProgress}!requesting\_compid@{requesting\_compid}}
+\index{requesting\_compid@{requesting\_compid}!GCS\_MAVLINK\_InProgress@{GCS\_MAVLINK\_InProgress}}
+\doxysubsubsection{\texorpdfstring{requesting\_compid}{requesting\_compid}}
+{\footnotesize\ttfamily \label{class_g_c_s___m_a_v_l_i_n_k___in_progress_ad755be349a420b06acd616d6e12e3362} 
+uint8\+\_\+t GCS\+\_\+\+MAVLINK\+\_\+\+In\+Progress\+::requesting\+\_\+compid\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_g_c_s___m_a_v_l_i_n_k___in_progress_ae9c58f90542db919081e9d093bf026da}\index{GCS\_MAVLINK\_InProgress@{GCS\_MAVLINK\_InProgress}!requesting\_sysid@{requesting\_sysid}}
+\index{requesting\_sysid@{requesting\_sysid}!GCS\_MAVLINK\_InProgress@{GCS\_MAVLINK\_InProgress}}
+\doxysubsubsection{\texorpdfstring{requesting\_sysid}{requesting\_sysid}}
+{\footnotesize\ttfamily \label{class_g_c_s___m_a_v_l_i_n_k___in_progress_ae9c58f90542db919081e9d093bf026da} 
+uint8\+\_\+t GCS\+\_\+\+MAVLINK\+\_\+\+In\+Progress\+::requesting\+\_\+sysid\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_g_c_s___m_a_v_l_i_n_k___in_progress_ad97e59e04892f323c97a91e8722fb4a4}\index{GCS\_MAVLINK\_InProgress@{GCS\_MAVLINK\_InProgress}!task@{task}}
+\index{task@{task}!GCS\_MAVLINK\_InProgress@{GCS\_MAVLINK\_InProgress}}
+\doxysubsubsection{\texorpdfstring{task}{task}}
+{\footnotesize\ttfamily \label{class_g_c_s___m_a_v_l_i_n_k___in_progress_ad97e59e04892f323c97a91e8722fb4a4} 
+\mbox{\hyperlink{class_g_c_s___m_a_v_l_i_n_k___in_progress_adfc6b7043e79a2d851e3b93a85e2f196}{Type}} GCS\+\_\+\+MAVLINK\+\_\+\+In\+Progress\+::task}
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+/\+Users/ywm/\+Desktop/\+Flight/ardupilot/libraries/\+GCS\+\_\+\+MAVLink/\mbox{\hyperlink{_g_c_s_8h}{GCS.\+h}}\item 
+/\+Users/ywm/\+Desktop/\+Flight/ardupilot/libraries/\+GCS\+\_\+\+MAVLink/\mbox{\hyperlink{_g_c_s___common_8cpp}{GCS\+\_\+\+Common.\+cpp}}\end{DoxyCompactItemize}

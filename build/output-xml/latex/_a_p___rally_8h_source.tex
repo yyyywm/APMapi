@@ -1,0 +1,113 @@
+\doxysection{AP\+\_\+\+Rally.\+h}
+\hypertarget{_a_p___rally_8h_source}{}\label{_a_p___rally_8h_source}\index{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Rally/AP\_Rally.h@{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Rally/AP\_Rally.h}}
+\mbox{\hyperlink{_a_p___rally_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ *\ The\ AP\_Rally\ library:}}
+\DoxyCodeLine{00006\ \textcolor{comment}{\ *\ }}
+\DoxyCodeLine{00007\ \textcolor{comment}{\ *\ Initial\ implementation:\ Michael\ Day,\ September\ 2013}}
+\DoxyCodeLine{00008\ \textcolor{comment}{\ *\ Moved\ to\ AP\_Rally\ lib:\ \ Andrew\ Chapman\ April\ 2014}}
+\DoxyCodeLine{00009\ \textcolor{comment}{\ *\ }}
+\DoxyCodeLine{00010\ \textcolor{comment}{\ *\ -\/\ responsible\ for\ managing\ a\ list\ of\ rally\ points}}
+\DoxyCodeLine{00011\ \textcolor{comment}{\ *\ -\/\ reads\ and\ writes\ the\ rally\ points\ to\ storage}}
+\DoxyCodeLine{00012\ \textcolor{comment}{\ *\ -\/\ provides\ access\ to\ the\ rally\ points,\ including\ logic\ to\ find\ the\ nearest\ one}}
+\DoxyCodeLine{00013\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00014\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_a_p___rally__config_8h}{AP\_Rally\_config.h}}"{}}}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#if\ HAL\_RALLY\_ENABLED}}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#include\ <AP\_HAL/AP\_HAL\_Boards.h>}}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#include\ <AP\_Common/AP\_Common.h>}}
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#include\ <AP\_Common/Location.h>}}
+\DoxyCodeLine{00025\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{_a_p___param_8h}{AP\_Param/AP\_Param.h}}>}}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \textcolor{keyword}{struct\ }PACKED\ \mbox{\hyperlink{struct_rally_location}{RallyLocation}}\ \{}
+\DoxyCodeLine{00028\ \ \ \ \ int32\_t\ \mbox{\hyperlink{struct_rally_location_aaaabfdf90e21cefd9dbeb234c7a5e251}{lat}};\ \ \ \ \ \ \ \ \textcolor{comment}{//Latitude\ *\ 10\string^7}}
+\DoxyCodeLine{00029\ \ \ \ \ int32\_t\ \mbox{\hyperlink{struct_rally_location_a8227727c3c6fa6ef6739525c0a14bfb1}{lng}};\ \ \ \ \ \ \ \ \textcolor{comment}{//Longitude\ *\ 10\string^7}}
+\DoxyCodeLine{00030\ \ \ \ \ int16\_t\ \mbox{\hyperlink{struct_rally_location_adfdbf88bff5056e7c569909ba7ff67f5}{alt}};\ \ \ \ \ \ \ \ \textcolor{comment}{//transit\ altitude\ (and\ loiter\ altitude)\ in\ meters\ (absolute);}}
+\DoxyCodeLine{00031\ \ \ \ \ int16\_t\ \mbox{\hyperlink{struct_rally_location_a249310d85cc1d8a0c5782fe0f8409df4}{break\_alt}};\ \ \textcolor{comment}{//when\ autolanding,\ break\ out\ of\ loiter\ at\ this\ alt\ (meters)}}
+\DoxyCodeLine{00032\ \ \ \ \ uint16\_t\ \mbox{\hyperlink{struct_rally_location_a5b9883b26955927f4803d5ea4e13273f}{land\_dir}};\ \ \ \textcolor{comment}{//when\ the\ time\ comes\ to\ auto-\/land,\ try\ to\ land\ in\ this\ direction\ (centidegrees)}}
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keyword}{union\ }\{}
+\DoxyCodeLine{00034\ \ \ \ \ \ \ \ \ uint8\_t\ \mbox{\hyperlink{struct_rally_location_a7458b61dfbbd298c360c5452573ba648}{flags}};\ }
+\DoxyCodeLine{00035\ \ \ \ \ \ \ \ \ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00036\ \ \ \ \ \ \ \ \ \ \ \ \ uint8\_t\ \mbox{\hyperlink{struct_rally_location_a45ab7cfb809ffb25d73b96289488e0e4}{favorable\_winds}}\ :\ 1;\ \textcolor{comment}{//\ bit\ 0\ =\ seek\ favorable\ winds\ when\ choosing\ a\ landing\ poi}}
+\DoxyCodeLine{00037\ \ \ \ \ \ \ \ \ \ \ \ \ uint8\_t\ \mbox{\hyperlink{struct_rally_location_a9f18a56725fc54404b405c61b8afdd8d}{do\_auto\_land}}\ \ \ \ :\ 1;\ \textcolor{comment}{//\ bit\ 1\ =\ do\ auto\ land\ after\ arriving}}
+\DoxyCodeLine{00038\ \ \ \ \ \ \ \ \ \ \ \ \ uint8\_t\ \mbox{\hyperlink{struct_rally_location_aa10420406f82765e752ae7e749c8e68a}{alt\_frame\_valid}}\ :\ 1;\ \textcolor{comment}{//\ bit\ 2\ =\ true\ if\ following\ alt\ frame\ value\ should\ be\ used,\ else\ Location::AltFrame::ABOVE\_HOME}}
+\DoxyCodeLine{00039\ \ \ \ \ \ \ \ \ \ \ \ \ uint8\_t\ \mbox{\hyperlink{struct_rally_location_a64921f3d4c134f6c7b662559fc901e38}{alt\_frame}}\ \ \ \ \ \ \ :\ 2;\ \textcolor{comment}{//\ Altitude\ frame\ following\ Location::AltFrame\ enum}}
+\DoxyCodeLine{00040\ \ \ \ \ \ \ \ \ \ \ \ \ uint8\_t\ \mbox{\hyperlink{struct_rally_location_a26598bfe5d96ec03ff28931a04d1030a}{unused}}\ \ \ \ \ \ \ \ \ \ :\ 3;}
+\DoxyCodeLine{00041\ \ \ \ \ \ \ \ \ \};}
+\DoxyCodeLine{00042\ \ \ \ \ \};}
+\DoxyCodeLine{00043\ \};}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00047\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_a_p___rally_a2b1d9a21a9c805031bafda8957a78c89}{AP\_Rally}}\ \{}
+\DoxyCodeLine{00048\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00049\ \ \ \ \ \mbox{\hyperlink{class_a_p___rally_a2b1d9a21a9c805031bafda8957a78c89}{AP\_Rally}}();}
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00051\ \ \ \ \ \textcolor{comment}{/*\ Do\ not\ allow\ copies\ */}}
+\DoxyCodeLine{00052\ \ \ \ \ \mbox{\hyperlink{class_a_p___rally_adc74a65ea57f40c9069609c8d35ae950}{CLASS\_NO\_COPY}}(\mbox{\hyperlink{class_a_p___rally_a2b1d9a21a9c805031bafda8957a78c89}{AP\_Rally}});}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00054\ \ \ \ \ \textcolor{comment}{//\ data\ handling}}
+\DoxyCodeLine{00055\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___rally_a728713781ee97d3d18aa3e6a798e21e6}{get\_rally\_point\_with\_index}}(uint8\_t\ i,\ \mbox{\hyperlink{struct_rally_location}{RallyLocation}}\ \&ret)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00056\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___rally_ad6030cd2ffd0f3578f3529244b4eddfd}{get\_rally\_location\_with\_index}}(uint8\_t\ i,\ Location\ \&ret)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00057\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___rally_a7d931e38aad349dec7ef42965f8d6a60}{set\_rally\_point\_with\_index}}(uint8\_t\ i,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{struct_rally_location}{RallyLocation}}\ \&rallyLoc);}
+\DoxyCodeLine{00058\ \ \ \ \ uint8\_t\ \mbox{\hyperlink{class_a_p___rally_ae6419c289bb0f42d3db189f415d7d9d6}{get\_rally\_total}}()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00059\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ (uint8\_t)\mbox{\hyperlink{class_a_p___rally_a7df46c782c4d221590d48b720b9f6457}{\_rally\_point\_total\_count}};}
+\DoxyCodeLine{00060\ \ \ \ \ \}}
+\DoxyCodeLine{00061\ \ \ \ \ uint8\_t\ \mbox{\hyperlink{class_a_p___rally_aa75859b78d62d8bf981337ee7baadd3f}{get\_rally\_max}}(\textcolor{keywordtype}{void})\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00062\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ uint16\_t\ ret\ =\ \mbox{\hyperlink{class_a_p___rally_a1712d3afc63c3815dfc08543d07c24ad}{\_storage}}.size()\ /\ uint16\_t(\textcolor{keyword}{sizeof}(\mbox{\hyperlink{struct_rally_location}{RallyLocation}}));}
+\DoxyCodeLine{00063\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (ret\ >\ 255)\ \{}
+\DoxyCodeLine{00064\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ 255;}
+\DoxyCodeLine{00065\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00066\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ (uint8\_t)ret;}
+\DoxyCodeLine{00067\ \ \ \ \ \}}
+\DoxyCodeLine{00068\ \ \ \ \ \textcolor{comment}{//\ reduce\ point\ count:}}
+\DoxyCodeLine{00069\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___rally_af9320c7dfb7d74a430cc6b00962981ed}{truncate}}(uint8\_t\ num);}
+\DoxyCodeLine{00070\ \ \ \ \ \textcolor{comment}{//\ append\ a\ rally\ point\ to\ the\ list}}
+\DoxyCodeLine{00071\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___rally_a4659da1b7d085328ace76c58135d4795}{append}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{struct_rally_location}{RallyLocation}}\ \&loc)\ WARN\_IF\_UNUSED;}
+\DoxyCodeLine{00072\ }
+\DoxyCodeLine{00073\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_p___rally_ab777920b2f47be38d03aa667318b1cd0}{get\_rally\_limit\_km}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_p___rally_a4c33c19632fe49df12ed4cfdf55e35e9}{\_rally\_limit\_km}};\ \}}
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00075\ \ \ \ \ Location\ \mbox{\hyperlink{class_a_p___rally_ad0fa2bf50adadcd2c32aa2da3a08d2ef}{rally\_location\_to\_location}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{struct_rally_location}{RallyLocation}}\ \&ret)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00076\ }
+\DoxyCodeLine{00077\ \ \ \ \ \textcolor{comment}{//\ logic\ handling}}
+\DoxyCodeLine{00078\ \ \ \ \ Location\ \mbox{\hyperlink{class_a_p___rally_a36ab65141aa3561122592001a3c51389}{calc\_best\_rally\_or\_home\_location}}(\textcolor{keyword}{const}\ Location\ \&current\_loc,\ \textcolor{keywordtype}{float}\ rtl\_home\_alt\_amsl\_cm)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00079\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___rally_a599a1cba7da15f1be6178ea19ee47541}{find\_nearest\_rally\_point}}(\textcolor{keyword}{const}\ Location\ \&myloc,\ \mbox{\hyperlink{struct_rally_location}{RallyLocation}}\ \&ret)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00080\ }
+\DoxyCodeLine{00081\ \ \ \ \ \textcolor{comment}{//\ last\ time\ rally\ points\ changed}}
+\DoxyCodeLine{00082\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{class_a_p___rally_a0c2b4547b47a1c4b1888f6cb65f3ae42}{last\_change\_time\_ms}}(\textcolor{keywordtype}{void})\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_p___rally_a44f72c79ead390458f8dee9d0d4ca458}{\_last\_change\_time\_ms}};\ \}}
+\DoxyCodeLine{00083\ }
+\DoxyCodeLine{00084\ \ \ \ \ \textcolor{comment}{//\ parameter\ block}}
+\DoxyCodeLine{00085\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_a_p___param_1_1_group_info}{AP\_Param::GroupInfo}}\ \mbox{\hyperlink{class_a_p___rally_a906e63c18a936240cb1f85563e9ee9df}{var\_info}}[];}
+\DoxyCodeLine{00086\ }
+\DoxyCodeLine{00087\ \ \ \ \ \textcolor{comment}{//\ get\ singleton\ instance}}
+\DoxyCodeLine{00088\ \ \ \ \ \textcolor{keyword}{static}\ \mbox{\hyperlink{class_a_p___rally_a2b1d9a21a9c805031bafda8957a78c89}{AP\_Rally}}\ *\mbox{\hyperlink{class_a_p___rally_a7f455861d64f4610fa118323095f7fe1}{get\_singleton}}()\ \{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_p___rally_a0cb8f360c5561331a0300dc01142a065}{\_singleton}};\ \}}
+\DoxyCodeLine{00089\ }
+\DoxyCodeLine{00090\ }
+\DoxyCodeLine{00091\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00092\ \ \ \ \ \textcolor{keyword}{static}\ \mbox{\hyperlink{class_a_p___rally_a2b1d9a21a9c805031bafda8957a78c89}{AP\_Rally}}\ *\mbox{\hyperlink{class_a_p___rally_a0cb8f360c5561331a0300dc01142a065}{\_singleton}};}
+\DoxyCodeLine{00093\ }
+\DoxyCodeLine{00094\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___rally_a1663d1947b69eb467541366951385ef9}{is\_valid}}(\textcolor{keyword}{const}\ Location\ \&rally\_point)\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};\ \}}
+\DoxyCodeLine{00095\ }
+\DoxyCodeLine{00096\ \ \ \ \ \textcolor{keyword}{static}\ StorageAccess\ \mbox{\hyperlink{class_a_p___rally_a1712d3afc63c3815dfc08543d07c24ad}{\_storage}};}
+\DoxyCodeLine{00097\ }
+\DoxyCodeLine{00098\ \ \ \ \ \textcolor{comment}{//\ parameters}}
+\DoxyCodeLine{00099\ \ \ \ \ AP\_Int8\ \ \mbox{\hyperlink{class_a_p___rally_a7df46c782c4d221590d48b720b9f6457}{\_rally\_point\_total\_count}};}
+\DoxyCodeLine{00100\ \ \ \ \ AP\_Float\ \mbox{\hyperlink{class_a_p___rally_a4c33c19632fe49df12ed4cfdf55e35e9}{\_rally\_limit\_km}};}
+\DoxyCodeLine{00101\ \ \ \ \ AP\_Int8\ \ \mbox{\hyperlink{class_a_p___rally_a254081bd2be797fea7ce7308503d9d88}{\_rally\_incl\_home}};}
+\DoxyCodeLine{00102\ }
+\DoxyCodeLine{00103\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{class_a_p___rally_a44f72c79ead390458f8dee9d0d4ca458}{\_last\_change\_time\_ms}}\ =\ 0xFFFFFFFF;}
+\DoxyCodeLine{00104\ \};}
+\DoxyCodeLine{00105\ }
+\DoxyCodeLine{00106\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespace_a_p}{AP}}\ \{}
+\DoxyCodeLine{00107\ \ \ \ \ \mbox{\hyperlink{class_a_p___rally}{AP\_Rally}}\ *\mbox{\hyperlink{namespace_a_p_ae87744fcd7073579dee4ddbf9d32239e}{rally}}();}
+\DoxyCodeLine{00108\ \};}
+\DoxyCodeLine{00109\ }
+\DoxyCodeLine{00110\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ HAL\_RALLY\_ENABLED}}
+
+\end{DoxyCode}

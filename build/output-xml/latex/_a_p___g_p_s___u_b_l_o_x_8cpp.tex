@@ -1,0 +1,159 @@
+\doxysection{/\+Users/ywm/\+Desktop/\+Flight/ardupilot/libraries/\+AP\+\_\+\+GPS/\+AP\+\_\+\+GPS\+\_\+\+UBLOX.cpp File Reference}
+\hypertarget{_a_p___g_p_s___u_b_l_o_x_8cpp}{}\label{_a_p___g_p_s___u_b_l_o_x_8cpp}\index{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_GPS/AP\_GPS\_UBLOX.cpp@{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_GPS/AP\_GPS\_UBLOX.cpp}}
+{\ttfamily \#include "{}AP\+\_\+\+GPS\+\_\+\+UBLOX.\+h"{}}\newline
+{\ttfamily \#include "{}AP\+\_\+\+GPS.\+h"{}}\newline
+{\ttfamily \#include $<$AP\+\_\+\+HAL/\+Util.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Logger/\+AP\+\_\+\+Logger.\+h$>$}\newline
+{\ttfamily \#include $<$GCS\+\_\+\+MAVLink/\+GCS.\+h$>$}\newline
+{\ttfamily \#include "{}RTCM3\+\_\+\+Parser.\+h"{}}\newline
+{\ttfamily \#include $<$stdio.\+h$>$}\newline
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{_a_p___g_p_s___u_b_l_o_x_8cpp_a64b280f7bc8df6b0b39bdf2cddcbe7ff}{UBLOX\+\_\+\+SPEED\+\_\+\+CHANGE}}~0
+\item 
+\#define \mbox{\hyperlink{_a_p___g_p_s___u_b_l_o_x_8cpp_ad25d3ba6b3ba19b328df3d0307a81126}{UBLOX\+\_\+\+DEBUGGING}}~0
+\item 
+\#define \mbox{\hyperlink{_a_p___g_p_s___u_b_l_o_x_8cpp_a369cf103bb6d3cfb3a84ca02bf7fb00b}{UBLOX\+\_\+\+FAKE\+\_\+3\+DLOCK}}~0
+\item 
+\#define \mbox{\hyperlink{_a_p___g_p_s___u_b_l_o_x_8cpp_aa00f076baeacc0d48d4e882712c38187}{CONFIGURE\+\_\+\+PPS\+\_\+\+PIN}}~0
+\item 
+\#define \mbox{\hyperlink{_a_p___g_p_s___u_b_l_o_x_8cpp_a8374859662e3ceafafc37627d4d054d2}{RTK\+\_\+\+MB\+\_\+\+RTCM\+\_\+\+RATE}}~1
+\item 
+\#define \mbox{\hyperlink{_a_p___g_p_s___u_b_l_o_x_8cpp_aa4943c5f6e90a313c0be3db0e15276ca}{UBLOX\+\_\+\+MB\+\_\+\+DEBUGGING}}~0
+\item 
+\#define \mbox{\hyperlink{_a_p___g_p_s___u_b_l_o_x_8cpp_a765d73be03f29d9ccb8e9545a380fdf6}{UBLOX\+\_\+\+CFG\+\_\+\+DEBUGGING}}~0
+\item 
+\#define \mbox{\hyperlink{_a_p___g_p_s___u_b_l_o_x_8cpp_a6dafcf6349af7f07efc04fa5ea90b5b6}{UBLOX\+\_\+\+CFGV2\+\_\+\+DEBUGGING}}~0
+\item 
+\#define \mbox{\hyperlink{_a_p___g_p_s___u_b_l_o_x_8cpp_a323c80a92fab4037fe4440664139c522}{Debug}}(fmt,  args ...)
+\item 
+\#define \mbox{\hyperlink{_a_p___g_p_s___u_b_l_o_x_8cpp_a27136314273b79bebb52717a028dbef0}{MB\+\_\+\+Debug}}(fmt,  args ...)
+\item 
+\#define \mbox{\hyperlink{_a_p___g_p_s___u_b_l_o_x_8cpp_a5c1015edc1db25d08dad22ccb23c1a28}{CFG\+\_\+\+Debug}}(fmt,  args ...)
+\item 
+\#define \mbox{\hyperlink{_a_p___g_p_s___u_b_l_o_x_8cpp_a5ca362ce2a3f59dbeecfde0653e33573}{CFGv2\+\_\+\+Debug}}(fmt,  args ...)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+const AP\+\_\+\+HAL\+::\+HAL \& \mbox{\hyperlink{_a_p___g_p_s___u_b_l_o_x_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785}{hal}}
+\item 
+static const char \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{_a_p___g_p_s___u_b_l_o_x_8cpp_af205d52f6a00a87f7ecfd66b3ae24813}{reasons}} \mbox{[}$\,$\mbox{]}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{_a_p___g_p_s___u_b_l_o_x_8cpp_a5c1015edc1db25d08dad22ccb23c1a28}\index{AP\_GPS\_UBLOX.cpp@{AP\_GPS\_UBLOX.cpp}!CFG\_Debug@{CFG\_Debug}}
+\index{CFG\_Debug@{CFG\_Debug}!AP\_GPS\_UBLOX.cpp@{AP\_GPS\_UBLOX.cpp}}
+\doxysubsubsection{\texorpdfstring{CFG\_Debug}{CFG\_Debug}}
+{\footnotesize\ttfamily \label{_a_p___g_p_s___u_b_l_o_x_8cpp_a5c1015edc1db25d08dad22ccb23c1a28} 
+\#define CFG\+\_\+\+Debug(\begin{DoxyParamCaption}\item[{}]{fmt}{, }\item[{}]{args ...}{}\end{DoxyParamCaption})}
+
+\Hypertarget{_a_p___g_p_s___u_b_l_o_x_8cpp_a5ca362ce2a3f59dbeecfde0653e33573}\index{AP\_GPS\_UBLOX.cpp@{AP\_GPS\_UBLOX.cpp}!CFGv2\_Debug@{CFGv2\_Debug}}
+\index{CFGv2\_Debug@{CFGv2\_Debug}!AP\_GPS\_UBLOX.cpp@{AP\_GPS\_UBLOX.cpp}}
+\doxysubsubsection{\texorpdfstring{CFGv2\_Debug}{CFGv2\_Debug}}
+{\footnotesize\ttfamily \label{_a_p___g_p_s___u_b_l_o_x_8cpp_a5ca362ce2a3f59dbeecfde0653e33573} 
+\#define CFGv2\+\_\+\+Debug(\begin{DoxyParamCaption}\item[{}]{fmt}{, }\item[{}]{args ...}{}\end{DoxyParamCaption})}
+
+\Hypertarget{_a_p___g_p_s___u_b_l_o_x_8cpp_aa00f076baeacc0d48d4e882712c38187}\index{AP\_GPS\_UBLOX.cpp@{AP\_GPS\_UBLOX.cpp}!CONFIGURE\_PPS\_PIN@{CONFIGURE\_PPS\_PIN}}
+\index{CONFIGURE\_PPS\_PIN@{CONFIGURE\_PPS\_PIN}!AP\_GPS\_UBLOX.cpp@{AP\_GPS\_UBLOX.cpp}}
+\doxysubsubsection{\texorpdfstring{CONFIGURE\_PPS\_PIN}{CONFIGURE\_PPS\_PIN}}
+{\footnotesize\ttfamily \label{_a_p___g_p_s___u_b_l_o_x_8cpp_aa00f076baeacc0d48d4e882712c38187} 
+\#define CONFIGURE\+\_\+\+PPS\+\_\+\+PIN~0}
+
+\Hypertarget{_a_p___g_p_s___u_b_l_o_x_8cpp_a323c80a92fab4037fe4440664139c522}\index{AP\_GPS\_UBLOX.cpp@{AP\_GPS\_UBLOX.cpp}!Debug@{Debug}}
+\index{Debug@{Debug}!AP\_GPS\_UBLOX.cpp@{AP\_GPS\_UBLOX.cpp}}
+\doxysubsubsection{\texorpdfstring{Debug}{Debug}}
+{\footnotesize\ttfamily \label{_a_p___g_p_s___u_b_l_o_x_8cpp_a323c80a92fab4037fe4440664139c522} 
+\#define Debug(\begin{DoxyParamCaption}\item[{}]{fmt}{, }\item[{}]{args ...}{}\end{DoxyParamCaption})}
+
+\Hypertarget{_a_p___g_p_s___u_b_l_o_x_8cpp_a27136314273b79bebb52717a028dbef0}\index{AP\_GPS\_UBLOX.cpp@{AP\_GPS\_UBLOX.cpp}!MB\_Debug@{MB\_Debug}}
+\index{MB\_Debug@{MB\_Debug}!AP\_GPS\_UBLOX.cpp@{AP\_GPS\_UBLOX.cpp}}
+\doxysubsubsection{\texorpdfstring{MB\_Debug}{MB\_Debug}}
+{\footnotesize\ttfamily \label{_a_p___g_p_s___u_b_l_o_x_8cpp_a27136314273b79bebb52717a028dbef0} 
+\#define MB\+\_\+\+Debug(\begin{DoxyParamCaption}\item[{}]{fmt}{, }\item[{}]{args ...}{}\end{DoxyParamCaption})}
+
+\Hypertarget{_a_p___g_p_s___u_b_l_o_x_8cpp_a8374859662e3ceafafc37627d4d054d2}\index{AP\_GPS\_UBLOX.cpp@{AP\_GPS\_UBLOX.cpp}!RTK\_MB\_RTCM\_RATE@{RTK\_MB\_RTCM\_RATE}}
+\index{RTK\_MB\_RTCM\_RATE@{RTK\_MB\_RTCM\_RATE}!AP\_GPS\_UBLOX.cpp@{AP\_GPS\_UBLOX.cpp}}
+\doxysubsubsection{\texorpdfstring{RTK\_MB\_RTCM\_RATE}{RTK\_MB\_RTCM\_RATE}}
+{\footnotesize\ttfamily \label{_a_p___g_p_s___u_b_l_o_x_8cpp_a8374859662e3ceafafc37627d4d054d2} 
+\#define RTK\+\_\+\+MB\+\_\+\+RTCM\+\_\+\+RATE~1}
+
+\Hypertarget{_a_p___g_p_s___u_b_l_o_x_8cpp_a765d73be03f29d9ccb8e9545a380fdf6}\index{AP\_GPS\_UBLOX.cpp@{AP\_GPS\_UBLOX.cpp}!UBLOX\_CFG\_DEBUGGING@{UBLOX\_CFG\_DEBUGGING}}
+\index{UBLOX\_CFG\_DEBUGGING@{UBLOX\_CFG\_DEBUGGING}!AP\_GPS\_UBLOX.cpp@{AP\_GPS\_UBLOX.cpp}}
+\doxysubsubsection{\texorpdfstring{UBLOX\_CFG\_DEBUGGING}{UBLOX\_CFG\_DEBUGGING}}
+{\footnotesize\ttfamily \label{_a_p___g_p_s___u_b_l_o_x_8cpp_a765d73be03f29d9ccb8e9545a380fdf6} 
+\#define UBLOX\+\_\+\+CFG\+\_\+\+DEBUGGING~0}
+
+\Hypertarget{_a_p___g_p_s___u_b_l_o_x_8cpp_a6dafcf6349af7f07efc04fa5ea90b5b6}\index{AP\_GPS\_UBLOX.cpp@{AP\_GPS\_UBLOX.cpp}!UBLOX\_CFGV2\_DEBUGGING@{UBLOX\_CFGV2\_DEBUGGING}}
+\index{UBLOX\_CFGV2\_DEBUGGING@{UBLOX\_CFGV2\_DEBUGGING}!AP\_GPS\_UBLOX.cpp@{AP\_GPS\_UBLOX.cpp}}
+\doxysubsubsection{\texorpdfstring{UBLOX\_CFGV2\_DEBUGGING}{UBLOX\_CFGV2\_DEBUGGING}}
+{\footnotesize\ttfamily \label{_a_p___g_p_s___u_b_l_o_x_8cpp_a6dafcf6349af7f07efc04fa5ea90b5b6} 
+\#define UBLOX\+\_\+\+CFGV2\+\_\+\+DEBUGGING~0}
+
+\Hypertarget{_a_p___g_p_s___u_b_l_o_x_8cpp_ad25d3ba6b3ba19b328df3d0307a81126}\index{AP\_GPS\_UBLOX.cpp@{AP\_GPS\_UBLOX.cpp}!UBLOX\_DEBUGGING@{UBLOX\_DEBUGGING}}
+\index{UBLOX\_DEBUGGING@{UBLOX\_DEBUGGING}!AP\_GPS\_UBLOX.cpp@{AP\_GPS\_UBLOX.cpp}}
+\doxysubsubsection{\texorpdfstring{UBLOX\_DEBUGGING}{UBLOX\_DEBUGGING}}
+{\footnotesize\ttfamily \label{_a_p___g_p_s___u_b_l_o_x_8cpp_ad25d3ba6b3ba19b328df3d0307a81126} 
+\#define UBLOX\+\_\+\+DEBUGGING~0}
+
+\Hypertarget{_a_p___g_p_s___u_b_l_o_x_8cpp_a369cf103bb6d3cfb3a84ca02bf7fb00b}\index{AP\_GPS\_UBLOX.cpp@{AP\_GPS\_UBLOX.cpp}!UBLOX\_FAKE\_3DLOCK@{UBLOX\_FAKE\_3DLOCK}}
+\index{UBLOX\_FAKE\_3DLOCK@{UBLOX\_FAKE\_3DLOCK}!AP\_GPS\_UBLOX.cpp@{AP\_GPS\_UBLOX.cpp}}
+\doxysubsubsection{\texorpdfstring{UBLOX\_FAKE\_3DLOCK}{UBLOX\_FAKE\_3DLOCK}}
+{\footnotesize\ttfamily \label{_a_p___g_p_s___u_b_l_o_x_8cpp_a369cf103bb6d3cfb3a84ca02bf7fb00b} 
+\#define UBLOX\+\_\+\+FAKE\+\_\+3\+DLOCK~0}
+
+\Hypertarget{_a_p___g_p_s___u_b_l_o_x_8cpp_aa4943c5f6e90a313c0be3db0e15276ca}\index{AP\_GPS\_UBLOX.cpp@{AP\_GPS\_UBLOX.cpp}!UBLOX\_MB\_DEBUGGING@{UBLOX\_MB\_DEBUGGING}}
+\index{UBLOX\_MB\_DEBUGGING@{UBLOX\_MB\_DEBUGGING}!AP\_GPS\_UBLOX.cpp@{AP\_GPS\_UBLOX.cpp}}
+\doxysubsubsection{\texorpdfstring{UBLOX\_MB\_DEBUGGING}{UBLOX\_MB\_DEBUGGING}}
+{\footnotesize\ttfamily \label{_a_p___g_p_s___u_b_l_o_x_8cpp_aa4943c5f6e90a313c0be3db0e15276ca} 
+\#define UBLOX\+\_\+\+MB\+\_\+\+DEBUGGING~0}
+
+\Hypertarget{_a_p___g_p_s___u_b_l_o_x_8cpp_a64b280f7bc8df6b0b39bdf2cddcbe7ff}\index{AP\_GPS\_UBLOX.cpp@{AP\_GPS\_UBLOX.cpp}!UBLOX\_SPEED\_CHANGE@{UBLOX\_SPEED\_CHANGE}}
+\index{UBLOX\_SPEED\_CHANGE@{UBLOX\_SPEED\_CHANGE}!AP\_GPS\_UBLOX.cpp@{AP\_GPS\_UBLOX.cpp}}
+\doxysubsubsection{\texorpdfstring{UBLOX\_SPEED\_CHANGE}{UBLOX\_SPEED\_CHANGE}}
+{\footnotesize\ttfamily \label{_a_p___g_p_s___u_b_l_o_x_8cpp_a64b280f7bc8df6b0b39bdf2cddcbe7ff} 
+\#define UBLOX\+\_\+\+SPEED\+\_\+\+CHANGE~0}
+
+
+
+\doxysubsection{Variable Documentation}
+\Hypertarget{_a_p___g_p_s___u_b_l_o_x_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785}\index{AP\_GPS\_UBLOX.cpp@{AP\_GPS\_UBLOX.cpp}!hal@{hal}}
+\index{hal@{hal}!AP\_GPS\_UBLOX.cpp@{AP\_GPS\_UBLOX.cpp}}
+\doxysubsubsection{\texorpdfstring{hal}{hal}}
+{\footnotesize\ttfamily \label{_a_p___g_p_s___u_b_l_o_x_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785} 
+const AP\+\_\+\+HAL\+::\+HAL\& hal\hspace{0.3cm}{\ttfamily [extern]}}
+
+\Hypertarget{_a_p___g_p_s___u_b_l_o_x_8cpp_af205d52f6a00a87f7ecfd66b3ae24813}\index{AP\_GPS\_UBLOX.cpp@{AP\_GPS\_UBLOX.cpp}!reasons@{reasons}}
+\index{reasons@{reasons}!AP\_GPS\_UBLOX.cpp@{AP\_GPS\_UBLOX.cpp}}
+\doxysubsubsection{\texorpdfstring{reasons}{reasons}}
+{\footnotesize\ttfamily \label{_a_p___g_p_s___u_b_l_o_x_8cpp_af205d52f6a00a87f7ecfd66b3ae24813} 
+const char\texorpdfstring{$\ast$}{*} reasons\mbox{[}$\,$\mbox{]}\hspace{0.3cm}{\ttfamily [static]}}
+
+{\bfseries Initial value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{=\ \{\textcolor{stringliteral}{"{}navigation\ rate"{}},}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}posllh\ rate"{}},}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}status\ rate"{}},}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}solution\ rate"{}},}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}velned\ rate"{}},}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}dop\ rate"{}},}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}hw\ monitor\ rate"{}},}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}hw2\ monitor\ rate"{}},}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}raw\ rate"{}},}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}version"{}},}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}navigation\ settings"{}},}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}GNSS\ settings"{}},}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}SBAS\ settings"{}},}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}PVT\ rate"{}},}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}time\ pulse\ settings"{}},}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}TIMEGPS\ rate"{}},}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}Time\ mode\ settings"{}},}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}RTK\ MB"{}},}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}TIM\ TM2"{}},}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}F9"{}},}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}M10"{}},}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{stringliteral}{"{}L5\ Enable\ Disable"{}}\}}
+
+\end{DoxyCode}

@@ -1,0 +1,63 @@
+\doxysection{AC\+\_\+\+Weather\+Vane.\+h}
+\hypertarget{_a_c___weather_vane_8h_source}{}\label{_a_c___weather_vane_8h_source}\index{/Users/ywm/Desktop/Flight/ardupilot/libraries/AC\_AttitudeControl/AC\_WeatherVane.h@{/Users/ywm/Desktop/Flight/ardupilot/libraries/AC\_AttitudeControl/AC\_WeatherVane.h}}
+\mbox{\hyperlink{_a_c___weather_vane_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{_a_p___param_8h}{AP\_Param/AP\_Param.h}}>}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{comment}{//\ weather\ vane\ class}}
+\DoxyCodeLine{00004\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_a_c___weather_vane_a0733c64c8710b4426577a542498e8fb8}{AC\_WeatherVane}}\ \{}
+\DoxyCodeLine{00005\ \ \ \ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Constructor}}
+\DoxyCodeLine{00008\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___weather_vane_a0733c64c8710b4426577a542498e8fb8}{AC\_WeatherVane}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___weather_vane_a172dc58bfaee17507b157b90c2eff051}{CLASS\_NO\_COPY}}(\mbox{\hyperlink{class_a_c___weather_vane_a0733c64c8710b4426577a542498e8fb8}{AC\_WeatherVane}});}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Calculate\ and\ return\ the\ yaw\ output\ to\ weathervane\ the\ vehicle}}
+\DoxyCodeLine{00013\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_c___weather_vane_a43fc3713b8ef7306f48b0267bdaf5e41}{get\_yaw\_out}}(\textcolor{keywordtype}{float}\ \&yaw\_output,\ \textcolor{keyword}{const}\ int16\_t\ pilot\_yaw,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{float}\ hgt,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{float}\ roll\_cdeg,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{float}\ pitch\_cdeg,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{bool}\ is\_takeoff,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{bool}\ is\_landing);}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Function\ to\ reset\ all\ flags\ and\ set\ values.\ Invoked\ whenever\ the\ weather\ vaning\ process\ is\ interrupted}}
+\DoxyCodeLine{00016\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___weather_vane_a82984880306eb954b484cc64378b8679}{reset}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ allow/disallow\ weather\ vaning\ from\ other\ means\ than\ by\ the\ parameter}}
+\DoxyCodeLine{00019\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___weather_vane_a65576e8185dfa55ad6d3ff3de8f9b50e}{allow\_weathervaning}}(\textcolor{keywordtype}{bool}\ allow)\ \{\ \mbox{\hyperlink{class_a_c___weather_vane_acea3f9ce423f81d174449d399a575032}{allowed}}\ =\ allow;\ \}}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00021\ \ \ \ \ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_a_p___param_1_1_group_info}{AP\_Param::GroupInfo}}\ \mbox{\hyperlink{class_a_c___weather_vane_ac1cbb12c1abf974b3cb35e3c2f5ee374}{var\_info}}[];}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Different\ options\ for\ the\ direction\ that\ vehicle\ will\ turn\ into\ wind}}
+\DoxyCodeLine{00026\ \ \ \ \ \ \ \ \ \textcolor{keyword}{enum\ class}\ \mbox{\hyperlink{class_a_c___weather_vane_a19292b2bdc3c5daefc230ba53139b656}{Direction}}\ \{}
+\DoxyCodeLine{00027\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___weather_vane_a19292b2bdc3c5daefc230ba53139b656a66cd6d3e3faaa36dacf20fd096bdbcfe}{TAKEOFF\_OR\_LAND\_ONLY}}\ =\ -\/1,}
+\DoxyCodeLine{00028\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___weather_vane_a19292b2bdc3c5daefc230ba53139b656a88559a0cfd8250c9d65970cc145c92d4}{OFF}}\ =\ 0,}
+\DoxyCodeLine{00029\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___weather_vane_a19292b2bdc3c5daefc230ba53139b656a58721ebffc26482c130e11b969b511ab}{NOSE\_IN}}\ =\ 1,\ \textcolor{comment}{//\ Only\ nose\ into\ wind}}
+\DoxyCodeLine{00030\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___weather_vane_a19292b2bdc3c5daefc230ba53139b656ad846b073854010d71dd7e4d1240a9af2}{NOSE\_OR\_TAIL\_IN}}\ =\ 2,\ \textcolor{comment}{//\ Nose\ in\ or\ tail\ into\ wind,\ which\ ever\ is\ closest}}
+\DoxyCodeLine{00031\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___weather_vane_a19292b2bdc3c5daefc230ba53139b656a6a842f253a6e4f3079e217a0fdbd4120}{SIDE\_IN}}\ =\ 3,\ \textcolor{comment}{//\ Side\ into\ wind\ for\ copter\ tailsitters}}
+\DoxyCodeLine{00032\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___weather_vane_a19292b2bdc3c5daefc230ba53139b656aac536479abaaea7d9c2ed20a2d06bb28}{TAIL\_IN}}\ =\ 4,\ \textcolor{comment}{//\ backwards,\ for\ tailsitters,\ makes\ it\ easier\ to\ descend}}
+\DoxyCodeLine{00033\ \ \ \ \ \ \ \ \ \};}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ \ \ \ \ \ \ \ \ \textcolor{keyword}{enum\ class}\ \mbox{\hyperlink{class_a_c___weather_vane_ae7c4b58240aa1870dc2efb2f13dd6a93}{Options}}\ \{}
+\DoxyCodeLine{00036\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___weather_vane_ae7c4b58240aa1870dc2efb2f13dd6a93affcd0d573d9677b54ca8e49141a23abd}{PITCH\_ENABLE}}\ =\ (1<<0),}
+\DoxyCodeLine{00037\ \ \ \ \ \ \ \ \ \};}
+\DoxyCodeLine{00038\ \ \ \ \ }
+\DoxyCodeLine{00039\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Parameters}}
+\DoxyCodeLine{00040\ \ \ \ \ \ \ \ \ AP\_Int8\ \mbox{\hyperlink{class_a_c___weather_vane_a45922fa2a2b4736f66c180655b4f70c5}{\_direction}};}
+\DoxyCodeLine{00041\ \ \ \ \ \ \ \ \ AP\_Float\ \mbox{\hyperlink{class_a_c___weather_vane_a4a94a169a7a257b12c5520e37fc7a76d}{\_gain}};}
+\DoxyCodeLine{00042\ \ \ \ \ \ \ \ \ AP\_Float\ \mbox{\hyperlink{class_a_c___weather_vane_a3c398f67f77d52c91008c36dca75221e}{\_min\_dz\_ang\_deg}};}
+\DoxyCodeLine{00043\ \ \ \ \ \ \ \ \ AP\_Float\ \mbox{\hyperlink{class_a_c___weather_vane_a99a153ec62a7c6c256e3319a2797fa94}{\_min\_height}};}
+\DoxyCodeLine{00044\ \ \ \ \ \ \ \ \ AP\_Float\ \mbox{\hyperlink{class_a_c___weather_vane_a6c002758c847b485d7f58b94e9074733}{\_max\_vel\_xy}};}
+\DoxyCodeLine{00045\ \ \ \ \ \ \ \ \ AP\_Float\ \mbox{\hyperlink{class_a_c___weather_vane_a898aca9089b4923700842b26d03e6d1c}{\_max\_vel\_z}};}
+\DoxyCodeLine{00046\ \ \ \ \ \ \ \ \ AP\_Int8\ \mbox{\hyperlink{class_a_c___weather_vane_ab045e6f81ff63aa899c2ba997b0508d9}{\_landing\_direction}};}
+\DoxyCodeLine{00047\ \ \ \ \ \ \ \ \ AP\_Int8\ \mbox{\hyperlink{class_a_c___weather_vane_a15734d9f84b6e6f0703ef9974bdda079}{\_takeoff\_direction}};}
+\DoxyCodeLine{00048\ \ \ \ \ \ \ \ \ AP\_Int16\ \mbox{\hyperlink{class_a_c___weather_vane_ae88418ac5c73cdebf68db87c820dfef9}{\_options}};}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00050\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___weather_vane_a8c1a95329cea3cc65ff38fb999b6d991}{last\_output}};}
+\DoxyCodeLine{00051\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___weather_vane_a19292b2bdc3c5daefc230ba53139b656}{Direction}}\ \mbox{\hyperlink{class_a_c___weather_vane_aef1dbb493be5da196a03a5cc70d94b54}{active\_msg\_dir}};}
+\DoxyCodeLine{00052\ \ \ \ \ \ \ \ \ uint32\_t\ \mbox{\hyperlink{class_a_c___weather_vane_a5356b50044a27fcf3c1638776760561f}{first\_activate\_ms}};}
+\DoxyCodeLine{00053\ \ \ \ \ \ \ \ \ uint32\_t\ \mbox{\hyperlink{class_a_c___weather_vane_acc320053fa921ce153d55f3f7e717f2a}{last\_check\_ms}};}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00055\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Init\ to\ true\ here\ to\ avoid\ a\ race\ between\ init\ of\ RC\_channel\ and\ weathervane}}
+\DoxyCodeLine{00056\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_c___weather_vane_acea3f9ce423f81d174449d399a575032}{allowed}}\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00057\ \};}
+
+\end{DoxyCode}

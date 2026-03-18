@@ -1,0 +1,136 @@
+\doxysection{/\+Users/ywm/\+Desktop/\+Flight/ardupilot/libraries/\+AP\+\_\+\+Motors/\+AP\+\_\+\+Motors\+Heli.h File Reference}
+\hypertarget{_a_p___motors_heli_8h}{}\label{_a_p___motors_heli_8h}\index{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Motors/AP\_MotorsHeli.h@{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Motors/AP\_MotorsHeli.h}}
+
+
+Motor control class for Traditional Heli.  
+
+
+{\ttfamily \#include $<$inttypes.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Common/\+AP\+\_\+\+Common.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Math/\+AP\+\_\+\+Math.\+h$>$}\newline
+{\ttfamily \#include $<$RC\+\_\+\+Channel/\+RC\+\_\+\+Channel.\+h$>$}\newline
+{\ttfamily \#include $<$SRV\+\_\+\+Channel/\+SRV\+\_\+\+Channel.\+h$>$}\newline
+{\ttfamily \#include "{}AP\+\_\+\+Motors\+\_\+\+Class.\+h"{}}\newline
+{\ttfamily \#include "{}AP\+\_\+\+Motors\+Heli\+\_\+\+RSC.\+h"{}}\newline
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{class_a_p___motors_heli}{AP\+\_\+\+Motors\+Heli}}
+\item 
+struct \mbox{\hyperlink{struct_a_p___motors_heli_1_1heliflags__type}{AP\+\_\+\+Motors\+Heli\+::heliflags\+\_\+type}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{_a_p___motors_heli_8h_a9fd0b94c3736ebfaba3bfa32be32a7ff}{AP\+\_\+\+MOTORS\+\_\+\+HELI\+\_\+\+SPEED\+\_\+\+DEFAULT}}~125
+\item 
+\#define \mbox{\hyperlink{_a_p___motors_heli_8h_ad32e9c97d19b74060e718c7b46412d25}{AP\+\_\+\+MOTORS\+\_\+\+HELI\+\_\+\+SWASH\+\_\+\+CYCLIC\+\_\+\+MAX}}~2500
+\item 
+\#define \mbox{\hyperlink{_a_p___motors_heli_8h_aaa0a7ad796ec7b2416f3afa84534bea7}{AP\+\_\+\+MOTORS\+\_\+\+HELI\+\_\+\+COLLECTIVE\+\_\+\+MIN}}~1250
+\item 
+\#define \mbox{\hyperlink{_a_p___motors_heli_8h_a2d874d74f7f67ba067290f76a7455059}{AP\+\_\+\+MOTORS\+\_\+\+HELI\+\_\+\+COLLECTIVE\+\_\+\+MAX}}~1750
+\item 
+\#define \mbox{\hyperlink{_a_p___motors_heli_8h_a58f8d4c8ef7f1d51aebb71e2a66a1a08}{AP\+\_\+\+MOTORS\+\_\+\+HELI\+\_\+\+COLLECTIVE\+\_\+\+HOVER\+\_\+\+DEFAULT}}~0.\+5f
+\item 
+\#define \mbox{\hyperlink{_a_p___motors_heli_8h_ae1f3559ce918ea16588fc1ce837ad854}{AP\+\_\+\+MOTORS\+\_\+\+HELI\+\_\+\+COLLECTIVE\+\_\+\+HOVER\+\_\+\+TC}}~10.\+0f
+\item 
+\#define \mbox{\hyperlink{_a_p___motors_heli_8h_a166243dc0b80e8dbfc813def2589bd01}{AP\+\_\+\+MOTORS\+\_\+\+HELI\+\_\+\+COLLECTIVE\+\_\+\+HOVER\+\_\+\+MIN}}~0.\+3f
+\item 
+\#define \mbox{\hyperlink{_a_p___motors_heli_8h_a5ae814b477805872f5a757c881ef3da0}{AP\+\_\+\+MOTORS\+\_\+\+HELI\+\_\+\+COLLECTIVE\+\_\+\+HOVER\+\_\+\+MAX}}~0.\+8f
+\item 
+\#define \mbox{\hyperlink{_a_p___motors_heli_8h_af01c226c868fc746fb3a53453e99c32c}{AP\+\_\+\+MOTORS\+\_\+\+HELI\+\_\+\+COLLECTIVE\+\_\+\+MIN\+\_\+\+DEG}}~-\/90.\+0f
+\item 
+\#define \mbox{\hyperlink{_a_p___motors_heli_8h_a682b94b65ee841e6bc5f0e6602010921}{AP\+\_\+\+MOTORS\+\_\+\+HELI\+\_\+\+COLLECTIVE\+\_\+\+MAX\+\_\+\+DEG}}~90.\+0f
+\item 
+\#define \mbox{\hyperlink{_a_p___motors_heli_8h_a16c294b5a6a507cbb730b5174d77c98e}{AP\+\_\+\+MOTORS\+\_\+\+HELI\+\_\+\+COLLECTIVE\+\_\+\+LAND\+\_\+\+MIN}}~-\/2.\+0f
+\item 
+\#define \mbox{\hyperlink{_a_p___motors_heli_8h_a1c770f440a786266b1c706e0936ee70e}{AP\+\_\+\+MOTORS\+\_\+\+HELI\+\_\+\+NOFLYBAR}}~0
+\item 
+\#define \mbox{\hyperlink{_a_p___motors_heli_8h_a888aae595e793851659991d6075533d9}{AP\+\_\+\+MOTORS\+\_\+\+HELI\+\_\+\+RSC}}~CH\+\_\+8
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Motor control class for Traditional Heli. 
+
+
+
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{_a_p___motors_heli_8h_a58f8d4c8ef7f1d51aebb71e2a66a1a08}\index{AP\_MotorsHeli.h@{AP\_MotorsHeli.h}!AP\_MOTORS\_HELI\_COLLECTIVE\_HOVER\_DEFAULT@{AP\_MOTORS\_HELI\_COLLECTIVE\_HOVER\_DEFAULT}}
+\index{AP\_MOTORS\_HELI\_COLLECTIVE\_HOVER\_DEFAULT@{AP\_MOTORS\_HELI\_COLLECTIVE\_HOVER\_DEFAULT}!AP\_MotorsHeli.h@{AP\_MotorsHeli.h}}
+\doxysubsubsection{\texorpdfstring{AP\_MOTORS\_HELI\_COLLECTIVE\_HOVER\_DEFAULT}{AP\_MOTORS\_HELI\_COLLECTIVE\_HOVER\_DEFAULT}}
+{\footnotesize\ttfamily \label{_a_p___motors_heli_8h_a58f8d4c8ef7f1d51aebb71e2a66a1a08} 
+\#define AP\+\_\+\+MOTORS\+\_\+\+HELI\+\_\+\+COLLECTIVE\+\_\+\+HOVER\+\_\+\+DEFAULT~0.\+5f}
+
+\Hypertarget{_a_p___motors_heli_8h_a5ae814b477805872f5a757c881ef3da0}\index{AP\_MotorsHeli.h@{AP\_MotorsHeli.h}!AP\_MOTORS\_HELI\_COLLECTIVE\_HOVER\_MAX@{AP\_MOTORS\_HELI\_COLLECTIVE\_HOVER\_MAX}}
+\index{AP\_MOTORS\_HELI\_COLLECTIVE\_HOVER\_MAX@{AP\_MOTORS\_HELI\_COLLECTIVE\_HOVER\_MAX}!AP\_MotorsHeli.h@{AP\_MotorsHeli.h}}
+\doxysubsubsection{\texorpdfstring{AP\_MOTORS\_HELI\_COLLECTIVE\_HOVER\_MAX}{AP\_MOTORS\_HELI\_COLLECTIVE\_HOVER\_MAX}}
+{\footnotesize\ttfamily \label{_a_p___motors_heli_8h_a5ae814b477805872f5a757c881ef3da0} 
+\#define AP\+\_\+\+MOTORS\+\_\+\+HELI\+\_\+\+COLLECTIVE\+\_\+\+HOVER\+\_\+\+MAX~0.\+8f}
+
+\Hypertarget{_a_p___motors_heli_8h_a166243dc0b80e8dbfc813def2589bd01}\index{AP\_MotorsHeli.h@{AP\_MotorsHeli.h}!AP\_MOTORS\_HELI\_COLLECTIVE\_HOVER\_MIN@{AP\_MOTORS\_HELI\_COLLECTIVE\_HOVER\_MIN}}
+\index{AP\_MOTORS\_HELI\_COLLECTIVE\_HOVER\_MIN@{AP\_MOTORS\_HELI\_COLLECTIVE\_HOVER\_MIN}!AP\_MotorsHeli.h@{AP\_MotorsHeli.h}}
+\doxysubsubsection{\texorpdfstring{AP\_MOTORS\_HELI\_COLLECTIVE\_HOVER\_MIN}{AP\_MOTORS\_HELI\_COLLECTIVE\_HOVER\_MIN}}
+{\footnotesize\ttfamily \label{_a_p___motors_heli_8h_a166243dc0b80e8dbfc813def2589bd01} 
+\#define AP\+\_\+\+MOTORS\+\_\+\+HELI\+\_\+\+COLLECTIVE\+\_\+\+HOVER\+\_\+\+MIN~0.\+3f}
+
+\Hypertarget{_a_p___motors_heli_8h_ae1f3559ce918ea16588fc1ce837ad854}\index{AP\_MotorsHeli.h@{AP\_MotorsHeli.h}!AP\_MOTORS\_HELI\_COLLECTIVE\_HOVER\_TC@{AP\_MOTORS\_HELI\_COLLECTIVE\_HOVER\_TC}}
+\index{AP\_MOTORS\_HELI\_COLLECTIVE\_HOVER\_TC@{AP\_MOTORS\_HELI\_COLLECTIVE\_HOVER\_TC}!AP\_MotorsHeli.h@{AP\_MotorsHeli.h}}
+\doxysubsubsection{\texorpdfstring{AP\_MOTORS\_HELI\_COLLECTIVE\_HOVER\_TC}{AP\_MOTORS\_HELI\_COLLECTIVE\_HOVER\_TC}}
+{\footnotesize\ttfamily \label{_a_p___motors_heli_8h_ae1f3559ce918ea16588fc1ce837ad854} 
+\#define AP\+\_\+\+MOTORS\+\_\+\+HELI\+\_\+\+COLLECTIVE\+\_\+\+HOVER\+\_\+\+TC~10.\+0f}
+
+\Hypertarget{_a_p___motors_heli_8h_a16c294b5a6a507cbb730b5174d77c98e}\index{AP\_MotorsHeli.h@{AP\_MotorsHeli.h}!AP\_MOTORS\_HELI\_COLLECTIVE\_LAND\_MIN@{AP\_MOTORS\_HELI\_COLLECTIVE\_LAND\_MIN}}
+\index{AP\_MOTORS\_HELI\_COLLECTIVE\_LAND\_MIN@{AP\_MOTORS\_HELI\_COLLECTIVE\_LAND\_MIN}!AP\_MotorsHeli.h@{AP\_MotorsHeli.h}}
+\doxysubsubsection{\texorpdfstring{AP\_MOTORS\_HELI\_COLLECTIVE\_LAND\_MIN}{AP\_MOTORS\_HELI\_COLLECTIVE\_LAND\_MIN}}
+{\footnotesize\ttfamily \label{_a_p___motors_heli_8h_a16c294b5a6a507cbb730b5174d77c98e} 
+\#define AP\+\_\+\+MOTORS\+\_\+\+HELI\+\_\+\+COLLECTIVE\+\_\+\+LAND\+\_\+\+MIN~-\/2.\+0f}
+
+\Hypertarget{_a_p___motors_heli_8h_a2d874d74f7f67ba067290f76a7455059}\index{AP\_MotorsHeli.h@{AP\_MotorsHeli.h}!AP\_MOTORS\_HELI\_COLLECTIVE\_MAX@{AP\_MOTORS\_HELI\_COLLECTIVE\_MAX}}
+\index{AP\_MOTORS\_HELI\_COLLECTIVE\_MAX@{AP\_MOTORS\_HELI\_COLLECTIVE\_MAX}!AP\_MotorsHeli.h@{AP\_MotorsHeli.h}}
+\doxysubsubsection{\texorpdfstring{AP\_MOTORS\_HELI\_COLLECTIVE\_MAX}{AP\_MOTORS\_HELI\_COLLECTIVE\_MAX}}
+{\footnotesize\ttfamily \label{_a_p___motors_heli_8h_a2d874d74f7f67ba067290f76a7455059} 
+\#define AP\+\_\+\+MOTORS\+\_\+\+HELI\+\_\+\+COLLECTIVE\+\_\+\+MAX~1750}
+
+\Hypertarget{_a_p___motors_heli_8h_a682b94b65ee841e6bc5f0e6602010921}\index{AP\_MotorsHeli.h@{AP\_MotorsHeli.h}!AP\_MOTORS\_HELI\_COLLECTIVE\_MAX\_DEG@{AP\_MOTORS\_HELI\_COLLECTIVE\_MAX\_DEG}}
+\index{AP\_MOTORS\_HELI\_COLLECTIVE\_MAX\_DEG@{AP\_MOTORS\_HELI\_COLLECTIVE\_MAX\_DEG}!AP\_MotorsHeli.h@{AP\_MotorsHeli.h}}
+\doxysubsubsection{\texorpdfstring{AP\_MOTORS\_HELI\_COLLECTIVE\_MAX\_DEG}{AP\_MOTORS\_HELI\_COLLECTIVE\_MAX\_DEG}}
+{\footnotesize\ttfamily \label{_a_p___motors_heli_8h_a682b94b65ee841e6bc5f0e6602010921} 
+\#define AP\+\_\+\+MOTORS\+\_\+\+HELI\+\_\+\+COLLECTIVE\+\_\+\+MAX\+\_\+\+DEG~90.\+0f}
+
+\Hypertarget{_a_p___motors_heli_8h_aaa0a7ad796ec7b2416f3afa84534bea7}\index{AP\_MotorsHeli.h@{AP\_MotorsHeli.h}!AP\_MOTORS\_HELI\_COLLECTIVE\_MIN@{AP\_MOTORS\_HELI\_COLLECTIVE\_MIN}}
+\index{AP\_MOTORS\_HELI\_COLLECTIVE\_MIN@{AP\_MOTORS\_HELI\_COLLECTIVE\_MIN}!AP\_MotorsHeli.h@{AP\_MotorsHeli.h}}
+\doxysubsubsection{\texorpdfstring{AP\_MOTORS\_HELI\_COLLECTIVE\_MIN}{AP\_MOTORS\_HELI\_COLLECTIVE\_MIN}}
+{\footnotesize\ttfamily \label{_a_p___motors_heli_8h_aaa0a7ad796ec7b2416f3afa84534bea7} 
+\#define AP\+\_\+\+MOTORS\+\_\+\+HELI\+\_\+\+COLLECTIVE\+\_\+\+MIN~1250}
+
+\Hypertarget{_a_p___motors_heli_8h_af01c226c868fc746fb3a53453e99c32c}\index{AP\_MotorsHeli.h@{AP\_MotorsHeli.h}!AP\_MOTORS\_HELI\_COLLECTIVE\_MIN\_DEG@{AP\_MOTORS\_HELI\_COLLECTIVE\_MIN\_DEG}}
+\index{AP\_MOTORS\_HELI\_COLLECTIVE\_MIN\_DEG@{AP\_MOTORS\_HELI\_COLLECTIVE\_MIN\_DEG}!AP\_MotorsHeli.h@{AP\_MotorsHeli.h}}
+\doxysubsubsection{\texorpdfstring{AP\_MOTORS\_HELI\_COLLECTIVE\_MIN\_DEG}{AP\_MOTORS\_HELI\_COLLECTIVE\_MIN\_DEG}}
+{\footnotesize\ttfamily \label{_a_p___motors_heli_8h_af01c226c868fc746fb3a53453e99c32c} 
+\#define AP\+\_\+\+MOTORS\+\_\+\+HELI\+\_\+\+COLLECTIVE\+\_\+\+MIN\+\_\+\+DEG~-\/90.\+0f}
+
+\Hypertarget{_a_p___motors_heli_8h_a1c770f440a786266b1c706e0936ee70e}\index{AP\_MotorsHeli.h@{AP\_MotorsHeli.h}!AP\_MOTORS\_HELI\_NOFLYBAR@{AP\_MOTORS\_HELI\_NOFLYBAR}}
+\index{AP\_MOTORS\_HELI\_NOFLYBAR@{AP\_MOTORS\_HELI\_NOFLYBAR}!AP\_MotorsHeli.h@{AP\_MotorsHeli.h}}
+\doxysubsubsection{\texorpdfstring{AP\_MOTORS\_HELI\_NOFLYBAR}{AP\_MOTORS\_HELI\_NOFLYBAR}}
+{\footnotesize\ttfamily \label{_a_p___motors_heli_8h_a1c770f440a786266b1c706e0936ee70e} 
+\#define AP\+\_\+\+MOTORS\+\_\+\+HELI\+\_\+\+NOFLYBAR~0}
+
+\Hypertarget{_a_p___motors_heli_8h_a888aae595e793851659991d6075533d9}\index{AP\_MotorsHeli.h@{AP\_MotorsHeli.h}!AP\_MOTORS\_HELI\_RSC@{AP\_MOTORS\_HELI\_RSC}}
+\index{AP\_MOTORS\_HELI\_RSC@{AP\_MOTORS\_HELI\_RSC}!AP\_MotorsHeli.h@{AP\_MotorsHeli.h}}
+\doxysubsubsection{\texorpdfstring{AP\_MOTORS\_HELI\_RSC}{AP\_MOTORS\_HELI\_RSC}}
+{\footnotesize\ttfamily \label{_a_p___motors_heli_8h_a888aae595e793851659991d6075533d9} 
+\#define AP\+\_\+\+MOTORS\+\_\+\+HELI\+\_\+\+RSC~CH\+\_\+8}
+
+\Hypertarget{_a_p___motors_heli_8h_a9fd0b94c3736ebfaba3bfa32be32a7ff}\index{AP\_MotorsHeli.h@{AP\_MotorsHeli.h}!AP\_MOTORS\_HELI\_SPEED\_DEFAULT@{AP\_MOTORS\_HELI\_SPEED\_DEFAULT}}
+\index{AP\_MOTORS\_HELI\_SPEED\_DEFAULT@{AP\_MOTORS\_HELI\_SPEED\_DEFAULT}!AP\_MotorsHeli.h@{AP\_MotorsHeli.h}}
+\doxysubsubsection{\texorpdfstring{AP\_MOTORS\_HELI\_SPEED\_DEFAULT}{AP\_MOTORS\_HELI\_SPEED\_DEFAULT}}
+{\footnotesize\ttfamily \label{_a_p___motors_heli_8h_a9fd0b94c3736ebfaba3bfa32be32a7ff} 
+\#define AP\+\_\+\+MOTORS\+\_\+\+HELI\+\_\+\+SPEED\+\_\+\+DEFAULT~125}
+
+\Hypertarget{_a_p___motors_heli_8h_ad32e9c97d19b74060e718c7b46412d25}\index{AP\_MotorsHeli.h@{AP\_MotorsHeli.h}!AP\_MOTORS\_HELI\_SWASH\_CYCLIC\_MAX@{AP\_MOTORS\_HELI\_SWASH\_CYCLIC\_MAX}}
+\index{AP\_MOTORS\_HELI\_SWASH\_CYCLIC\_MAX@{AP\_MOTORS\_HELI\_SWASH\_CYCLIC\_MAX}!AP\_MotorsHeli.h@{AP\_MotorsHeli.h}}
+\doxysubsubsection{\texorpdfstring{AP\_MOTORS\_HELI\_SWASH\_CYCLIC\_MAX}{AP\_MOTORS\_HELI\_SWASH\_CYCLIC\_MAX}}
+{\footnotesize\ttfamily \label{_a_p___motors_heli_8h_ad32e9c97d19b74060e718c7b46412d25} 
+\#define AP\+\_\+\+MOTORS\+\_\+\+HELI\+\_\+\+SWASH\+\_\+\+CYCLIC\+\_\+\+MAX~2500}
+

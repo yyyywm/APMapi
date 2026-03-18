@@ -1,0 +1,109 @@
+\doxysection{AP\+\_\+\+Motors\+Heli\+\_\+\+Swash.\+h}
+\hypertarget{_a_p___motors_heli___swash_8h_source}{}\label{_a_p___motors_heli___swash_8h_source}\index{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Motors/AP\_MotorsHeli\_Swash.h@{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Motors/AP\_MotorsHeli\_Swash.h}}
+\mbox{\hyperlink{_a_p___motors_heli___swash_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <AP\_Common/AP\_Common.h>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <AP\_Math/AP\_Math.h>}\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ ArduPilot\ Mega\ Vector/Matrix\ math\ Library}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{_a_p___param_8h}{AP\_Param/AP\_Param.h}}>}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <AP\_Logger/AP\_Logger\_config.h>}}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \textcolor{comment}{//\ swashplate\ types}}
+\DoxyCodeLine{00011\ \textcolor{keyword}{enum}\ \mbox{\hyperlink{_a_p___motors_heli___swash_8h_af1f531860bcb03e35d747c314affcd80}{SwashPlateType}}\ \{}
+\DoxyCodeLine{00012\ \ \ \ \ \mbox{\hyperlink{_a_p___motors_heli___swash_8h_af1f531860bcb03e35d747c314affcd80abfbf90d6d672d972daca7cc624614c20}{SWASHPLATE\_TYPE\_H3}}\ =\ 0,}
+\DoxyCodeLine{00013\ \ \ \ \ \mbox{\hyperlink{_a_p___motors_heli___swash_8h_af1f531860bcb03e35d747c314affcd80a1ca90223a18be28976da57d4db6a94d8}{SWASHPLATE\_TYPE\_H1}},}
+\DoxyCodeLine{00014\ \ \ \ \ \mbox{\hyperlink{_a_p___motors_heli___swash_8h_af1f531860bcb03e35d747c314affcd80a49369e85b7644bf0cc7503360eb586d4}{SWASHPLATE\_TYPE\_H3\_140}},}
+\DoxyCodeLine{00015\ \ \ \ \ \mbox{\hyperlink{_a_p___motors_heli___swash_8h_af1f531860bcb03e35d747c314affcd80af8d1f047c9dd351fbc688537f9a17023}{SWASHPLATE\_TYPE\_H3\_120}},}
+\DoxyCodeLine{00016\ \ \ \ \ \mbox{\hyperlink{_a_p___motors_heli___swash_8h_af1f531860bcb03e35d747c314affcd80ac28d4c76a95f667eb96dfea00eff3847}{SWASHPLATE\_TYPE\_H4\_90}},}
+\DoxyCodeLine{00017\ \ \ \ \ \mbox{\hyperlink{_a_p___motors_heli___swash_8h_af1f531860bcb03e35d747c314affcd80a42134af8f56cb1da4b1b268524a2d243}{SWASHPLATE\_TYPE\_H4\_45}}}
+\DoxyCodeLine{00018\ \};}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_a_p___motors_heli___swash_a4040810d33d297daa4817d5c79043774}{AP\_MotorsHeli\_Swash}}\ \{}
+\DoxyCodeLine{00021\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_heli___swash_a4040810d33d297daa4817d5c79043774}{AP\_MotorsHeli\_Swash}}(uint8\_t\ mot\_0,\ uint8\_t\ mot\_1,\ uint8\_t\ mot\_2,\ uint8\_t\ mot\_3,\ uint8\_t\ instance);}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{comment}{//\ configure\ -\/\ configure\ the\ swashplate\ settings\ for\ any\ updated\ parameters}}
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___motors_heli___swash_a18b0de3c790a8985f7b3fd3b0b636c5c}{configure}}();}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ \ \ \ \ \textcolor{comment}{//\ get\_swash\_type\ -\/\ gets\ swashplate\ type}}
+\DoxyCodeLine{00029\ \ \ \ \ \mbox{\hyperlink{_a_p___motors_heli___swash_8h_af1f531860bcb03e35d747c314affcd80}{SwashPlateType}}\ \mbox{\hyperlink{class_a_p___motors_heli___swash_a33a98d1945d1064960fbe997242c8e08}{get\_swash\_type}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_p___motors_heli___swash_aa24a06c66ab956e6c801fcc3a271c7b4}{\_swash\_type}};\ \}}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ \ \ \ \ \textcolor{comment}{//\ calculates\ servo\ output}}
+\DoxyCodeLine{00032\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___motors_heli___swash_a22b946d1f0acd118c59bd2f0e8f7d824}{calculate}}(\textcolor{keywordtype}{float}\ roll,\ \textcolor{keywordtype}{float}\ pitch,\ \textcolor{keywordtype}{float}\ collective);}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{comment}{//\ Output\ calculated\ values\ to\ servos}}
+\DoxyCodeLine{00035\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___motors_heli___swash_a3fe8a3c35a811bcb99609e769c8f7e4f}{output}}();}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{comment}{//\ get\_phase\_angle\ -\/\ returns\ the\ rotor\ phase\ angle}}
+\DoxyCodeLine{00038\ \ \ \ \ int16\_t\ \mbox{\hyperlink{class_a_p___motors_heli___swash_af16e678ba5e57798de5de41116d1a3b4}{get\_phase\_angle}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_p___motors_heli___swash_a8ab86b79f8d26ec325b026cdfbfad409}{\_phase\_angle}};\ \}}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00040\ \ \ \ \ \textcolor{comment}{//\ Get\ function\ output\ mask}}
+\DoxyCodeLine{00041\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{class_a_p___motors_heli___swash_a6f669cda1b14e12302b1b3ebf7cdc5ab}{get\_output\_mask}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00043\ \textcolor{preprocessor}{\#if\ HAL\_LOGGING\_ENABLED}}
+\DoxyCodeLine{00044\ \ \ \ \ \textcolor{comment}{//\ Write\ SWSH\ log\ for\ this\ instance\ of\ swashplate}}
+\DoxyCodeLine{00045\ \ \ \ \ \textcolor{keywordtype}{void}\ write\_log(\textcolor{keywordtype}{float}\ cyclic\_scaler,\ \textcolor{keywordtype}{float}\ col\_ang\_min,\ \textcolor{keywordtype}{float}\ col\_ang\_max,\ int16\_t\ col\_min,\ int16\_t\ col\_max)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00046\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00048\ \ \ \ \ \textcolor{comment}{//\ var\_info}}
+\DoxyCodeLine{00049\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_a_p___param_1_1_group_info}{AP\_Param::GroupInfo}}\ \mbox{\hyperlink{class_a_p___motors_heli___swash_a1249c6e29d0e5b3dc7596e22c5be3449}{var\_info}}[];}
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00051\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00053\ \ \ \ \ \textcolor{comment}{//\ linearize\ mechanical\ output\ of\ swashplate\ servo}}
+\DoxyCodeLine{00054\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_p___motors_heli___swash_a66c612fe04a52c08dfd7a85a355d9746}{get\_linear\_servo\_output}}(\textcolor{keywordtype}{float}\ input)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00055\ }
+\DoxyCodeLine{00056\ \ \ \ \ \textcolor{comment}{//\ CCPM\ Mixers\ -\/\ calculate\ mixing\ scale\ factors\ by\ swashplate\ type}}
+\DoxyCodeLine{00057\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___motors_heli___swash_ae28e8ce2f8e82a8f11c184a7da253f63}{calculate\_roll\_pitch\_collective\_factors}}();}
+\DoxyCodeLine{00058\ }
+\DoxyCodeLine{00059\ \ \ \ \ \textcolor{comment}{//\ Setup\ a\ servo}}
+\DoxyCodeLine{00060\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___motors_heli___swash_afbebe242d561c9a01dbffedcb9b0de81}{add\_servo\_angle}}(uint8\_t\ num,\ \textcolor{keywordtype}{float}\ angle,\ \textcolor{keywordtype}{float}\ collective);}
+\DoxyCodeLine{00061\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___motors_heli___swash_a986445e53680214911ee1fca93b8672b}{add\_servo\_raw}}(uint8\_t\ num,\ \textcolor{keywordtype}{float}\ roll,\ \textcolor{keywordtype}{float}\ pitch,\ \textcolor{keywordtype}{float}\ collective);}
+\DoxyCodeLine{00062\ }
+\DoxyCodeLine{00063\ \ \ \ \ \textcolor{comment}{//\ write\ to\ a\ swash\ servo.\ output\ value\ is\ pwm}}
+\DoxyCodeLine{00064\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___motors_heli___swash_a709f6167a5ec15bcec02a78f0e308490}{rc\_write}}(uint8\_t\ chan,\ \textcolor{keywordtype}{float}\ swash\_in);}
+\DoxyCodeLine{00065\ }
+\DoxyCodeLine{00066\ \ \ \ \ \textcolor{keyword}{enum}\ \mbox{\hyperlink{class_a_p___motors_heli___swash_ab8e73926f1d93da6ecf07fb14bc393fe}{CollectiveDirection}}\ \{}
+\DoxyCodeLine{00067\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_heli___swash_ab8e73926f1d93da6ecf07fb14bc393fea3a61f3fcdd1f2e14a94a9198194faff6}{COLLECTIVE\_DIRECTION\_NORMAL}}\ =\ 0,}
+\DoxyCodeLine{00068\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_heli___swash_ab8e73926f1d93da6ecf07fb14bc393fea4f4edf30e68645fb8f5ca0f40200571d}{COLLECTIVE\_DIRECTION\_REVERSED}}}
+\DoxyCodeLine{00069\ \ \ \ \ \};}
+\DoxyCodeLine{00070\ }
+\DoxyCodeLine{00071\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ uint8\_t\ \mbox{\hyperlink{class_a_p___motors_heli___swash_a9c06e807f6e58ca737000fd984677303}{\_max\_num\_servos}}\ \{4\};}
+\DoxyCodeLine{00072\ }
+\DoxyCodeLine{00073\ \ \ \ \ \textcolor{comment}{//\ Currently\ configured\ setup}}
+\DoxyCodeLine{00074\ \ \ \ \ \mbox{\hyperlink{_a_p___motors_heli___swash_8h_af1f531860bcb03e35d747c314affcd80}{SwashPlateType}}\ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_heli___swash_aa24a06c66ab956e6c801fcc3a271c7b4}{\_swash\_type}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Swashplate\ type}}
+\DoxyCodeLine{00075\ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_heli___swash_ab8e73926f1d93da6ecf07fb14bc393fe}{CollectiveDirection}}\ \ \mbox{\hyperlink{class_a_p___motors_heli___swash_a0a82a0748d6a5c30fafbd6256efd0c81}{\_collective\_direction}};\ \ \ \ \ \ \ \textcolor{comment}{//\ Collective\ control\ direction,\ normal\ or\ reversed}}
+\DoxyCodeLine{00076\ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_heli___swash_a07d7b09298205f3f4f77bb2a46733ba4}{\_make\_servo\_linear}};\ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Sets\ servo\ output\ to\ be\ linearized}}
+\DoxyCodeLine{00077\ }
+\DoxyCodeLine{00078\ \ \ \ \ \textcolor{comment}{//\ Internal\ variables}}
+\DoxyCodeLine{00079\ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_heli___swash_ab47a8d9ea34b695f941e2bc03a74748e}{\_enabled}}[\mbox{\hyperlink{class_a_p___motors_heli___swash_a9c06e807f6e58ca737000fd984677303}{\_max\_num\_servos}}];\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ True\ if\ this\ output\ servo\ is\ enabled}}
+\DoxyCodeLine{00080\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_heli___swash_adc67b84ec707c97ea01110dad7bfedea}{\_rollFactor}}[\mbox{\hyperlink{class_a_p___motors_heli___swash_a9c06e807f6e58ca737000fd984677303}{\_max\_num\_servos}}];\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Roll\ axis\ scaling\ of\ servo\ output\ based\ on\ servo\ position}}
+\DoxyCodeLine{00081\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_heli___swash_a7805a7dbc6696462137a4acf17b260fb}{\_pitchFactor}}[\mbox{\hyperlink{class_a_p___motors_heli___swash_a9c06e807f6e58ca737000fd984677303}{\_max\_num\_servos}}];\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Pitch\ axis\ scaling\ of\ servo\ output\ based\ on\ servo\ position}}
+\DoxyCodeLine{00082\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_heli___swash_a1c5e076703748f068f89ee5e0a6e1cc3}{\_collectiveFactor}}[\mbox{\hyperlink{class_a_p___motors_heli___swash_a9c06e807f6e58ca737000fd984677303}{\_max\_num\_servos}}];\ \ \ \ \ \ \ \ \textcolor{comment}{//\ Collective\ axis\ scaling\ of\ servo\ output\ based\ on\ servo\ position}}
+\DoxyCodeLine{00083\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_heli___swash_a18ba33a130ece3a133be479af94557db}{\_output}}[\mbox{\hyperlink{class_a_p___motors_heli___swash_a9c06e807f6e58ca737000fd984677303}{\_max\_num\_servos}}];\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Servo\ output\ value}}
+\DoxyCodeLine{00084\ \ \ \ \ \textcolor{keyword}{const}\ uint8\_t\ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_heli___swash_a742090b7f2e38c25eff678851af98d64}{\_motor\_num}}[\mbox{\hyperlink{class_a_p___motors_heli___swash_a9c06e807f6e58ca737000fd984677303}{\_max\_num\_servos}}];\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Motor\ function\ to\ use\ for\ output}}
+\DoxyCodeLine{00085\ \ \ \ \ \textcolor{keyword}{const}\ uint8\_t\ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_heli___swash_a1f72d1643dfd5b4d3ba0324e631c0ef9}{\_instance}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Swashplate\ instance.\ Used\ for\ logging.}}
+\DoxyCodeLine{00086\ }
+\DoxyCodeLine{00087\ \ \ \ \ \textcolor{comment}{//\ Variables\ stored\ for\ logging}}
+\DoxyCodeLine{00088\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_p___motors_heli___swash_a27316f9daaab7741580ffcd95bc8420f}{\_roll\_input}};}
+\DoxyCodeLine{00089\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_p___motors_heli___swash_ada5434174b111a58af238703b839ce38}{\_pitch\_input}};}
+\DoxyCodeLine{00090\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_p___motors_heli___swash_a6d2db6c785c5b1c0398aad42fa61eccf}{\_collective\_input\_scaled}};}
+\DoxyCodeLine{00091\ }
+\DoxyCodeLine{00092\ \ \ \ \ \textcolor{comment}{//\ parameters}}
+\DoxyCodeLine{00093\ \ \ \ \ AP\_Int8\ \ \mbox{\hyperlink{class_a_p___motors_heli___swash_a12265dc3b35bac0a87a472db8fdca9ae}{\_swashplate\_type}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Swash\ Type\ Setting}}
+\DoxyCodeLine{00094\ \ \ \ \ AP\_Int8\ \ \mbox{\hyperlink{class_a_p___motors_heli___swash_aa46fcb7888a97ab9ae11947b3d9f650a}{\_swash\_coll\_dir}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Collective\ control\ direction,\ normal\ or\ reversed}}
+\DoxyCodeLine{00095\ \ \ \ \ AP\_Int8\ \ \mbox{\hyperlink{class_a_p___motors_heli___swash_a32d6dbfb5b708938bb8a95fdb3eb51b4}{\_linear\_swash\_servo}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ linearize\ swashplate\ output}}
+\DoxyCodeLine{00096\ \ \ \ \ AP\_Int8\ \ \mbox{\hyperlink{class_a_p___motors_heli___swash_ac443b3e14a734708a4e23a94af314a9e}{enable}};}
+\DoxyCodeLine{00097\ \ \ \ \ AP\_Int16\ \mbox{\hyperlink{class_a_p___motors_heli___swash_ae5ee57cebb21d031babf027c5b5fea31}{\_servo1\_pos}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ servo1\ azimuth\ position\ on\ swashplate\ with\ front\ of\ heli\ being\ 0\ deg}}
+\DoxyCodeLine{00098\ \ \ \ \ AP\_Int16\ \mbox{\hyperlink{class_a_p___motors_heli___swash_a9921910341135d47d99f46428506bf80}{\_servo2\_pos}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ servo2\ azimuth\ position\ on\ swashplate\ with\ front\ of\ heli\ being\ 0\ deg}}
+\DoxyCodeLine{00099\ \ \ \ \ AP\_Int16\ \mbox{\hyperlink{class_a_p___motors_heli___swash_accd61ba44606b065c1dc6f1a70bc0b07}{\_servo3\_pos}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ servo3\ azimuth\ position\ on\ swashplate\ with\ front\ of\ heli\ being\ 0\ deg}}
+\DoxyCodeLine{00100\ \ \ \ \ AP\_Int16\ \mbox{\hyperlink{class_a_p___motors_heli___swash_a8ab86b79f8d26ec325b026cdfbfad409}{\_phase\_angle}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Phase\ angle\ correction\ for\ rotor\ head.\ \ If\ pitching\ the\ swash\ forward\ induces\ }}
+\DoxyCodeLine{00101\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ a\ roll,\ this\ can\ be\ negative\ depending\ on\ mechanics.}}
+\DoxyCodeLine{00102\ }
+\DoxyCodeLine{00103\ \};}
+\DoxyCodeLine{00104\ }
+
+\end{DoxyCode}

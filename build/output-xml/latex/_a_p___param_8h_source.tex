@@ -1,0 +1,931 @@
+\doxysection{AP\+\_\+\+Param.\+h}
+\hypertarget{_a_p___param_8h_source}{}\label{_a_p___param_8h_source}\index{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Param/AP\_Param.h@{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Param/AP\_Param.h}}
+\mbox{\hyperlink{_a_p___param_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ \ \ This\ program\ is\ free\ software:\ you\ can\ redistribute\ it\ and/or\ modify}}
+\DoxyCodeLine{00003\ \textcolor{comment}{\ \ \ it\ under\ the\ terms\ of\ the\ GNU\ General\ Public\ License\ as\ published\ by}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ \ \ the\ Free\ Software\ Foundation,\ either\ version\ 3\ of\ the\ License,\ or}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ \ \ (at\ your\ option)\ any\ later\ version.}}
+\DoxyCodeLine{00006\ \textcolor{comment}{}}
+\DoxyCodeLine{00007\ \textcolor{comment}{\ \ \ This\ program\ is\ distributed\ in\ the\ hope\ that\ it\ will\ be\ useful,}}
+\DoxyCodeLine{00008\ \textcolor{comment}{\ \ \ but\ WITHOUT\ ANY\ WARRANTY;\ without\ even\ the\ implied\ warranty\ of}}
+\DoxyCodeLine{00009\ \textcolor{comment}{\ \ \ MERCHANTABILITY\ or\ FITNESS\ FOR\ A\ PARTICULAR\ PURPOSE.\ \ See\ the}}
+\DoxyCodeLine{00010\ \textcolor{comment}{\ \ \ GNU\ General\ Public\ License\ for\ more\ details.}}
+\DoxyCodeLine{00011\ \textcolor{comment}{}}
+\DoxyCodeLine{00012\ \textcolor{comment}{\ \ \ You\ should\ have\ received\ a\ copy\ of\ the\ GNU\ General\ Public\ License}}
+\DoxyCodeLine{00013\ \textcolor{comment}{\ \ \ along\ with\ this\ program.\ \ If\ not,\ see\ <http://www.gnu.org/licenses/>.}}
+\DoxyCodeLine{00014\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \textcolor{comment}{//}}
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00022\ \textcolor{preprocessor}{\#include\ <stddef.h>}}
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#include\ <string.h>}}
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
+\DoxyCodeLine{00025\ \textcolor{preprocessor}{\#include\ <cmath>}}
+\DoxyCodeLine{00026\ \textcolor{preprocessor}{\#include\ <type\_traits>}}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ \textcolor{preprocessor}{\#include\ <AP\_HAL/AP\_HAL.h>}}
+\DoxyCodeLine{00029\ \textcolor{preprocessor}{\#include\ <AP\_HAL/utility/RingBuffer.h>}}
+\DoxyCodeLine{00030\ \textcolor{preprocessor}{\#include\ <StorageManager/StorageManager.h>}}
+\DoxyCodeLine{00031\ \textcolor{preprocessor}{\#include\ <AP\_Scripting/AP\_Scripting\_config.h>}}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_a_p___param__config_8h}{AP\_Param\_config.h}}"{}}}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ \textcolor{preprocessor}{\#include\ "{}float.h"{}}}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \textcolor{preprocessor}{\#define\ AP\_MAX\_NAME\_SIZE\ 16}}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00039\ \textcolor{comment}{//\ optionally\ enable\ debug\ code\ for\ dumping\ keys}}
+\DoxyCodeLine{00040\ \textcolor{preprocessor}{\#ifndef\ AP\_PARAM\_KEY\_DUMP}}
+\DoxyCodeLine{00041\ \textcolor{preprocessor}{\#define\ AP\_PARAM\_KEY\_DUMP\ 0}}
+\DoxyCodeLine{00042\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00044\ \textcolor{preprocessor}{\#if\ defined(HAL\_GCS\_ENABLED)}}
+\DoxyCodeLine{00045\ \textcolor{preprocessor}{\ \ \ \ \#define\ AP\_PARAM\_DEFAULTS\_ENABLED\ HAL\_GCS\_ENABLED}}
+\DoxyCodeLine{00046\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00047\ \textcolor{preprocessor}{\ \ \ \ \#define\ AP\_PARAM\_DEFAULTS\_ENABLED\ 1}}
+\DoxyCodeLine{00048\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00050\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00051\ \textcolor{comment}{\ \ maximum\ size\ of\ embedded\ parameter\ file}}
+\DoxyCodeLine{00052\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00053\ \textcolor{preprocessor}{\#ifndef\ AP\_PARAM\_MAX\_EMBEDDED\_PARAM}}
+\DoxyCodeLine{00054\ \textcolor{preprocessor}{\ \ \#if\ FORCE\_APJ\_DEFAULT\_PARAMETERS}}
+\DoxyCodeLine{00055\ \textcolor{preprocessor}{\ \ \ \ \#if\ HAL\_PROGRAM\_SIZE\_LIMIT\_KB\ <=\ 1024}}
+\DoxyCodeLine{00056\ \textcolor{preprocessor}{\ \ \ \ \ \ \#define\ AP\_PARAM\_MAX\_EMBEDDED\_PARAM\ 1024}}
+\DoxyCodeLine{00057\ \textcolor{preprocessor}{\ \ \ \ \#else}}
+\DoxyCodeLine{00058\ \textcolor{preprocessor}{\ \ \ \ \ \ \#define\ AP\_PARAM\_MAX\_EMBEDDED\_PARAM\ 8192}}
+\DoxyCodeLine{00059\ \textcolor{preprocessor}{\ \ \ \ \#endif}}
+\DoxyCodeLine{00060\ \textcolor{preprocessor}{\ \ \#else}}
+\DoxyCodeLine{00061\ \textcolor{preprocessor}{\ \ \ \ \#define\ AP\_PARAM\_MAX\_EMBEDDED\_PARAM\ 0}}
+\DoxyCodeLine{00062\ \textcolor{preprocessor}{\ \ \#endif}}
+\DoxyCodeLine{00063\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00065\ \textcolor{comment}{//\ allow\ for\ dynamically\ added\ tables\ when\ scripting\ enabled}}
+\DoxyCodeLine{00066\ \textcolor{preprocessor}{\#ifndef\ AP\_PARAM\_DYNAMIC\_ENABLED}}
+\DoxyCodeLine{00067\ \textcolor{preprocessor}{\#define\ AP\_PARAM\_DYNAMIC\_ENABLED\ AP\_SCRIPTING\_ENABLED}}
+\DoxyCodeLine{00068\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00069\ }
+\DoxyCodeLine{00070\ \textcolor{comment}{//\ maximum\ number\ of\ dynamically\ created\ tables\ (from\ scripts)}}
+\DoxyCodeLine{00071\ \textcolor{preprocessor}{\#ifndef\ AP\_PARAM\_MAX\_DYNAMIC}}
+\DoxyCodeLine{00072\ \textcolor{preprocessor}{\#define\ AP\_PARAM\_MAX\_DYNAMIC\ 10}}
+\DoxyCodeLine{00073\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00074\ \textcolor{preprocessor}{\#define\ AP\_PARAM\_DYNAMIC\_KEY\_BASE\ 300}}
+\DoxyCodeLine{00075\ }
+\DoxyCodeLine{00076\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00077\ \textcolor{comment}{\ \ flags\ for\ variables\ in\ var\_info\ and\ group\ tables}}
+\DoxyCodeLine{00078\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00079\ }
+\DoxyCodeLine{00080\ \textcolor{comment}{//\ a\ nested\ offset\ is\ for\ subgroups\ that\ are\ not\ subclasses}}
+\DoxyCodeLine{00081\ \textcolor{preprocessor}{\#define\ AP\_PARAM\_FLAG\_NESTED\_OFFSET\ (1<<0)}}
+\DoxyCodeLine{00082\ }
+\DoxyCodeLine{00083\ \textcolor{comment}{//\ a\ pointer\ variable\ is\ for\ dynamically\ allocated\ objects}}
+\DoxyCodeLine{00084\ \textcolor{preprocessor}{\#define\ AP\_PARAM\_FLAG\_POINTER\ \ \ \ \ \ \ (1<<1)}}
+\DoxyCodeLine{00085\ }
+\DoxyCodeLine{00086\ \textcolor{comment}{//\ an\ enable\ variable\ allows\ a\ whole\ subtree\ of\ variables\ to\ be\ made}}
+\DoxyCodeLine{00087\ \textcolor{comment}{//\ invisible}}
+\DoxyCodeLine{00088\ \textcolor{preprocessor}{\#define\ AP\_PARAM\_FLAG\_ENABLE\ \ \ \ \ \ \ \ (1<<2)}}
+\DoxyCodeLine{00089\ }
+\DoxyCodeLine{00090\ \textcolor{comment}{//\ don't\ shift\ index\ 0\ to\ index\ 63.\ Use\ this\ when\ you\ know\ there\ will\ be}}
+\DoxyCodeLine{00091\ \textcolor{comment}{//\ no\ conflict\ with\ the\ parent}}
+\DoxyCodeLine{00092\ \textcolor{preprocessor}{\#define\ AP\_PARAM\_FLAG\_NO\_SHIFT\ \ \ \ \ \ (1<<3)}}
+\DoxyCodeLine{00093\ }
+\DoxyCodeLine{00094\ \textcolor{comment}{//\ the\ var\_info\ is\ a\ pointer,\ allowing\ for\ dynamic\ definition\ of\ the\ var\_info\ tree}}
+\DoxyCodeLine{00095\ \textcolor{preprocessor}{\#define\ AP\_PARAM\_FLAG\_INFO\_POINTER\ \ (1<<4)}}
+\DoxyCodeLine{00096\ }
+\DoxyCodeLine{00097\ \textcolor{comment}{//\ this\ parameter\ is\ visible\ to\ GCS\ via\ mavlink\ but\ should\ never\ be}}
+\DoxyCodeLine{00098\ \textcolor{comment}{//\ set\ by\ anything\ other\ than\ the\ ArduPilot\ code\ responsible\ for\ its}}
+\DoxyCodeLine{00099\ \textcolor{comment}{//\ use.}}
+\DoxyCodeLine{00100\ \textcolor{preprocessor}{\#define\ AP\_PARAM\_FLAG\_INTERNAL\_USE\_ONLY\ (1<<5)}}
+\DoxyCodeLine{00101\ }
+\DoxyCodeLine{00102\ \textcolor{comment}{//\ hide\ parameter\ from\ param\ download}}
+\DoxyCodeLine{00103\ \textcolor{preprocessor}{\#define\ AP\_PARAM\_FLAG\_HIDDEN\ (1<<6)}}
+\DoxyCodeLine{00104\ }
+\DoxyCodeLine{00105\ \textcolor{comment}{//\ Default\ value\ is\ a\ "{}pointer"{}\ actually\ its\ a\ offest\ from\ the\ base\ value,\ but\ the\ idea\ is\ the\ same}}
+\DoxyCodeLine{00106\ \textcolor{preprocessor}{\#define\ AP\_PARAM\_FLAG\_DEFAULT\_POINTER\ (1<<7)}}
+\DoxyCodeLine{00107\ }
+\DoxyCodeLine{00108\ \textcolor{comment}{//\ keep\ all\ flags\ before\ the\ FRAME\ tags}}
+\DoxyCodeLine{00109\ }
+\DoxyCodeLine{00110\ \textcolor{comment}{//\ vehicle\ and\ frame\ type\ flags,\ used\ to\ hide\ parameters\ when\ not}}
+\DoxyCodeLine{00111\ \textcolor{comment}{//\ relevent\ to\ a\ vehicle\ type.\ Use\ AP\_Param::set\_frame\_type\_flags()\ to}}
+\DoxyCodeLine{00112\ \textcolor{comment}{//\ enable\ parameters\ flagged\ in\ this\ way.\ frame\ type\ flags\ are\ stored}}
+\DoxyCodeLine{00113\ \textcolor{comment}{//\ in\ flags\ field,\ shifted\ by\ AP\_PARAM\_FRAME\_TYPE\_SHIFT.}}
+\DoxyCodeLine{00114\ \textcolor{preprocessor}{\#define\ AP\_PARAM\_FRAME\_TYPE\_SHIFT\ \ \ 8}}
+\DoxyCodeLine{00115\ }
+\DoxyCodeLine{00116\ \textcolor{comment}{//\ supported\ frame\ types\ for\ parameters}}
+\DoxyCodeLine{00117\ \textcolor{preprocessor}{\#define\ AP\_PARAM\_FRAME\_COPTER\ \ \ \ \ \ \ (1<<0)}}
+\DoxyCodeLine{00118\ \textcolor{preprocessor}{\#define\ AP\_PARAM\_FRAME\_ROVER\ \ \ \ \ \ \ \ (1<<1)}}
+\DoxyCodeLine{00119\ \textcolor{preprocessor}{\#define\ AP\_PARAM\_FRAME\_PLANE\ \ \ \ \ \ \ \ (1<<2)}}
+\DoxyCodeLine{00120\ \textcolor{preprocessor}{\#define\ AP\_PARAM\_FRAME\_SUB\ \ \ \ \ \ \ \ \ \ (1<<3)}}
+\DoxyCodeLine{00121\ \textcolor{preprocessor}{\#define\ AP\_PARAM\_FRAME\_TRICOPTER\ \ \ \ (1<<4)}}
+\DoxyCodeLine{00122\ \textcolor{preprocessor}{\#define\ AP\_PARAM\_FRAME\_HELI\ \ \ \ \ \ \ \ \ (1<<5)}}
+\DoxyCodeLine{00123\ \textcolor{preprocessor}{\#define\ AP\_PARAM\_FRAME\_BLIMP\ \ \ \ \ \ \ \ (1<<6)}}
+\DoxyCodeLine{00124\ }
+\DoxyCodeLine{00125\ \textcolor{comment}{//\ use\ \_\_builtin\_offsetof\ which\ is\ more\ or\ less\ defined\ by\ Clang\ and\ GCC\ to\ work}}
+\DoxyCodeLine{00126\ \textcolor{comment}{//\ on\ non-\/standard-\/layout\ C++\ classes,\ and\ works\ in\ constexpr.\ as\ that\ isn't}}
+\DoxyCodeLine{00127\ \textcolor{comment}{//\ standard-\/compliant,\ it\ raises\ "{}-\/Winvalid-\/offsetof"{}\ which\ we\ globally\ disable.}}
+\DoxyCodeLine{00128\ \textcolor{comment}{//\ https://github.com/llvm/llvm-\/project/blob/5fa5ffeb6cb5bc9aa414c02513e44b8405f0e7cc/libcxx/include/\_\_type\_traits/datasizeof.h\#L51}}
+\DoxyCodeLine{00129\ \textcolor{comment}{//\ the\ first\ comma\ operator\ operand\ makes\ the\ compiler\ see\ element\ as\ used\ by}}
+\DoxyCodeLine{00130\ \textcolor{comment}{//\ conjuring\ a\ class\ instance\ and\ passing\ element\ to\ an\ unevaluating\ function.}}
+\DoxyCodeLine{00131\ \textcolor{preprocessor}{\#define\ AP\_VAROFFSET(clazz,\ element)\ ((void)sizeof(std::declval<clazz>().element),\ (ptrdiff\_t)\_\_builtin\_offsetof(clazz,\ element))}}
+\DoxyCodeLine{00132\ }
+\DoxyCodeLine{00133\ \textcolor{comment}{//\ get\ the\ internal\ type\ of\ an\ AP\_Param\ variable\ given\ an\ arbitrary\ class\ and\ an}}
+\DoxyCodeLine{00134\ \textcolor{comment}{//\ element\ on\ it.\ convert\ the\ element,\ which\ must\ be\ of\ type\ AP\_Param\ or\ a}}
+\DoxyCodeLine{00135\ \textcolor{comment}{//\ subclass,\ into\ a\ non-\/reference\ type.\ then\ get\ AP\_Param's\ vtype\ member,\ which}}
+\DoxyCodeLine{00136\ \textcolor{comment}{//\ is\ static\ const\ but\ varies\ depending\ on\ the\ subclass.\ works\ in\ constexpr!}}
+\DoxyCodeLine{00137\ \textcolor{preprocessor}{\#define\ AP\_CLASSTYPE(clazz,\ element)\ ((uint8\_t)(std::remove\_reference<decltype(clazz::element)>::type::vtype))}}
+\DoxyCodeLine{00138\ }
+\DoxyCodeLine{00139\ \textcolor{comment}{//\ declare\ a\ group\ var\_info\ line}}
+\DoxyCodeLine{00140\ \textcolor{preprocessor}{\#define\ AP\_GROUPINFO\_FLAGS(name,\ idx,\ clazz,\ element,\ def,\ flags)\ \{\ name,\ AP\_VAROFFSET(clazz,\ element),\ \{def\_value\ :\ def\},\ flags,\ idx,\ AP\_CLASSTYPE(clazz,\ element)\}}}
+\DoxyCodeLine{00141\ }
+\DoxyCodeLine{00142\ \textcolor{comment}{//\ declare\ a\ group\ var\_info\ line\ with\ a\ frame\ type\ mask}}
+\DoxyCodeLine{00143\ \textcolor{preprocessor}{\#define\ AP\_GROUPINFO\_FRAME(name,\ idx,\ clazz,\ element,\ def,\ frame\_flags)\ AP\_GROUPINFO\_FLAGS(name,\ idx,\ clazz,\ element,\ def,\ (frame\_flags)<<AP\_PARAM\_FRAME\_TYPE\_SHIFT\ )}}
+\DoxyCodeLine{00144\ }
+\DoxyCodeLine{00145\ \textcolor{comment}{//\ declare\ a\ group\ var\_info\ line\ with\ both\ flags\ and\ frame\ type\ mask}}
+\DoxyCodeLine{00146\ \textcolor{preprocessor}{\#define\ AP\_GROUPINFO\_FLAGS\_FRAME(name,\ idx,\ clazz,\ element,\ def,\ flags,\ frame\_flags)\ AP\_GROUPINFO\_FLAGS(name,\ idx,\ clazz,\ element,\ def,\ flags|((frame\_flags)<<AP\_PARAM\_FRAME\_TYPE\_SHIFT)\ )}}
+\DoxyCodeLine{00147\ }
+\DoxyCodeLine{00148\ \textcolor{comment}{//\ declare\ a\ group\ var\_info\ line\ with\ a\ default\ "{}pointer"{}}}
+\DoxyCodeLine{00149\ \textcolor{preprocessor}{\#define\ AP\_GROUPINFO\_FLAGS\_DEFAULT\_POINTER(name,\ idx,\ clazz,\ element,\ def)\ \{\ \ name,\ AP\_VAROFFSET(clazz,\ element),\ \{def\_value\_offset\ :\ AP\_VAROFFSET(clazz,\ element)\ -\/\ AP\_VAROFFSET(clazz,\ def)\},\ AP\_PARAM\_FLAG\_DEFAULT\_POINTER,\ idx,\ AP\_CLASSTYPE(clazz,\ element)\ \}}}
+\DoxyCodeLine{00150\ }
+\DoxyCodeLine{00151\ \textcolor{comment}{//\ declare\ a\ group\ var\_info\ line}}
+\DoxyCodeLine{00152\ \textcolor{preprocessor}{\#define\ AP\_GROUPINFO(name,\ idx,\ clazz,\ element,\ def)\ AP\_GROUPINFO\_FLAGS(name,\ idx,\ clazz,\ element,\ def,\ 0)}}
+\DoxyCodeLine{00153\ }
+\DoxyCodeLine{00154\ \textcolor{comment}{//\ declare\ a\ nested\ group\ entry\ in\ a\ group\ var\_info}}
+\DoxyCodeLine{00155\ \textcolor{preprocessor}{\#define\ AP\_NESTEDGROUPINFO(clazz,\ idx)\ \{\ "{}"{},\ 0,\ \{\ group\_info\ :\ clazz::var\_info\ \},\ 0,\ idx,\ AP\_PARAM\_GROUP\ \}}}
+\DoxyCodeLine{00156\ }
+\DoxyCodeLine{00157\ \textcolor{comment}{//\ declare\ a\ subgroup\ entry\ in\ a\ group\ var\_info.\ This\ is\ for\ having\ another\ arbitrary\ object\ as\ a\ member\ of\ the\ parameter\ list\ of}}
+\DoxyCodeLine{00158\ \textcolor{comment}{//\ an\ object}}
+\DoxyCodeLine{00159\ \textcolor{preprocessor}{\#define\ AP\_SUBGROUPINFO(element,\ name,\ idx,\ thisclazz,\ elclazz)\ \{\ name,\ AP\_VAROFFSET(thisclazz,\ element),\ \{\ group\_info\ :\ elclazz::var\_info\ \},\ AP\_PARAM\_FLAG\_NESTED\_OFFSET,\ idx,\ AP\_PARAM\_GROUP\ \}}}
+\DoxyCodeLine{00160\ }
+\DoxyCodeLine{00161\ \textcolor{comment}{//\ declare\ a\ second\ parameter\ table\ for\ the\ same\ object}}
+\DoxyCodeLine{00162\ \textcolor{preprocessor}{\#define\ AP\_SUBGROUPEXTENSION(name,\ idx,\ clazz,\ vinfo)\ \{\ name,\ 0,\ \{\ group\_info\ :\ clazz::vinfo\ \},\ AP\_PARAM\_FLAG\_NESTED\_OFFSET,\ idx,\ AP\_PARAM\_GROUP\ \}}}
+\DoxyCodeLine{00163\ }
+\DoxyCodeLine{00164\ \textcolor{comment}{//\ declare\ a\ pointer\ subgroup\ entry\ in\ a\ group\ var\_info}}
+\DoxyCodeLine{00165\ \textcolor{preprocessor}{\#define\ AP\_SUBGROUPPTR(element,\ name,\ idx,\ thisclazz,\ elclazz)\ \{\ name,\ AP\_VAROFFSET(thisclazz,\ element),\ \{\ group\_info\ :\ elclazz::var\_info\ \},\ AP\_PARAM\_FLAG\_POINTER,\ idx,\ AP\_PARAM\_GROUP\ \}}}
+\DoxyCodeLine{00166\ }
+\DoxyCodeLine{00167\ \textcolor{comment}{//\ declare\ a\ pointer\ subgroup\ entry\ in\ a\ group\ var\_info\ with\ a\ pointer\ var\_info}}
+\DoxyCodeLine{00168\ \textcolor{preprocessor}{\#define\ AP\_SUBGROUPVARPTR(element,\ name,\ idx,\ thisclazz,\ var\_info)\ \{\ name,\ AP\_VAROFFSET(thisclazz,\ element),\ \{\ group\_info\_ptr\ :\ \&var\_info\ \},\ AP\_PARAM\_FLAG\_POINTER\ |\ AP\_PARAM\_FLAG\_INFO\_POINTER,\ idx,\ AP\_PARAM\_GROUP\ \}}}
+\DoxyCodeLine{00169\ }
+\DoxyCodeLine{00170\ \textcolor{preprocessor}{\#define\ AP\_GROUPEND\ \ \ \ \ \{\ "{}"{},\ 0,\ \ \ \ \ \ \ \{\ group\_info\ :\ nullptr\ \},\ 0,\ 0xFF,\ AP\_PARAM\_NONE\ \}}}
+\DoxyCodeLine{00171\ }
+\DoxyCodeLine{00172\ \textcolor{comment}{//\ Vehicle\ defines\ for\ info\ struct}}
+\DoxyCodeLine{00173\ \textcolor{preprocessor}{\#define\ GSCALAR(v,\ name,\ def)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{\ name,\ \&AP\_PARAM\_VEHICLE\_NAME.g.v,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{def\_value\ :\ def\},\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Parameters::k\_param\_\ \#\#\ v,\ \ \ \ \ \ \ \ \ \ AP\_PARAM\_VEHICLE\_NAME.g.v.vtype\ \}}}
+\DoxyCodeLine{00174\ \textcolor{preprocessor}{\#define\ GARRAY(v,\ index,\ name,\ def)\ \ \ \ \ \ \ \ \ \ \{\ name,\ \&AP\_PARAM\_VEHICLE\_NAME.g.v[index],\ \ \ \ \ \ \ \ \ \ \ \ \{def\_value\ :\ def\},\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Parameters::k\_param\_\ \#\#\ v\ \#\#\ index,\ AP\_PARAM\_VEHICLE\_NAME.g.v[index].vtype\ \}}}
+\DoxyCodeLine{00175\ \textcolor{preprocessor}{\#define\ ASCALAR(v,\ name,\ def)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{\ name,\ (const\ void\ *)\&AP\_PARAM\_VEHICLE\_NAME.aparm.v,\ \{def\_value\ :\ def\},\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Parameters::k\_param\_\ \#\#\ v,\ \ \ \ \ \ \ \ \ \ AP\_PARAM\_VEHICLE\_NAME.aparm.v.vtype\ \}}}
+\DoxyCodeLine{00176\ \textcolor{preprocessor}{\#define\ GGROUP(v,\ name,\ class)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{\ name,\ \&AP\_PARAM\_VEHICLE\_NAME.g.v,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{group\_info\ :\ class::var\_info\},\ \ \ \ \ \ 0,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Parameters::k\_param\_\ \#\#\ v,\ \ \ \ \ \ \ \ \ \ AP\_PARAM\_GROUP\ \}}}
+\DoxyCodeLine{00177\ \textcolor{preprocessor}{\#define\ GOBJECT(v,\ name,\ class)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \{\ name,\ (const\ void\ *)\&AP\_PARAM\_VEHICLE\_NAME.v,\ \ \ \ \ \ \ \{group\_info\ :\ class::var\_info\},\ \ \ \ \ \ 0,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Parameters::k\_param\_\ \#\#\ v,\ \ \ \ \ \ \ \ \ \ AP\_PARAM\_GROUP\ \}}}
+\DoxyCodeLine{00178\ \textcolor{preprocessor}{\#define\ GOBJECTPTR(v,\ name,\ class)\ \ \ \ \ \ \ \ \ \ \ \{\ name,\ (const\ void\ *)\&AP\_PARAM\_VEHICLE\_NAME.v,\ \ \ \ \ \ \ \{group\_info\ :\ class::var\_info\},\ \ \ \ \ \ AP\_PARAM\_FLAG\_POINTER,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Parameters::k\_param\_\ \#\#\ v,\ \ \ \ \ \ \ \ \ \ AP\_PARAM\_GROUP\ \}}}
+\DoxyCodeLine{00179\ \textcolor{preprocessor}{\#define\ GOBJECTVARPTR(v,\ name,\ var\_info\_ptr)\ \{\ name,\ (const\ void\ *)\&AP\_PARAM\_VEHICLE\_NAME.v,\ \ \ \ \ \ \ \{group\_info\_ptr\ :\ var\_info\_ptr\},\ \ \ \ \ AP\_PARAM\_FLAG\_POINTER\ |\ AP\_PARAM\_FLAG\_INFO\_POINTER,\ Parameters::k\_param\_\ \#\#\ v,\ \ \ \ \ \ \ \ \ \ AP\_PARAM\_GROUP\ \}}}
+\DoxyCodeLine{00180\ \textcolor{preprocessor}{\#define\ GOBJECTN(v,\ pname,\ name,\ class)\ \ \ \ \ \ \{\ name,\ (const\ void\ *)\&AP\_PARAM\_VEHICLE\_NAME.v,\ \ \ \ \ \ \ \{group\_info\ :\ class::var\_info\},\ \ \ \ \ \ 0,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Parameters::k\_param\_\ \#\#\ pname,\ \ \ \ \ \ AP\_PARAM\_GROUP\ \}}}
+\DoxyCodeLine{00181\ \textcolor{preprocessor}{\#define\ PARAM\_VEHICLE\_INFO\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{\ "{}"{},\ \ \ (const\ void\ *)\&AP\_PARAM\_VEHICLE\_NAME,\ \ \ \ \ \ \ \ \ \{group\_info\ :\ AP\_Vehicle::var\_info\},\ 0,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Parameters::k\_param\_vehicle,\ \ \ \ \ \ \ \ AP\_PARAM\_GROUP\ \}}}
+\DoxyCodeLine{00182\ \textcolor{preprocessor}{\#define\ AP\_VAREND\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{\ "{}"{},\ \ \ nullptr,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \{group\_info\ :\ nullptr\ \},\ \ \ \ \ \ \ \ \ \ \ \ \ 0,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ AP\_PARAM\_NONE\ \}}}
+\DoxyCodeLine{00183\ \textcolor{preprocessor}{\#define\ AP\_GROUP\_ELEM\_IDX(subgrp\_idx,\ grp\_idx)\ (grp\_idx\ <<\ 6\ |\ subgrp\_idx)}}
+\DoxyCodeLine{00184\ }
+\DoxyCodeLine{00185\ \textcolor{keyword}{enum}\ \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\_var\_type}}\ \{}
+\DoxyCodeLine{00186\ \ \ \ \ \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9aa8690dbba25af279994dcbc242a55d377}{AP\_PARAM\_NONE}}\ \ \ \ =\ 0,}
+\DoxyCodeLine{00187\ \ \ \ \ \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9aae846a3e359a88214fe754f3862bc9347}{AP\_PARAM\_INT8}}\ \ \ \ =\ 1,}
+\DoxyCodeLine{00188\ \ \ \ \ \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9aa0b4d6edc70defa90b393a877f6178d42}{AP\_PARAM\_INT16}}\ \ \ =\ 2,}
+\DoxyCodeLine{00189\ \ \ \ \ \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9aa4cc8155d0281f24ea7d8069ad6004395}{AP\_PARAM\_INT32}}\ \ \ =\ 3,}
+\DoxyCodeLine{00190\ \ \ \ \ \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9aa6b298bc938d9667ff3d25c0e8b94c349}{AP\_PARAM\_FLOAT}}\ \ \ =\ 4,}
+\DoxyCodeLine{00191\ \ \ \ \ \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9aa846f7330cec6d6a4b9adb1b08346ba67}{AP\_PARAM\_VECTOR3F}}=\ 5,}
+\DoxyCodeLine{00192\ \ \ \ \ \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9aa490b5a43eccfbe00965b45cb52ddd273}{AP\_PARAM\_GROUP}}\ \ \ =\ 6,}
+\DoxyCodeLine{00193\ \};}
+\DoxyCodeLine{00194\ }
+\DoxyCodeLine{00195\ }
+\DoxyCodeLine{00200\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_a_p___param_a3a9dcd30ce45afcca72e2687980cf238}{AP\_Param}}}
+\DoxyCodeLine{00201\ \{}
+\DoxyCodeLine{00202\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00203\ \ \ \ \ \textcolor{comment}{//\ the\ Info\ and\ GroupInfo\ structures\ are\ passed\ by\ the\ main}}
+\DoxyCodeLine{00204\ \ \ \ \ \textcolor{comment}{//\ program\ in\ setup()\ to\ give\ information\ on\ how\ variables\ are}}
+\DoxyCodeLine{00205\ \ \ \ \ \textcolor{comment}{//\ named\ and\ their\ location\ in\ memory}}
+\DoxyCodeLine{00206\ \ \ \ \ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_a_p___param_1_1_group_info}{GroupInfo}}\ \{}
+\DoxyCodeLine{00207\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *\mbox{\hyperlink{struct_a_p___param_1_1_group_info_a456e80117243e79653e13dbeb3e6ab41}{name}};}
+\DoxyCodeLine{00208\ \ \ \ \ \ \ \ \ ptrdiff\_t\ \mbox{\hyperlink{struct_a_p___param_1_1_group_info_af57eb701edaefe1e858d93e06675f071}{offset}};\ \textcolor{comment}{//\ offset\ within\ the\ object}}
+\DoxyCodeLine{00209\ \ \ \ \ \ \ \ \ \textcolor{keyword}{union\ }\{}
+\DoxyCodeLine{00210\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_a_p___param_1_1_group_info}{GroupInfo}}\ *\mbox{\hyperlink{struct_a_p___param_1_1_group_info_a10ec6daa58c1d72f6590370ad9988188}{group\_info}};}
+\DoxyCodeLine{00211\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_a_p___param_1_1_group_info}{GroupInfo}}\ **\mbox{\hyperlink{struct_a_p___param_1_1_group_info_a96bd62bc180a4b9077c06e159be41f61}{group\_info\_ptr}};\ \textcolor{comment}{//\ when\ AP\_PARAM\_FLAG\_INFO\_POINTER\ is\ set\ in\ flags}}
+\DoxyCodeLine{00212\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{struct_a_p___param_1_1_group_info_a47f4570efebdd611eb8c2e88ee89bb2a}{def\_value}};}
+\DoxyCodeLine{00213\ \ \ \ \ \ \ \ \ \ \ \ \ ptrdiff\_t\ \mbox{\hyperlink{struct_a_p___param_1_1_group_info_a7c0131e84868c314b0d2490eab6f4da7}{def\_value\_offset}};\ \textcolor{comment}{//\ Default\ value\ offset\ from\ param\ object,\ when\ AP\_PARAM\_FLAG\_DEFAULT\_POINTER\ is\ set\ in\ flags}}
+\DoxyCodeLine{00214\ \ \ \ \ \ \ \ \ \};}
+\DoxyCodeLine{00215\ \ \ \ \ \ \ \ \ uint16\_t\ \mbox{\hyperlink{struct_a_p___param_1_1_group_info_a70fb1ee5967dea118668e398b2318b56}{flags}};}
+\DoxyCodeLine{00216\ \ \ \ \ \ \ \ \ uint8\_t\ \mbox{\hyperlink{struct_a_p___param_1_1_group_info_a06b35095a2367f24a17376f49abbb117}{idx}};\ \ \textcolor{comment}{//\ identifier\ within\ the\ group}}
+\DoxyCodeLine{00217\ \ \ \ \ \ \ \ \ uint8\_t\ \mbox{\hyperlink{struct_a_p___param_1_1_group_info_a4dc64c8274dfa2fff19a3e41b4ccbaf3}{type}};\ \textcolor{comment}{//\ AP\_PARAM\_*}}
+\DoxyCodeLine{00218\ \ \ \ \ \};}
+\DoxyCodeLine{00219\ \ \ \ \ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_a_p___param_1_1_info}{Info}}\ \{}
+\DoxyCodeLine{00220\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *\mbox{\hyperlink{struct_a_p___param_1_1_info_a9b9a00c06aa94931b0ed1dbaf4180d83}{name}};}
+\DoxyCodeLine{00221\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{void}\ *\mbox{\hyperlink{struct_a_p___param_1_1_info_acfff971d910bc6e2b07b2da819a98906}{ptr}};\ \ \ \ \textcolor{comment}{//\ pointer\ to\ the\ variable\ in\ memory}}
+\DoxyCodeLine{00222\ \ \ \ \ \ \ \ \ \textcolor{keyword}{union\ }\{}
+\DoxyCodeLine{00223\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_a_p___param_1_1_group_info}{GroupInfo}}\ *\mbox{\hyperlink{struct_a_p___param_1_1_info_a75a6f74969868dcdf8e61f56228c0a7e}{group\_info}};}
+\DoxyCodeLine{00224\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_a_p___param_1_1_group_info}{GroupInfo}}\ **\mbox{\hyperlink{struct_a_p___param_1_1_info_a25f9f5af2af814b4d80aa118ffdcd350}{group\_info\_ptr}};\ \textcolor{comment}{//\ when\ AP\_PARAM\_FLAG\_INFO\_POINTER\ is\ set\ in\ flags}}
+\DoxyCodeLine{00225\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{struct_a_p___param_1_1_info_afbfa747bf6de5fd31b47f73a38dda8e0}{def\_value}};}
+\DoxyCodeLine{00226\ \ \ \ \ \ \ \ \ \ \ \ \ ptrdiff\_t\ \mbox{\hyperlink{struct_a_p___param_1_1_info_a3a756ac8b07ced98e75cfffd31c2fa99}{def\_value\_offset}};\ \textcolor{comment}{//\ Default\ value\ offset\ from\ param\ object,\ when\ AP\_PARAM\_FLAG\_DEFAULT\_POINTER\ is\ set\ in\ flags}}
+\DoxyCodeLine{00227\ \ \ \ \ \ \ \ \ \};}
+\DoxyCodeLine{00228\ \ \ \ \ \ \ \ \ uint16\_t\ \mbox{\hyperlink{struct_a_p___param_1_1_info_a9d89f8f6367f6160323a4ffc633fcebb}{flags}};}
+\DoxyCodeLine{00229\ \ \ \ \ \ \ \ \ uint16\_t\ \mbox{\hyperlink{struct_a_p___param_1_1_info_ad45c35da6df661e9d8e73516552f78d2}{key}};\ \textcolor{comment}{//\ k\_param\_*}}
+\DoxyCodeLine{00230\ \ \ \ \ \ \ \ \ uint8\_t\ \mbox{\hyperlink{struct_a_p___param_1_1_info_a3562e75600017dc7fb963239ba8808a4}{type}};\ \textcolor{comment}{//\ AP\_PARAM\_*}}
+\DoxyCodeLine{00231\ \ \ \ \ \};}
+\DoxyCodeLine{00232\ \ \ \ \ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_a_p___param_1_1_conversion_info}{ConversionInfo}}\ \{}
+\DoxyCodeLine{00233\ \ \ \ \ \ \ \ \ uint16\_t\ \mbox{\hyperlink{struct_a_p___param_1_1_conversion_info_a75ff5c9be71f27763a405bb41e0c0aff}{old\_key}};\ \textcolor{comment}{//\ k\_param\_*}}
+\DoxyCodeLine{00234\ \ \ \ \ \ \ \ \ uint32\_t\ \mbox{\hyperlink{struct_a_p___param_1_1_conversion_info_ac734a9afbd723a353dd23e05006c8f90}{old\_group\_element}};\ \textcolor{comment}{//\ index\ in\ old\ object}}
+\DoxyCodeLine{00235\ \ \ \ \ \ \ \ \ \textcolor{keyword}{enum}\ \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\_var\_type}}\ \mbox{\hyperlink{struct_a_p___param_1_1_conversion_info_aefe1f37268bb6e4cdb0920db26127a7f}{type}};\ \textcolor{comment}{//\ AP\_PARAM\_*}}
+\DoxyCodeLine{00236\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *\mbox{\hyperlink{struct_a_p___param_1_1_conversion_info_aa376577857a1ea9b08066301d807110c}{new\_name}};}
+\DoxyCodeLine{00237\ \ \ \ \ \};}
+\DoxyCodeLine{00238\ }
+\DoxyCodeLine{00239\ \ \ \ \ \textcolor{comment}{//\ param\ default\ table\ element}}
+\DoxyCodeLine{00240\ \ \ \ \ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_a_p___param_1_1defaults__table__struct}{defaults\_table\_struct}}\ \{}
+\DoxyCodeLine{00241\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *\mbox{\hyperlink{struct_a_p___param_1_1defaults__table__struct_aafbbeb49ae6e2bf9ad41b1011ad7004a}{name}};\ \ \ \textcolor{comment}{//\ parameter\ name}}
+\DoxyCodeLine{00242\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{struct_a_p___param_1_1defaults__table__struct_a5337e3d04af4f4723bda22638f8661df}{value}};\ \ \ \ \ \ \ \ \textcolor{comment}{//\ parameter\ value}}
+\DoxyCodeLine{00243\ \ \ \ \ \};}
+\DoxyCodeLine{00244\ }
+\DoxyCodeLine{00245\ \ \ \ \ \textcolor{comment}{//\ called\ once\ at\ startup\ to\ setup\ the\ \_var\_info[]\ table.\ This}}
+\DoxyCodeLine{00246\ \ \ \ \ \textcolor{comment}{//\ will\ also\ check\ the\ EEPROM\ header\ and\ re-\/initialise\ it\ if\ the}}
+\DoxyCodeLine{00247\ \ \ \ \ \textcolor{comment}{//\ wrong\ version\ is\ found}}
+\DoxyCodeLine{00248\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___param_acc939142d878b2e6153487e2837d9ea9}{setup}}();}
+\DoxyCodeLine{00249\ }
+\DoxyCodeLine{00250\ \ \ \ \ \textcolor{comment}{//\ constructor\ with\ var\_info}}
+\DoxyCodeLine{00251\ \ \ \ \ \mbox{\hyperlink{class_a_p___param_a3a9dcd30ce45afcca72e2687980cf238}{AP\_Param}}(\textcolor{keyword}{const}\ \textcolor{keyword}{struct}\ \mbox{\hyperlink{struct_a_p___param_1_1_info}{Info}}\ *info)}
+\DoxyCodeLine{00252\ \ \ \ \ \{}
+\DoxyCodeLine{00253\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___param_a52741b2d0175669af7dd30c582e585e0}{\_var\_info}}\ =\ info;}
+\DoxyCodeLine{00254\ \ \ \ \ \ \ \ \ uint16\_t\ i;}
+\DoxyCodeLine{00255\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (i=0;\ info[i].\mbox{\hyperlink{struct_a_p___param_1_1_info_a3562e75600017dc7fb963239ba8808a4}{type}}\ !=\ \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9aa8690dbba25af279994dcbc242a55d377}{AP\_PARAM\_NONE}};\ i++)\ ;}
+\DoxyCodeLine{00256\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___param_a3b242da463d8a82fbb0eefcfbdc474bc}{\_num\_vars}}\ =\ i;}
+\DoxyCodeLine{00257\ \textcolor{preprocessor}{\#if\ AP\_PARAM\_DYNAMIC\_ENABLED}}
+\DoxyCodeLine{00258\ \ \ \ \ \ \ \ \ \_num\_vars\_base\ =\ \mbox{\hyperlink{class_a_p___param_a3b242da463d8a82fbb0eefcfbdc474bc}{\_num\_vars}};}
+\DoxyCodeLine{00259\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00260\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{class_a_p___param_a9813f346572dded6abf5d5224cfb4cc0}{\_singleton}}\ !=\ \textcolor{keyword}{nullptr})\ \{}
+\DoxyCodeLine{00261\ \ \ \ \ \ \ \ \ \ \ \ \ AP\_HAL::panic(\textcolor{stringliteral}{"{}AP\_Param\ must\ be\ singleton"{}});}
+\DoxyCodeLine{00262\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00263\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___param_a9813f346572dded6abf5d5224cfb4cc0}{\_singleton}}\ =\ \textcolor{keyword}{this};}
+\DoxyCodeLine{00264\ \ \ \ \ \}}
+\DoxyCodeLine{00265\ }
+\DoxyCodeLine{00266\ \ \ \ \ \textcolor{comment}{//\ empty\ constructor}}
+\DoxyCodeLine{00267\ \ \ \ \ \mbox{\hyperlink{class_a_p___param_ad3c0e2e65fbfe7fbd09900b23f2c18e3}{AP\_Param}}()\ \{\}}
+\DoxyCodeLine{00268\ }
+\DoxyCodeLine{00269\ \ \ \ \ \textcolor{comment}{//\ a\ token\ used\ for\ first()/next()\ state}}
+\DoxyCodeLine{00270\ \ \ \ \ \textcolor{keyword}{typedef}\ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00271\ \ \ \ \ \ \ \ \ uint32\_t\ \mbox{\hyperlink{struct_a_p___param_1_1_param_token_a69602f2f93dfae1bb98ddeba1e9e5aa7}{key}}\ :\ 9;}
+\DoxyCodeLine{00272\ \ \ \ \ \ \ \ \ uint32\_t\ \mbox{\hyperlink{struct_a_p___param_1_1_param_token_a3653786db695d2d0c3426cee3ad58f34}{idx}}\ :\ 4;\ \textcolor{comment}{//\ offset\ into\ array\ types}}
+\DoxyCodeLine{00273\ \ \ \ \ \ \ \ \ uint32\_t\ \mbox{\hyperlink{struct_a_p___param_1_1_param_token_a903835a715c49427064ea69385c5fba4}{group\_element}}\ :\ 18;}
+\DoxyCodeLine{00274\ \ \ \ \ \ \ \ \ uint32\_t\ \mbox{\hyperlink{struct_a_p___param_1_1_param_token_a8041fc0bd3100eb59b769a0b228b640c}{last\_disabled}}\ :\ 1;}
+\DoxyCodeLine{00275\ \ \ \ \ \}\ \mbox{\hyperlink{struct_a_p___param_1_1_param_token}{ParamToken}};}
+\DoxyCodeLine{00276\ }
+\DoxyCodeLine{00277\ }
+\DoxyCodeLine{00278\ \ \ \ \ \textcolor{comment}{//\ nesting\ structure\ for\ recursive\ call\ states}}
+\DoxyCodeLine{00279\ \ \ \ \ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_a_p___param_1_1_group_nesting}{GroupNesting}}\ \{}
+\DoxyCodeLine{00280\ \ \ \ \ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ uint8\_t\ \mbox{\hyperlink{struct_a_p___param_1_1_group_nesting_aabddef4d8df6884281974a4e5ede0deb}{numlevels}}\ =\ 2;}
+\DoxyCodeLine{00281\ \ \ \ \ \ \ \ \ uint8\_t\ \mbox{\hyperlink{struct_a_p___param_1_1_group_nesting_ae7e8d61f8040d7e181e830a8f2aba5aa}{level}};}
+\DoxyCodeLine{00282\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_a_p___param_1_1_group_info}{GroupInfo}}\ *\mbox{\hyperlink{struct_a_p___param_1_1_group_nesting_ab72999d3a6528699ef2256c0f6c5a584}{group\_ret}}[\mbox{\hyperlink{struct_a_p___param_1_1_group_nesting_aabddef4d8df6884281974a4e5ede0deb}{numlevels}}];}
+\DoxyCodeLine{00283\ \ \ \ \ \};}
+\DoxyCodeLine{00284\ }
+\DoxyCodeLine{00285\ \ \ \ \ \textcolor{comment}{//\ return\ true\ if\ AP\_Param\ has\ been\ initialised\ via\ setup()}}
+\DoxyCodeLine{00286\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___param_af14eb5cbdfdabe644a526a181927de38}{initialised}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00287\ }
+\DoxyCodeLine{00288\ \ \ \ \ \textcolor{comment}{//\ the\ 'group\_id'\ of\ a\ element\ of\ a\ group\ is\ the\ 18\ bit\ identifier}}
+\DoxyCodeLine{00289\ \ \ \ \ \textcolor{comment}{//\ used\ to\ distinguish\ between\ this\ element\ of\ the\ group\ and\ other}}
+\DoxyCodeLine{00290\ \ \ \ \ \textcolor{comment}{//\ elements\ of\ the\ same\ group.\ It\ is\ calculated\ using\ a\ bit\ shift\ per}}
+\DoxyCodeLine{00291\ \ \ \ \ \textcolor{comment}{//\ level\ of\ nesting,\ so\ the\ first\ level\ of\ nesting\ gets\ 6\ bits\ the\ 2nd}}
+\DoxyCodeLine{00292\ \ \ \ \ \textcolor{comment}{//\ level\ gets\ the\ next\ 6\ bits,\ and\ the\ 3rd\ level\ gets\ the\ last\ 6}}
+\DoxyCodeLine{00293\ \ \ \ \ \textcolor{comment}{//\ bits.\ This\ limits\ groups\ to\ having\ at\ most\ 64\ elements.}}
+\DoxyCodeLine{00294\ \ \ \ \ \textcolor{keyword}{static}\ uint32\_t\ \mbox{\hyperlink{class_a_p___param_a90f6be43b427d44475380211164f8292}{group\_id}}(\textcolor{keyword}{const}\ \textcolor{keyword}{struct}\ \mbox{\hyperlink{struct_a_p___param_1_1_group_info}{GroupInfo}}\ *grpinfo,\ uint32\_t\ base,\ uint8\_t\ i,\ uint8\_t\ shift);}
+\DoxyCodeLine{00295\ }
+\DoxyCodeLine{00308\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___param_a7ea9a0b102caf76cfcf7b7c6b39d26b2}{copy\_name\_info}}(\textcolor{keyword}{const}\ \textcolor{keyword}{struct}\ \mbox{\hyperlink{struct_a_p___param_1_1_info}{AP\_Param::Info}}\ *info,}
+\DoxyCodeLine{00309\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keyword}{struct}\ \mbox{\hyperlink{struct_a_p___param_1_1_group_info}{GroupInfo}}\ *ginfo,}
+\DoxyCodeLine{00310\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keyword}{struct}\ \mbox{\hyperlink{struct_a_p___param_1_1_group_nesting}{GroupNesting}}\ \&group\_nesting,}
+\DoxyCodeLine{00311\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint8\_t\ idx,\ \textcolor{keywordtype}{char}\ *buffer,\ \textcolor{keywordtype}{size\_t}\ bufferSize,\ \textcolor{keywordtype}{bool}\ force\_scalar=\textcolor{keyword}{false})\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00312\ }
+\DoxyCodeLine{00317\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___param_aef8025ccab48c6288b895fc5656ff384}{copy\_name\_token}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{struct_a_p___param_1_1_param_token}{ParamToken}}\ \&token,\ \textcolor{keywordtype}{char}\ *buffer,\ \textcolor{keywordtype}{size\_t}\ bufferSize,\ \textcolor{keywordtype}{bool}\ force\_scalar=\textcolor{keyword}{false})\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00318\ }
+\DoxyCodeLine{00328\ \ \ \ \ \textcolor{keyword}{static}\ \mbox{\hyperlink{class_a_p___param_a3a9dcd30ce45afcca72e2687980cf238}{AP\_Param}}\ *\ \mbox{\hyperlink{class_a_p___param_a6ad46b205eda30d7723692e545ff43c8}{find}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *name,\ \textcolor{keyword}{enum}\ \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\_var\_type}}\ *ptype,\ uint16\_t\ *flags\ =\ \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00329\ }
+\DoxyCodeLine{00335\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___param_a2b48c93dbe81f66160ffcd23f1d89dc4}{set\_default\_by\_name}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *name,\ \textcolor{keywordtype}{float}\ value);}
+\DoxyCodeLine{00336\ }
+\DoxyCodeLine{00341\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___param_a0c15e6322af82416e599f89db54501e6}{set\_defaults\_from\_table}}(\textcolor{keyword}{const}\ \textcolor{keyword}{struct}\ \mbox{\hyperlink{struct_a_p___param_1_1defaults__table__struct}{defaults\_table\_struct}}\ *table,\ uint8\_t\ count);}
+\DoxyCodeLine{00342\ }
+\DoxyCodeLine{00348\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___param_a9b46d57505371f42cd66d103df3a55a8}{set\_by\_name}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *name,\ \textcolor{keywordtype}{float}\ value);}
+\DoxyCodeLine{00349\ }
+\DoxyCodeLine{00355\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___param_af71da19677d3ead309cbd69de9fee203}{get}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *name,\ \textcolor{keywordtype}{float}\ \&value);}
+\DoxyCodeLine{00356\ }
+\DoxyCodeLine{00362\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___param_ac821b09bbf13b79a0a6b30c58deaf4a7}{set\_and\_save\_by\_name}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *name,\ \textcolor{keywordtype}{float}\ value);}
+\DoxyCodeLine{00363\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___param_a6750042a4420be76bddcb6373a3054cf}{set\_and\_save\_by\_name\_ifchanged}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *name,\ \textcolor{keywordtype}{float}\ value);}
+\DoxyCodeLine{00364\ }
+\DoxyCodeLine{00372\ \ \ \ \ \textcolor{keyword}{static}\ \mbox{\hyperlink{class_a_p___param_a3a9dcd30ce45afcca72e2687980cf238}{AP\_Param}}\ *\ \mbox{\hyperlink{class_a_p___param_acab771c52831e63c3985007ff9f59330}{find\_by\_index}}(uint16\_t\ idx,\ \textcolor{keyword}{enum}\ \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\_var\_type}}\ *ptype,\ \mbox{\hyperlink{struct_a_p___param_1_1_param_token}{ParamToken}}\ *token);}
+\DoxyCodeLine{00373\ }
+\DoxyCodeLine{00374\ \ \ \ \ \textcolor{comment}{//\ by-\/name\ equivalent\ of\ find\_by\_index()}}
+\DoxyCodeLine{00375\ \ \ \ \ \textcolor{keyword}{static}\ \mbox{\hyperlink{class_a_p___param_a3a9dcd30ce45afcca72e2687980cf238}{AP\_Param}}*\ \mbox{\hyperlink{class_a_p___param_a77eb057f369c0758d6b07156d653679f}{find\_by\_name}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ name,\ \textcolor{keyword}{enum}\ \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\_var\_type}}\ *ptype,\ \mbox{\hyperlink{struct_a_p___param_1_1_param_token}{ParamToken}}\ *token);}
+\DoxyCodeLine{00376\ }
+\DoxyCodeLine{00382\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___param_aa15dd4117be49f3d129f4c3c1799644b}{find\_key\_by\_pointer\_group}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{void}\ *ptr,\ uint16\_t\ vindex,\ \textcolor{keyword}{const}\ \textcolor{keyword}{struct}\ \mbox{\hyperlink{struct_a_p___param_1_1_group_info}{GroupInfo}}\ *group\_info,}
+\DoxyCodeLine{00383\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ptrdiff\_t\ offset,\ uint16\_t\ \&key);}
+\DoxyCodeLine{00384\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___param_ae37c408fb6a06737f2010ef54f7df704}{find\_key\_by\_pointer}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{void}\ *ptr,\ uint16\_t\ \&key);}
+\DoxyCodeLine{00385\ }
+\DoxyCodeLine{00391\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___param_a97a7b5f898c84c99cb57c76d4ddc870c}{find\_top\_level\_key\_by\_pointer}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{void}\ *ptr,\ uint16\_t\ \&key);}
+\DoxyCodeLine{00392\ }
+\DoxyCodeLine{00393\ }
+\DoxyCodeLine{00396\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___param_afdc8ffa1c4e29c3a535b332a5a6346bd}{notify}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00397\ }
+\DoxyCodeLine{00404\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___param_a00d58a1da53daf1234b84e7e5061ce72}{save\_sync}}(\textcolor{keywordtype}{bool}\ force\_save,\ \textcolor{keywordtype}{bool}\ send\_to\_gcs);}
+\DoxyCodeLine{00405\ }
+\DoxyCodeLine{00408\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___param_a148701a80b7a045d03afe890265fcbfd}{flush}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00409\ }
+\DoxyCodeLine{00414\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___param_a7dafa445dc17b3238fef6b6787c3948a}{save}}(\textcolor{keywordtype}{bool}\ force\_save=\textcolor{keyword}{false});}
+\DoxyCodeLine{00415\ }
+\DoxyCodeLine{00420\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___param_acc7389e0ddc7f46347692a18c43a8d80}{load}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00421\ }
+\DoxyCodeLine{00430\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___param_afee4aee9498a8f9cbeb665a0016c4e11}{load\_all}}();}
+\DoxyCodeLine{00431\ }
+\DoxyCodeLine{00432\ \ \ \ \ \textcolor{comment}{//\ return\ true\ if\ eeprom\ is\ full,\ used\ for\ arming\ check}}
+\DoxyCodeLine{00433\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___param_abf8c94e91de30c4fcd20053e2b4e5c61}{get\_eeprom\_full}}(\textcolor{keywordtype}{void})\ \{}
+\DoxyCodeLine{00434\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_p___param_a2837742da3f69c16b6dc40d657ca75d5}{eeprom\_full}};}
+\DoxyCodeLine{00435\ \ \ \ \ \}}
+\DoxyCodeLine{00436\ }
+\DoxyCodeLine{00437\ \ \ \ \ \textcolor{comment}{//\ returns\ storage\ space\ used:}}
+\DoxyCodeLine{00438\ \ \ \ \ \textcolor{keyword}{static}\ uint16\_t\ \mbox{\hyperlink{class_a_p___param_af6822850cbb6d43228cd60865aa40a51}{storage\_used}}()\ \{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_p___param_aca4fcb628da02437df78866dbf70a74c}{sentinel\_offset}};\ \}}
+\DoxyCodeLine{00439\ }
+\DoxyCodeLine{00440\ \ \ \ \ \textcolor{comment}{//\ returns\ storage\ space\ :}}
+\DoxyCodeLine{00441\ \ \ \ \ \textcolor{keyword}{static}\ uint16\_t\ \mbox{\hyperlink{class_a_p___param_aa5dc06750c34266bd8b3e67be31c407e}{storage\_size}}()\ \{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_p___param_adfdd76b9b1eadd87f6e0752afa5008f6}{\_storage}}.size();\ \}}
+\DoxyCodeLine{00442\ }
+\DoxyCodeLine{00445\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___param_aea6b0a83f63168c9dd20c294c5d3597e}{reload\_defaults\_file}}(\textcolor{keywordtype}{bool}\ last\_pass);}
+\DoxyCodeLine{00446\ }
+\DoxyCodeLine{00447\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___param_aa77bffb8e31b126d527b6b65cb430e2c}{load\_object\_from\_eeprom}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{void}\ *object\_pointer,\ \textcolor{keyword}{const}\ \textcolor{keyword}{struct}\ GroupInfo\ *group\_info);}
+\DoxyCodeLine{00448\ }
+\DoxyCodeLine{00449\ \ \ \ \ \textcolor{comment}{//\ set\ a\ AP\_Param\ variable\ to\ a\ specified\ value}}
+\DoxyCodeLine{00450\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___param_acd4b14f793c37f162e298761d2155ca6}{set\_value}}(\textcolor{keyword}{enum}\ \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\_var\_type}}\ type,\ \textcolor{keywordtype}{void}\ *ptr,\ \textcolor{keywordtype}{float}\ def\_value);}
+\DoxyCodeLine{00451\ }
+\DoxyCodeLine{00452\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00453\ \textcolor{comment}{\ \ \ \ \ \ set\ a\ parameter\ to\ a\ float}}
+\DoxyCodeLine{00454\ \textcolor{comment}{\ \ \ \ */}}
+\DoxyCodeLine{00455\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___param_a8e39a797c459da1df94a40bb92e8ea2b}{set\_float}}(\textcolor{keywordtype}{float}\ value,\ \textcolor{keyword}{enum}\ \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\_var\_type}}\ var\_type);}
+\DoxyCodeLine{00456\ }
+\DoxyCodeLine{00457\ \ \ \ \ \textcolor{comment}{//\ load\ default\ values\ for\ scalars\ in\ a\ group}}
+\DoxyCodeLine{00458\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___param_a5f6dcfce1c0a79cf5bd81283e22f3201}{setup\_object\_defaults}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{void}\ *object\_pointer,\ \textcolor{keyword}{const}\ \textcolor{keyword}{struct}\ GroupInfo\ *group\_info);}
+\DoxyCodeLine{00459\ }
+\DoxyCodeLine{00460\ \ \ \ \ \textcolor{comment}{//\ set\ a\ value\ directly\ in\ an\ object.}}
+\DoxyCodeLine{00461\ \ \ \ \ \textcolor{comment}{//\ return\ true\ if\ the\ name\ was\ found\ and\ set,\ else\ false.}}
+\DoxyCodeLine{00462\ \ \ \ \ \textcolor{comment}{//\ This\ should\ only\ be\ used\ by\ example\ code,\ not\ by\ mainline\ vehicle\ code}}
+\DoxyCodeLine{00463\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___param_a072dc7b90b285f8905f9d6be909e2caf}{set\_object\_value}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{void}\ *object\_pointer,}
+\DoxyCodeLine{00464\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keyword}{struct}\ GroupInfo\ *group\_info,}
+\DoxyCodeLine{00465\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *name,\ \textcolor{keywordtype}{float}\ value);}
+\DoxyCodeLine{00466\ }
+\DoxyCodeLine{00467\ \ \ \ \ \textcolor{comment}{//\ load\ default\ values\ for\ all\ scalars\ in\ the\ main\ sketch.\ This}}
+\DoxyCodeLine{00468\ \ \ \ \ \textcolor{comment}{//\ does\ not\ recurse\ into\ the\ sub-\/objects\ \ \ \ }}
+\DoxyCodeLine{00469\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___param_a2f705bc582632a571fe8d587709fe3fe}{setup\_sketch\_defaults}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00470\ }
+\DoxyCodeLine{00471\ \ \ \ \ \textcolor{comment}{//\ find\ an\ old\ parameter\ and\ return\ it.}}
+\DoxyCodeLine{00472\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___param_a857c14c819b6d550957d0f9c56c379d0}{find\_old\_parameter}}(\textcolor{keyword}{const}\ \textcolor{keyword}{struct}\ ConversionInfo\ *info,\ \mbox{\hyperlink{class_a_p___param}{AP\_Param}}\ *value);}
+\DoxyCodeLine{00473\ }
+\DoxyCodeLine{00474\ \ \ \ \ \textcolor{comment}{//\ convert\ old\ vehicle\ parameters\ to\ new\ object\ parameters}}
+\DoxyCodeLine{00475\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___param_ab0fc2976026f41763aa102cd2e67fbb0}{convert\_old\_parameters}}(\textcolor{keyword}{const}\ \textcolor{keyword}{struct}\ ConversionInfo\ *conversion\_table,\ uint8\_t\ table\_size,\ uint8\_t\ flags=0);}
+\DoxyCodeLine{00476\ \ \ \ \ \textcolor{comment}{//\ convert\ old\ vehicle\ parameters\ to\ new\ object\ parameters\ with\ scaling\ -\/\ assumes\ we\ use\ the\ same\ scaling\ factor\ for\ all\ values\ in\ the\ table}}
+\DoxyCodeLine{00477\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___param_a3238bb83904d0abba1667c71c2d377d3}{convert\_old\_parameters\_scaled}}(\textcolor{keyword}{const}\ ConversionInfo\ *conversion\_table,\ uint8\_t\ table\_size,\ \textcolor{keywordtype}{float}\ scaler,\ uint8\_t\ flags);}
+\DoxyCodeLine{00478\ }
+\DoxyCodeLine{00479\ \ \ \ \ \textcolor{comment}{//\ convert\ an\ object\ which\ was\ stored\ in\ a\ vehicle's\ G2\ into\ a\ new}}
+\DoxyCodeLine{00480\ \ \ \ \ \textcolor{comment}{//\ object\ in\ AP\_Vehicle.cpp:}}
+\DoxyCodeLine{00481\ \ \ \ \ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_a_p___param_1_1_g2_object_conversion}{G2ObjectConversion}}\ \{}
+\DoxyCodeLine{00482\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ *\mbox{\hyperlink{struct_a_p___param_1_1_g2_object_conversion_a4b6dab618a3736cbf310d4d6e3cdf918}{object\_pointer}};}
+\DoxyCodeLine{00483\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_a_p___param_1_1_group_info}{AP\_Param::GroupInfo}}\ *\mbox{\hyperlink{struct_a_p___param_1_1_g2_object_conversion_a3213d7c97d4bb45dd16cedd117fc2fcf}{var\_info}};}
+\DoxyCodeLine{00484\ \ \ \ \ \ \ \ \ uint16\_t\ \mbox{\hyperlink{struct_a_p___param_1_1_g2_object_conversion_ad7d66f0933d2a87696984473ca5152c9}{old\_index}};\ \ \textcolor{comment}{//\ Old\ parameter\ index\ in\ g2}}
+\DoxyCodeLine{00485\ \ \ \ \ \};}
+\DoxyCodeLine{00486\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___param_af7de5ba6240d13065d84c8122f7de6ca}{convert\_g2\_objects}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{void}\ *g2,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{struct_a_p___param_1_1_g2_object_conversion}{G2ObjectConversion}}\ g2\_conversions[],\ uint8\_t\ num\_conversions);}
+\DoxyCodeLine{00487\ }
+\DoxyCodeLine{00488\ \ \ \ \ \textcolor{comment}{//\ convert\ an\ object\ which\ was\ stored\ in\ a\ vehicle's\ top-\/level}}
+\DoxyCodeLine{00489\ \ \ \ \ \textcolor{comment}{//\ Parameters\ object\ into\ a\ new\ object\ in\ AP\_Vehicle.cpp:}}
+\DoxyCodeLine{00490\ \ \ \ \ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_a_p___param_1_1_top_level_object_conversion}{TopLevelObjectConversion}}\ \{}
+\DoxyCodeLine{00491\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ *\mbox{\hyperlink{struct_a_p___param_1_1_top_level_object_conversion_a33a58f3fbaab24e2c323c4d05556cd18}{object\_pointer}};}
+\DoxyCodeLine{00492\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_a_p___param_1_1_group_info}{AP\_Param::GroupInfo}}\ *\mbox{\hyperlink{struct_a_p___param_1_1_top_level_object_conversion_aac1100541f31ef9f90d0634bfcdc518a}{var\_info}};}
+\DoxyCodeLine{00493\ \ \ \ \ \ \ \ \ uint16\_t\ \mbox{\hyperlink{struct_a_p___param_1_1_top_level_object_conversion_a6263151e7354d84a9e1074908e8dd3cc}{old\_index}};\ \ \textcolor{comment}{//\ Old\ parameter\ index\ in\ g}}
+\DoxyCodeLine{00494\ \ \ \ \ \};}
+\DoxyCodeLine{00495\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___param_a42384b18d0008442985a90201a9c334f}{convert\_toplevel\_objects}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{struct_a_p___param_1_1_top_level_object_conversion}{TopLevelObjectConversion}}\ g2\_conversions[],\ uint8\_t\ num\_conversions);}
+\DoxyCodeLine{00496\ }
+\DoxyCodeLine{00497\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00498\ \textcolor{comment}{\ \ \ \ \ \ convert\ width\ of\ a\ parameter,\ allowing\ update\ to\ wider\ scalar}}
+\DoxyCodeLine{00499\ \textcolor{comment}{\ \ \ \ \ \ values\ without\ changing\ the\ parameter\ indexes.\ This\ will\ return}}
+\DoxyCodeLine{00500\ \textcolor{comment}{\ \ \ \ \ \ true\ if\ the\ parameter\ was\ converted\ from\ an\ old\ parameter\ value}}
+\DoxyCodeLine{00501\ \textcolor{comment}{\ \ \ \ */}}
+\DoxyCodeLine{00502\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___param_a515740f82c38439a6699834b449f4b15}{convert\_parameter\_width}}(\mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\_var\_type}}\ old\_ptype,\ \textcolor{keywordtype}{float}\ scale\_factor=1.0)\ \{}
+\DoxyCodeLine{00503\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_p___param_afba6df2010e9dad88afbb4ccbd1e03db}{\_convert\_parameter\_width}}(old\_ptype,\ scale\_factor,\ \textcolor{keyword}{false});}
+\DoxyCodeLine{00504\ \ \ \ \ \}}
+\DoxyCodeLine{00505\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___param_a39e4440056df7f38002bd908901a42aa}{convert\_centi\_parameter}}(\mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\_var\_type}}\ old\_ptype)\ \{}
+\DoxyCodeLine{00506\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_p___param_a515740f82c38439a6699834b449f4b15}{convert\_parameter\_width}}(old\_ptype,\ 0.01f);}
+\DoxyCodeLine{00507\ \ \ \ \ \}}
+\DoxyCodeLine{00508\ \ \ \ \ \textcolor{comment}{//\ Converting\ bitmasks\ should\ be\ done\ bitwise\ rather\ than\ numerically}}
+\DoxyCodeLine{00509\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___param_a0ab2a37ef11043f0b50b8569174921d1}{convert\_bitmask\_parameter\_width}}(\mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\_var\_type}}\ old\_ptype)\ \{}
+\DoxyCodeLine{00510\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_p___param_afba6df2010e9dad88afbb4ccbd1e03db}{\_convert\_parameter\_width}}(old\_ptype,\ 1.0,\ \textcolor{keyword}{true});}
+\DoxyCodeLine{00511\ \ \ \ \ \}}
+\DoxyCodeLine{00512\ }
+\DoxyCodeLine{00513\ \ \ \ \ \textcolor{comment}{//\ convert\ a\ single\ parameter\ with\ scaling}}
+\DoxyCodeLine{00514\ \ \ \ \ \textcolor{keyword}{enum}\ \{}
+\DoxyCodeLine{00515\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___param_a25876cf35b1d8e2d3c3be3a730ebe864a6bba41f9b2607ba13cbc7e9d2af77ce1}{CONVERT\_FLAG\_REVERSE}}=1,\ \textcolor{comment}{//\ handle\ \_REV\ -\/>\ \_REVERSED\ conversion}}
+\DoxyCodeLine{00516\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___param_a25876cf35b1d8e2d3c3be3a730ebe864aad41110b6b8762c01a081fe9532d905b}{CONVERT\_FLAG\_FORCE}}=2\ \ \ \ \textcolor{comment}{//\ store\ new\ value\ even\ if\ configured\ in\ eeprom\ already}}
+\DoxyCodeLine{00517\ \ \ \ \ \};}
+\DoxyCodeLine{00518\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___param_a654a77016ef0dadc5426cbeda0c70662}{convert\_old\_parameter}}(\textcolor{keyword}{const}\ \textcolor{keyword}{struct}\ ConversionInfo\ *info,\ \textcolor{keywordtype}{float}\ scaler,\ uint8\_t\ flags=0);}
+\DoxyCodeLine{00519\ }
+\DoxyCodeLine{00520\ \ \ \ \ \textcolor{comment}{//\ move\ all\ parameters\ from\ a\ class\ to\ a\ new\ location}}
+\DoxyCodeLine{00521\ \ \ \ \ \textcolor{comment}{//\ is\_top\_level:\ Is\ true\ if\ the\ class\ had\ its\ own\ top\ level\ key,\ param\_key.\ It\ is\ false\ if\ the\ class\ was\ a\ subgroup}}
+\DoxyCodeLine{00522\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___param_aed8e1906246f0fd70c9a74a03ead772c}{convert\_class}}(uint16\_t\ param\_key,\ \textcolor{keywordtype}{void}\ *object\_pointer,}
+\DoxyCodeLine{00523\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keyword}{struct}\ \mbox{\hyperlink{struct_a_p___param_1_1_group_info}{AP\_Param::GroupInfo}}\ *group\_info,}
+\DoxyCodeLine{00524\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint16\_t\ old\_index,\ \textcolor{keywordtype}{bool}\ is\_top\_level,\ \textcolor{keywordtype}{bool}\ recurse\_sub\_groups\ =\ \textcolor{keyword}{false});}
+\DoxyCodeLine{00525\ }
+\DoxyCodeLine{00526\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00527\ \textcolor{comment}{\ \ \ \ \ \ fetch\ a\ parameter\ value\ based\ on\ the\ index\ within\ a\ group.\ This}}
+\DoxyCodeLine{00528\ \textcolor{comment}{\ \ \ \ \ \ is\ used\ to\ find\ the\ old\ value\ of\ a\ parameter\ that\ has\ been}}
+\DoxyCodeLine{00529\ \textcolor{comment}{\ \ \ \ \ \ removed\ from\ an\ object.}}
+\DoxyCodeLine{00530\ \textcolor{comment}{\ \ \ \ */}}
+\DoxyCodeLine{00531\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___param_a7d77565ab07a7562f6ea1c3faf48fbc2}{get\_param\_by\_index}}(\textcolor{keywordtype}{void}\ *obj\_ptr,\ uint32\_t\ idx,\ \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\_var\_type}}\ old\_ptype,\ \textcolor{keywordtype}{void}\ *pvalue);}
+\DoxyCodeLine{00532\ \ \ \ \ }
+\DoxyCodeLine{00535\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___param_a4a86ea5356adc75cd1cf80ec01f0dfa8}{erase\_all}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00536\ }
+\DoxyCodeLine{00542\ \ \ \ \ \textcolor{keyword}{static}\ \mbox{\hyperlink{class_a_p___param}{AP\_Param}}\ *\ \ \ \ \ \ \mbox{\hyperlink{class_a_p___param_afe067264fc7cbb506e167509c22925ee}{first}}(ParamToken\ *token,\ \textcolor{keyword}{enum}\ \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\_var\_type}}\ *ptype,\ \textcolor{keywordtype}{float}\ *default\_val\ =\ \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00543\ }
+\DoxyCodeLine{00546\ \ \ \ \ \textcolor{keyword}{static}\ \mbox{\hyperlink{class_a_p___param_a3a9dcd30ce45afcca72e2687980cf238}{AP\_Param}}\ *\ \ \ \ \ \ \mbox{\hyperlink{class_a_p___param_a104ce7c318881aaa2f819194b1312b14}{next}}(\mbox{\hyperlink{struct_a_p___param_1_1_param_token}{ParamToken}}\ *token,\ \textcolor{keyword}{enum}\ \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\_var\_type}}\ *ptype)\ \{\ \textcolor{keywordflow}{return}\ \ \mbox{\hyperlink{class_a_p___param_a104ce7c318881aaa2f819194b1312b14}{next}}(token,\ ptype,\ \textcolor{keyword}{false});\ \}}
+\DoxyCodeLine{00547\ \ \ \ \ \textcolor{keyword}{static}\ \mbox{\hyperlink{class_a_p___param}{AP\_Param}}\ *\ \ \ \ \ \ \mbox{\hyperlink{class_a_p___param_a104ce7c318881aaa2f819194b1312b14}{next}}(ParamToken\ *token,\ \textcolor{keyword}{enum}\ \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\_var\_type}}\ *ptype,\ \textcolor{keywordtype}{bool}\ skip\_disabled,\ \textcolor{keywordtype}{float}\ *default\_val\ =\ \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00548\ }
+\DoxyCodeLine{00551\ \ \ \ \ \textcolor{keyword}{static}\ \mbox{\hyperlink{class_a_p___param}{AP\_Param}}\ *\ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___param_a20fe2630b34a4e17577491fed11473b0}{next\_scalar}}(ParamToken\ *token,\ \textcolor{keyword}{enum}\ \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\_var\_type}}\ *ptype,\ \textcolor{keywordtype}{float}\ *default\_val\ =\ \textcolor{keyword}{nullptr});}
+\DoxyCodeLine{00552\ }
+\DoxyCodeLine{00554\ \ \ \ \ \textcolor{keyword}{static}\ uint8\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___param_a2e66d023b56a62888747cbfaaef729d9}{type\_size}}(\textcolor{keyword}{enum}\ \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\_var\_type}}\ type);}
+\DoxyCodeLine{00555\ }
+\DoxyCodeLine{00557\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___param_ad12ae5af0cf3c3e1990f4bfa0d089c47}{cast\_to\_float}}(\textcolor{keyword}{enum}\ \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\_var\_type}}\ type)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00558\ }
+\DoxyCodeLine{00559\ \ \ \ \ \textcolor{comment}{//\ check\ var\ table\ for\ consistency}}
+\DoxyCodeLine{00560\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___param_a302bc90e169dc8b9da53a8834e17e539}{check\_var\_info}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00561\ }
+\DoxyCodeLine{00562\ \ \ \ \ \textcolor{comment}{//\ return\ true\ if\ the\ parameter\ is\ configured}}
+\DoxyCodeLine{00563\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___param_ada08756cc319a3205e7593c661294c18}{configured}}(\textcolor{keywordtype}{void})\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00564\ }
+\DoxyCodeLine{00565\ \ \ \ \ \textcolor{comment}{//\ return\ true\ if\ the\ parameter\ is\ read-\/only}}
+\DoxyCodeLine{00566\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___param_aeff9ea9a11fd2a9893ee93d901665f6f}{is\_read\_only}}(\textcolor{keywordtype}{void})\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00567\ }
+\DoxyCodeLine{00568\ \ \ \ \ \textcolor{comment}{//\ return\ the\ persistent\ top\ level\ key\ for\ the\ ParamToken\ key}}
+\DoxyCodeLine{00569\ \ \ \ \ \textcolor{keyword}{static}\ uint16\_t\ \mbox{\hyperlink{class_a_p___param_a5433bb535f1d9d6fffadedd189d3db98}{get\_persistent\_key}}(uint16\_t\ key)\ \{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_p___param_a1c4adf30583dd00009e96ae3add1c862}{var\_info}}(key).\mbox{\hyperlink{struct_a_p___param_1_1_info_ad45c35da6df661e9d8e73516552f78d2}{key}};\ \}}
+\DoxyCodeLine{00570\ }
+\DoxyCodeLine{00571\ \ \ \ \ \textcolor{comment}{//\ returns\ true\ if\ this\ parameter\ should\ be\ settable\ via\ the}}
+\DoxyCodeLine{00572\ \ \ \ \ \textcolor{comment}{//\ MAVLink\ interface:}}
+\DoxyCodeLine{00573\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___param_a43a87a4884b039252fbb1aefa1e34d7d}{allow\_set\_via\_mavlink}}(uint16\_t\ flags)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00574\ }
+\DoxyCodeLine{00575\ \ \ \ \ \textcolor{comment}{//\ count\ of\ parameters\ in\ tree}}
+\DoxyCodeLine{00576\ \ \ \ \ \textcolor{keyword}{static}\ uint16\_t\ \mbox{\hyperlink{class_a_p___param_a0819a26c7b80edb7a245036d1303cc75}{count\_parameters}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00577\ }
+\DoxyCodeLine{00578\ \ \ \ \ \textcolor{comment}{//\ invalidate\ parameter\ count}}
+\DoxyCodeLine{00579\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___param_a38457dc775a3bbf8f9ae54cc0b35d3a6}{invalidate\_count}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00580\ }
+\DoxyCodeLine{00581\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___param_a7c96a1407d19e2007d65860877cf7a01}{set\_hide\_disabled\_groups}}(\textcolor{keywordtype}{bool}\ value)\ \{\ \mbox{\hyperlink{class_a_p___param_ac483727d79b70fbaa288d017069cc3d7}{\_hide\_disabled\_groups}}\ =\ value;\ \}}
+\DoxyCodeLine{00582\ }
+\DoxyCodeLine{00583\ \ \ \ \ \textcolor{comment}{//\ set\ frame\ type\ flags.\ Used\ to\ unhide\ frame\ specific\ parameters}}
+\DoxyCodeLine{00584\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___param_a4d7af345dbbcabc337089cbebc2aea32}{set\_frame\_type\_flags}}(uint16\_t\ flags\_to\_set)\ \{}
+\DoxyCodeLine{00585\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___param_a38457dc775a3bbf8f9ae54cc0b35d3a6}{invalidate\_count}}();}
+\DoxyCodeLine{00586\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___param_ab1b4f2dd58e30b9baaa3cadee0168da8}{\_frame\_type\_flags}}\ |=\ flags\_to\_set;}
+\DoxyCodeLine{00587\ \ \ \ \ \}}
+\DoxyCodeLine{00588\ }
+\DoxyCodeLine{00589\ \ \ \ \ \textcolor{comment}{//\ check\ if\ a\ given\ frame\ type\ should\ be\ included}}
+\DoxyCodeLine{00590\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___param_af535cde8cb54b9c361e199b2161980e7}{check\_frame\_type}}(uint16\_t\ flags);}
+\DoxyCodeLine{00591\ }
+\DoxyCodeLine{00592\ \textcolor{preprocessor}{\#if\ AP\_PARAM\_KEY\_DUMP}}
+\DoxyCodeLine{00594\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ show\_all(AP\_HAL::BetterStream\ *port,\ \textcolor{keywordtype}{bool}\ showKeyValues=\textcolor{keyword}{false});}
+\DoxyCodeLine{00595\ }
+\DoxyCodeLine{00597\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ show(\textcolor{keyword}{const}\ \mbox{\hyperlink{class_a_p___param}{AP\_Param}}\ *param,\ }
+\DoxyCodeLine{00598\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *name,}
+\DoxyCodeLine{00599\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{enum}\ \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\_var\_type}}\ ptype,\ }
+\DoxyCodeLine{00600\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ AP\_HAL::BetterStream\ *port);}
+\DoxyCodeLine{00601\ }
+\DoxyCodeLine{00603\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ show(\textcolor{keyword}{const}\ \mbox{\hyperlink{class_a_p___param}{AP\_Param}}\ *param,\ }
+\DoxyCodeLine{00604\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ ParamToken\ \&token,}
+\DoxyCodeLine{00605\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{enum}\ \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\_var\_type}}\ ptype,\ }
+\DoxyCodeLine{00606\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ AP\_HAL::BetterStream\ *port);}
+\DoxyCodeLine{00607\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ AP\_PARAM\_KEY\_DUMP}}
+\DoxyCodeLine{00608\ }
+\DoxyCodeLine{00609\ \ \ \ \ \textcolor{keyword}{static}\ \mbox{\hyperlink{class_a_p___param_a3a9dcd30ce45afcca72e2687980cf238}{AP\_Param}}\ *\mbox{\hyperlink{class_a_p___param_ad7404b970bbdbdb19a358980a10e6e65}{get\_singleton}}()\ \{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_p___param_a9813f346572dded6abf5d5224cfb4cc0}{\_singleton}};\ \}}
+\DoxyCodeLine{00610\ }
+\DoxyCodeLine{00611\ \textcolor{preprocessor}{\#if\ AP\_PARAM\_DYNAMIC\_ENABLED}}
+\DoxyCodeLine{00612\ \ \ \ \ \textcolor{comment}{//\ allow\ for\ dynamically\ added\ parameter\ tables\ from\ scripts}}
+\DoxyCodeLine{00613\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ add\_table(uint8\_t\ key,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *prefix,\ uint8\_t\ num\_params);}
+\DoxyCodeLine{00614\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ add\_param(uint8\_t\ key,\ uint8\_t\ param\_num,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *pname,\ \textcolor{keywordtype}{float}\ default\_value);}
+\DoxyCodeLine{00615\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ load\_int32(uint16\_t\ key,\ uint32\_t\ group\_element,\ int32\_t\ \&value);}
+\DoxyCodeLine{00616\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00617\ }
+\DoxyCodeLine{00618\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___param_a05dde147ada7d27fcff2cc6448996164}{load\_defaults\_file}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *filename,\ \textcolor{keywordtype}{bool}\ last\_pass);}
+\DoxyCodeLine{00619\ }
+\DoxyCodeLine{00620\ \textcolor{keyword}{protected}:}
+\DoxyCodeLine{00621\ }
+\DoxyCodeLine{00622\ \ \ \ \ \textcolor{comment}{//\ store\ default\ value\ in\ linked\ list}}
+\DoxyCodeLine{00623\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___param_ae1110558fda4171f6faa3956ab95dd1a}{add\_default}}(\mbox{\hyperlink{class_a_p___param_a3a9dcd30ce45afcca72e2687980cf238}{AP\_Param}}\ *ap,\ \textcolor{keywordtype}{float}\ v);}
+\DoxyCodeLine{00624\ }
+\DoxyCodeLine{00625\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00626\ \ \ \ \ \textcolor{keyword}{static}\ \mbox{\hyperlink{class_a_p___param_a3a9dcd30ce45afcca72e2687980cf238}{AP\_Param}}\ *\mbox{\hyperlink{class_a_p___param_a9813f346572dded6abf5d5224cfb4cc0}{\_singleton}};}
+\DoxyCodeLine{00627\ }
+\DoxyCodeLine{00633\ \ \ \ \ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_a_p___param_1_1_e_e_p_r_o_m__header}{EEPROM\_header}}\ \{}
+\DoxyCodeLine{00634\ \ \ \ \ \ \ \ \ uint8\_t\ \mbox{\hyperlink{struct_a_p___param_1_1_e_e_p_r_o_m__header_aa0415c82810a1f19bad34fde64037d3b}{magic}}[2];}
+\DoxyCodeLine{00635\ \ \ \ \ \ \ \ \ uint8\_t\ \mbox{\hyperlink{struct_a_p___param_1_1_e_e_p_r_o_m__header_a1b5741f7b455d1e4b592de988914050e}{revision}};}
+\DoxyCodeLine{00636\ \ \ \ \ \ \ \ \ uint8\_t\ \mbox{\hyperlink{struct_a_p___param_1_1_e_e_p_r_o_m__header_a2c1ec76fdd0a59af3f704bdec2102b37}{spare}};}
+\DoxyCodeLine{00637\ \ \ \ \ \};}
+\DoxyCodeLine{00638\ \ \ \ \ \textcolor{keyword}{static\_assert}(\textcolor{keyword}{sizeof}(\textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_a_p___param_1_1_e_e_p_r_o_m__header}{EEPROM\_header}})\ ==\ 4,\ \textcolor{stringliteral}{"{}Bad\ EEPROM\_header\ size!"{}});}
+\DoxyCodeLine{00639\ }
+\DoxyCodeLine{00640\ \ \ \ \ \textcolor{keyword}{static}\ uint16\_t\ \mbox{\hyperlink{class_a_p___param_aca4fcb628da02437df78866dbf70a74c}{sentinel\_offset}};}
+\DoxyCodeLine{00641\ }
+\DoxyCodeLine{00642\ \textcolor{comment}{/*\ This\ header\ is\ prepended\ to\ a\ variable\ stored\ in\ EEPROM.}}
+\DoxyCodeLine{00643\ \textcolor{comment}{\ *\ \ The\ meaning\ is\ as\ follows:}}
+\DoxyCodeLine{00644\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00645\ \textcolor{comment}{\ *\ \ -\/\ key:\ the\ k\_param\ enum\ value\ from\ Parameter.h\ in\ the\ sketch}}
+\DoxyCodeLine{00646\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00647\ \textcolor{comment}{\ *\ \ -\/\ group\_element:\ This\ is\ zero\ for\ top\ level\ parameters.\ For}}
+\DoxyCodeLine{00648\ \textcolor{comment}{\ *\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ parameters\ stored\ within\ an\ object\ this\ is\ divided}}
+\DoxyCodeLine{00649\ \textcolor{comment}{\ *\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ into\ 3\ lots\ of\ 6\ bits,\ allowing\ for\ three\ levels}}
+\DoxyCodeLine{00650\ \textcolor{comment}{\ *\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ of\ object\ to\ be\ stored\ in\ the\ eeprom}}
+\DoxyCodeLine{00651\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00652\ \textcolor{comment}{\ *\ \ -\/\ type:\ the\ ap\_var\_type\ value\ for\ the\ variable}}
+\DoxyCodeLine{00653\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00654\ \ \ \ \ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_a_p___param_1_1_param__header}{Param\_header}}\ \{}
+\DoxyCodeLine{00655\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ to\ get\ 9\ bits\ for\ key\ we\ needed\ to\ split\ it\ into\ two\ parts\ to\ keep\ binary\ compatibility}}
+\DoxyCodeLine{00656\ \ \ \ \ \ \ \ \ uint32\_t\ \mbox{\hyperlink{struct_a_p___param_1_1_param__header_abfb0eb8e8335e891de29e76f0e319ba7}{key\_low}}\ :\ 8;}
+\DoxyCodeLine{00657\ \ \ \ \ \ \ \ \ uint32\_t\ \mbox{\hyperlink{struct_a_p___param_1_1_param__header_a6b870102d956d9adf4a9c0d13c125a62}{type}}\ :\ 5;}
+\DoxyCodeLine{00658\ \ \ \ \ \ \ \ \ uint32\_t\ \mbox{\hyperlink{struct_a_p___param_1_1_param__header_a6524d8a9793f35f7ce4014e39aca8007}{key\_high}}\ :\ 1;}
+\DoxyCodeLine{00659\ \ \ \ \ \ \ \ \ uint32\_t\ \mbox{\hyperlink{struct_a_p___param_1_1_param__header_a2b7c91c80594ee572d6e0e003b5b88e8}{group\_element}}\ :\ 18;}
+\DoxyCodeLine{00660\ \ \ \ \ \};}
+\DoxyCodeLine{00661\ \ \ \ \ \textcolor{keyword}{static\_assert}(\textcolor{keyword}{sizeof}(\textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_a_p___param_1_1_param__header}{Param\_header}})\ ==\ 4,\ \textcolor{stringliteral}{"{}Bad\ Param\_header\ size!"{}});}
+\DoxyCodeLine{00662\ }
+\DoxyCodeLine{00663\ \ \ \ \ \textcolor{comment}{//\ number\ of\ bits\ in\ each\ level\ of\ nesting\ of\ groups}}
+\DoxyCodeLine{00664\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ uint8\_t\ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___param_a0370a4fb9960399f277d3c2e6d802733}{\_group\_level\_shift}}\ =\ 6;}
+\DoxyCodeLine{00665\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ uint8\_t\ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___param_a86cad5a37a5bc3fd4839a6f86f20becf}{\_group\_bits}}\ \ =\ 18;}
+\DoxyCodeLine{00666\ }
+\DoxyCodeLine{00667\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ uint16\_t\ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___param_ac03ec4b34dce183496d1934841a52d4c}{\_sentinel\_key}}\ \ \ =\ 0x1FF;}
+\DoxyCodeLine{00668\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ uint8\_t\ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___param_aed00b6d4f6328c7ed24daa3e4a3c6465}{\_sentinel\_type}}\ \ =\ 0x1F;}
+\DoxyCodeLine{00669\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ uint8\_t\ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___param_a681590aad7da05a0a38f38e408356f7b}{\_sentinel\_group}}\ =\ 0xFF;}
+\DoxyCodeLine{00670\ }
+\DoxyCodeLine{00671\ \ \ \ \ \textcolor{keyword}{static}\ uint16\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___param_ab1b4f2dd58e30b9baaa3cadee0168da8}{\_frame\_type\_flags}};}
+\DoxyCodeLine{00672\ }
+\DoxyCodeLine{00673\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00674\ \textcolor{comment}{\ \ \ \ \ \ this\ is\ true\ if\ when\ scanning\ a\ defaults\ file\ we\ find\ all\ of\ the\ parameters}}
+\DoxyCodeLine{00675\ \textcolor{comment}{\ \ \ \ \ */}}
+\DoxyCodeLine{00676\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___param_addeb53bb442ad1ab602289b882773f0a}{done\_all\_default\_params}};}
+\DoxyCodeLine{00677\ }
+\DoxyCodeLine{00678\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00679\ \textcolor{comment}{\ \ \ \ \ \ structure\ for\ built-\/in\ defaults\ file\ that\ can\ be\ modified\ using\ apj\_tool.py}}
+\DoxyCodeLine{00680\ \textcolor{comment}{\ \ \ \ \ */}}
+\DoxyCodeLine{00681\ \textcolor{preprocessor}{\#if\ AP\_PARAM\_MAX\_EMBEDDED\_PARAM\ >\ 0}}
+\DoxyCodeLine{00682\ \ \ \ \ \textcolor{keyword}{struct\ }PACKED\ param\_defaults\_struct\ \{}
+\DoxyCodeLine{00683\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{char}\ magic\_str[8];}
+\DoxyCodeLine{00684\ \ \ \ \ \ \ \ \ uint8\_t\ param\_magic[8];}
+\DoxyCodeLine{00685\ \ \ \ \ \ \ \ \ uint16\_t\ max\_length;}
+\DoxyCodeLine{00686\ \ \ \ \ \ \ \ \ \textcolor{keyword}{volatile}\ uint16\_t\ length;}
+\DoxyCodeLine{00687\ \ \ \ \ \ \ \ \ \textcolor{keyword}{volatile}\ \textcolor{keywordtype}{char}\ data[\mbox{\hyperlink{_a_p___param_8h_af6fabb3693660a2e8ca8e8c8026dade6}{AP\_PARAM\_MAX\_EMBEDDED\_PARAM}}];}
+\DoxyCodeLine{00688\ \ \ \ \ \};}
+\DoxyCodeLine{00689\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ param\_defaults\_struct\ param\_defaults\_data;}
+\DoxyCodeLine{00690\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00691\ }
+\DoxyCodeLine{00692\ }
+\DoxyCodeLine{00693\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___param_ae072ebef6a2e33123ebc2cc516dd0fa7}{check\_group\_info}}(\textcolor{keyword}{const}\ \textcolor{keyword}{struct}\ GroupInfo\ *group\_info,\ uint16\_t\ *total\_size,\ }
+\DoxyCodeLine{00694\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint8\_t\ max\_bits,\ uint8\_t\ prefix\_length);}
+\DoxyCodeLine{00695\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___param_ad7f7c61cd4437ed0dfc2c4e98e280f3c}{duplicate\_key}}(uint16\_t\ vindex,\ uint16\_t\ key);}
+\DoxyCodeLine{00696\ }
+\DoxyCodeLine{00697\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___param_aa8b43d95bca6adbf5497e8102cf73857}{adjust\_group\_offset}}(uint16\_t\ vindex,\ \textcolor{keyword}{const}\ \textcolor{keyword}{struct}\ GroupInfo\ \&group\_info,\ ptrdiff\_t\ \&new\_offset);}
+\DoxyCodeLine{00698\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___param_a1dcc7820ea51e29cfb762387a9212818}{get\_base}}(\textcolor{keyword}{const}\ \textcolor{keyword}{struct}\ \mbox{\hyperlink{_a_p___g_p_s___s_b_p2_8cpp_a396856ebcc43cf8de4f145706b8f5af3}{Info}}\ \&info,\ ptrdiff\_t\ \&base);}
+\DoxyCodeLine{00699\ }
+\DoxyCodeLine{00701\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ \textcolor{keyword}{struct\ }GroupInfo\ *\mbox{\hyperlink{class_a_p___param_a69baa95e011c7a8c4a29625c558c5501}{get\_group\_info}}(\textcolor{keyword}{const}\ \textcolor{keyword}{struct}\ GroupInfo\ \&ginfo);}
+\DoxyCodeLine{00702\ }
+\DoxyCodeLine{00704\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ \textcolor{keyword}{struct\ }GroupInfo\ *\mbox{\hyperlink{class_a_p___param_a69baa95e011c7a8c4a29625c558c5501}{get\_group\_info}}(\textcolor{keyword}{const}\ \textcolor{keyword}{struct}\ \mbox{\hyperlink{_a_p___g_p_s___s_b_p2_8cpp_a396856ebcc43cf8de4f145706b8f5af3}{Info}}\ \&ginfo);}
+\DoxyCodeLine{00705\ }
+\DoxyCodeLine{00706\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{_a_p___g_p_s___s_b_p2_8cpp_a396856ebcc43cf8de4f145706b8f5af3}{Info}}\ *\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___param_a6236c6d05bc7342b57cf69a21d9afd48}{find\_var\_info\_group}}(}
+\DoxyCodeLine{00707\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keyword}{struct}\ GroupInfo\ *\ \ \ \ group\_info,}
+\DoxyCodeLine{00708\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint16\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ vindex,}
+\DoxyCodeLine{00709\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint32\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ group\_base,}
+\DoxyCodeLine{00710\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint8\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ group\_shift,}
+\DoxyCodeLine{00711\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ptrdiff\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ group\_offset,}
+\DoxyCodeLine{00712\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint32\_t\ *\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ group\_element,}
+\DoxyCodeLine{00713\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keyword}{struct}\ GroupInfo\ *\ \ \ \&group\_ret,}
+\DoxyCodeLine{00714\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{struct}\ GroupNesting\ \ \ \ \ \ \ \ \&group\_nesting,}
+\DoxyCodeLine{00715\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint8\_t\ *\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ idx)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00716\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{_a_p___g_p_s___s_b_p2_8cpp_a396856ebcc43cf8de4f145706b8f5af3}{Info}}\ *\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___param_a262ff617d4da618000056ee0766297a9}{find\_var\_info}}(}
+\DoxyCodeLine{00717\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint32\_t\ *\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ group\_element,}
+\DoxyCodeLine{00718\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keyword}{struct}\ GroupInfo\ *\ \ \&group\_ret,}
+\DoxyCodeLine{00719\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{struct}\ GroupNesting\ \ \ \ \ \ \ \&group\_nesting,}
+\DoxyCodeLine{00720\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint8\_t\ *\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ idx)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00721\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{_a_p___g_p_s___s_b_p2_8cpp_a396856ebcc43cf8de4f145706b8f5af3}{Info}}\ *\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___param_a51370aea2e46d709680f6475f5f3e7e5}{find\_var\_info\_token}}(\textcolor{keyword}{const}\ ParamToken\ \&token,}
+\DoxyCodeLine{00722\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint32\_t\ *\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ group\_element,}
+\DoxyCodeLine{00723\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keyword}{struct}\ GroupInfo\ *\ \ \&group\_ret,}
+\DoxyCodeLine{00724\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{struct}\ GroupNesting\ \ \ \ \ \ \ \&group\_nesting,}
+\DoxyCodeLine{00725\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint8\_t\ *\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ idx)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00726\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{_a_p___g_p_s___s_b_p2_8cpp_a396856ebcc43cf8de4f145706b8f5af3}{Info}}\ *\ \ \mbox{\hyperlink{class_a_p___param_a681a15cfdd0c27cac69b2a26628e2a8c}{find\_by\_header\_group}}(}
+\DoxyCodeLine{00727\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{struct}\ Param\_header\ phdr,\ \textcolor{keywordtype}{void}\ **ptr,}
+\DoxyCodeLine{00728\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint16\_t\ vindex,}
+\DoxyCodeLine{00729\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keyword}{struct}\ GroupInfo\ *group\_info,}
+\DoxyCodeLine{00730\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint32\_t\ group\_base,}
+\DoxyCodeLine{00731\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint8\_t\ group\_shift,}
+\DoxyCodeLine{00732\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ptrdiff\_t\ group\_offset);}
+\DoxyCodeLine{00733\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{_a_p___g_p_s___s_b_p2_8cpp_a396856ebcc43cf8de4f145706b8f5af3}{Info}}\ *\ \ \mbox{\hyperlink{class_a_p___param_a12ecf37b37b5bb3f4c2d43b8ac382a9a}{find\_by\_header}}(}
+\DoxyCodeLine{00734\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{struct}\ Param\_header\ phdr,}
+\DoxyCodeLine{00735\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{void}\ **ptr);}
+\DoxyCodeLine{00736\ \ \ \ \ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___param_a3d68d0bc512eb4c0d213119605dca549}{add\_vector3f\_suffix}}(}
+\DoxyCodeLine{00737\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{char}\ *buffer,}
+\DoxyCodeLine{00738\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{size\_t}\ buffer\_size,}
+\DoxyCodeLine{00739\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint8\_t\ idx)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00740\ \ \ \ \ \textcolor{keyword}{static}\ \mbox{\hyperlink{class_a_p___param}{AP\_Param}}\ *\ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___param_a6d02e2c94f578782f8f68ef0fec7a43d}{find\_group}}(}
+\DoxyCodeLine{00741\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *name,}
+\DoxyCodeLine{00742\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint16\_t\ vindex,}
+\DoxyCodeLine{00743\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ptrdiff\_t\ group\_offset,}
+\DoxyCodeLine{00744\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keyword}{struct}\ GroupInfo\ *group\_info,}
+\DoxyCodeLine{00745\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{enum}\ \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\_var\_type}}\ *ptype);}
+\DoxyCodeLine{00746\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___param_ad46ced7803eebf255a2ec2343b542ae7}{write\_sentinel}}(uint16\_t\ ofs);}
+\DoxyCodeLine{00747\ \ \ \ \ \textcolor{keyword}{static}\ uint16\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___param_a292ed97cd29eb839a301d85690d125bd}{get\_key}}(\textcolor{keyword}{const}\ Param\_header\ \&phdr);}
+\DoxyCodeLine{00748\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___param_a0d927132804c19fa222b1fcb871e7009}{set\_key}}(Param\_header\ \&phdr,\ uint16\_t\ key);}
+\DoxyCodeLine{00749\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___param_a20f0586925e8b7829756ece8f5b5ed46}{is\_sentinel}}(\textcolor{keyword}{const}\ Param\_header\ \&phrd);}
+\DoxyCodeLine{00750\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___param_aa416fb587f072ed8d8039168d122ecb4}{scan}}(}
+\DoxyCodeLine{00751\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keyword}{struct}\ Param\_header\ *phdr,}
+\DoxyCodeLine{00752\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint16\_t\ *pofs);}
+\DoxyCodeLine{00753\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___param_a6522413a505d2cc1fec14e2a735bb4ac}{eeprom\_write\_check}}(}
+\DoxyCodeLine{00754\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{void}\ *ptr,}
+\DoxyCodeLine{00755\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint16\_t\ ofs,}
+\DoxyCodeLine{00756\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint8\_t\ size);}
+\DoxyCodeLine{00757\ \ \ \ \ \textcolor{keyword}{static}\ \mbox{\hyperlink{class_a_p___param}{AP\_Param}}\ *\ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___param_acde50b6329cf5ed211f361d1b7d551ff}{next\_group}}(}
+\DoxyCodeLine{00758\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ uint16\_t\ vindex,}
+\DoxyCodeLine{00759\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keyword}{struct}\ GroupInfo\ *group\_info,}
+\DoxyCodeLine{00760\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ *found\_current,}
+\DoxyCodeLine{00761\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ uint32\_t\ group\_base,}
+\DoxyCodeLine{00762\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ uint8\_t\ group\_shift,}
+\DoxyCodeLine{00763\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ ptrdiff\_t\ group\_offset,}
+\DoxyCodeLine{00764\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ParamToken\ *token,}
+\DoxyCodeLine{00765\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{enum}\ \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\_var\_type}}\ *ptype,}
+\DoxyCodeLine{00766\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ skip\_disabled,}
+\DoxyCodeLine{00767\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ *default\_val);}
+\DoxyCodeLine{00768\ }
+\DoxyCodeLine{00769\ \ \ \ \ \textcolor{comment}{//\ find\ a\ default\ value\ given\ a\ pointer\ to\ a\ default\ value\ in\ flash}}
+\DoxyCodeLine{00770\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_p___param_ad825e45ce78bb289dc66b9abd879234f}{get\_default\_value}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{class_a_p___param}{AP\_Param}}\ *object\_ptr,\ \textcolor{keyword}{const}\ \textcolor{keyword}{struct}\ GroupInfo\ \&info);}
+\DoxyCodeLine{00771\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_p___param_ad825e45ce78bb289dc66b9abd879234f}{get\_default\_value}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{class_a_p___param}{AP\_Param}}\ *object\_ptr,\ \textcolor{keyword}{const}\ \textcolor{keyword}{struct}\ \mbox{\hyperlink{_a_p___g_p_s___s_b_p2_8cpp_a396856ebcc43cf8de4f145706b8f5af3}{Info}}\ \&info);}
+\DoxyCodeLine{00772\ }
+\DoxyCodeLine{00773\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___param_a5c3b89da059fd85b51ae8dd132298e87}{parse\_param\_line}}(\textcolor{keywordtype}{char}\ *line,\ \textcolor{keywordtype}{char}\ **vname,\ \textcolor{keywordtype}{float}\ \&value,\ \textcolor{keywordtype}{bool}\ \&read\_only);}
+\DoxyCodeLine{00774\ }
+\DoxyCodeLine{00775\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00776\ \textcolor{comment}{\ \ \ \ \ \ load\ a\ parameter\ defaults\ file.\ This\ happens\ as\ part\ of\ load\_all()}}
+\DoxyCodeLine{00777\ \textcolor{comment}{\ \ \ \ \ */}}
+\DoxyCodeLine{00778\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___param_a0a000ec3f57e6b5d36c7f5be2b5308c6}{count\_defaults\_in\_file}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *filename,\ uint16\_t\ \&num\_defaults);}
+\DoxyCodeLine{00779\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___param_ab943ce4b1f5e4e56aa9c69f918a2f945}{count\_param\_defaults}}(\textcolor{keyword}{const}\ \textcolor{keyword}{volatile}\ \textcolor{keywordtype}{char}\ *ptr,\ int32\_t\ length,\ uint16\_t\ \&count);}
+\DoxyCodeLine{00780\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___param_a0944d61c1f5abc5310cc32fb366d409d}{read\_param\_defaults\_file}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *filename,\ \textcolor{keywordtype}{bool}\ last\_pass,\ uint16\_t\ \&idx);}
+\DoxyCodeLine{00781\ }
+\DoxyCodeLine{00782\ \ \ \ \ \textcolor{comment}{//\ load\ a\ defaults.parm\ using\ AP\_FileSystem:}}
+\DoxyCodeLine{00783\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___param_a67ba06acf17bbd332aba80a7d0d9f454}{load\_defaults\_file\_from\_filesystem}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *filename,\ \textcolor{keywordtype}{bool}\ lastpass);}
+\DoxyCodeLine{00784\ \ \ \ \ \textcolor{comment}{//\ load\ an\ @ROMFS\ defaults.parm\ using\ ROMFS\ API:}}
+\DoxyCodeLine{00785\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___param_a92d7dd32c31f66afe6440b6a8b944319}{load\_defaults\_file\_from\_romfs}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *filename,\ \textcolor{keywordtype}{bool}\ lastpass);}
+\DoxyCodeLine{00786\ }
+\DoxyCodeLine{00787\ \ \ \ \ \textcolor{comment}{//\ load\ defaults\ from\ supplied\ string:}}
+\DoxyCodeLine{00788\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___param_ac0b088767ba4584c1cafe4c7b27a8816}{load\_param\_defaults}}(\textcolor{keyword}{const}\ \textcolor{keyword}{volatile}\ \textcolor{keywordtype}{char}\ *ptr,\ int32\_t\ length,\ \textcolor{keywordtype}{bool}\ last\_pass);}
+\DoxyCodeLine{00789\ }
+\DoxyCodeLine{00790\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00791\ \textcolor{comment}{\ \ \ \ \ \ load\ defaults\ from\ embedded\ parameters}}
+\DoxyCodeLine{00792\ \textcolor{comment}{\ \ \ \ \ */}}
+\DoxyCodeLine{00793\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___param_a452c2a677727fd747bf7018f1cb2cc9c}{count\_embedded\_param\_defaults}}(uint16\_t\ \&count);}
+\DoxyCodeLine{00794\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___param_aa2e0c1805fcdfbf18f46df2089fbe6dc}{load\_embedded\_param\_defaults}}(\textcolor{keywordtype}{bool}\ last\_pass);}
+\DoxyCodeLine{00795\ }
+\DoxyCodeLine{00796\ \ \ \ \ \textcolor{comment}{//\ return\ true\ if\ the\ parameter\ is\ configured\ in\ the\ defaults\ file}}
+\DoxyCodeLine{00797\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___param_a791fd4e92df2597815723f0a291bef02}{configured\_in\_defaults\_file}}(\textcolor{keywordtype}{bool}\ \&read\_only)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00798\ }
+\DoxyCodeLine{00799\ \ \ \ \ \textcolor{comment}{//\ return\ true\ if\ the\ parameter\ is\ configured\ in\ EEPROM/FRAM}}
+\DoxyCodeLine{00800\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___param_af2183e20ccd40e1642a7ced4e9667667}{configured\_in\_storage}}(\textcolor{keywordtype}{void})\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00801\ }
+\DoxyCodeLine{00802\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00803\ \textcolor{comment}{\ \ \ \ \ \ convert\ width\ of\ a\ parameter,\ allowing\ update\ to\ wider\ scalar}}
+\DoxyCodeLine{00804\ \textcolor{comment}{\ \ \ \ \ \ values\ without\ changing\ the\ parameter\ indexes.\ This\ will\ return}}
+\DoxyCodeLine{00805\ \textcolor{comment}{\ \ \ \ \ \ true\ if\ the\ parameter\ was\ converted\ from\ an\ old\ parameter\ value}}
+\DoxyCodeLine{00806\ \textcolor{comment}{\ \ \ \ */}}
+\DoxyCodeLine{00807\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___param_afba6df2010e9dad88afbb4ccbd1e03db}{\_convert\_parameter\_width}}(\mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\_var\_type}}\ old\_ptype,\ \textcolor{keywordtype}{float}\ scale\_factor,\ \textcolor{keywordtype}{bool}\ bitmask);}
+\DoxyCodeLine{00808\ }
+\DoxyCodeLine{00809\ \ \ \ \ \textcolor{comment}{//\ send\ a\ parameter\ to\ all\ GCS\ instances}}
+\DoxyCodeLine{00810\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___param_a318d6cfc51013432dd40558ca6ee7e78}{send\_parameter}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *name,\ \textcolor{keyword}{enum}\ \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\_var\_type}}\ param\_header\_type,\ uint8\_t\ idx)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00811\ }
+\DoxyCodeLine{00812\ \ \ \ \ \textcolor{keyword}{static}\ StorageAccess\ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___param_adfdd76b9b1eadd87f6e0752afa5008f6}{\_storage}};}
+\DoxyCodeLine{00813\ \ \ \ \ \textcolor{keyword}{static}\ StorageAccess\ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___param_a895c87a8c9db5675d1e42f1dc30327d6}{\_storage\_bak}};}
+\DoxyCodeLine{00814\ \ \ \ \ \textcolor{keyword}{static}\ uint16\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___param_a3b242da463d8a82fbb0eefcfbdc474bc}{\_num\_vars}};}
+\DoxyCodeLine{00815\ \ \ \ \ \textcolor{keyword}{static}\ uint16\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___param_a7debe51ad3b32841a6cc799d7debdec7}{\_parameter\_count}};}
+\DoxyCodeLine{00816\ \ \ \ \ \textcolor{keyword}{static}\ uint16\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___param_a5c89986e2c7b70ca9faa55fa34487956}{\_count\_marker}};}
+\DoxyCodeLine{00817\ \ \ \ \ \textcolor{keyword}{static}\ uint16\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___param_a4e81de10838f6f4e2b654727e30203db}{\_count\_marker\_done}};}
+\DoxyCodeLine{00818\ \ \ \ \ \textcolor{keyword}{static}\ HAL\_Semaphore\ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___param_a00747751df8b073aafce21af31f5fc9a}{\_count\_sem}};}
+\DoxyCodeLine{00819\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_a_p___param_1_1_info}{Info}}\ *\ \ \mbox{\hyperlink{class_a_p___param_a52741b2d0175669af7dd30c582e585e0}{\_var\_info}};}
+\DoxyCodeLine{00820\ }
+\DoxyCodeLine{00821\ \textcolor{preprocessor}{\#if\ AP\_PARAM\_DYNAMIC\_ENABLED}}
+\DoxyCodeLine{00822\ \ \ \ \ \textcolor{comment}{//\ allow\ for\ a\ dynamically\ allocated\ var\ table}}
+\DoxyCodeLine{00823\ \ \ \ \ \textcolor{keyword}{static}\ uint16\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \_num\_vars\_base;}
+\DoxyCodeLine{00824\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_a_p___param_1_1_info}{Info}}\ *\ \ \ \ \ \ \ \ \_var\_info\_dynamic;}
+\DoxyCodeLine{00825\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_a_p___param_1_1_info}{AP\_Param::Info}}\ \&\mbox{\hyperlink{class_a_p___param_a1c4adf30583dd00009e96ae3add1c862}{var\_info}}(uint16\_t\ i)\ \{}
+\DoxyCodeLine{00826\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ i<\_num\_vars\_base?\ \mbox{\hyperlink{class_a_p___param_a52741b2d0175669af7dd30c582e585e0}{\_var\_info}}[i]\ :\ \_var\_info\_dynamic[i-\/\_num\_vars\_base];}
+\DoxyCodeLine{00827\ \ \ \ \ \}}
+\DoxyCodeLine{00828\ \ \ \ \ \textcolor{keyword}{static}\ uint8\_t\ \_dynamic\_table\_sizes[\mbox{\hyperlink{_a_p___param_8h_ab3e49d174efa1d897bfad6304ffbfe85}{AP\_PARAM\_MAX\_DYNAMIC}}];}
+\DoxyCodeLine{00829\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00830\ \ \ \ \ \textcolor{comment}{//\ simple\ static\ var\ table\ in\ flash}}
+\DoxyCodeLine{00831\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_a_p___param_1_1_info}{Info}}\ \&\mbox{\hyperlink{class_a_p___param_a1c4adf30583dd00009e96ae3add1c862}{var\_info}}(uint16\_t\ i)\ \{}
+\DoxyCodeLine{00832\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_p___param_a52741b2d0175669af7dd30c582e585e0}{\_var\_info}}[i];}
+\DoxyCodeLine{00833\ \ \ \ \ \}}
+\DoxyCodeLine{00834\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00835\ }
+\DoxyCodeLine{00836\ \ \ \ \ \textcolor{comment}{/*}}
+\DoxyCodeLine{00837\ \textcolor{comment}{\ \ \ \ \ \ list\ of\ overridden\ values\ from\ load\_defaults\_file()}}
+\DoxyCodeLine{00838\ \textcolor{comment}{\ \ \ \ */}}
+\DoxyCodeLine{00839\ \ \ \ \ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_a_p___param_1_1param__override}{param\_override}}\ \{}
+\DoxyCodeLine{00840\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{class_a_p___param_a3a9dcd30ce45afcca72e2687980cf238}{AP\_Param}}\ *\mbox{\hyperlink{struct_a_p___param_1_1param__override_a44daa83c1228b86d94a63532c4817301}{object\_ptr}};}
+\DoxyCodeLine{00841\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{struct_a_p___param_1_1param__override_a10561463307b16ed5592a55445dd48d3}{value}};}
+\DoxyCodeLine{00842\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{struct_a_p___param_1_1param__override_aec9f0570b2b0dfab886bd8439894aa82}{read\_only}};\ \textcolor{comment}{//\ param\ is\ marked\ @READONLY}}
+\DoxyCodeLine{00843\ \ \ \ \ \};}
+\DoxyCodeLine{00844\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_a_p___param_1_1param__override}{param\_override}}\ *\mbox{\hyperlink{class_a_p___param_a3b89a9567e6ceded5198868a24678171}{param\_overrides}};}
+\DoxyCodeLine{00845\ \ \ \ \ \textcolor{keyword}{static}\ uint16\_t\ \mbox{\hyperlink{class_a_p___param_a7255a21cea05e048842f77600da7da2c}{num\_param\_overrides}};}
+\DoxyCodeLine{00846\ \ \ \ \ \textcolor{keyword}{static}\ uint16\_t\ \mbox{\hyperlink{class_a_p___param_a710d7200d1bb91614cf7e8b503355e60}{param\_overrides\_len}};}
+\DoxyCodeLine{00847\ \ \ \ \ \textcolor{keyword}{static}\ uint16\_t\ \mbox{\hyperlink{class_a_p___param_a524a1a988a6ec4ad46b3449cb5be9353}{num\_read\_only}};}
+\DoxyCodeLine{00848\ }
+\DoxyCodeLine{00849\ \ \ \ \ \textcolor{comment}{//\ values\ filled\ into\ the\ EEPROM\ header}}
+\DoxyCodeLine{00850\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ uint8\_t\ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___param_ad231f509c710095f7faa1c6f0d40c9e6}{k\_EEPROM\_magic0}}\ \ \ \ \ \ =\ 0x50;}
+\DoxyCodeLine{00851\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ uint8\_t\ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___param_a2a97874ec99c27b4f45cee2c0f8c711b}{k\_EEPROM\_magic1}}\ \ \ \ \ \ =\ 0x41;\ }
+\DoxyCodeLine{00852\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ uint8\_t\ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___param_a65d7aa9104b38466ee5c519a2535ee96}{k\_EEPROM\_revision}}\ \ \ \ =\ 6;\ }
+\DoxyCodeLine{00853\ }
+\DoxyCodeLine{00854\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___param_ac483727d79b70fbaa288d017069cc3d7}{\_hide\_disabled\_groups}};}
+\DoxyCodeLine{00855\ }
+\DoxyCodeLine{00856\ \ \ \ \ \textcolor{comment}{//\ support\ for\ background\ saving\ of\ parameters.\ We\ pack\ it\ to\ reduce\ memory\ for\ the}}
+\DoxyCodeLine{00857\ \ \ \ \ \textcolor{comment}{//\ queue}}
+\DoxyCodeLine{00858\ \ \ \ \ \textcolor{keyword}{struct\ }PACKED\ \mbox{\hyperlink{struct_a_p___param_1_1param__save}{param\_save}}\ \{}
+\DoxyCodeLine{00859\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___param_a3a9dcd30ce45afcca72e2687980cf238}{AP\_Param}}\ *\mbox{\hyperlink{struct_a_p___param_1_1param__save_a9c101d152455396c586b5a59be5cd551}{param}};}
+\DoxyCodeLine{00860\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{struct_a_p___param_1_1param__save_a48b733382e5edb644cf64606c3777e6f}{force\_save}};}
+\DoxyCodeLine{00861\ \ \ \ \ \};}
+\DoxyCodeLine{00862\ \ \ \ \ \textcolor{keyword}{static}\ ObjectBuffer\_TS<struct\ param\_save>\ \mbox{\hyperlink{class_a_p___param_ace033d6be45ad3882593a578f2cecbd6}{save\_queue}};}
+\DoxyCodeLine{00863\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___param_a321c11ecd1b776ea0191d41d1a0318ac}{registered\_save\_handler}};}
+\DoxyCodeLine{00864\ }
+\DoxyCodeLine{00865\ \ \ \ \ \textcolor{comment}{//\ background\ function\ for\ saving\ parameters}}
+\DoxyCodeLine{00866\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___param_a9c137901874e840a3e6e593e51bb53cd}{save\_io\_handler}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00867\ }
+\DoxyCodeLine{00868\ \ \ \ \ \textcolor{comment}{//\ Store\ default\ values\ from\ add\_default()\ calls\ in\ linked\ list}}
+\DoxyCodeLine{00869\ \ \ \ \ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_a_p___param_1_1defaults__list}{defaults\_list}}\ \{}
+\DoxyCodeLine{00870\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___param_a3a9dcd30ce45afcca72e2687980cf238}{AP\_Param}}\ *\mbox{\hyperlink{struct_a_p___param_1_1defaults__list_ac99c8d32492f59ee599e26153e936e33}{ap}};}
+\DoxyCodeLine{00871\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{struct_a_p___param_1_1defaults__list_a5463e7de6392087c2c65a8728c972180}{val}};}
+\DoxyCodeLine{00872\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_a_p___param_1_1defaults__list}{defaults\_list}}\ *\mbox{\hyperlink{struct_a_p___param_1_1defaults__list_acc1157bc49b5db5c6420803f2a46623e}{next}};}
+\DoxyCodeLine{00873\ \ \ \ \ \};}
+\DoxyCodeLine{00874\ \ \ \ \ \textcolor{keyword}{static}\ \mbox{\hyperlink{struct_a_p___param_1_1defaults__list}{defaults\_list}}\ *\mbox{\hyperlink{class_a_p___param_af344002c9fe78380fbcfaa0b1e4f25ff}{default\_list}};}
+\DoxyCodeLine{00875\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___param_a627fc0626836563430f3f18b6ff73ff5}{check\_default}}(\mbox{\hyperlink{class_a_p___param_a3a9dcd30ce45afcca72e2687980cf238}{AP\_Param}}\ *ap,\ \textcolor{keywordtype}{float}\ *default\_value);}
+\DoxyCodeLine{00876\ }
+\DoxyCodeLine{00877\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___param_a2837742da3f69c16b6dc40d657ca75d5}{eeprom\_full}};}
+\DoxyCodeLine{00878\ \};}
+\DoxyCodeLine{00879\ }
+\DoxyCodeLine{00880\ \textcolor{keyword}{namespace\ }\mbox{\hyperlink{namespace_a_p}{AP}}\ \{}
+\DoxyCodeLine{00881\ \ \ \ \ \mbox{\hyperlink{class_a_p___param}{AP\_Param}}\ *\mbox{\hyperlink{namespace_a_p_a10ae077ef5f2ec66a02166eb78f5d8b2}{param}}();}
+\DoxyCodeLine{00882\ \};}
+\DoxyCodeLine{00883\ }
+\DoxyCodeLine{00892\ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ T,\ ap\_var\_type\ PT>}
+\DoxyCodeLine{00893\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_a_p___param_t_base}{AP\_ParamTBase}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{class_a_p___param_a3a9dcd30ce45afcca72e2687980cf238}{AP\_Param}}}
+\DoxyCodeLine{00894\ \{}
+\DoxyCodeLine{00895\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00896\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\_var\_type}}\ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___param_t_base_a6125316c1c50c3c8c5cbbb5a7721b12a}{vtype}}\ =\ PT;}
+\DoxyCodeLine{00897\ }
+\DoxyCodeLine{00900\ \ \ \ \ \textcolor{keyword}{const}\ T\ \&\mbox{\hyperlink{class_a_p___param_t_base_a37a685ab5783ba04df53867f08fa098a}{get}}(\textcolor{keywordtype}{void})\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00901\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_p___param_t_base_a16fdf31444cd8e51d080cc8399531737}{\_value}};}
+\DoxyCodeLine{00902\ \ \ \ \ \}}
+\DoxyCodeLine{00903\ }
+\DoxyCodeLine{00906\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___param_t_base_a0c2df9730daa7157c025670e938fe9a6}{set}}(\textcolor{keyword}{const}\ T\ \&v)\ \{}
+\DoxyCodeLine{00907\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___param_t_base_a16fdf31444cd8e51d080cc8399531737}{\_value}}\ =\ v;}
+\DoxyCodeLine{00908\ \ \ \ \ \}}
+\DoxyCodeLine{00909\ }
+\DoxyCodeLine{00910\ \ \ \ \ \textcolor{comment}{//\ set\ a\ parameter\ that\ is\ an\ ENABLE\ param}}
+\DoxyCodeLine{00911\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___param_t_base_abee8443c1c673e07627646b96efd522d}{set\_enable}}(\textcolor{keyword}{const}\ T\ \&v);}
+\DoxyCodeLine{00912\ \ \ \ \ }
+\DoxyCodeLine{00915\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___param_t_base_a5f489a38895214fbbdec44a4674b4f19}{set\_default}}(\textcolor{keyword}{const}\ T\ \&v);}
+\DoxyCodeLine{00916\ }
+\DoxyCodeLine{00919\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___param_t_base_ac65beee14d1ef5d31a226d5c10331e13}{set\_and\_default}}(\textcolor{keyword}{const}\ T\ \&v);}
+\DoxyCodeLine{00920\ }
+\DoxyCodeLine{00923\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___param_t_base_a886fc8ff89cac2438659c16cd39e173d}{set\_and\_notify}}(\textcolor{keyword}{const}\ T\ \&v);}
+\DoxyCodeLine{00924\ }
+\DoxyCodeLine{00927\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___param_t_base_a6d8c9a95291e9f34b17960bd40076a4e}{set\_and\_save}}(\textcolor{keyword}{const}\ T\ \&v);}
+\DoxyCodeLine{00928\ }
+\DoxyCodeLine{00934\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___param_t_base_acc2d87f1cde481f9c3779827367ee3e2}{set\_and\_save\_ifchanged}}(\textcolor{keyword}{const}\ T\ \&v);}
+\DoxyCodeLine{00935\ }
+\DoxyCodeLine{00938\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_p___param_t_base_a78ccfe1deae991403f167243e9dcf737}{cast\_to\_float}}(\textcolor{keywordtype}{void})\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00939\ }
+\DoxyCodeLine{00940\ \textcolor{keyword}{protected}:}
+\DoxyCodeLine{00941\ \ \ \ \ T\ \mbox{\hyperlink{class_a_p___param_t_base_a16fdf31444cd8e51d080cc8399531737}{\_value}};}
+\DoxyCodeLine{00942\ \};}
+\DoxyCodeLine{00943\ }
+\DoxyCodeLine{00944\ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ T,\ ap\_var\_type\ PT>}
+\DoxyCodeLine{00945\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_a_p___param_t}{AP\_ParamT}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{class_a_p___param_t_base}{AP\_ParamTBase}}<T,\ PT>\ \textcolor{comment}{//\ for\ int\ and\ smaller\ types}}
+\DoxyCodeLine{00946\ \{}
+\DoxyCodeLine{00947\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00961\ \ \ \ \ \textcolor{keyword}{operator}\ \textcolor{keyword}{const}\ T\ \&()\ \textcolor{keyword}{const}\ \{}
+\DoxyCodeLine{00962\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ this-\/>\mbox{\hyperlink{class_a_p___param_t_base_a16fdf31444cd8e51d080cc8399531737}{\_value}};}
+\DoxyCodeLine{00963\ \ \ \ \ \}}
+\DoxyCodeLine{00964\ \};}
+\DoxyCodeLine{00965\ }
+\DoxyCodeLine{00966\ \textcolor{keyword}{template}<>}
+\DoxyCodeLine{00967\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_a_p___param_t}{AP\_ParamT}}<float,\ \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9aa6b298bc938d9667ff3d25c0e8b94c349}{AP\_PARAM\_FLOAT}}>\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{class_a_p___param_t_base}{AP\_ParamTBase}}<float,\ AP\_PARAM\_FLOAT>}
+\DoxyCodeLine{00968\ \{}
+\DoxyCodeLine{00969\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00988\ \ \ \ \ \textcolor{keyword}{template}<\textcolor{keywordtype}{bool}\ X\ =\ true>}
+\DoxyCodeLine{00989\ \ \ \ \ \textcolor{keyword}{operator}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{float}\ \&()\ \textcolor{keyword}{const}\ \{}
+\DoxyCodeLine{00990\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ this-\/>\mbox{\hyperlink{class_a_p___param_t_base_a16fdf31444cd8e51d080cc8399531737}{\_value}};}
+\DoxyCodeLine{00991\ \ \ \ \ \}}
+\DoxyCodeLine{00992\ }
+\DoxyCodeLine{00993\ \ \ \ \ \textcolor{keyword}{explicit}\ \textcolor{keyword}{operator}\ int\ ()\textcolor{keyword}{\ const\ }\{\ \textcolor{comment}{//\ convenience\ function\ for\ int\ casts}}
+\DoxyCodeLine{00994\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ (\textcolor{keywordtype}{int})this-\/>\mbox{\hyperlink{class_a_p___param_t_base_a16fdf31444cd8e51d080cc8399531737}{\_value}};}
+\DoxyCodeLine{00995\ \ \ \ \ \}}
+\DoxyCodeLine{00996\ }
+\DoxyCodeLine{00997\ \ \ \ \ \textcolor{keyword}{explicit}\ \textcolor{keyword}{operator}\ double\ ()\textcolor{keyword}{\ const\ }\{\ \textcolor{comment}{//\ convenience\ function\ for\ double\ casts}}
+\DoxyCodeLine{00998\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ (\textcolor{keywordtype}{double})this-\/>\mbox{\hyperlink{class_a_p___param_t_base_a16fdf31444cd8e51d080cc8399531737}{\_value}};}
+\DoxyCodeLine{00999\ \ \ \ \ \}}
+\DoxyCodeLine{01000\ }
+\DoxyCodeLine{01001\ \textcolor{preprocessor}{\#if\ defined(\_\_clang\_\_)}}
+\DoxyCodeLine{01002\ \ \ \ \ \textcolor{comment}{//\ inexplicably,\ clang\ will\ not\ use\ the\ built-\/in\ operator\ implementations}}
+\DoxyCodeLine{01003\ \ \ \ \ \textcolor{comment}{//\ for\ floats\ on\ two\ AP\_ParamT<float>s,\ so\ provide\ them\ for\ it.}}
+\DoxyCodeLine{01004\ }
+\DoxyCodeLine{01005\ \ \ \ \ \textcolor{keywordtype}{float}\ operator\ -\/()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ -\/this-\/>\mbox{\hyperlink{class_a_p___param_t_base_a16fdf31444cd8e51d080cc8399531737}{\_value}};\ \}\ \textcolor{comment}{//\ unary\ minus}}
+\DoxyCodeLine{01006\ }
+\DoxyCodeLine{01007\ \textcolor{preprocessor}{\#define\ PARAM\_SELF\_OPER(R,\ OP)\ \(\backslash\)}}
+\DoxyCodeLine{01008\ \textcolor{preprocessor}{\ \ \ \ R\ operator\ OP\ (const\ AP\_ParamT<float,\ AP\_PARAM\_FLOAT>\&\ other)\ const\ \{\ return\ this-\/>\_value\ OP\ other.\_value;\ \}}}
+\DoxyCodeLine{01009\ }
+\DoxyCodeLine{01010\ \ \ \ \ PARAM\_SELF\_OPER(\textcolor{keywordtype}{float},\ +);}
+\DoxyCodeLine{01011\ \ \ \ \ PARAM\_SELF\_OPER(\textcolor{keywordtype}{float},\ -\/);}
+\DoxyCodeLine{01012\ \ \ \ \ PARAM\_SELF\_OPER(\textcolor{keywordtype}{float},\ *);}
+\DoxyCodeLine{01013\ \ \ \ \ PARAM\_SELF\_OPER(\textcolor{keywordtype}{float},\ /);}
+\DoxyCodeLine{01014\ \ \ \ \ PARAM\_SELF\_OPER(\textcolor{keywordtype}{bool},\ >);}
+\DoxyCodeLine{01015\ \ \ \ \ PARAM\_SELF\_OPER(\textcolor{keywordtype}{bool},\ <);}
+\DoxyCodeLine{01016\ \ \ \ \ PARAM\_SELF\_OPER(\textcolor{keywordtype}{bool},\ <=);}
+\DoxyCodeLine{01017\ \ \ \ \ PARAM\_SELF\_OPER(\textcolor{keywordtype}{bool},\ >=);}
+\DoxyCodeLine{01018\ \ \ \ \ \textcolor{comment}{//\ !=\ and\ ==\ are\ unsafe\ on\ floats}}
+\DoxyCodeLine{01019\ }
+\DoxyCodeLine{01020\ \textcolor{preprocessor}{\#undef\ PARAM\_SELF\_OPER}}
+\DoxyCodeLine{01021\ }
+\DoxyCodeLine{01022\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{01023\ \};}
+\DoxyCodeLine{01024\ }
+\DoxyCodeLine{01033\ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ T,\ ap\_var\_type\ PT>}
+\DoxyCodeLine{01034\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_a_p___param_v}{AP\_ParamV}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{class_a_p___param_a3a9dcd30ce45afcca72e2687980cf238}{AP\_Param}}}
+\DoxyCodeLine{01035\ \{}
+\DoxyCodeLine{01036\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{01037\ }
+\DoxyCodeLine{01038\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\_var\_type}}\ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___param_v_a53438d2a185a58444670877538c613bc}{vtype}}\ =\ PT;}
+\DoxyCodeLine{01039\ }
+\DoxyCodeLine{01042\ \ \ \ \ \textcolor{keyword}{const}\ T\ \&\mbox{\hyperlink{class_a_p___param_v_aa6d511f137ac41e1a2a61b3f46f00ad0}{get}}(\textcolor{keywordtype}{void})\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{01043\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_p___param_v_a8c6355dcad6dd602188049b80300d132}{\_value}};}
+\DoxyCodeLine{01044\ \ \ \ \ \}}
+\DoxyCodeLine{01045\ }
+\DoxyCodeLine{01048\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___param_v_a8882582f6c05004da9600a4c27fa1d2d}{set}}(\textcolor{keyword}{const}\ T\ \&v)\ \{}
+\DoxyCodeLine{01049\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___param_v_a8c6355dcad6dd602188049b80300d132}{\_value}}\ =\ v;}
+\DoxyCodeLine{01050\ \ \ \ \ \}}
+\DoxyCodeLine{01051\ }
+\DoxyCodeLine{01054\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___param_v_ae08489200f14ff69e81f561f7faf47c5}{set\_and\_notify}}(\textcolor{keyword}{const}\ T\ \&v);}
+\DoxyCodeLine{01055\ }
+\DoxyCodeLine{01058\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___param_v_ae4d37413f78a91f3605096d50b6861b3}{set\_and\_save}}(\textcolor{keyword}{const}\ T\ \&v);}
+\DoxyCodeLine{01059\ }
+\DoxyCodeLine{01065\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___param_v_a57beb94992d1cb242b7cd95c9a990494}{set\_and\_save\_ifchanged}}(\textcolor{keyword}{const}\ T\ \&v);}
+\DoxyCodeLine{01066\ }
+\DoxyCodeLine{01067\ }
+\DoxyCodeLine{01075\ \ \ \ \ \textcolor{keyword}{operator}\ \textcolor{keyword}{const}\ T\ \&()\ \textcolor{keyword}{const}\ \{}
+\DoxyCodeLine{01076\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_p___param_v_a8c6355dcad6dd602188049b80300d132}{\_value}};}
+\DoxyCodeLine{01077\ \ \ \ \ \}}
+\DoxyCodeLine{01078\ }
+\DoxyCodeLine{01079\ \textcolor{keyword}{protected}:}
+\DoxyCodeLine{01080\ \ \ \ \ T\ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___param_v_a8c6355dcad6dd602188049b80300d132}{\_value}};}
+\DoxyCodeLine{01081\ \};}
+\DoxyCodeLine{01082\ }
+\DoxyCodeLine{01083\ }
+\DoxyCodeLine{01086\ \textcolor{comment}{//\ declare\ a\ scalar\ type}}
+\DoxyCodeLine{01087\ \textcolor{comment}{//\ \_t\ is\ the\ base\ type}}
+\DoxyCodeLine{01088\ \textcolor{comment}{//\ \_suffix\ is\ the\ suffix\ on\ the\ AP\_*\ type\ name}}
+\DoxyCodeLine{01089\ \textcolor{comment}{//\ \_pt\ is\ the\ enum\ ap\_var\_type\ type}}
+\DoxyCodeLine{01090\ \textcolor{preprocessor}{\#define\ AP\_PARAMDEF(\_t,\ \_suffix,\ \_pt)\ \ \ typedef\ AP\_ParamT<\_t,\ \_pt>\ AP\_\ \#\#\ \_suffix;}}
+\DoxyCodeLine{01091\ \mbox{\hyperlink{_a_p___param_8h_af6c1239849d323d8fd5c163463cbc599}{AP\_PARAMDEF}}(\textcolor{keywordtype}{float},\ Float,\ \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9aa6b298bc938d9667ff3d25c0e8b94c349}{AP\_PARAM\_FLOAT}});\ \ \ \ \textcolor{comment}{//\ defines\ AP\_Float,\ requires\ specialization!}}
+\DoxyCodeLine{01092\ \mbox{\hyperlink{_a_p___param_8h_af6c1239849d323d8fd5c163463cbc599}{AP\_PARAMDEF}}(int8\_t,\ Int8,\ \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9aae846a3e359a88214fe754f3862bc9347}{AP\_PARAM\_INT8}});\ \ \ \ \ \textcolor{comment}{//\ defines\ AP\_Int8}}
+\DoxyCodeLine{01093\ \mbox{\hyperlink{_a_p___param_8h_af6c1239849d323d8fd5c163463cbc599}{AP\_PARAMDEF}}(int16\_t,\ Int16,\ \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9aa0b4d6edc70defa90b393a877f6178d42}{AP\_PARAM\_INT16}});\ \ \textcolor{comment}{//\ defines\ AP\_Int16}}
+\DoxyCodeLine{01094\ \mbox{\hyperlink{_a_p___param_8h_af6c1239849d323d8fd5c163463cbc599}{AP\_PARAMDEF}}(int32\_t,\ Int32,\ \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9aa4cc8155d0281f24ea7d8069ad6004395}{AP\_PARAM\_INT32}});\ \ \textcolor{comment}{//\ defines\ AP\_Int32}}
+\DoxyCodeLine{01095\ }
+\DoxyCodeLine{01096\ \textcolor{comment}{//\ declare\ a\ non-\/scalar\ type}}
+\DoxyCodeLine{01097\ \textcolor{comment}{//\ this\ is\ used\ in\ AP\_Math.h}}
+\DoxyCodeLine{01098\ \textcolor{comment}{//\ \_t\ is\ the\ base\ type}}
+\DoxyCodeLine{01099\ \textcolor{comment}{//\ \_suffix\ is\ the\ suffix\ on\ the\ AP\_*\ type\ name}}
+\DoxyCodeLine{01100\ \textcolor{comment}{//\ \_pt\ is\ the\ enum\ ap\_var\_type\ type}}
+\DoxyCodeLine{01101\ \textcolor{preprocessor}{\#define\ AP\_PARAMDEFV(\_t,\ \_suffix,\ \_pt)\ \ \ typedef\ AP\_ParamV<\_t,\ \_pt>\ AP\_\ \#\#\ \_suffix;}}
+\DoxyCodeLine{01102\ }
+\DoxyCodeLine{01103\ \textcolor{comment}{//\ see\ comment\ in\ the\ AP\_ParamT\ float\ specialization}}
+\DoxyCodeLine{01104\ \textcolor{keyword}{static\_assert}(not\ std::is\_convertible<AP\_Float,\ int>::value,\ \textcolor{stringliteral}{"{}illegal\ conversion\ possible"{}});}
+\DoxyCodeLine{01105\ }
+\DoxyCodeLine{01106\ \textcolor{comment}{/*}}
+\DoxyCodeLine{01107\ \textcolor{comment}{\ \ template\ class\ for\ enum\ types\ based\ on\ AP\_Int8}}
+\DoxyCodeLine{01108\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{01109\ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ e\textcolor{keyword}{class}>}
+\DoxyCodeLine{01110\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_a_p___enum}{AP\_Enum}}\ :\ \textcolor{keyword}{public}\ AP\_Int8}
+\DoxyCodeLine{01111\ \{}
+\DoxyCodeLine{01112\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{01113\ \ \ \ \ \textcolor{keyword}{operator}\ \textcolor{keyword}{const}\ eclass\ ()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{01114\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ (eclass)\_value;}
+\DoxyCodeLine{01115\ \ \ \ \ \}}
+\DoxyCodeLine{01116\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___enum_a33baca3301d3973d46a4f04ffa614362}{set}}(eclass\ v)\ \{}
+\DoxyCodeLine{01117\ \ \ \ \ \ \ \ \ AP\_Int8::set(int8\_t(v));}
+\DoxyCodeLine{01118\ \ \ \ \ \}}
+\DoxyCodeLine{01119\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___enum_ac59083bacdb0dc398b5d1732a41dda50}{set\_and\_save}}(eclass\ v)\ \{}
+\DoxyCodeLine{01120\ \ \ \ \ \ \ \ \ AP\_Int8::set\_and\_save(int8\_t(v));}
+\DoxyCodeLine{01121\ \ \ \ \ \}}
+\DoxyCodeLine{01122\ \};}
+\DoxyCodeLine{01123\ }
+\DoxyCodeLine{01124\ \textcolor{keyword}{template}<\textcolor{keyword}{typename}\ e\textcolor{keyword}{class}>}
+\DoxyCodeLine{01125\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_a_p___enum16}{AP\_Enum16}}\ :\ \textcolor{keyword}{public}\ AP\_Int16}
+\DoxyCodeLine{01126\ \{}
+\DoxyCodeLine{01127\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{01128\ \ \ \ \ \textcolor{keyword}{operator}\ \textcolor{keyword}{const}\ eclass\ ()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{01129\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ (eclass)\_value;}
+\DoxyCodeLine{01130\ \ \ \ \ \}}
+\DoxyCodeLine{01131\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___enum16_a02b3a49bdc4030e28cca127e0cee87a1}{set}}(eclass\ v)\ \{}
+\DoxyCodeLine{01132\ \ \ \ \ \ \ \ \ AP\_Int16::set(int16\_t(v));}
+\DoxyCodeLine{01133\ \ \ \ \ \}}
+\DoxyCodeLine{01134\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___enum16_a4fe3a5059f512c8fa2218c095eda6dc1}{set\_and\_save}}(eclass\ v)\ \{}
+\DoxyCodeLine{01135\ \ \ \ \ \ \ \ \ AP\_Int16::set\_and\_save(int16\_t(v));}
+\DoxyCodeLine{01136\ \ \ \ \ \}}
+\DoxyCodeLine{01137\ \};}
+
+\end{DoxyCode}

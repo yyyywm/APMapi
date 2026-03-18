@@ -1,0 +1,63 @@
+\doxysection{AP\+\_\+\+Baro\+\_\+\+SPL06.\+h}
+\hypertarget{_a_p___baro___s_p_l06_8h_source}{}\label{_a_p___baro___s_p_l06_8h_source}\index{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Baro/AP\_Baro\_SPL06.h@{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Baro/AP\_Baro\_SPL06.h}}
+\mbox{\hyperlink{_a_p___baro___s_p_l06_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_a_p___baro___backend_8h}{AP\_Baro\_Backend.h}}"{}}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#if\ AP\_BARO\_SPL06\_ENABLED}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <AP\_HAL/AP\_HAL.h>}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <AP\_HAL/Device.h>}}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#ifndef\ HAL\_BARO\_SPL06\_I2C\_ADDR}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\ \#define\ HAL\_BARO\_SPL06\_I2C\_ADDR\ \ (0x76)}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#ifndef\ HAL\_BARO\_SPL06\_I2C\_ADDR2}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\ \#define\ HAL\_BARO\_SPL06\_I2C\_ADDR2\ (0x77)}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_a_p___baro___s_p_l06_a325891eecf93936bc13ba60dcbfd3b45}{AP\_Baro\_SPL06}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{class_a_p___baro___backend_a84ad142bb62eda0d8cdff9f90c5b65d3}{AP\_Baro\_Backend}}}
+\DoxyCodeLine{00018\ \{}
+\DoxyCodeLine{00019\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{keyword}{enum\ class}\ \mbox{\hyperlink{class_a_p___baro___s_p_l06_a118bad2678e2cd40428cb723413fbf46}{Type}}\ \{}
+\DoxyCodeLine{00021\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___baro___s_p_l06_a118bad2678e2cd40428cb723413fbf46a696b031073e74bf2cb98e5ef201d4aa3}{UNKNOWN}},}
+\DoxyCodeLine{00022\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___baro___s_p_l06_a118bad2678e2cd40428cb723413fbf46a0a7f8aad2ccf794688499662fce56a8f}{SPL06}},}
+\DoxyCodeLine{00023\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___baro___s_p_l06_a118bad2678e2cd40428cb723413fbf46a21615aad3cfbbba853aace2f909f27e5}{SPA06}},}
+\DoxyCodeLine{00024\ \ \ \ \ \};}
+\DoxyCodeLine{00025\ \ \ \ \ \mbox{\hyperlink{class_a_p___baro___s_p_l06_a325891eecf93936bc13ba60dcbfd3b45}{AP\_Baro\_SPL06}}(\mbox{\hyperlink{class_a_p___baro}{AP\_Baro}}\ \&baro,\ AP\_HAL::Device\ \&dev);}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \ \ \ \ \textcolor{comment}{/*\ AP\_Baro\ public\ interface:\ */}}
+\DoxyCodeLine{00028\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___baro___s_p_l06_a5cec18d70ff814ea8e739ddcbf49a2cc}{update}}()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keyword}{static}\ \mbox{\hyperlink{class_a_p___baro___backend}{AP\_Baro\_Backend}}\ *\mbox{\hyperlink{class_a_p___baro___s_p_l06_a3227b399b5a772e0144c0b1a5ba23062}{probe}}(\mbox{\hyperlink{class_a_p___baro}{AP\_Baro}}\ \&baro,\ AP\_HAL::Device\ \&dev);}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___baro___s_p_l06_a941367d16d885fe2849a96a0bfb42bd4}{\_init}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00035\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___baro___s_p_l06_a389d0a7c66bdc06b1549b2dc31cfb418}{\_timer}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00036\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___baro___s_p_l06_abf02fe2c0b291635c5370acee166b18e}{\_update\_temperature}}(int32\_t);}
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___baro___s_p_l06_a91a470556bec491a8d3630c999765e83}{\_update\_pressure}}(int32\_t);}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00039\ \ \ \ \ int32\_t\ \mbox{\hyperlink{class_a_p___baro___s_p_l06_ab186731e070bdbb98a22c03f1befbd5e}{raw\_value\_scale\_factor}}(uint8\_t);}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ \ \ \ \ AP\_HAL::Device\ *\mbox{\hyperlink{class_a_p___baro___s_p_l06_a4a5efae3e03e812e4f72a7feef19cf44}{\_dev}};}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00043\ \ \ \ \ int8\_t\ \mbox{\hyperlink{class_a_p___baro___s_p_l06_a1b5ccfdc917844569966b09f9f1d99c2}{\_timer\_counter}};}
+\DoxyCodeLine{00044\ \ \ \ \ uint8\_t\ \mbox{\hyperlink{class_a_p___baro___s_p_l06_a4a9e4e90d03fc03ac82382734d298e19}{\_instance}};}
+\DoxyCodeLine{00045\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_p___baro___s_p_l06_ae192ba79a35ea4d0d9ced6907bb996be}{\_temp\_raw}};}
+\DoxyCodeLine{00046\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_p___baro___s_p_l06_a15a113da4ac4eb5b8098b1d3b3f0787c}{\_pressure\_sum}};}
+\DoxyCodeLine{00047\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{class_a_p___baro___s_p_l06_a991f0d929b63ad08d07824678a64d3bd}{\_pressure\_count}};}
+\DoxyCodeLine{00048\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_p___baro___s_p_l06_a96542243832e02d2809906f023c1e82b}{\_temperature}};}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00050\ \ \ \ \ \textcolor{comment}{//\ Internal\ calibration\ registers}}
+\DoxyCodeLine{00051\ \ \ \ \ int32\_t\ \mbox{\hyperlink{class_a_p___baro___s_p_l06_a69df9d8ba8361c02aac71f1d44319b33}{\_c00}},\ \mbox{\hyperlink{class_a_p___baro___s_p_l06_aa8613a3da2a740056525fd791cda8efe}{\_c10}};}
+\DoxyCodeLine{00052\ \ \ \ \ int16\_t\ \mbox{\hyperlink{class_a_p___baro___s_p_l06_ae2f215b81c3c09fbddfd79aded3bd9ae}{\_c0}},\ \mbox{\hyperlink{class_a_p___baro___s_p_l06_a045db6dc309a1d4663ceb9983b97a61b}{\_c1}},\ \mbox{\hyperlink{class_a_p___baro___s_p_l06_afc3790a1973eebdb5c5b201cdd51d3f5}{\_c01}},\ \mbox{\hyperlink{class_a_p___baro___s_p_l06_a058e8e05af84db975ec2ac5fb5d769ca}{\_c11}},\ \mbox{\hyperlink{class_a_p___baro___s_p_l06_a5bd7dcd7346ea26558fd75661804d2d3}{\_c20}},\ \mbox{\hyperlink{class_a_p___baro___s_p_l06_af62a8eb31b5e0caddfbfb56b847f0cb8}{\_c21}},\ \mbox{\hyperlink{class_a_p___baro___s_p_l06_a8ac913aeee67f79a9b8c31cf8bc27b4e}{\_c30}},\ \mbox{\hyperlink{class_a_p___baro___s_p_l06_ad82024c1d87a7ba8d0d634063384bfb7}{\_c31}},\ \mbox{\hyperlink{class_a_p___baro___s_p_l06_a6f7787ef7a4a55a163ea17bd83725bbd}{\_c40}};}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00054\ \ \ \ \ \mbox{\hyperlink{class_a_p___baro___s_p_l06_a118bad2678e2cd40428cb723413fbf46}{Type}}\ \mbox{\hyperlink{class_a_p___baro___s_p_l06_a6e4b2f1aca41b439327029e2fb6a4fdc}{type}};}
+\DoxyCodeLine{00055\ \};}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00057\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ AP\_BARO\_SPL06\_ENABLED}}
+
+\end{DoxyCode}

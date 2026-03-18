@@ -1,0 +1,154 @@
+\doxysection{AP\+\_\+\+Compass\+\_\+\+AK8963.\+h}
+\hypertarget{_a_p___compass___a_k8963_8h_source}{}\label{_a_p___compass___a_k8963_8h_source}\index{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Compass/AP\_Compass\_AK8963.h@{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Compass/AP\_Compass\_AK8963.h}}
+\mbox{\hyperlink{_a_p___compass___a_k8963_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_a_p___compass__config_8h}{AP\_Compass\_config.h}}"{}}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#if\ AP\_COMPASS\_AK8963\_ENABLED}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <AP\_Common/AP\_Common.h>}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <AP\_HAL/AP\_HAL.h>}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <AP\_HAL/Device.h>}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <AP\_Math/AP\_Math.h>}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_a_p___compass_8h}{AP\_Compass.h}}"{}}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_a_p___compass___backend_8h}{AP\_Compass\_Backend.h}}"{}}}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \textcolor{keyword}{class\ }AuxiliaryBus;}
+\DoxyCodeLine{00016\ \textcolor{keyword}{class\ }AuxiliaryBusSlave;}
+\DoxyCodeLine{00017\ \textcolor{keyword}{class\ }AP\_InertialSensor;}
+\DoxyCodeLine{00018\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_a_p___a_k8963___bus_driver}{AP\_AK8963\_BusDriver}};}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_a_p___compass___a_k8963_a997840c5a8d17687e6578d02b2291acf}{AP\_Compass\_AK8963}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{class_a_p___compass___backend_aea87b2cf34b41d1bdafccc3d04ced53b}{AP\_Compass\_Backend}}}
+\DoxyCodeLine{00021\ \{}
+\DoxyCodeLine{00022\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{comment}{/*\ Probe\ for\ AK8963\ standalone\ on\ I2C\ bus\ */}}
+\DoxyCodeLine{00024\ \ \ \ \ \textcolor{keyword}{static}\ \mbox{\hyperlink{class_a_p___compass___backend_aea87b2cf34b41d1bdafccc3d04ced53b}{AP\_Compass\_Backend}}\ *\mbox{\hyperlink{class_a_p___compass___a_k8963_aeef6d40473b816b845b382315cd39c41}{probe}}(AP\_HAL::OwnPtr<AP\_HAL::Device>\ dev,}
+\DoxyCodeLine{00025\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{enum}\ Rotation\ rotation);}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \ \ \ \ \textcolor{comment}{/*\ Probe\ for\ AK8963\ on\ auxiliary\ bus\ of\ MPU9250,\ connected\ through\ I2C\ */}}
+\DoxyCodeLine{00028\ \ \ \ \ \textcolor{keyword}{static}\ \mbox{\hyperlink{class_a_p___compass___backend_aea87b2cf34b41d1bdafccc3d04ced53b}{AP\_Compass\_Backend}}\ *\mbox{\hyperlink{class_a_p___compass___a_k8963_a4a431c429953b950417ab96cb6e3b78c}{probe\_mpu9250}}(AP\_HAL::OwnPtr<AP\_HAL::Device>\ dev,}
+\DoxyCodeLine{00029\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{enum}\ Rotation\ rotation);}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ \ \ \ \ \textcolor{comment}{/*\ Probe\ for\ AK8963\ on\ auxiliary\ bus\ of\ MPU9250,\ connected\ through\ SPI\ */}}
+\DoxyCodeLine{00032\ \ \ \ \ \textcolor{keyword}{static}\ \mbox{\hyperlink{class_a_p___compass___backend_aea87b2cf34b41d1bdafccc3d04ced53b}{AP\_Compass\_Backend}}\ *\mbox{\hyperlink{class_a_p___compass___a_k8963_a4a431c429953b950417ab96cb6e3b78c}{probe\_mpu9250}}(uint8\_t\ mpu9250\_instance,}
+\DoxyCodeLine{00033\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{enum}\ Rotation\ rotation);}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *\mbox{\hyperlink{class_a_p___compass___a_k8963_aa124618259ae2c0682998b36d195ed2c}{name}}\ =\ \textcolor{stringliteral}{"{}AK8963"{}};}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{class_a_p___compass___a_k8963_acd6aa1fb6ce69c0c6de981c8c8b80a23}{\string~AP\_Compass\_AK8963}}();}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00039\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___compass___a_k8963_ab4c0b2a7c0c4eb445048edf5a9bb705e}{read}}()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ \ \ \ \ \textcolor{comment}{/*\ Must\ be\ public\ so\ the\ BusDriver\ can\ access\ its\ definition\ */}}
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{keyword}{struct\ }PACKED\ \mbox{\hyperlink{struct_a_p___compass___a_k8963_1_1sample__regs}{sample\_regs}}\ \{}
+\DoxyCodeLine{00043\ \ \ \ \ \ \ \ \ int16\_t\ \mbox{\hyperlink{struct_a_p___compass___a_k8963_1_1sample__regs_af6a6860b6f85239b9fbc0313dcf26c19}{val}}[3];}
+\DoxyCodeLine{00044\ \ \ \ \ \ \ \ \ uint8\_t\ \mbox{\hyperlink{struct_a_p___compass___a_k8963_1_1sample__regs_a02ebae3520ada87f6956737315aec2fe}{st2}};}
+\DoxyCodeLine{00045\ \ \ \ \ \};}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00047\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00048\ \ \ \ \ \mbox{\hyperlink{class_a_p___compass___a_k8963_a997840c5a8d17687e6578d02b2291acf}{AP\_Compass\_AK8963}}(\mbox{\hyperlink{class_a_p___a_k8963___bus_driver}{AP\_AK8963\_BusDriver}}\ *bus,}
+\DoxyCodeLine{00049\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{enum}\ Rotation\ rotation);}
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00051\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___compass___a_k8963_a3c4eeb6c32512c231c858d246d5fc560}{init}}();}
+\DoxyCodeLine{00052\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___compass___a_k8963_af4766310b7ca054c5a58b48fcf8ab0c8}{\_make\_factory\_sensitivity\_adjustment}}(Vector3f\ \&field)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00053\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___compass___a_k8963_a36ba377b5e605e14b7fc624822b8e6ad}{\_make\_adc\_sensitivity\_adjustment}}(Vector3f\ \&field)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00055\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___compass___a_k8963_aab993f8a846ab9dbd169b42867ab7a47}{\_reset}}();}
+\DoxyCodeLine{00056\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___compass___a_k8963_a02798941f967cd44026fe6f952c60029}{\_setup\_mode}}();}
+\DoxyCodeLine{00057\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___compass___a_k8963_a341ed7c5505e19834a98df671f82c3b9}{\_check\_id}}();}
+\DoxyCodeLine{00058\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___compass___a_k8963_ad72f424d1313f4ad5951ef6a2f399740}{\_calibrate}}();}
+\DoxyCodeLine{00059\ }
+\DoxyCodeLine{00060\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___compass___a_k8963_aad72266ce1554cc660d865e37fdc72d3}{\_update}}();}
+\DoxyCodeLine{00061\ }
+\DoxyCodeLine{00062\ \ \ \ \ \mbox{\hyperlink{class_a_p___a_k8963___bus_driver}{AP\_AK8963\_BusDriver}}\ *\mbox{\hyperlink{class_a_p___compass___a_k8963_a4a2e2078f328aff9f3de7294efaceae6}{\_bus}};}
+\DoxyCodeLine{00063\ }
+\DoxyCodeLine{00064\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_p___compass___a_k8963_a6bd5bd78c56f2ef364447576d64f3085}{\_magnetometer\_ASA}}[3]\ \{0,\ 0,\ 0\};}
+\DoxyCodeLine{00065\ }
+\DoxyCodeLine{00066\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___compass___a_k8963_a476511212f867eb79f3743f45d3dd7eb}{\_initialized}};}
+\DoxyCodeLine{00067\ \ \ \ \ \textcolor{keyword}{enum}\ Rotation\ \mbox{\hyperlink{class_a_p___compass___a_k8963_a1bee058bb4e66fc6bfa2ad312a1ba3e3}{\_rotation}};}
+\DoxyCodeLine{00068\ \};}
+\DoxyCodeLine{00069\ }
+\DoxyCodeLine{00070\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_a_p___a_k8963___bus_driver}{AP\_AK8963\_BusDriver}}}
+\DoxyCodeLine{00071\ \{}
+\DoxyCodeLine{00072\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00073\ \ \ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{class_a_p___a_k8963___bus_driver_a4f81f4d14956019a9ad4d9fd6f8e2459}{\string~AP\_AK8963\_BusDriver}}()\ \{\ \}}
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00075\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___a_k8963___bus_driver_a35810a867ead2cb1b6e2740ef77093f3}{block\_read}}(uint8\_t\ reg,\ uint8\_t\ *buf,\ uint32\_t\ size)\ =\ 0;}
+\DoxyCodeLine{00076\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___a_k8963___bus_driver_ad1372c7a2f0a8124fd3795f9c5e08472}{register\_read}}(uint8\_t\ reg,\ uint8\_t\ *val)\ =\ 0;}
+\DoxyCodeLine{00077\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___a_k8963___bus_driver_aeba83e5e29f283a5f6dad5ac74ccbc0c}{register\_write}}(uint8\_t\ reg,\ uint8\_t\ val)\ =\ 0;}
+\DoxyCodeLine{00078\ }
+\DoxyCodeLine{00079\ \ \ \ \ \textcolor{keyword}{virtual}\ AP\_HAL::Semaphore\ \ *\mbox{\hyperlink{class_a_p___a_k8963___bus_driver_a1b5808d7f9e9fedee0035b2d9ce01c16}{get\_semaphore}}()\ =\ 0;}
+\DoxyCodeLine{00080\ }
+\DoxyCodeLine{00081\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___a_k8963___bus_driver_a06d529de27d4480fc51c730956ed2609}{configure}}()\ \{\ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};\ \}}
+\DoxyCodeLine{00082\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___a_k8963___bus_driver_ad7e89bf8e83c1862d27b82172bc44749}{start\_measurements}}()\ \{\ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};\ \}}
+\DoxyCodeLine{00083\ \ \ \ \ \textcolor{keyword}{virtual}\ AP\_HAL::Device::PeriodicHandle\ \mbox{\hyperlink{class_a_p___a_k8963___bus_driver_a49dd92803db24b00ba6bab2ead96f69b}{register\_periodic\_callback}}(uint32\_t,\ AP\_HAL::Device::PeriodicCb)\ =\ 0;}
+\DoxyCodeLine{00084\ }
+\DoxyCodeLine{00085\ \ \ \ \ \textcolor{comment}{//\ set\ device\ type\ within\ a\ device\ class}}
+\DoxyCodeLine{00086\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___a_k8963___bus_driver_af0f2bf50fb00cc22e246c58f6d1788c3}{set\_device\_type}}(uint8\_t\ devtype)\ =\ 0;}
+\DoxyCodeLine{00087\ }
+\DoxyCodeLine{00088\ \ \ \ \ \textcolor{comment}{//\ return\ 24\ bit\ bus\ identifier}}
+\DoxyCodeLine{00089\ \ \ \ \ \textcolor{keyword}{virtual}\ uint32\_t\ \mbox{\hyperlink{class_a_p___a_k8963___bus_driver_aee7c4fd84d0157bccc7a6e13029b309a}{get\_bus\_id}}(\textcolor{keywordtype}{void})\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00090\ \};}
+\DoxyCodeLine{00091\ }
+\DoxyCodeLine{00092\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_a_p___a_k8963___bus_driver___h_a_l_device_af3891f60d7756ceeaab76f356d6ebfbf}{AP\_AK8963\_BusDriver\_HALDevice}}:\ \textcolor{keyword}{public}\ \mbox{\hyperlink{class_a_p___a_k8963___bus_driver}{AP\_AK8963\_BusDriver}}}
+\DoxyCodeLine{00093\ \{}
+\DoxyCodeLine{00094\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00095\ \ \ \ \ \mbox{\hyperlink{class_a_p___a_k8963___bus_driver___h_a_l_device_af3891f60d7756ceeaab76f356d6ebfbf}{AP\_AK8963\_BusDriver\_HALDevice}}(AP\_HAL::OwnPtr<AP\_HAL::Device>\ dev);}
+\DoxyCodeLine{00096\ }
+\DoxyCodeLine{00097\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___a_k8963___bus_driver___h_a_l_device_a4f3953a07d3e749619079ac2baf07763}{block\_read}}(uint8\_t\ reg,\ uint8\_t\ *buf,\ uint32\_t\ size)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00098\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___a_k8963___bus_driver___h_a_l_device_a89c9ca4ea8b20070b9fda5ccb7db47c3}{register\_read}}(uint8\_t\ reg,\ uint8\_t\ *val)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00099\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___a_k8963___bus_driver___h_a_l_device_a5d0fdbf75b5496eddc69f273c82684fe}{register\_write}}(uint8\_t\ reg,\ uint8\_t\ val)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00100\ }
+\DoxyCodeLine{00101\ \ \ \ \ \textcolor{keyword}{virtual}\ AP\_HAL::Semaphore\ \ *\mbox{\hyperlink{class_a_p___a_k8963___bus_driver___h_a_l_device_a72f70e75cd18f7f4e846e475d17b52b6}{get\_semaphore}}()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00102\ \ \ \ \ AP\_HAL::Device::PeriodicHandle\ \mbox{\hyperlink{class_a_p___a_k8963___bus_driver___h_a_l_device_a52ab1b05d640b7add9b6e657544ee920}{register\_periodic\_callback}}(uint32\_t\ period\_usec,\ AP\_HAL::Device::PeriodicCb)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00103\ }
+\DoxyCodeLine{00104\ \ \ \ \ \textcolor{comment}{//\ set\ device\ type\ within\ a\ device\ class}}
+\DoxyCodeLine{00105\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___a_k8963___bus_driver___h_a_l_device_ad4815320a5dd84cb3ad28d8d6ab0e1d4}{set\_device\_type}}(uint8\_t\ devtype)\textcolor{keyword}{\ override\ }\{}
+\DoxyCodeLine{00106\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___a_k8963___bus_driver___h_a_l_device_a045a648373a9a76b4ff4ddad365f5df7}{\_dev}}-\/>set\_device\_type(devtype);}
+\DoxyCodeLine{00107\ \ \ \ \ \}}
+\DoxyCodeLine{00108\ }
+\DoxyCodeLine{00109\ \ \ \ \ \textcolor{comment}{//\ return\ 24\ bit\ bus\ identifier}}
+\DoxyCodeLine{00110\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{class_a_p___a_k8963___bus_driver___h_a_l_device_abd366396acb424a8f7c14d197cc715ef}{get\_bus\_id}}(\textcolor{keywordtype}{void})\textcolor{keyword}{\ const\ override\ }\{}
+\DoxyCodeLine{00111\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_p___a_k8963___bus_driver___h_a_l_device_a045a648373a9a76b4ff4ddad365f5df7}{\_dev}}-\/>get\_bus\_id();}
+\DoxyCodeLine{00112\ \ \ \ \ \}}
+\DoxyCodeLine{00113\ \ \ \ \ }
+\DoxyCodeLine{00114\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00115\ \ \ \ \ AP\_HAL::OwnPtr<AP\_HAL::Device>\ \mbox{\hyperlink{class_a_p___a_k8963___bus_driver___h_a_l_device_a045a648373a9a76b4ff4ddad365f5df7}{\_dev}};}
+\DoxyCodeLine{00116\ \};}
+\DoxyCodeLine{00117\ }
+\DoxyCodeLine{00118\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_a_p___a_k8963___bus_driver___auxiliary_ae2a9c85ebb96b5f2a230918d7bb1e494}{AP\_AK8963\_BusDriver\_Auxiliary}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{class_a_p___a_k8963___bus_driver}{AP\_AK8963\_BusDriver}}}
+\DoxyCodeLine{00119\ \{}
+\DoxyCodeLine{00120\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00121\ \ \ \ \ \mbox{\hyperlink{class_a_p___a_k8963___bus_driver___auxiliary_ae2a9c85ebb96b5f2a230918d7bb1e494}{AP\_AK8963\_BusDriver\_Auxiliary}}(AP\_InertialSensor\ \&ins,\ uint8\_t\ backend\_id,}
+\DoxyCodeLine{00122\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ uint8\_t\ backend\_instance,\ uint8\_t\ addr);}
+\DoxyCodeLine{00123\ \ \ \ \ \mbox{\hyperlink{class_a_p___a_k8963___bus_driver___auxiliary_afee0845aae8984d383fea372e723493e}{\string~AP\_AK8963\_BusDriver\_Auxiliary}}();}
+\DoxyCodeLine{00124\ }
+\DoxyCodeLine{00125\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___a_k8963___bus_driver___auxiliary_a49b3465fb2f83b4e881367cb67b8d238}{block\_read}}(uint8\_t\ reg,\ uint8\_t\ *buf,\ uint32\_t\ size)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00126\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___a_k8963___bus_driver___auxiliary_aa55b18dd89e52f2e062098f2712b5c96}{register\_read}}(uint8\_t\ reg,\ uint8\_t\ *val)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00127\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___a_k8963___bus_driver___auxiliary_acc7f0bca37426e34f4184caea6be5329}{register\_write}}(uint8\_t\ reg,\ uint8\_t\ val)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00128\ }
+\DoxyCodeLine{00129\ \ \ \ \ AP\_HAL::Device::PeriodicHandle\ \mbox{\hyperlink{class_a_p___a_k8963___bus_driver___auxiliary_afd0044eeca4b1e379978699a4bda7eeb}{register\_periodic\_callback}}(uint32\_t\ period\_usec,\ AP\_HAL::Device::PeriodicCb)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00130\ \ \ \ \ }
+\DoxyCodeLine{00131\ \ \ \ \ AP\_HAL::Semaphore\ \ *\mbox{\hyperlink{class_a_p___a_k8963___bus_driver___auxiliary_a9eabff5e72868b122ff1648d1c06894b}{get\_semaphore}}()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00132\ }
+\DoxyCodeLine{00133\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___a_k8963___bus_driver___auxiliary_a402a54608cb9e739a80d084e952a7c85}{configure}}()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00134\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___a_k8963___bus_driver___auxiliary_a204e3f7e66cd5ef2c41d864843bbc5b8}{start\_measurements}}()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00135\ }
+\DoxyCodeLine{00136\ \ \ \ \ \textcolor{comment}{//\ set\ device\ type\ within\ a\ device\ class}}
+\DoxyCodeLine{00137\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___a_k8963___bus_driver___auxiliary_a03265a879d254687a1c48afadc2fd620}{set\_device\_type}}(uint8\_t\ devtype)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00138\ }
+\DoxyCodeLine{00139\ \ \ \ \ \textcolor{comment}{//\ return\ 24\ bit\ bus\ identifier}}
+\DoxyCodeLine{00140\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{class_a_p___a_k8963___bus_driver___auxiliary_a84abdcc3d4a6ca8373ebb684d9aeffbd}{get\_bus\_id}}(\textcolor{keywordtype}{void})\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00141\ \ \ \ \ }
+\DoxyCodeLine{00142\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00143\ \ \ \ \ AuxiliaryBus\ *\mbox{\hyperlink{class_a_p___a_k8963___bus_driver___auxiliary_a4920c82afccb62a821559e136da2efa3}{\_bus}};}
+\DoxyCodeLine{00144\ \ \ \ \ AuxiliaryBusSlave\ *\mbox{\hyperlink{class_a_p___a_k8963___bus_driver___auxiliary_aaf4395da3fa88526782c31a1d70eb0ce}{\_slave}};}
+\DoxyCodeLine{00145\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___a_k8963___bus_driver___auxiliary_a0f9b5ccfc9ecf957b7b9ed5cb7d99fba}{\_started}};}
+\DoxyCodeLine{00146\ \};}
+\DoxyCodeLine{00147\ }
+\DoxyCodeLine{00148\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ AP\_COMPASS\_AK8963\_ENABLED}}
+
+\end{DoxyCode}

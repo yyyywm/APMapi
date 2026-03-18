@@ -1,0 +1,1348 @@
+\doxysection{AP\+\_\+\+Param Class Reference}
+\hypertarget{class_a_p___param}{}\label{class_a_p___param}\index{AP\_Param@{AP\_Param}}
+
+
+{\ttfamily \#include $<$AP\+\_\+\+Param.\+h$>$}
+
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{struct_a_p___param_1_1_conversion_info}{Conversion\+Info}}
+\item 
+struct \mbox{\hyperlink{struct_a_p___param_1_1defaults__list}{defaults\+\_\+list}}
+\item 
+struct \mbox{\hyperlink{struct_a_p___param_1_1defaults__table__struct}{defaults\+\_\+table\+\_\+struct}}
+\item 
+struct \mbox{\hyperlink{struct_a_p___param_1_1_e_e_p_r_o_m__header}{EEPROM\+\_\+header}}
+\item 
+struct \mbox{\hyperlink{struct_a_p___param_1_1_g2_object_conversion}{G2\+Object\+Conversion}}
+\item 
+struct \mbox{\hyperlink{struct_a_p___param_1_1_group_info}{Group\+Info}}
+\item 
+struct \mbox{\hyperlink{struct_a_p___param_1_1_group_nesting}{Group\+Nesting}}
+\item 
+struct \mbox{\hyperlink{struct_a_p___param_1_1_info}{Info}}
+\item 
+struct \mbox{\hyperlink{struct_a_p___param_1_1_param__header}{Param\+\_\+header}}
+\item 
+struct \mbox{\hyperlink{struct_a_p___param_1_1param__override}{param\+\_\+override}}
+\item 
+struct \mbox{\hyperlink{struct_a_p___param_1_1param__save}{param\+\_\+save}}
+\item 
+struct \mbox{\hyperlink{struct_a_p___param_1_1_param_token}{Param\+Token}}
+\item 
+struct \mbox{\hyperlink{struct_a_p___param_1_1_top_level_object_conversion}{Top\+Level\+Object\+Conversion}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+enum \{ \mbox{\hyperlink{class_a_p___param_a25876cf35b1d8e2d3c3be3a730ebe864a6bba41f9b2607ba13cbc7e9d2af77ce1}{CONVERT\+\_\+\+FLAG\+\_\+\+REVERSE}} =1
+, \mbox{\hyperlink{class_a_p___param_a25876cf35b1d8e2d3c3be3a730ebe864aad41110b6b8762c01a081fe9532d905b}{CONVERT\+\_\+\+FLAG\+\_\+\+FORCE}} =2
+ \}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_a_p___param_a3a9dcd30ce45afcca72e2687980cf238}{AP\+\_\+\+Param}} (const struct \mbox{\hyperlink{struct_a_p___param_1_1_info}{Info}} \texorpdfstring{$\ast$}{*}info)
+\item 
+\mbox{\hyperlink{class_a_p___param_ad3c0e2e65fbfe7fbd09900b23f2c18e3}{AP\+\_\+\+Param}} ()
+\item 
+void \mbox{\hyperlink{class_a_p___param_a7ea9a0b102caf76cfcf7b7c6b39d26b2}{copy\+\_\+name\+\_\+info}} (const struct \mbox{\hyperlink{struct_a_p___param_1_1_info}{AP\+\_\+\+Param\+::\+Info}} \texorpdfstring{$\ast$}{*}info, const struct \mbox{\hyperlink{struct_a_p___param_1_1_group_info}{Group\+Info}} \texorpdfstring{$\ast$}{*}ginfo, const struct \mbox{\hyperlink{struct_a_p___param_1_1_group_nesting}{Group\+Nesting}} \&group\+\_\+nesting, uint8\+\_\+t idx, char \texorpdfstring{$\ast$}{*}buffer, size\+\_\+t buffer\+Size, bool force\+\_\+scalar=false) const
+\item 
+void \mbox{\hyperlink{class_a_p___param_aef8025ccab48c6288b895fc5656ff384}{copy\+\_\+name\+\_\+token}} (const \mbox{\hyperlink{struct_a_p___param_1_1_param_token}{Param\+Token}} \&token, char \texorpdfstring{$\ast$}{*}buffer, size\+\_\+t buffer\+Size, bool force\+\_\+scalar=false) const
+\item 
+void \mbox{\hyperlink{class_a_p___param_afdc8ffa1c4e29c3a535b332a5a6346bd}{notify}} () const
+\item 
+void \mbox{\hyperlink{class_a_p___param_a00d58a1da53daf1234b84e7e5061ce72}{save\+\_\+sync}} (bool force\+\_\+save, bool send\+\_\+to\+\_\+gcs)
+\item 
+void \mbox{\hyperlink{class_a_p___param_a7dafa445dc17b3238fef6b6787c3948a}{save}} (bool force\+\_\+save=false)
+\item 
+bool \mbox{\hyperlink{class_a_p___param_acc7389e0ddc7f46347692a18c43a8d80}{load}} (void)
+\item 
+void \mbox{\hyperlink{class_a_p___param_a8e39a797c459da1df94a40bb92e8ea2b}{set\+\_\+float}} (float value, enum \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\+\_\+var\+\_\+type}} var\+\_\+type)
+\item 
+bool \mbox{\hyperlink{class_a_p___param_a515740f82c38439a6699834b449f4b15}{convert\+\_\+parameter\+\_\+width}} (\mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\+\_\+var\+\_\+type}} old\+\_\+ptype, float scale\+\_\+factor=1.\+0)
+\item 
+bool \mbox{\hyperlink{class_a_p___param_a39e4440056df7f38002bd908901a42aa}{convert\+\_\+centi\+\_\+parameter}} (\mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\+\_\+var\+\_\+type}} old\+\_\+ptype)
+\item 
+bool \mbox{\hyperlink{class_a_p___param_a0ab2a37ef11043f0b50b8569174921d1}{convert\+\_\+bitmask\+\_\+parameter\+\_\+width}} (\mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\+\_\+var\+\_\+type}} old\+\_\+ptype)
+\item 
+float \mbox{\hyperlink{class_a_p___param_ad12ae5af0cf3c3e1990f4bfa0d089c47}{cast\+\_\+to\+\_\+float}} (enum \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\+\_\+var\+\_\+type}} type) const
+\begin{DoxyCompactList}\small\item\em cast a variable to a float given its type \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{class_a_p___param_ada08756cc319a3205e7593c661294c18}{configured}} (void) const
+\item 
+bool \mbox{\hyperlink{class_a_p___param_aeff9ea9a11fd2a9893ee93d901665f6f}{is\+\_\+read\+\_\+only}} (void) const
+\item 
+bool \mbox{\hyperlink{class_a_p___param_a43a87a4884b039252fbb1aefa1e34d7d}{allow\+\_\+set\+\_\+via\+\_\+mavlink}} (uint16\+\_\+t flags) const
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static bool \mbox{\hyperlink{class_a_p___param_acc939142d878b2e6153487e2837d9ea9}{setup}} ()
+\item 
+static bool \mbox{\hyperlink{class_a_p___param_af14eb5cbdfdabe644a526a181927de38}{initialised}} (void)
+\item 
+static uint32\+\_\+t \mbox{\hyperlink{class_a_p___param_a90f6be43b427d44475380211164f8292}{group\+\_\+id}} (const struct \mbox{\hyperlink{struct_a_p___param_1_1_group_info}{Group\+Info}} \texorpdfstring{$\ast$}{*}grpinfo, uint32\+\_\+t base, uint8\+\_\+t i, uint8\+\_\+t shift)
+\item 
+static \mbox{\hyperlink{class_a_p___param}{AP\+\_\+\+Param}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_a_p___param_a6ad46b205eda30d7723692e545ff43c8}{find}} (const char \texorpdfstring{$\ast$}{*}name, enum \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\+\_\+var\+\_\+type}} \texorpdfstring{$\ast$}{*}ptype, uint16\+\_\+t \texorpdfstring{$\ast$}{*}flags=nullptr)
+\item 
+static bool \mbox{\hyperlink{class_a_p___param_a2b48c93dbe81f66160ffcd23f1d89dc4}{set\+\_\+default\+\_\+by\+\_\+name}} (const char \texorpdfstring{$\ast$}{*}name, float value)
+\item 
+static void \mbox{\hyperlink{class_a_p___param_a0c15e6322af82416e599f89db54501e6}{set\+\_\+defaults\+\_\+from\+\_\+table}} (const struct \mbox{\hyperlink{struct_a_p___param_1_1defaults__table__struct}{defaults\+\_\+table\+\_\+struct}} \texorpdfstring{$\ast$}{*}table, uint8\+\_\+t count)
+\item 
+static bool \mbox{\hyperlink{class_a_p___param_a9b46d57505371f42cd66d103df3a55a8}{set\+\_\+by\+\_\+name}} (const char \texorpdfstring{$\ast$}{*}name, float value)
+\item 
+static bool \mbox{\hyperlink{class_a_p___param_af71da19677d3ead309cbd69de9fee203}{get}} (const char \texorpdfstring{$\ast$}{*}name, float \&value)
+\item 
+static bool \mbox{\hyperlink{class_a_p___param_ac821b09bbf13b79a0a6b30c58deaf4a7}{set\+\_\+and\+\_\+save\+\_\+by\+\_\+name}} (const char \texorpdfstring{$\ast$}{*}name, float value)
+\item 
+static bool \mbox{\hyperlink{class_a_p___param_a6750042a4420be76bddcb6373a3054cf}{set\+\_\+and\+\_\+save\+\_\+by\+\_\+name\+\_\+ifchanged}} (const char \texorpdfstring{$\ast$}{*}name, float value)
+\item 
+static \mbox{\hyperlink{class_a_p___param}{AP\+\_\+\+Param}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_a_p___param_acab771c52831e63c3985007ff9f59330}{find\+\_\+by\+\_\+index}} (uint16\+\_\+t idx, enum \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\+\_\+var\+\_\+type}} \texorpdfstring{$\ast$}{*}ptype, \mbox{\hyperlink{struct_a_p___param_1_1_param_token}{Param\+Token}} \texorpdfstring{$\ast$}{*}token)
+\item 
+static \mbox{\hyperlink{class_a_p___param}{AP\+\_\+\+Param}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_a_p___param_a77eb057f369c0758d6b07156d653679f}{find\+\_\+by\+\_\+name}} (const char \texorpdfstring{$\ast$}{*}name, enum \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\+\_\+var\+\_\+type}} \texorpdfstring{$\ast$}{*}ptype, \mbox{\hyperlink{struct_a_p___param_1_1_param_token}{Param\+Token}} \texorpdfstring{$\ast$}{*}token)
+\item 
+static bool \mbox{\hyperlink{class_a_p___param_aa15dd4117be49f3d129f4c3c1799644b}{find\+\_\+key\+\_\+by\+\_\+pointer\+\_\+group}} (const void \texorpdfstring{$\ast$}{*}ptr, uint16\+\_\+t vindex, const struct \mbox{\hyperlink{struct_a_p___param_1_1_group_info}{Group\+Info}} \texorpdfstring{$\ast$}{*}group\+\_\+info, ptrdiff\+\_\+t offset, uint16\+\_\+t \&key)
+\item 
+static bool \mbox{\hyperlink{class_a_p___param_ae37c408fb6a06737f2010ef54f7df704}{find\+\_\+key\+\_\+by\+\_\+pointer}} (const void \texorpdfstring{$\ast$}{*}ptr, uint16\+\_\+t \&key)
+\item 
+static bool \mbox{\hyperlink{class_a_p___param_a97a7b5f898c84c99cb57c76d4ddc870c}{find\+\_\+top\+\_\+level\+\_\+key\+\_\+by\+\_\+pointer}} (const void \texorpdfstring{$\ast$}{*}ptr, uint16\+\_\+t \&key)
+\item 
+static void \mbox{\hyperlink{class_a_p___param_a148701a80b7a045d03afe890265fcbfd}{flush}} (void)
+\item 
+static bool \mbox{\hyperlink{class_a_p___param_afee4aee9498a8f9cbeb665a0016c4e11}{load\+\_\+all}} ()
+\item 
+static bool \mbox{\hyperlink{class_a_p___param_abf8c94e91de30c4fcd20053e2b4e5c61}{get\+\_\+eeprom\+\_\+full}} (void)
+\item 
+static uint16\+\_\+t \mbox{\hyperlink{class_a_p___param_af6822850cbb6d43228cd60865aa40a51}{storage\+\_\+used}} ()
+\item 
+static uint16\+\_\+t \mbox{\hyperlink{class_a_p___param_aa5dc06750c34266bd8b3e67be31c407e}{storage\+\_\+size}} ()
+\item 
+static void \mbox{\hyperlink{class_a_p___param_aea6b0a83f63168c9dd20c294c5d3597e}{reload\+\_\+defaults\+\_\+file}} (bool last\+\_\+pass)
+\item 
+static void \mbox{\hyperlink{class_a_p___param_aa77bffb8e31b126d527b6b65cb430e2c}{load\+\_\+object\+\_\+from\+\_\+eeprom}} (const void \texorpdfstring{$\ast$}{*}object\+\_\+pointer, const struct \mbox{\hyperlink{struct_a_p___param_1_1_group_info}{Group\+Info}} \texorpdfstring{$\ast$}{*}group\+\_\+info)
+\item 
+static void \mbox{\hyperlink{class_a_p___param_acd4b14f793c37f162e298761d2155ca6}{set\+\_\+value}} (enum \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\+\_\+var\+\_\+type}} type, void \texorpdfstring{$\ast$}{*}ptr, float def\+\_\+value)
+\item 
+static void \mbox{\hyperlink{class_a_p___param_a5f6dcfce1c0a79cf5bd81283e22f3201}{setup\+\_\+object\+\_\+defaults}} (const void \texorpdfstring{$\ast$}{*}object\+\_\+pointer, const struct \mbox{\hyperlink{struct_a_p___param_1_1_group_info}{Group\+Info}} \texorpdfstring{$\ast$}{*}group\+\_\+info)
+\item 
+static bool \mbox{\hyperlink{class_a_p___param_a072dc7b90b285f8905f9d6be909e2caf}{set\+\_\+object\+\_\+value}} (const void \texorpdfstring{$\ast$}{*}object\+\_\+pointer, const struct \mbox{\hyperlink{struct_a_p___param_1_1_group_info}{Group\+Info}} \texorpdfstring{$\ast$}{*}group\+\_\+info, const char \texorpdfstring{$\ast$}{*}name, float value)
+\item 
+static void \mbox{\hyperlink{class_a_p___param_a2f705bc582632a571fe8d587709fe3fe}{setup\+\_\+sketch\+\_\+defaults}} (void)
+\item 
+static bool \mbox{\hyperlink{class_a_p___param_a857c14c819b6d550957d0f9c56c379d0}{find\+\_\+old\+\_\+parameter}} (const struct \mbox{\hyperlink{struct_a_p___param_1_1_conversion_info}{Conversion\+Info}} \texorpdfstring{$\ast$}{*}info, \mbox{\hyperlink{class_a_p___param}{AP\+\_\+\+Param}} \texorpdfstring{$\ast$}{*}value)
+\item 
+static void \mbox{\hyperlink{class_a_p___param_ab0fc2976026f41763aa102cd2e67fbb0}{convert\+\_\+old\+\_\+parameters}} (const struct \mbox{\hyperlink{struct_a_p___param_1_1_conversion_info}{Conversion\+Info}} \texorpdfstring{$\ast$}{*}conversion\+\_\+table, uint8\+\_\+t table\+\_\+size, uint8\+\_\+t flags=0)
+\item 
+static void \mbox{\hyperlink{class_a_p___param_a3238bb83904d0abba1667c71c2d377d3}{convert\+\_\+old\+\_\+parameters\+\_\+scaled}} (const \mbox{\hyperlink{struct_a_p___param_1_1_conversion_info}{Conversion\+Info}} \texorpdfstring{$\ast$}{*}conversion\+\_\+table, uint8\+\_\+t table\+\_\+size, float scaler, uint8\+\_\+t flags)
+\item 
+static void \mbox{\hyperlink{class_a_p___param_af7de5ba6240d13065d84c8122f7de6ca}{convert\+\_\+g2\+\_\+objects}} (const void \texorpdfstring{$\ast$}{*}g2, const \mbox{\hyperlink{struct_a_p___param_1_1_g2_object_conversion}{G2\+Object\+Conversion}} g2\+\_\+conversions\mbox{[}$\,$\mbox{]}, uint8\+\_\+t num\+\_\+conversions)
+\item 
+static void \mbox{\hyperlink{class_a_p___param_a42384b18d0008442985a90201a9c334f}{convert\+\_\+toplevel\+\_\+objects}} (const \mbox{\hyperlink{struct_a_p___param_1_1_top_level_object_conversion}{Top\+Level\+Object\+Conversion}} g2\+\_\+conversions\mbox{[}$\,$\mbox{]}, uint8\+\_\+t num\+\_\+conversions)
+\item 
+static void \mbox{\hyperlink{class_a_p___param_a654a77016ef0dadc5426cbeda0c70662}{convert\+\_\+old\+\_\+parameter}} (const struct \mbox{\hyperlink{struct_a_p___param_1_1_conversion_info}{Conversion\+Info}} \texorpdfstring{$\ast$}{*}info, float scaler, uint8\+\_\+t flags=0)
+\item 
+static void \mbox{\hyperlink{class_a_p___param_aed8e1906246f0fd70c9a74a03ead772c}{convert\+\_\+class}} (uint16\+\_\+t param\+\_\+key, void \texorpdfstring{$\ast$}{*}object\+\_\+pointer, const struct \mbox{\hyperlink{struct_a_p___param_1_1_group_info}{AP\+\_\+\+Param\+::\+Group\+Info}} \texorpdfstring{$\ast$}{*}group\+\_\+info, uint16\+\_\+t old\+\_\+index, bool is\+\_\+top\+\_\+level, bool recurse\+\_\+sub\+\_\+groups=false)
+\item 
+static bool \mbox{\hyperlink{class_a_p___param_a7d77565ab07a7562f6ea1c3faf48fbc2}{get\+\_\+param\+\_\+by\+\_\+index}} (void \texorpdfstring{$\ast$}{*}obj\+\_\+ptr, uint32\+\_\+t idx, \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\+\_\+var\+\_\+type}} old\+\_\+ptype, void \texorpdfstring{$\ast$}{*}pvalue)
+\item 
+static void \mbox{\hyperlink{class_a_p___param_a4a86ea5356adc75cd1cf80ec01f0dfa8}{erase\+\_\+all}} (void)
+\item 
+static \mbox{\hyperlink{class_a_p___param}{AP\+\_\+\+Param}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_a_p___param_afe067264fc7cbb506e167509c22925ee}{first}} (\mbox{\hyperlink{struct_a_p___param_1_1_param_token}{Param\+Token}} \texorpdfstring{$\ast$}{*}token, enum \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\+\_\+var\+\_\+type}} \texorpdfstring{$\ast$}{*}ptype, float \texorpdfstring{$\ast$}{*}default\+\_\+val=nullptr)
+\item 
+static \mbox{\hyperlink{class_a_p___param}{AP\+\_\+\+Param}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_a_p___param_a104ce7c318881aaa2f819194b1312b14}{next}} (\mbox{\hyperlink{struct_a_p___param_1_1_param_token}{Param\+Token}} \texorpdfstring{$\ast$}{*}token, enum \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\+\_\+var\+\_\+type}} \texorpdfstring{$\ast$}{*}ptype)
+\item 
+static \mbox{\hyperlink{class_a_p___param}{AP\+\_\+\+Param}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_a_p___param_acff23b9232dfd5b78184275ed96f609c}{next}} (\mbox{\hyperlink{struct_a_p___param_1_1_param_token}{Param\+Token}} \texorpdfstring{$\ast$}{*}token, enum \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\+\_\+var\+\_\+type}} \texorpdfstring{$\ast$}{*}ptype, bool skip\+\_\+disabled, float \texorpdfstring{$\ast$}{*}default\+\_\+val=nullptr)
+\item 
+static \mbox{\hyperlink{class_a_p___param}{AP\+\_\+\+Param}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_a_p___param_a20fe2630b34a4e17577491fed11473b0}{next\+\_\+scalar}} (\mbox{\hyperlink{struct_a_p___param_1_1_param_token}{Param\+Token}} \texorpdfstring{$\ast$}{*}token, enum \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\+\_\+var\+\_\+type}} \texorpdfstring{$\ast$}{*}ptype, float \texorpdfstring{$\ast$}{*}default\+\_\+val=nullptr)
+\item 
+static uint8\+\_\+t \mbox{\hyperlink{class_a_p___param_a2e66d023b56a62888747cbfaaef729d9}{type\+\_\+size}} (enum \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\+\_\+var\+\_\+type}} type)
+\begin{DoxyCompactList}\small\item\em get the size of a type in bytes \end{DoxyCompactList}\item 
+static void \mbox{\hyperlink{class_a_p___param_a302bc90e169dc8b9da53a8834e17e539}{check\+\_\+var\+\_\+info}} (void)
+\item 
+static uint16\+\_\+t \mbox{\hyperlink{class_a_p___param_a5433bb535f1d9d6fffadedd189d3db98}{get\+\_\+persistent\+\_\+key}} (uint16\+\_\+t key)
+\item 
+static uint16\+\_\+t \mbox{\hyperlink{class_a_p___param_a0819a26c7b80edb7a245036d1303cc75}{count\+\_\+parameters}} (void)
+\item 
+static void \mbox{\hyperlink{class_a_p___param_a38457dc775a3bbf8f9ae54cc0b35d3a6}{invalidate\+\_\+count}} (void)
+\item 
+static void \mbox{\hyperlink{class_a_p___param_a7c96a1407d19e2007d65860877cf7a01}{set\+\_\+hide\+\_\+disabled\+\_\+groups}} (bool value)
+\item 
+static void \mbox{\hyperlink{class_a_p___param_a4d7af345dbbcabc337089cbebc2aea32}{set\+\_\+frame\+\_\+type\+\_\+flags}} (uint16\+\_\+t flags\+\_\+to\+\_\+set)
+\item 
+static bool \mbox{\hyperlink{class_a_p___param_af535cde8cb54b9c361e199b2161980e7}{check\+\_\+frame\+\_\+type}} (uint16\+\_\+t flags)
+\item 
+static \mbox{\hyperlink{class_a_p___param}{AP\+\_\+\+Param}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_a_p___param_ad7404b970bbdbdb19a358980a10e6e65}{get\+\_\+singleton}} ()
+\item 
+static bool \mbox{\hyperlink{class_a_p___param_a05dde147ada7d27fcff2cc6448996164}{load\+\_\+defaults\+\_\+file}} (const char \texorpdfstring{$\ast$}{*}filename, bool last\+\_\+pass)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Protected Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static void \mbox{\hyperlink{class_a_p___param_ae1110558fda4171f6faa3956ab95dd1a}{add\+\_\+default}} (\mbox{\hyperlink{class_a_p___param}{AP\+\_\+\+Param}} \texorpdfstring{$\ast$}{*}ap, float v)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+const struct \mbox{\hyperlink{struct_a_p___param_1_1_info}{Info}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_a_p___param_a6236c6d05bc7342b57cf69a21d9afd48}{find\+\_\+var\+\_\+info\+\_\+group}} (const struct \mbox{\hyperlink{struct_a_p___param_1_1_group_info}{Group\+Info}} \texorpdfstring{$\ast$}{*}group\+\_\+info, uint16\+\_\+t vindex, uint32\+\_\+t group\+\_\+base, uint8\+\_\+t group\+\_\+shift, ptrdiff\+\_\+t group\+\_\+offset, uint32\+\_\+t \texorpdfstring{$\ast$}{*}group\+\_\+element, const struct \mbox{\hyperlink{struct_a_p___param_1_1_group_info}{Group\+Info}} \texorpdfstring{$\ast$}{*}\&group\+\_\+ret, struct \mbox{\hyperlink{struct_a_p___param_1_1_group_nesting}{Group\+Nesting}} \&group\+\_\+nesting, uint8\+\_\+t \texorpdfstring{$\ast$}{*}idx) const
+\item 
+const struct \mbox{\hyperlink{struct_a_p___param_1_1_info}{Info}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_a_p___param_a262ff617d4da618000056ee0766297a9}{find\+\_\+var\+\_\+info}} (uint32\+\_\+t \texorpdfstring{$\ast$}{*}group\+\_\+element, const struct \mbox{\hyperlink{struct_a_p___param_1_1_group_info}{Group\+Info}} \texorpdfstring{$\ast$}{*}\&group\+\_\+ret, struct \mbox{\hyperlink{struct_a_p___param_1_1_group_nesting}{Group\+Nesting}} \&group\+\_\+nesting, uint8\+\_\+t \texorpdfstring{$\ast$}{*}idx) const
+\item 
+const struct \mbox{\hyperlink{struct_a_p___param_1_1_info}{Info}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_a_p___param_a51370aea2e46d709680f6475f5f3e7e5}{find\+\_\+var\+\_\+info\+\_\+token}} (const \mbox{\hyperlink{struct_a_p___param_1_1_param_token}{Param\+Token}} \&token, uint32\+\_\+t \texorpdfstring{$\ast$}{*}group\+\_\+element, const struct \mbox{\hyperlink{struct_a_p___param_1_1_group_info}{Group\+Info}} \texorpdfstring{$\ast$}{*}\&group\+\_\+ret, struct \mbox{\hyperlink{struct_a_p___param_1_1_group_nesting}{Group\+Nesting}} \&group\+\_\+nesting, uint8\+\_\+t \texorpdfstring{$\ast$}{*}idx) const
+\item 
+void \mbox{\hyperlink{class_a_p___param_a3d68d0bc512eb4c0d213119605dca549}{add\+\_\+vector3f\+\_\+suffix}} (char \texorpdfstring{$\ast$}{*}buffer, size\+\_\+t buffer\+\_\+size, uint8\+\_\+t idx) const
+\item 
+bool \mbox{\hyperlink{class_a_p___param_a791fd4e92df2597815723f0a291bef02}{configured\+\_\+in\+\_\+defaults\+\_\+file}} (bool \&read\+\_\+only) const
+\item 
+bool \mbox{\hyperlink{class_a_p___param_af2183e20ccd40e1642a7ced4e9667667}{configured\+\_\+in\+\_\+storage}} (void) const
+\item 
+bool \mbox{\hyperlink{class_a_p___param_afba6df2010e9dad88afbb4ccbd1e03db}{\+\_\+convert\+\_\+parameter\+\_\+width}} (\mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\+\_\+var\+\_\+type}} old\+\_\+ptype, float scale\+\_\+factor, bool bitmask)
+\item 
+void \mbox{\hyperlink{class_a_p___param_a318d6cfc51013432dd40558ca6ee7e78}{send\+\_\+parameter}} (const char \texorpdfstring{$\ast$}{*}name, enum \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\+\_\+var\+\_\+type}} param\+\_\+header\+\_\+type, uint8\+\_\+t idx) const
+\item 
+void \mbox{\hyperlink{class_a_p___param_a9c137901874e840a3e6e593e51bb53cd}{save\+\_\+io\+\_\+handler}} (void)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static void \mbox{\hyperlink{class_a_p___param_ae072ebef6a2e33123ebc2cc516dd0fa7}{check\+\_\+group\+\_\+info}} (const struct \mbox{\hyperlink{struct_a_p___param_1_1_group_info}{Group\+Info}} \texorpdfstring{$\ast$}{*}group\+\_\+info, uint16\+\_\+t \texorpdfstring{$\ast$}{*}total\+\_\+size, uint8\+\_\+t max\+\_\+bits, uint8\+\_\+t prefix\+\_\+length)
+\item 
+static bool \mbox{\hyperlink{class_a_p___param_ad7f7c61cd4437ed0dfc2c4e98e280f3c}{duplicate\+\_\+key}} (uint16\+\_\+t vindex, uint16\+\_\+t key)
+\item 
+static bool \mbox{\hyperlink{class_a_p___param_aa8b43d95bca6adbf5497e8102cf73857}{adjust\+\_\+group\+\_\+offset}} (uint16\+\_\+t vindex, const struct \mbox{\hyperlink{struct_a_p___param_1_1_group_info}{Group\+Info}} \&group\+\_\+info, ptrdiff\+\_\+t \&new\+\_\+offset)
+\item 
+static bool \mbox{\hyperlink{class_a_p___param_a1dcc7820ea51e29cfb762387a9212818}{get\+\_\+base}} (const struct \mbox{\hyperlink{struct_a_p___param_1_1_info}{Info}} \&info, ptrdiff\+\_\+t \&base)
+\item 
+static const struct \mbox{\hyperlink{struct_a_p___param_1_1_group_info}{Group\+Info}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_a_p___param_a69baa95e011c7a8c4a29625c558c5501}{get\+\_\+group\+\_\+info}} (const struct \mbox{\hyperlink{struct_a_p___param_1_1_group_info}{Group\+Info}} \&ginfo)
+\begin{DoxyCompactList}\small\item\em get group\+\_\+info pointer based on flags \end{DoxyCompactList}\item 
+static const struct \mbox{\hyperlink{struct_a_p___param_1_1_group_info}{Group\+Info}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_a_p___param_a16b6e877675ec1b0b9417d03300c5fe1}{get\+\_\+group\+\_\+info}} (const struct \mbox{\hyperlink{struct_a_p___param_1_1_info}{Info}} \&ginfo)
+\begin{DoxyCompactList}\small\item\em get group\+\_\+info pointer based on flags \end{DoxyCompactList}\item 
+static const struct \mbox{\hyperlink{struct_a_p___param_1_1_info}{Info}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_a_p___param_a681a15cfdd0c27cac69b2a26628e2a8c}{find\+\_\+by\+\_\+header\+\_\+group}} (struct \mbox{\hyperlink{struct_a_p___param_1_1_param__header}{Param\+\_\+header}} phdr, void \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}ptr, uint16\+\_\+t vindex, const struct \mbox{\hyperlink{struct_a_p___param_1_1_group_info}{Group\+Info}} \texorpdfstring{$\ast$}{*}group\+\_\+info, uint32\+\_\+t group\+\_\+base, uint8\+\_\+t group\+\_\+shift, ptrdiff\+\_\+t group\+\_\+offset)
+\item 
+static const struct \mbox{\hyperlink{struct_a_p___param_1_1_info}{Info}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_a_p___param_a12ecf37b37b5bb3f4c2d43b8ac382a9a}{find\+\_\+by\+\_\+header}} (struct \mbox{\hyperlink{struct_a_p___param_1_1_param__header}{Param\+\_\+header}} phdr, void \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}ptr)
+\item 
+static \mbox{\hyperlink{class_a_p___param}{AP\+\_\+\+Param}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_a_p___param_a6d02e2c94f578782f8f68ef0fec7a43d}{find\+\_\+group}} (const char \texorpdfstring{$\ast$}{*}name, uint16\+\_\+t vindex, ptrdiff\+\_\+t group\+\_\+offset, const struct \mbox{\hyperlink{struct_a_p___param_1_1_group_info}{Group\+Info}} \texorpdfstring{$\ast$}{*}group\+\_\+info, enum \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\+\_\+var\+\_\+type}} \texorpdfstring{$\ast$}{*}ptype)
+\item 
+static void \mbox{\hyperlink{class_a_p___param_ad46ced7803eebf255a2ec2343b542ae7}{write\+\_\+sentinel}} (uint16\+\_\+t ofs)
+\item 
+static uint16\+\_\+t \mbox{\hyperlink{class_a_p___param_a292ed97cd29eb839a301d85690d125bd}{get\+\_\+key}} (const \mbox{\hyperlink{struct_a_p___param_1_1_param__header}{Param\+\_\+header}} \&phdr)
+\item 
+static void \mbox{\hyperlink{class_a_p___param_a0d927132804c19fa222b1fcb871e7009}{set\+\_\+key}} (\mbox{\hyperlink{struct_a_p___param_1_1_param__header}{Param\+\_\+header}} \&phdr, uint16\+\_\+t key)
+\item 
+static bool \mbox{\hyperlink{class_a_p___param_a20f0586925e8b7829756ece8f5b5ed46}{is\+\_\+sentinel}} (const \mbox{\hyperlink{struct_a_p___param_1_1_param__header}{Param\+\_\+header}} \&phrd)
+\item 
+static bool \mbox{\hyperlink{class_a_p___param_aa416fb587f072ed8d8039168d122ecb4}{scan}} (const struct \mbox{\hyperlink{struct_a_p___param_1_1_param__header}{Param\+\_\+header}} \texorpdfstring{$\ast$}{*}phdr, uint16\+\_\+t \texorpdfstring{$\ast$}{*}pofs)
+\item 
+static void \mbox{\hyperlink{class_a_p___param_a6522413a505d2cc1fec14e2a735bb4ac}{eeprom\+\_\+write\+\_\+check}} (const void \texorpdfstring{$\ast$}{*}ptr, uint16\+\_\+t ofs, uint8\+\_\+t size)
+\item 
+static \mbox{\hyperlink{class_a_p___param}{AP\+\_\+\+Param}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_a_p___param_acde50b6329cf5ed211f361d1b7d551ff}{next\+\_\+group}} (const uint16\+\_\+t vindex, const struct \mbox{\hyperlink{struct_a_p___param_1_1_group_info}{Group\+Info}} \texorpdfstring{$\ast$}{*}group\+\_\+info, bool \texorpdfstring{$\ast$}{*}found\+\_\+current, const uint32\+\_\+t group\+\_\+base, const uint8\+\_\+t group\+\_\+shift, const ptrdiff\+\_\+t group\+\_\+offset, \mbox{\hyperlink{struct_a_p___param_1_1_param_token}{Param\+Token}} \texorpdfstring{$\ast$}{*}token, enum \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\+\_\+var\+\_\+type}} \texorpdfstring{$\ast$}{*}ptype, bool skip\+\_\+disabled, float \texorpdfstring{$\ast$}{*}default\+\_\+val)
+\item 
+static float \mbox{\hyperlink{class_a_p___param_ad825e45ce78bb289dc66b9abd879234f}{get\+\_\+default\+\_\+value}} (const \mbox{\hyperlink{class_a_p___param}{AP\+\_\+\+Param}} \texorpdfstring{$\ast$}{*}object\+\_\+ptr, const struct \mbox{\hyperlink{struct_a_p___param_1_1_group_info}{Group\+Info}} \&info)
+\item 
+static float \mbox{\hyperlink{class_a_p___param_a4b36e763d3c44a79b1e6eef80163e384}{get\+\_\+default\+\_\+value}} (const \mbox{\hyperlink{class_a_p___param}{AP\+\_\+\+Param}} \texorpdfstring{$\ast$}{*}object\+\_\+ptr, const struct \mbox{\hyperlink{struct_a_p___param_1_1_info}{Info}} \&info)
+\item 
+static bool \mbox{\hyperlink{class_a_p___param_a5c3b89da059fd85b51ae8dd132298e87}{parse\+\_\+param\+\_\+line}} (char \texorpdfstring{$\ast$}{*}line, char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}vname, float \&value, bool \&read\+\_\+only)
+\item 
+static bool \mbox{\hyperlink{class_a_p___param_a0a000ec3f57e6b5d36c7f5be2b5308c6}{count\+\_\+defaults\+\_\+in\+\_\+file}} (const char \texorpdfstring{$\ast$}{*}filename, uint16\+\_\+t \&num\+\_\+defaults)
+\item 
+static bool \mbox{\hyperlink{class_a_p___param_ab943ce4b1f5e4e56aa9c69f918a2f945}{count\+\_\+param\+\_\+defaults}} (const volatile char \texorpdfstring{$\ast$}{*}ptr, int32\+\_\+t length, uint16\+\_\+t \&count)
+\item 
+static bool \mbox{\hyperlink{class_a_p___param_a0944d61c1f5abc5310cc32fb366d409d}{read\+\_\+param\+\_\+defaults\+\_\+file}} (const char \texorpdfstring{$\ast$}{*}filename, bool last\+\_\+pass, uint16\+\_\+t \&idx)
+\item 
+static void \mbox{\hyperlink{class_a_p___param_a67ba06acf17bbd332aba80a7d0d9f454}{load\+\_\+defaults\+\_\+file\+\_\+from\+\_\+filesystem}} (const char \texorpdfstring{$\ast$}{*}filename, bool lastpass)
+\item 
+static void \mbox{\hyperlink{class_a_p___param_a92d7dd32c31f66afe6440b6a8b944319}{load\+\_\+defaults\+\_\+file\+\_\+from\+\_\+romfs}} (const char \texorpdfstring{$\ast$}{*}filename, bool lastpass)
+\item 
+static void \mbox{\hyperlink{class_a_p___param_ac0b088767ba4584c1cafe4c7b27a8816}{load\+\_\+param\+\_\+defaults}} (const volatile char \texorpdfstring{$\ast$}{*}ptr, int32\+\_\+t length, bool last\+\_\+pass)
+\item 
+static bool \mbox{\hyperlink{class_a_p___param_a452c2a677727fd747bf7018f1cb2cc9c}{count\+\_\+embedded\+\_\+param\+\_\+defaults}} (uint16\+\_\+t \&count)
+\item 
+static void \mbox{\hyperlink{class_a_p___param_aa2e0c1805fcdfbf18f46df2089fbe6dc}{load\+\_\+embedded\+\_\+param\+\_\+defaults}} (bool last\+\_\+pass)
+\item 
+static const struct \mbox{\hyperlink{struct_a_p___param_1_1_info}{Info}} \& \mbox{\hyperlink{class_a_p___param_a1c4adf30583dd00009e96ae3add1c862}{var\+\_\+info}} (uint16\+\_\+t i)
+\item 
+static void \mbox{\hyperlink{class_a_p___param_a627fc0626836563430f3f18b6ff73ff5}{check\+\_\+default}} (\mbox{\hyperlink{class_a_p___param}{AP\+\_\+\+Param}} \texorpdfstring{$\ast$}{*}ap, float \texorpdfstring{$\ast$}{*}default\+\_\+value)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+static \mbox{\hyperlink{class_a_p___param}{AP\+\_\+\+Param}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_a_p___param_a9813f346572dded6abf5d5224cfb4cc0}{\+\_\+singleton}}
+\item 
+static uint16\+\_\+t \mbox{\hyperlink{class_a_p___param_aca4fcb628da02437df78866dbf70a74c}{sentinel\+\_\+offset}}
+\item 
+static const uint8\+\_\+t \mbox{\hyperlink{class_a_p___param_a0370a4fb9960399f277d3c2e6d802733}{\+\_\+group\+\_\+level\+\_\+shift}} = 6
+\item 
+static const uint8\+\_\+t \mbox{\hyperlink{class_a_p___param_a86cad5a37a5bc3fd4839a6f86f20becf}{\+\_\+group\+\_\+bits}} = 18
+\item 
+static const uint16\+\_\+t \mbox{\hyperlink{class_a_p___param_ac03ec4b34dce183496d1934841a52d4c}{\+\_\+sentinel\+\_\+key}} = 0x1\+FF
+\item 
+static const uint8\+\_\+t \mbox{\hyperlink{class_a_p___param_aed00b6d4f6328c7ed24daa3e4a3c6465}{\+\_\+sentinel\+\_\+type}} = 0x1F
+\item 
+static const uint8\+\_\+t \mbox{\hyperlink{class_a_p___param_a681590aad7da05a0a38f38e408356f7b}{\+\_\+sentinel\+\_\+group}} = 0x\+FF
+\item 
+static uint16\+\_\+t \mbox{\hyperlink{class_a_p___param_ab1b4f2dd58e30b9baaa3cadee0168da8}{\+\_\+frame\+\_\+type\+\_\+flags}}
+\item 
+static bool \mbox{\hyperlink{class_a_p___param_addeb53bb442ad1ab602289b882773f0a}{done\+\_\+all\+\_\+default\+\_\+params}}
+\item 
+static Storage\+Access \mbox{\hyperlink{class_a_p___param_adfdd76b9b1eadd87f6e0752afa5008f6}{\+\_\+storage}}
+\item 
+static Storage\+Access \mbox{\hyperlink{class_a_p___param_a895c87a8c9db5675d1e42f1dc30327d6}{\+\_\+storage\+\_\+bak}}
+\item 
+static uint16\+\_\+t \mbox{\hyperlink{class_a_p___param_a3b242da463d8a82fbb0eefcfbdc474bc}{\+\_\+num\+\_\+vars}}
+\item 
+static uint16\+\_\+t \mbox{\hyperlink{class_a_p___param_a7debe51ad3b32841a6cc799d7debdec7}{\+\_\+parameter\+\_\+count}}
+\item 
+static uint16\+\_\+t \mbox{\hyperlink{class_a_p___param_a5c89986e2c7b70ca9faa55fa34487956}{\+\_\+count\+\_\+marker}}
+\item 
+static uint16\+\_\+t \mbox{\hyperlink{class_a_p___param_a4e81de10838f6f4e2b654727e30203db}{\+\_\+count\+\_\+marker\+\_\+done}}
+\item 
+static HAL\+\_\+\+Semaphore \mbox{\hyperlink{class_a_p___param_a00747751df8b073aafce21af31f5fc9a}{\+\_\+count\+\_\+sem}}
+\item 
+static const struct \mbox{\hyperlink{struct_a_p___param_1_1_info}{Info}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_a_p___param_a52741b2d0175669af7dd30c582e585e0}{\+\_\+var\+\_\+info}}
+\item 
+static struct \mbox{\hyperlink{struct_a_p___param_1_1param__override}{param\+\_\+override}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_a_p___param_a3b89a9567e6ceded5198868a24678171}{param\+\_\+overrides}}
+\item 
+static uint16\+\_\+t \mbox{\hyperlink{class_a_p___param_a7255a21cea05e048842f77600da7da2c}{num\+\_\+param\+\_\+overrides}}
+\item 
+static uint16\+\_\+t \mbox{\hyperlink{class_a_p___param_a710d7200d1bb91614cf7e8b503355e60}{param\+\_\+overrides\+\_\+len}}
+\item 
+static uint16\+\_\+t \mbox{\hyperlink{class_a_p___param_a524a1a988a6ec4ad46b3449cb5be9353}{num\+\_\+read\+\_\+only}}
+\item 
+static const uint8\+\_\+t \mbox{\hyperlink{class_a_p___param_ad231f509c710095f7faa1c6f0d40c9e6}{k\+\_\+\+EEPROM\+\_\+magic0}} = 0x50
+\item 
+static const uint8\+\_\+t \mbox{\hyperlink{class_a_p___param_a2a97874ec99c27b4f45cee2c0f8c711b}{k\+\_\+\+EEPROM\+\_\+magic1}} = 0x41
+\begin{DoxyCompactList}\small\item\em "{}\+AP"{} \end{DoxyCompactList}\item 
+static const uint8\+\_\+t \mbox{\hyperlink{class_a_p___param_a65d7aa9104b38466ee5c519a2535ee96}{k\+\_\+\+EEPROM\+\_\+revision}} = 6
+\begin{DoxyCompactList}\small\item\em current format revision \end{DoxyCompactList}\item 
+static bool \mbox{\hyperlink{class_a_p___param_ac483727d79b70fbaa288d017069cc3d7}{\+\_\+hide\+\_\+disabled\+\_\+groups}} = true
+\item 
+static Object\+Buffer\+\_\+\+TS$<$ struct \mbox{\hyperlink{struct_a_p___param_1_1param__save}{param\+\_\+save}} $>$ \mbox{\hyperlink{class_a_p___param_ace033d6be45ad3882593a578f2cecbd6}{save\+\_\+queue}} \{30\}
+\item 
+static bool \mbox{\hyperlink{class_a_p___param_a321c11ecd1b776ea0191d41d1a0318ac}{registered\+\_\+save\+\_\+handler}}
+\item 
+static \mbox{\hyperlink{struct_a_p___param_1_1defaults__list}{defaults\+\_\+list}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_a_p___param_af344002c9fe78380fbcfaa0b1e4f25ff}{default\+\_\+list}}
+\item 
+static bool \mbox{\hyperlink{class_a_p___param_a2837742da3f69c16b6dc40d657ca75d5}{eeprom\+\_\+full}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Base class for variables.
+
+Provides naming and lookup services for variables. 
+
+\doxysubsection{Member Enumeration Documentation}
+\Hypertarget{class_a_p___param_a25876cf35b1d8e2d3c3be3a730ebe864}\doxysubsubsection{\texorpdfstring{anonymous enum}{anonymous enum}}
+{\footnotesize\ttfamily \label{class_a_p___param_a25876cf35b1d8e2d3c3be3a730ebe864} 
+anonymous enum}
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{CONVERT\_FLAG\_REVERSE@{CONVERT\_FLAG\_REVERSE}!AP\_Param@{AP\_Param}}\index{AP\_Param@{AP\_Param}!CONVERT\_FLAG\_REVERSE@{CONVERT\_FLAG\_REVERSE}}}\Hypertarget{class_a_p___param_a25876cf35b1d8e2d3c3be3a730ebe864a6bba41f9b2607ba13cbc7e9d2af77ce1}\label{class_a_p___param_a25876cf35b1d8e2d3c3be3a730ebe864a6bba41f9b2607ba13cbc7e9d2af77ce1} 
+CONVERT\+\_\+\+FLAG\+\_\+\+REVERSE&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{CONVERT\_FLAG\_FORCE@{CONVERT\_FLAG\_FORCE}!AP\_Param@{AP\_Param}}\index{AP\_Param@{AP\_Param}!CONVERT\_FLAG\_FORCE@{CONVERT\_FLAG\_FORCE}}}\Hypertarget{class_a_p___param_a25876cf35b1d8e2d3c3be3a730ebe864aad41110b6b8762c01a081fe9532d905b}\label{class_a_p___param_a25876cf35b1d8e2d3c3be3a730ebe864aad41110b6b8762c01a081fe9532d905b} 
+CONVERT\+\_\+\+FLAG\+\_\+\+FORCE&\\
+\hline
+
+\end{DoxyEnumFields}
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_a_p___param_a3a9dcd30ce45afcca72e2687980cf238}\index{AP\_Param@{AP\_Param}!AP\_Param@{AP\_Param}}
+\index{AP\_Param@{AP\_Param}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{AP\_Param()}{AP\_Param()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{class_a_p___param_a3a9dcd30ce45afcca72e2687980cf238} 
+AP\+\_\+\+Param\+::\+AP\+\_\+\+Param (\begin{DoxyParamCaption}\item[{const struct \mbox{\hyperlink{struct_a_p___param_1_1_info}{Info}} \texorpdfstring{$\ast$}{*}}]{info}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_p___param_ad3c0e2e65fbfe7fbd09900b23f2c18e3}\index{AP\_Param@{AP\_Param}!AP\_Param@{AP\_Param}}
+\index{AP\_Param@{AP\_Param}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{AP\_Param()}{AP\_Param()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{class_a_p___param_ad3c0e2e65fbfe7fbd09900b23f2c18e3} 
+AP\+\_\+\+Param\+::\+AP\+\_\+\+Param (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_a_p___param_afba6df2010e9dad88afbb4ccbd1e03db}\index{AP\_Param@{AP\_Param}!\_convert\_parameter\_width@{\_convert\_parameter\_width}}
+\index{\_convert\_parameter\_width@{\_convert\_parameter\_width}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{\_convert\_parameter\_width()}{\_convert\_parameter\_width()}}
+{\footnotesize\ttfamily \label{class_a_p___param_afba6df2010e9dad88afbb4ccbd1e03db} 
+bool AP\+\_\+\+Param\+::\+\_\+convert\+\_\+parameter\+\_\+width (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\+\_\+var\+\_\+type}}}]{old\+\_\+ptype}{, }\item[{float}]{scale\+\_\+factor}{, }\item[{bool}]{bitmask}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___param_ae1110558fda4171f6faa3956ab95dd1a}\index{AP\_Param@{AP\_Param}!add\_default@{add\_default}}
+\index{add\_default@{add\_default}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{add\_default()}{add\_default()}}
+{\footnotesize\ttfamily \label{class_a_p___param_ae1110558fda4171f6faa3956ab95dd1a} 
+static void AP\+\_\+\+Param\+::add\+\_\+default (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_a_p___param}{AP\+\_\+\+Param}} \texorpdfstring{$\ast$}{*}}]{ap}{, }\item[{float}]{v}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [protected]}}
+
+\Hypertarget{class_a_p___param_a3d68d0bc512eb4c0d213119605dca549}\index{AP\_Param@{AP\_Param}!add\_vector3f\_suffix@{add\_vector3f\_suffix}}
+\index{add\_vector3f\_suffix@{add\_vector3f\_suffix}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{add\_vector3f\_suffix()}{add\_vector3f\_suffix()}}
+{\footnotesize\ttfamily \label{class_a_p___param_a3d68d0bc512eb4c0d213119605dca549} 
+void AP\+\_\+\+Param\+::add\+\_\+vector3f\+\_\+suffix (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{buffer}{, }\item[{size\+\_\+t}]{buffer\+\_\+size}{, }\item[{uint8\+\_\+t}]{idx}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [private]}}
+
+add a \+\_\+X, \+\_\+Y, \+\_\+Z suffix to the name of a Vector3f element 
+\begin{DoxyParams}{Parameters}
+{\em buffer} & \\
+\hline
+{\em buffer\+\_\+size} & \\
+\hline
+{\em idx} & Suffix\+: 0 -\/-\/\texorpdfstring{$>$}{>} \+\_\+X; 1 -\/-\/\texorpdfstring{$>$}{>} \+\_\+Y; 2 -\/-\/\texorpdfstring{$>$}{>} \+\_\+Z; (other -\/-\/\texorpdfstring{$>$}{>} undefined) \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_a_p___param_aa8b43d95bca6adbf5497e8102cf73857}\index{AP\_Param@{AP\_Param}!adjust\_group\_offset@{adjust\_group\_offset}}
+\index{adjust\_group\_offset@{adjust\_group\_offset}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{adjust\_group\_offset()}{adjust\_group\_offset()}}
+{\footnotesize\ttfamily \label{class_a_p___param_aa8b43d95bca6adbf5497e8102cf73857} 
+bool AP\+\_\+\+Param\+::adjust\+\_\+group\+\_\+offset (\begin{DoxyParamCaption}\item[{uint16\+\_\+t}]{vindex}{, }\item[{const struct \mbox{\hyperlink{struct_a_p___param_1_1_group_info}{Group\+Info}} \&}]{group\+\_\+info}{, }\item[{ptrdiff\+\_\+t \&}]{new\+\_\+offset}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{class_a_p___param_a43a87a4884b039252fbb1aefa1e34d7d}\index{AP\_Param@{AP\_Param}!allow\_set\_via\_mavlink@{allow\_set\_via\_mavlink}}
+\index{allow\_set\_via\_mavlink@{allow\_set\_via\_mavlink}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{allow\_set\_via\_mavlink()}{allow\_set\_via\_mavlink()}}
+{\footnotesize\ttfamily \label{class_a_p___param_a43a87a4884b039252fbb1aefa1e34d7d} 
+bool AP\+\_\+\+Param\+::allow\+\_\+set\+\_\+via\+\_\+mavlink (\begin{DoxyParamCaption}\item[{uint16\+\_\+t}]{flags}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{class_a_p___param_ad12ae5af0cf3c3e1990f4bfa0d089c47}\index{AP\_Param@{AP\_Param}!cast\_to\_float@{cast\_to\_float}}
+\index{cast\_to\_float@{cast\_to\_float}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{cast\_to\_float()}{cast\_to\_float()}}
+{\footnotesize\ttfamily \label{class_a_p___param_ad12ae5af0cf3c3e1990f4bfa0d089c47} 
+float AP\+\_\+\+Param\+::cast\+\_\+to\+\_\+float (\begin{DoxyParamCaption}\item[{enum \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\+\_\+var\+\_\+type}}}]{type}{}\end{DoxyParamCaption}) const}
+
+
+
+cast a variable to a float given its type 
+
+\Hypertarget{class_a_p___param_a627fc0626836563430f3f18b6ff73ff5}\index{AP\_Param@{AP\_Param}!check\_default@{check\_default}}
+\index{check\_default@{check\_default}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{check\_default()}{check\_default()}}
+{\footnotesize\ttfamily \label{class_a_p___param_a627fc0626836563430f3f18b6ff73ff5} 
+static void AP\+\_\+\+Param\+::check\+\_\+default (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_a_p___param}{AP\+\_\+\+Param}} \texorpdfstring{$\ast$}{*}}]{ap}{, }\item[{float \texorpdfstring{$\ast$}{*}}]{default\+\_\+value}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{class_a_p___param_af535cde8cb54b9c361e199b2161980e7}\index{AP\_Param@{AP\_Param}!check\_frame\_type@{check\_frame\_type}}
+\index{check\_frame\_type@{check\_frame\_type}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{check\_frame\_type()}{check\_frame\_type()}}
+{\footnotesize\ttfamily \label{class_a_p___param_af535cde8cb54b9c361e199b2161980e7} 
+bool AP\+\_\+\+Param\+::check\+\_\+frame\+\_\+type (\begin{DoxyParamCaption}\item[{uint16\+\_\+t}]{flags}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{class_a_p___param_ae072ebef6a2e33123ebc2cc516dd0fa7}\index{AP\_Param@{AP\_Param}!check\_group\_info@{check\_group\_info}}
+\index{check\_group\_info@{check\_group\_info}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{check\_group\_info()}{check\_group\_info()}}
+{\footnotesize\ttfamily \label{class_a_p___param_ae072ebef6a2e33123ebc2cc516dd0fa7} 
+void AP\+\_\+\+Param\+::check\+\_\+group\+\_\+info (\begin{DoxyParamCaption}\item[{const struct \mbox{\hyperlink{struct_a_p___param_1_1_group_info}{Group\+Info}} \texorpdfstring{$\ast$}{*}}]{group\+\_\+info}{, }\item[{uint16\+\_\+t \texorpdfstring{$\ast$}{*}}]{total\+\_\+size}{, }\item[{uint8\+\_\+t}]{max\+\_\+bits}{, }\item[{uint8\+\_\+t}]{prefix\+\_\+length}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{class_a_p___param_a302bc90e169dc8b9da53a8834e17e539}\index{AP\_Param@{AP\_Param}!check\_var\_info@{check\_var\_info}}
+\index{check\_var\_info@{check\_var\_info}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{check\_var\_info()}{check\_var\_info()}}
+{\footnotesize\ttfamily \label{class_a_p___param_a302bc90e169dc8b9da53a8834e17e539} 
+void AP\+\_\+\+Param\+::check\+\_\+var\+\_\+info (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{class_a_p___param_ada08756cc319a3205e7593c661294c18}\index{AP\_Param@{AP\_Param}!configured@{configured}}
+\index{configured@{configured}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{configured()}{configured()}}
+{\footnotesize\ttfamily \label{class_a_p___param_ada08756cc319a3205e7593c661294c18} 
+bool AP\+\_\+\+Param\+::configured (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{class_a_p___param_a791fd4e92df2597815723f0a291bef02}\index{AP\_Param@{AP\_Param}!configured\_in\_defaults\_file@{configured\_in\_defaults\_file}}
+\index{configured\_in\_defaults\_file@{configured\_in\_defaults\_file}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{configured\_in\_defaults\_file()}{configured\_in\_defaults\_file()}}
+{\footnotesize\ttfamily \label{class_a_p___param_a791fd4e92df2597815723f0a291bef02} 
+bool AP\+\_\+\+Param\+::configured\+\_\+in\+\_\+defaults\+\_\+file (\begin{DoxyParamCaption}\item[{bool \&}]{read\+\_\+only}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___param_af2183e20ccd40e1642a7ced4e9667667}\index{AP\_Param@{AP\_Param}!configured\_in\_storage@{configured\_in\_storage}}
+\index{configured\_in\_storage@{configured\_in\_storage}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{configured\_in\_storage()}{configured\_in\_storage()}}
+{\footnotesize\ttfamily \label{class_a_p___param_af2183e20ccd40e1642a7ced4e9667667} 
+bool AP\+\_\+\+Param\+::configured\+\_\+in\+\_\+storage (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___param_a0ab2a37ef11043f0b50b8569174921d1}\index{AP\_Param@{AP\_Param}!convert\_bitmask\_parameter\_width@{convert\_bitmask\_parameter\_width}}
+\index{convert\_bitmask\_parameter\_width@{convert\_bitmask\_parameter\_width}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{convert\_bitmask\_parameter\_width()}{convert\_bitmask\_parameter\_width()}}
+{\footnotesize\ttfamily \label{class_a_p___param_a0ab2a37ef11043f0b50b8569174921d1} 
+bool AP\+\_\+\+Param\+::convert\+\_\+bitmask\+\_\+parameter\+\_\+width (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\+\_\+var\+\_\+type}}}]{old\+\_\+ptype}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_p___param_a39e4440056df7f38002bd908901a42aa}\index{AP\_Param@{AP\_Param}!convert\_centi\_parameter@{convert\_centi\_parameter}}
+\index{convert\_centi\_parameter@{convert\_centi\_parameter}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{convert\_centi\_parameter()}{convert\_centi\_parameter()}}
+{\footnotesize\ttfamily \label{class_a_p___param_a39e4440056df7f38002bd908901a42aa} 
+bool AP\+\_\+\+Param\+::convert\+\_\+centi\+\_\+parameter (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\+\_\+var\+\_\+type}}}]{old\+\_\+ptype}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_p___param_aed8e1906246f0fd70c9a74a03ead772c}\index{AP\_Param@{AP\_Param}!convert\_class@{convert\_class}}
+\index{convert\_class@{convert\_class}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{convert\_class()}{convert\_class()}}
+{\footnotesize\ttfamily \label{class_a_p___param_aed8e1906246f0fd70c9a74a03ead772c} 
+void AP\+\_\+\+Param\+::convert\+\_\+class (\begin{DoxyParamCaption}\item[{uint16\+\_\+t}]{param\+\_\+key}{, }\item[{void \texorpdfstring{$\ast$}{*}}]{object\+\_\+pointer}{, }\item[{const struct \mbox{\hyperlink{struct_a_p___param_1_1_group_info}{AP\+\_\+\+Param\+::\+Group\+Info}} \texorpdfstring{$\ast$}{*}}]{group\+\_\+info}{, }\item[{uint16\+\_\+t}]{old\+\_\+index}{, }\item[{bool}]{is\+\_\+top\+\_\+level}{, }\item[{bool}]{recurse\+\_\+sub\+\_\+groups}{ = {\ttfamily false}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{class_a_p___param_af7de5ba6240d13065d84c8122f7de6ca}\index{AP\_Param@{AP\_Param}!convert\_g2\_objects@{convert\_g2\_objects}}
+\index{convert\_g2\_objects@{convert\_g2\_objects}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{convert\_g2\_objects()}{convert\_g2\_objects()}}
+{\footnotesize\ttfamily \label{class_a_p___param_af7de5ba6240d13065d84c8122f7de6ca} 
+void AP\+\_\+\+Param\+::convert\+\_\+g2\+\_\+objects (\begin{DoxyParamCaption}\item[{const void \texorpdfstring{$\ast$}{*}}]{g2}{, }\item[{const \mbox{\hyperlink{struct_a_p___param_1_1_g2_object_conversion}{G2\+Object\+Conversion}}}]{g2\+\_\+conversions}{\mbox{[}$\,$\mbox{]}, }\item[{uint8\+\_\+t}]{num\+\_\+conversions}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{class_a_p___param_a654a77016ef0dadc5426cbeda0c70662}\index{AP\_Param@{AP\_Param}!convert\_old\_parameter@{convert\_old\_parameter}}
+\index{convert\_old\_parameter@{convert\_old\_parameter}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{convert\_old\_parameter()}{convert\_old\_parameter()}}
+{\footnotesize\ttfamily \label{class_a_p___param_a654a77016ef0dadc5426cbeda0c70662} 
+void AP\+\_\+\+Param\+::convert\+\_\+old\+\_\+parameter (\begin{DoxyParamCaption}\item[{const struct \mbox{\hyperlink{struct_a_p___param_1_1_conversion_info}{Conversion\+Info}} \texorpdfstring{$\ast$}{*}}]{info}{, }\item[{float}]{scaler}{, }\item[{uint8\+\_\+t}]{flags}{ = {\ttfamily 0}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{class_a_p___param_ab0fc2976026f41763aa102cd2e67fbb0}\index{AP\_Param@{AP\_Param}!convert\_old\_parameters@{convert\_old\_parameters}}
+\index{convert\_old\_parameters@{convert\_old\_parameters}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{convert\_old\_parameters()}{convert\_old\_parameters()}}
+{\footnotesize\ttfamily \label{class_a_p___param_ab0fc2976026f41763aa102cd2e67fbb0} 
+void AP\+\_\+\+Param\+::convert\+\_\+old\+\_\+parameters (\begin{DoxyParamCaption}\item[{const struct \mbox{\hyperlink{struct_a_p___param_1_1_conversion_info}{Conversion\+Info}} \texorpdfstring{$\ast$}{*}}]{conversion\+\_\+table}{, }\item[{uint8\+\_\+t}]{table\+\_\+size}{, }\item[{uint8\+\_\+t}]{flags}{ = {\ttfamily 0}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{class_a_p___param_a3238bb83904d0abba1667c71c2d377d3}\index{AP\_Param@{AP\_Param}!convert\_old\_parameters\_scaled@{convert\_old\_parameters\_scaled}}
+\index{convert\_old\_parameters\_scaled@{convert\_old\_parameters\_scaled}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{convert\_old\_parameters\_scaled()}{convert\_old\_parameters\_scaled()}}
+{\footnotesize\ttfamily \label{class_a_p___param_a3238bb83904d0abba1667c71c2d377d3} 
+void AP\+\_\+\+Param\+::convert\+\_\+old\+\_\+parameters\+\_\+scaled (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{struct_a_p___param_1_1_conversion_info}{Conversion\+Info}} \texorpdfstring{$\ast$}{*}}]{conversion\+\_\+table}{, }\item[{uint8\+\_\+t}]{table\+\_\+size}{, }\item[{float}]{scaler}{, }\item[{uint8\+\_\+t}]{flags}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{class_a_p___param_a515740f82c38439a6699834b449f4b15}\index{AP\_Param@{AP\_Param}!convert\_parameter\_width@{convert\_parameter\_width}}
+\index{convert\_parameter\_width@{convert\_parameter\_width}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{convert\_parameter\_width()}{convert\_parameter\_width()}}
+{\footnotesize\ttfamily \label{class_a_p___param_a515740f82c38439a6699834b449f4b15} 
+bool AP\+\_\+\+Param\+::convert\+\_\+parameter\+\_\+width (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\+\_\+var\+\_\+type}}}]{old\+\_\+ptype}{, }\item[{float}]{scale\+\_\+factor}{ = {\ttfamily 1.0}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_p___param_a42384b18d0008442985a90201a9c334f}\index{AP\_Param@{AP\_Param}!convert\_toplevel\_objects@{convert\_toplevel\_objects}}
+\index{convert\_toplevel\_objects@{convert\_toplevel\_objects}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{convert\_toplevel\_objects()}{convert\_toplevel\_objects()}}
+{\footnotesize\ttfamily \label{class_a_p___param_a42384b18d0008442985a90201a9c334f} 
+void AP\+\_\+\+Param\+::convert\+\_\+toplevel\+\_\+objects (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{struct_a_p___param_1_1_top_level_object_conversion}{Top\+Level\+Object\+Conversion}}}]{g2\+\_\+conversions}{\mbox{[}$\,$\mbox{]}, }\item[{uint8\+\_\+t}]{num\+\_\+conversions}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{class_a_p___param_a7ea9a0b102caf76cfcf7b7c6b39d26b2}\index{AP\_Param@{AP\_Param}!copy\_name\_info@{copy\_name\_info}}
+\index{copy\_name\_info@{copy\_name\_info}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{copy\_name\_info()}{copy\_name\_info()}}
+{\footnotesize\ttfamily \label{class_a_p___param_a7ea9a0b102caf76cfcf7b7c6b39d26b2} 
+void AP\+\_\+\+Param\+::copy\+\_\+name\+\_\+info (\begin{DoxyParamCaption}\item[{const struct \mbox{\hyperlink{struct_a_p___param_1_1_info}{AP\+\_\+\+Param\+::\+Info}} \texorpdfstring{$\ast$}{*}}]{info}{, }\item[{const struct \mbox{\hyperlink{struct_a_p___param_1_1_group_info}{Group\+Info}} \texorpdfstring{$\ast$}{*}}]{ginfo}{, }\item[{const struct \mbox{\hyperlink{struct_a_p___param_1_1_group_nesting}{Group\+Nesting}} \&}]{group\+\_\+nesting}{, }\item[{uint8\+\_\+t}]{idx}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{buffer}{, }\item[{size\+\_\+t}]{buffer\+Size}{, }\item[{bool}]{force\+\_\+scalar}{ = {\ttfamily false}}\end{DoxyParamCaption}) const}
+
+Copy the variable\textquotesingle{}s name, prefixed by any containing group name, to a buffer.
+
+If the variable has no name, the buffer will contain an empty string.
+
+Note that if the combination of names is larger than the buffer, the result in the buffer will be truncated.
+
+
+\begin{DoxyParams}{Parameters}
+{\em token} & token giving current variable \\
+\hline
+{\em buffer} & The destination buffer \\
+\hline
+{\em buffer\+Size} & Total size of the destination buffer. \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_a_p___param_aef8025ccab48c6288b895fc5656ff384}\index{AP\_Param@{AP\_Param}!copy\_name\_token@{copy\_name\_token}}
+\index{copy\_name\_token@{copy\_name\_token}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{copy\_name\_token()}{copy\_name\_token()}}
+{\footnotesize\ttfamily \label{class_a_p___param_aef8025ccab48c6288b895fc5656ff384} 
+void AP\+\_\+\+Param\+::copy\+\_\+name\+\_\+token (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{struct_a_p___param_1_1_param_token}{Param\+Token}} \&}]{token}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{buffer}{, }\item[{size\+\_\+t}]{buffer\+Size}{, }\item[{bool}]{force\+\_\+scalar}{ = {\ttfamily false}}\end{DoxyParamCaption}) const}
+
+Copy the variable\textquotesingle{}s name, prefixed by any containing group name, to a buffer.
+
+Uses token to look up \doxylink{struct_a_p___param_1_1_info}{AP\+\_\+\+Param\+::\+Info} for the variable \Hypertarget{class_a_p___param_a0a000ec3f57e6b5d36c7f5be2b5308c6}\index{AP\_Param@{AP\_Param}!count\_defaults\_in\_file@{count\_defaults\_in\_file}}
+\index{count\_defaults\_in\_file@{count\_defaults\_in\_file}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{count\_defaults\_in\_file()}{count\_defaults\_in\_file()}}
+{\footnotesize\ttfamily \label{class_a_p___param_a0a000ec3f57e6b5d36c7f5be2b5308c6} 
+static bool AP\+\_\+\+Param\+::count\+\_\+defaults\+\_\+in\+\_\+file (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{filename}{, }\item[{uint16\+\_\+t \&}]{num\+\_\+defaults}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{class_a_p___param_a452c2a677727fd747bf7018f1cb2cc9c}\index{AP\_Param@{AP\_Param}!count\_embedded\_param\_defaults@{count\_embedded\_param\_defaults}}
+\index{count\_embedded\_param\_defaults@{count\_embedded\_param\_defaults}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{count\_embedded\_param\_defaults()}{count\_embedded\_param\_defaults()}}
+{\footnotesize\ttfamily \label{class_a_p___param_a452c2a677727fd747bf7018f1cb2cc9c} 
+static bool AP\+\_\+\+Param\+::count\+\_\+embedded\+\_\+param\+\_\+defaults (\begin{DoxyParamCaption}\item[{uint16\+\_\+t \&}]{count}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{class_a_p___param_ab943ce4b1f5e4e56aa9c69f918a2f945}\index{AP\_Param@{AP\_Param}!count\_param\_defaults@{count\_param\_defaults}}
+\index{count\_param\_defaults@{count\_param\_defaults}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{count\_param\_defaults()}{count\_param\_defaults()}}
+{\footnotesize\ttfamily \label{class_a_p___param_ab943ce4b1f5e4e56aa9c69f918a2f945} 
+static bool AP\+\_\+\+Param\+::count\+\_\+param\+\_\+defaults (\begin{DoxyParamCaption}\item[{const volatile char \texorpdfstring{$\ast$}{*}}]{ptr}{, }\item[{int32\+\_\+t}]{length}{, }\item[{uint16\+\_\+t \&}]{count}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{class_a_p___param_a0819a26c7b80edb7a245036d1303cc75}\index{AP\_Param@{AP\_Param}!count\_parameters@{count\_parameters}}
+\index{count\_parameters@{count\_parameters}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{count\_parameters()}{count\_parameters()}}
+{\footnotesize\ttfamily \label{class_a_p___param_a0819a26c7b80edb7a245036d1303cc75} 
+uint16\+\_\+t AP\+\_\+\+Param\+::count\+\_\+parameters (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{class_a_p___param_ad7f7c61cd4437ed0dfc2c4e98e280f3c}\index{AP\_Param@{AP\_Param}!duplicate\_key@{duplicate\_key}}
+\index{duplicate\_key@{duplicate\_key}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{duplicate\_key()}{duplicate\_key()}}
+{\footnotesize\ttfamily \label{class_a_p___param_ad7f7c61cd4437ed0dfc2c4e98e280f3c} 
+bool AP\+\_\+\+Param\+::duplicate\+\_\+key (\begin{DoxyParamCaption}\item[{uint16\+\_\+t}]{vindex}{, }\item[{uint16\+\_\+t}]{key}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{class_a_p___param_a6522413a505d2cc1fec14e2a735bb4ac}\index{AP\_Param@{AP\_Param}!eeprom\_write\_check@{eeprom\_write\_check}}
+\index{eeprom\_write\_check@{eeprom\_write\_check}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{eeprom\_write\_check()}{eeprom\_write\_check()}}
+{\footnotesize\ttfamily \label{class_a_p___param_a6522413a505d2cc1fec14e2a735bb4ac} 
+void AP\+\_\+\+Param\+::eeprom\+\_\+write\+\_\+check (\begin{DoxyParamCaption}\item[{const void \texorpdfstring{$\ast$}{*}}]{ptr}{, }\item[{uint16\+\_\+t}]{ofs}{, }\item[{uint8\+\_\+t}]{size}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{class_a_p___param_a4a86ea5356adc75cd1cf80ec01f0dfa8}\index{AP\_Param@{AP\_Param}!erase\_all@{erase\_all}}
+\index{erase\_all@{erase\_all}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{erase\_all()}{erase\_all()}}
+{\footnotesize\ttfamily \label{class_a_p___param_a4a86ea5356adc75cd1cf80ec01f0dfa8} 
+void AP\+\_\+\+Param\+::erase\+\_\+all (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Erase all variables in EEPROM. \Hypertarget{class_a_p___param_a6ad46b205eda30d7723692e545ff43c8}\index{AP\_Param@{AP\_Param}!find@{find}}
+\index{find@{find}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{find()}{find()}}
+{\footnotesize\ttfamily \label{class_a_p___param_a6ad46b205eda30d7723692e545ff43c8} 
+\mbox{\hyperlink{class_a_p___param}{AP\+\_\+\+Param}} \texorpdfstring{$\ast$}{*} AP\+\_\+\+Param\+::find (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{name}{, }\item[{enum \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\+\_\+var\+\_\+type}} \texorpdfstring{$\ast$}{*}}]{ptype}{, }\item[{uint16\+\_\+t \texorpdfstring{$\ast$}{*}}]{flags}{ = {\ttfamily nullptr}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Find a variable by name.
+
+If the variable has no name, it cannot be found by this interface.
+
+
+\begin{DoxyParams}{Parameters}
+{\em name} & The full name of the variable to be found. \\
+\hline
+{\em flags} & If non-\/null will be filled with parameter flags \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A pointer to the variable, or nullptr if it does not exist. 
+\end{DoxyReturn}
+\Hypertarget{class_a_p___param_a12ecf37b37b5bb3f4c2d43b8ac382a9a}\index{AP\_Param@{AP\_Param}!find\_by\_header@{find\_by\_header}}
+\index{find\_by\_header@{find\_by\_header}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{find\_by\_header()}{find\_by\_header()}}
+{\footnotesize\ttfamily \label{class_a_p___param_a12ecf37b37b5bb3f4c2d43b8ac382a9a} 
+const struct \mbox{\hyperlink{struct_a_p___param_1_1_info}{AP\+\_\+\+Param\+::\+Info}} \texorpdfstring{$\ast$}{*} AP\+\_\+\+Param\+::find\+\_\+by\+\_\+header (\begin{DoxyParamCaption}\item[{struct \mbox{\hyperlink{struct_a_p___param_1_1_param__header}{Param\+\_\+header}}}]{phdr}{, }\item[{void \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{ptr}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{class_a_p___param_a681a15cfdd0c27cac69b2a26628e2a8c}\index{AP\_Param@{AP\_Param}!find\_by\_header\_group@{find\_by\_header\_group}}
+\index{find\_by\_header\_group@{find\_by\_header\_group}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{find\_by\_header\_group()}{find\_by\_header\_group()}}
+{\footnotesize\ttfamily \label{class_a_p___param_a681a15cfdd0c27cac69b2a26628e2a8c} 
+const struct \mbox{\hyperlink{struct_a_p___param_1_1_info}{AP\+\_\+\+Param\+::\+Info}} \texorpdfstring{$\ast$}{*} AP\+\_\+\+Param\+::find\+\_\+by\+\_\+header\+\_\+group (\begin{DoxyParamCaption}\item[{struct \mbox{\hyperlink{struct_a_p___param_1_1_param__header}{Param\+\_\+header}}}]{phdr}{, }\item[{void \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{ptr}{, }\item[{uint16\+\_\+t}]{vindex}{, }\item[{const struct \mbox{\hyperlink{struct_a_p___param_1_1_group_info}{Group\+Info}} \texorpdfstring{$\ast$}{*}}]{group\+\_\+info}{, }\item[{uint32\+\_\+t}]{group\+\_\+base}{, }\item[{uint8\+\_\+t}]{group\+\_\+shift}{, }\item[{ptrdiff\+\_\+t}]{group\+\_\+offset}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{class_a_p___param_acab771c52831e63c3985007ff9f59330}\index{AP\_Param@{AP\_Param}!find\_by\_index@{find\_by\_index}}
+\index{find\_by\_index@{find\_by\_index}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{find\_by\_index()}{find\_by\_index()}}
+{\footnotesize\ttfamily \label{class_a_p___param_acab771c52831e63c3985007ff9f59330} 
+\mbox{\hyperlink{class_a_p___param}{AP\+\_\+\+Param}} \texorpdfstring{$\ast$}{*} AP\+\_\+\+Param\+::find\+\_\+by\+\_\+index (\begin{DoxyParamCaption}\item[{uint16\+\_\+t}]{idx}{, }\item[{enum \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\+\_\+var\+\_\+type}} \texorpdfstring{$\ast$}{*}}]{ptype}{, }\item[{\mbox{\hyperlink{struct_a_p___param_1_1_param_token}{Param\+Token}} \texorpdfstring{$\ast$}{*}}]{token}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Find a variable by index.
+
+
+\begin{DoxyParams}{Parameters}
+{\em idx} & The index of the variable \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+A pointer to the variable, or nullptr if it does not exist. 
+\end{DoxyReturn}
+\Hypertarget{class_a_p___param_a77eb057f369c0758d6b07156d653679f}\index{AP\_Param@{AP\_Param}!find\_by\_name@{find\_by\_name}}
+\index{find\_by\_name@{find\_by\_name}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{find\_by\_name()}{find\_by\_name()}}
+{\footnotesize\ttfamily \label{class_a_p___param_a77eb057f369c0758d6b07156d653679f} 
+\mbox{\hyperlink{class_a_p___param}{AP\+\_\+\+Param}} \texorpdfstring{$\ast$}{*} AP\+\_\+\+Param\+::find\+\_\+by\+\_\+name (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{name}{, }\item[{enum \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\+\_\+var\+\_\+type}} \texorpdfstring{$\ast$}{*}}]{ptype}{, }\item[{\mbox{\hyperlink{struct_a_p___param_1_1_param_token}{Param\+Token}} \texorpdfstring{$\ast$}{*}}]{token}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{class_a_p___param_a6d02e2c94f578782f8f68ef0fec7a43d}\index{AP\_Param@{AP\_Param}!find\_group@{find\_group}}
+\index{find\_group@{find\_group}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{find\_group()}{find\_group()}}
+{\footnotesize\ttfamily \label{class_a_p___param_a6d02e2c94f578782f8f68ef0fec7a43d} 
+\mbox{\hyperlink{class_a_p___param}{AP\+\_\+\+Param}} \texorpdfstring{$\ast$}{*} AP\+\_\+\+Param\+::find\+\_\+group (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{name}{, }\item[{uint16\+\_\+t}]{vindex}{, }\item[{ptrdiff\+\_\+t}]{group\+\_\+offset}{, }\item[{const struct \mbox{\hyperlink{struct_a_p___param_1_1_group_info}{Group\+Info}} \texorpdfstring{$\ast$}{*}}]{group\+\_\+info}{, }\item[{enum \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\+\_\+var\+\_\+type}} \texorpdfstring{$\ast$}{*}}]{ptype}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{class_a_p___param_ae37c408fb6a06737f2010ef54f7df704}\index{AP\_Param@{AP\_Param}!find\_key\_by\_pointer@{find\_key\_by\_pointer}}
+\index{find\_key\_by\_pointer@{find\_key\_by\_pointer}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{find\_key\_by\_pointer()}{find\_key\_by\_pointer()}}
+{\footnotesize\ttfamily \label{class_a_p___param_ae37c408fb6a06737f2010ef54f7df704} 
+bool AP\+\_\+\+Param\+::find\+\_\+key\+\_\+by\+\_\+pointer (\begin{DoxyParamCaption}\item[{const void \texorpdfstring{$\ast$}{*}}]{ptr}{, }\item[{uint16\+\_\+t \&}]{key}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{class_a_p___param_aa15dd4117be49f3d129f4c3c1799644b}\index{AP\_Param@{AP\_Param}!find\_key\_by\_pointer\_group@{find\_key\_by\_pointer\_group}}
+\index{find\_key\_by\_pointer\_group@{find\_key\_by\_pointer\_group}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{find\_key\_by\_pointer\_group()}{find\_key\_by\_pointer\_group()}}
+{\footnotesize\ttfamily \label{class_a_p___param_aa15dd4117be49f3d129f4c3c1799644b} 
+bool AP\+\_\+\+Param\+::find\+\_\+key\+\_\+by\+\_\+pointer\+\_\+group (\begin{DoxyParamCaption}\item[{const void \texorpdfstring{$\ast$}{*}}]{ptr}{, }\item[{uint16\+\_\+t}]{vindex}{, }\item[{const struct \mbox{\hyperlink{struct_a_p___param_1_1_group_info}{Group\+Info}} \texorpdfstring{$\ast$}{*}}]{group\+\_\+info}{, }\item[{ptrdiff\+\_\+t}]{offset}{, }\item[{uint16\+\_\+t \&}]{key}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Find a variable by pointer
+
+
+\begin{DoxyParams}{Parameters}
+{\em p} & Pointer to variable \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+key for variable 
+\end{DoxyReturn}
+\Hypertarget{class_a_p___param_a857c14c819b6d550957d0f9c56c379d0}\index{AP\_Param@{AP\_Param}!find\_old\_parameter@{find\_old\_parameter}}
+\index{find\_old\_parameter@{find\_old\_parameter}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{find\_old\_parameter()}{find\_old\_parameter()}}
+{\footnotesize\ttfamily \label{class_a_p___param_a857c14c819b6d550957d0f9c56c379d0} 
+bool AP\+\_\+\+Param\+::find\+\_\+old\+\_\+parameter (\begin{DoxyParamCaption}\item[{const struct \mbox{\hyperlink{struct_a_p___param_1_1_conversion_info}{Conversion\+Info}} \texorpdfstring{$\ast$}{*}}]{info}{, }\item[{\mbox{\hyperlink{class_a_p___param}{AP\+\_\+\+Param}} \texorpdfstring{$\ast$}{*}}]{value}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{class_a_p___param_a97a7b5f898c84c99cb57c76d4ddc870c}\index{AP\_Param@{AP\_Param}!find\_top\_level\_key\_by\_pointer@{find\_top\_level\_key\_by\_pointer}}
+\index{find\_top\_level\_key\_by\_pointer@{find\_top\_level\_key\_by\_pointer}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{find\_top\_level\_key\_by\_pointer()}{find\_top\_level\_key\_by\_pointer()}}
+{\footnotesize\ttfamily \label{class_a_p___param_a97a7b5f898c84c99cb57c76d4ddc870c} 
+bool AP\+\_\+\+Param\+::find\+\_\+top\+\_\+level\+\_\+key\+\_\+by\+\_\+pointer (\begin{DoxyParamCaption}\item[{const void \texorpdfstring{$\ast$}{*}}]{ptr}{, }\item[{uint16\+\_\+t \&}]{key}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Find key of top level group variable by pointer
+
+
+\begin{DoxyParams}{Parameters}
+{\em p} & Pointer to variable \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+key for variable 
+\end{DoxyReturn}
+\Hypertarget{class_a_p___param_a262ff617d4da618000056ee0766297a9}\index{AP\_Param@{AP\_Param}!find\_var\_info@{find\_var\_info}}
+\index{find\_var\_info@{find\_var\_info}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{find\_var\_info()}{find\_var\_info()}}
+{\footnotesize\ttfamily \label{class_a_p___param_a262ff617d4da618000056ee0766297a9} 
+const struct \mbox{\hyperlink{struct_a_p___param_1_1_info}{AP\+\_\+\+Param\+::\+Info}} \texorpdfstring{$\ast$}{*} AP\+\_\+\+Param\+::find\+\_\+var\+\_\+info (\begin{DoxyParamCaption}\item[{uint32\+\_\+t \texorpdfstring{$\ast$}{*}}]{group\+\_\+element}{, }\item[{const struct \mbox{\hyperlink{struct_a_p___param_1_1_group_info}{Group\+Info}} \texorpdfstring{$\ast$}{*}\&}]{group\+\_\+ret}{, }\item[{struct \mbox{\hyperlink{struct_a_p___param_1_1_group_nesting}{Group\+Nesting}} \&}]{group\+\_\+nesting}{, }\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{idx}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___param_a6236c6d05bc7342b57cf69a21d9afd48}\index{AP\_Param@{AP\_Param}!find\_var\_info\_group@{find\_var\_info\_group}}
+\index{find\_var\_info\_group@{find\_var\_info\_group}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{find\_var\_info\_group()}{find\_var\_info\_group()}}
+{\footnotesize\ttfamily \label{class_a_p___param_a6236c6d05bc7342b57cf69a21d9afd48} 
+const struct \mbox{\hyperlink{struct_a_p___param_1_1_info}{AP\+\_\+\+Param\+::\+Info}} \texorpdfstring{$\ast$}{*} AP\+\_\+\+Param\+::find\+\_\+var\+\_\+info\+\_\+group (\begin{DoxyParamCaption}\item[{const struct \mbox{\hyperlink{struct_a_p___param_1_1_group_info}{Group\+Info}} \texorpdfstring{$\ast$}{*}}]{group\+\_\+info}{, }\item[{uint16\+\_\+t}]{vindex}{, }\item[{uint32\+\_\+t}]{group\+\_\+base}{, }\item[{uint8\+\_\+t}]{group\+\_\+shift}{, }\item[{ptrdiff\+\_\+t}]{group\+\_\+offset}{, }\item[{uint32\+\_\+t \texorpdfstring{$\ast$}{*}}]{group\+\_\+element}{, }\item[{const struct \mbox{\hyperlink{struct_a_p___param_1_1_group_info}{Group\+Info}} \texorpdfstring{$\ast$}{*}\&}]{group\+\_\+ret}{, }\item[{struct \mbox{\hyperlink{struct_a_p___param_1_1_group_nesting}{Group\+Nesting}} \&}]{group\+\_\+nesting}{, }\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{idx}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___param_a51370aea2e46d709680f6475f5f3e7e5}\index{AP\_Param@{AP\_Param}!find\_var\_info\_token@{find\_var\_info\_token}}
+\index{find\_var\_info\_token@{find\_var\_info\_token}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{find\_var\_info\_token()}{find\_var\_info\_token()}}
+{\footnotesize\ttfamily \label{class_a_p___param_a51370aea2e46d709680f6475f5f3e7e5} 
+const struct \mbox{\hyperlink{struct_a_p___param_1_1_info}{AP\+\_\+\+Param\+::\+Info}} \texorpdfstring{$\ast$}{*} AP\+\_\+\+Param\+::find\+\_\+var\+\_\+info\+\_\+token (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{struct_a_p___param_1_1_param_token}{Param\+Token}} \&}]{token}{, }\item[{uint32\+\_\+t \texorpdfstring{$\ast$}{*}}]{group\+\_\+element}{, }\item[{const struct \mbox{\hyperlink{struct_a_p___param_1_1_group_info}{Group\+Info}} \texorpdfstring{$\ast$}{*}\&}]{group\+\_\+ret}{, }\item[{struct \mbox{\hyperlink{struct_a_p___param_1_1_group_nesting}{Group\+Nesting}} \&}]{group\+\_\+nesting}{, }\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{idx}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___param_afe067264fc7cbb506e167509c22925ee}\index{AP\_Param@{AP\_Param}!first@{first}}
+\index{first@{first}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{first()}{first()}}
+{\footnotesize\ttfamily \label{class_a_p___param_afe067264fc7cbb506e167509c22925ee} 
+\mbox{\hyperlink{class_a_p___param}{AP\+\_\+\+Param}} \texorpdfstring{$\ast$}{*} AP\+\_\+\+Param\+::first (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_a_p___param_1_1_param_token}{Param\+Token}} \texorpdfstring{$\ast$}{*}}]{token}{, }\item[{enum \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\+\_\+var\+\_\+type}} \texorpdfstring{$\ast$}{*}}]{ptype}{, }\item[{float \texorpdfstring{$\ast$}{*}}]{default\+\_\+val}{ = {\ttfamily nullptr}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Returns the first variable
+
+\begin{DoxyReturn}{Returns}
+The first variable in \+\_\+var\+\_\+info, or nullptr if there are none. 
+\end{DoxyReturn}
+\Hypertarget{class_a_p___param_a148701a80b7a045d03afe890265fcbfd}\index{AP\_Param@{AP\_Param}!flush@{flush}}
+\index{flush@{flush}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{flush()}{flush()}}
+{\footnotesize\ttfamily \label{class_a_p___param_a148701a80b7a045d03afe890265fcbfd} 
+void AP\+\_\+\+Param\+::flush (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+flush all pending parameter saves used on reboot \Hypertarget{class_a_p___param_af71da19677d3ead309cbd69de9fee203}\index{AP\_Param@{AP\_Param}!get@{get}}
+\index{get@{get}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{get()}{get()}}
+{\footnotesize\ttfamily \label{class_a_p___param_af71da19677d3ead309cbd69de9fee203} 
+bool AP\+\_\+\+Param\+::get (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{name}{, }\item[{float \&}]{value}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+gat a value by name, used by scripting
+
+
+\begin{DoxyParams}{Parameters}
+{\em name} & The full name of the variable to be found. \\
+\hline
+{\em value} & A reference to the variable \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if the variable is found 
+\end{DoxyReturn}
+\Hypertarget{class_a_p___param_a1dcc7820ea51e29cfb762387a9212818}\index{AP\_Param@{AP\_Param}!get\_base@{get\_base}}
+\index{get\_base@{get\_base}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{get\_base()}{get\_base()}}
+{\footnotesize\ttfamily \label{class_a_p___param_a1dcc7820ea51e29cfb762387a9212818} 
+bool AP\+\_\+\+Param\+::get\+\_\+base (\begin{DoxyParamCaption}\item[{const struct \mbox{\hyperlink{struct_a_p___param_1_1_info}{Info}} \&}]{info}{, }\item[{ptrdiff\+\_\+t \&}]{base}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{class_a_p___param_ad825e45ce78bb289dc66b9abd879234f}\index{AP\_Param@{AP\_Param}!get\_default\_value@{get\_default\_value}}
+\index{get\_default\_value@{get\_default\_value}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{get\_default\_value()}{get\_default\_value()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{class_a_p___param_ad825e45ce78bb289dc66b9abd879234f} 
+float AP\+\_\+\+Param\+::get\+\_\+default\+\_\+value (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{class_a_p___param}{AP\+\_\+\+Param}} \texorpdfstring{$\ast$}{*}}]{object\+\_\+ptr}{, }\item[{const struct \mbox{\hyperlink{struct_a_p___param_1_1_group_info}{Group\+Info}} \&}]{info}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{class_a_p___param_a4b36e763d3c44a79b1e6eef80163e384}\index{AP\_Param@{AP\_Param}!get\_default\_value@{get\_default\_value}}
+\index{get\_default\_value@{get\_default\_value}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{get\_default\_value()}{get\_default\_value()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{class_a_p___param_a4b36e763d3c44a79b1e6eef80163e384} 
+float AP\+\_\+\+Param\+::get\+\_\+default\+\_\+value (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{class_a_p___param}{AP\+\_\+\+Param}} \texorpdfstring{$\ast$}{*}}]{object\+\_\+ptr}{, }\item[{const struct \mbox{\hyperlink{struct_a_p___param_1_1_info}{Info}} \&}]{info}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{class_a_p___param_abf8c94e91de30c4fcd20053e2b4e5c61}\index{AP\_Param@{AP\_Param}!get\_eeprom\_full@{get\_eeprom\_full}}
+\index{get\_eeprom\_full@{get\_eeprom\_full}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{get\_eeprom\_full()}{get\_eeprom\_full()}}
+{\footnotesize\ttfamily \label{class_a_p___param_abf8c94e91de30c4fcd20053e2b4e5c61} 
+static bool AP\+\_\+\+Param\+::get\+\_\+eeprom\+\_\+full (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+\Hypertarget{class_a_p___param_a69baa95e011c7a8c4a29625c558c5501}\index{AP\_Param@{AP\_Param}!get\_group\_info@{get\_group\_info}}
+\index{get\_group\_info@{get\_group\_info}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{get\_group\_info()}{get\_group\_info()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{class_a_p___param_a69baa95e011c7a8c4a29625c558c5501} 
+const struct \mbox{\hyperlink{struct_a_p___param_1_1_group_info}{AP\+\_\+\+Param\+::\+Group\+Info}} \texorpdfstring{$\ast$}{*} AP\+\_\+\+Param\+::get\+\_\+group\+\_\+info (\begin{DoxyParamCaption}\item[{const struct \mbox{\hyperlink{struct_a_p___param_1_1_group_info}{Group\+Info}} \&}]{ginfo}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+
+
+get group\+\_\+info pointer based on flags 
+
+\Hypertarget{class_a_p___param_a16b6e877675ec1b0b9417d03300c5fe1}\index{AP\_Param@{AP\_Param}!get\_group\_info@{get\_group\_info}}
+\index{get\_group\_info@{get\_group\_info}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{get\_group\_info()}{get\_group\_info()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{class_a_p___param_a16b6e877675ec1b0b9417d03300c5fe1} 
+const struct \mbox{\hyperlink{struct_a_p___param_1_1_group_info}{AP\+\_\+\+Param\+::\+Group\+Info}} \texorpdfstring{$\ast$}{*} AP\+\_\+\+Param\+::get\+\_\+group\+\_\+info (\begin{DoxyParamCaption}\item[{const struct \mbox{\hyperlink{struct_a_p___param_1_1_info}{Info}} \&}]{ginfo}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+
+
+get group\+\_\+info pointer based on flags 
+
+\Hypertarget{class_a_p___param_a292ed97cd29eb839a301d85690d125bd}\index{AP\_Param@{AP\_Param}!get\_key@{get\_key}}
+\index{get\_key@{get\_key}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{get\_key()}{get\_key()}}
+{\footnotesize\ttfamily \label{class_a_p___param_a292ed97cd29eb839a301d85690d125bd} 
+uint16\+\_\+t AP\+\_\+\+Param\+::get\+\_\+key (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{struct_a_p___param_1_1_param__header}{Param\+\_\+header}} \&}]{phdr}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{class_a_p___param_a7d77565ab07a7562f6ea1c3faf48fbc2}\index{AP\_Param@{AP\_Param}!get\_param\_by\_index@{get\_param\_by\_index}}
+\index{get\_param\_by\_index@{get\_param\_by\_index}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{get\_param\_by\_index()}{get\_param\_by\_index()}}
+{\footnotesize\ttfamily \label{class_a_p___param_a7d77565ab07a7562f6ea1c3faf48fbc2} 
+bool AP\+\_\+\+Param\+::get\+\_\+param\+\_\+by\+\_\+index (\begin{DoxyParamCaption}\item[{void \texorpdfstring{$\ast$}{*}}]{obj\+\_\+ptr}{, }\item[{uint32\+\_\+t}]{idx}{, }\item[{\mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\+\_\+var\+\_\+type}}}]{old\+\_\+ptype}{, }\item[{void \texorpdfstring{$\ast$}{*}}]{pvalue}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{class_a_p___param_a5433bb535f1d9d6fffadedd189d3db98}\index{AP\_Param@{AP\_Param}!get\_persistent\_key@{get\_persistent\_key}}
+\index{get\_persistent\_key@{get\_persistent\_key}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{get\_persistent\_key()}{get\_persistent\_key()}}
+{\footnotesize\ttfamily \label{class_a_p___param_a5433bb535f1d9d6fffadedd189d3db98} 
+static uint16\+\_\+t AP\+\_\+\+Param\+::get\+\_\+persistent\+\_\+key (\begin{DoxyParamCaption}\item[{uint16\+\_\+t}]{key}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+\Hypertarget{class_a_p___param_ad7404b970bbdbdb19a358980a10e6e65}\index{AP\_Param@{AP\_Param}!get\_singleton@{get\_singleton}}
+\index{get\_singleton@{get\_singleton}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{get\_singleton()}{get\_singleton()}}
+{\footnotesize\ttfamily \label{class_a_p___param_ad7404b970bbdbdb19a358980a10e6e65} 
+static \mbox{\hyperlink{class_a_p___param}{AP\+\_\+\+Param}} \texorpdfstring{$\ast$}{*} AP\+\_\+\+Param\+::get\+\_\+singleton (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+\Hypertarget{class_a_p___param_a90f6be43b427d44475380211164f8292}\index{AP\_Param@{AP\_Param}!group\_id@{group\_id}}
+\index{group\_id@{group\_id}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{group\_id()}{group\_id()}}
+{\footnotesize\ttfamily \label{class_a_p___param_a90f6be43b427d44475380211164f8292} 
+uint32\+\_\+t AP\+\_\+\+Param\+::group\+\_\+id (\begin{DoxyParamCaption}\item[{const struct \mbox{\hyperlink{struct_a_p___param_1_1_group_info}{Group\+Info}} \texorpdfstring{$\ast$}{*}}]{grpinfo}{, }\item[{uint32\+\_\+t}]{base}{, }\item[{uint8\+\_\+t}]{i}{, }\item[{uint8\+\_\+t}]{shift}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{class_a_p___param_af14eb5cbdfdabe644a526a181927de38}\index{AP\_Param@{AP\_Param}!initialised@{initialised}}
+\index{initialised@{initialised}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{initialised()}{initialised()}}
+{\footnotesize\ttfamily \label{class_a_p___param_af14eb5cbdfdabe644a526a181927de38} 
+bool AP\+\_\+\+Param\+::initialised (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{class_a_p___param_a38457dc775a3bbf8f9ae54cc0b35d3a6}\index{AP\_Param@{AP\_Param}!invalidate\_count@{invalidate\_count}}
+\index{invalidate\_count@{invalidate\_count}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{invalidate\_count()}{invalidate\_count()}}
+{\footnotesize\ttfamily \label{class_a_p___param_a38457dc775a3bbf8f9ae54cc0b35d3a6} 
+void AP\+\_\+\+Param\+::invalidate\+\_\+count (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{class_a_p___param_aeff9ea9a11fd2a9893ee93d901665f6f}\index{AP\_Param@{AP\_Param}!is\_read\_only@{is\_read\_only}}
+\index{is\_read\_only@{is\_read\_only}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{is\_read\_only()}{is\_read\_only()}}
+{\footnotesize\ttfamily \label{class_a_p___param_aeff9ea9a11fd2a9893ee93d901665f6f} 
+bool AP\+\_\+\+Param\+::is\+\_\+read\+\_\+only (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{class_a_p___param_a20f0586925e8b7829756ece8f5b5ed46}\index{AP\_Param@{AP\_Param}!is\_sentinel@{is\_sentinel}}
+\index{is\_sentinel@{is\_sentinel}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{is\_sentinel()}{is\_sentinel()}}
+{\footnotesize\ttfamily \label{class_a_p___param_a20f0586925e8b7829756ece8f5b5ed46} 
+bool AP\+\_\+\+Param\+::is\+\_\+sentinel (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{struct_a_p___param_1_1_param__header}{Param\+\_\+header}} \&}]{phrd}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{class_a_p___param_acc7389e0ddc7f46347692a18c43a8d80}\index{AP\_Param@{AP\_Param}!load@{load}}
+\index{load@{load}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{load()}{load()}}
+{\footnotesize\ttfamily \label{class_a_p___param_acc7389e0ddc7f46347692a18c43a8d80} 
+bool AP\+\_\+\+Param\+::load (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})}
+
+Load the variable from EEPROM.
+
+\begin{DoxyReturn}{Returns}
+True if the variable was loaded successfully. 
+\end{DoxyReturn}
+\Hypertarget{class_a_p___param_afee4aee9498a8f9cbeb665a0016c4e11}\index{AP\_Param@{AP\_Param}!load\_all@{load\_all}}
+\index{load\_all@{load\_all}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{load\_all()}{load\_all()}}
+{\footnotesize\ttfamily \label{class_a_p___param_afee4aee9498a8f9cbeb665a0016c4e11} 
+bool AP\+\_\+\+Param\+::load\+\_\+all (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Load all variables from EEPROM
+
+This function performs a best-\/efforts attempt to load all of the variables from EEPROM. If some fail to load, their values will remain as they are.
+
+\begin{DoxyReturn}{Returns}
+False if any variable failed to load 
+\end{DoxyReturn}
+\Hypertarget{class_a_p___param_a05dde147ada7d27fcff2cc6448996164}\index{AP\_Param@{AP\_Param}!load\_defaults\_file@{load\_defaults\_file}}
+\index{load\_defaults\_file@{load\_defaults\_file}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{load\_defaults\_file()}{load\_defaults\_file()}}
+{\footnotesize\ttfamily \label{class_a_p___param_a05dde147ada7d27fcff2cc6448996164} 
+static bool AP\+\_\+\+Param\+::load\+\_\+defaults\+\_\+file (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{filename}{, }\item[{bool}]{last\+\_\+pass}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{class_a_p___param_a67ba06acf17bbd332aba80a7d0d9f454}\index{AP\_Param@{AP\_Param}!load\_defaults\_file\_from\_filesystem@{load\_defaults\_file\_from\_filesystem}}
+\index{load\_defaults\_file\_from\_filesystem@{load\_defaults\_file\_from\_filesystem}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{load\_defaults\_file\_from\_filesystem()}{load\_defaults\_file\_from\_filesystem()}}
+{\footnotesize\ttfamily \label{class_a_p___param_a67ba06acf17bbd332aba80a7d0d9f454} 
+static void AP\+\_\+\+Param\+::load\+\_\+defaults\+\_\+file\+\_\+from\+\_\+filesystem (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{filename}{, }\item[{bool}]{lastpass}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{class_a_p___param_a92d7dd32c31f66afe6440b6a8b944319}\index{AP\_Param@{AP\_Param}!load\_defaults\_file\_from\_romfs@{load\_defaults\_file\_from\_romfs}}
+\index{load\_defaults\_file\_from\_romfs@{load\_defaults\_file\_from\_romfs}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{load\_defaults\_file\_from\_romfs()}{load\_defaults\_file\_from\_romfs()}}
+{\footnotesize\ttfamily \label{class_a_p___param_a92d7dd32c31f66afe6440b6a8b944319} 
+static void AP\+\_\+\+Param\+::load\+\_\+defaults\+\_\+file\+\_\+from\+\_\+romfs (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{filename}{, }\item[{bool}]{lastpass}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{class_a_p___param_aa2e0c1805fcdfbf18f46df2089fbe6dc}\index{AP\_Param@{AP\_Param}!load\_embedded\_param\_defaults@{load\_embedded\_param\_defaults}}
+\index{load\_embedded\_param\_defaults@{load\_embedded\_param\_defaults}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{load\_embedded\_param\_defaults()}{load\_embedded\_param\_defaults()}}
+{\footnotesize\ttfamily \label{class_a_p___param_aa2e0c1805fcdfbf18f46df2089fbe6dc} 
+static void AP\+\_\+\+Param\+::load\+\_\+embedded\+\_\+param\+\_\+defaults (\begin{DoxyParamCaption}\item[{bool}]{last\+\_\+pass}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{class_a_p___param_aa77bffb8e31b126d527b6b65cb430e2c}\index{AP\_Param@{AP\_Param}!load\_object\_from\_eeprom@{load\_object\_from\_eeprom}}
+\index{load\_object\_from\_eeprom@{load\_object\_from\_eeprom}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{load\_object\_from\_eeprom()}{load\_object\_from\_eeprom()}}
+{\footnotesize\ttfamily \label{class_a_p___param_aa77bffb8e31b126d527b6b65cb430e2c} 
+void AP\+\_\+\+Param\+::load\+\_\+object\+\_\+from\+\_\+eeprom (\begin{DoxyParamCaption}\item[{const void \texorpdfstring{$\ast$}{*}}]{object\+\_\+pointer}{, }\item[{const struct \mbox{\hyperlink{struct_a_p___param_1_1_group_info}{Group\+Info}} \texorpdfstring{$\ast$}{*}}]{group\+\_\+info}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{class_a_p___param_ac0b088767ba4584c1cafe4c7b27a8816}\index{AP\_Param@{AP\_Param}!load\_param\_defaults@{load\_param\_defaults}}
+\index{load\_param\_defaults@{load\_param\_defaults}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{load\_param\_defaults()}{load\_param\_defaults()}}
+{\footnotesize\ttfamily \label{class_a_p___param_ac0b088767ba4584c1cafe4c7b27a8816} 
+static void AP\+\_\+\+Param\+::load\+\_\+param\+\_\+defaults (\begin{DoxyParamCaption}\item[{const volatile char \texorpdfstring{$\ast$}{*}}]{ptr}{, }\item[{int32\+\_\+t}]{length}{, }\item[{bool}]{last\+\_\+pass}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{class_a_p___param_a104ce7c318881aaa2f819194b1312b14}\index{AP\_Param@{AP\_Param}!next@{next}}
+\index{next@{next}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{next()}{next()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{class_a_p___param_a104ce7c318881aaa2f819194b1312b14} 
+static \mbox{\hyperlink{class_a_p___param}{AP\+\_\+\+Param}} \texorpdfstring{$\ast$}{*} AP\+\_\+\+Param\+::next (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_a_p___param_1_1_param_token}{Param\+Token}} \texorpdfstring{$\ast$}{*}}]{token}{, }\item[{enum \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\+\_\+var\+\_\+type}} \texorpdfstring{$\ast$}{*}}]{ptype}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+Returns the next variable in \+\_\+var\+\_\+info, recursing into groups as needed \Hypertarget{class_a_p___param_acff23b9232dfd5b78184275ed96f609c}\index{AP\_Param@{AP\_Param}!next@{next}}
+\index{next@{next}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{next()}{next()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{class_a_p___param_acff23b9232dfd5b78184275ed96f609c} 
+\mbox{\hyperlink{class_a_p___param}{AP\+\_\+\+Param}} \texorpdfstring{$\ast$}{*} AP\+\_\+\+Param\+::next (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_a_p___param_1_1_param_token}{Param\+Token}} \texorpdfstring{$\ast$}{*}}]{token}{, }\item[{enum \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\+\_\+var\+\_\+type}} \texorpdfstring{$\ast$}{*}}]{ptype}{, }\item[{bool}]{skip\+\_\+disabled}{, }\item[{float \texorpdfstring{$\ast$}{*}}]{default\+\_\+val}{ = {\ttfamily nullptr}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Returns the next variable in \+\_\+var\+\_\+info, recursing into groups as needed \Hypertarget{class_a_p___param_acde50b6329cf5ed211f361d1b7d551ff}\index{AP\_Param@{AP\_Param}!next\_group@{next\_group}}
+\index{next\_group@{next\_group}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{next\_group()}{next\_group()}}
+{\footnotesize\ttfamily \label{class_a_p___param_acde50b6329cf5ed211f361d1b7d551ff} 
+\mbox{\hyperlink{class_a_p___param}{AP\+\_\+\+Param}} \texorpdfstring{$\ast$}{*} AP\+\_\+\+Param\+::next\+\_\+group (\begin{DoxyParamCaption}\item[{const uint16\+\_\+t}]{vindex}{, }\item[{const struct \mbox{\hyperlink{struct_a_p___param_1_1_group_info}{Group\+Info}} \texorpdfstring{$\ast$}{*}}]{group\+\_\+info}{, }\item[{bool \texorpdfstring{$\ast$}{*}}]{found\+\_\+current}{, }\item[{const uint32\+\_\+t}]{group\+\_\+base}{, }\item[{const uint8\+\_\+t}]{group\+\_\+shift}{, }\item[{const ptrdiff\+\_\+t}]{group\+\_\+offset}{, }\item[{\mbox{\hyperlink{struct_a_p___param_1_1_param_token}{Param\+Token}} \texorpdfstring{$\ast$}{*}}]{token}{, }\item[{enum \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\+\_\+var\+\_\+type}} \texorpdfstring{$\ast$}{*}}]{ptype}{, }\item[{bool}]{skip\+\_\+disabled}{, }\item[{float \texorpdfstring{$\ast$}{*}}]{default\+\_\+val}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+Returns the next variable in a group, recursing into groups as needed \Hypertarget{class_a_p___param_a20fe2630b34a4e17577491fed11473b0}\index{AP\_Param@{AP\_Param}!next\_scalar@{next\_scalar}}
+\index{next\_scalar@{next\_scalar}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{next\_scalar()}{next\_scalar()}}
+{\footnotesize\ttfamily \label{class_a_p___param_a20fe2630b34a4e17577491fed11473b0} 
+\mbox{\hyperlink{class_a_p___param}{AP\+\_\+\+Param}} \texorpdfstring{$\ast$}{*} AP\+\_\+\+Param\+::next\+\_\+scalar (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_a_p___param_1_1_param_token}{Param\+Token}} \texorpdfstring{$\ast$}{*}}]{token}{, }\item[{enum \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\+\_\+var\+\_\+type}} \texorpdfstring{$\ast$}{*}}]{ptype}{, }\item[{float \texorpdfstring{$\ast$}{*}}]{default\+\_\+val}{ = {\ttfamily nullptr}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+Returns the next scalar variable in \+\_\+var\+\_\+info, recursing into groups as needed
+
+Returns the next scalar in \+\_\+var\+\_\+info, recursing into groups as needed \Hypertarget{class_a_p___param_afdc8ffa1c4e29c3a535b332a5a6346bd}\index{AP\_Param@{AP\_Param}!notify@{notify}}
+\index{notify@{notify}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{notify()}{notify()}}
+{\footnotesize\ttfamily \label{class_a_p___param_afdc8ffa1c4e29c3a535b332a5a6346bd} 
+void AP\+\_\+\+Param\+::notify (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+Notify \doxylink{class_g_c_s}{GCS} of current parameter value \Hypertarget{class_a_p___param_a5c3b89da059fd85b51ae8dd132298e87}\index{AP\_Param@{AP\_Param}!parse\_param\_line@{parse\_param\_line}}
+\index{parse\_param\_line@{parse\_param\_line}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{parse\_param\_line()}{parse\_param\_line()}}
+{\footnotesize\ttfamily \label{class_a_p___param_a5c3b89da059fd85b51ae8dd132298e87} 
+bool AP\+\_\+\+Param\+::parse\+\_\+param\+\_\+line (\begin{DoxyParamCaption}\item[{char \texorpdfstring{$\ast$}{*}}]{line}{, }\item[{char \texorpdfstring{$\ast$}{*}\texorpdfstring{$\ast$}{*}}]{vname}{, }\item[{float \&}]{value}{, }\item[{bool \&}]{read\+\_\+only}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{class_a_p___param_a0944d61c1f5abc5310cc32fb366d409d}\index{AP\_Param@{AP\_Param}!read\_param\_defaults\_file@{read\_param\_defaults\_file}}
+\index{read\_param\_defaults\_file@{read\_param\_defaults\_file}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{read\_param\_defaults\_file()}{read\_param\_defaults\_file()}}
+{\footnotesize\ttfamily \label{class_a_p___param_a0944d61c1f5abc5310cc32fb366d409d} 
+static bool AP\+\_\+\+Param\+::read\+\_\+param\+\_\+defaults\+\_\+file (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{filename}{, }\item[{bool}]{last\+\_\+pass}{, }\item[{uint16\+\_\+t \&}]{idx}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{class_a_p___param_aea6b0a83f63168c9dd20c294c5d3597e}\index{AP\_Param@{AP\_Param}!reload\_defaults\_file@{reload\_defaults\_file}}
+\index{reload\_defaults\_file@{reload\_defaults\_file}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{reload\_defaults\_file()}{reload\_defaults\_file()}}
+{\footnotesize\ttfamily \label{class_a_p___param_aea6b0a83f63168c9dd20c294c5d3597e} 
+void AP\+\_\+\+Param\+::reload\+\_\+defaults\+\_\+file (\begin{DoxyParamCaption}\item[{bool}]{last\+\_\+pass}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+reoad the hal.\+util defaults file. Called after pointer parameters have been allocated \Hypertarget{class_a_p___param_a7dafa445dc17b3238fef6b6787c3948a}\index{AP\_Param@{AP\_Param}!save@{save}}
+\index{save@{save}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{save()}{save()}}
+{\footnotesize\ttfamily \label{class_a_p___param_a7dafa445dc17b3238fef6b6787c3948a} 
+void AP\+\_\+\+Param\+::save (\begin{DoxyParamCaption}\item[{bool}]{force\+\_\+save}{ = {\ttfamily false}}\end{DoxyParamCaption})}
+
+Save the current value of the variable to storage, async interface
+
+
+\begin{DoxyParams}{Parameters}
+{\em force\+\_\+save} & If true then force save even if default \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_a_p___param_a9c137901874e840a3e6e593e51bb53cd}\index{AP\_Param@{AP\_Param}!save\_io\_handler@{save\_io\_handler}}
+\index{save\_io\_handler@{save\_io\_handler}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{save\_io\_handler()}{save\_io\_handler()}}
+{\footnotesize\ttfamily \label{class_a_p___param_a9c137901874e840a3e6e593e51bb53cd} 
+void AP\+\_\+\+Param\+::save\+\_\+io\+\_\+handler (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___param_a00d58a1da53daf1234b84e7e5061ce72}\index{AP\_Param@{AP\_Param}!save\_sync@{save\_sync}}
+\index{save\_sync@{save\_sync}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{save\_sync()}{save\_sync()}}
+{\footnotesize\ttfamily \label{class_a_p___param_a00d58a1da53daf1234b84e7e5061ce72} 
+void AP\+\_\+\+Param\+::save\+\_\+sync (\begin{DoxyParamCaption}\item[{bool}]{force\+\_\+save}{, }\item[{bool}]{send\+\_\+to\+\_\+gcs}{}\end{DoxyParamCaption})}
+
+Save the current value of the variable to storage, synchronous API
+
+
+\begin{DoxyParams}{Parameters}
+{\em force\+\_\+save} & If true then force save even if default\\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+True if the variable was saved successfully. 
+\end{DoxyReturn}
+\Hypertarget{class_a_p___param_aa416fb587f072ed8d8039168d122ecb4}\index{AP\_Param@{AP\_Param}!scan@{scan}}
+\index{scan@{scan}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{scan()}{scan()}}
+{\footnotesize\ttfamily \label{class_a_p___param_aa416fb587f072ed8d8039168d122ecb4} 
+bool AP\+\_\+\+Param\+::scan (\begin{DoxyParamCaption}\item[{const struct \mbox{\hyperlink{struct_a_p___param_1_1_param__header}{Param\+\_\+header}} \texorpdfstring{$\ast$}{*}}]{phdr}{, }\item[{uint16\+\_\+t \texorpdfstring{$\ast$}{*}}]{pofs}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{class_a_p___param_a318d6cfc51013432dd40558ca6ee7e78}\index{AP\_Param@{AP\_Param}!send\_parameter@{send\_parameter}}
+\index{send\_parameter@{send\_parameter}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{send\_parameter()}{send\_parameter()}}
+{\footnotesize\ttfamily \label{class_a_p___param_a318d6cfc51013432dd40558ca6ee7e78} 
+void AP\+\_\+\+Param\+::send\+\_\+parameter (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{name}{, }\item[{enum \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\+\_\+var\+\_\+type}}}]{param\+\_\+header\+\_\+type}{, }\item[{uint8\+\_\+t}]{idx}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___param_ac821b09bbf13b79a0a6b30c58deaf4a7}\index{AP\_Param@{AP\_Param}!set\_and\_save\_by\_name@{set\_and\_save\_by\_name}}
+\index{set\_and\_save\_by\_name@{set\_and\_save\_by\_name}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{set\_and\_save\_by\_name()}{set\_and\_save\_by\_name()}}
+{\footnotesize\ttfamily \label{class_a_p___param_ac821b09bbf13b79a0a6b30c58deaf4a7} 
+bool AP\+\_\+\+Param\+::set\+\_\+and\+\_\+save\+\_\+by\+\_\+name (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{name}{, }\item[{float}]{value}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+set and save a value by name
+
+
+\begin{DoxyParams}{Parameters}
+{\em name} & The full name of the variable to be found. \\
+\hline
+{\em value} & The new value \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if the variable is found 
+\end{DoxyReturn}
+\Hypertarget{class_a_p___param_a6750042a4420be76bddcb6373a3054cf}\index{AP\_Param@{AP\_Param}!set\_and\_save\_by\_name\_ifchanged@{set\_and\_save\_by\_name\_ifchanged}}
+\index{set\_and\_save\_by\_name\_ifchanged@{set\_and\_save\_by\_name\_ifchanged}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{set\_and\_save\_by\_name\_ifchanged()}{set\_and\_save\_by\_name\_ifchanged()}}
+{\footnotesize\ttfamily \label{class_a_p___param_a6750042a4420be76bddcb6373a3054cf} 
+bool AP\+\_\+\+Param\+::set\+\_\+and\+\_\+save\+\_\+by\+\_\+name\+\_\+ifchanged (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{name}{, }\item[{float}]{value}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{class_a_p___param_a9b46d57505371f42cd66d103df3a55a8}\index{AP\_Param@{AP\_Param}!set\_by\_name@{set\_by\_name}}
+\index{set\_by\_name@{set\_by\_name}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{set\_by\_name()}{set\_by\_name()}}
+{\footnotesize\ttfamily \label{class_a_p___param_a9b46d57505371f42cd66d103df3a55a8} 
+bool AP\+\_\+\+Param\+::set\+\_\+by\+\_\+name (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{name}{, }\item[{float}]{value}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+set a value by name
+
+
+\begin{DoxyParams}{Parameters}
+{\em name} & The full name of the variable to be found. \\
+\hline
+{\em value} & The new value \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if the variable is found 
+\end{DoxyReturn}
+\Hypertarget{class_a_p___param_a2b48c93dbe81f66160ffcd23f1d89dc4}\index{AP\_Param@{AP\_Param}!set\_default\_by\_name@{set\_default\_by\_name}}
+\index{set\_default\_by\_name@{set\_default\_by\_name}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{set\_default\_by\_name()}{set\_default\_by\_name()}}
+{\footnotesize\ttfamily \label{class_a_p___param_a2b48c93dbe81f66160ffcd23f1d89dc4} 
+bool AP\+\_\+\+Param\+::set\+\_\+default\+\_\+by\+\_\+name (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{name}{, }\item[{float}]{value}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+set a default value by name
+
+
+\begin{DoxyParams}{Parameters}
+{\em name} & The full name of the variable to be found. \\
+\hline
+{\em value} & The default value \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+true if the variable is found 
+\end{DoxyReturn}
+\Hypertarget{class_a_p___param_a0c15e6322af82416e599f89db54501e6}\index{AP\_Param@{AP\_Param}!set\_defaults\_from\_table@{set\_defaults\_from\_table}}
+\index{set\_defaults\_from\_table@{set\_defaults\_from\_table}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{set\_defaults\_from\_table()}{set\_defaults\_from\_table()}}
+{\footnotesize\ttfamily \label{class_a_p___param_a0c15e6322af82416e599f89db54501e6} 
+void AP\+\_\+\+Param\+::set\+\_\+defaults\+\_\+from\+\_\+table (\begin{DoxyParamCaption}\item[{const struct \mbox{\hyperlink{struct_a_p___param_1_1defaults__table__struct}{defaults\+\_\+table\+\_\+struct}} \texorpdfstring{$\ast$}{*}}]{table}{, }\item[{uint8\+\_\+t}]{count}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+set parameter defaults from a \doxylink{struct_a_p___param_1_1defaults__table__struct}{defaults\+\_\+table\+\_\+struct}
+
+
+\begin{DoxyParams}{Parameters}
+{\em table} & pointer to array of \doxylink{struct_a_p___param_1_1defaults__table__struct}{defaults\+\_\+table\+\_\+struct} structures \\
+\hline
+{\em count} & number of elements in table array \\
+\hline
+\end{DoxyParams}
+\Hypertarget{class_a_p___param_a8e39a797c459da1df94a40bb92e8ea2b}\index{AP\_Param@{AP\_Param}!set\_float@{set\_float}}
+\index{set\_float@{set\_float}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{set\_float()}{set\_float()}}
+{\footnotesize\ttfamily \label{class_a_p___param_a8e39a797c459da1df94a40bb92e8ea2b} 
+void AP\+\_\+\+Param\+::set\+\_\+float (\begin{DoxyParamCaption}\item[{float}]{value}{, }\item[{enum \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\+\_\+var\+\_\+type}}}]{var\+\_\+type}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_a_p___param_a4d7af345dbbcabc337089cbebc2aea32}\index{AP\_Param@{AP\_Param}!set\_frame\_type\_flags@{set\_frame\_type\_flags}}
+\index{set\_frame\_type\_flags@{set\_frame\_type\_flags}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{set\_frame\_type\_flags()}{set\_frame\_type\_flags()}}
+{\footnotesize\ttfamily \label{class_a_p___param_a4d7af345dbbcabc337089cbebc2aea32} 
+static void AP\+\_\+\+Param\+::set\+\_\+frame\+\_\+type\+\_\+flags (\begin{DoxyParamCaption}\item[{uint16\+\_\+t}]{flags\+\_\+to\+\_\+set}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+\Hypertarget{class_a_p___param_a7c96a1407d19e2007d65860877cf7a01}\index{AP\_Param@{AP\_Param}!set\_hide\_disabled\_groups@{set\_hide\_disabled\_groups}}
+\index{set\_hide\_disabled\_groups@{set\_hide\_disabled\_groups}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{set\_hide\_disabled\_groups()}{set\_hide\_disabled\_groups()}}
+{\footnotesize\ttfamily \label{class_a_p___param_a7c96a1407d19e2007d65860877cf7a01} 
+static void AP\+\_\+\+Param\+::set\+\_\+hide\+\_\+disabled\+\_\+groups (\begin{DoxyParamCaption}\item[{bool}]{value}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+\Hypertarget{class_a_p___param_a0d927132804c19fa222b1fcb871e7009}\index{AP\_Param@{AP\_Param}!set\_key@{set\_key}}
+\index{set\_key@{set\_key}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{set\_key()}{set\_key()}}
+{\footnotesize\ttfamily \label{class_a_p___param_a0d927132804c19fa222b1fcb871e7009} 
+void AP\+\_\+\+Param\+::set\+\_\+key (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{struct_a_p___param_1_1_param__header}{Param\+\_\+header}} \&}]{phdr}{, }\item[{uint16\+\_\+t}]{key}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{class_a_p___param_a072dc7b90b285f8905f9d6be909e2caf}\index{AP\_Param@{AP\_Param}!set\_object\_value@{set\_object\_value}}
+\index{set\_object\_value@{set\_object\_value}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{set\_object\_value()}{set\_object\_value()}}
+{\footnotesize\ttfamily \label{class_a_p___param_a072dc7b90b285f8905f9d6be909e2caf} 
+bool AP\+\_\+\+Param\+::set\+\_\+object\+\_\+value (\begin{DoxyParamCaption}\item[{const void \texorpdfstring{$\ast$}{*}}]{object\+\_\+pointer}{, }\item[{const struct \mbox{\hyperlink{struct_a_p___param_1_1_group_info}{Group\+Info}} \texorpdfstring{$\ast$}{*}}]{group\+\_\+info}{, }\item[{const char \texorpdfstring{$\ast$}{*}}]{name}{, }\item[{float}]{value}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{class_a_p___param_acd4b14f793c37f162e298761d2155ca6}\index{AP\_Param@{AP\_Param}!set\_value@{set\_value}}
+\index{set\_value@{set\_value}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{set\_value()}{set\_value()}}
+{\footnotesize\ttfamily \label{class_a_p___param_acd4b14f793c37f162e298761d2155ca6} 
+void AP\+\_\+\+Param\+::set\+\_\+value (\begin{DoxyParamCaption}\item[{enum \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\+\_\+var\+\_\+type}}}]{type}{, }\item[{void \texorpdfstring{$\ast$}{*}}]{ptr}{, }\item[{float}]{def\+\_\+value}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{class_a_p___param_acc939142d878b2e6153487e2837d9ea9}\index{AP\_Param@{AP\_Param}!setup@{setup}}
+\index{setup@{setup}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{setup()}{setup()}}
+{\footnotesize\ttfamily \label{class_a_p___param_acc939142d878b2e6153487e2837d9ea9} 
+bool AP\+\_\+\+Param\+::setup (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{class_a_p___param_a5f6dcfce1c0a79cf5bd81283e22f3201}\index{AP\_Param@{AP\_Param}!setup\_object\_defaults@{setup\_object\_defaults}}
+\index{setup\_object\_defaults@{setup\_object\_defaults}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{setup\_object\_defaults()}{setup\_object\_defaults()}}
+{\footnotesize\ttfamily \label{class_a_p___param_a5f6dcfce1c0a79cf5bd81283e22f3201} 
+void AP\+\_\+\+Param\+::setup\+\_\+object\+\_\+defaults (\begin{DoxyParamCaption}\item[{const void \texorpdfstring{$\ast$}{*}}]{object\+\_\+pointer}{, }\item[{const struct \mbox{\hyperlink{struct_a_p___param_1_1_group_info}{Group\+Info}} \texorpdfstring{$\ast$}{*}}]{group\+\_\+info}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{class_a_p___param_a2f705bc582632a571fe8d587709fe3fe}\index{AP\_Param@{AP\_Param}!setup\_sketch\_defaults@{setup\_sketch\_defaults}}
+\index{setup\_sketch\_defaults@{setup\_sketch\_defaults}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{setup\_sketch\_defaults()}{setup\_sketch\_defaults()}}
+{\footnotesize\ttfamily \label{class_a_p___param_a2f705bc582632a571fe8d587709fe3fe} 
+void AP\+\_\+\+Param\+::setup\+\_\+sketch\+\_\+defaults (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{class_a_p___param_aa5dc06750c34266bd8b3e67be31c407e}\index{AP\_Param@{AP\_Param}!storage\_size@{storage\_size}}
+\index{storage\_size@{storage\_size}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{storage\_size()}{storage\_size()}}
+{\footnotesize\ttfamily \label{class_a_p___param_aa5dc06750c34266bd8b3e67be31c407e} 
+static uint16\+\_\+t AP\+\_\+\+Param\+::storage\+\_\+size (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+\Hypertarget{class_a_p___param_af6822850cbb6d43228cd60865aa40a51}\index{AP\_Param@{AP\_Param}!storage\_used@{storage\_used}}
+\index{storage\_used@{storage\_used}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{storage\_used()}{storage\_used()}}
+{\footnotesize\ttfamily \label{class_a_p___param_af6822850cbb6d43228cd60865aa40a51} 
+static uint16\+\_\+t AP\+\_\+\+Param\+::storage\+\_\+used (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+\Hypertarget{class_a_p___param_a2e66d023b56a62888747cbfaaef729d9}\index{AP\_Param@{AP\_Param}!type\_size@{type\_size}}
+\index{type\_size@{type\_size}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{type\_size()}{type\_size()}}
+{\footnotesize\ttfamily \label{class_a_p___param_a2e66d023b56a62888747cbfaaef729d9} 
+uint8\+\_\+t AP\+\_\+\+Param\+::type\+\_\+size (\begin{DoxyParamCaption}\item[{enum \mbox{\hyperlink{_a_p___param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\+\_\+var\+\_\+type}}}]{type}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+get the size of a type in bytes 
+
+\Hypertarget{class_a_p___param_a1c4adf30583dd00009e96ae3add1c862}\index{AP\_Param@{AP\_Param}!var\_info@{var\_info}}
+\index{var\_info@{var\_info}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{var\_info()}{var\_info()}}
+{\footnotesize\ttfamily \label{class_a_p___param_a1c4adf30583dd00009e96ae3add1c862} 
+static const struct \mbox{\hyperlink{struct_a_p___param_1_1_info}{Info}} \& AP\+\_\+\+Param\+::var\+\_\+info (\begin{DoxyParamCaption}\item[{uint16\+\_\+t}]{i}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{class_a_p___param_ad46ced7803eebf255a2ec2343b542ae7}\index{AP\_Param@{AP\_Param}!write\_sentinel@{write\_sentinel}}
+\index{write\_sentinel@{write\_sentinel}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{write\_sentinel()}{write\_sentinel()}}
+{\footnotesize\ttfamily \label{class_a_p___param_ad46ced7803eebf255a2ec2343b542ae7} 
+void AP\+\_\+\+Param\+::write\+\_\+sentinel (\begin{DoxyParamCaption}\item[{uint16\+\_\+t}]{ofs}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{class_a_p___param_a5c89986e2c7b70ca9faa55fa34487956}\index{AP\_Param@{AP\_Param}!\_count\_marker@{\_count\_marker}}
+\index{\_count\_marker@{\_count\_marker}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{\_count\_marker}{\_count\_marker}}
+{\footnotesize\ttfamily \label{class_a_p___param_a5c89986e2c7b70ca9faa55fa34487956} 
+uint16\+\_\+t AP\+\_\+\+Param\+::\+\_\+count\+\_\+marker\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{class_a_p___param_a4e81de10838f6f4e2b654727e30203db}\index{AP\_Param@{AP\_Param}!\_count\_marker\_done@{\_count\_marker\_done}}
+\index{\_count\_marker\_done@{\_count\_marker\_done}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{\_count\_marker\_done}{\_count\_marker\_done}}
+{\footnotesize\ttfamily \label{class_a_p___param_a4e81de10838f6f4e2b654727e30203db} 
+uint16\+\_\+t AP\+\_\+\+Param\+::\+\_\+count\+\_\+marker\+\_\+done\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{class_a_p___param_a00747751df8b073aafce21af31f5fc9a}\index{AP\_Param@{AP\_Param}!\_count\_sem@{\_count\_sem}}
+\index{\_count\_sem@{\_count\_sem}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{\_count\_sem}{\_count\_sem}}
+{\footnotesize\ttfamily \label{class_a_p___param_a00747751df8b073aafce21af31f5fc9a} 
+HAL\+\_\+\+Semaphore AP\+\_\+\+Param\+::\+\_\+count\+\_\+sem\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{class_a_p___param_ab1b4f2dd58e30b9baaa3cadee0168da8}\index{AP\_Param@{AP\_Param}!\_frame\_type\_flags@{\_frame\_type\_flags}}
+\index{\_frame\_type\_flags@{\_frame\_type\_flags}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{\_frame\_type\_flags}{\_frame\_type\_flags}}
+{\footnotesize\ttfamily \label{class_a_p___param_ab1b4f2dd58e30b9baaa3cadee0168da8} 
+uint16\+\_\+t AP\+\_\+\+Param\+::\+\_\+frame\+\_\+type\+\_\+flags\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{class_a_p___param_a86cad5a37a5bc3fd4839a6f86f20becf}\index{AP\_Param@{AP\_Param}!\_group\_bits@{\_group\_bits}}
+\index{\_group\_bits@{\_group\_bits}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{\_group\_bits}{\_group\_bits}}
+{\footnotesize\ttfamily \label{class_a_p___param_a86cad5a37a5bc3fd4839a6f86f20becf} 
+const uint8\+\_\+t AP\+\_\+\+Param\+::\+\_\+group\+\_\+bits = 18\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{class_a_p___param_a0370a4fb9960399f277d3c2e6d802733}\index{AP\_Param@{AP\_Param}!\_group\_level\_shift@{\_group\_level\_shift}}
+\index{\_group\_level\_shift@{\_group\_level\_shift}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{\_group\_level\_shift}{\_group\_level\_shift}}
+{\footnotesize\ttfamily \label{class_a_p___param_a0370a4fb9960399f277d3c2e6d802733} 
+const uint8\+\_\+t AP\+\_\+\+Param\+::\+\_\+group\+\_\+level\+\_\+shift = 6\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{class_a_p___param_ac483727d79b70fbaa288d017069cc3d7}\index{AP\_Param@{AP\_Param}!\_hide\_disabled\_groups@{\_hide\_disabled\_groups}}
+\index{\_hide\_disabled\_groups@{\_hide\_disabled\_groups}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{\_hide\_disabled\_groups}{\_hide\_disabled\_groups}}
+{\footnotesize\ttfamily \label{class_a_p___param_ac483727d79b70fbaa288d017069cc3d7} 
+bool AP\+\_\+\+Param\+::\+\_\+hide\+\_\+disabled\+\_\+groups = true\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{class_a_p___param_a3b242da463d8a82fbb0eefcfbdc474bc}\index{AP\_Param@{AP\_Param}!\_num\_vars@{\_num\_vars}}
+\index{\_num\_vars@{\_num\_vars}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{\_num\_vars}{\_num\_vars}}
+{\footnotesize\ttfamily \label{class_a_p___param_a3b242da463d8a82fbb0eefcfbdc474bc} 
+uint16\+\_\+t AP\+\_\+\+Param\+::\+\_\+num\+\_\+vars\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{class_a_p___param_a7debe51ad3b32841a6cc799d7debdec7}\index{AP\_Param@{AP\_Param}!\_parameter\_count@{\_parameter\_count}}
+\index{\_parameter\_count@{\_parameter\_count}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{\_parameter\_count}{\_parameter\_count}}
+{\footnotesize\ttfamily \label{class_a_p___param_a7debe51ad3b32841a6cc799d7debdec7} 
+uint16\+\_\+t AP\+\_\+\+Param\+::\+\_\+parameter\+\_\+count\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{class_a_p___param_a681590aad7da05a0a38f38e408356f7b}\index{AP\_Param@{AP\_Param}!\_sentinel\_group@{\_sentinel\_group}}
+\index{\_sentinel\_group@{\_sentinel\_group}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{\_sentinel\_group}{\_sentinel\_group}}
+{\footnotesize\ttfamily \label{class_a_p___param_a681590aad7da05a0a38f38e408356f7b} 
+const uint8\+\_\+t AP\+\_\+\+Param\+::\+\_\+sentinel\+\_\+group = 0x\+FF\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{class_a_p___param_ac03ec4b34dce183496d1934841a52d4c}\index{AP\_Param@{AP\_Param}!\_sentinel\_key@{\_sentinel\_key}}
+\index{\_sentinel\_key@{\_sentinel\_key}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{\_sentinel\_key}{\_sentinel\_key}}
+{\footnotesize\ttfamily \label{class_a_p___param_ac03ec4b34dce183496d1934841a52d4c} 
+const uint16\+\_\+t AP\+\_\+\+Param\+::\+\_\+sentinel\+\_\+key = 0x1\+FF\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{class_a_p___param_aed00b6d4f6328c7ed24daa3e4a3c6465}\index{AP\_Param@{AP\_Param}!\_sentinel\_type@{\_sentinel\_type}}
+\index{\_sentinel\_type@{\_sentinel\_type}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{\_sentinel\_type}{\_sentinel\_type}}
+{\footnotesize\ttfamily \label{class_a_p___param_aed00b6d4f6328c7ed24daa3e4a3c6465} 
+const uint8\+\_\+t AP\+\_\+\+Param\+::\+\_\+sentinel\+\_\+type = 0x1F\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{class_a_p___param_a9813f346572dded6abf5d5224cfb4cc0}\index{AP\_Param@{AP\_Param}!\_singleton@{\_singleton}}
+\index{\_singleton@{\_singleton}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{\_singleton}{\_singleton}}
+{\footnotesize\ttfamily \label{class_a_p___param_a9813f346572dded6abf5d5224cfb4cc0} 
+\mbox{\hyperlink{class_a_p___param}{AP\+\_\+\+Param}} \texorpdfstring{$\ast$}{*} AP\+\_\+\+Param\+::\+\_\+singleton\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{class_a_p___param_adfdd76b9b1eadd87f6e0752afa5008f6}\index{AP\_Param@{AP\_Param}!\_storage@{\_storage}}
+\index{\_storage@{\_storage}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{\_storage}{\_storage}}
+{\footnotesize\ttfamily \label{class_a_p___param_adfdd76b9b1eadd87f6e0752afa5008f6} 
+Storage\+Access AP\+\_\+\+Param\+::\+\_\+storage\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{class_a_p___param_a895c87a8c9db5675d1e42f1dc30327d6}\index{AP\_Param@{AP\_Param}!\_storage\_bak@{\_storage\_bak}}
+\index{\_storage\_bak@{\_storage\_bak}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{\_storage\_bak}{\_storage\_bak}}
+{\footnotesize\ttfamily \label{class_a_p___param_a895c87a8c9db5675d1e42f1dc30327d6} 
+Storage\+Access AP\+\_\+\+Param\+::\+\_\+storage\+\_\+bak\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{class_a_p___param_a52741b2d0175669af7dd30c582e585e0}\index{AP\_Param@{AP\_Param}!\_var\_info@{\_var\_info}}
+\index{\_var\_info@{\_var\_info}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{\_var\_info}{\_var\_info}}
+{\footnotesize\ttfamily \label{class_a_p___param_a52741b2d0175669af7dd30c582e585e0} 
+const \mbox{\hyperlink{struct_a_p___param_1_1_info}{AP\+\_\+\+Param\+::\+Info}} \texorpdfstring{$\ast$}{*} AP\+\_\+\+Param\+::\+\_\+var\+\_\+info\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{class_a_p___param_af344002c9fe78380fbcfaa0b1e4f25ff}\index{AP\_Param@{AP\_Param}!default\_list@{default\_list}}
+\index{default\_list@{default\_list}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{default\_list}{default\_list}}
+{\footnotesize\ttfamily \label{class_a_p___param_af344002c9fe78380fbcfaa0b1e4f25ff} 
+\mbox{\hyperlink{struct_a_p___param_1_1defaults__list}{AP\+\_\+\+Param\+::defaults\+\_\+list}} \texorpdfstring{$\ast$}{*} AP\+\_\+\+Param\+::default\+\_\+list\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{class_a_p___param_addeb53bb442ad1ab602289b882773f0a}\index{AP\_Param@{AP\_Param}!done\_all\_default\_params@{done\_all\_default\_params}}
+\index{done\_all\_default\_params@{done\_all\_default\_params}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{done\_all\_default\_params}{done\_all\_default\_params}}
+{\footnotesize\ttfamily \label{class_a_p___param_addeb53bb442ad1ab602289b882773f0a} 
+bool AP\+\_\+\+Param\+::done\+\_\+all\+\_\+default\+\_\+params\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{class_a_p___param_a2837742da3f69c16b6dc40d657ca75d5}\index{AP\_Param@{AP\_Param}!eeprom\_full@{eeprom\_full}}
+\index{eeprom\_full@{eeprom\_full}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{eeprom\_full}{eeprom\_full}}
+{\footnotesize\ttfamily \label{class_a_p___param_a2837742da3f69c16b6dc40d657ca75d5} 
+bool AP\+\_\+\+Param\+::eeprom\+\_\+full\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{class_a_p___param_ad231f509c710095f7faa1c6f0d40c9e6}\index{AP\_Param@{AP\_Param}!k\_EEPROM\_magic0@{k\_EEPROM\_magic0}}
+\index{k\_EEPROM\_magic0@{k\_EEPROM\_magic0}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{k\_EEPROM\_magic0}{k\_EEPROM\_magic0}}
+{\footnotesize\ttfamily \label{class_a_p___param_ad231f509c710095f7faa1c6f0d40c9e6} 
+const uint8\+\_\+t AP\+\_\+\+Param\+::k\+\_\+\+EEPROM\+\_\+magic0 = 0x50\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{class_a_p___param_a2a97874ec99c27b4f45cee2c0f8c711b}\index{AP\_Param@{AP\_Param}!k\_EEPROM\_magic1@{k\_EEPROM\_magic1}}
+\index{k\_EEPROM\_magic1@{k\_EEPROM\_magic1}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{k\_EEPROM\_magic1}{k\_EEPROM\_magic1}}
+{\footnotesize\ttfamily \label{class_a_p___param_a2a97874ec99c27b4f45cee2c0f8c711b} 
+const uint8\+\_\+t AP\+\_\+\+Param\+::k\+\_\+\+EEPROM\+\_\+magic1 = 0x41\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+
+
+"{}\+AP"{} 
+
+\Hypertarget{class_a_p___param_a65d7aa9104b38466ee5c519a2535ee96}\index{AP\_Param@{AP\_Param}!k\_EEPROM\_revision@{k\_EEPROM\_revision}}
+\index{k\_EEPROM\_revision@{k\_EEPROM\_revision}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{k\_EEPROM\_revision}{k\_EEPROM\_revision}}
+{\footnotesize\ttfamily \label{class_a_p___param_a65d7aa9104b38466ee5c519a2535ee96} 
+const uint8\+\_\+t AP\+\_\+\+Param\+::k\+\_\+\+EEPROM\+\_\+revision = 6\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+
+
+current format revision 
+
+\Hypertarget{class_a_p___param_a7255a21cea05e048842f77600da7da2c}\index{AP\_Param@{AP\_Param}!num\_param\_overrides@{num\_param\_overrides}}
+\index{num\_param\_overrides@{num\_param\_overrides}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{num\_param\_overrides}{num\_param\_overrides}}
+{\footnotesize\ttfamily \label{class_a_p___param_a7255a21cea05e048842f77600da7da2c} 
+uint16\+\_\+t AP\+\_\+\+Param\+::num\+\_\+param\+\_\+overrides\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{class_a_p___param_a524a1a988a6ec4ad46b3449cb5be9353}\index{AP\_Param@{AP\_Param}!num\_read\_only@{num\_read\_only}}
+\index{num\_read\_only@{num\_read\_only}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{num\_read\_only}{num\_read\_only}}
+{\footnotesize\ttfamily \label{class_a_p___param_a524a1a988a6ec4ad46b3449cb5be9353} 
+uint16\+\_\+t AP\+\_\+\+Param\+::num\+\_\+read\+\_\+only\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{class_a_p___param_a3b89a9567e6ceded5198868a24678171}\index{AP\_Param@{AP\_Param}!param\_overrides@{param\_overrides}}
+\index{param\_overrides@{param\_overrides}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{param\_overrides}{param\_overrides}}
+{\footnotesize\ttfamily \label{class_a_p___param_a3b89a9567e6ceded5198868a24678171} 
+struct \mbox{\hyperlink{struct_a_p___param_1_1param__override}{AP\+\_\+\+Param\+::param\+\_\+override}} \texorpdfstring{$\ast$}{*} AP\+\_\+\+Param\+::param\+\_\+overrides\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{class_a_p___param_a710d7200d1bb91614cf7e8b503355e60}\index{AP\_Param@{AP\_Param}!param\_overrides\_len@{param\_overrides\_len}}
+\index{param\_overrides\_len@{param\_overrides\_len}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{param\_overrides\_len}{param\_overrides\_len}}
+{\footnotesize\ttfamily \label{class_a_p___param_a710d7200d1bb91614cf7e8b503355e60} 
+uint16\+\_\+t AP\+\_\+\+Param\+::param\+\_\+overrides\+\_\+len\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{class_a_p___param_a321c11ecd1b776ea0191d41d1a0318ac}\index{AP\_Param@{AP\_Param}!registered\_save\_handler@{registered\_save\_handler}}
+\index{registered\_save\_handler@{registered\_save\_handler}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{registered\_save\_handler}{registered\_save\_handler}}
+{\footnotesize\ttfamily \label{class_a_p___param_a321c11ecd1b776ea0191d41d1a0318ac} 
+bool AP\+\_\+\+Param\+::registered\+\_\+save\+\_\+handler\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{class_a_p___param_ace033d6be45ad3882593a578f2cecbd6}\index{AP\_Param@{AP\_Param}!save\_queue@{save\_queue}}
+\index{save\_queue@{save\_queue}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{save\_queue}{save\_queue}}
+{\footnotesize\ttfamily \label{class_a_p___param_ace033d6be45ad3882593a578f2cecbd6} 
+Object\+Buffer\+\_\+\+TS$<$ \mbox{\hyperlink{struct_a_p___param_1_1param__save}{AP\+\_\+\+Param\+::param\+\_\+save}} $>$ AP\+\_\+\+Param\+::save\+\_\+queue \{30\}\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{class_a_p___param_aca4fcb628da02437df78866dbf70a74c}\index{AP\_Param@{AP\_Param}!sentinel\_offset@{sentinel\_offset}}
+\index{sentinel\_offset@{sentinel\_offset}!AP\_Param@{AP\_Param}}
+\doxysubsubsection{\texorpdfstring{sentinel\_offset}{sentinel\_offset}}
+{\footnotesize\ttfamily \label{class_a_p___param_aca4fcb628da02437df78866dbf70a74c} 
+uint16\+\_\+t AP\+\_\+\+Param\+::sentinel\+\_\+offset\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+/\+Users/ywm/\+Desktop/\+Flight/ardupilot/libraries/\+AP\+\_\+\+Param/\mbox{\hyperlink{_a_p___param_8h}{AP\+\_\+\+Param.\+h}}\item 
+/\+Users/ywm/\+Desktop/\+Flight/ardupilot/libraries/\+AP\+\_\+\+Param/\mbox{\hyperlink{_a_p___param_8cpp}{AP\+\_\+\+Param.\+cpp}}\end{DoxyCompactItemize}

@@ -1,0 +1,32 @@
+\doxysection{AC\+\_\+\+Attitude\+Control\+\_\+\+TS.\+h}
+\hypertarget{_a_c___attitude_control___t_s_8h_source}{}\label{_a_c___attitude_control___t_s_8h_source}\index{/Users/ywm/Desktop/Flight/ardupilot/libraries/AC\_AttitudeControl/AC\_AttitudeControl\_TS.h@{/Users/ywm/Desktop/Flight/ardupilot/libraries/AC\_AttitudeControl/AC\_AttitudeControl\_TS.h}}
+\mbox{\hyperlink{_a_c___attitude_control___t_s_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_a_c___attitude_control___multi_8h}{AC\_AttitudeControl\_Multi.h}}"{}}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_a_c___attitude_control___t_s}{AC\_AttitudeControl\_TS}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{class_a_c___attitude_control___t_s_aa5cbd6120757d0b5c747c92a26a2abf8}{AC\_AttitudeControl\_Multi}}}
+\DoxyCodeLine{00009\ \{}
+\DoxyCodeLine{00010\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00011\ \ \ \ \ \textcolor{keyword}{using\ }\mbox{\hyperlink{class_a_c___attitude_control___multi_aa5cbd6120757d0b5c747c92a26a2abf8}{AC\_AttitudeControl\_Multi::AC\_AttitudeControl\_Multi}};}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \ \ \ \ \textcolor{comment}{//\ empty\ destructor\ to\ suppress\ compiler\ warning}}
+\DoxyCodeLine{00014\ \ \ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{class_a_c___attitude_control___t_s_ab3839a19463f3fb45f5440a060937c25}{\string~AC\_AttitudeControl\_TS}}()\ \{\}}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \ \ \ \ \textcolor{comment}{//\ Ensure\ attitude\ controllers\ have\ zero\ errors\ to\ relax\ rate\ controller\ output}}
+\DoxyCodeLine{00017\ \ \ \ \ \textcolor{comment}{//\ Relax\ only\ the\ roll\ and\ yaw\ rate\ controllers\ if\ exclude\_pitch\ is\ true}}
+\DoxyCodeLine{00018\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_ad5f06ff5ba37d9af1afdb1ab18827a06}{relax\_attitude\_controllers}}(\textcolor{keywordtype}{bool}\ exclude\_pitch)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{comment}{//\ Commands\ a\ body-\/frame\ roll\ angle\ (in\ centidegrees),\ an\ euler\ pitch\ angle\ (in\ centidegrees),\ and\ a\ yaw\ rate\ (in\ centidegrees/s).}}
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{comment}{//\ See\ input\_euler\_rate\_yaw\_euler\_angle\_pitch\_bf\_roll\_rad()\ for\ full\ details.}}
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control___t_s_ac6c8323c42c5aa4f88e8206778a4e9bf}{input\_euler\_rate\_yaw\_euler\_angle\_pitch\_bf\_roll\_cd}}(\textcolor{keywordtype}{bool}\ plane\_controls,\ \textcolor{keywordtype}{float}\ body\_roll\_cd,\ \textcolor{keywordtype}{float}\ euler\_pitch\_cd,\ \textcolor{keywordtype}{float}\ euler\_yaw\_rate\_cds)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00024\ \ \ \ \ }
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{comment}{//\ Commands\ a\ body-\/frame\ roll\ angle\ (in\ radians),\ an\ euler\ pitch\ angle\ (in\ radians),\ and\ a\ yaw\ rate\ (in\ radians/s).}}
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{comment}{//\ Used\ by\ tailsitter\ quadplanes.\ Optionally\ swaps\ roll\ and\ yaw\ effects\ as\ pitch\ nears\ 90°\ if\ plane\_controls\ is\ true.}}
+\DoxyCodeLine{00027\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control___t_s_ae5f407802ca535e7d8d10fa74313d2cb}{input\_euler\_rate\_yaw\_euler\_angle\_pitch\_bf\_roll\_rad}}(\textcolor{keywordtype}{bool}\ plane\_controls,\ \textcolor{keywordtype}{float}\ body\_roll\_rad,\ \textcolor{keywordtype}{float}\ euler\_pitch\_rad,\ \textcolor{keywordtype}{float}\ euler\_yaw\_rate\_rads)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00028\ \};}
+
+\end{DoxyCode}

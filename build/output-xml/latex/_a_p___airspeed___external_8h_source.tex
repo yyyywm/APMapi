@@ -1,0 +1,44 @@
+\doxysection{AP\+\_\+\+Airspeed\+\_\+\+External.\+h}
+\hypertarget{_a_p___airspeed___external_8h_source}{}\label{_a_p___airspeed___external_8h_source}\index{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Airspeed/AP\_Airspeed\_External.h@{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Airspeed/AP\_Airspeed\_External.h}}
+\mbox{\hyperlink{_a_p___airspeed___external_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ \ external\ AHRS\ airspeed\ backend}}
+\DoxyCodeLine{00003\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_a_p___airspeed__config_8h}{AP\_Airspeed\_config.h}}"{}}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#if\ AP\_AIRSPEED\_EXTERNAL\_ENABLED}}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_a_p___airspeed___backend_8h}{AP\_Airspeed\_Backend.h}}"{}}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ <AP\_ExternalAHRS/AP\_ExternalAHRS.h>}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{keyword}{class\ }AP\_Airspeed\_External\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{class_a_p___airspeed___backend}{AP\_Airspeed\_Backend}}}
+\DoxyCodeLine{00014\ \{}
+\DoxyCodeLine{00015\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00016\ \ \ \ \ AP\_Airspeed\_External(AP\_Airspeed\ \&\mbox{\hyperlink{_airspeed_8cpp_abfed87a61c42e885ee14d5222b47583f}{airspeed}},\ uint8\_t\ instance);}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___airspeed___backend_a7eb6ac6b2e7d860ad1e8a556c0b77701}{init}}(\textcolor{keywordtype}{void})\textcolor{keyword}{\ override\ }\{}
+\DoxyCodeLine{00019\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00020\ \ \ \ \ \}}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keywordtype}{void}\ handle\_external(\textcolor{keyword}{const}\ AP\_ExternalAHRS::airspeed\_data\_message\_t\ \&pkt)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00024\ \ \ \ \ \textcolor{comment}{//\ return\ the\ current\ differential\_pressure\ in\ Pascal}}
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___airspeed___backend_ab240679cb0ed94c70730cd4cb76382ec}{get\_differential\_pressure}}(\textcolor{keywordtype}{float}\ \&pressure)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \ \ \ \ \textcolor{comment}{//\ temperature\ not\ available\ via\ analog\ backend}}
+\DoxyCodeLine{00028\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___airspeed___backend_ab0e4ed6819fefd4da1c7a8e30a595186}{get\_temperature}}(\textcolor{keywordtype}{float}\ \&\mbox{\hyperlink{_airspeed_8cpp_afc1d28cfbce795d6ea954ebe725241f5}{temperature}})\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00029\ \ \ \ \ }
+\DoxyCodeLine{00030\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00031\ \ \ \ \ \textcolor{keywordtype}{float}\ sum\_pressure;}
+\DoxyCodeLine{00032\ \ \ \ \ uint8\_t\ press\_count;}
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keywordtype}{float}\ sum\_temperature;}
+\DoxyCodeLine{00034\ \ \ \ \ uint8\_t\ temperature\_count;}
+\DoxyCodeLine{00035\ \};}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ AP\_AIRSPEED\_EXTERNAL\_ENABLED}}
+\DoxyCodeLine{00038\ }
+
+\end{DoxyCode}

@@ -1,0 +1,26 @@
+var _a_p___compass___a_k09916_8cpp =
+[
+    [ "AK09915_Device_ID", "_a_p___compass___a_k09916_8cpp.html#aff3784247631c2fd9538d02407243a3a", null ],
+    [ "AK09916_Device_ID", "_a_p___compass___a_k09916_8cpp.html#a63fbff8a99525db3430f9fa3c4f68464", null ],
+    [ "AK09916_MILLIGAUSS_SCALE", "_a_p___compass___a_k09916_8cpp.html#aa1fabfb7855a99c5685c327c95396688", null ],
+    [ "AK09918_Device_ID", "_a_p___compass___a_k09916_8cpp.html#ae2810c5241391ed70c53e47ed31d22f6", null ],
+    [ "ICM_WHOAMI_VAL", "_a_p___compass___a_k09916_8cpp.html#ab6228d9c7ecaa8200ed10159fe3f3e3d", null ],
+    [ "REG_CNTL1", "_a_p___compass___a_k09916_8cpp.html#a260ff897245cf35ffa0a8c3acf3c0598", null ],
+    [ "REG_CNTL2", "_a_p___compass___a_k09916_8cpp.html#a5ed03e5e46cbf03e8cd8f627aa78d5ce", null ],
+    [ "REG_CNTL3", "_a_p___compass___a_k09916_8cpp.html#aa6f6c51a348575c7d19b94f183864f70", null ],
+    [ "REG_COMPANY_ID", "_a_p___compass___a_k09916_8cpp.html#a7cc115cafdc627da11619ccc6e1e3cbc", null ],
+    [ "REG_DEVICE_ID", "_a_p___compass___a_k09916_8cpp.html#a7536bef148067419de8358bcd473349a", null ],
+    [ "REG_HXH", "_a_p___compass___a_k09916_8cpp.html#aaa508b3bba876cc20365adc88999fe0c", null ],
+    [ "REG_HXL", "_a_p___compass___a_k09916_8cpp.html#a660926d3c2a338ebee7d6dd523bef3f6", null ],
+    [ "REG_HYH", "_a_p___compass___a_k09916_8cpp.html#af95e3181befb07a01011e453aae17ffa", null ],
+    [ "REG_HYL", "_a_p___compass___a_k09916_8cpp.html#ace6505f579341172f75b678e5bf90e66", null ],
+    [ "REG_HZH", "_a_p___compass___a_k09916_8cpp.html#ac1771004677c09073da08656e6a57ae7", null ],
+    [ "REG_HZL", "_a_p___compass___a_k09916_8cpp.html#a90570ebe0b4930ea7f79f25ae1afa4d5", null ],
+    [ "REG_ICM_INT_PIN_CFG", "_a_p___compass___a_k09916_8cpp.html#a2eff9a2c35ddd1228e5ef4cbbdfad664", null ],
+    [ "REG_ICM_PWR_MGMT_1", "_a_p___compass___a_k09916_8cpp.html#a6e4d1ecd8cde517109f5b52da3b07e0e", null ],
+    [ "REG_ICM_WHOAMI", "_a_p___compass___a_k09916_8cpp.html#accd969448917dac152a56a5b6cf76cc4", null ],
+    [ "REG_ST1", "_a_p___compass___a_k09916_8cpp.html#ae5b2497d2229c564c624a3b8ea7178f2", null ],
+    [ "REG_ST2", "_a_p___compass___a_k09916_8cpp.html#aaeaf420b38d7385e5435f973441a0ffa", null ],
+    [ "REG_TMPS", "_a_p___compass___a_k09916_8cpp.html#a7a8516c33d47cd81a196f2fa82de806a", null ],
+    [ "hal", "_a_p___compass___a_k09916_8cpp.html#ae08c3ca4ba26b63cda0bb3e3c6c02785", null ]
+];

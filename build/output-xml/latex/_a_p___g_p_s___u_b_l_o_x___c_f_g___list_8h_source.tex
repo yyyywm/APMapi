@@ -1,0 +1,201 @@
+\doxysection{AP\+\_\+\+GPS\+\_\+\+UBLOX\+\_\+\+CFG\+\_\+\+List.\+h}
+\hypertarget{_a_p___g_p_s___u_b_l_o_x___c_f_g___list_8h_source}{}\label{_a_p___g_p_s___u_b_l_o_x___c_f_g___list_8h_source}\index{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_GPS/AP\_GPS\_UBLOX\_CFG\_List.h@{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_GPS/AP\_GPS\_UBLOX\_CFG\_List.h}}
+\mbox{\hyperlink{_a_p___g_p_s___u_b_l_o_x___c_f_g___list_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_a_p___g_p_s___u_b_l_o_x___c_f_g___keys_8h}{AP\_GPS\_UBLOX\_CFG\_Keys.h}}"{}}}
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_a_p___g_p_s__config_8h}{AP\_GPS\_config.h}}"{}}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <AP\_Common/AP\_Common.h>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_a_p___g_p_s_8h}{AP\_GPS.h}}"{}}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{comment}{//\ key-\/value\ pair\ for\ u-\/blox\ CFG-\/VALSET\ configuration\ lists}}
+\DoxyCodeLine{00009\ \textcolor{keyword}{struct\ }PACKED\ \mbox{\hyperlink{structubx__config__list}{ubx\_config\_list}}\ \{}
+\DoxyCodeLine{00010\ \ \ \ \ \mbox{\hyperlink{namespace_a_p_a2e72294c33799206522edcc604192926}{AP::UBXConfigKey}}\ \mbox{\hyperlink{structubx__config__list_a4b1210efefa65221cbf2d78a433a30a2}{key}};}
+\DoxyCodeLine{00011\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{structubx__config__list_a060ad8081ed026915513b3c8ab903b4a}{value}};}
+\DoxyCodeLine{00012\ \};}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \textcolor{comment}{//\ output\ rates\ for\ message\ scheduling}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#define\ RATE\_POSLLH\ 1}}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#define\ RATE\_STATUS\ 1}}
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#define\ RATE\_SOL\ 1}}
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#define\ RATE\_TIMEGPS\ 5}}
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#define\ RATE\_PVT\ 1}}
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#define\ RATE\_VELNED\ 1}}
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#define\ RATE\_DOP\ 1}}
+\DoxyCodeLine{00022\ \textcolor{preprocessor}{\#define\ RATE\_HW\ 5}}
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#define\ RATE\_HW2\ 5}}
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#define\ RATE\_TIM\_TM2\ 1}}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ \textcolor{comment}{//\ epochs\ per\ RTCM\ output\ for\ moving\ baseline}}
+\DoxyCodeLine{00027\ \textcolor{preprocessor}{\#define\ RTK\_MB\_RTCM\_RATE\ 1}}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00029\ \textcolor{comment}{/**********************************************************************}}
+\DoxyCodeLine{00030\ \textcolor{comment}{\ *\ Common\ UART\ config\ arrays\ (CFGv2\ driver)\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00031\ \textcolor{comment}{\ **********************************************************************/}}
+\DoxyCodeLine{00032\ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ \mbox{\hyperlink{structubx__config__list}{ubx\_config\_list}}\ \mbox{\hyperlink{_a_p___g_p_s___u_b_l_o_x___c_f_g___list_8h_a56d33c8a79fddb178bdfefaaabf9210d}{config\_common\_uart}}[]\ =\ \{}
+\DoxyCodeLine{00033\ \ \ \ \ \{\ AP::UBXConfigKey::CFG\_RATE\_NAV,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 1\ \},}
+\DoxyCodeLine{00034\ \ \ \ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_UBX\_NAV\_PVT\_UART1,\ \ \ \mbox{\hyperlink{_a_p___g_p_s___u_b_l_o_x___c_f_g___list_8h_a92a9b7a4b545b03bb07da0b43a00c66e}{RATE\_PVT}}\ \},}
+\DoxyCodeLine{00035\ \ \ \ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_UBX\_NAV\_TIMEGPS\_UART1,\ \mbox{\hyperlink{_a_p___g_p_s___u_b_l_o_x___c_f_g___list_8h_a6a4568edb4e202292e8696a4fc57072e}{RATE\_TIMEGPS}}\ \},}
+\DoxyCodeLine{00036\ \ \ \ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_UBX\_NAV\_DOP\_UART1,\ \ \ \mbox{\hyperlink{_a_p___g_p_s___u_b_l_o_x___c_f_g___list_8h_a72a67b815cde8d40ec970cbf8f0ef43b}{RATE\_DOP}}\ \},}
+\DoxyCodeLine{00037\ \ \ \ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_UBX\_MON\_RF\_UART1,\ \ \ \ \mbox{\hyperlink{_a_p___g_p_s___u_b_l_o_x___c_f_g___list_8h_ad750a80647a3ef0f4b17d15296b6ecae}{RATE\_HW}}\ \},}
+\DoxyCodeLine{00038\ \};}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00040\ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ \mbox{\hyperlink{structubx__config__list}{ubx\_config\_list}}\ \mbox{\hyperlink{_a_p___g_p_s___u_b_l_o_x___c_f_g___list_8h_a871d099e64674085785877489afadb83}{config\_common\_uart1}}[]\ =\ \{}
+\DoxyCodeLine{00041\ \ \ \ \ \{\ AP::UBXConfigKey::CFG\_RATE\_NAV,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 1\ \},}
+\DoxyCodeLine{00042\ \ \ \ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_UBX\_NAV\_PVT\_UART1,\ \ \ \mbox{\hyperlink{_a_p___g_p_s___u_b_l_o_x___c_f_g___list_8h_a92a9b7a4b545b03bb07da0b43a00c66e}{RATE\_PVT}}\ \},}
+\DoxyCodeLine{00043\ \ \ \ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_UBX\_NAV\_TIMEGPS\_UART1,\ \mbox{\hyperlink{_a_p___g_p_s___u_b_l_o_x___c_f_g___list_8h_a6a4568edb4e202292e8696a4fc57072e}{RATE\_TIMEGPS}}\ \},}
+\DoxyCodeLine{00044\ \ \ \ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_UBX\_NAV\_DOP\_UART1,\ \ \ \mbox{\hyperlink{_a_p___g_p_s___u_b_l_o_x___c_f_g___list_8h_a72a67b815cde8d40ec970cbf8f0ef43b}{RATE\_DOP}}\ \},}
+\DoxyCodeLine{00045\ \ \ \ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_UBX\_MON\_RF\_UART1,\ \ \ \ \mbox{\hyperlink{_a_p___g_p_s___u_b_l_o_x___c_f_g___list_8h_ad750a80647a3ef0f4b17d15296b6ecae}{RATE\_HW}}\ \},}
+\DoxyCodeLine{00046\ \ \ \ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_UBX\_NAV\_PVT\_UART2,\ \ \ 0U\ \},}
+\DoxyCodeLine{00047\ \ \ \ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_UBX\_NAV\_TIMEGPS\_UART2,\ 0U\ \},}
+\DoxyCodeLine{00048\ \ \ \ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_UBX\_NAV\_DOP\_UART2,\ \ \ 0U\ \},}
+\DoxyCodeLine{00049\ \ \ \ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_UBX\_MON\_RF\_UART2,\ \ \ \ 0U\ \},}
+\DoxyCodeLine{00050\ \};}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00052\ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ \mbox{\hyperlink{structubx__config__list}{ubx\_config\_list}}\ \mbox{\hyperlink{_a_p___g_p_s___u_b_l_o_x___c_f_g___list_8h_ab99e868d05d54a76d42d2f678ac96664}{config\_common\_uart2}}[]\ =\ \{}
+\DoxyCodeLine{00053\ \ \ \ \ \{\ AP::UBXConfigKey::CFG\_UART2\_ENABLED,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 1\ \},}
+\DoxyCodeLine{00054\ \ \ \ \ \{\ AP::UBXConfigKey::CFG\_RATE\_NAV,\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 1\ \},}
+\DoxyCodeLine{00055\ \ \ \ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_UBX\_NAV\_PVT\_UART2,\ \ \ \mbox{\hyperlink{_a_p___g_p_s___u_b_l_o_x___c_f_g___list_8h_a92a9b7a4b545b03bb07da0b43a00c66e}{RATE\_PVT}}\ \},}
+\DoxyCodeLine{00056\ \ \ \ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_UBX\_NAV\_TIMEGPS\_UART2,\ \mbox{\hyperlink{_a_p___g_p_s___u_b_l_o_x___c_f_g___list_8h_a6a4568edb4e202292e8696a4fc57072e}{RATE\_TIMEGPS}}\ \},}
+\DoxyCodeLine{00057\ \ \ \ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_UBX\_NAV\_DOP\_UART2,\ \ \ \mbox{\hyperlink{_a_p___g_p_s___u_b_l_o_x___c_f_g___list_8h_a72a67b815cde8d40ec970cbf8f0ef43b}{RATE\_DOP}}\ \},}
+\DoxyCodeLine{00058\ \ \ \ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_UBX\_MON\_RF\_UART2,\ \ \ \ \mbox{\hyperlink{_a_p___g_p_s___u_b_l_o_x___c_f_g___list_8h_ad750a80647a3ef0f4b17d15296b6ecae}{RATE\_HW}}\ \},}
+\DoxyCodeLine{00059\ \ \ \ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_UBX\_NAV\_PVT\_UART1,\ \ \ 0U\ \},}
+\DoxyCodeLine{00060\ \ \ \ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_UBX\_NAV\_TIMEGPS\_UART1,\ 0U\ \},}
+\DoxyCodeLine{00061\ \ \ \ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_UBX\_NAV\_DOP\_UART1,\ \ \ 0U\ \},}
+\DoxyCodeLine{00062\ \ \ \ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_UBX\_MON\_RF\_UART1,\ \ \ \ 0U\ \},}
+\DoxyCodeLine{00063\ \};}
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00065\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00066\ \textcolor{comment}{\ \ config\ for\ F9\ GPS\ in\ moving\ baseline\ base\ role}}
+\DoxyCodeLine{00067\ \textcolor{comment}{\ \ See\ ZED-\/F9P\ integration\ manual\ section\ 3.1.5.6.1}}
+\DoxyCodeLine{00068\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00069\ \textcolor{preprocessor}{\#if\ GPS\_MOVING\_BASELINE}}
+\DoxyCodeLine{00070\ }
+\DoxyCodeLine{00071\ \textcolor{comment}{//\ MB\ base\ on\ UART1}}
+\DoxyCodeLine{00072\ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ \mbox{\hyperlink{structubx__config__list}{ubx\_config\_list}}\ \mbox{\hyperlink{_a_p___g_p_s___u_b_l_o_x___c_f_g___list_8h_a2909f09339dff44c53cad8398ed0174e}{config\_MB\_Base\_uart1}}[]\ =\ \{}
+\DoxyCodeLine{00073\ \ \{\ AP::UBXConfigKey::CFG\_UART1OUTPROT\_RTCM3X,\ 1\},}
+\DoxyCodeLine{00074\ \ \{\ AP::UBXConfigKey::CFG\_UART2OUTPROT\_RTCM3X,\ 0\},}
+\DoxyCodeLine{00075\ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_UBX\_NAV\_RELPOSNED\_UART1,\ 0\},}
+\DoxyCodeLine{00076\ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_UBX\_NAV\_RELPOSNED\_UART2,\ 0\},}
+\DoxyCodeLine{00077\ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_RTCM\_3X\_TYPE4072\_0\_UART1,\ \mbox{\hyperlink{_a_p___g_p_s___u_b_l_o_x_8cpp_a8374859662e3ceafafc37627d4d054d2}{RTK\_MB\_RTCM\_RATE}}\},}
+\DoxyCodeLine{00078\ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_RTCM\_3X\_TYPE4072\_1\_UART1,\ \mbox{\hyperlink{_a_p___g_p_s___u_b_l_o_x_8cpp_a8374859662e3ceafafc37627d4d054d2}{RTK\_MB\_RTCM\_RATE}}\},}
+\DoxyCodeLine{00079\ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_RTCM\_3X\_TYPE1077\_UART1,\ \mbox{\hyperlink{_a_p___g_p_s___u_b_l_o_x_8cpp_a8374859662e3ceafafc37627d4d054d2}{RTK\_MB\_RTCM\_RATE}}\},}
+\DoxyCodeLine{00080\ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_RTCM\_3X\_TYPE1087\_UART1,\ \mbox{\hyperlink{_a_p___g_p_s___u_b_l_o_x_8cpp_a8374859662e3ceafafc37627d4d054d2}{RTK\_MB\_RTCM\_RATE}}\},}
+\DoxyCodeLine{00081\ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_RTCM\_3X\_TYPE1097\_UART1,\ \mbox{\hyperlink{_a_p___g_p_s___u_b_l_o_x_8cpp_a8374859662e3ceafafc37627d4d054d2}{RTK\_MB\_RTCM\_RATE}}\},}
+\DoxyCodeLine{00082\ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_RTCM\_3X\_TYPE1127\_UART1,\ \mbox{\hyperlink{_a_p___g_p_s___u_b_l_o_x_8cpp_a8374859662e3ceafafc37627d4d054d2}{RTK\_MB\_RTCM\_RATE}}\},}
+\DoxyCodeLine{00083\ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_RTCM\_3X\_TYPE1230\_UART1,\ \mbox{\hyperlink{_a_p___g_p_s___u_b_l_o_x_8cpp_a8374859662e3ceafafc37627d4d054d2}{RTK\_MB\_RTCM\_RATE}}\},}
+\DoxyCodeLine{00084\ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_RTCM\_3X\_TYPE4072\_0\_UART2,\ 0\},}
+\DoxyCodeLine{00085\ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_RTCM\_3X\_TYPE4072\_1\_UART2,\ 0\},}
+\DoxyCodeLine{00086\ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_RTCM\_3X\_TYPE1077\_UART2,\ 0\},}
+\DoxyCodeLine{00087\ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_RTCM\_3X\_TYPE1087\_UART2,\ 0\},}
+\DoxyCodeLine{00088\ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_RTCM\_3X\_TYPE1097\_UART2,\ 0\},}
+\DoxyCodeLine{00089\ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_RTCM\_3X\_TYPE1127\_UART2,\ 0\},}
+\DoxyCodeLine{00090\ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_RTCM\_3X\_TYPE1230\_UART2,\ 0\},}
+\DoxyCodeLine{00091\ \};}
+\DoxyCodeLine{00092\ }
+\DoxyCodeLine{00093\ \textcolor{comment}{//\ MB\ base\ on\ UART2}}
+\DoxyCodeLine{00094\ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ \mbox{\hyperlink{structubx__config__list}{ubx\_config\_list}}\ \mbox{\hyperlink{_a_p___g_p_s___u_b_l_o_x___c_f_g___list_8h_abbc75b56d49e196c9a65e736f77d5997}{config\_MB\_Base\_uart2}}[]\ =\ \{}
+\DoxyCodeLine{00095\ \ \{\ AP::UBXConfigKey::CFG\_UART2\_ENABLED,\ 1\},}
+\DoxyCodeLine{00096\ \ \{\ AP::UBXConfigKey::CFG\_UART2\_BAUDRATE,\ 460800\},}
+\DoxyCodeLine{00097\ \ \{\ AP::UBXConfigKey::CFG\_UART2OUTPROT\_RTCM3X,\ 1\},}
+\DoxyCodeLine{00098\ \ \{\ AP::UBXConfigKey::CFG\_UART1OUTPROT\_RTCM3X,\ 0\},}
+\DoxyCodeLine{00099\ \ \{\ AP::UBXConfigKey::CFG\_UART1INPROT\_RTCM3X,\ 1\},}
+\DoxyCodeLine{00100\ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_UBX\_NAV\_RELPOSNED\_UART2,\ 0\},}
+\DoxyCodeLine{00101\ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_UBX\_NAV\_RELPOSNED\_UART1,\ 0\},}
+\DoxyCodeLine{00102\ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_RTCM\_3X\_TYPE4072\_0\_UART2,\ \mbox{\hyperlink{_a_p___g_p_s___u_b_l_o_x_8cpp_a8374859662e3ceafafc37627d4d054d2}{RTK\_MB\_RTCM\_RATE}}\},}
+\DoxyCodeLine{00103\ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_RTCM\_3X\_TYPE4072\_1\_UART2,\ \mbox{\hyperlink{_a_p___g_p_s___u_b_l_o_x_8cpp_a8374859662e3ceafafc37627d4d054d2}{RTK\_MB\_RTCM\_RATE}}\},}
+\DoxyCodeLine{00104\ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_RTCM\_3X\_TYPE1077\_UART2,\ \mbox{\hyperlink{_a_p___g_p_s___u_b_l_o_x_8cpp_a8374859662e3ceafafc37627d4d054d2}{RTK\_MB\_RTCM\_RATE}}\},}
+\DoxyCodeLine{00105\ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_RTCM\_3X\_TYPE1087\_UART2,\ \mbox{\hyperlink{_a_p___g_p_s___u_b_l_o_x_8cpp_a8374859662e3ceafafc37627d4d054d2}{RTK\_MB\_RTCM\_RATE}}\},}
+\DoxyCodeLine{00106\ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_RTCM\_3X\_TYPE1097\_UART2,\ \mbox{\hyperlink{_a_p___g_p_s___u_b_l_o_x_8cpp_a8374859662e3ceafafc37627d4d054d2}{RTK\_MB\_RTCM\_RATE}}\},}
+\DoxyCodeLine{00107\ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_RTCM\_3X\_TYPE1127\_UART2,\ \mbox{\hyperlink{_a_p___g_p_s___u_b_l_o_x_8cpp_a8374859662e3ceafafc37627d4d054d2}{RTK\_MB\_RTCM\_RATE}}\},}
+\DoxyCodeLine{00108\ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_RTCM\_3X\_TYPE1230\_UART2,\ \mbox{\hyperlink{_a_p___g_p_s___u_b_l_o_x_8cpp_a8374859662e3ceafafc37627d4d054d2}{RTK\_MB\_RTCM\_RATE}}\},}
+\DoxyCodeLine{00109\ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_RTCM\_3X\_TYPE4072\_0\_UART1,\ 0\},}
+\DoxyCodeLine{00110\ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_RTCM\_3X\_TYPE4072\_1\_UART1,\ 0\},}
+\DoxyCodeLine{00111\ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_RTCM\_3X\_TYPE1077\_UART1,\ 0\},}
+\DoxyCodeLine{00112\ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_RTCM\_3X\_TYPE1087\_UART1,\ 0\},}
+\DoxyCodeLine{00113\ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_RTCM\_3X\_TYPE1097\_UART1,\ 0\},}
+\DoxyCodeLine{00114\ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_RTCM\_3X\_TYPE1127\_UART1,\ 0\},}
+\DoxyCodeLine{00115\ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_RTCM\_3X\_TYPE1230\_UART1,\ 0\},}
+\DoxyCodeLine{00116\ \};}
+\DoxyCodeLine{00117\ }
+\DoxyCodeLine{00118\ \textcolor{comment}{//\ MB\ rover\ on\ UART1}}
+\DoxyCodeLine{00119\ \textcolor{comment}{//\ RTCM\ msg\ types\ set\ to\ 0\ to\ prevent\ getting\ RTCM\ data\ from\ a\ GPS\ previously\ configured\ as\ base}}
+\DoxyCodeLine{00120\ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ \mbox{\hyperlink{structubx__config__list}{ubx\_config\_list}}\ \mbox{\hyperlink{_a_p___g_p_s___u_b_l_o_x___c_f_g___list_8h_a5318f0dcff8c36388ae994f90cecdd92}{config\_MB\_Rover\_uart1}}[]\ =\ \{}
+\DoxyCodeLine{00121\ \ \{\ AP::UBXConfigKey::CFG\_UART2OUTPROT\_RTCM3X,\ 0\},}
+\DoxyCodeLine{00122\ \ \{\ AP::UBXConfigKey::CFG\_UART1INPROT\_RTCM3X,\ 1\},}
+\DoxyCodeLine{00123\ \ \{\ AP::UBXConfigKey::CFG\_UART2INPROT\_RTCM3X,\ 0\},}
+\DoxyCodeLine{00124\ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_UBX\_NAV\_RELPOSNED\_UART1,\ 1\},}
+\DoxyCodeLine{00125\ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_UBX\_NAV\_RELPOSNED\_UART2,\ 0\},}
+\DoxyCodeLine{00126\ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_RTCM\_3X\_TYPE4072\_0\_UART1,\ 0\},}
+\DoxyCodeLine{00127\ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_RTCM\_3X\_TYPE4072\_1\_UART1,\ 0\},}
+\DoxyCodeLine{00128\ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_RTCM\_3X\_TYPE1077\_UART1,\ 0\},}
+\DoxyCodeLine{00129\ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_RTCM\_3X\_TYPE1087\_UART1,\ 0\},}
+\DoxyCodeLine{00130\ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_RTCM\_3X\_TYPE1097\_UART1,\ 0\},}
+\DoxyCodeLine{00131\ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_RTCM\_3X\_TYPE1127\_UART1,\ 0\},}
+\DoxyCodeLine{00132\ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_RTCM\_3X\_TYPE1230\_UART1,\ 0\},}
+\DoxyCodeLine{00133\ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_RTCM\_3X\_TYPE4072\_0\_UART2,\ 0\},}
+\DoxyCodeLine{00134\ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_RTCM\_3X\_TYPE4072\_1\_UART2,\ 0\},}
+\DoxyCodeLine{00135\ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_RTCM\_3X\_TYPE1077\_UART2,\ 0\},}
+\DoxyCodeLine{00136\ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_RTCM\_3X\_TYPE1087\_UART2,\ 0\},}
+\DoxyCodeLine{00137\ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_RTCM\_3X\_TYPE1097\_UART2,\ 0\},}
+\DoxyCodeLine{00138\ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_RTCM\_3X\_TYPE1127\_UART2,\ 0\},}
+\DoxyCodeLine{00139\ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_RTCM\_3X\_TYPE1230\_UART2,\ 0\},}
+\DoxyCodeLine{00140\ \};}
+\DoxyCodeLine{00141\ }
+\DoxyCodeLine{00142\ \textcolor{comment}{//\ MB\ rover\ on\ UART2}}
+\DoxyCodeLine{00143\ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ \mbox{\hyperlink{structubx__config__list}{ubx\_config\_list}}\ \mbox{\hyperlink{_a_p___g_p_s___u_b_l_o_x___c_f_g___list_8h_a1c1319fc1e5ac8daff194ce30109d706}{config\_MB\_Rover\_uart2}}[]\ =\ \{}
+\DoxyCodeLine{00144\ \ \{\ AP::UBXConfigKey::CFG\_UART2\_ENABLED,\ 1\},}
+\DoxyCodeLine{00145\ \ \{\ AP::UBXConfigKey::CFG\_UART2\_BAUDRATE,\ 460800\},}
+\DoxyCodeLine{00146\ \ \{\ AP::UBXConfigKey::CFG\_UART2OUTPROT\_RTCM3X,\ 0\},}
+\DoxyCodeLine{00147\ \ \{\ AP::UBXConfigKey::CFG\_UART2INPROT\_RTCM3X,\ 1\},}
+\DoxyCodeLine{00148\ \ \{\ AP::UBXConfigKey::CFG\_UART1INPROT\_RTCM3X,\ 0\},}
+\DoxyCodeLine{00149\ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_UBX\_NAV\_RELPOSNED\_UART1,\ 1\},}
+\DoxyCodeLine{00150\ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_UBX\_NAV\_RELPOSNED\_UART2,\ 0\},}
+\DoxyCodeLine{00151\ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_RTCM\_3X\_TYPE4072\_0\_UART2,\ 0\},}
+\DoxyCodeLine{00152\ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_RTCM\_3X\_TYPE4072\_1\_UART2,\ 0\},}
+\DoxyCodeLine{00153\ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_RTCM\_3X\_TYPE1077\_UART2,\ 0\},}
+\DoxyCodeLine{00154\ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_RTCM\_3X\_TYPE1087\_UART2,\ 0\},}
+\DoxyCodeLine{00155\ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_RTCM\_3X\_TYPE1097\_UART2,\ 0\},}
+\DoxyCodeLine{00156\ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_RTCM\_3X\_TYPE1127\_UART2,\ 0\},}
+\DoxyCodeLine{00157\ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_RTCM\_3X\_TYPE1230\_UART2,\ 0\},}
+\DoxyCodeLine{00158\ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_RTCM\_3X\_TYPE4072\_0\_UART1,\ 0\},}
+\DoxyCodeLine{00159\ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_RTCM\_3X\_TYPE4072\_1\_UART1,\ 0\},}
+\DoxyCodeLine{00160\ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_RTCM\_3X\_TYPE1077\_UART1,\ 0\},}
+\DoxyCodeLine{00161\ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_RTCM\_3X\_TYPE1087\_UART1,\ 0\},}
+\DoxyCodeLine{00162\ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_RTCM\_3X\_TYPE1097\_UART1,\ 0\},}
+\DoxyCodeLine{00163\ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_RTCM\_3X\_TYPE1127\_UART1,\ 0\},}
+\DoxyCodeLine{00164\ \ \{\ AP::UBXConfigKey::CFG\_MSGOUT\_RTCM\_3X\_TYPE1230\_UART1,\ 0\},}
+\DoxyCodeLine{00165\ \};}
+\DoxyCodeLine{00166\ }
+\DoxyCodeLine{00167\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ GPS\_MOVING\_BASELINE}}
+\DoxyCodeLine{00168\ }
+\DoxyCodeLine{00169\ \textcolor{comment}{/**********************************************************************}}
+\DoxyCodeLine{00170\ \textcolor{comment}{\ *\ M10\ specific\ configuration\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00171\ \textcolor{comment}{\ *\ Use\ B1C\ not\ B1\ for\ Beidou\ on\ M10\ to\ allow\ solid\ 5Hz,\ \ \ \ \ \ \ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00172\ \textcolor{comment}{\ *\ disable\ Glonass,\ enable\ QZSS\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00173\ \textcolor{comment}{\ **********************************************************************/}}
+\DoxyCodeLine{00174\ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ \mbox{\hyperlink{structubx__config__list}{ubx\_config\_list}}\ \mbox{\hyperlink{_a_p___g_p_s___u_b_l_o_x___c_f_g___list_8h_a9c3ea0cc08543540f00aac982a5d9d10}{config\_M10}}[]\ =\ \{}
+\DoxyCodeLine{00175\ \ \ \ \ \{\ AP::UBXConfigKey::CFG\_SIGNAL\_BDS\_ENA,\ \ \ \ \ \ \ 1\ \},}
+\DoxyCodeLine{00176\ \ \ \ \ \{\ AP::UBXConfigKey::CFG\_SIGNAL\_BDS\_B1\_ENA,\ \ \ \ 0\ \},}
+\DoxyCodeLine{00177\ \ \ \ \ \{\ AP::UBXConfigKey::CFG\_SIGNAL\_BDS\_B1C\_ENA,\ \ \ 1\ \},}
+\DoxyCodeLine{00178\ \ \ \ \ \{\ AP::UBXConfigKey::CFG\_SIGNAL\_GLO\_ENA,\ \ \ \ \ \ \ 0\ \},}
+\DoxyCodeLine{00179\ \ \ \ \ \{\ AP::UBXConfigKey::CFG\_SIGNAL\_QZSS\_ENA,\ \ \ \ \ \ 1\ \},}
+\DoxyCodeLine{00180\ \ \ \ \ \{\ AP::UBXConfigKey::CFG\_SIGNAL\_QZSS\_L1CA\_ENA,\ 1\ \},}
+\DoxyCodeLine{00181\ \ \ \ \ \{\ AP::UBXConfigKey::CFG\_SIGNAL\_QZSS\_L1S\_ENA,\ \ 1\ \},}
+\DoxyCodeLine{00182\ \ \ \ \ \{\ AP::UBXConfigKey::CFG\_NAVSPG\_DYNMODEL,\ \ \ \ \ \ \ 8\ \},\ \ \textcolor{comment}{//\ Air\ <\ 4g}}
+\DoxyCodeLine{00183\ \};}
+\DoxyCodeLine{00184\ }
+\DoxyCodeLine{00185\ \textcolor{comment}{/**********************************************************************}}
+\DoxyCodeLine{00186\ \textcolor{comment}{\ *\ L5\ override\ configuration\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ *}}
+\DoxyCodeLine{00187\ \textcolor{comment}{\ **********************************************************************/}}
+\DoxyCodeLine{00188\ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ \mbox{\hyperlink{structubx__config__list}{ubx\_config\_list}}\ \mbox{\hyperlink{_a_p___g_p_s___u_b_l_o_x___c_f_g___list_8h_a53495280efcbfe3d4758d2c47d7400c9}{config\_L5\_ovrd\_ena}}[]\ =\ \{}
+\DoxyCodeLine{00189\ \ \ \ \ \{\ AP::UBXConfigKey::CFG\_SIGNAL\_L5\_HEALTH\_OVRD,\ 1\ \},}
+\DoxyCodeLine{00190\ \ \ \ \ \{\ AP::UBXConfigKey::CFG\_SIGNAL\_GPS\_L5\_ENA,\ \ \ \ \ 1\ \},}
+\DoxyCodeLine{00191\ \};}
+\DoxyCodeLine{00192\ }
+\DoxyCodeLine{00193\ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ \mbox{\hyperlink{structubx__config__list}{ubx\_config\_list}}\ \mbox{\hyperlink{_a_p___g_p_s___u_b_l_o_x___c_f_g___list_8h_a485533ea0b2b798ab67175bf29783a72}{config\_L5\_ovrd\_dis}}[]\ =\ \{}
+\DoxyCodeLine{00194\ \ \ \ \ \{\ AP::UBXConfigKey::CFG\_SIGNAL\_L5\_HEALTH\_OVRD,\ 0\ \},}
+\DoxyCodeLine{00195\ \};}
+
+\end{DoxyCode}

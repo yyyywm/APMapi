@@ -1,0 +1,75 @@
+# Doxygen configuration for generating XML output (for Sphinx/Breathe)
+
+DOXYFILE_ENCODING      = UTF-8
+PROJECT_NAME           = "ArduPilot API Reference"
+PROJECT_BRIEF          = "ArduPilot Libraries API Documentation"
+OUTPUT_DIRECTORY       = output-xml
+CREATE_SUBDIRS         = NO
+RECURSIVE              = YES
+OUTPUT_LANGUAGE        = English
+BRIEF_MEMBER_DESC      = YES
+REPEAT_BRIEF           = YES
+INLINE_INHERITED_MEMB  = YES
+FULL_PATH_NAMES        = YES
+SHORT_NAMES            = NO
+JAVADOC_AUTOBRIEF      = NO
+MULTILINE_CPP_IS_BRIEF = NO
+INHERIT_DOCS           = YES
+TAB_SIZE               = 4
+OPTIMIZE_OUTPUT_FOR_C  = NO
+
+# Extract all
+EXTRACT_ALL            = YES
+EXTRACT_PRIVATE        = YES
+EXTRACT_PACKAGE        = YES
+EXTRACT_STATIC         = YES
+EXTRACT_LOCAL_CLASSES  = YES
+EXTRACT_LOCAL_METHODS  = YES
+
+# Hide undocumented
+HIDE_UNDOC_MEMBERS     = NO
+HIDE_UNDOC_CLASSES     = NO
+HIDE_FRIEND_COMPOUNDS  = NO
+HIDE_IN_BODY_DOCS      = NO
+INTERNAL_DOCS          = YES
+
+# Sort
+SORT_MEMBER_DOCS       = YES
+SORT_BRIEF_DOCS        = NO
+SORT_MEMBERS_CTORS_1ST = YES
+
+# Files
+SHOW_INCLUDE_FILES     = YES
+SHOW_FILES            = YES
+SHOW_NAMESPACES       = YES
+
+# Generate XML
+GENERATE_XML           = YES
+XML_OUTPUT             = .
+XML_PROGRAMLISTING     = YES
+
+# Input - Core libraries for documentation
+INPUT                  = %INPUT_PATH%/AP_GPS \
+                         %INPUT_PATH%/AP_Baro \
+                         %INPUT_PATH%/AP_Compass \
+                         %INPUT_PATH%/AP_Airspeed \
+                         %INPUT_PATH%/AP_AHRS \
+                         %INPUT_PATH%/AP_InertialNav \
+                         %INPUT_PATH%/AC_PID \
+                         %INPUT_PATH%/AC_AttitudeControl \
+                         %INPUT_PATH%/AC_WPNav \
+                         %INPUT_PATH%/AP_Motors \
+                         %INPUT_PATH%/AP_Mission \
+                         %INPUT_PATH%/AP_Param \
+                         %INPUT_PATH%/AP_Rally \
+                         %INPUT_PATH%/GCS_MAVLink
+
+FILE_PATTERNS          = *.h \
+                         *.cpp
+
+# Disable graphviz (not needed for XML)
+HAVE_DOT               = NO
+CLASS_GRAPH            = NO
+COLLABORATION_GRAPH    = NO
+CALL_GRAPH            = NO
+CALLER_GRAPH          = NO

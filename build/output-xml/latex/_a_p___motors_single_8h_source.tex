@@ -1,0 +1,66 @@
+\doxysection{AP\+\_\+\+Motors\+Single.\+h}
+\hypertarget{_a_p___motors_single_8h_source}{}\label{_a_p___motors_single_8h_source}\index{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Motors/AP\_MotorsSingle.h@{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Motors/AP\_MotorsSingle.h}}
+\mbox{\hyperlink{_a_p___motors_single_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <AP\_Common/AP\_Common.h>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <AP\_Math/AP\_Math.h>}\ \ \ \ \ \ \ \ \textcolor{comment}{//\ ArduPilot\ Mega\ Vector/Matrix\ math\ Library}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_a_p___motors_multicopter_8h}{AP\_MotorsMulticopter.h}}"{}}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{comment}{//\ feedback\ direction}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_SING\_POSITIVE\ \ \ \ \ \ 1}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_SING\_NEGATIVE\ \ \ \ \ -\/1}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#define\ NUM\_ACTUATORS\ 4}}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_SINGLE\_SPEED\_DIGITAL\_SERVOS\ 250\ }\textcolor{comment}{//\ update\ rate\ for\ digital\ servos}}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_SINGLE\_SPEED\_ANALOG\_SERVOS\ 125\ \ }\textcolor{comment}{//\ update\ rate\ for\ analog\ servos}}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_SINGLE\_SERVO\_INPUT\_RANGE\ \ \ \ \ \ 4500\ \ \ \ }\textcolor{comment}{//\ roll\ or\ pitch\ input\ of\ -\/4500\ will\ cause\ servos\ to\ their\ minimum\ (i.e.\ radio\_min),\ +4500\ will\ move\ them\ to\ their\ maximum\ (i.e.\ radio\_max)}}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00021\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_a_p___motors_single_aeb8f0a639913c838462d595aed382573}{AP\_MotorsSingle}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{class_a_p___motors_multicopter_aa4980b027f06fc77d1987a36caad1269}{AP\_MotorsMulticopter}}\ \{}
+\DoxyCodeLine{00022\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00025\ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_single_aeb8f0a639913c838462d595aed382573}{AP\_MotorsSingle}}(uint16\_t\ speed\_hz\ =\ \mbox{\hyperlink{_a_p___motors___class_8h_a519bb8a88917f3d7b8298c223e4509c3}{AP\_MOTORS\_SPEED\_DEFAULT}})\ :}
+\DoxyCodeLine{00026\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_multicopter_aa4980b027f06fc77d1987a36caad1269}{AP\_MotorsMulticopter}}(speed\_hz)}
+\DoxyCodeLine{00027\ \ \ \ \ \{}
+\DoxyCodeLine{00028\ \ \ \ \ \};}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{comment}{//\ init}}
+\DoxyCodeLine{00031\ \ \ \ \ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_single_a3bb4cd64c62c263562b6b6468e8c35d9}{init}}(\mbox{\hyperlink{class_a_p___motors_a67c3d8b0e216ff11e444992571fa10c3}{motor\_frame\_class}}\ frame\_class,\ \mbox{\hyperlink{class_a_p___motors_aafc151f2cc805a1b17e9ec2cbe36037c}{motor\_frame\_type}}\ frame\_type)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{comment}{//\ set\ frame\ class\ (i.e.\ quad,\ hexa,\ heli)\ and\ type\ (i.e.\ x,\ plus)}}
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___motors_single_a25929480417a7f451fa04132fd42992b}{set\_frame\_class\_and\_type}}(\mbox{\hyperlink{class_a_p___motors_a67c3d8b0e216ff11e444992571fa10c3}{motor\_frame\_class}}\ frame\_class,\ \mbox{\hyperlink{class_a_p___motors_aafc151f2cc805a1b17e9ec2cbe36037c}{motor\_frame\_type}}\ frame\_type)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00036\ \ \ \ \ \textcolor{comment}{//\ set\ update\ rate\ to\ motors\ -\/\ a\ value\ in\ hertz}}
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_single_a369660804b9993572860955615b55ea7}{set\_update\_rate}}(\ uint16\_t\ speed\_hz\ )\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00039\ \ \ \ \ \textcolor{comment}{//\ output\_to\_motors\ -\/\ sends\ minimum\ values\ out\ to\ the\ motors}}
+\DoxyCodeLine{00040\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_single_a5c93cf6a62207bdbefc88b59f150d2fb}{output\_to\_motors}}()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{comment}{//\ get\_motor\_mask\ -\/\ returns\ a\ bitmask\ of\ which\ outputs\ are\ being\ used\ for\ motors\ or\ servos\ (1\ means\ being\ used)}}
+\DoxyCodeLine{00043\ \ \ \ \ \textcolor{comment}{//\ \ this\ can\ be\ used\ to\ ensure\ other\ pwm\ outputs\ (i.e.\ for\ servos)\ do\ not\ conflict}}
+\DoxyCodeLine{00044\ \ \ \ \ uint32\_t\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_single_a65ada8433dc371b306c94d619a67040b}{get\_motor\_mask}}()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00046\ \ \ \ \ \textcolor{comment}{//\ Run\ arming\ checks}}
+\DoxyCodeLine{00047\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___motors_single_a10b941c0bac8e5c4def90cc82286b339}{arming\_checks}}(\textcolor{keywordtype}{size\_t}\ buflen,\ \textcolor{keywordtype}{char}\ *buffer)\textcolor{keyword}{\ const\ override\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_p___motors_a6d97fa8cc44d3c460ad4e5d1f065e74a}{AP\_Motors::arming\_checks}}(buflen,\ buffer);\ \}}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00049\ \textcolor{keyword}{protected}:}
+\DoxyCodeLine{00050\ \ \ \ \ \textcolor{comment}{//\ output\ -\/\ sends\ commands\ to\ the\ motors}}
+\DoxyCodeLine{00051\ \ \ \ \ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_single_ae143d0ad4b95db4a228e3767c79224b5}{output\_armed\_stabilizing}}()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00053\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{class_a_p___motors_single_a26b0194458b6d2124dd2990e0e52a2d0}{\_get\_frame\_string}}()\textcolor{keyword}{\ const\ override\ }\{\ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}SINGLE"{}};\ \}}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00055\ \ \ \ \ \textcolor{comment}{//\ output\_test\_seq\ -\/\ spin\ a\ motor\ at\ the\ pwm\ value\ specified}}
+\DoxyCodeLine{00056\ \ \ \ \ \textcolor{comment}{//\ \ motor\_seq\ is\ the\ motor's\ sequence\ number\ from\ 1\ to\ the\ number\ of\ motors\ on\ the\ frame}}
+\DoxyCodeLine{00057\ \ \ \ \ \textcolor{comment}{//\ \ pwm\ value\ is\ an\ actual\ pwm\ value\ that\ will\ be\ output,\ normally\ in\ the\ range\ of\ 1000\ \string~\ 2000}}
+\DoxyCodeLine{00058\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_single_a2b9a3fb7ffd97c3f070123091693de5d}{\_output\_test\_seq}}(uint8\_t\ motor\_seq,\ int16\_t\ pwm)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00059\ }
+\DoxyCodeLine{00060\ \ \ \ \ int16\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_single_aa504ec11a2ae82e4738eed95502d4874}{\_throttle\_radio\_output}};\ \ \ \textcolor{comment}{//\ total\ throttle\ pwm\ value,\ summed\ onto\ throttle\ channel\ minimum,\ typically\ \string~1100-\/1900}}
+\DoxyCodeLine{00061\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_single_a657acde69239f74aa1c88b7484a7bf17}{\_actuator\_out}}[\mbox{\hyperlink{_a_p___motors_single_8h_adddd4526f8c6fc8e60e6e5fd1ac06267}{NUM\_ACTUATORS}}];\ \textcolor{comment}{//\ combined\ roll,\ pitch,\ yaw\ and\ throttle\ outputs\ to\ motors\ in\ 0\string~1\ range}}
+\DoxyCodeLine{00062\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_single_af9097fb99ab894b7e7214e3269112718}{\_thrust\_out}};}
+\DoxyCodeLine{00063\ \};}
+
+\end{DoxyCode}

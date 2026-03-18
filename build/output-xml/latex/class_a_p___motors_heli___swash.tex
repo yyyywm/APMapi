@@ -1,0 +1,342 @@
+\doxysection{AP\+\_\+\+Motors\+Heli\+\_\+\+Swash Class Reference}
+\hypertarget{class_a_p___motors_heli___swash}{}\label{class_a_p___motors_heli___swash}\index{AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}}
+
+
+{\ttfamily \#include $<$AP\+\_\+\+Motors\+Heli\+\_\+\+Swash.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_a_p___motors_heli___swash_a4040810d33d297daa4817d5c79043774}{AP\+\_\+\+Motors\+Heli\+\_\+\+Swash}} (uint8\+\_\+t mot\+\_\+0, uint8\+\_\+t mot\+\_\+1, uint8\+\_\+t mot\+\_\+2, uint8\+\_\+t mot\+\_\+3, uint8\+\_\+t instance)
+\item 
+void \mbox{\hyperlink{class_a_p___motors_heli___swash_a18b0de3c790a8985f7b3fd3b0b636c5c}{configure}} ()
+\item 
+\mbox{\hyperlink{_a_p___motors_heli___swash_8h_af1f531860bcb03e35d747c314affcd80}{Swash\+Plate\+Type}} \mbox{\hyperlink{class_a_p___motors_heli___swash_a33a98d1945d1064960fbe997242c8e08}{get\+\_\+swash\+\_\+type}} () const
+\item 
+void \mbox{\hyperlink{class_a_p___motors_heli___swash_a22b946d1f0acd118c59bd2f0e8f7d824}{calculate}} (float roll, float pitch, float collective)
+\item 
+void \mbox{\hyperlink{class_a_p___motors_heli___swash_a3fe8a3c35a811bcb99609e769c8f7e4f}{output}} ()
+\item 
+int16\+\_\+t \mbox{\hyperlink{class_a_p___motors_heli___swash_af16e678ba5e57798de5de41116d1a3b4}{get\+\_\+phase\+\_\+angle}} () const
+\item 
+uint32\+\_\+t \mbox{\hyperlink{class_a_p___motors_heli___swash_a6f669cda1b14e12302b1b3ebf7cdc5ab}{get\+\_\+output\+\_\+mask}} () const
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+static const struct \mbox{\hyperlink{struct_a_p___param_1_1_group_info}{AP\+\_\+\+Param\+::\+Group\+Info}} \mbox{\hyperlink{class_a_p___motors_heli___swash_a1249c6e29d0e5b3dc7596e22c5be3449}{var\+\_\+info}} \mbox{[}$\,$\mbox{]}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Types}
+\begin{DoxyCompactItemize}
+\item 
+enum \mbox{\hyperlink{class_a_p___motors_heli___swash_ab8e73926f1d93da6ecf07fb14bc393fe}{Collective\+Direction}} \{ \mbox{\hyperlink{class_a_p___motors_heli___swash_ab8e73926f1d93da6ecf07fb14bc393fea3a61f3fcdd1f2e14a94a9198194faff6}{COLLECTIVE\+\_\+\+DIRECTION\+\_\+\+NORMAL}} = 0
+, \mbox{\hyperlink{class_a_p___motors_heli___swash_ab8e73926f1d93da6ecf07fb14bc393fea4f4edf30e68645fb8f5ca0f40200571d}{COLLECTIVE\+\_\+\+DIRECTION\+\_\+\+REVERSED}}
+ \}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+float \mbox{\hyperlink{class_a_p___motors_heli___swash_a66c612fe04a52c08dfd7a85a355d9746}{get\+\_\+linear\+\_\+servo\+\_\+output}} (float input) const
+\item 
+void \mbox{\hyperlink{class_a_p___motors_heli___swash_ae28e8ce2f8e82a8f11c184a7da253f63}{calculate\+\_\+roll\+\_\+pitch\+\_\+collective\+\_\+factors}} ()
+\item 
+void \mbox{\hyperlink{class_a_p___motors_heli___swash_afbebe242d561c9a01dbffedcb9b0de81}{add\+\_\+servo\+\_\+angle}} (uint8\+\_\+t num, float angle, float collective)
+\item 
+void \mbox{\hyperlink{class_a_p___motors_heli___swash_a986445e53680214911ee1fca93b8672b}{add\+\_\+servo\+\_\+raw}} (uint8\+\_\+t num, float roll, float pitch, float collective)
+\item 
+void \mbox{\hyperlink{class_a_p___motors_heli___swash_a709f6167a5ec15bcec02a78f0e308490}{rc\+\_\+write}} (uint8\+\_\+t chan, float swash\+\_\+in)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{_a_p___motors_heli___swash_8h_af1f531860bcb03e35d747c314affcd80}{Swash\+Plate\+Type}} \mbox{\hyperlink{class_a_p___motors_heli___swash_aa24a06c66ab956e6c801fcc3a271c7b4}{\+\_\+swash\+\_\+type}}
+\item 
+\mbox{\hyperlink{class_a_p___motors_heli___swash_ab8e73926f1d93da6ecf07fb14bc393fe}{Collective\+Direction}} \mbox{\hyperlink{class_a_p___motors_heli___swash_a0a82a0748d6a5c30fafbd6256efd0c81}{\+\_\+collective\+\_\+direction}}
+\item 
+bool \mbox{\hyperlink{class_a_p___motors_heli___swash_a07d7b09298205f3f4f77bb2a46733ba4}{\+\_\+make\+\_\+servo\+\_\+linear}}
+\item 
+bool \mbox{\hyperlink{class_a_p___motors_heli___swash_ab47a8d9ea34b695f941e2bc03a74748e}{\+\_\+enabled}} \mbox{[}\mbox{\hyperlink{class_a_p___motors_heli___swash_a9c06e807f6e58ca737000fd984677303}{\+\_\+max\+\_\+num\+\_\+servos}}\mbox{]}
+\item 
+float \mbox{\hyperlink{class_a_p___motors_heli___swash_adc67b84ec707c97ea01110dad7bfedea}{\+\_\+roll\+Factor}} \mbox{[}\mbox{\hyperlink{class_a_p___motors_heli___swash_a9c06e807f6e58ca737000fd984677303}{\+\_\+max\+\_\+num\+\_\+servos}}\mbox{]}
+\item 
+float \mbox{\hyperlink{class_a_p___motors_heli___swash_a7805a7dbc6696462137a4acf17b260fb}{\+\_\+pitch\+Factor}} \mbox{[}\mbox{\hyperlink{class_a_p___motors_heli___swash_a9c06e807f6e58ca737000fd984677303}{\+\_\+max\+\_\+num\+\_\+servos}}\mbox{]}
+\item 
+float \mbox{\hyperlink{class_a_p___motors_heli___swash_a1c5e076703748f068f89ee5e0a6e1cc3}{\+\_\+collective\+Factor}} \mbox{[}\mbox{\hyperlink{class_a_p___motors_heli___swash_a9c06e807f6e58ca737000fd984677303}{\+\_\+max\+\_\+num\+\_\+servos}}\mbox{]}
+\item 
+float \mbox{\hyperlink{class_a_p___motors_heli___swash_a18ba33a130ece3a133be479af94557db}{\+\_\+output}} \mbox{[}\mbox{\hyperlink{class_a_p___motors_heli___swash_a9c06e807f6e58ca737000fd984677303}{\+\_\+max\+\_\+num\+\_\+servos}}\mbox{]}
+\item 
+const uint8\+\_\+t \mbox{\hyperlink{class_a_p___motors_heli___swash_a742090b7f2e38c25eff678851af98d64}{\+\_\+motor\+\_\+num}} \mbox{[}\mbox{\hyperlink{class_a_p___motors_heli___swash_a9c06e807f6e58ca737000fd984677303}{\+\_\+max\+\_\+num\+\_\+servos}}\mbox{]}
+\item 
+const uint8\+\_\+t \mbox{\hyperlink{class_a_p___motors_heli___swash_a1f72d1643dfd5b4d3ba0324e631c0ef9}{\+\_\+instance}}
+\item 
+float \mbox{\hyperlink{class_a_p___motors_heli___swash_a27316f9daaab7741580ffcd95bc8420f}{\+\_\+roll\+\_\+input}}
+\item 
+float \mbox{\hyperlink{class_a_p___motors_heli___swash_ada5434174b111a58af238703b839ce38}{\+\_\+pitch\+\_\+input}}
+\item 
+float \mbox{\hyperlink{class_a_p___motors_heli___swash_a6d2db6c785c5b1c0398aad42fa61eccf}{\+\_\+collective\+\_\+input\+\_\+scaled}}
+\item 
+AP\+\_\+\+Int8 \mbox{\hyperlink{class_a_p___motors_heli___swash_a12265dc3b35bac0a87a472db8fdca9ae}{\+\_\+swashplate\+\_\+type}}
+\item 
+AP\+\_\+\+Int8 \mbox{\hyperlink{class_a_p___motors_heli___swash_aa46fcb7888a97ab9ae11947b3d9f650a}{\+\_\+swash\+\_\+coll\+\_\+dir}}
+\item 
+AP\+\_\+\+Int8 \mbox{\hyperlink{class_a_p___motors_heli___swash_a32d6dbfb5b708938bb8a95fdb3eb51b4}{\+\_\+linear\+\_\+swash\+\_\+servo}}
+\item 
+AP\+\_\+\+Int8 \mbox{\hyperlink{class_a_p___motors_heli___swash_ac443b3e14a734708a4e23a94af314a9e}{enable}}
+\item 
+AP\+\_\+\+Int16 \mbox{\hyperlink{class_a_p___motors_heli___swash_ae5ee57cebb21d031babf027c5b5fea31}{\+\_\+servo1\+\_\+pos}}
+\item 
+AP\+\_\+\+Int16 \mbox{\hyperlink{class_a_p___motors_heli___swash_a9921910341135d47d99f46428506bf80}{\+\_\+servo2\+\_\+pos}}
+\item 
+AP\+\_\+\+Int16 \mbox{\hyperlink{class_a_p___motors_heli___swash_accd61ba44606b065c1dc6f1a70bc0b07}{\+\_\+servo3\+\_\+pos}}
+\item 
+AP\+\_\+\+Int16 \mbox{\hyperlink{class_a_p___motors_heli___swash_a8ab86b79f8d26ec325b026cdfbfad409}{\+\_\+phase\+\_\+angle}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+static const uint8\+\_\+t \mbox{\hyperlink{class_a_p___motors_heli___swash_a9c06e807f6e58ca737000fd984677303}{\+\_\+max\+\_\+num\+\_\+servos}} \{4\}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Member Enumeration Documentation}
+\Hypertarget{class_a_p___motors_heli___swash_ab8e73926f1d93da6ecf07fb14bc393fe}\index{AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}!CollectiveDirection@{CollectiveDirection}}
+\index{CollectiveDirection@{CollectiveDirection}!AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}}
+\doxysubsubsection{\texorpdfstring{CollectiveDirection}{CollectiveDirection}}
+{\footnotesize\ttfamily \label{class_a_p___motors_heli___swash_ab8e73926f1d93da6ecf07fb14bc393fe} 
+enum \mbox{\hyperlink{class_a_p___motors_heli___swash_ab8e73926f1d93da6ecf07fb14bc393fe}{AP\+\_\+\+Motors\+Heli\+\_\+\+Swash\+::\+Collective\+Direction}}\hspace{0.3cm}{\ttfamily [private]}}
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{COLLECTIVE\_DIRECTION\_NORMAL@{COLLECTIVE\_DIRECTION\_NORMAL}!AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}}\index{AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}!COLLECTIVE\_DIRECTION\_NORMAL@{COLLECTIVE\_DIRECTION\_NORMAL}}}\Hypertarget{class_a_p___motors_heli___swash_ab8e73926f1d93da6ecf07fb14bc393fea3a61f3fcdd1f2e14a94a9198194faff6}\label{class_a_p___motors_heli___swash_ab8e73926f1d93da6ecf07fb14bc393fea3a61f3fcdd1f2e14a94a9198194faff6} 
+COLLECTIVE\+\_\+\+DIRECTION\+\_\+\+NORMAL&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{COLLECTIVE\_DIRECTION\_REVERSED@{COLLECTIVE\_DIRECTION\_REVERSED}!AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}}\index{AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}!COLLECTIVE\_DIRECTION\_REVERSED@{COLLECTIVE\_DIRECTION\_REVERSED}}}\Hypertarget{class_a_p___motors_heli___swash_ab8e73926f1d93da6ecf07fb14bc393fea4f4edf30e68645fb8f5ca0f40200571d}\label{class_a_p___motors_heli___swash_ab8e73926f1d93da6ecf07fb14bc393fea4f4edf30e68645fb8f5ca0f40200571d} 
+COLLECTIVE\+\_\+\+DIRECTION\+\_\+\+REVERSED&\\
+\hline
+
+\end{DoxyEnumFields}
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_a_p___motors_heli___swash_a4040810d33d297daa4817d5c79043774}\index{AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}!AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}}
+\index{AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}!AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}}
+\doxysubsubsection{\texorpdfstring{AP\_MotorsHeli\_Swash()}{AP\_MotorsHeli\_Swash()}}
+{\footnotesize\ttfamily \label{class_a_p___motors_heli___swash_a4040810d33d297daa4817d5c79043774} 
+AP\+\_\+\+Motors\+Heli\+\_\+\+Swash\+::\+AP\+\_\+\+Motors\+Heli\+\_\+\+Swash (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{mot\+\_\+0}{, }\item[{uint8\+\_\+t}]{mot\+\_\+1}{, }\item[{uint8\+\_\+t}]{mot\+\_\+2}{, }\item[{uint8\+\_\+t}]{mot\+\_\+3}{, }\item[{uint8\+\_\+t}]{instance}{}\end{DoxyParamCaption})}
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_a_p___motors_heli___swash_afbebe242d561c9a01dbffedcb9b0de81}\index{AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}!add\_servo\_angle@{add\_servo\_angle}}
+\index{add\_servo\_angle@{add\_servo\_angle}!AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}}
+\doxysubsubsection{\texorpdfstring{add\_servo\_angle()}{add\_servo\_angle()}}
+{\footnotesize\ttfamily \label{class_a_p___motors_heli___swash_afbebe242d561c9a01dbffedcb9b0de81} 
+void AP\+\_\+\+Motors\+Heli\+\_\+\+Swash\+::add\+\_\+servo\+\_\+angle (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{num}{, }\item[{float}]{angle}{, }\item[{float}]{collective}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___motors_heli___swash_a986445e53680214911ee1fca93b8672b}\index{AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}!add\_servo\_raw@{add\_servo\_raw}}
+\index{add\_servo\_raw@{add\_servo\_raw}!AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}}
+\doxysubsubsection{\texorpdfstring{add\_servo\_raw()}{add\_servo\_raw()}}
+{\footnotesize\ttfamily \label{class_a_p___motors_heli___swash_a986445e53680214911ee1fca93b8672b} 
+void AP\+\_\+\+Motors\+Heli\+\_\+\+Swash\+::add\+\_\+servo\+\_\+raw (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{num}{, }\item[{float}]{roll}{, }\item[{float}]{pitch}{, }\item[{float}]{collective}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___motors_heli___swash_a22b946d1f0acd118c59bd2f0e8f7d824}\index{AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}!calculate@{calculate}}
+\index{calculate@{calculate}!AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}}
+\doxysubsubsection{\texorpdfstring{calculate()}{calculate()}}
+{\footnotesize\ttfamily \label{class_a_p___motors_heli___swash_a22b946d1f0acd118c59bd2f0e8f7d824} 
+void AP\+\_\+\+Motors\+Heli\+\_\+\+Swash\+::calculate (\begin{DoxyParamCaption}\item[{float}]{roll}{, }\item[{float}]{pitch}{, }\item[{float}]{collective}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_a_p___motors_heli___swash_ae28e8ce2f8e82a8f11c184a7da253f63}\index{AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}!calculate\_roll\_pitch\_collective\_factors@{calculate\_roll\_pitch\_collective\_factors}}
+\index{calculate\_roll\_pitch\_collective\_factors@{calculate\_roll\_pitch\_collective\_factors}!AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}}
+\doxysubsubsection{\texorpdfstring{calculate\_roll\_pitch\_collective\_factors()}{calculate\_roll\_pitch\_collective\_factors()}}
+{\footnotesize\ttfamily \label{class_a_p___motors_heli___swash_ae28e8ce2f8e82a8f11c184a7da253f63} 
+void AP\+\_\+\+Motors\+Heli\+\_\+\+Swash\+::calculate\+\_\+roll\+\_\+pitch\+\_\+collective\+\_\+factors (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___motors_heli___swash_a18b0de3c790a8985f7b3fd3b0b636c5c}\index{AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}!configure@{configure}}
+\index{configure@{configure}!AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}}
+\doxysubsubsection{\texorpdfstring{configure()}{configure()}}
+{\footnotesize\ttfamily \label{class_a_p___motors_heli___swash_a18b0de3c790a8985f7b3fd3b0b636c5c} 
+void AP\+\_\+\+Motors\+Heli\+\_\+\+Swash\+::configure (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_a_p___motors_heli___swash_a66c612fe04a52c08dfd7a85a355d9746}\index{AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}!get\_linear\_servo\_output@{get\_linear\_servo\_output}}
+\index{get\_linear\_servo\_output@{get\_linear\_servo\_output}!AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}}
+\doxysubsubsection{\texorpdfstring{get\_linear\_servo\_output()}{get\_linear\_servo\_output()}}
+{\footnotesize\ttfamily \label{class_a_p___motors_heli___swash_a66c612fe04a52c08dfd7a85a355d9746} 
+float AP\+\_\+\+Motors\+Heli\+\_\+\+Swash\+::get\+\_\+linear\+\_\+servo\+\_\+output (\begin{DoxyParamCaption}\item[{float}]{input}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___motors_heli___swash_a6f669cda1b14e12302b1b3ebf7cdc5ab}\index{AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}!get\_output\_mask@{get\_output\_mask}}
+\index{get\_output\_mask@{get\_output\_mask}!AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}}
+\doxysubsubsection{\texorpdfstring{get\_output\_mask()}{get\_output\_mask()}}
+{\footnotesize\ttfamily \label{class_a_p___motors_heli___swash_a6f669cda1b14e12302b1b3ebf7cdc5ab} 
+uint32\+\_\+t AP\+\_\+\+Motors\+Heli\+\_\+\+Swash\+::get\+\_\+output\+\_\+mask (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{class_a_p___motors_heli___swash_af16e678ba5e57798de5de41116d1a3b4}\index{AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}!get\_phase\_angle@{get\_phase\_angle}}
+\index{get\_phase\_angle@{get\_phase\_angle}!AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}}
+\doxysubsubsection{\texorpdfstring{get\_phase\_angle()}{get\_phase\_angle()}}
+{\footnotesize\ttfamily \label{class_a_p___motors_heli___swash_af16e678ba5e57798de5de41116d1a3b4} 
+int16\+\_\+t AP\+\_\+\+Motors\+Heli\+\_\+\+Swash\+::get\+\_\+phase\+\_\+angle (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_p___motors_heli___swash_a33a98d1945d1064960fbe997242c8e08}\index{AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}!get\_swash\_type@{get\_swash\_type}}
+\index{get\_swash\_type@{get\_swash\_type}!AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}}
+\doxysubsubsection{\texorpdfstring{get\_swash\_type()}{get\_swash\_type()}}
+{\footnotesize\ttfamily \label{class_a_p___motors_heli___swash_a33a98d1945d1064960fbe997242c8e08} 
+\mbox{\hyperlink{_a_p___motors_heli___swash_8h_af1f531860bcb03e35d747c314affcd80}{Swash\+Plate\+Type}} AP\+\_\+\+Motors\+Heli\+\_\+\+Swash\+::get\+\_\+swash\+\_\+type (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_p___motors_heli___swash_a3fe8a3c35a811bcb99609e769c8f7e4f}\index{AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}!output@{output}}
+\index{output@{output}!AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}}
+\doxysubsubsection{\texorpdfstring{output()}{output()}}
+{\footnotesize\ttfamily \label{class_a_p___motors_heli___swash_a3fe8a3c35a811bcb99609e769c8f7e4f} 
+void AP\+\_\+\+Motors\+Heli\+\_\+\+Swash\+::output (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_a_p___motors_heli___swash_a709f6167a5ec15bcec02a78f0e308490}\index{AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}!rc\_write@{rc\_write}}
+\index{rc\_write@{rc\_write}!AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}}
+\doxysubsubsection{\texorpdfstring{rc\_write()}{rc\_write()}}
+{\footnotesize\ttfamily \label{class_a_p___motors_heli___swash_a709f6167a5ec15bcec02a78f0e308490} 
+void AP\+\_\+\+Motors\+Heli\+\_\+\+Swash\+::rc\+\_\+write (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{chan}{, }\item[{float}]{swash\+\_\+in}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{class_a_p___motors_heli___swash_a0a82a0748d6a5c30fafbd6256efd0c81}\index{AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}!\_collective\_direction@{\_collective\_direction}}
+\index{\_collective\_direction@{\_collective\_direction}!AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}}
+\doxysubsubsection{\texorpdfstring{\_collective\_direction}{\_collective\_direction}}
+{\footnotesize\ttfamily \label{class_a_p___motors_heli___swash_a0a82a0748d6a5c30fafbd6256efd0c81} 
+\mbox{\hyperlink{class_a_p___motors_heli___swash_ab8e73926f1d93da6ecf07fb14bc393fe}{Collective\+Direction}} AP\+\_\+\+Motors\+Heli\+\_\+\+Swash\+::\+\_\+collective\+\_\+direction\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___motors_heli___swash_a6d2db6c785c5b1c0398aad42fa61eccf}\index{AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}!\_collective\_input\_scaled@{\_collective\_input\_scaled}}
+\index{\_collective\_input\_scaled@{\_collective\_input\_scaled}!AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}}
+\doxysubsubsection{\texorpdfstring{\_collective\_input\_scaled}{\_collective\_input\_scaled}}
+{\footnotesize\ttfamily \label{class_a_p___motors_heli___swash_a6d2db6c785c5b1c0398aad42fa61eccf} 
+float AP\+\_\+\+Motors\+Heli\+\_\+\+Swash\+::\+\_\+collective\+\_\+input\+\_\+scaled\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___motors_heli___swash_a1c5e076703748f068f89ee5e0a6e1cc3}\index{AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}!\_collectiveFactor@{\_collectiveFactor}}
+\index{\_collectiveFactor@{\_collectiveFactor}!AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}}
+\doxysubsubsection{\texorpdfstring{\_collectiveFactor}{\_collectiveFactor}}
+{\footnotesize\ttfamily \label{class_a_p___motors_heli___swash_a1c5e076703748f068f89ee5e0a6e1cc3} 
+float AP\+\_\+\+Motors\+Heli\+\_\+\+Swash\+::\+\_\+collective\+Factor\mbox{[}\mbox{\hyperlink{class_a_p___motors_heli___swash_a9c06e807f6e58ca737000fd984677303}{\+\_\+max\+\_\+num\+\_\+servos}}\mbox{]}\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___motors_heli___swash_ab47a8d9ea34b695f941e2bc03a74748e}\index{AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}!\_enabled@{\_enabled}}
+\index{\_enabled@{\_enabled}!AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}}
+\doxysubsubsection{\texorpdfstring{\_enabled}{\_enabled}}
+{\footnotesize\ttfamily \label{class_a_p___motors_heli___swash_ab47a8d9ea34b695f941e2bc03a74748e} 
+bool AP\+\_\+\+Motors\+Heli\+\_\+\+Swash\+::\+\_\+enabled\mbox{[}\mbox{\hyperlink{class_a_p___motors_heli___swash_a9c06e807f6e58ca737000fd984677303}{\+\_\+max\+\_\+num\+\_\+servos}}\mbox{]}\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___motors_heli___swash_a1f72d1643dfd5b4d3ba0324e631c0ef9}\index{AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}!\_instance@{\_instance}}
+\index{\_instance@{\_instance}!AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}}
+\doxysubsubsection{\texorpdfstring{\_instance}{\_instance}}
+{\footnotesize\ttfamily \label{class_a_p___motors_heli___swash_a1f72d1643dfd5b4d3ba0324e631c0ef9} 
+const uint8\+\_\+t AP\+\_\+\+Motors\+Heli\+\_\+\+Swash\+::\+\_\+instance\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___motors_heli___swash_a32d6dbfb5b708938bb8a95fdb3eb51b4}\index{AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}!\_linear\_swash\_servo@{\_linear\_swash\_servo}}
+\index{\_linear\_swash\_servo@{\_linear\_swash\_servo}!AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}}
+\doxysubsubsection{\texorpdfstring{\_linear\_swash\_servo}{\_linear\_swash\_servo}}
+{\footnotesize\ttfamily \label{class_a_p___motors_heli___swash_a32d6dbfb5b708938bb8a95fdb3eb51b4} 
+AP\+\_\+\+Int8 AP\+\_\+\+Motors\+Heli\+\_\+\+Swash\+::\+\_\+linear\+\_\+swash\+\_\+servo\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___motors_heli___swash_a07d7b09298205f3f4f77bb2a46733ba4}\index{AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}!\_make\_servo\_linear@{\_make\_servo\_linear}}
+\index{\_make\_servo\_linear@{\_make\_servo\_linear}!AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}}
+\doxysubsubsection{\texorpdfstring{\_make\_servo\_linear}{\_make\_servo\_linear}}
+{\footnotesize\ttfamily \label{class_a_p___motors_heli___swash_a07d7b09298205f3f4f77bb2a46733ba4} 
+bool AP\+\_\+\+Motors\+Heli\+\_\+\+Swash\+::\+\_\+make\+\_\+servo\+\_\+linear\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___motors_heli___swash_a9c06e807f6e58ca737000fd984677303}\index{AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}!\_max\_num\_servos@{\_max\_num\_servos}}
+\index{\_max\_num\_servos@{\_max\_num\_servos}!AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}}
+\doxysubsubsection{\texorpdfstring{\_max\_num\_servos}{\_max\_num\_servos}}
+{\footnotesize\ttfamily \label{class_a_p___motors_heli___swash_a9c06e807f6e58ca737000fd984677303} 
+const uint8\+\_\+t AP\+\_\+\+Motors\+Heli\+\_\+\+Swash\+::\+\_\+max\+\_\+num\+\_\+servos \{4\}\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{class_a_p___motors_heli___swash_a742090b7f2e38c25eff678851af98d64}\index{AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}!\_motor\_num@{\_motor\_num}}
+\index{\_motor\_num@{\_motor\_num}!AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}}
+\doxysubsubsection{\texorpdfstring{\_motor\_num}{\_motor\_num}}
+{\footnotesize\ttfamily \label{class_a_p___motors_heli___swash_a742090b7f2e38c25eff678851af98d64} 
+const uint8\+\_\+t AP\+\_\+\+Motors\+Heli\+\_\+\+Swash\+::\+\_\+motor\+\_\+num\mbox{[}\mbox{\hyperlink{class_a_p___motors_heli___swash_a9c06e807f6e58ca737000fd984677303}{\+\_\+max\+\_\+num\+\_\+servos}}\mbox{]}\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___motors_heli___swash_a18ba33a130ece3a133be479af94557db}\index{AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}!\_output@{\_output}}
+\index{\_output@{\_output}!AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}}
+\doxysubsubsection{\texorpdfstring{\_output}{\_output}}
+{\footnotesize\ttfamily \label{class_a_p___motors_heli___swash_a18ba33a130ece3a133be479af94557db} 
+float AP\+\_\+\+Motors\+Heli\+\_\+\+Swash\+::\+\_\+output\mbox{[}\mbox{\hyperlink{class_a_p___motors_heli___swash_a9c06e807f6e58ca737000fd984677303}{\+\_\+max\+\_\+num\+\_\+servos}}\mbox{]}\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___motors_heli___swash_a8ab86b79f8d26ec325b026cdfbfad409}\index{AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}!\_phase\_angle@{\_phase\_angle}}
+\index{\_phase\_angle@{\_phase\_angle}!AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}}
+\doxysubsubsection{\texorpdfstring{\_phase\_angle}{\_phase\_angle}}
+{\footnotesize\ttfamily \label{class_a_p___motors_heli___swash_a8ab86b79f8d26ec325b026cdfbfad409} 
+AP\+\_\+\+Int16 AP\+\_\+\+Motors\+Heli\+\_\+\+Swash\+::\+\_\+phase\+\_\+angle\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___motors_heli___swash_ada5434174b111a58af238703b839ce38}\index{AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}!\_pitch\_input@{\_pitch\_input}}
+\index{\_pitch\_input@{\_pitch\_input}!AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}}
+\doxysubsubsection{\texorpdfstring{\_pitch\_input}{\_pitch\_input}}
+{\footnotesize\ttfamily \label{class_a_p___motors_heli___swash_ada5434174b111a58af238703b839ce38} 
+float AP\+\_\+\+Motors\+Heli\+\_\+\+Swash\+::\+\_\+pitch\+\_\+input\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___motors_heli___swash_a7805a7dbc6696462137a4acf17b260fb}\index{AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}!\_pitchFactor@{\_pitchFactor}}
+\index{\_pitchFactor@{\_pitchFactor}!AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}}
+\doxysubsubsection{\texorpdfstring{\_pitchFactor}{\_pitchFactor}}
+{\footnotesize\ttfamily \label{class_a_p___motors_heli___swash_a7805a7dbc6696462137a4acf17b260fb} 
+float AP\+\_\+\+Motors\+Heli\+\_\+\+Swash\+::\+\_\+pitch\+Factor\mbox{[}\mbox{\hyperlink{class_a_p___motors_heli___swash_a9c06e807f6e58ca737000fd984677303}{\+\_\+max\+\_\+num\+\_\+servos}}\mbox{]}\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___motors_heli___swash_a27316f9daaab7741580ffcd95bc8420f}\index{AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}!\_roll\_input@{\_roll\_input}}
+\index{\_roll\_input@{\_roll\_input}!AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}}
+\doxysubsubsection{\texorpdfstring{\_roll\_input}{\_roll\_input}}
+{\footnotesize\ttfamily \label{class_a_p___motors_heli___swash_a27316f9daaab7741580ffcd95bc8420f} 
+float AP\+\_\+\+Motors\+Heli\+\_\+\+Swash\+::\+\_\+roll\+\_\+input\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___motors_heli___swash_adc67b84ec707c97ea01110dad7bfedea}\index{AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}!\_rollFactor@{\_rollFactor}}
+\index{\_rollFactor@{\_rollFactor}!AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}}
+\doxysubsubsection{\texorpdfstring{\_rollFactor}{\_rollFactor}}
+{\footnotesize\ttfamily \label{class_a_p___motors_heli___swash_adc67b84ec707c97ea01110dad7bfedea} 
+float AP\+\_\+\+Motors\+Heli\+\_\+\+Swash\+::\+\_\+roll\+Factor\mbox{[}\mbox{\hyperlink{class_a_p___motors_heli___swash_a9c06e807f6e58ca737000fd984677303}{\+\_\+max\+\_\+num\+\_\+servos}}\mbox{]}\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___motors_heli___swash_ae5ee57cebb21d031babf027c5b5fea31}\index{AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}!\_servo1\_pos@{\_servo1\_pos}}
+\index{\_servo1\_pos@{\_servo1\_pos}!AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}}
+\doxysubsubsection{\texorpdfstring{\_servo1\_pos}{\_servo1\_pos}}
+{\footnotesize\ttfamily \label{class_a_p___motors_heli___swash_ae5ee57cebb21d031babf027c5b5fea31} 
+AP\+\_\+\+Int16 AP\+\_\+\+Motors\+Heli\+\_\+\+Swash\+::\+\_\+servo1\+\_\+pos\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___motors_heli___swash_a9921910341135d47d99f46428506bf80}\index{AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}!\_servo2\_pos@{\_servo2\_pos}}
+\index{\_servo2\_pos@{\_servo2\_pos}!AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}}
+\doxysubsubsection{\texorpdfstring{\_servo2\_pos}{\_servo2\_pos}}
+{\footnotesize\ttfamily \label{class_a_p___motors_heli___swash_a9921910341135d47d99f46428506bf80} 
+AP\+\_\+\+Int16 AP\+\_\+\+Motors\+Heli\+\_\+\+Swash\+::\+\_\+servo2\+\_\+pos\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___motors_heli___swash_accd61ba44606b065c1dc6f1a70bc0b07}\index{AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}!\_servo3\_pos@{\_servo3\_pos}}
+\index{\_servo3\_pos@{\_servo3\_pos}!AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}}
+\doxysubsubsection{\texorpdfstring{\_servo3\_pos}{\_servo3\_pos}}
+{\footnotesize\ttfamily \label{class_a_p___motors_heli___swash_accd61ba44606b065c1dc6f1a70bc0b07} 
+AP\+\_\+\+Int16 AP\+\_\+\+Motors\+Heli\+\_\+\+Swash\+::\+\_\+servo3\+\_\+pos\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___motors_heli___swash_aa46fcb7888a97ab9ae11947b3d9f650a}\index{AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}!\_swash\_coll\_dir@{\_swash\_coll\_dir}}
+\index{\_swash\_coll\_dir@{\_swash\_coll\_dir}!AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}}
+\doxysubsubsection{\texorpdfstring{\_swash\_coll\_dir}{\_swash\_coll\_dir}}
+{\footnotesize\ttfamily \label{class_a_p___motors_heli___swash_aa46fcb7888a97ab9ae11947b3d9f650a} 
+AP\+\_\+\+Int8 AP\+\_\+\+Motors\+Heli\+\_\+\+Swash\+::\+\_\+swash\+\_\+coll\+\_\+dir\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___motors_heli___swash_aa24a06c66ab956e6c801fcc3a271c7b4}\index{AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}!\_swash\_type@{\_swash\_type}}
+\index{\_swash\_type@{\_swash\_type}!AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}}
+\doxysubsubsection{\texorpdfstring{\_swash\_type}{\_swash\_type}}
+{\footnotesize\ttfamily \label{class_a_p___motors_heli___swash_aa24a06c66ab956e6c801fcc3a271c7b4} 
+\mbox{\hyperlink{_a_p___motors_heli___swash_8h_af1f531860bcb03e35d747c314affcd80}{Swash\+Plate\+Type}} AP\+\_\+\+Motors\+Heli\+\_\+\+Swash\+::\+\_\+swash\+\_\+type\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___motors_heli___swash_a12265dc3b35bac0a87a472db8fdca9ae}\index{AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}!\_swashplate\_type@{\_swashplate\_type}}
+\index{\_swashplate\_type@{\_swashplate\_type}!AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}}
+\doxysubsubsection{\texorpdfstring{\_swashplate\_type}{\_swashplate\_type}}
+{\footnotesize\ttfamily \label{class_a_p___motors_heli___swash_a12265dc3b35bac0a87a472db8fdca9ae} 
+AP\+\_\+\+Int8 AP\+\_\+\+Motors\+Heli\+\_\+\+Swash\+::\+\_\+swashplate\+\_\+type\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___motors_heli___swash_ac443b3e14a734708a4e23a94af314a9e}\index{AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}!enable@{enable}}
+\index{enable@{enable}!AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}}
+\doxysubsubsection{\texorpdfstring{enable}{enable}}
+{\footnotesize\ttfamily \label{class_a_p___motors_heli___swash_ac443b3e14a734708a4e23a94af314a9e} 
+AP\+\_\+\+Int8 AP\+\_\+\+Motors\+Heli\+\_\+\+Swash\+::enable\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___motors_heli___swash_a1249c6e29d0e5b3dc7596e22c5be3449}\index{AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}!var\_info@{var\_info}}
+\index{var\_info@{var\_info}!AP\_MotorsHeli\_Swash@{AP\_MotorsHeli\_Swash}}
+\doxysubsubsection{\texorpdfstring{var\_info}{var\_info}}
+{\footnotesize\ttfamily \label{class_a_p___motors_heli___swash_a1249c6e29d0e5b3dc7596e22c5be3449} 
+const \mbox{\hyperlink{struct_a_p___param_1_1_group_info}{AP\+\_\+\+Param\+::\+Group\+Info}} AP\+\_\+\+Motors\+Heli\+\_\+\+Swash\+::var\+\_\+info\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+/\+Users/ywm/\+Desktop/\+Flight/ardupilot/libraries/\+AP\+\_\+\+Motors/\mbox{\hyperlink{_a_p___motors_heli___swash_8h}{AP\+\_\+\+Motors\+Heli\+\_\+\+Swash.\+h}}\item 
+/\+Users/ywm/\+Desktop/\+Flight/ardupilot/libraries/\+AP\+\_\+\+Motors/\mbox{\hyperlink{_a_p___motors_heli___swash_8cpp}{AP\+\_\+\+Motors\+Heli\+\_\+\+Swash.\+cpp}}\end{DoxyCompactItemize}

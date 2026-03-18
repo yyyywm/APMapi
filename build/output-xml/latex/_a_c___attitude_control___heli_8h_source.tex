@@ -1,0 +1,200 @@
+\doxysection{AC\+\_\+\+Attitude\+Control\+\_\+\+Heli.\+h}
+\hypertarget{_a_c___attitude_control___heli_8h_source}{}\label{_a_c___attitude_control___heli_8h_source}\index{/Users/ywm/Desktop/Flight/ardupilot/libraries/AC\_AttitudeControl/AC\_AttitudeControl\_Heli.h@{/Users/ywm/Desktop/Flight/ardupilot/libraries/AC\_AttitudeControl/AC\_AttitudeControl\_Heli.h}}
+\mbox{\hyperlink{_a_c___attitude_control___heli_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_a_c___attitude_control_8h}{AC\_AttitudeControl.h}}"{}}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{_a_p___motors_heli_8h}{AP\_Motors/AP\_MotorsHeli.h}}>}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{_a_c___h_e_l_i___p_i_d_8h}{AC\_PID/AC\_HELI\_PID.h}}>}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <Filter/Filter.h>}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{comment}{//\ default\ rate\ controller\ PID\ gains}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#define\ AC\_ATC\_HELI\_RATE\_RP\_P\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0.024f}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#define\ AC\_ATC\_HELI\_RATE\_RP\_I\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0.15f}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#define\ AC\_ATC\_HELI\_RATE\_RP\_D\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0.001f}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#define\ AC\_ATC\_HELI\_RATE\_RP\_IMAX\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0.4f}}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#define\ AC\_ATC\_HELI\_RATE\_RP\_FF\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0.15f}}
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#define\ AC\_ATC\_HELI\_RATE\_RP\_FILT\_HZ\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 20.0f}}
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#define\ AC\_ATC\_HELI\_RATE\_RP\_ILMI\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0.05f\ \ }\textcolor{comment}{//\ Default\ I-\/term\ Leak\ Minimum}}
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#define\ AC\_ATC\_HELI\_RATE\_YAW\_P\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0.18f}}
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#define\ AC\_ATC\_HELI\_RATE\_YAW\_I\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0.12f}}
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#define\ AC\_ATC\_HELI\_RATE\_YAW\_D\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0.003f}}
+\DoxyCodeLine{00022\ \textcolor{preprocessor}{\#define\ AC\_ATC\_HELI\_RATE\_YAW\_IMAX\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0.4f}}
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#define\ AC\_ATC\_HELI\_RATE\_YAW\_FF\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0.024f}}
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#define\ AC\_ATC\_HELI\_RATE\_YAW\_FILT\_HZ\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 20.0f}}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ \textcolor{preprocessor}{\#define\ AC\_ATTITUDE\_HELI\_ANGLE\_LIMIT\_THROTTLE\_MAX\ \ \ 0.95f\ \ \ \ }\textcolor{comment}{//\ Heli's\ use\ 95\%\ of\ max\ collective\ before\ limiting\ frame\ angle}}
+\DoxyCodeLine{00027\ \textcolor{preprocessor}{\#define\ AC\_ATTITUDE\_HELI\_RATE\_INTEGRATOR\_LEAK\_RATE\ \ 0.02f}}
+\DoxyCodeLine{00028\ \textcolor{preprocessor}{\#define\ AC\_ATTITUDE\_HELI\_RATE\_RP\_FF\_FILTER\ \ \ \ \ \ \ \ \ \ 20.0f}}
+\DoxyCodeLine{00029\ \textcolor{preprocessor}{\#define\ AC\_ATTITUDE\_HELI\_RATE\_Y\_FF\_FILTER\ \ \ \ \ \ \ \ \ \ 20.0f}}
+\DoxyCodeLine{00030\ \textcolor{preprocessor}{\#define\ AC\_ATTITUDE\_HELI\_HOVER\_ROLL\_TRIM\_DEFAULT\ \ \ \ 300}}
+\DoxyCodeLine{00031\ \textcolor{preprocessor}{\#define\ AC\_ATTITUDE\_HELI\_ACRO\_OVERSHOOT\_ANGLE\_RAD\ \ \ radians(30.0f)}}
+\DoxyCodeLine{00032\ \textcolor{preprocessor}{\#define\ AC\_ATTITUDE\_HELI\_INVERTED\_TRANSITION\_TIME\ \ \ \ 3.0f}}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00034\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_a_c___attitude_control___heli_af25e5a5b282b2ffd7776e476a68bcad0}{AC\_AttitudeControl\_Heli}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{class_a_c___attitude_control_ad3aaa73282ac0e8da902fa5e8380b310}{AC\_AttitudeControl}}\ \{}
+\DoxyCodeLine{00035\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00036\ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control___heli_af25e5a5b282b2ffd7776e476a68bcad0}{AC\_AttitudeControl\_Heli}}(\ \mbox{\hyperlink{class_a_p___a_h_r_s___view}{AP\_AHRS\_View}}\ \&\mbox{\hyperlink{_b_a_r_o__generic_8cpp_a82e1ddfe4434568cad8c0e1902b52737}{ahrs}},}
+\DoxyCodeLine{00037\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_heli}{AP\_MotorsHeli}}\&\ \mbox{\hyperlink{_a_p___motors__test_8cpp_ae9423e0933058bde714e7a4c915a7df9}{motors}});}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00039\ \ \ \ \ \textcolor{comment}{//\ pid\ accessors}}
+\DoxyCodeLine{00040\ \ \ \ \ \mbox{\hyperlink{class_a_c___p_i_d}{AC\_PID}}\&\ \mbox{\hyperlink{class_a_c___attitude_control___heli_add52e3c7ba929db984693f98e4ff4cba}{get\_rate\_roll\_pid}}()\textcolor{keyword}{\ override\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___attitude_control___heli_a56dc8a99cbe953a07bcbc0c4dbadbf48}{\_pid\_rate\_roll}};\ \}}
+\DoxyCodeLine{00041\ \ \ \ \ \mbox{\hyperlink{class_a_c___p_i_d}{AC\_PID}}\&\ \mbox{\hyperlink{class_a_c___attitude_control___heli_a0ed8a903f0e2e1c90450ce95c4ef32e3}{get\_rate\_pitch\_pid}}()\textcolor{keyword}{\ override\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___attitude_control___heli_a786887d4c8a3eb2bca91b7609e5bc71d}{\_pid\_rate\_pitch}};\ \}}
+\DoxyCodeLine{00042\ \ \ \ \ \mbox{\hyperlink{class_a_c___p_i_d}{AC\_PID}}\&\ \mbox{\hyperlink{class_a_c___attitude_control___heli_a5ec76a21bcd6da93e4638ba7be355def}{get\_rate\_yaw\_pid}}()\textcolor{keyword}{\ override\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___attitude_control___heli_a50d169abd34aa3e778a3ab59508a98d5}{\_pid\_rate\_yaw}};\ \}}
+\DoxyCodeLine{00043\ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{class_a_c___p_i_d}{AC\_PID}}\&\ \mbox{\hyperlink{class_a_c___attitude_control___heli_a14d5531eb94bb674fb75e7bf1598c126}{get\_rate\_roll\_pid}}()\textcolor{keyword}{\ const\ override\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___attitude_control___heli_a56dc8a99cbe953a07bcbc0c4dbadbf48}{\_pid\_rate\_roll}};\ \}}
+\DoxyCodeLine{00044\ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{class_a_c___p_i_d}{AC\_PID}}\&\ \mbox{\hyperlink{class_a_c___attitude_control___heli_a7316fabd98c5c6d157352561b7826266}{get\_rate\_pitch\_pid}}()\textcolor{keyword}{\ const\ override\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___attitude_control___heli_a786887d4c8a3eb2bca91b7609e5bc71d}{\_pid\_rate\_pitch}};\ \}}
+\DoxyCodeLine{00045\ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{class_a_c___p_i_d}{AC\_PID}}\&\ \mbox{\hyperlink{class_a_c___attitude_control___heli_adfd01f8328ab719541967e35d5ea0c52}{get\_rate\_yaw\_pid}}()\textcolor{keyword}{\ const\ override\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___attitude_control___heli_a50d169abd34aa3e778a3ab59508a98d5}{\_pid\_rate\_yaw}};\ \}}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00047\ \ \ \ \ \textcolor{comment}{//\ passthrough\_bf\_roll\_pitch\_rate\_yaw\_norm\ -\/\ roll\ and\ pitch\ are\ passed\ through\ directly,\ body-\/frame\ rate\ target\ for\ yaw}}
+\DoxyCodeLine{00048\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control___heli_a85a99c32c770214a77799503009bc5b0}{passthrough\_bf\_roll\_pitch\_rate\_yaw\_norm}}(\textcolor{keywordtype}{float}\ roll\_passthrough\_norm,\ \textcolor{keywordtype}{float}\ pitch\_passthrough\_norm,\ \textcolor{keywordtype}{float}\ yaw\_passthrough\_norm)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00050\ \ \ \ \ \textcolor{comment}{//\ subclass\ non-\/passthrough\ too,\ for\ external\ gyro,\ no\ flybar}}
+\DoxyCodeLine{00051\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control___heli_a6083d43b60b4baf68fa227cbe50526fd}{input\_rate\_bf\_roll\_pitch\_yaw\_rads}}(\textcolor{keywordtype}{float}\ roll\_rate\_bf\_rads,\ \textcolor{keywordtype}{float}\ pitch\_rate\_bf\_rads,\ \textcolor{keywordtype}{float}\ yaw\_rate\_bf\_rads)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00053\ \ \ \ \ \textcolor{comment}{//\ rate\_controller\_run\ -\/\ run\ lowest\ level\ body-\/frame\ rate\ controller\ and\ send\ outputs\ to\ the\ motors}}
+\DoxyCodeLine{00054\ \ \ \ \ \textcolor{comment}{//\ should\ be\ called\ at\ 100hz\ or\ more}}
+\DoxyCodeLine{00055\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control___heli_a5f1a3e763623f247c1cb72d8fb35645d}{rate\_controller\_run}}()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00057\ \ \ \ \ \textcolor{comment}{//\ Update\ Alt\_Hold\ angle\ maximum}}
+\DoxyCodeLine{00058\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control___heli_a02619535f555b87daa6adee00cf6c3da}{update\_althold\_lean\_angle\_max}}(\textcolor{keywordtype}{float}\ throttle\_in)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00059\ }
+\DoxyCodeLine{00060\ \ \ \ \ \textcolor{comment}{//\ use\_leaky\_i\ -\/\ controls\ whether\ we\ use\ leaky\ i\ term\ for\ body-\/frame\ to\ motor\ output\ stage}}
+\DoxyCodeLine{00061\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control___heli_a88baf015a634d7e726e4ede1b0e4e36e}{use\_leaky\_i}}(\textcolor{keywordtype}{bool}\ leaky\_i)\textcolor{keyword}{\ override\ }\{\ \ \mbox{\hyperlink{class_a_c___attitude_control___heli_a151e91781cb7ba120a7c3519c238a897}{\_flags\_heli}}.leaky\_i\ =\ leaky\_i;\ \}}
+\DoxyCodeLine{00062\ \ \ \ \ }
+\DoxyCodeLine{00063\ \ \ \ \ \textcolor{comment}{//\ use\_flybar\_passthrough\ -\/\ controls\ whether\ we\ pass-\/through}}
+\DoxyCodeLine{00064\ \ \ \ \ \textcolor{comment}{//\ control\ inputs\ to\ swash-\/plate\ and\ tail}}
+\DoxyCodeLine{00065\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control___heli_a53ce1dc7bc8337bf88510d787a251310}{use\_flybar\_passthrough}}(\textcolor{keywordtype}{bool}\ passthrough,\ \textcolor{keywordtype}{bool}\ tail\_passthrough)\textcolor{keyword}{\ override\ }\{\ \ }
+\DoxyCodeLine{00066\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control___heli_a151e91781cb7ba120a7c3519c238a897}{\_flags\_heli}}.flybar\_passthrough\ =\ passthrough;\ }
+\DoxyCodeLine{00067\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control___heli_a151e91781cb7ba120a7c3519c238a897}{\_flags\_heli}}.tail\_passthrough\ =\ tail\_passthrough;\ }
+\DoxyCodeLine{00068\ \ \ \ \ \}}
+\DoxyCodeLine{00069\ }
+\DoxyCodeLine{00070\ \ \ \ \ \textcolor{comment}{//\ set\_hover\_roll\_scalar\ -\/\ scales\ Hover\ Roll\ Trim\ parameter.\ To\ be\ used\ by\ vehicle\ code\ according\ to\ vehicle\ condition.}}
+\DoxyCodeLine{00071\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control___heli_a5374f1980c33be886994a615797af75d}{set\_hover\_roll\_trim\_scalar}}(\textcolor{keywordtype}{float}\ scalar)\textcolor{keyword}{\ override\ }\{\mbox{\hyperlink{class_a_c___attitude_control___heli_a76f7c7b073892616e564ba81df22107f}{\_hover\_roll\_trim\_scalar}}\ =\ constrain\_float(scalar,\ 0.0f,\ 1.0f);\}}
+\DoxyCodeLine{00072\ }
+\DoxyCodeLine{00073\ \ \ \ \ \textcolor{comment}{//\ get\_roll\_trim\ -\/\ angle\ in\ centi-\/degrees\ to\ be\ added\ to\ roll\ angle\ for\ learn\ hover\ collective.\ Used\ by\ helicopter\ to\ counter\ tail\ rotor\ thrust\ in\ hover}}
+\DoxyCodeLine{00074\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___attitude_control___heli_a5bd9e63541a0ca701183f9c57c5a6c80}{get\_roll\_trim\_cd}}()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00075\ }
+\DoxyCodeLine{00076\ \ \ \ \ \textcolor{comment}{//\ Set\ output\ throttle}}
+\DoxyCodeLine{00077\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control___heli_af86df98fd0b8a7cc1a58bdcbf44bb480}{set\_throttle\_out}}(\textcolor{keywordtype}{float}\ throttle\_in,\ \textcolor{keywordtype}{bool}\ apply\_angle\_boost,\ \textcolor{keywordtype}{float}\ filt\_cutoff)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00078\ }
+\DoxyCodeLine{00079\ \ \ \ \ \textcolor{comment}{//\ calculate\ total\ body\ frame\ throttle\ required\ to\ produce\ the\ given\ earth\ frame\ throttle}}
+\DoxyCodeLine{00080\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___attitude_control___heli_af6e202dc9e3a5e495cba94e83b41c871}{get\_throttle\_boosted}}(\textcolor{keywordtype}{float}\ throttle\_in);}
+\DoxyCodeLine{00081\ }
+\DoxyCodeLine{00082\ \ \ \ \ \textcolor{comment}{//\ Sets\ desired\ roll\ and\ pitch\ angles\ (in\ radians)\ and\ yaw\ rate\ (in\ radians/s).}}
+\DoxyCodeLine{00083\ \ \ \ \ \textcolor{comment}{//\ Used\ when\ roll/pitch\ stabilization\ is\ needed\ with\ manual\ or\ autonomous\ yaw\ rate\ control.}}
+\DoxyCodeLine{00084\ \ \ \ \ \textcolor{comment}{//\ Applies\ acceleration-\/limited\ input\ shaping\ for\ smooth\ transitions\ and\ computes\ body-\/frame\ angular\ velocity\ targets.}}
+\DoxyCodeLine{00085\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control___heli_a47f06db7d70c70a7bc12b6ebed4daa1e}{input\_euler\_angle\_roll\_pitch\_euler\_rate\_yaw\_rad}}(\textcolor{keywordtype}{float}\ euler\_roll\_angle\_rad,\ \textcolor{keywordtype}{float}\ euler\_pitch\_angle\_rad,\ \textcolor{keywordtype}{float}\ euler\_yaw\_rate\_rads)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00086\ }
+\DoxyCodeLine{00087\ \ \ \ \ \textcolor{comment}{//\ Sets\ desired\ roll,\ pitch,\ and\ yaw\ angles\ (in\ radians).}}
+\DoxyCodeLine{00088\ \ \ \ \ \textcolor{comment}{//\ Used\ to\ follow\ an\ absolute\ attitude\ setpoint.\ Input\ shaping\ and\ yaw\ slew\ limits\ are\ applied.}}
+\DoxyCodeLine{00089\ \ \ \ \ \textcolor{comment}{//\ Outputs\ are\ passed\ to\ the\ rate\ controller\ via\ shaped\ angular\ velocity\ targets.}}
+\DoxyCodeLine{00090\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control___heli_ac5ef69dc3b34680d184b5cc3d72744de}{input\_euler\_angle\_roll\_pitch\_yaw\_rad}}(\textcolor{keywordtype}{float}\ euler\_roll\_angle\_rad,\ \textcolor{keywordtype}{float}\ euler\_pitch\_angle\_rad,\ \textcolor{keywordtype}{float}\ euler\_yaw\_angle\_rad,\ \textcolor{keywordtype}{bool}\ slew\_yaw)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00091\ \ \ \ \ }
+\DoxyCodeLine{00092\ \ \ \ \ \textcolor{comment}{//\ Sets\ desired\ thrust\ vector\ and\ heading\ rate\ (in\ radians/s).}}
+\DoxyCodeLine{00093\ \ \ \ \ \textcolor{comment}{//\ Used\ for\ tilt-\/based\ navigation\ with\ independent\ yaw\ control.}}
+\DoxyCodeLine{00094\ \ \ \ \ \textcolor{comment}{//\ The\ thrust\ vector\ defines\ the\ desired\ orientation\ (e.g.,\ pointing\ direction\ for\ vertical\ thrust),}}
+\DoxyCodeLine{00095\ \ \ \ \ \textcolor{comment}{//\ while\ the\ heading\ rate\ adjusts\ yaw.\ The\ input\ is\ shaped\ by\ acceleration\ and\ slew\ limits.}}
+\DoxyCodeLine{00096\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control___heli_ab87788f4ad385e956ec5aa0cceb44e8a}{input\_thrust\_vector\_rate\_heading\_rads}}(\textcolor{keyword}{const}\ Vector3f\&\ thrust\_vector,\ \textcolor{keywordtype}{float}\ heading\_rate\_rads,\ \textcolor{keywordtype}{bool}\ slew\_yaw\ =\ \textcolor{keyword}{true})\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00097\ \ \ \ \ }
+\DoxyCodeLine{00098\ \ \ \ \ \textcolor{comment}{//\ Sets\ desired\ thrust\ vector\ and\ heading\ (in\ radians)\ with\ heading\ rate\ (in\ radians/s).}}
+\DoxyCodeLine{00099\ \ \ \ \ \textcolor{comment}{//\ Used\ for\ advanced\ attitude\ control\ where\ thrust\ direction\ is\ separated\ from\ yaw\ orientation.}}
+\DoxyCodeLine{00100\ \ \ \ \ \textcolor{comment}{//\ Heading\ slew\ is\ constrained\ based\ on\ configured\ limits.}}
+\DoxyCodeLine{00101\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control___heli_a1c2a679cfd7ee3b0688cd378be2d9496}{input\_thrust\_vector\_heading\_rad}}(\textcolor{keyword}{const}\ Vector3f\&\ thrust\_vector,\ \textcolor{keywordtype}{float}\ heading\_angle\_rad,\ \textcolor{keywordtype}{float}\ heading\_rate\_rads)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00102\ }
+\DoxyCodeLine{00103\ \ \ \ \ \textcolor{comment}{//\ enable/disable\ inverted\ flight}}
+\DoxyCodeLine{00104\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control___heli_a851f1089e8eba0cec9ec587b2ab4395e}{set\_inverted\_flight}}(\textcolor{keywordtype}{bool}\ inverted)\textcolor{keyword}{\ override\ }\{\ \mbox{\hyperlink{class_a_c___attitude_control___heli_a375a69a3d2e801930aa422c6a219e7b8}{\_inverted\_flight}}\ =\ inverted;\ \}}
+\DoxyCodeLine{00105\ }
+\DoxyCodeLine{00106\ \ \ \ \ \textcolor{comment}{//\ accessor\ for\ inverted\ flight\ flag}}
+\DoxyCodeLine{00107\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_c___attitude_control___heli_a01b1b3aacf175252e80dae0cbca18815}{get\_inverted\_flight}}()\textcolor{keyword}{\ override\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___attitude_control___heli_a375a69a3d2e801930aa422c6a219e7b8}{\_inverted\_flight}};\ \}}
+\DoxyCodeLine{00108\ }
+\DoxyCodeLine{00109\ \ \ \ \ \textcolor{comment}{//\ set\ the\ PID\ notch\ sample\ rates}}
+\DoxyCodeLine{00110\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control___heli_a36277341c84100b5ba199af032323244}{set\_notch\_sample\_rate}}(\textcolor{keywordtype}{float}\ sample\_rate)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00111\ }
+\DoxyCodeLine{00112\ \ \ \ \ \textcolor{comment}{//\ user\ settable\ parameters}}
+\DoxyCodeLine{00113\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_a_p___param_1_1_group_info}{AP\_Param::GroupInfo}}\ \mbox{\hyperlink{class_a_c___attitude_control___heli_a56723de422cbc5063a76da24730c432c}{var\_info}}[];}
+\DoxyCodeLine{00114\ }
+\DoxyCodeLine{00115\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00116\ }
+\DoxyCodeLine{00117\ \ \ \ \ \textcolor{comment}{//\ To-\/Do:\ move\ these\ limits\ flags\ into\ the\ heli\ motors\ class}}
+\DoxyCodeLine{00118\ \ \ \ \ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_a_c___attitude_control___heli_1_1_att_control_heli_flags}{AttControlHeliFlags}}\ \{}
+\DoxyCodeLine{00119\ \ \ \ \ \ \ \ \ uint8\_t\ \mbox{\hyperlink{struct_a_c___attitude_control___heli_1_1_att_control_heli_flags_ab98e2f6c31cb0e4fa81f3e911d31c69c}{leaky\_i}}\ \ \ \ \ \ \ \ \ \ \ \ \ :\ \ \ 1;\ \ \textcolor{comment}{//\ 1\ if\ we\ should\ use\ leaky\ i\ term\ for\ body-\/frame\ rate\ to\ motor\ stage}}
+\DoxyCodeLine{00120\ \ \ \ \ \ \ \ \ uint8\_t\ \mbox{\hyperlink{struct_a_c___attitude_control___heli_1_1_att_control_heli_flags_ad423343f4e6b1bff3420735ea0ed2932}{flybar\_passthrough}}\ \ :\ \ \ 1;\ \ \textcolor{comment}{//\ 1\ if\ we\ should\ pass\ through\ pilots\ roll\ \&\ pitch\ input\ directly\ to\ swash-\/plate}}
+\DoxyCodeLine{00121\ \ \ \ \ \ \ \ \ uint8\_t\ \mbox{\hyperlink{struct_a_c___attitude_control___heli_1_1_att_control_heli_flags_a072cfd52fae35c4da95e2bf7b6c32cf4}{tail\_passthrough}}\ \ \ \ :\ \ \ 1;\ \ \textcolor{comment}{//\ 1\ if\ we\ should\ pass\ through\ pilots\ yaw\ input\ to\ tail}}
+\DoxyCodeLine{00122\ \ \ \ \ \}\ \mbox{\hyperlink{class_a_c___attitude_control___heli_a151e91781cb7ba120a7c3519c238a897}{\_flags\_heli}};}
+\DoxyCodeLine{00123\ }
+\DoxyCodeLine{00124\ \ \ \ \ \textcolor{comment}{//\ true\ in\ inverted\ flight\ mode}}
+\DoxyCodeLine{00125\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_c___attitude_control___heli_a375a69a3d2e801930aa422c6a219e7b8}{\_inverted\_flight}};}
+\DoxyCodeLine{00126\ }
+\DoxyCodeLine{00127\ \ \ \ \ \textcolor{comment}{//\ Integrate\ vehicle\ rate\ into\ \_att\_error\_rot\_vec\_rad}}
+\DoxyCodeLine{00128\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control___heli_a3265956995cc26998ae6e816e37d974f}{integrate\_bf\_rate\_error\_to\_angle\_errors}}();}
+\DoxyCodeLine{00129\ }
+\DoxyCodeLine{00130\ \ \ \ \ \textcolor{comment}{//}}
+\DoxyCodeLine{00131\ \ \ \ \ \textcolor{comment}{//\ body-\/frame\ rate\ controller}}
+\DoxyCodeLine{00132\ \ \ \ \ \textcolor{comment}{//}}
+\DoxyCodeLine{00133\ \ \ \ \ \textcolor{comment}{//\ rate\_bf\_to\_motor\_roll\_pitch\ -\/\ ask\ the\ rate\ controller\ to\ calculate\ the\ motor\ outputs\ to\ achieve\ the\ target\ body-\/frame\ rate\ (in\ radians/sec)\ for\ roll,\ pitch\ and\ yaw}}
+\DoxyCodeLine{00134\ \ \ \ \ \textcolor{comment}{//\ outputs\ are\ sent\ directly\ to\ motor\ class}}
+\DoxyCodeLine{00135\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control___heli_ae1e17847d017cc4f71e36397df689ddb}{rate\_bf\_to\_motor\_roll\_pitch}}(\textcolor{keyword}{const}\ Vector3f\ \&rate\_rads,\ \textcolor{keywordtype}{float}\ rate\_roll\_target\_rads,\ \textcolor{keywordtype}{float}\ rate\_pitch\_target\_rads);}
+\DoxyCodeLine{00136\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___attitude_control___heli_ad772b3beb606fa650e751a8acd687e2e}{rate\_target\_to\_motor\_yaw}}(\textcolor{keywordtype}{float}\ rate\_yaw\_actual\_rads,\ \textcolor{keywordtype}{float}\ rate\_yaw\_rads);}
+\DoxyCodeLine{00137\ }
+\DoxyCodeLine{00138\ \ \ \ \ \textcolor{comment}{//}}
+\DoxyCodeLine{00139\ \ \ \ \ \textcolor{comment}{//\ throttle\ methods}}
+\DoxyCodeLine{00140\ \ \ \ \ \textcolor{comment}{//}}
+\DoxyCodeLine{00141\ \ \ \ \ }
+\DoxyCodeLine{00142\ \ \ \ \ \textcolor{comment}{//\ pass\ through\ for\ roll\ and\ pitch}}
+\DoxyCodeLine{00143\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___attitude_control___heli_a30aec0a53df6285407fe5d56b06bd843}{\_passthrough\_roll\_norm}};}
+\DoxyCodeLine{00144\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___attitude_control___heli_a5e3f069dc939a4abd503b68117411d46}{\_passthrough\_pitch\_norm}};}
+\DoxyCodeLine{00145\ }
+\DoxyCodeLine{00146\ \ \ \ \ \textcolor{comment}{//\ pass\ through\ for\ yaw\ if\ tail\_passthrough\ is\ set}}
+\DoxyCodeLine{00147\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___attitude_control___heli_a184f6591f22a54d748b558cb3be74a62}{\_passthrough\_yaw\_norm}};}
+\DoxyCodeLine{00148\ }
+\DoxyCodeLine{00149\ \ \ \ \ \textcolor{comment}{//\ internal\ variables}}
+\DoxyCodeLine{00150\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___attitude_control___heli_a76f7c7b073892616e564ba81df22107f}{\_hover\_roll\_trim\_scalar}}\ =\ 0;\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ scalar\ used\ to\ suppress\ Hover\ Roll\ Trim}}
+\DoxyCodeLine{00151\ }
+\DoxyCodeLine{00152\ }
+\DoxyCodeLine{00153\ \ \ \ \ \textcolor{comment}{//\ This\ represents\ an\ euler\ axis-\/angle\ rotation\ vector\ from\ the\ vehicles}}
+\DoxyCodeLine{00154\ \ \ \ \ \textcolor{comment}{//\ estimated\ attitude\ to\ the\ reference\ (setpoint)\ attitude\ used\ in\ the\ attitude}}
+\DoxyCodeLine{00155\ \ \ \ \ \textcolor{comment}{//\ controller,\ in\ radians\ in\ the\ vehicle\ body\ frame\ of\ reference.}}
+\DoxyCodeLine{00156\ \ \ \ \ Vector3f\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control___heli_a9aa75c459df729a01a2bccace6db7c63}{\_att\_error\_rot\_vec\_rad}};}
+\DoxyCodeLine{00157\ }
+\DoxyCodeLine{00158\ \ \ \ \ \textcolor{comment}{//\ parameters}}
+\DoxyCodeLine{00159\ \ \ \ \ AP\_Int8\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control___heli_a042deceed16baebc0cad3f70cbd4f086}{\_piro\_comp\_enabled}};\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Flybar\ present\ or\ not.\ \ Affects\ attitude\ controller\ used\ during\ ACRO\ flight\ mode}}
+\DoxyCodeLine{00160\ \ \ \ \ AP\_Int16\ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control___heli_a5380052778e038ae6fcd46f5246a0275}{\_hover\_roll\_trim\_cd}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Angle\ in\ centi-\/degrees\ used\ to\ counter\ tail\ rotor\ thrust\ in\ hover}}
+\DoxyCodeLine{00161\ }
+\DoxyCodeLine{00162\ \ \ \ \ \textcolor{comment}{//\ Roll\ and\ Pitch\ rate\ PIDs\ share\ the\ same\ defaults:}}
+\DoxyCodeLine{00163\ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{struct_a_c___p_i_d_1_1_defaults}{AC\_PID::Defaults}}\ \mbox{\hyperlink{class_a_c___attitude_control___heli_a95a15a527ca690312785d4f6c8754590}{rp\_defaults}}\ \{}
+\DoxyCodeLine{00164\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_a_c___p_i_d_1_1_defaults}{AC\_PID::Defaults}}\{}
+\DoxyCodeLine{00165\ \ \ \ \ \ \ \ \ \ \ \ \ .p\ \ \ \ \ \ \ \ \ =\ \mbox{\hyperlink{_a_c___attitude_control___heli_8h_ae4b9537629b3635f856400405af9541d}{AC\_ATC\_HELI\_RATE\_RP\_P}},}
+\DoxyCodeLine{00166\ \ \ \ \ \ \ \ \ \ \ \ \ .i\ \ \ \ \ \ \ \ \ =\ \mbox{\hyperlink{_a_c___attitude_control___heli_8h_a44c6976b4f0cb2e0b7665631ed134455}{AC\_ATC\_HELI\_RATE\_RP\_I}},}
+\DoxyCodeLine{00167\ \ \ \ \ \ \ \ \ \ \ \ \ .d\ \ \ \ \ \ \ \ \ =\ \mbox{\hyperlink{_a_c___attitude_control___heli_8h_a76dec3b172f2e55b7d886367657b217e}{AC\_ATC\_HELI\_RATE\_RP\_D}},}
+\DoxyCodeLine{00168\ \ \ \ \ \ \ \ \ \ \ \ \ .ff\ \ \ \ \ \ \ \ =\ \mbox{\hyperlink{_a_c___attitude_control___heli_8h_a336fe97bbf7e49cd334467b9c2d03df5}{AC\_ATC\_HELI\_RATE\_RP\_FF}},}
+\DoxyCodeLine{00169\ \ \ \ \ \ \ \ \ \ \ \ \ .imax\ \ \ \ \ \ =\ \mbox{\hyperlink{_a_c___attitude_control___heli_8h_a10aa9173dda18831d42f257918665d2d}{AC\_ATC\_HELI\_RATE\_RP\_IMAX}},}
+\DoxyCodeLine{00170\ \ \ \ \ \ \ \ \ \ \ \ \ .filt\_T\_hz\ =\ \mbox{\hyperlink{_a_c___attitude_control___heli_8h_a51ff36ea41f9e7285ee94092c30cda1b}{AC\_ATTITUDE\_HELI\_RATE\_RP\_FF\_FILTER}},}
+\DoxyCodeLine{00171\ \ \ \ \ \ \ \ \ \ \ \ \ .filt\_E\_hz\ =\ \mbox{\hyperlink{_a_c___attitude_control___heli_8h_a5c95537852d75d1002816e417db1cde6}{AC\_ATC\_HELI\_RATE\_RP\_FILT\_HZ}},}
+\DoxyCodeLine{00172\ \ \ \ \ \ \ \ \ \ \ \ \ .filt\_D\_hz\ =\ 0.0,}
+\DoxyCodeLine{00173\ \ \ \ \ \ \ \ \ \ \ \ \ .srmax\ \ \ \ \ =\ 0,}
+\DoxyCodeLine{00174\ \ \ \ \ \ \ \ \ \ \ \ \ .srtau\ \ \ \ \ =\ 1.0}
+\DoxyCodeLine{00175\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00176\ \ \ \ \ \};}
+\DoxyCodeLine{00177\ \ \ \ \ \mbox{\hyperlink{class_a_c___h_e_l_i___p_i_d}{AC\_HELI\_PID}}\ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control___heli_a56dc8a99cbe953a07bcbc0c4dbadbf48}{\_pid\_rate\_roll}}\ \{\ \mbox{\hyperlink{class_a_c___attitude_control___heli_a95a15a527ca690312785d4f6c8754590}{rp\_defaults}},\ \mbox{\hyperlink{_a_c___attitude_control___heli_8h_a5892ea6356a8a8f1d7b831210f2e03f8}{AC\_ATC\_HELI\_RATE\_RP\_ILMI}}\ \};}
+\DoxyCodeLine{00178\ \ \ \ \ \mbox{\hyperlink{class_a_c___h_e_l_i___p_i_d}{AC\_HELI\_PID}}\ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control___heli_a786887d4c8a3eb2bca91b7609e5bc71d}{\_pid\_rate\_pitch}}\ \{\ \mbox{\hyperlink{class_a_c___attitude_control___heli_a95a15a527ca690312785d4f6c8754590}{rp\_defaults}},\ \mbox{\hyperlink{_a_c___attitude_control___heli_8h_a5892ea6356a8a8f1d7b831210f2e03f8}{AC\_ATC\_HELI\_RATE\_RP\_ILMI}}\ \};}
+\DoxyCodeLine{00179\ }
+\DoxyCodeLine{00180\ \ \ \ \ \mbox{\hyperlink{class_a_c___h_e_l_i___p_i_d}{AC\_HELI\_PID}}\ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control___heli_a50d169abd34aa3e778a3ab59508a98d5}{\_pid\_rate\_yaw}}\ \{}
+\DoxyCodeLine{00181\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{struct_a_c___p_i_d_1_1_defaults}{AC\_PID::Defaults}}\{}
+\DoxyCodeLine{00182\ \ \ \ \ \ \ \ \ \ \ \ \ .p\ \ \ \ \ \ \ \ \ =\ \mbox{\hyperlink{_a_c___attitude_control___heli_8h_a95f869a7885b1c7f71d427b840059a93}{AC\_ATC\_HELI\_RATE\_YAW\_P}},}
+\DoxyCodeLine{00183\ \ \ \ \ \ \ \ \ \ \ \ \ .i\ \ \ \ \ \ \ \ \ =\ \mbox{\hyperlink{_a_c___attitude_control___heli_8h_a9dbe714fea6fe4f276f95583b925f851}{AC\_ATC\_HELI\_RATE\_YAW\_I}},}
+\DoxyCodeLine{00184\ \ \ \ \ \ \ \ \ \ \ \ \ .d\ \ \ \ \ \ \ \ \ =\ \mbox{\hyperlink{_a_c___attitude_control___heli_8h_a9d1eba36c203ff2e23711f9ec54a797c}{AC\_ATC\_HELI\_RATE\_YAW\_D}},}
+\DoxyCodeLine{00185\ \ \ \ \ \ \ \ \ \ \ \ \ .ff\ \ \ \ \ \ \ \ =\ \mbox{\hyperlink{_a_c___attitude_control___heli_8h_af35ebe1f8dabd928fba6a253da3d7efb}{AC\_ATC\_HELI\_RATE\_YAW\_FF}},}
+\DoxyCodeLine{00186\ \ \ \ \ \ \ \ \ \ \ \ \ .imax\ \ \ \ \ \ =\ \mbox{\hyperlink{_a_c___attitude_control___heli_8h_a3ec9f4e31e4a5f3eb41323a6c6f0b180}{AC\_ATC\_HELI\_RATE\_YAW\_IMAX}},}
+\DoxyCodeLine{00187\ \ \ \ \ \ \ \ \ \ \ \ \ .filt\_T\_hz\ =\ \mbox{\hyperlink{_a_c___attitude_control___heli_8h_ae34bd3c7aec4f18254d57e020908ab24}{AC\_ATTITUDE\_HELI\_RATE\_Y\_FF\_FILTER}},}
+\DoxyCodeLine{00188\ \ \ \ \ \ \ \ \ \ \ \ \ .filt\_E\_hz\ =\ \mbox{\hyperlink{_a_c___attitude_control___heli_8h_a899f6b8467278e35622e0f338796b71b}{AC\_ATC\_HELI\_RATE\_YAW\_FILT\_HZ}},}
+\DoxyCodeLine{00189\ \ \ \ \ \ \ \ \ \ \ \ \ .filt\_D\_hz\ =\ 0.0,}
+\DoxyCodeLine{00190\ \ \ \ \ \ \ \ \ \ \ \ \ .srmax\ \ \ \ \ =\ 0,}
+\DoxyCodeLine{00191\ \ \ \ \ \ \ \ \ \ \ \ \ .srtau\ \ \ \ \ =\ 1.0}
+\DoxyCodeLine{00192\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00193\ \ \ \ \ \ \ \ \ ,\ 0.0f\ \ \textcolor{comment}{//\ default\_ilmi}}
+\DoxyCodeLine{00194\ \ \ \ \ \};}
+\DoxyCodeLine{00195\ \ \ \ \ }
+\DoxyCodeLine{00196\ \};}
+
+\end{DoxyCode}

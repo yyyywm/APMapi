@@ -1,0 +1,731 @@
+\doxysection{AC\+\_\+\+Attitude\+Control.\+h}
+\hypertarget{_a_c___attitude_control_8h_source}{}\label{_a_c___attitude_control_8h_source}\index{/Users/ywm/Desktop/Flight/ardupilot/libraries/AC\_AttitudeControl/AC\_AttitudeControl.h@{/Users/ywm/Desktop/Flight/ardupilot/libraries/AC\_AttitudeControl/AC\_AttitudeControl.h}}
+\mbox{\hyperlink{_a_c___attitude_control_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <AP\_Common/AP\_Common.h>}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{_a_p___param_8h}{AP\_Param/AP\_Param.h}}>}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <AP\_Math/AP\_Math.h>}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{_a_p___a_h_r_s___view_8h}{AP\_AHRS/AP\_AHRS\_View.h}}>}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{_a_p___motors_8h}{AP\_Motors/AP\_Motors.h}}>}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{_a_c___p_i_d_8h}{AC\_PID/AC\_PID.h}}>}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{_a_c___p_8h}{AC\_PID/AC\_P.h}}>}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ <AP\_BoardConfig/AP\_BoardConfig.h>}}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#define\ AC\_ATTITUDE\_CONTROL\_ANGLE\_P\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 4.5f\ \ \ \ \ \ \ \ \ \ \ \ \ }\textcolor{comment}{//\ default\ angle\ P\ gain\ for\ roll,\ pitch\ and\ yaw}}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#define\ AC\_ATTITUDE\_ACCEL\_RP\_CONTROLLER\_MIN\_RADSS\ \ \ \ \ \ \ radians(40.0f)\ \ \ }\textcolor{comment}{//\ minimum\ body-\/frame\ acceleration\ limit\ for\ the\ stability\ controller\ (for\ roll\ and\ pitch\ axis)}}
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#define\ AC\_ATTITUDE\_ACCEL\_RP\_CONTROLLER\_MAX\_RADSS\ \ \ \ \ \ \ radians(720.0f)\ \ }\textcolor{comment}{//\ maximum\ body-\/frame\ acceleration\ limit\ for\ the\ stability\ controller\ (for\ roll\ and\ pitch\ axis)}}
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#define\ AC\_ATTITUDE\_ACCEL\_Y\_CONTROLLER\_MIN\_RADSS\ \ \ \ \ \ \ \ radians(10.0f)\ \ \ }\textcolor{comment}{//\ minimum\ body-\/frame\ acceleration\ limit\ for\ the\ stability\ controller\ (for\ yaw\ axis)}}
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#define\ AC\_ATTITUDE\_ACCEL\_Y\_CONTROLLER\_MAX\_RADSS\ \ \ \ \ \ \ \ radians(120.0f)\ \ }\textcolor{comment}{//\ maximum\ body-\/frame\ acceleration\ limit\ for\ the\ stability\ controller\ (for\ yaw\ axis)}}
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#define\ AC\_ATTITUDE\_CONTROL\_RATE\_WPY\_MAX\_DEFAULT\ \ \ \ \ \ \ \ 60.0f\ \ \ \ \ }\textcolor{comment}{//\ default\ yaw\ slew\ rate\ in\ deg/s}}
+\DoxyCodeLine{00022\ \textcolor{preprocessor}{\#define\ AC\_ATTITUDE\_CONTROL\_ACCEL\_RP\_MAX\_DEFAULT\_DEGSS\ \ 1100.0f\ \ \ }\textcolor{comment}{//\ default\ maximum\ acceleration\ for\ roll/pitch\ axis\ in\ deg/s/s}}
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#define\ AC\_ATTITUDE\_CONTROL\_ACCEL\_Y\_MAX\_DEFAULT\_DEGSS\ \ \ 270.0f\ \ \ \ }\textcolor{comment}{//\ default\ maximum\ acceleration\ for\ yaw\ axis\ in\ deg/s/s}}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ \textcolor{preprocessor}{\#define\ AC\_ATTITUDE\_RATE\_RP\_CONTROLLER\_OUT\_MAX\ \ \ \ \ \ \ \ \ \ 1.0f\ \ \ \ }\textcolor{comment}{//\ body-\/frame\ rate\ controller\ maximum\ output\ (for\ roll-\/pitch\ axis)}}
+\DoxyCodeLine{00026\ \textcolor{preprocessor}{\#define\ AC\_ATTITUDE\_RATE\_YAW\_CONTROLLER\_OUT\_MAX\ \ \ \ \ \ \ \ \ 1.0f\ \ \ \ }\textcolor{comment}{//\ body-\/frame\ rate\ controller\ maximum\ output\ (for\ yaw\ axis)}}
+\DoxyCodeLine{00027\ \textcolor{preprocessor}{\#define\ AC\_ATTITUDE\_RATE\_RELAX\_TC\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0.16f\ \ \ }\textcolor{comment}{//\ This\ is\ used\ to\ decay\ the\ rate\ I\ term\ to\ 5\%\ in\ half\ a\ second.}}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00029\ \textcolor{preprocessor}{\#define\ AC\_ATTITUDE\_THRUST\_ERROR\_ANGLE\_RAD\ \ \ \ \ \ \ \ \ \ \ \ \ \ radians(30.0f)\ }\textcolor{comment}{//\ Thrust\ angle\ error\ above\ which\ yaw\ corrections\ are\ limited}}
+\DoxyCodeLine{00030\ \textcolor{preprocessor}{\#define\ AC\_ATTITUDE\_YAW\_MAX\_ERROR\_ANGLE\_RAD\ \ \ \ \ \ \ \ \ \ \ \ \ radians(45.0f)\ }\textcolor{comment}{//\ Thrust\ angle\ error\ above\ which\ yaw\ corrections\ are\ limited}}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ \textcolor{preprocessor}{\#define\ AC\_ATTITUDE\_CONTROL\_RATE\_BF\_FF\_DEFAULT\ \ \ \ \ \ \ \ \ \ 1\ \ \ \ \ \ \ }\textcolor{comment}{//\ body-\/frame\ rate\ feedforward\ enabled\ by\ default}}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00034\ \textcolor{preprocessor}{\#define\ AC\_ATTITUDE\_CONTROL\_ANGLE\_LIMIT\_TC\_DEFAULT\ \ \ \ \ \ 1.0f\ \ \ \ }\textcolor{comment}{//\ Time\ constant\ used\ to\ limit\ lean\ angle\ so\ that\ vehicle\ does\ not\ lose\ altitude}}
+\DoxyCodeLine{00035\ \textcolor{preprocessor}{\#define\ AC\_ATTITUDE\_CONTROL\_ANGLE\_LIMIT\_THROTTLE\_MAX\ \ \ \ 0.8f\ \ \ \ }\textcolor{comment}{//\ Max\ throttle\ used\ to\ limit\ lean\ angle\ so\ that\ vehicle\ does\ not\ lose\ altitude}}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \textcolor{preprocessor}{\#define\ AC\_ATTITUDE\_CONTROL\_MIN\_DEFAULT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0.1f\ \ \ \ }\textcolor{comment}{//\ minimum\ throttle\ mix\ default}}
+\DoxyCodeLine{00038\ \textcolor{preprocessor}{\#define\ AC\_ATTITUDE\_CONTROL\_MAN\_DEFAULT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0.1f\ \ \ \ }\textcolor{comment}{//\ manual\ throttle\ mix\ default}}
+\DoxyCodeLine{00039\ \textcolor{preprocessor}{\#define\ AC\_ATTITUDE\_CONTROL\_MAX\_DEFAULT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0.5f\ \ \ \ }\textcolor{comment}{//\ maximum\ throttle\ mix\ default}}
+\DoxyCodeLine{00040\ \textcolor{preprocessor}{\#define\ AC\_ATTITUDE\_CONTROL\_MIN\_LIMIT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0.5f\ \ \ \ }\textcolor{comment}{//\ min\ throttle\ mix\ upper\ limit}}
+\DoxyCodeLine{00041\ \textcolor{preprocessor}{\#define\ AC\_ATTITUDE\_CONTROL\_MAN\_LIMIT\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 4.0f\ \ \ \ }\textcolor{comment}{//\ man\ throttle\ mix\ upper\ limit}}
+\DoxyCodeLine{00042\ \textcolor{preprocessor}{\#define\ AC\_ATTITUDE\_CONTROL\_MAX\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 5.0f\ \ \ \ }\textcolor{comment}{//\ maximum\ throttle\ mix\ default}}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00044\ \textcolor{preprocessor}{\#define\ AC\_ATTITUDE\_CONTROL\_THR\_MIX\_DEFAULT\ \ \ \ \ \ \ \ \ \ \ \ \ 0.5f\ \ }\textcolor{comment}{//\ ratio\ controlling\ the\ max\ throttle\ output\ during\ competing\ requests\ of\ low\ throttle\ from\ the\ pilot\ (or\ autopilot)\ and\ higher\ throttle\ for\ attitude\ control.\ \ Higher\ favours\ Attitude\ over\ pilot\ input}}
+\DoxyCodeLine{00045\ \textcolor{preprocessor}{\#define\ AC\_ATTITUDE\_CONTROL\_THR\_G\_BOOST\_THRESH\ \ \ \ \ \ \ \ \ \ 1.0f\ \ }\textcolor{comment}{//\ default\ angle-\/p/pd\ throttle\ boost\ threshold}}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00047\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_a_c___attitude_control_ad3aaa73282ac0e8da902fa5e8380b310}{AC\_AttitudeControl}}\ \{}
+\DoxyCodeLine{00048\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00049\ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control_ad3aaa73282ac0e8da902fa5e8380b310}{AC\_AttitudeControl}}(\mbox{\hyperlink{class_a_p___a_h_r_s___view}{AP\_AHRS\_View}}\ \&\mbox{\hyperlink{_b_a_r_o__generic_8cpp_a82e1ddfe4434568cad8c0e1902b52737}{ahrs}},}
+\DoxyCodeLine{00050\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors}{AP\_Motors}}\&\ \mbox{\hyperlink{_a_p___motors__test_8cpp_ae9423e0933058bde714e7a4c915a7df9}{motors}})\ :}
+\DoxyCodeLine{00051\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control_a88a445875fb59854cb9d74fc4bda9f76}{\_p\_angle\_roll}}(\mbox{\hyperlink{_a_c___attitude_control_8h_a31d946c85a03725a8c51c3d8f797c732}{AC\_ATTITUDE\_CONTROL\_ANGLE\_P}}),}
+\DoxyCodeLine{00052\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control_a14b0482d479702ffe4c654e4341cc132}{\_p\_angle\_pitch}}(\mbox{\hyperlink{_a_c___attitude_control_8h_a31d946c85a03725a8c51c3d8f797c732}{AC\_ATTITUDE\_CONTROL\_ANGLE\_P}}),}
+\DoxyCodeLine{00053\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control_ac3b643ff33741d616b84c9d440cbd3ac}{\_p\_angle\_yaw}}(\mbox{\hyperlink{_a_c___attitude_control_8h_a31d946c85a03725a8c51c3d8f797c732}{AC\_ATTITUDE\_CONTROL\_ANGLE\_P}}),}
+\DoxyCodeLine{00054\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control_a8a3bbbcb4b6a89e4c7e10875baaee466}{\_angle\_boost}}(0),}
+\DoxyCodeLine{00055\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control_afc96dca80a54bc872d36461a9793a458}{\_use\_sqrt\_controller}}(true),}
+\DoxyCodeLine{00056\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control_a2bb569cd49c85aba8c1ede15ce831d38}{\_throttle\_rpy\_mix\_desired}}(\mbox{\hyperlink{_a_c___attitude_control_8h_af8c860033f56e395f84c474775829d26}{AC\_ATTITUDE\_CONTROL\_THR\_MIX\_DEFAULT}}),}
+\DoxyCodeLine{00057\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control_a84e555b08f4200920bb983c551b57cce}{\_throttle\_rpy\_mix}}(\mbox{\hyperlink{_a_c___attitude_control_8h_af8c860033f56e395f84c474775829d26}{AC\_ATTITUDE\_CONTROL\_THR\_MIX\_DEFAULT}}),}
+\DoxyCodeLine{00058\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control_ac2103403600b54e8430aa9379dbe6a6a}{\_ahrs}}(\mbox{\hyperlink{_b_a_r_o__generic_8cpp_a82e1ddfe4434568cad8c0e1902b52737}{ahrs}}),}
+\DoxyCodeLine{00059\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control_a00bf6c6881bb98149ef36f14533f95cd}{\_motors}}(\mbox{\hyperlink{_a_p___motors__test_8cpp_ae9423e0933058bde714e7a4c915a7df9}{motors}})}
+\DoxyCodeLine{00060\ \ \ \ \ \ \ \ \ \{}
+\DoxyCodeLine{00061\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control_a669bdea0fc215ee3920ef0da4abc907d}{\_singleton}}\ =\ \textcolor{keyword}{this};}
+\DoxyCodeLine{00062\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___param_a5f6dcfce1c0a79cf5bd81283e22f3201}{AP\_Param::setup\_object\_defaults}}(\textcolor{keyword}{this},\ \mbox{\hyperlink{class_a_c___attitude_control_aea278512f8734b6e222a165b924f45f1}{var\_info}});}
+\DoxyCodeLine{00063\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00065\ \ \ \ \ \textcolor{keyword}{static}\ \mbox{\hyperlink{class_a_c___attitude_control_ad3aaa73282ac0e8da902fa5e8380b310}{AC\_AttitudeControl}}\ *\mbox{\hyperlink{class_a_c___attitude_control_a04673eb883171894684399ee27e7bb9b}{get\_singleton}}(\textcolor{keywordtype}{void})\ \{}
+\DoxyCodeLine{00066\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___attitude_control_a669bdea0fc215ee3920ef0da4abc907d}{\_singleton}};}
+\DoxyCodeLine{00067\ \ \ \ \ \}}
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00069\ \ \ \ \ \textcolor{comment}{//\ Empty\ destructor\ to\ suppress\ compiler\ warning}}
+\DoxyCodeLine{00070\ \ \ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{class_a_c___attitude_control_a5e0cdc82762a4eafecb0984a670d66af}{\string~AC\_AttitudeControl}}()\ \{\}}
+\DoxyCodeLine{00071\ }
+\DoxyCodeLine{00072\ \ \ \ \ \textcolor{comment}{//\ Sets\ the\ internal\ controller\ timestep\ (in\ seconds).}}
+\DoxyCodeLine{00073\ \ \ \ \ \textcolor{comment}{//\ This\ is\ the\ elapsed\ time\ since\ the\ last\ controller\ update\ and\ is\ used\ in\ rate\ and\ smoothing\ calculations.}}
+\DoxyCodeLine{00074\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_ad2419cba4709b4dafee598b4742c06e6}{set\_dt\_s}}(\textcolor{keywordtype}{float}\ dt\_s)\ \{\ \mbox{\hyperlink{class_a_c___attitude_control_aeedcd3a22c25af367042b4f4491375d0}{\_dt\_s}}\ =\ dt\_s;\ \}}
+\DoxyCodeLine{00075\ }
+\DoxyCodeLine{00076\ \ \ \ \ \textcolor{comment}{//\ Returns\ the\ internal\ controller\ timestep\ (in\ seconds).}}
+\DoxyCodeLine{00077\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___attitude_control_a7e26a8cac852513e9796fdfe3d5a0c62}{get\_dt\_s}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___attitude_control_aeedcd3a22c25af367042b4f4491375d0}{\_dt\_s}};\ \}}
+\DoxyCodeLine{00078\ }
+\DoxyCodeLine{00079\ \ \ \ \ \textcolor{comment}{//\ pid\ accessors}}
+\DoxyCodeLine{00080\ \ \ \ \ \mbox{\hyperlink{class_a_c___p}{AC\_P}}\&\ \mbox{\hyperlink{class_a_c___attitude_control_adef3aadae796b01e71e77139426fcce9}{get\_angle\_roll\_p}}()\ \{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___attitude_control_a88a445875fb59854cb9d74fc4bda9f76}{\_p\_angle\_roll}};\ \}}
+\DoxyCodeLine{00081\ \ \ \ \ \mbox{\hyperlink{class_a_c___p}{AC\_P}}\&\ \mbox{\hyperlink{class_a_c___attitude_control_a7e72972f6ade41178a7bf8591d4423ed}{get\_angle\_pitch\_p}}()\ \{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___attitude_control_a14b0482d479702ffe4c654e4341cc132}{\_p\_angle\_pitch}};\ \}}
+\DoxyCodeLine{00082\ \ \ \ \ \mbox{\hyperlink{class_a_c___p}{AC\_P}}\&\ \mbox{\hyperlink{class_a_c___attitude_control_ae6c2a863159c129651c40640fa46edfe}{get\_angle\_yaw\_p}}()\ \{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___attitude_control_ac3b643ff33741d616b84c9d440cbd3ac}{\_p\_angle\_yaw}};\ \}}
+\DoxyCodeLine{00083\ \ \ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{class_a_c___p_i_d}{AC\_PID}}\&\ \mbox{\hyperlink{class_a_c___attitude_control_a054a91d8ef862a20a9c1fced2def685b}{get\_rate\_roll\_pid}}()\ =\ 0;}
+\DoxyCodeLine{00084\ \ \ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{class_a_c___p_i_d}{AC\_PID}}\&\ \mbox{\hyperlink{class_a_c___attitude_control_aecb340d46636b76dff086c5ae7af113c}{get\_rate\_pitch\_pid}}()\ =\ 0;}
+\DoxyCodeLine{00085\ \ \ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{class_a_c___p_i_d}{AC\_PID}}\&\ \mbox{\hyperlink{class_a_c___attitude_control_afca955109401c92d59b067062cb4430b}{get\_rate\_yaw\_pid}}()\ =\ 0;}
+\DoxyCodeLine{00086\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keyword}{const}\ \mbox{\hyperlink{class_a_c___p_i_d}{AC\_PID}}\&\ \mbox{\hyperlink{class_a_c___attitude_control_ae15aa55a9cab5021dcb05f60cc4af213}{get\_rate\_roll\_pid}}()\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00087\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keyword}{const}\ \mbox{\hyperlink{class_a_c___p_i_d}{AC\_PID}}\&\ \mbox{\hyperlink{class_a_c___attitude_control_a2dea6aadf8d26ffdb8fa3b62d1c0aff9}{get\_rate\_pitch\_pid}}()\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00088\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keyword}{const}\ \mbox{\hyperlink{class_a_c___p_i_d}{AC\_PID}}\&\ \mbox{\hyperlink{class_a_c___attitude_control_a1f6564d66ac39d81fe72b7963fc102d9}{get\_rate\_yaw\_pid}}()\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00089\ }
+\DoxyCodeLine{00090\ \ \ \ \ \textcolor{comment}{//\ get\ the\ roll\ acceleration\ limit\ in\ radians/s/s}}
+\DoxyCodeLine{00091\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___attitude_control_a00b14ba946b04b07f575a4187fc14952}{get\_accel\_roll\_max\_radss}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ radians(\mbox{\hyperlink{class_a_c___attitude_control_abdcfccde3b7f6242cf9479c9149b47f2}{\_accel\_roll\_max\_degss}});\ \}}
+\DoxyCodeLine{00092\ }
+\DoxyCodeLine{00093\ \ \ \ \ \textcolor{comment}{//\ Sets\ the\ roll\ acceleration\ limit\ in\ radians/s/s}}
+\DoxyCodeLine{00094\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_a9cf4594ca44a8a4ee89721190e6e620d}{set\_accel\_roll\_max\_radss}}(\textcolor{keywordtype}{float}\ accel\_roll\_max\_radss)\ \{\ \mbox{\hyperlink{class_a_c___attitude_control_abdcfccde3b7f6242cf9479c9149b47f2}{\_accel\_roll\_max\_degss}}.set(degrees(accel\_roll\_max\_radss));\ \}}
+\DoxyCodeLine{00095\ }
+\DoxyCodeLine{00096\ \ \ \ \ \textcolor{comment}{//\ Sets\ and\ saves\ the\ roll\ acceleration\ limit\ in\ radians/s/s}}
+\DoxyCodeLine{00097\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_a1b0e09abde0e94089d50b28f577e2fe9}{save\_accel\_roll\_max\_radss}}(\textcolor{keywordtype}{float}\ accel\_roll\_max\_radss)\ \{\ \mbox{\hyperlink{class_a_c___attitude_control_abdcfccde3b7f6242cf9479c9149b47f2}{\_accel\_roll\_max\_degss}}.set\_and\_save(degrees(accel\_roll\_max\_radss));\ \}}
+\DoxyCodeLine{00098\ }
+\DoxyCodeLine{00099\ \ \ \ \ \textcolor{comment}{//\ get\ the\ pitch\ acceleration\ limit\ in\ radians/s/s}}
+\DoxyCodeLine{00100\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___attitude_control_aaccb45f2c96bdb5028af3d09b452794d}{get\_accel\_pitch\_max\_radss}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ radians(\mbox{\hyperlink{class_a_c___attitude_control_a2827745525e5066fb57ae7ccf74d7faa}{\_accel\_pitch\_max\_degss}});\ \}}
+\DoxyCodeLine{00101\ }
+\DoxyCodeLine{00102\ \ \ \ \ \textcolor{comment}{//\ Sets\ the\ pitch\ acceleration\ limit\ in\ radians/s/s}}
+\DoxyCodeLine{00103\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_a2b014cff38bab55040f5aaa1afb0e23e}{set\_accel\_pitch\_max\_radss}}(\textcolor{keywordtype}{float}\ accel\_pitch\_max\_radss)\ \{\ \mbox{\hyperlink{class_a_c___attitude_control_a2827745525e5066fb57ae7ccf74d7faa}{\_accel\_pitch\_max\_degss}}.set(degrees(accel\_pitch\_max\_radss));\ \}}
+\DoxyCodeLine{00104\ }
+\DoxyCodeLine{00105\ \ \ \ \ \textcolor{comment}{//\ Sets\ and\ saves\ the\ pitch\ acceleration\ limit\ in\ radians/s/s}}
+\DoxyCodeLine{00106\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_a1060e2838b9700b821706e60fab85240}{save\_accel\_pitch\_max\_radss}}(\textcolor{keywordtype}{float}\ accel\_pitch\_max\_radss)\ \{\ \mbox{\hyperlink{class_a_c___attitude_control_a2827745525e5066fb57ae7ccf74d7faa}{\_accel\_pitch\_max\_degss}}.set\_and\_save(degrees(accel\_pitch\_max\_radss));\ \}}
+\DoxyCodeLine{00107\ }
+\DoxyCodeLine{00108\ \ \ \ \ \textcolor{comment}{//\ get\ the\ yaw\ acceleration\ limit\ in\ radians/s/s}}
+\DoxyCodeLine{00109\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___attitude_control_ae3090fd9957d4f79a6ba74b6c096b893}{get\_accel\_yaw\_max\_radss}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ radians(\mbox{\hyperlink{class_a_c___attitude_control_af168ada6bb792f8afce8977123e886f9}{\_accel\_yaw\_max\_degss}});\ \}}
+\DoxyCodeLine{00110\ }
+\DoxyCodeLine{00111\ \ \ \ \ \textcolor{comment}{//\ Sets\ the\ yaw\ acceleration\ limit\ in\ radians/s/s}}
+\DoxyCodeLine{00112\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_a0527f1d7707ec2481766b35a5ceedc8b}{set\_accel\_yaw\_max\_radss}}(\textcolor{keywordtype}{float}\ accel\_yaw\_max\_radss)\ \{\ \mbox{\hyperlink{class_a_c___attitude_control_af168ada6bb792f8afce8977123e886f9}{\_accel\_yaw\_max\_degss}}.set(degrees(accel\_yaw\_max\_radss));\ \}}
+\DoxyCodeLine{00113\ }
+\DoxyCodeLine{00114\ \ \ \ \ \textcolor{comment}{//\ Sets\ and\ saves\ the\ yaw\ acceleration\ limit\ in\ radians/s/s}}
+\DoxyCodeLine{00115\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_a515937162fb9a5cb918fd58952b1e932}{save\_accel\_yaw\_max\_radss}}(\textcolor{keywordtype}{float}\ accel\_yaw\_max\_radss)\ \{\ \mbox{\hyperlink{class_a_c___attitude_control_af168ada6bb792f8afce8977123e886f9}{\_accel\_yaw\_max\_degss}}.set\_and\_save(degrees(accel\_yaw\_max\_radss));\ \}}
+\DoxyCodeLine{00116\ }
+\DoxyCodeLine{00117\ \ \ \ \ \textcolor{comment}{//\ get\ the\ roll\ angular\ velocity\ limit\ in\ radians/s}}
+\DoxyCodeLine{00118\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___attitude_control_ac6f20a2c2d46f0f82c755adc22762841}{get\_ang\_vel\_roll\_max\_rads}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ radians(\mbox{\hyperlink{class_a_c___attitude_control_ae9b3e02636fb3c835f509c5effcb46c3}{\_ang\_vel\_roll\_max\_degs}});\ \}}
+\DoxyCodeLine{00119\ }
+\DoxyCodeLine{00120\ \ \ \ \ \textcolor{comment}{//\ set\ the\ roll\ angular\ velocity\ limit\ in\ radians/s}}
+\DoxyCodeLine{00121\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_a830f0009b7022ef2c9d436b9aeb36643}{set\_ang\_vel\_roll\_max\_rads}}(\textcolor{keywordtype}{float}\ vel\_roll\_max\_rads)\ \{\ \mbox{\hyperlink{class_a_c___attitude_control_ae9b3e02636fb3c835f509c5effcb46c3}{\_ang\_vel\_roll\_max\_degs}}.set(degrees(vel\_roll\_max\_rads));\ \}}
+\DoxyCodeLine{00122\ }
+\DoxyCodeLine{00123\ \ \ \ \ \textcolor{comment}{//\ get\ the\ pitch\ angular\ velocity\ limit\ in\ radians/s}}
+\DoxyCodeLine{00124\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___attitude_control_af87478ddb59ed9578d8ed644c04420ab}{get\_ang\_vel\_pitch\_max\_rads}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ radians(\mbox{\hyperlink{class_a_c___attitude_control_a1662235ad435a3ada98f6bb7ab714daf}{\_ang\_vel\_pitch\_max\_degs}});\ \}}
+\DoxyCodeLine{00125\ }
+\DoxyCodeLine{00126\ \ \ \ \ \textcolor{comment}{//\ set\ the\ pitch\ angular\ velocity\ limit\ in\ radians/s}}
+\DoxyCodeLine{00127\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_a5b89e5b22c3e12deed0f97d26893bd25}{set\_ang\_vel\_pitch\_max\_rads}}(\textcolor{keywordtype}{float}\ vel\_pitch\_max\_rads)\ \{\ \mbox{\hyperlink{class_a_c___attitude_control_a1662235ad435a3ada98f6bb7ab714daf}{\_ang\_vel\_pitch\_max\_degs}}.set(degrees(vel\_pitch\_max\_rads));\ \}}
+\DoxyCodeLine{00128\ }
+\DoxyCodeLine{00129\ \ \ \ \ \textcolor{comment}{//\ get\ the\ yaw\ angular\ velocity\ limit\ in\ radians/s}}
+\DoxyCodeLine{00130\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___attitude_control_a6e34aa7cab78baa533b099417907a661}{get\_ang\_vel\_yaw\_max\_rads}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ radians(\mbox{\hyperlink{class_a_c___attitude_control_ab758619af12f9046e1a3e927be3b8a1f}{\_ang\_vel\_yaw\_max\_degs}});\ \}}
+\DoxyCodeLine{00131\ }
+\DoxyCodeLine{00132\ \ \ \ \ \textcolor{comment}{//\ set\ the\ yaw\ angular\ velocity\ limit\ in\ radians/s}}
+\DoxyCodeLine{00133\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_a180b054453fdf8c4d397821c26b8770f}{set\_ang\_vel\_yaw\_max\_rads}}(\textcolor{keywordtype}{float}\ vel\_yaw\_max\_rads)\ \{\ \mbox{\hyperlink{class_a_c___attitude_control_ab758619af12f9046e1a3e927be3b8a1f}{\_ang\_vel\_yaw\_max\_degs}}.set(degrees(vel\_yaw\_max\_rads));\ \}}
+\DoxyCodeLine{00134\ }
+\DoxyCodeLine{00135\ \ \ \ \ \textcolor{comment}{//\ get\ the\ slew\ yaw\ rate\ limit\ in\ radians/s}}
+\DoxyCodeLine{00136\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___attitude_control_ab416bbcdbe65662c8719abd91f494314}{get\_slew\_yaw\_max\_rads}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00137\ }
+\DoxyCodeLine{00138\ \ \ \ \ \textcolor{comment}{//\ get\ the\ rate\ control\ input\ smoothing\ time\ constant}}
+\DoxyCodeLine{00139\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___attitude_control_a72c6b498bd3873052810de9a218913a6}{get\_input\_tc}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___attitude_control_a60e382a809b46d7ea7d7b92873a12ec9}{\_input\_tc}};\ \}}
+\DoxyCodeLine{00140\ }
+\DoxyCodeLine{00141\ \ \ \ \ \textcolor{comment}{//\ set\ the\ rate\ control\ input\ smoothing\ time\ constant}}
+\DoxyCodeLine{00142\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_a322bd7f3675e4e635ac7a696518f8bdb}{set\_input\_tc}}(\textcolor{keywordtype}{float}\ input\_tc)\ \{\ \mbox{\hyperlink{class_a_c___attitude_control_a60e382a809b46d7ea7d7b92873a12ec9}{\_input\_tc}}.set(constrain\_float(input\_tc,\ 0.0f,\ 1.0f));\ \}}
+\DoxyCodeLine{00143\ }
+\DoxyCodeLine{00144\ \ \ \ \ \textcolor{comment}{//\ rate\ loop\ visible\ functions}}
+\DoxyCodeLine{00145\ \ \ \ \ \textcolor{comment}{//\ Ensure\ attitude\ controller\ have\ zero\ errors\ to\ relax\ rate\ controller\ output}}
+\DoxyCodeLine{00146\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_ad5f06ff5ba37d9af1afdb1ab18827a06}{relax\_attitude\_controllers}}();}
+\DoxyCodeLine{00147\ }
+\DoxyCodeLine{00148\ \ \ \ \ \textcolor{comment}{//\ Used\ by\ child\ class\ AC\_AttitudeControl\_TS\ to\ change\ behaviour\ for\ tailsitter\ quadplanes}}
+\DoxyCodeLine{00149\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_a0c5111905e9854e8ab71ea951348557a}{relax\_attitude\_controllers}}(\textcolor{keywordtype}{bool}\ exclude\_pitch)\ \{\ \mbox{\hyperlink{class_a_c___attitude_control_a0c5111905e9854e8ab71ea951348557a}{relax\_attitude\_controllers}}();\ \}}
+\DoxyCodeLine{00150\ }
+\DoxyCodeLine{00151\ \ \ \ \ \textcolor{comment}{//\ reset\ rate\ controller\ I\ terms}}
+\DoxyCodeLine{00152\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_af1ad60b3bcec6ab34e77248a6755da4e}{reset\_rate\_controller\_I\_terms}}();}
+\DoxyCodeLine{00153\ }
+\DoxyCodeLine{00154\ \ \ \ \ \textcolor{comment}{//\ Smoothly\ decays\ I-\/term\ to\ zero\ over\ \string~0.5s.\ Useful\ for\ transitions\ to\ prevent\ overshoot.}}
+\DoxyCodeLine{00155\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_a587640cb58a831d44dcae3111ca110ef}{reset\_rate\_controller\_I\_terms\_smoothly}}();}
+\DoxyCodeLine{00156\ }
+\DoxyCodeLine{00157\ \ \ \ \ \textcolor{comment}{//\ Reduce\ attitude\ control\ gains\ while\ landed\ to\ stop\ ground\ resonance}}
+\DoxyCodeLine{00158\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_ae8d6bc34cab903af94dd5579d21aca26}{landed\_gain\_reduction}}(\textcolor{keywordtype}{bool}\ landed);}
+\DoxyCodeLine{00159\ }
+\DoxyCodeLine{00160\ \ \ \ \ \textcolor{comment}{//\ Sets\ the\ attitude\ and\ angular\ rate\ targets\ to\ the\ current\ vehicle\ state.}}
+\DoxyCodeLine{00161\ \ \ \ \ \textcolor{comment}{//\ If\ reset\_rate\ is\ false,\ only\ the\ attitude\ target\ is\ reset\ and\ current\ rate\ targets\ are\ preserved.}}
+\DoxyCodeLine{00162\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_ae352616dda789b6496b714a993564637}{reset\_target\_and\_rate}}(\textcolor{keywordtype}{bool}\ reset\_rate\ =\ \textcolor{keyword}{true});}
+\DoxyCodeLine{00163\ }
+\DoxyCodeLine{00164\ \ \ \ \ \textcolor{comment}{//\ Sets\ the\ yaw\ angle\ target\ to\ the\ vehicle's\ current\ heading.\ Optionally\ resets\ yaw\ rate\ to\ zero.}}
+\DoxyCodeLine{00165\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_a4aae58ad7f851d2cf936d68809eaeba8}{reset\_yaw\_target\_and\_rate}}(\textcolor{keywordtype}{bool}\ reset\_rate\ =\ \textcolor{keyword}{true});}
+\DoxyCodeLine{00166\ }
+\DoxyCodeLine{00167\ \ \ \ \ \textcolor{comment}{//\ handle\ reset\ of\ attitude\ from\ EKF\ since\ the\ last\ iteration}}
+\DoxyCodeLine{00168\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_a01f5404e2e8ccef773c1c8abbc74f117}{inertial\_frame\_reset}}();}
+\DoxyCodeLine{00169\ }
+\DoxyCodeLine{00170\ \ \ \ \ \textcolor{comment}{//\ Commands\ a\ body-\/frame\ roll\ angle\ (in\ centidegrees),\ an\ euler\ pitch\ angle\ (in\ centidegrees),\ and\ a\ yaw\ rate\ (in\ centidegrees/s).}}
+\DoxyCodeLine{00171\ \ \ \ \ \textcolor{comment}{//\ See\ input\_euler\_rate\_yaw\_euler\_angle\_pitch\_bf\_roll\_rad()\ for\ full\ details.}}
+\DoxyCodeLine{00172\ \ \ \ \ \textcolor{comment}{//\ (implemented\ only\ in\ AC\_AttitudeControl\_TS\ for\ tailsitter\ quadplanes)}}
+\DoxyCodeLine{00173\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_a865c85b87ebe2ae8f9179b722704f65e}{input\_euler\_rate\_yaw\_euler\_angle\_pitch\_bf\_roll\_cd}}(\textcolor{keywordtype}{bool}\ plane\_controls,\ \textcolor{keywordtype}{float}\ euler\_roll\_angle\_cd,\ }
+\DoxyCodeLine{00174\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ euler\_pitch\_angle\_cd,\ \textcolor{keywordtype}{float}\ euler\_yaw\_rate\_cds)\ \{\}}
+\DoxyCodeLine{00175\ }
+\DoxyCodeLine{00176\ \ \ \ \ \textcolor{comment}{//\ Commands\ a\ body-\/frame\ roll\ angle\ (in\ radians),\ an\ euler\ pitch\ angle\ (in\ radians),\ and\ a\ yaw\ rate\ (in\ radians/s).}}
+\DoxyCodeLine{00177\ \ \ \ \ \textcolor{comment}{//\ Used\ by\ tailsitter\ quadplanes.\ Optionally\ swaps\ roll\ and\ yaw\ effects\ as\ pitch\ nears\ 90°\ if\ plane\_controls\ is\ true.}}
+\DoxyCodeLine{00178\ \ \ \ \ \textcolor{comment}{//\ (implemented\ only\ in\ AC\_AttitudeControl\_TS\ for\ tailsitter\ quadplanes)}}
+\DoxyCodeLine{00179\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_a7caeadbf9808f683ee10ac529bab1a6b}{input\_euler\_rate\_yaw\_euler\_angle\_pitch\_bf\_roll\_rad}}(\textcolor{keywordtype}{bool}\ plane\_controls,\ \textcolor{keywordtype}{float}\ euler\_roll\_angle\_rad,\ }
+\DoxyCodeLine{00180\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ euler\_pitch\_angle\_rad,\ \textcolor{keywordtype}{float}\ euler\_yaw\_rate\_rads)\ \{\}}
+\DoxyCodeLine{00181\ }
+\DoxyCodeLine{00183\ \ \ \ \ \textcolor{comment}{//\ These\ functions\ all\ update\ \_ang\_vel\_body\_rads\ which\ is\ used\ as\ the\ rate\ target\ by\ the\ rate\ controller.}}
+\DoxyCodeLine{00184\ \ \ \ \ \textcolor{comment}{//\ Since\ \_ang\_vel\_body\_rads\ can\ be\ seen\ by\ the\ rate\ controller\ thread\ all\ these\ functions\ only\ set\ it}}
+\DoxyCodeLine{00185\ \ \ \ \ \textcolor{comment}{//\ at\ the\ end\ once\ all\ of\ the\ calculations\ have\ been\ performed.\ This\ avoids\ intermediate\ results\ being}}
+\DoxyCodeLine{00186\ \ \ \ \ \textcolor{comment}{//\ used\ by\ the\ rate\ controller\ when\ running\ concurrently.\ \_ang\_vel\_body\_rads\ is\ accessed\ so\ commonly\ that}}
+\DoxyCodeLine{00187\ \ \ \ \ \textcolor{comment}{//\ locking\ proves\ to\ be\ moderately\ expensive,\ however\ since\ this\ is\ changing\ incrementally\ values\ combining\ }}
+\DoxyCodeLine{00188\ \ \ \ \ \textcolor{comment}{//\ previous\ and\ current\ elements\ are\ safe\ and\ do\ not\ have\ an\ impact\ on\ control.}}
+\DoxyCodeLine{00189\ \ \ \ \ \textcolor{comment}{//\ Any\ additional\ functions\ that\ are\ added\ to\ manipulate\ \_ang\_vel\_body\_rads\ should\ follow\ this\ pattern.}}
+\DoxyCodeLine{00190\ }
+\DoxyCodeLine{00191\ \ \ \ \ \textcolor{comment}{//\ Calculates\ the\ body\ frame\ angular\ velocities\ to\ follow\ the\ target\ attitude}}
+\DoxyCodeLine{00192\ \ \ \ \ \textcolor{comment}{//\ This\ is\ used\ by\ most\ of\ the\ subsequent\ functions}}
+\DoxyCodeLine{00193\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_a7b9cf8568575052931b43054717b4f87}{attitude\_controller\_run\_quat}}();}
+\DoxyCodeLine{00194\ }
+\DoxyCodeLine{00195\ \ \ \ \ \textcolor{comment}{//\ Sets\ an\ attitude\ target\ using\ a\ quaternion\ and\ a\ body-\/frame\ angular\ velocity\ input\ (rad/s).}}
+\DoxyCodeLine{00196\ \ \ \ \ \textcolor{comment}{//\ The\ desired\ quaternion\ is\ incrementally\ advanced\ each\ timestep\ using\ the\ (limited)\ angular\ velocity\ input.}}
+\DoxyCodeLine{00197\ \ \ \ \ \textcolor{comment}{//\ If\ body-\/frame\ rate\ feedforward\ shaping\ is\ enabled,\ rate/accel\ targets\ are\ generated\ with\ acceleration\ limits}}
+\DoxyCodeLine{00198\ \ \ \ \ \textcolor{comment}{//\ and\ input\ time\ constants;\ otherwise\ the\ targets\ are\ set\ directly.}}
+\DoxyCodeLine{00199\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_ae01078e63340761bf4119f9373138382}{input\_quaternion}}(Quaternion\&\ attitude\_desired\_quat,\ Vector3f\ ang\_vel\_body\_rads);}
+\DoxyCodeLine{00200\ }
+\DoxyCodeLine{00201\ \ \ \ \ \textcolor{comment}{//\ Sets\ the\ desired\ roll\ and\ pitch\ angles\ (in\ centidegrees)\ and\ yaw\ rate\ (in\ centidegrees/s).}}
+\DoxyCodeLine{00202\ \ \ \ \ \textcolor{comment}{//\ See\ input\_euler\_angle\_roll\_pitch\_euler\_rate\_yaw\_rad()\ for\ full\ details.}}
+\DoxyCodeLine{00203\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_aab7430f9360b6ef5469e3fb7d7e1d86a}{input\_euler\_angle\_roll\_pitch\_euler\_rate\_yaw\_cd}}(\textcolor{keywordtype}{float}\ euler\_roll\_angle\_cd,\ \textcolor{keywordtype}{float}\ euler\_pitch\_angle\_cd,\ \textcolor{keywordtype}{float}\ euler\_yaw\_rate\_cds);}
+\DoxyCodeLine{00204\ }
+\DoxyCodeLine{00205\ \ \ \ \ \textcolor{comment}{//\ Sets\ the\ desired\ roll\ and\ pitch\ angle\ inputs\ (radians)\ and\ a\ yaw\ rate\ input\ (radians/s).}}
+\DoxyCodeLine{00206\ \ \ \ \ \textcolor{comment}{//\ Used\ when\ roll/pitch\ stabilization\ is\ required\ while\ yaw\ is\ controlled\ as\ a\ rate.}}
+\DoxyCodeLine{00207\ \ \ \ \ \textcolor{comment}{//\ If\ body-\/frame\ rate\ feedforward\ shaping\ is\ enabled,\ shapes\ Euler\ rate/acceleration\ targets}}
+\DoxyCodeLine{00208\ \ \ \ \ \textcolor{comment}{//\ with\ configured\ limits\ and\ time\ constants\ and\ converts\ them\ back\ to\ body-\/frame\ targets.}}
+\DoxyCodeLine{00209\ \ \ \ \ \textcolor{comment}{//\ Otherwise,\ updates\ the\ attitude\ target\ directly\ and\ zeros\ rate/accel\ feedforward\ targets.}}
+\DoxyCodeLine{00210\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_a2189c29553a442289fca37afcd1c197f}{input\_euler\_angle\_roll\_pitch\_euler\_rate\_yaw\_rad}}(\textcolor{keywordtype}{float}\ euler\_roll\_angle\_rad,\ \textcolor{keywordtype}{float}\ euler\_pitch\_angle\_rad,\ \textcolor{keywordtype}{float}\ euler\_yaw\_rate\_rads);}
+\DoxyCodeLine{00211\ }
+\DoxyCodeLine{00212\ \ \ \ \ \textcolor{comment}{//\ Sets\ the\ desired\ roll,\ pitch,\ and\ yaw\ angles\ (in\ centidegrees).}}
+\DoxyCodeLine{00213\ \ \ \ \ \textcolor{comment}{//\ See\ input\_euler\_angle\_roll\_pitch\_yaw\_rad()\ for\ full\ details.}}
+\DoxyCodeLine{00214\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_a7a0e84065f0cc208167a0d22ff6bce0d}{input\_euler\_angle\_roll\_pitch\_yaw\_cd}}(\textcolor{keywordtype}{float}\ euler\_roll\_angle\_cd,\ \textcolor{keywordtype}{float}\ euler\_pitch\_angle\_cd,\ \textcolor{keywordtype}{float}\ euler\_yaw\_angle\_cd,\ \textcolor{keywordtype}{bool}\ slew\_yaw);}
+\DoxyCodeLine{00215\ }
+\DoxyCodeLine{00216\ \ \ \ \ \textcolor{comment}{//\ Sets\ the\ desired\ roll,\ pitch,\ and\ yaw\ angle\ inputs\ (radians)\ to\ follow\ an\ absolute\ attitude\ setpoint.}}
+\DoxyCodeLine{00217\ \ \ \ \ \textcolor{comment}{//\ Optional\ yaw\ slew\ limiting\ constrains\ the\ rate\ of\ change\ of\ the\ yaw\ target.}}
+\DoxyCodeLine{00218\ \ \ \ \ \textcolor{comment}{//\ If\ body-\/frame\ rate\ feedforward\ shaping\ is\ enabled,\ shapes\ Euler\ rate/acceleration\ targets}}
+\DoxyCodeLine{00219\ \ \ \ \ \textcolor{comment}{//\ with\ configured\ limits\ and\ time\ constants\ and\ converts\ them\ back\ to\ body-\/frame\ targets.}}
+\DoxyCodeLine{00220\ \ \ \ \ \textcolor{comment}{//\ Otherwise,\ updates\ the\ attitude\ target\ directly\ (with\ optional\ yaw\ slew)\ and\ zeros\ rate/accel\ feedforward\ targets.}}
+\DoxyCodeLine{00221\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_a35209dc5b0ce00e4cd4ef52a21066fdd}{input\_euler\_angle\_roll\_pitch\_yaw\_rad}}(\textcolor{keywordtype}{float}\ euler\_roll\_angle\_rad,\ \textcolor{keywordtype}{float}\ euler\_pitch\_angle\_rad,\ \textcolor{keywordtype}{float}\ euler\_yaw\_angle\_rad,\ \textcolor{keywordtype}{bool}\ slew\_yaw);}
+\DoxyCodeLine{00222\ }
+\DoxyCodeLine{00223\ \ \ \ \ \textcolor{comment}{//\ Sets\ the\ desired\ roll,\ pitch,\ and\ yaw\ Euler\ angle\ rate\ inputs\ (radians/s).}}
+\DoxyCodeLine{00224\ \ \ \ \ \textcolor{comment}{//\ If\ body-\/frame\ rate\ feedforward\ shaping\ is\ enabled,\ the\ inputs\ are\ shaped\ using\ acceleration\ limits}}
+\DoxyCodeLine{00225\ \ \ \ \ \textcolor{comment}{//\ and\ time\ constants\ to\ generate\ Euler\ rate/acceleration\ targets,\ which\ are\ then\ converted\ into}}
+\DoxyCodeLine{00226\ \ \ \ \ \textcolor{comment}{//\ body-\/frame\ angular\ velocity/acceleration\ targets\ for\ the\ rate\ controller.}}
+\DoxyCodeLine{00227\ \ \ \ \ \textcolor{comment}{//\ Otherwise,\ Euler\ angle\ targets\ are\ integrated\ directly\ from\ the\ rate\ inputs\ and\ feedforward\ targets\ are\ zeroed.}}
+\DoxyCodeLine{00228\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_ae280d389f9b1802b25ce89e6dac13b32}{input\_euler\_rate\_roll\_pitch\_yaw\_rads}}(\textcolor{keywordtype}{float}\ euler\_roll\_rate\_rads,\ \textcolor{keywordtype}{float}\ euler\_pitch\_rate\_rads,\ \textcolor{keywordtype}{float}\ euler\_yaw\_rate\_rads);}
+\DoxyCodeLine{00229\ }
+\DoxyCodeLine{00230\ \ \ \ \ \textcolor{comment}{//\ Sets\ the\ desired\ roll,\ pitch,\ and\ yaw\ angular\ rates\ (in\ centidegrees/s).}}
+\DoxyCodeLine{00231\ \ \ \ \ \textcolor{comment}{//\ See\ input\_rate\_bf\_roll\_pitch\_yaw\_rads()\ for\ full\ details.}}
+\DoxyCodeLine{00232\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_a2d5858dc0eecb0cc4c0d4761668b1325}{input\_rate\_bf\_roll\_pitch\_yaw\_cds}}(\textcolor{keywordtype}{float}\ roll\_rate\_bf\_cds,\ \textcolor{keywordtype}{float}\ pitch\_rate\_bf\_cds,\ \textcolor{keywordtype}{float}\ yaw\_rate\_bf\_cds);}
+\DoxyCodeLine{00233\ }
+\DoxyCodeLine{00234\ \ \ \ \ \textcolor{comment}{//\ Sets\ the\ desired\ roll,\ pitch,\ and\ yaw\ body-\/frame\ angular\ rate\ inputs\ (radians/s).}}
+\DoxyCodeLine{00235\ \ \ \ \ \textcolor{comment}{//\ Used\ by\ fully\ stabilized\ acro\ modes.}}
+\DoxyCodeLine{00236\ \ \ \ \ \textcolor{comment}{//\ If\ body-\/frame\ rate\ feedforward\ shaping\ is\ enabled,\ the\ inputs\ are\ shaped\ using\ acceleration\ limits}}
+\DoxyCodeLine{00237\ \ \ \ \ \textcolor{comment}{//\ and\ time\ constants\ to\ generate\ body-\/frame\ angular\ velocity/acceleration\ targets\ for\ the\ rate\ controller.}}
+\DoxyCodeLine{00238\ \ \ \ \ \textcolor{comment}{//\ Otherwise,\ the\ attitude\ target\ is\ incrementally\ rotated\ using\ the\ rate\ inputs\ and\ feedforward\ targets\ are\ zeroed.}}
+\DoxyCodeLine{00239\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_a0607e6d03a3e655b8aa52bb783dab92b}{input\_rate\_bf\_roll\_pitch\_yaw\_rads}}(\textcolor{keywordtype}{float}\ roll\_rate\_bf\_rads,\ \textcolor{keywordtype}{float}\ pitch\_rate\_bf\_rads,\ \textcolor{keywordtype}{float}\ yaw\_rate\_bf\_rads);}
+\DoxyCodeLine{00240\ }
+\DoxyCodeLine{00241\ \ \ \ \ \textcolor{comment}{//\ Sets\ the\ desired\ roll,\ pitch,\ and\ yaw\ angular\ rates\ in\ body-\/frame\ (in\ centidegrees/s).}}
+\DoxyCodeLine{00242\ \ \ \ \ \textcolor{comment}{//\ See\ input\_rate\_bf\_roll\_pitch\_yaw\_2\_rads()\ for\ full\ details.}}
+\DoxyCodeLine{00243\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_a413685e807d01cb408f023b4c4838a88}{input\_rate\_bf\_roll\_pitch\_yaw\_2\_cds}}(\textcolor{keywordtype}{float}\ roll\_rate\_bf\_cds,\ \textcolor{keywordtype}{float}\ pitch\_rate\_bf\_cds,\ \textcolor{keywordtype}{float}\ yaw\_rate\_bf\_cds);}
+\DoxyCodeLine{00244\ }
+\DoxyCodeLine{00245\ \ \ \ \ \textcolor{comment}{//\ Sets\ the\ desired\ roll,\ pitch,\ and\ yaw\ body-\/frame\ angular\ rate\ inputs\ (radians/s).}}
+\DoxyCodeLine{00246\ \ \ \ \ \textcolor{comment}{//\ Used\ by\ Copter's\ rate-\/only\ acro\ mode.}}
+\DoxyCodeLine{00247\ \ \ \ \ \textcolor{comment}{//\ Shapes\ the\ body-\/frame\ rate\ inputs\ using\ acceleration\ limits\ and\ time\ constants\ to\ produce}}
+\DoxyCodeLine{00248\ \ \ \ \ \textcolor{comment}{//\ body-\/frame\ angular\ velocity/acceleration\ targets\ for\ the\ rate\ controller.}}
+\DoxyCodeLine{00249\ \ \ \ \ \textcolor{comment}{//\ Attitude\ targets\ are\ updated\ from\ the\ current\ AHRS\ attitude\ to\ keep\ target\ state\ coherent\ for\ mode\ transitions.}}
+\DoxyCodeLine{00250\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_aff5eb461f1a213007f77a22a52989c8a}{input\_rate\_bf\_roll\_pitch\_yaw\_2\_rads}}(\textcolor{keywordtype}{float}\ roll\_rate\_bf\_rads,\ \textcolor{keywordtype}{float}\ pitch\_rate\_bf\_rads,\ \textcolor{keywordtype}{float}\ yaw\_rate\_bf\_rads);}
+\DoxyCodeLine{00251\ }
+\DoxyCodeLine{00252\ \ \ \ \ \textcolor{comment}{//\ Sets\ the\ desired\ roll,\ pitch,\ and\ yaw\ angular\ rates\ in\ body-\/frame\ (in\ centidegrees/s).}}
+\DoxyCodeLine{00253\ \ \ \ \ \textcolor{comment}{//\ See\ input\_rate\_bf\_roll\_pitch\_yaw\_3\_rads()\ for\ full\ details.}}
+\DoxyCodeLine{00254\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_a4a8ee8a9b51336411c0231a1411215c8}{input\_rate\_bf\_roll\_pitch\_yaw\_3\_cds}}(\textcolor{keywordtype}{float}\ roll\_rate\_bf\_cds,\ \textcolor{keywordtype}{float}\ pitch\_rate\_bf\_cds,\ \textcolor{keywordtype}{float}\ yaw\_rate\_bf\_cds);}
+\DoxyCodeLine{00255\ }
+\DoxyCodeLine{00256\ \ \ \ \ \textcolor{comment}{//\ Sets\ the\ desired\ roll,\ pitch,\ and\ yaw\ body-\/frame\ angular\ rate\ inputs\ (radians/s).}}
+\DoxyCodeLine{00257\ \ \ \ \ \textcolor{comment}{//\ Used\ by\ Plane's\ acro\ mode\ with\ rate\ error\ integration.}}
+\DoxyCodeLine{00258\ \ \ \ \ \textcolor{comment}{//\ Maintains\ an\ integrated\ attitude\ error\ quaternion\ using\ (target\_rate\ -\/\ gyro)\ and\ combines\ it}}
+\DoxyCodeLine{00259\ \ \ \ \ \textcolor{comment}{//\ with\ shaped\ rate\ inputs\ to\ form\ the\ final\ body-\/frame\ angular\ velocity\ target\ for\ the\ rate\ controller.}}
+\DoxyCodeLine{00260\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_adab5e09a2ca298b5b84c6f2ba01a5474}{input\_rate\_bf\_roll\_pitch\_yaw\_3\_rads}}(\textcolor{keywordtype}{float}\ roll\_rate\_bf\_rads,\ \textcolor{keywordtype}{float}\ pitch\_rate\_bf\_rads,\ \textcolor{keywordtype}{float}\ yaw\_rate\_bf\_rads);}
+\DoxyCodeLine{00261\ }
+\DoxyCodeLine{00262\ \ \ \ \ \textcolor{comment}{//\ Directly\ sets\ the\ body-\/frame\ angular\ rates\ without\ smoothing\ (in\ centidegrees/s).}}
+\DoxyCodeLine{00263\ \ \ \ \ \textcolor{comment}{//\ See\ input\_rate\_bf\_roll\_pitch\_yaw\_no\_shaping\_rads()\ for\ full\ details.}}
+\DoxyCodeLine{00264\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_a0e379d68bcde620d1a036e04c977bd35}{input\_rate\_bf\_roll\_pitch\_yaw\_no\_shaping\_cds}}(\textcolor{keywordtype}{float}\ roll\_rate\_bf\_cds,\ \textcolor{keywordtype}{float}\ pitch\_rate\_bf\_cds,\ \textcolor{keywordtype}{float}\ yaw\_rate\_bf\_cds);}
+\DoxyCodeLine{00265\ }
+\DoxyCodeLine{00266\ \ \ \ \ \textcolor{comment}{//\ Directly\ sets\ body-\/frame\ angular\ rate\ targets\ (radians/s)\ without\ shaping.}}
+\DoxyCodeLine{00267\ \ \ \ \ \textcolor{comment}{//\ Used\ when\ an\ external\ controller\ (e.g.\ fixed-\/wing\ controller)\ provides\ VTOL\ body\ rates.}}
+\DoxyCodeLine{00268\ \ \ \ \ \textcolor{comment}{//\ No\ smoothing,\ acceleration\ limiting,\ or\ input\ shaping\ is\ applied.}}
+\DoxyCodeLine{00269\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_a4da180df6733aaa66e7796b23f1497ad}{input\_rate\_bf\_roll\_pitch\_yaw\_no\_shaping\_rads}}(\textcolor{keywordtype}{float}\ roll\_rate\_bf\_rads,\ \textcolor{keywordtype}{float}\ pitch\_rate\_bf\_rads,\ \textcolor{keywordtype}{float}\ yaw\_rate\_bf\_rads);}
+\DoxyCodeLine{00270\ }
+\DoxyCodeLine{00271\ \ \ \ \ \textcolor{comment}{//\ Applies\ a\ one-\/time\ angular\ offset\ in\ body-\/frame\ roll/pitch/yaw\ angles\ (in\ radians).}}
+\DoxyCodeLine{00272\ \ \ \ \ \textcolor{comment}{//\ Used\ for\ initiating\ step\ responses\ during\ autotuning\ or\ manual\ test\ inputs.}}
+\DoxyCodeLine{00273\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_aaea70f592019cdc3e7d7c5cd6bbcf8ad}{input\_angle\_step\_bf\_roll\_pitch\_yaw\_rad}}(\textcolor{keywordtype}{float}\ roll\_angle\_step\_bf\_rad,\ \textcolor{keywordtype}{float}\ pitch\_angle\_step\_bf\_rad,\ \textcolor{keywordtype}{float}\ yaw\_angle\_step\_bf\_rad);}
+\DoxyCodeLine{00274\ \ \ \ \ }
+\DoxyCodeLine{00275\ \ \ \ \ \textcolor{comment}{//\ Applies\ a\ one-\/time\ body-\/frame\ angular\ rate\ step\ (radians/s)\ in\ roll,\ pitch,\ and\ yaw.}}
+\DoxyCodeLine{00276\ \ \ \ \ \textcolor{comment}{//\ Used\ to\ inject\ discrete\ disturbances\ or\ step\ inputs\ for\ system\ identification.}}
+\DoxyCodeLine{00277\ \ \ \ \ \textcolor{comment}{//\ This\ sets\ the\ body-\/frame\ rate\ command\ directly\ for\ this\ update;\ no\ shaping\ is\ applied.}}
+\DoxyCodeLine{00278\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_aa8748b6c934d60dd05e98d809b3dbf85}{input\_rate\_step\_bf\_roll\_pitch\_yaw\_rads}}(\textcolor{keywordtype}{float}\ roll\_rate\_step\_bf\_rads,\ \textcolor{keywordtype}{float}\ pitch\_rate\_step\_bf\_rads,\ \textcolor{keywordtype}{float}\ yaw\_rate\_step\_bf\_rads);}
+\DoxyCodeLine{00279\ }
+\DoxyCodeLine{00280\ \ \ \ \ \textcolor{comment}{//\ Sets\ the\ desired\ thrust\ vector\ and\ a\ yaw/heading\ rate\ input\ (radians/s).}}
+\DoxyCodeLine{00281\ \ \ \ \ \textcolor{comment}{//\ Used\ for\ tilt-\/based\ navigation\ with\ independent\ yaw\ control.}}
+\DoxyCodeLine{00282\ \ \ \ \ \textcolor{comment}{//\ The\ thrust\ vector\ determines\ the\ desired\ tilt\ (attitude)\ while\ the\ heading\ rate\ commands\ yaw.}}
+\DoxyCodeLine{00283\ \ \ \ \ \textcolor{comment}{//\ Optional\ yaw\ slew\ limiting\ constrains\ the\ heading\ rate\ input.}}
+\DoxyCodeLine{00284\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_a8df38435177e0c291cb6921b189dc539}{input\_thrust\_vector\_rate\_heading\_rads}}(\textcolor{keyword}{const}\ Vector3f\&\ thrust\_vector,\ \textcolor{keywordtype}{float}\ heading\_rate\_rads,\ \textcolor{keywordtype}{bool}\ slew\_yaw\ =\ \textcolor{keyword}{true});}
+\DoxyCodeLine{00285\ }
+\DoxyCodeLine{00286\ \ \ \ \ \textcolor{comment}{//\ Sets\ the\ desired\ thrust\ vector,\ heading\ angle\ (radians),\ and\ heading\ rate\ input\ (radians/s).}}
+\DoxyCodeLine{00287\ \ \ \ \ \textcolor{comment}{//\ Used\ when\ thrust\ direction\ (tilt)\ is\ commanded\ independently\ from\ yaw/heading.}}
+\DoxyCodeLine{00288\ \ \ \ \ \textcolor{comment}{//\ Heading\ rate\ is\ constrained\ using\ the\ configured\ yaw\ slew\ rate\ limit\ (0\ disables\ limiting).}}
+\DoxyCodeLine{00289\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_aeb3ed6c19d8291276381a7d4866a20da}{input\_thrust\_vector\_heading\_rad}}(\textcolor{keyword}{const}\ Vector3f\&\ thrust\_vector,\ \textcolor{keywordtype}{float}\ heading\_angle\_rad,\ \textcolor{keywordtype}{float}\ heading\_rate\_rads);}
+\DoxyCodeLine{00290\ }
+\DoxyCodeLine{00291\ \ \ \ \ \textcolor{comment}{//\ Sets\ the\ desired\ thrust\ vector\ and\ heading\ (in\ centidegrees),\ with\ zero\ heading\ rate.}}
+\DoxyCodeLine{00292\ \ \ \ \ \textcolor{comment}{//\ See\ input\_thrust\_vector\_heading\_rad()\ for\ full\ details.}}
+\DoxyCodeLine{00293\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_a1d0d3927308ca0063467616dfa203785}{input\_thrust\_vector\_heading\_rad}}(\textcolor{keyword}{const}\ Vector3f\&\ thrust\_vector,\ \textcolor{keywordtype}{float}\ heading\_rad)\ \{\mbox{\hyperlink{class_a_c___attitude_control_a1d0d3927308ca0063467616dfa203785}{input\_thrust\_vector\_heading\_rad}}(thrust\_vector,\ heading\_rad,\ 0.0f);\}}
+\DoxyCodeLine{00294\ }
+\DoxyCodeLine{00296\ }
+\DoxyCodeLine{00297\ \ \ \ \ \textcolor{comment}{//\ Converts\ a\ thrust\ vector\ and\ heading\ angle\ to\ a\ body-\/to-\/NED\ quaternion\ attitude}}
+\DoxyCodeLine{00298\ \ \ \ \ Quaternion\ \mbox{\hyperlink{class_a_c___attitude_control_af7e762b191f6b91af25cd58560192e24}{attitude\_from\_thrust\_vector}}(Vector3f\ thrust\_vector,\ \textcolor{keywordtype}{float}\ heading\_angle\_rad)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00299\ }
+\DoxyCodeLine{00300\ \ \ \ \ \textcolor{comment}{//\ Run\ angular\ velocity\ controller\ and\ send\ outputs\ to\ the\ motors}}
+\DoxyCodeLine{00301\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_a82c0a7b5c408147e9f00836f38dbc324}{rate\_controller\_run}}()\ =\ 0;}
+\DoxyCodeLine{00302\ }
+\DoxyCodeLine{00303\ \ \ \ \ \textcolor{comment}{//\ Resets\ any\ internal\ state\ maintained\ by\ the\ rate\ controller\ (e.g.,\ smoothing\ filters\ or\ integrators).}}
+\DoxyCodeLine{00304\ \ \ \ \ \textcolor{comment}{//\ This\ base\ function\ is\ a\ no-\/op\ and\ may\ be\ overridden\ by\ child\ classes.}}
+\DoxyCodeLine{00305\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_a6e7019866b008fe96cf15b784f9d54e2}{rate\_controller\_target\_reset}}()\ \{\}}
+\DoxyCodeLine{00306\ }
+\DoxyCodeLine{00307\ \ \ \ \ \textcolor{comment}{//\ Run\ the\ angular\ velocity\ controller\ with\ a\ specified\ timestep.\ Must\ be\ implemented\ by\ derived\ class.}}
+\DoxyCodeLine{00308\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_a4db3a0d6c0de6a00f07fbd4a36102a3d}{rate\_controller\_run\_dt}}(\textcolor{keyword}{const}\ Vector3f\&\ gyro\_rads,\ \textcolor{keywordtype}{float}\ dt)\ \{\ AP\_BoardConfig::config\_error(\textcolor{stringliteral}{"{}rate\_controller\_run\_dt()\ must\ be\ defined"{}});\ \};}
+\DoxyCodeLine{00309\ }
+\DoxyCodeLine{00310\ \ \ \ \ \textcolor{comment}{//\ euler\_derivative\_to\_body\ -\/\ transform\ euler\ angle\ derivative\ to\ body-\/frame}}
+\DoxyCodeLine{00311\ \ \ \ \ \textcolor{comment}{//\ Converts\ euler\ derivatives\ (rate,\ acceleration,\ etc.)\ to\ body-\/frame\ equivalents.}}
+\DoxyCodeLine{00312\ \ \ \ \ \textcolor{comment}{//\ The\ same\ transformation\ applies\ regardless\ of\ derivative\ order.}}
+\DoxyCodeLine{00313\ \ \ \ \ \textcolor{comment}{//\ Uses\ the\ kinematic\ relationship\ for\ 321\ (yaw-\/pitch-\/roll)\ euler\ sequence.}}
+\DoxyCodeLine{00314\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_a6090cc79c90394709fe97c390a985313}{euler\_derivative\_to\_body}}(\textcolor{keyword}{const}\ Quaternion\&\ att,\ \textcolor{keyword}{const}\ Vector3f\&\ euler\_derivative\_rads,\ Vector3f\&\ body\_derivative\_rads);}
+\DoxyCodeLine{00315\ }
+\DoxyCodeLine{00316\ \ \ \ \ \textcolor{comment}{//\ body\_to\_euler\_derivative\ -\/\ transform\ body-\/frame\ derivative\ to\ euler\ angle\ derivative}}
+\DoxyCodeLine{00317\ \ \ \ \ \textcolor{comment}{//\ Converts\ body-\/frame\ derivatives\ (rate,\ acceleration,\ etc.)\ to\ euler\ equivalents.}}
+\DoxyCodeLine{00318\ \ \ \ \ \textcolor{comment}{//\ The\ same\ transformation\ applies\ regardless\ of\ derivative\ order.}}
+\DoxyCodeLine{00319\ \ \ \ \ \textcolor{comment}{//\ Uses\ the\ kinematic\ relationship\ for\ 321\ (yaw-\/pitch-\/roll)\ euler\ sequence.}}
+\DoxyCodeLine{00320\ \ \ \ \ \textcolor{comment}{//\ Returns\ false\ if\ the\ vehicle\ is\ pitched\ 90\ degrees\ up\ or\ down\ (gimbal\ lock)}}
+\DoxyCodeLine{00321\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_c___attitude_control_afaf286e25496c78ce22ee5b44656a573}{body\_to\_euler\_derivative}}(\textcolor{keyword}{const}\ Quaternion\&\ att,\ \textcolor{keyword}{const}\ Vector3f\&\ body\_derivative\_rads,\ Vector3f\&\ euler\_derivative\_rads);}
+\DoxyCodeLine{00322\ }
+\DoxyCodeLine{00323\ \ \ \ \ \textcolor{comment}{//\ Specifies\ whether\ the\ attitude\ controller\ should\ use\ the\ square\ root\ controller\ in\ the\ attitude\ correction.}}
+\DoxyCodeLine{00324\ \ \ \ \ \textcolor{comment}{//\ This\ is\ used\ during\ Autotune\ to\ ensure\ the\ P\ term\ is\ tuned\ without\ being\ influenced\ by\ the\ acceleration\ limit\ of\ the\ square\ root\ controller.}}
+\DoxyCodeLine{00325\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_a4e87dfa269d0c59e5ac25045476263bf}{use\_sqrt\_controller}}(\textcolor{keywordtype}{bool}\ use\_sqrt\_cont)\ \{\ \mbox{\hyperlink{class_a_c___attitude_control_afc96dca80a54bc872d36461a9793a458}{\_use\_sqrt\_controller}}\ =\ use\_sqrt\_cont;\ \}}
+\DoxyCodeLine{00326\ }
+\DoxyCodeLine{00327\ \ \ \ \ \textcolor{comment}{//\ Return\ 321-\/intrinsic\ euler\ angles\ in\ centidegrees\ representing\ the\ rotation\ from\ NED\ earth\ frame\ to\ the}}
+\DoxyCodeLine{00328\ \ \ \ \ \textcolor{comment}{//\ attitude\ controller's\ target\ attitude.}}
+\DoxyCodeLine{00329\ \ \ \ \ \textcolor{comment}{//\ **NOTE**\ Using\ vector3f*deg(100)\ is\ more\ efficient\ than\ deg(vector3f)*100\ or\ deg(vector3d*100)\ because\ it\ gives\ the}}
+\DoxyCodeLine{00330\ \ \ \ \ \textcolor{comment}{//\ same\ result\ with\ the\ fewest\ multiplications.\ Even\ though\ it\ may\ look\ like\ a\ bug,\ it\ is\ intentional.\ See\ issue\ 4895.}}
+\DoxyCodeLine{00331\ \ \ \ \ Vector3f\ \mbox{\hyperlink{class_a_c___attitude_control_ae97a67a22eb0150b1fb097c58d36b961}{get\_att\_target\_euler\_cd}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___attitude_control_ad346b2bde77f78e86b22051cd55cfd88}{\_euler\_angle\_target\_rad}}\ *\ degrees(100.0f);\ \}}
+\DoxyCodeLine{00332\ \ \ \ \ \textcolor{keyword}{const}\ Vector3f\ \&\ \mbox{\hyperlink{class_a_c___attitude_control_a30dd7a660b0a29bfbd3a31f77d4d454d}{get\_att\_target\_euler\_rad}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___attitude_control_ad346b2bde77f78e86b22051cd55cfd88}{\_euler\_angle\_target\_rad}};\ \}}
+\DoxyCodeLine{00333\ }
+\DoxyCodeLine{00334\ \ \ \ \ \textcolor{comment}{//\ Returns\ the\ target\ attitude\ quaternion\ used\ by\ the\ attitude\ controller.}}
+\DoxyCodeLine{00335\ \ \ \ \ \textcolor{comment}{//\ This\ represents\ the\ desired\ orientation\ in\ NED\ earth\ frame.}}
+\DoxyCodeLine{00336\ \ \ \ \ Quaternion\ \mbox{\hyperlink{class_a_c___attitude_control_a3f1100bd16e2031ade6d999e7042af4a}{get\_attitude\_target\_quat}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___attitude_control_a094b0832f504105bb8bff311fe5fc7a5}{\_attitude\_target}};\ \}}
+\DoxyCodeLine{00337\ }
+\DoxyCodeLine{00338\ \ \ \ \ \textcolor{comment}{//\ Return\ the\ angular\ velocity\ of\ the\ target\ (setpoint)\ [rad/s]\ in\ the\ target\ attitude\ frame}}
+\DoxyCodeLine{00339\ \ \ \ \ \textcolor{keyword}{const}\ Vector3f\&\ \mbox{\hyperlink{class_a_c___attitude_control_a938dfb358ded2deaec130b0730fce42d}{get\_attitude\_target\_ang\_vel}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___attitude_control_a93c0bc0652179c0c7cb8cdadd6e190b9}{\_ang\_vel\_target\_rads}};\}}
+\DoxyCodeLine{00340\ }
+\DoxyCodeLine{00341\ \ \ \ \ \textcolor{comment}{//\ Return\ the\ angle\ between\ the\ target\ thrust\ vector\ and\ the\ current\ thrust\ vector.}}
+\DoxyCodeLine{00342\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___attitude_control_a1c95d3ec5a5e6bd8d4d221c7f5116d7c}{get\_att\_error\_angle\_deg}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ degrees(\mbox{\hyperlink{class_a_c___attitude_control_a63375ff5afb8ac926f134554690575d6}{\_thrust\_error\_angle\_rad}});\ \}}
+\DoxyCodeLine{00343\ }
+\DoxyCodeLine{00344\ \ \ \ \ \textcolor{comment}{//\ Returns\ the\ current\ attitude\ target\ as\ 321\ Euler\ angles\ in\ centidegrees.}}
+\DoxyCodeLine{00345\ \ \ \ \ \textcolor{comment}{//\ Note:\ Centidegrees\ are\ used\ for\ legacy\ compatibility\ with\ older\ messaging\ formats.}}
+\DoxyCodeLine{00346\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_abd68c885291f6295086d634f69c013b0}{rate\_bf\_yaw\_target}}(\textcolor{keywordtype}{float}\ rate\_cds)\ \{\ \mbox{\hyperlink{class_a_c___attitude_control_a49194fbf986c09045ebca1c56d567850}{\_ang\_vel\_body\_rads}}.z\ =\ cd\_to\_rad(rate\_cds);\ \}}
+\DoxyCodeLine{00347\ }
+\DoxyCodeLine{00348\ \ \ \ \ \textcolor{comment}{//\ Set\ x-\/axis\ system\ identification\ angular\ velocity\ in\ radians/s}}
+\DoxyCodeLine{00349\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_a242cf5331410da4216c7277a8d2aefa3}{rate\_bf\_roll\_sysid\_rads}}(\textcolor{keywordtype}{float}\ rate\_rads)\ \{\ \mbox{\hyperlink{class_a_c___attitude_control_aee59a7dbb66ea89dfa88ccf8789b0d14}{\_sysid\_ang\_vel\_body\_rads}}.x\ =\ rate\_rads;\ \}}
+\DoxyCodeLine{00350\ }
+\DoxyCodeLine{00351\ \ \ \ \ \textcolor{comment}{//\ Set\ y-\/axis\ system\ identification\ angular\ velocity\ in\ radians/s}}
+\DoxyCodeLine{00352\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_afd32dac106d3a54d4ddf4013865f2c49}{rate\_bf\_pitch\_sysid\_rads}}(\textcolor{keywordtype}{float}\ rate\_rads)\ \{\ \mbox{\hyperlink{class_a_c___attitude_control_aee59a7dbb66ea89dfa88ccf8789b0d14}{\_sysid\_ang\_vel\_body\_rads}}.y\ =\ rate\_rads;\ \}}
+\DoxyCodeLine{00353\ }
+\DoxyCodeLine{00354\ \ \ \ \ \textcolor{comment}{//\ Set\ z-\/axis\ system\ identification\ angular\ velocity\ in\ radians/s}}
+\DoxyCodeLine{00355\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_a7fb66a858289eb7d02ce44d81a402ece}{rate\_bf\_yaw\_sysid\_rads}}(\textcolor{keywordtype}{float}\ rate\_rads)\ \{\ \mbox{\hyperlink{class_a_c___attitude_control_aee59a7dbb66ea89dfa88ccf8789b0d14}{\_sysid\_ang\_vel\_body\_rads}}.z\ =\ rate\_rads;\ \}}
+\DoxyCodeLine{00356\ }
+\DoxyCodeLine{00357\ \ \ \ \ \textcolor{comment}{//\ Set\ x-\/axis\ system\ identification\ actuator}}
+\DoxyCodeLine{00358\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_a762407a7e93d8cdd9cf25602194bc612}{actuator\_roll\_sysid}}(\textcolor{keywordtype}{float}\ command)\ \{\ \mbox{\hyperlink{class_a_c___attitude_control_aa316d95d5f5347687e10ea9a0c4e84a8}{\_actuator\_sysid}}.x\ =\ command;\ \}}
+\DoxyCodeLine{00359\ }
+\DoxyCodeLine{00360\ \ \ \ \ \textcolor{comment}{//\ Set\ y-\/axis\ system\ identification\ actuator}}
+\DoxyCodeLine{00361\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_a025b8e2da5866f6ac4dced934b250f3d}{actuator\_pitch\_sysid}}(\textcolor{keywordtype}{float}\ command)\ \{\ \mbox{\hyperlink{class_a_c___attitude_control_aa316d95d5f5347687e10ea9a0c4e84a8}{\_actuator\_sysid}}.y\ =\ command;\ \}}
+\DoxyCodeLine{00362\ }
+\DoxyCodeLine{00363\ \ \ \ \ \textcolor{comment}{//\ Set\ z-\/axis\ system\ identification\ actuator}}
+\DoxyCodeLine{00364\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_a9db132a5dbd0b0a4b8dbe7ac76d5a6c3}{actuator\_yaw\_sysid}}(\textcolor{keywordtype}{float}\ command)\ \{\ \mbox{\hyperlink{class_a_c___attitude_control_aa316d95d5f5347687e10ea9a0c4e84a8}{\_actuator\_sysid}}.z\ =\ command;\ \}}
+\DoxyCodeLine{00365\ }
+\DoxyCodeLine{00366\ \ \ \ \ \textcolor{comment}{//\ Return\ roll\ rate\ step\ size\ in\ radians/s\ that\ results\ in\ maximum\ output\ after\ 4\ time\ steps}}
+\DoxyCodeLine{00367\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___attitude_control_a81707c8a063a129c3025c87687b06b52}{max\_rate\_step\_bf\_roll}}();}
+\DoxyCodeLine{00368\ }
+\DoxyCodeLine{00369\ \ \ \ \ \textcolor{comment}{//\ Return\ pitch\ rate\ step\ size\ in\ radians/s\ that\ results\ in\ maximum\ output\ after\ 4\ time\ steps}}
+\DoxyCodeLine{00370\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___attitude_control_a874d7c2f98a3ad251d9f91cc936694e2}{max\_rate\_step\_bf\_pitch}}();}
+\DoxyCodeLine{00371\ }
+\DoxyCodeLine{00372\ \ \ \ \ \textcolor{comment}{//\ Return\ yaw\ rate\ step\ size\ in\ radians/s\ that\ results\ in\ maximum\ output\ after\ 4\ time\ steps}}
+\DoxyCodeLine{00373\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___attitude_control_a8d9a7d9bcefcac0e41adb1136cac46a6}{max\_rate\_step\_bf\_yaw}}();}
+\DoxyCodeLine{00374\ }
+\DoxyCodeLine{00375\ \ \ \ \ \textcolor{comment}{//\ Return\ roll\ step\ size\ in\ radians\ that\ results\ in\ maximum\ output\ after\ 4\ time\ steps}}
+\DoxyCodeLine{00376\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___attitude_control_ac1746c80bb8ee8eddb2bcc6c5158fd1c}{max\_angle\_step\_bf\_roll}}()\ \{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___attitude_control_a81707c8a063a129c3025c87687b06b52}{max\_rate\_step\_bf\_roll}}()\ /\ \mbox{\hyperlink{class_a_c___attitude_control_a88a445875fb59854cb9d74fc4bda9f76}{\_p\_angle\_roll}}.kP();\ \}}
+\DoxyCodeLine{00377\ }
+\DoxyCodeLine{00378\ \ \ \ \ \textcolor{comment}{//\ Return\ pitch\ step\ size\ in\ radians\ that\ results\ in\ maximum\ output\ after\ 4\ time\ steps}}
+\DoxyCodeLine{00379\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___attitude_control_a18ad3ea19760b7a23f3980ca96e93c22}{max\_angle\_step\_bf\_pitch}}()\ \{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___attitude_control_a874d7c2f98a3ad251d9f91cc936694e2}{max\_rate\_step\_bf\_pitch}}()\ /\ \mbox{\hyperlink{class_a_c___attitude_control_a14b0482d479702ffe4c654e4341cc132}{\_p\_angle\_pitch}}.kP();\ \}}
+\DoxyCodeLine{00380\ }
+\DoxyCodeLine{00381\ \ \ \ \ \textcolor{comment}{//\ Return\ yaw\ step\ size\ in\ radians\ that\ results\ in\ maximum\ output\ after\ 4\ time\ steps}}
+\DoxyCodeLine{00382\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___attitude_control_aa4a730a59ab7eb155f7acb8b60089f56}{max\_angle\_step\_bf\_yaw}}()\ \{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___attitude_control_a8d9a7d9bcefcac0e41adb1136cac46a6}{max\_rate\_step\_bf\_yaw}}()\ /\ \mbox{\hyperlink{class_a_c___attitude_control_ac3b643ff33741d616b84c9d440cbd3ac}{\_p\_angle\_yaw}}.kP();\ \}}
+\DoxyCodeLine{00383\ }
+\DoxyCodeLine{00384\ \ \ \ \ \textcolor{comment}{//\ Return\ the\ body-\/frame\ angular\ velocity\ (in\ rad/s)\ used\ by\ the\ angular\ velocity\ controller.}}
+\DoxyCodeLine{00385\ \ \ \ \ Vector3f\ \mbox{\hyperlink{class_a_c___attitude_control_a31d06b169a8fc6c7ebf17b644e3c8597}{rate\_bf\_targets}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___attitude_control_a49194fbf986c09045ebca1c56d567850}{\_ang\_vel\_body\_rads}}\ +\ \mbox{\hyperlink{class_a_c___attitude_control_aee59a7dbb66ea89dfa88ccf8789b0d14}{\_sysid\_ang\_vel\_body\_rads}};\ \}}
+\DoxyCodeLine{00386\ }
+\DoxyCodeLine{00387\ \ \ \ \ \textcolor{comment}{//\ return\ the\ angular\ velocity\ of\ the\ target\ (setpoint)\ attitude\ rad/s}}
+\DoxyCodeLine{00388\ \ \ \ \ \textcolor{keyword}{const}\ Vector3f\&\ \mbox{\hyperlink{class_a_c___attitude_control_af9ec27d4205073b460b60829cea32244}{get\_rate\_ef\_target\_rads}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___attitude_control_a3557e1f49bfc8c49b475994644a29540}{\_euler\_rate\_target\_rads}};\ \}}
+\DoxyCodeLine{00389\ }
+\DoxyCodeLine{00390\ \ \ \ \ \textcolor{comment}{//\ Enable\ or\ disable\ body-\/frame\ feed\ forward}}
+\DoxyCodeLine{00391\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_ac0e561f6f97fdbe8092e2f02cb40bb90}{bf\_feedforward}}(\textcolor{keywordtype}{bool}\ enable\_or\_disable)\ \{\ \mbox{\hyperlink{class_a_c___attitude_control_a1812cdcd3a2069b2c9c868c93f9a7610}{\_rate\_bf\_ff\_enabled}}.set(enable\_or\_disable);\ \}}
+\DoxyCodeLine{00392\ }
+\DoxyCodeLine{00393\ \ \ \ \ \textcolor{comment}{//\ Enable\ or\ disable\ body-\/frame\ feed\ forward\ and\ save}}
+\DoxyCodeLine{00394\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_a1da892418310d6779dad6a65f66203cc}{bf\_feedforward\_save}}(\textcolor{keywordtype}{bool}\ enable\_or\_disable)\ \{\ \mbox{\hyperlink{class_a_c___attitude_control_a1812cdcd3a2069b2c9c868c93f9a7610}{\_rate\_bf\_ff\_enabled}}.set\_and\_save(enable\_or\_disable);\ \}}
+\DoxyCodeLine{00395\ }
+\DoxyCodeLine{00396\ \ \ \ \ \textcolor{comment}{//\ Return\ body-\/frame\ feed\ forward\ setting}}
+\DoxyCodeLine{00397\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_c___attitude_control_a4b0e45d449268c319b63534dccebe134}{get\_bf\_feedforward}}()\ \{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___attitude_control_a1812cdcd3a2069b2c9c868c93f9a7610}{\_rate\_bf\_ff\_enabled}};\ \}}
+\DoxyCodeLine{00398\ }
+\DoxyCodeLine{00399\ \ \ \ \ \textcolor{comment}{//\ Enable\ or\ disable\ body-\/frame\ feed\ forward}}
+\DoxyCodeLine{00400\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_a7dd813967745babdc2656ffa3d5888c0}{accel\_limiting}}(\textcolor{keywordtype}{bool}\ enable\_or\_disable);}
+\DoxyCodeLine{00401\ }
+\DoxyCodeLine{00402\ \ \ \ \ \textcolor{comment}{//\ Update\ Alt\_Hold\ angle\ maximum}}
+\DoxyCodeLine{00403\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_a5acdd6fd7b4ec664e4ca5a0b02a38f56}{update\_althold\_lean\_angle\_max}}(\textcolor{keywordtype}{float}\ throttle\_in)\ =\ 0;}
+\DoxyCodeLine{00404\ }
+\DoxyCodeLine{00405\ \ \ \ \ \textcolor{comment}{//\ Set\ output\ throttle}}
+\DoxyCodeLine{00406\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_afb7047fed5ca67153e98c7369b3b9cd7}{set\_throttle\_out}}(\textcolor{keywordtype}{float}\ throttle\_in,\ \textcolor{keywordtype}{bool}\ apply\_angle\_boost,\ \textcolor{keywordtype}{float}\ filt\_cutoff)\ =\ 0;}
+\DoxyCodeLine{00407\ }
+\DoxyCodeLine{00408\ \ \ \ \ \textcolor{comment}{//\ get\ throttle\ passed\ into\ attitude\ controller\ (i.e.\ throttle\_in\ provided\ to\ set\_throttle\_out)}}
+\DoxyCodeLine{00409\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___attitude_control_aa53f84c0932b9aca1479eb8856ab384f}{get\_throttle\_in}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___attitude_control_a26f2e6f21fdd1271288add0c10ff406a}{\_throttle\_in}};\ \}}
+\DoxyCodeLine{00410\ }
+\DoxyCodeLine{00411\ \ \ \ \ \textcolor{comment}{//\ Return\ throttle\ increase\ applied\ for\ tilt\ compensation}}
+\DoxyCodeLine{00412\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___attitude_control_af63903106003423ac4ac986695234148}{angle\_boost}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___attitude_control_a8a3bbbcb4b6a89e4c7e10875baaee466}{\_angle\_boost}};\ \}}
+\DoxyCodeLine{00413\ }
+\DoxyCodeLine{00414\ \ \ \ \ \textcolor{comment}{//\ Returns\ maximum\ allowable\ tilt\ angle\ (in\ radians)\ for\ pilot\ input\ when\ in\ altitude\ hold\ mode.}}
+\DoxyCodeLine{00415\ \ \ \ \ \textcolor{comment}{//\ Used\ to\ limit\ lean\ angle\ based\ on\ available\ thrust\ margin,\ prioritising\ altitude\ stability.}}
+\DoxyCodeLine{00416\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___attitude_control_a3aa081a11e8d9327a62a3c58c3930585}{get\_althold\_lean\_angle\_max\_rad}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00417\ }
+\DoxyCodeLine{00418\ \ \ \ \ \textcolor{comment}{//\ Returns\ maximum\ allowable\ tilt\ angle\ (in\ centidegrees)\ for\ pilot\ input\ when\ in\ altitude\ hold\ mode.}}
+\DoxyCodeLine{00419\ \ \ \ \ \textcolor{comment}{//\ See\ get\_althold\_lean\_angle\_max\_rad()\ for\ full\ details.}}
+\DoxyCodeLine{00420\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___attitude_control_a2605215f1bab54ad3019b70b5a6aab85}{get\_althold\_lean\_angle\_max\_cd}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00421\ }
+\DoxyCodeLine{00422\ \ \ \ \ \textcolor{comment}{//\ Return\ configured\ tilt\ angle\ limit\ in\ centidegrees}}
+\DoxyCodeLine{00423\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___attitude_control_aba75eb8a9d4ffec5efb4a5ff6c5a8858}{lean\_angle\_max\_cd}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00424\ }
+\DoxyCodeLine{00425\ \ \ \ \ \textcolor{comment}{//\ Return\ configured\ tilt\ angle\ limit\ in\ radians}}
+\DoxyCodeLine{00426\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___attitude_control_a69cc4586514fa620200eb76eb8738f42}{lean\_angle\_max\_rad}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00427\ }
+\DoxyCodeLine{00428\ \ \ \ \ \textcolor{comment}{//\ Return\ tilt\ angle\ in\ degrees}}
+\DoxyCodeLine{00429\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___attitude_control_aa976234920645cbbfc21588fe5d8bf04}{lean\_angle\_deg}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ degrees(\mbox{\hyperlink{class_a_c___attitude_control_aaa65c4aa50702f411ddbf86df1859cab}{\_thrust\_angle\_rad}});\ \}}
+\DoxyCodeLine{00430\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___attitude_control_ace1144f9ea6f188977a832b7679b3bf9}{lean\_angle\_rad}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___attitude_control_aaa65c4aa50702f411ddbf86df1859cab}{\_thrust\_angle\_rad}};\ \}}
+\DoxyCodeLine{00431\ }
+\DoxyCodeLine{00432\ \ \ \ \ \textcolor{comment}{//\ Calculates\ the\ velocity\ correction\ from\ an\ angle\ error,\ applying\ acceleration/deceleration\ limits\ and\ a\ simple\ jerk-\/limiting\ mechanism\ via\ the\ smoothing\ gain.}}
+\DoxyCodeLine{00433\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_adb80db0d86490c44a1253d2df75ef5e5}{attitude\_command\_model}}(\textcolor{keywordtype}{float}\ error\_angle,\ \textcolor{keywordtype}{float}\ desired\_ang\_vel,\ \textcolor{keywordtype}{float}\&\ target\_ang\_vel,\ \textcolor{keywordtype}{float}\&\ target\_ang\_accel,\ \textcolor{keywordtype}{float}\ max\_ang\_vel,\ \textcolor{keywordtype}{float}\ accel\_max,\ \textcolor{keywordtype}{float}\ input\_tc,\ \textcolor{keywordtype}{float}\ dt)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00434\ }
+\DoxyCodeLine{00435\ \ \ \ \ \textcolor{comment}{//\ calculates\ the\ expected\ angular\ velocity\ correction\ from\ an\ angle\ error\ based\ on\ the\ AC\_AttitudeControl\ settings.}}
+\DoxyCodeLine{00436\ \ \ \ \ \textcolor{comment}{//\ This\ function\ can\ be\ used\ to\ predict\ the\ delay\ associated\ with\ angle\ requests.}}
+\DoxyCodeLine{00437\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_acd1a0a396681f865b924f4dd047d7b7d}{command\_model\_rate\_predictor}}(\textcolor{keyword}{const}\ Vector2f\ \&error\_angle\_rad,\ Vector2f\&\ target\_ang\_vel\_rads,\ Vector2f\&\ target\_ang\_accel\_rads,\ \textcolor{keywordtype}{float}\ dt)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00438\ }
+\DoxyCodeLine{00439\ \ \ \ \ \textcolor{comment}{//\ Limits\ angular\ velocity\ in\ roll,\ pitch,\ and\ yaw.}}
+\DoxyCodeLine{00440\ \ \ \ \ \textcolor{comment}{//\ Roll\ and\ pitch\ are\ coupled:\ when\ both\ limits\ are\ set,\ they\ are\ scaled}}
+\DoxyCodeLine{00441\ \ \ \ \ \textcolor{comment}{//\ proportionally\ as\ a\ 2D\ vector,\ preserving\ their\ ratio.\ Yaw\ is\ clamped\ independently}}
+\DoxyCodeLine{00442\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_a75e57bc280452ba0761a74188df7ee6e}{ang\_vel\_limit}}(Vector3f\&\ euler\_rad,\ \textcolor{keywordtype}{float}\ ang\_vel\_roll\_max\_rads,\ \textcolor{keywordtype}{float}\ ang\_vel\_pitch\_max\_rads,\ \textcolor{keywordtype}{float}\ ang\_vel\_yaw\_max\_rads)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00443\ }
+\DoxyCodeLine{00444\ \ \ \ \ \textcolor{comment}{//\ translates\ body\ frame\ rotation\ rates\ and\ acceleration\ limits\ to\ the\ euler\ axis}}
+\DoxyCodeLine{00445\ \ \ \ \ Vector3f\ \mbox{\hyperlink{class_a_c___attitude_control_ad7bb6a4ebc8cbafa4593e214c1813f57}{body\_to\_euler\_limit}}(\textcolor{keyword}{const}\ Quaternion\ \&att,\ \textcolor{keyword}{const}\ Vector3f\ \&body\_limit);}
+\DoxyCodeLine{00446\ }
+\DoxyCodeLine{00447\ \ \ \ \ \textcolor{comment}{//\ Calculates\ the\ body\ frame\ angular\ velocities\ to\ follow\ the\ target\ attitude}}
+\DoxyCodeLine{00448\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_a65607a66ec1be6555943c966df75b912}{update\_attitude\_target}}();}
+\DoxyCodeLine{00449\ }
+\DoxyCodeLine{00450\ \ \ \ \ \textcolor{comment}{//\ thrust\_heading\_rotation\_angles\ -\/\ calculates\ two\ ordered\ rotations\ to\ move\ the\ attitude\_body\ quaternion\ to\ the\ attitude\_target\ quaternion.}}
+\DoxyCodeLine{00451\ \ \ \ \ \textcolor{comment}{//\ The\ maximum\ error\ in\ the\ yaw\ axis\ is\ limited\ based\ on\ the\ angle\ yaw\ P\ value\ and\ acceleration.}}
+\DoxyCodeLine{00452\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_ab10c6f2c0bd2cd067445ba17085b0704}{thrust\_heading\_rotation\_angles}}(Quaternion\&\ attitude\_target,\ \textcolor{keyword}{const}\ Quaternion\&\ attitude\_body,\ Vector3f\&\ attitude\_error\_rad,\ \textcolor{keywordtype}{float}\&\ thrust\_angle\_rad,\ \textcolor{keywordtype}{float}\&\ thrust\_error\_angle\_rad)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00453\ }
+\DoxyCodeLine{00454\ \ \ \ \ \textcolor{comment}{//\ thrust\_vector\_rotation\_angles\ -\/\ calculates\ two\ ordered\ rotations\ to\ move\ the\ attitude\_body\ quaternion\ to\ the\ attitude\_target\ quaternion.}}
+\DoxyCodeLine{00455\ \ \ \ \ \textcolor{comment}{//\ The\ first\ rotation\ corrects\ the\ thrust\ vector\ and\ the\ second\ rotation\ corrects\ the\ heading\ vector.}}
+\DoxyCodeLine{00456\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_a009858276b5c5c60fdc04e3342e32aec}{thrust\_vector\_rotation\_angles}}(\textcolor{keyword}{const}\ Quaternion\&\ attitude\_target,\ \textcolor{keyword}{const}\ Quaternion\&\ attitude\_body,\ Quaternion\&\ thrust\_vector\_correction,\ Vector3f\&\ attitude\_error\_rad,\ \textcolor{keywordtype}{float}\&\ thrust\_angle\_rad,\ \textcolor{keywordtype}{float}\&\ thrust\_error\_angle\_rad)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00457\ }
+\DoxyCodeLine{00458\ \ \ \ \ \textcolor{comment}{//\ sanity\ check\ parameters.\ \ should\ be\ called\ once\ before\ take-\/off}}
+\DoxyCodeLine{00459\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_a1945b2549c520bfa6d619256e065800d}{parameter\_sanity\_check}}()\ \{\}}
+\DoxyCodeLine{00460\ }
+\DoxyCodeLine{00461\ \ \ \ \ \textcolor{comment}{//\ Optional\ override:\ sets\ the\ notch\ filter\ sample\ rate\ for\ rate\ PID\ controllers\ (if\ supported).}}
+\DoxyCodeLine{00462\ \ \ \ \ \textcolor{comment}{//\ Default\ implementation\ is\ empty.}}
+\DoxyCodeLine{00463\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_a835fd543ff5177e0e1c36fcd577e936f}{set\_notch\_sample\_rate}}(\textcolor{keywordtype}{float}\ sample\_rate)\ \{\}}
+\DoxyCodeLine{00464\ }
+\DoxyCodeLine{00465\ \ \ \ \ \textcolor{comment}{//\ Returns\ true\ if\ throttle\ RPY\ mix\ is\ at\ its\ minimum\ value.}}
+\DoxyCodeLine{00466\ \ \ \ \ \textcolor{comment}{//\ Used\ to\ determine\ if\ attitude\ control\ should\ be\ reduced\ in\ favor\ of\ vertical\ thrust.}}
+\DoxyCodeLine{00467\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_c___attitude_control_ac600e1aa17babb27644d48ed122e8fdd}{is\_throttle\_mix\_min}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \textcolor{keyword}{true};\ \}}
+\DoxyCodeLine{00468\ }
+\DoxyCodeLine{00469\ \ \ \ \ \textcolor{comment}{//\ control\ rpy\ throttle\ mix}}
+\DoxyCodeLine{00470\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_a50af20180f5d75244da4be49e36fc408}{set\_throttle\_mix\_min}}()\ \{\}}
+\DoxyCodeLine{00471\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_a3c8f01eb5925996d40bf2322c6cba9aa}{set\_throttle\_mix\_man}}()\ \{\}}
+\DoxyCodeLine{00472\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_a716d2cb6b85a1f660617e59d2d0f7f7e}{set\_throttle\_mix\_max}}(\textcolor{keywordtype}{float}\ ratio)\ \{\}}
+\DoxyCodeLine{00473\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_a94b4a840793e5e913356dbdb43f38959}{set\_throttle\_mix\_value}}(\textcolor{keywordtype}{float}\ value)\ \{\}}
+\DoxyCodeLine{00474\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___attitude_control_a72d02886e36b184666fe9b06c85cbd2d}{get\_throttle\_mix}}(\textcolor{keywordtype}{void})\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ 0;\ \}}
+\DoxyCodeLine{00475\ }
+\DoxyCodeLine{00476\ \ \ \ \ \textcolor{comment}{//\ enable\ use\ of\ flybar\ passthrough\ on\ heli}}
+\DoxyCodeLine{00477\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_a0166487717d2f95bbb73d0b49d48ab30}{use\_flybar\_passthrough}}(\textcolor{keywordtype}{bool}\ passthrough,\ \textcolor{keywordtype}{bool}\ tail\_passthrough)\ \{\}}
+\DoxyCodeLine{00478\ }
+\DoxyCodeLine{00479\ \ \ \ \ \textcolor{comment}{//\ use\_leaky\_i\ -\/\ controls\ whether\ we\ use\ leaky\ i\ term\ for\ body-\/frame\ to\ motor\ output\ stage\ on\ heli}}
+\DoxyCodeLine{00480\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_aca6fe61212cb9ddb0172c4cc459ebf2b}{use\_leaky\_i}}(\textcolor{keywordtype}{bool}\ leaky\_i)\ \{\}}
+\DoxyCodeLine{00481\ }
+\DoxyCodeLine{00482\ \ \ \ \ \textcolor{comment}{//\ set\_hover\_roll\_scalar\ -\/\ scales\ Hover\ Roll\ Trim\ parameter.\ To\ be\ used\ by\ vehicle\ code\ according\ to\ vehicle\ condition.}}
+\DoxyCodeLine{00483\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_a1eba5c8d341163c2d758d57b026c3dbc}{set\_hover\_roll\_trim\_scalar}}(\textcolor{keywordtype}{float}\ scalar)\ \{\}}
+\DoxyCodeLine{00484\ }
+\DoxyCodeLine{00485\ \ \ \ \ \textcolor{comment}{//\ Return\ angle\ in\ centidegrees\ to\ be\ added\ to\ roll\ angle\ for\ hover\ collective\ learn.\ Used\ by\ heli\ to\ counteract}}
+\DoxyCodeLine{00486\ \ \ \ \ \textcolor{comment}{//\ tail\ rotor\ thrust\ in\ hover.\ Overloaded\ by\ AC\_Attitude\_Heli\ to\ return\ angle.}}
+\DoxyCodeLine{00487\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___attitude_control_a3eb78d10963b77361c2c097b3d62fd2b}{get\_roll\_trim\_cd}}()\ \{\ \textcolor{keywordflow}{return}\ 0;\}}
+\DoxyCodeLine{00488\ }
+\DoxyCodeLine{00489\ \ \ \ \ \textcolor{comment}{//\ Return\ angle\ in\ radians\ to\ be\ added\ to\ roll\ angle.\ Used\ by\ heli\ to\ counteract}}
+\DoxyCodeLine{00490\ \ \ \ \ \textcolor{comment}{//\ tail\ rotor\ thrust\ in\ hover.\ Overloaded\ by\ AC\_Attitude\_Heli\ to\ return\ angle.}}
+\DoxyCodeLine{00491\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___attitude_control_a73581aa5627c12757ba1542dbdef0d01}{get\_roll\_trim\_rad}}()\ \{\ \textcolor{keywordflow}{return}\ cd\_to\_rad(\mbox{\hyperlink{class_a_c___attitude_control_a3eb78d10963b77361c2c097b3d62fd2b}{get\_roll\_trim\_cd}}());\ \}}
+\DoxyCodeLine{00492\ }
+\DoxyCodeLine{00493\ \ \ \ \ \textcolor{comment}{//\ passthrough\_bf\_roll\_pitch\_rate\_yaw\_norm\ -\/\ roll,\ pitch\ and\ yaw\ passed\ through\ directly\ to\ the\ motor\ mixers}}
+\DoxyCodeLine{00494\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_a63e8ed8035102807847a9c094cdca640}{passthrough\_bf\_roll\_pitch\_rate\_yaw\_norm}}(\textcolor{keywordtype}{float}\ roll\_passthrough\_norm,\ \textcolor{keywordtype}{float}\ pitch\_passthrough\_norm,\ \textcolor{keywordtype}{float}\ yaw\_passthrough\_norm)\ \{\};}
+\DoxyCodeLine{00495\ }
+\DoxyCodeLine{00496\ \ \ \ \ \textcolor{comment}{//\ provide\ feedback\ on\ whether\ arming\ would\ be\ a\ good\ idea\ right\ now:}}
+\DoxyCodeLine{00497\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_c___attitude_control_ac6d9372593dc21ea2987ed487f4ddc23}{pre\_arm\_checks}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *param\_prefix,}
+\DoxyCodeLine{00498\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{char}\ *failure\_msg,}
+\DoxyCodeLine{00499\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ uint8\_t\ failure\_msg\_len);}
+\DoxyCodeLine{00500\ }
+\DoxyCodeLine{00501\ \ \ \ \ \textcolor{comment}{//\ enable\ inverted\ flight\ on\ backends\ that\ support\ it}}
+\DoxyCodeLine{00502\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_afb1851de53aa10eea350aedc1980192d}{set\_inverted\_flight}}(\textcolor{keywordtype}{bool}\ inverted)\ \{\}}
+\DoxyCodeLine{00503\ }
+\DoxyCodeLine{00504\ \ \ \ \ \textcolor{comment}{//\ enable\ accessor\ for\ inverted\ flight\ flag\ on\ backends\ that\ support\ it}}
+\DoxyCodeLine{00505\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_c___attitude_control_a5e7a0675df9cb70a1f120fe27af454ff}{get\_inverted\_flight}}()\ \{\ \textcolor{keywordflow}{return}\ \textcolor{keyword}{false};\}}
+\DoxyCodeLine{00506\ }
+\DoxyCodeLine{00507\ \ \ \ \ \textcolor{comment}{//\ get\ the\ slew\ rate\ value\ for\ roll,\ pitch\ and\ yaw,\ for\ oscillation\ detection\ in\ lua\ scripts}}
+\DoxyCodeLine{00508\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_a7b27a0df03395050432940febab322e4}{get\_rpy\_srate}}(\textcolor{keywordtype}{float}\ \&roll\_srate,\ \textcolor{keywordtype}{float}\ \&pitch\_srate,\ \textcolor{keywordtype}{float}\ \&yaw\_srate);}
+\DoxyCodeLine{00509\ \ \ \ \ }
+\DoxyCodeLine{00510\ \ \ \ \ \textcolor{comment}{//\ Sets\ the\ roll\ and\ pitch\ rate\ shaping\ time\ constant}}
+\DoxyCodeLine{00511\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_afa8b1cdff046449c5bd24e642970647e}{set\_roll\_pitch\_rate\_tc}}(\textcolor{keywordtype}{float}\ input\_tc)\ \{\ \mbox{\hyperlink{class_a_c___attitude_control_a6e9305aaa56286f468da2b6eaa67faac}{\_rate\_rp\_tc}}\ =\ input\_tc;\ \}}
+\DoxyCodeLine{00512\ }
+\DoxyCodeLine{00513\ \ \ \ \ \textcolor{comment}{//\ Sets\ the\ yaw\ rate\ shaping\ time\ constant}}
+\DoxyCodeLine{00514\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_a2fd0ee59fdbb7339d7d6c535534e9a2b}{set\_yaw\_rate\_tc}}(\textcolor{keywordtype}{float}\ input\_tc)\ \{\ \mbox{\hyperlink{class_a_c___attitude_control_ad84350a6d48e8b1b97acc813dcddd552}{\_rate\_y\_tc}}\ =\ input\_tc;\ \}}
+\DoxyCodeLine{00515\ }
+\DoxyCodeLine{00516\ \ \ \ \ \textcolor{comment}{//\ setup\ a\ one\ loop\ angle\ P\ scale\ multiplier.\ This\ replaces\ any\ previous\ scale\ applied}}
+\DoxyCodeLine{00517\ \ \ \ \ \textcolor{comment}{//\ so\ should\ only\ be\ used\ when\ only\ one\ source\ of\ scaling\ is\ needed}}
+\DoxyCodeLine{00518\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_a3014280ec032b34d316adc4609d56f1f}{set\_angle\_P\_scale}}(\textcolor{keyword}{const}\ Vector3f\ \&angle\_P\_scale)\ \{\ \mbox{\hyperlink{class_a_c___attitude_control_a392ae8994da67bb8a72cb1947724e3b1}{\_angle\_P\_scale}}\ =\ angle\_P\_scale;\ \}}
+\DoxyCodeLine{00519\ }
+\DoxyCodeLine{00520\ \ \ \ \ \textcolor{comment}{//\ setup\ a\ one\ loop\ angle\ P\ scale\ multiplier,\ multiplying\ by\ any}}
+\DoxyCodeLine{00521\ \ \ \ \ \textcolor{comment}{//\ previously\ applied\ scale\ from\ this\ loop.\ This\ allows\ for\ more}}
+\DoxyCodeLine{00522\ \ \ \ \ \textcolor{comment}{//\ than\ one\ type\ of\ scale\ factor\ to\ be\ applied\ for\ different}}
+\DoxyCodeLine{00523\ \ \ \ \ \textcolor{comment}{//\ purposes}}
+\DoxyCodeLine{00524\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_a231d31f099229f0508ec44102646cc64}{set\_angle\_P\_scale\_mult}}(\textcolor{keyword}{const}\ Vector3f\ \&angle\_P\_scale)\ \{\ \mbox{\hyperlink{class_a_c___attitude_control_a392ae8994da67bb8a72cb1947724e3b1}{\_angle\_P\_scale}}\ *=\ angle\_P\_scale;\ \}}
+\DoxyCodeLine{00525\ }
+\DoxyCodeLine{00526\ \ \ \ \ \textcolor{comment}{//\ get\ the\ value\ of\ the\ angle\ P\ scale\ that\ was\ used\ in\ the\ last\ loop}}
+\DoxyCodeLine{00527\ \ \ \ \ \textcolor{keyword}{const}\ Vector3f\ \&\mbox{\hyperlink{class_a_c___attitude_control_aa6659423ddd88066ee601ef08673f3d1}{get\_last\_angle\_P\_scale}}(\textcolor{keywordtype}{void})\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___attitude_control_a6cb4fcd1ba7538e9b1a38ed559d8550d}{\_angle\_P\_scale\_used}};\ \}}
+\DoxyCodeLine{00528\ \ \ \ \ }
+\DoxyCodeLine{00529\ \ \ \ \ \textcolor{comment}{//\ setup\ a\ one\ loop\ PD\ scale\ multiplier,\ multiplying\ by\ any}}
+\DoxyCodeLine{00530\ \ \ \ \ \textcolor{comment}{//\ previously\ applied\ scale\ from\ this\ loop.\ This\ allows\ for\ more}}
+\DoxyCodeLine{00531\ \ \ \ \ \textcolor{comment}{//\ than\ one\ type\ of\ scale\ factor\ to\ be\ applied\ for\ different}}
+\DoxyCodeLine{00532\ \ \ \ \ \textcolor{comment}{//\ purposes}}
+\DoxyCodeLine{00533\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_a61badb118cd2a4b59a2ce88b2be4c44b}{set\_PD\_scale\_mult}}(\textcolor{keyword}{const}\ Vector3f\ \&pd\_scale)\ \{\ \mbox{\hyperlink{class_a_c___attitude_control_ab22b4666f23c7c5aa8cbf7d84f980a02}{\_pd\_scale}}\ *=\ pd\_scale;\ \}}
+\DoxyCodeLine{00534\ }
+\DoxyCodeLine{00535\ \ \ \ \ \textcolor{comment}{//\ setup\ a\ one\ loop\ I\ scale\ multiplier,\ multiplying\ by\ any}}
+\DoxyCodeLine{00536\ \ \ \ \ \textcolor{comment}{//\ previously\ applied\ scale\ from\ this\ loop.\ This\ allows\ for\ more}}
+\DoxyCodeLine{00537\ \ \ \ \ \textcolor{comment}{//\ than\ one\ type\ of\ scale\ factor\ to\ be\ applied\ for\ different}}
+\DoxyCodeLine{00538\ \ \ \ \ \textcolor{comment}{//\ purposes}}
+\DoxyCodeLine{00539\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_a145f0543c55ee83f4d0084cab9510a76}{set\_I\_scale\_mult}}(\textcolor{keyword}{const}\ Vector3f\ \&i\_scale)\ \{\ \mbox{\hyperlink{class_a_c___attitude_control_adab12b2e639dcbadabd5e56906495207}{\_i\_scale}}\ *=\ i\_scale;\ \}}
+\DoxyCodeLine{00540\ }
+\DoxyCodeLine{00541\ \ \ \ \ \textcolor{comment}{//\ scale\ I\ to\ represent\ the\ control\ given\ by\ angle\ P}}
+\DoxyCodeLine{00542\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_a407cafe403a7461061dcec1ac12f0b1e}{scale\_I\_to\_angle\_P}}();}
+\DoxyCodeLine{00543\ }
+\DoxyCodeLine{00544\ \ \ \ \ \textcolor{comment}{//\ write\ RATE\ message}}
+\DoxyCodeLine{00545\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_ade584731fd383a94703e7246f9e5b88a}{Write\_Rate}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{class_a_c___pos_control}{AC\_PosControl}}\ \&pos\_control)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00546\ }
+\DoxyCodeLine{00547\ \ \ \ \ \textcolor{comment}{//\ write\ ANG\ message}}
+\DoxyCodeLine{00548\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_af3b3ee7b828c608a292f2a517b60ebcb}{Write\_ANG}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00549\ }
+\DoxyCodeLine{00550\ \ \ \ \ \textcolor{comment}{//\ perform\ any\ required\ parameter\ conversions}}
+\DoxyCodeLine{00551\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_a2777a46bcb2940de8850cc22abc60475}{convert\_parameters}}();}
+\DoxyCodeLine{00552\ }
+\DoxyCodeLine{00553\ \ \ \ \ \textcolor{comment}{//\ User\ settable\ parameters}}
+\DoxyCodeLine{00554\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_a_p___param_1_1_group_info}{AP\_Param::GroupInfo}}\ \mbox{\hyperlink{class_a_c___attitude_control_aea278512f8734b6e222a165b924f45f1}{var\_info}}[];}
+\DoxyCodeLine{00555\ }
+\DoxyCodeLine{00556\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ Vector3f\ \mbox{\hyperlink{class_a_c___attitude_control_a48aa65e9ef2323fb4873812af3637b2c}{VECTORF\_111}}\{1.0f,1.0f,1.0f\};}
+\DoxyCodeLine{00557\ }
+\DoxyCodeLine{00558\ \textcolor{keyword}{protected}:}
+\DoxyCodeLine{00559\ }
+\DoxyCodeLine{00560\ \ \ \ \ \textcolor{comment}{//\ Update\ rate\_target\_ang\_vel\ using\ attitude\_error\_rot\_vec\_rad}}
+\DoxyCodeLine{00561\ \ \ \ \ Vector3f\ \mbox{\hyperlink{class_a_c___attitude_control_a7f7cec9628825614829c5372500d07a2}{update\_ang\_vel\_target\_from\_att\_error}}(\textcolor{keyword}{const}\ Vector3f\ \&attitude\_error\_rot\_vec\_rad);}
+\DoxyCodeLine{00562\ }
+\DoxyCodeLine{00563\ \ \ \ \ \textcolor{comment}{//\ Returns\ the\ most\ recent\ angular\ velocity\ reading\ (rad/s)\ for\ the\ rate\ controller.}}
+\DoxyCodeLine{00564\ \ \ \ \ \textcolor{comment}{//\ Ensures\ minimum\ latency\ when\ rate\ control\ is\ run\ before\ or\ after\ attitude\ control.}}
+\DoxyCodeLine{00565\ \ \ \ \ \textcolor{keyword}{const}\ Vector3f\ \mbox{\hyperlink{class_a_c___attitude_control_afe69e2aacbffbefa29e34086011e9876}{get\_latest\_gyro}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00566\ }
+\DoxyCodeLine{00567\ \ \ \ \ \textcolor{comment}{//\ Maximum\ rate\ the\ yaw\ target\ can\ be\ updated\ in\ Loiter,\ RTL,\ Auto\ flight\ modes}}
+\DoxyCodeLine{00568\ \ \ \ \ AP\_Float\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control_ac914dae848b203d5516f414436289c08}{\_rate\_wp\_yaw\_max\_degs}};}
+\DoxyCodeLine{00569\ }
+\DoxyCodeLine{00570\ \ \ \ \ \textcolor{comment}{//\ Maximum\ angular\ velocity\ (in\ degrees/second)\ for\ earth-\/frame\ roll,\ pitch\ and\ yaw\ axis}}
+\DoxyCodeLine{00571\ \ \ \ \ AP\_Float\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control_ae9b3e02636fb3c835f509c5effcb46c3}{\_ang\_vel\_roll\_max\_degs}};}
+\DoxyCodeLine{00572\ \ \ \ \ AP\_Float\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control_a1662235ad435a3ada98f6bb7ab714daf}{\_ang\_vel\_pitch\_max\_degs}};}
+\DoxyCodeLine{00573\ \ \ \ \ AP\_Float\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control_ab758619af12f9046e1a3e927be3b8a1f}{\_ang\_vel\_yaw\_max\_degs}};}
+\DoxyCodeLine{00574\ }
+\DoxyCodeLine{00575\ \ \ \ \ \textcolor{comment}{//\ Maximum\ rotation\ acceleration\ for\ earth-\/frame\ roll\ axis}}
+\DoxyCodeLine{00576\ \ \ \ \ AP\_Float\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control_abdcfccde3b7f6242cf9479c9149b47f2}{\_accel\_roll\_max\_degss}};}
+\DoxyCodeLine{00577\ }
+\DoxyCodeLine{00578\ \ \ \ \ \textcolor{comment}{//\ Maximum\ rotation\ acceleration\ for\ earth-\/frame\ pitch\ axis}}
+\DoxyCodeLine{00579\ \ \ \ \ AP\_Float\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control_a2827745525e5066fb57ae7ccf74d7faa}{\_accel\_pitch\_max\_degss}};}
+\DoxyCodeLine{00580\ }
+\DoxyCodeLine{00581\ \ \ \ \ \textcolor{comment}{//\ Maximum\ rotation\ acceleration\ for\ earth-\/frame\ yaw\ axis}}
+\DoxyCodeLine{00582\ \ \ \ \ AP\_Float\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control_af168ada6bb792f8afce8977123e886f9}{\_accel\_yaw\_max\_degss}};}
+\DoxyCodeLine{00583\ }
+\DoxyCodeLine{00584\ \ \ \ \ \textcolor{comment}{//\ Enable/Disable\ body\ frame\ rate\ feed\ forward}}
+\DoxyCodeLine{00585\ \ \ \ \ AP\_Int8\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control_a1812cdcd3a2069b2c9c868c93f9a7610}{\_rate\_bf\_ff\_enabled}};}
+\DoxyCodeLine{00586\ }
+\DoxyCodeLine{00587\ \ \ \ \ \textcolor{comment}{//\ Enable/Disable\ angle\ boost}}
+\DoxyCodeLine{00588\ \ \ \ \ AP\_Int8\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control_aad5d524734552143a1abf9637bbb5aca}{\_angle\_boost\_enabled}};}
+\DoxyCodeLine{00589\ }
+\DoxyCodeLine{00590\ \ \ \ \ \textcolor{comment}{//\ angle\ controller\ P\ objects}}
+\DoxyCodeLine{00591\ \ \ \ \ \mbox{\hyperlink{class_a_c___p}{AC\_P}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control_a88a445875fb59854cb9d74fc4bda9f76}{\_p\_angle\_roll}};}
+\DoxyCodeLine{00592\ \ \ \ \ \mbox{\hyperlink{class_a_c___p}{AC\_P}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control_a14b0482d479702ffe4c654e4341cc132}{\_p\_angle\_pitch}};}
+\DoxyCodeLine{00593\ \ \ \ \ \mbox{\hyperlink{class_a_c___p}{AC\_P}}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control_ac3b643ff33741d616b84c9d440cbd3ac}{\_p\_angle\_yaw}};}
+\DoxyCodeLine{00594\ }
+\DoxyCodeLine{00595\ \ \ \ \ \textcolor{comment}{//\ Angle\ limit\ time\ constant\ (to\ maintain\ altitude)}}
+\DoxyCodeLine{00596\ \ \ \ \ AP\_Float\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control_a6c541e00c04987847c5ca06f012f0dca}{\_angle\_limit\_tc}};}
+\DoxyCodeLine{00597\ }
+\DoxyCodeLine{00598\ \ \ \ \ \textcolor{comment}{//\ Time\ constant\ [s]\ used\ to\ smooth\ user/control\ input\ changes\ before\ being\ passed\ to\ the\ rate\ controller.\ }}
+\DoxyCodeLine{00599\ \ \ \ \ \textcolor{comment}{//\ Affects\ angular\ response\ stiffness.}}
+\DoxyCodeLine{00600\ \ \ \ \ AP\_Float\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control_a60e382a809b46d7ea7d7b92873a12ec9}{\_input\_tc}};}
+\DoxyCodeLine{00601\ }
+\DoxyCodeLine{00602\ \ \ \ \ \textcolor{comment}{//\ Controller\ gain\ multiplyer\ to\ be\ used\ when\ landed}}
+\DoxyCodeLine{00603\ \ \ \ \ AP\_Float\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control_ada309d04857734f0e1a9d6dc3d988b68}{\_land\_roll\_mult}};}
+\DoxyCodeLine{00604\ \ \ \ \ AP\_Float\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control_ad1f1a055bba29398d41f5e653843e081}{\_land\_pitch\_mult}};}
+\DoxyCodeLine{00605\ \ \ \ \ AP\_Float\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control_a3a3776c00a250c1edc442a35eebaf2d8}{\_land\_yaw\_mult}};}
+\DoxyCodeLine{00606\ }
+\DoxyCodeLine{00607\ \ \ \ \ \textcolor{comment}{//\ Angle\ limit}}
+\DoxyCodeLine{00608\ \ \ \ \ AP\_Float\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control_a38220f8666179fd739dc94e71d280de3}{\_angle\_max\_deg}};}
+\DoxyCodeLine{00609\ }
+\DoxyCodeLine{00610\ \ \ \ \ \textcolor{comment}{//\ Latest\ body-\/frame\ gyro\ measurement\ (rad/s)\ used\ by\ rate\ controller}}
+\DoxyCodeLine{00611\ \ \ \ \ Vector3f\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control_ac3be973e023c2c93e0c140056e0cc81d}{\_rate\_gyro\_rads}};}
+\DoxyCodeLine{00612\ \ \ \ \ \textcolor{comment}{//\ timestamp\ of\ the\ latest\ gyro\ measurement\ (in\ microseconds)\ value\ used\ by\ the\ rate\ controller}}
+\DoxyCodeLine{00613\ \ \ \ \ uint64\_t\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control_a8517401931a8d8be3a4ab22eb282ca43}{\_rate\_gyro\_time\_us}};}
+\DoxyCodeLine{00614\ }
+\DoxyCodeLine{00615\ \ \ \ \ \textcolor{comment}{//\ Intersampling\ period\ in\ seconds}}
+\DoxyCodeLine{00616\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control_aeedcd3a22c25af367042b4f4491375d0}{\_dt\_s}};}
+\DoxyCodeLine{00617\ }
+\DoxyCodeLine{00618\ \ \ \ \ \textcolor{comment}{//\ This\ represents\ a\ 321-\/intrinsic\ rotation\ in\ NED\ frame\ to\ the\ target\ (setpoint)}}
+\DoxyCodeLine{00619\ \ \ \ \ \textcolor{comment}{//\ attitude\ used\ in\ the\ attitude\ controller,\ in\ radians.}}
+\DoxyCodeLine{00620\ \ \ \ \ Vector3f\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control_ad346b2bde77f78e86b22051cd55cfd88}{\_euler\_angle\_target\_rad}};}
+\DoxyCodeLine{00621\ }
+\DoxyCodeLine{00622\ \ \ \ \ \textcolor{comment}{//\ This\ represents\ the\ angular\ velocity\ of\ the\ target\ (setpoint)\ attitude\ used\ in}}
+\DoxyCodeLine{00623\ \ \ \ \ \textcolor{comment}{//\ the\ attitude\ controller\ as\ 321-\/intrinsic\ euler\ angle\ derivatives,\ in\ radians\ per}}
+\DoxyCodeLine{00624\ \ \ \ \ \textcolor{comment}{//\ second.}}
+\DoxyCodeLine{00625\ \ \ \ \ Vector3f\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control_a3557e1f49bfc8c49b475994644a29540}{\_euler\_rate\_target\_rads}};}
+\DoxyCodeLine{00626\ }
+\DoxyCodeLine{00627\ \ \ \ \ \textcolor{comment}{//\ This\ represents\ a\ quaternion\ rotation\ in\ NED\ frame\ to\ the\ target\ (setpoint)}}
+\DoxyCodeLine{00628\ \ \ \ \ \textcolor{comment}{//\ attitude\ used\ in\ the\ attitude\ controller.}}
+\DoxyCodeLine{00629\ \ \ \ \ Quaternion\ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control_a094b0832f504105bb8bff311fe5fc7a5}{\_attitude\_target}};}
+\DoxyCodeLine{00630\ }
+\DoxyCodeLine{00631\ \ \ \ \ \textcolor{comment}{//\ This\ represents\ the\ angular\ velocity\ of\ the\ target\ (setpoint)\ attitude\ used\ in}}
+\DoxyCodeLine{00632\ \ \ \ \ \textcolor{comment}{//\ the\ attitude\ controller\ as\ an\ angular\ velocity\ vector,\ in\ radians\ per\ second\ in}}
+\DoxyCodeLine{00633\ \ \ \ \ \textcolor{comment}{//\ the\ target\ attitude\ frame.}}
+\DoxyCodeLine{00634\ \ \ \ \ Vector3f\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control_a93c0bc0652179c0c7cb8cdadd6e190b9}{\_ang\_vel\_target\_rads}};}
+\DoxyCodeLine{00635\ \ \ \ \ Vector3f\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control_ae89bf3152e50291f7ed3a390b3873ff3}{\_ang\_accel\_target\_rads}};}
+\DoxyCodeLine{00636\ }
+\DoxyCodeLine{00637\ \ \ \ \ \textcolor{comment}{//\ This\ represents\ the\ angular\ velocity\ in\ radians\ per\ second\ in\ the\ body\ frame,\ used\ in\ the\ angular}}
+\DoxyCodeLine{00638\ \ \ \ \ \textcolor{comment}{//\ velocity\ controller\ and\ most\ importantly\ the\ rate\ controller.}}
+\DoxyCodeLine{00639\ \ \ \ \ Vector3f\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control_a49194fbf986c09045ebca1c56d567850}{\_ang\_vel\_body\_rads}};}
+\DoxyCodeLine{00640\ }
+\DoxyCodeLine{00641\ \ \ \ \ \textcolor{comment}{//\ This\ is\ the\ angular\ velocity\ in\ radians\ per\ second\ in\ the\ body\ frame,\ added\ to\ the\ output\ angular}}
+\DoxyCodeLine{00642\ \ \ \ \ \textcolor{comment}{//\ attitude\ controller\ by\ the\ System\ Identification\ Mode.}}
+\DoxyCodeLine{00643\ \ \ \ \ \textcolor{comment}{//\ It\ is\ reset\ to\ zero\ immediately\ after\ it\ is\ used.}}
+\DoxyCodeLine{00644\ \ \ \ \ Vector3f\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control_aee59a7dbb66ea89dfa88ccf8789b0d14}{\_sysid\_ang\_vel\_body\_rads}};}
+\DoxyCodeLine{00645\ }
+\DoxyCodeLine{00646\ \ \ \ \ \textcolor{comment}{//\ System\ Identification\ actuator\ override\ applied\ to\ motor\ commands.\ }}
+\DoxyCodeLine{00647\ \ \ \ \ \textcolor{comment}{//\ This\ is\ a\ unitless\ signal\ added\ post-\/PID\ for\ excitation\ purposes\ and\ is\ reset\ every\ loop.}}
+\DoxyCodeLine{00648\ \ \ \ \ \textcolor{comment}{//\ It\ is\ reset\ to\ zero\ immediately\ after\ it\ is\ used.}}
+\DoxyCodeLine{00649\ \ \ \ \ Vector3f\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control_aa316d95d5f5347687e10ea9a0c4e84a8}{\_actuator\_sysid}};}
+\DoxyCodeLine{00650\ }
+\DoxyCodeLine{00651\ \ \ \ \ \textcolor{comment}{//\ This\ represents\ a\ quaternion\ attitude\ error\ in\ the\ body\ frame,\ used\ for\ inertial\ frame\ reset\ handling.}}
+\DoxyCodeLine{00652\ \ \ \ \ Quaternion\ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control_afc8136ec01e75a09a3405acd13a8c38a}{\_attitude\_ang\_error}};}
+\DoxyCodeLine{00653\ }
+\DoxyCodeLine{00654\ \ \ \ \ \textcolor{comment}{//\ The\ angle\ between\ the\ target\ thrust\ vector\ and\ the\ current\ thrust\ vector.}}
+\DoxyCodeLine{00655\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control_aaa65c4aa50702f411ddbf86df1859cab}{\_thrust\_angle\_rad}};}
+\DoxyCodeLine{00656\ }
+\DoxyCodeLine{00657\ \ \ \ \ \textcolor{comment}{//\ The\ angle\ between\ the\ target\ thrust\ vector\ and\ the\ current\ thrust\ vector.}}
+\DoxyCodeLine{00658\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control_a63375ff5afb8ac926f134554690575d6}{\_thrust\_error\_angle\_rad}};}
+\DoxyCodeLine{00659\ }
+\DoxyCodeLine{00660\ \ \ \ \ \textcolor{comment}{//\ throttle\ provided\ as\ input\ to\ attitude\ controller.\ \ This\ does\ not\ include\ angle\ boost.}}
+\DoxyCodeLine{00661\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control_a26f2e6f21fdd1271288add0c10ff406a}{\_throttle\_in}}\ =\ 0.0f;}
+\DoxyCodeLine{00662\ }
+\DoxyCodeLine{00663\ \ \ \ \ \textcolor{comment}{//\ Throttle\ increase\ applied\ to\ maintain\ vertical\ thrust\ during\ attitude\ tilt.\ }}
+\DoxyCodeLine{00664\ \ \ \ \ \textcolor{comment}{//\ Used\ logging\ for\ logging\ and\ diagnostics.}}
+\DoxyCodeLine{00665\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control_a8a3bbbcb4b6a89e4c7e10875baaee466}{\_angle\_boost}};}
+\DoxyCodeLine{00666\ }
+\DoxyCodeLine{00667\ \ \ \ \ \textcolor{comment}{//\ Specifies\ whether\ the\ attitude\ controller\ should\ use\ the\ square\ root\ controller\ in\ the\ attitude\ correction.}}
+\DoxyCodeLine{00668\ \ \ \ \ \textcolor{comment}{//\ This\ is\ used\ during\ Autotune\ to\ ensure\ the\ P\ term\ is\ tuned\ without\ being\ influenced\ by\ the\ acceleration\ limit\ of\ the\ square\ root\ controller.}}
+\DoxyCodeLine{00669\ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control_afc96dca80a54bc872d36461a9793a458}{\_use\_sqrt\_controller}};}
+\DoxyCodeLine{00670\ }
+\DoxyCodeLine{00671\ \ \ \ \ \textcolor{comment}{//\ Filtered\ Alt\_Hold\ lean\ angle\ max\ -\/\ used\ to\ limit\ lean\ angle\ when\ throttle\ is\ saturated\ using\ Alt\_Hold}}
+\DoxyCodeLine{00672\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control_abd6303dc69563f9e3e914cddf9b9594b}{\_althold\_lean\_angle\_max\_rad}}\ =\ 0.0f;}
+\DoxyCodeLine{00673\ }
+\DoxyCodeLine{00674\ \ \ \ \ \textcolor{comment}{//\ desired\ throttle\_low\_comp\ value,\ actual\ throttle\_low\_comp\ is\ slewed\ towards\ this\ value\ over\ 1\string~2\ seconds}}
+\DoxyCodeLine{00675\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control_a2bb569cd49c85aba8c1ede15ce831d38}{\_throttle\_rpy\_mix\_desired}};}
+\DoxyCodeLine{00676\ }
+\DoxyCodeLine{00677\ \ \ \ \ \textcolor{comment}{//\ mix\ between\ throttle\ and\ hover\ throttle\ for\ 0\ to\ 1\ and\ ratio\ above\ hover\ throttle\ for\ >1}}
+\DoxyCodeLine{00678\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control_a84e555b08f4200920bb983c551b57cce}{\_throttle\_rpy\_mix}};}
+\DoxyCodeLine{00679\ }
+\DoxyCodeLine{00680\ \ \ \ \ \textcolor{comment}{//\ Yaw\ feed\ forward\ percent\ to\ allow\ zero\ yaw\ actuator\ output\ during\ extreme\ roll\ and\ pitch\ corrections}}
+\DoxyCodeLine{00681\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control_a32582c9153069b5af635b00a9a1ed878}{\_feedforward\_scalar}}\ =\ 1.0f;}
+\DoxyCodeLine{00682\ }
+\DoxyCodeLine{00683\ \ \ \ \ \textcolor{comment}{//\ Rate\ controller\ input\ smoothing\ time\ constants}}
+\DoxyCodeLine{00684\ \ \ \ \ \textcolor{comment}{//\ Time\ constant\ for\ shaping\ roll/pitch\ rate\ input\ [s]}}
+\DoxyCodeLine{00685\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control_a6e9305aaa56286f468da2b6eaa67faac}{\_rate\_rp\_tc}};}
+\DoxyCodeLine{00686\ \ \ \ \ \textcolor{comment}{//\ Time\ constant\ for\ shaping\ yaw\ rate\ input\ [s]}}
+\DoxyCodeLine{00687\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control_ad84350a6d48e8b1b97acc813dcddd552}{\_rate\_y\_tc}};}
+\DoxyCodeLine{00688\ }
+\DoxyCodeLine{00689\ \ \ \ \ \textcolor{comment}{//\ Active\ scaling\ applied\ to\ Angle\ P\ gains\ for\ roll,\ pitch,\ yaw}}
+\DoxyCodeLine{00690\ \ \ \ \ Vector3f\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control_a392ae8994da67bb8a72cb1947724e3b1}{\_angle\_P\_scale}}\{1,1,1\};}
+\DoxyCodeLine{00691\ }
+\DoxyCodeLine{00692\ \ \ \ \ \textcolor{comment}{//\ Active\ scaling\ applied\ to\ Angle\ P\ gains\ this\ loop\ (for\ logging/debugging)}}
+\DoxyCodeLine{00693\ \ \ \ \ Vector3f\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control_a6cb4fcd1ba7538e9b1a38ed559d8550d}{\_angle\_P\_scale\_used}};}
+\DoxyCodeLine{00694\ }
+\DoxyCodeLine{00695\ \ \ \ \ \textcolor{comment}{//\ Proportional-\/Derivative\ gains\ applied\ dynamically\ per\ axis}}
+\DoxyCodeLine{00696\ \ \ \ \ Vector3f\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control_ab22b4666f23c7c5aa8cbf7d84f980a02}{\_pd\_scale}}\{1,1,1\};}
+\DoxyCodeLine{00697\ }
+\DoxyCodeLine{00698\ \ \ \ \ \textcolor{comment}{//\ Proportional-\/Derivative\ gains\ this\ loop\ (for\ logging/debugging)}}
+\DoxyCodeLine{00699\ \ \ \ \ Vector3f\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control_a7288e7c70ec3a62c913c80abdae20f69}{\_pd\_scale\_used}};}
+\DoxyCodeLine{00700\ }
+\DoxyCodeLine{00701\ \ \ \ \ \textcolor{comment}{//\ Integrator\ gains\ applied\ dynamically\ per\ axis}}
+\DoxyCodeLine{00702\ \ \ \ \ Vector3f\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control_adab12b2e639dcbadabd5e56906495207}{\_i\_scale}}\{1,1,1\};}
+\DoxyCodeLine{00703\ }
+\DoxyCodeLine{00704\ \ \ \ \ \textcolor{comment}{//\ Integrator\ gains\ this\ loop\ (for\ logging/debugging)}}
+\DoxyCodeLine{00705\ \ \ \ \ Vector3f\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control_a58c1b8c03c09393e99acc06ec329a5f8}{\_i\_scale\_used}};}
+\DoxyCodeLine{00706\ }
+\DoxyCodeLine{00707\ \ \ \ \ \textcolor{comment}{//\ Ratio\ of\ normal\ to\ reduced\ rate\ controller\ gain\ when\ landed\ to\ suppress\ ground\ resonance}}
+\DoxyCodeLine{00708\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control_afe2623ba5a2e9e1a379c6557ad802025}{\_landed\_gain\_ratio}};}
+\DoxyCodeLine{00709\ }
+\DoxyCodeLine{00710\ \ \ \ \ \textcolor{comment}{//\ References\ to\ external\ libraries}}
+\DoxyCodeLine{00711\ \ \ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{class_a_p___a_h_r_s___view}{AP\_AHRS\_View}}\&\ \ \mbox{\hyperlink{class_a_c___attitude_control_ac2103403600b54e8430aa9379dbe6a6a}{\_ahrs}};}
+\DoxyCodeLine{00712\ \ \ \ \ \mbox{\hyperlink{class_a_p___motors}{AP\_Motors}}\&\ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control_a00bf6c6881bb98149ef36f14533f95cd}{\_motors}};}
+\DoxyCodeLine{00713\ }
+\DoxyCodeLine{00714\ \ \ \ \ \textcolor{keyword}{static}\ \mbox{\hyperlink{class_a_c___attitude_control_ad3aaa73282ac0e8da902fa5e8380b310}{AC\_AttitudeControl}}\ *\mbox{\hyperlink{class_a_c___attitude_control_a669bdea0fc215ee3920ef0da4abc907d}{\_singleton}};}
+\DoxyCodeLine{00715\ }
+\DoxyCodeLine{00716\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00717\ \ \ \ \ \textcolor{comment}{//\ structure\ for\ angle\ and/or\ rate\ target}}
+\DoxyCodeLine{00718\ \ \ \ \ \textcolor{keyword}{enum\ class}\ \mbox{\hyperlink{class_a_c___attitude_control_a9ef41391e6870e2d35a9a21fb23e1438}{HeadingMode}}\ \{}
+\DoxyCodeLine{00719\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control_a9ef41391e6870e2d35a9a21fb23e1438a370703b513fa2e8fb745dea272f5a48f}{Angle\_Only}},}
+\DoxyCodeLine{00720\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control_a9ef41391e6870e2d35a9a21fb23e1438ac8ee6ca36290f2472c976a38d92a180b}{Angle\_And\_Rate}},}
+\DoxyCodeLine{00721\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control_a9ef41391e6870e2d35a9a21fb23e1438a1900d0708accf9eda8ef25eb26077456}{Rate\_Only}}}
+\DoxyCodeLine{00722\ \ \ \ \ \};}
+\DoxyCodeLine{00723\ \ \ \ \ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_a_c___attitude_control_1_1_heading_command}{HeadingCommand}}\ \{}
+\DoxyCodeLine{00724\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{struct_a_c___attitude_control_1_1_heading_command_a108d8b8899881cefd0453a4055fbdd00}{yaw\_angle\_rad}};}
+\DoxyCodeLine{00725\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{struct_a_c___attitude_control_1_1_heading_command_a0d425cc5299e96837951350845b502ef}{yaw\_rate\_rads}};}
+\DoxyCodeLine{00726\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control_a9ef41391e6870e2d35a9a21fb23e1438}{HeadingMode}}\ \mbox{\hyperlink{struct_a_c___attitude_control_1_1_heading_command_a900106933d2308569799fccf4f11c0d5}{heading\_mode}};}
+\DoxyCodeLine{00727\ \ \ \ \ \};}
+\DoxyCodeLine{00728\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___attitude_control_ab2acdf9337854daee754e40e9c0379de}{input\_thrust\_vector\_heading}}(\textcolor{keyword}{const}\ Vector3f\&\ thrust\_vector,\ \mbox{\hyperlink{struct_a_c___attitude_control_1_1_heading_command}{HeadingCommand}}\ heading);}
+\DoxyCodeLine{00729\ \};}
+
+\end{DoxyCode}

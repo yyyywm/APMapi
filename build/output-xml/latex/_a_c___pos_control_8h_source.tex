@@ -1,0 +1,788 @@
+\doxysection{AC\+\_\+\+Pos\+Control.\+h}
+\hypertarget{_a_c___pos_control_8h_source}{}\label{_a_c___pos_control_8h_source}\index{/Users/ywm/Desktop/Flight/ardupilot/libraries/AC\_AttitudeControl/AC\_PosControl.h@{/Users/ywm/Desktop/Flight/ardupilot/libraries/AC\_AttitudeControl/AC\_PosControl.h}}
+\mbox{\hyperlink{_a_c___pos_control_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ <AP\_Common/AP\_Common.h>}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{_a_p___param_8h}{AP\_Param/AP\_Param.h}}>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <AP\_Math/AP\_Math.h>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{_a_c___p_8h}{AC\_PID/AC\_P.h}}>}\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ P\ library}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{_a_c___p_i_d_8h}{AC\_PID/AC\_PID.h}}>}\ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ PID\ library}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{_a_c___p__1_d_8h}{AC\_PID/AC\_P\_1D.h}}>}\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ P\ library\ (1-\/axis)}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{_a_c___p__2_d_8h}{AC\_PID/AC\_P\_2D.h}}>}\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ P\ library\ (2-\/axis)}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{_a_c___p_i__2_d_8h}{AC\_PID/AC\_PI\_2D.h}}>}\ \ \ \ \ \ \ \ \textcolor{comment}{//\ PI\ library\ (2-\/axis)}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{_a_c___p_i_d___basic_8h}{AC\_PID/AC\_PID\_Basic.h}}>}\ \ \ \ \textcolor{comment}{//\ PID\ library\ (1-\/axis)}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{_a_c___p_i_d__2_d_8h}{AC\_PID/AC\_PID\_2D.h}}>}\ \ \ \ \ \ \ \textcolor{comment}{//\ PID\ library\ (2-\/axis)}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ <AP\_Scripting/AP\_Scripting\_config.h>}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_a_c___attitude_control_8h}{AC\_AttitudeControl.h}}"{}}\ \ \ \ \ \textcolor{comment}{//\ Attitude\ control\ library}}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#include\ <AP\_Logger/LogStructure.h>}}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ \textcolor{comment}{//\ position\ controller\ default\ definitions}}
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#define\ POSCONTROL\_ACCEL\_NE\_MSS\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 1.0f\ \ \ \ }\textcolor{comment}{//\ default\ horizontal\ acceleration\ in\ m/s².\ This\ is\ overwritten\ by\ waypoint\ and\ loiter\ controllers}}
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#define\ POSCONTROL\_JERK\_NE\_MSSS\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 5.0f\ \ \ \ }\textcolor{comment}{//\ default\ horizontal\ jerk\ m/s³}}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00022\ \textcolor{preprocessor}{\#define\ POSCONTROL\_STOPPING\_DIST\_UP\_MAX\_M\ \ \ \ \ \ \ 3.0f\ \ \ \ }\textcolor{comment}{//\ max\ stopping\ distance\ (in\ m)\ vertically\ while\ climbing}}
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#define\ POSCONTROL\_STOPPING\_DIST\_DOWN\_MAX\_M\ \ \ \ \ 2.0f\ \ \ \ }\textcolor{comment}{//\ max\ stopping\ distance\ (in\ m)\ vertically\ while\ descending}}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ \textcolor{preprocessor}{\#define\ POSCONTROL\_SPEED\_MS\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 5.0f\ \ \ \ }\textcolor{comment}{//\ default\ horizontal\ speed\ in\ m/s}}
+\DoxyCodeLine{00026\ \textcolor{preprocessor}{\#define\ POSCONTROL\_SPEED\_DOWN\_MS\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 1.5f\ \ \ \ }\textcolor{comment}{//\ default\ descent\ rate\ in\ m/s}}
+\DoxyCodeLine{00027\ \textcolor{preprocessor}{\#define\ POSCONTROL\_SPEED\_UP\_MS\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 2.5f\ \ \ \ }\textcolor{comment}{//\ default\ climb\ rate\ in\ m/s}}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00029\ \textcolor{preprocessor}{\#define\ POSCONTROL\_ACCEL\_D\_MSS\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 2.5f\ \ \ \ }\textcolor{comment}{//\ default\ vertical\ acceleration\ in\ m/s²}}
+\DoxyCodeLine{00030\ \textcolor{preprocessor}{\#define\ POSCONTROL\_JERK\_D\_MSSS\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 5.0f\ \ \ \ }\textcolor{comment}{//\ default\ vertical\ jerk\ m/s³}}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ \textcolor{preprocessor}{\#define\ POSCONTROL\_THROTTLE\_CUTOFF\_FREQ\_HZ\ \ \ \ \ \ 2.0f\ \ \ \ }\textcolor{comment}{//\ low-\/pass\ filter\ on\ acceleration\ error\ (unit:\ Hz)}}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00034\ \textcolor{preprocessor}{\#define\ POSCONTROL\_OVERSPEED\_GAIN\_U\ \ \ \ \ \ \ \ \ \ \ \ \ 2.0f\ \ \ \ }\textcolor{comment}{//\ gain\ controlling\ rate\ at\ which\ z-\/axis\ speed\ is\ brought\ back\ within\ SPEED\_UP\ and\ SPEED\_DOWN\ range}}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00036\ \textcolor{preprocessor}{\#define\ POSCONTROL\_RELAX\_TC\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ 0.16f\ \ \ }\textcolor{comment}{//\ This\ is\ used\ to\ decay\ the\ I\ term\ to\ 5\%\ in\ half\ a\ second}}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00038\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_a_c___pos_control_a5770f9243472547651b1d10e00d1ee85}{AC\_PosControl}}}
+\DoxyCodeLine{00039\ \{}
+\DoxyCodeLine{00040\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00043\ \ \ \ \ \mbox{\hyperlink{class_a_c___pos_control_a5770f9243472547651b1d10e00d1ee85}{AC\_PosControl}}(\mbox{\hyperlink{class_a_p___a_h_r_s___view}{AP\_AHRS\_View}}\&\ \mbox{\hyperlink{_b_a_r_o__generic_8cpp_a82e1ddfe4434568cad8c0e1902b52737}{ahrs}},\ \textcolor{keyword}{const}\ \textcolor{keyword}{class}\ \mbox{\hyperlink{class_a_p___motors}{AP\_Motors}}\&\ \mbox{\hyperlink{_a_p___motors__test_8cpp_ae9423e0933058bde714e7a4c915a7df9}{motors}},\ \mbox{\hyperlink{class_a_c___attitude_control}{AC\_AttitudeControl}}\&\ attitude\_control);}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00045\ \ \ \ \ \textcolor{comment}{//\ do\ not\ allow\ copying}}
+\DoxyCodeLine{00046\ \ \ \ \ \mbox{\hyperlink{class_a_c___pos_control_a6e0334766f37e4a3696bcc517e28750e}{CLASS\_NO\_COPY}}(\mbox{\hyperlink{class_a_c___pos_control_a5770f9243472547651b1d10e00d1ee85}{AC\_PosControl}});}
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00048\ \ \ \ \ \textcolor{comment}{//\ Sets\ the\ timestep\ between\ controller\ updates\ (seconds).}}
+\DoxyCodeLine{00049\ \ \ \ \ \textcolor{comment}{//\ This\ should\ match\ the\ IMU\ sample\ time\ used\ by\ the\ controller.}}
+\DoxyCodeLine{00050\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_a1fa89b5a54bebc807c21fdd10a523a55}{set\_dt\_s}}(\textcolor{keywordtype}{float}\ dt)\ \{\ \mbox{\hyperlink{class_a_c___pos_control_a8f034dec07e4151c59c2eef72840d8ec}{\_dt\_s}}\ =\ dt;\ \}}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00052\ \ \ \ \ \textcolor{comment}{//\ Returns\ the\ timestep\ used\ in\ the\ controller\ update\ (seconds).}}
+\DoxyCodeLine{00053\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___pos_control_a801b6b834217557f27670b11dd1d845a}{get\_dt\_s}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___pos_control_a8f034dec07e4151c59c2eef72840d8ec}{\_dt\_s}};\ \}}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00055\ \ \ \ \ \textcolor{comment}{//\ Updates\ internal\ NED\ position\ and\ velocity\ estimates\ from\ AHRS.}}
+\DoxyCodeLine{00056\ \ \ \ \ \textcolor{comment}{//\ Falls\ back\ to\ vertical-\/only\ data\ if\ horizontal\ velocity\ or\ position\ is\ invalid\ or\ vibration\ forces\ it.}}
+\DoxyCodeLine{00057\ \ \ \ \ \textcolor{comment}{//\ When\ high\_vibes\ is\ true,\ forces\ use\ of\ vertical\ fallback\ for\ velocity.}}
+\DoxyCodeLine{00058\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_a271b2ba1ccb388ae1ca4f9ee2e9f5456}{update\_estimates}}(\textcolor{keywordtype}{bool}\ high\_vibes\ =\ \textcolor{keyword}{false});}
+\DoxyCodeLine{00059\ }
+\DoxyCodeLine{00060\ \ \ \ \ \textcolor{comment}{//\ Returns\ the\ jerk\ limit\ for\ horizontal\ path\ shaping\ in\ m/s³.}}
+\DoxyCodeLine{00061\ \ \ \ \ \textcolor{comment}{//\ Used\ to\ constrain\ acceleration\ changes\ in\ trajectory\ generation.}}
+\DoxyCodeLine{00062\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___pos_control_aad905d0659b75ca6cfb20c3d024e9199}{get\_shaping\_jerk\_NE\_msss}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___pos_control_a0878ce56a211cd9bdaa35fa57abded46}{\_shaping\_jerk\_ne\_msss}};\ \}}
+\DoxyCodeLine{00063\ }
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00069\ \ \ \ \ \textcolor{comment}{//\ Sets\ a\ new\ NED\ position\ target\ in\ meters\ and\ computes\ a\ jerk-\/limited\ trajectory.}}
+\DoxyCodeLine{00070\ \ \ \ \ \textcolor{comment}{//\ Updates\ internal\ acceleration\ commands\ using\ a\ smooth\ kinematic\ path\ constrained}}
+\DoxyCodeLine{00071\ \ \ \ \ \textcolor{comment}{//\ by\ configured\ acceleration\ and\ jerk\ limits.\ }}
+\DoxyCodeLine{00072\ \ \ \ \ \textcolor{comment}{//\ The\ path\ can\ be\ offset\ vertically\ to\ follow\ the\ terrain\ by\ providing\ the\ current\ }}
+\DoxyCodeLine{00073\ \ \ \ \ \textcolor{comment}{//\ terrain\ level\ in\ the\ NED\ frame\ and\ the\ terrain\ margin.\ Terrain\ margin\ is\ used\ to}}
+\DoxyCodeLine{00074\ \ \ \ \ \textcolor{comment}{//\ constrain\ horizontal\ velocity\ to\ avoid\ vertical\ buffer\ violation.}}
+\DoxyCodeLine{00075\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_abf1f045a5847022be5c09b84433778c1}{input\_pos\_NED\_m}}(\textcolor{keyword}{const}\ Vector3p\&\ pos\_ned\_m,\ \textcolor{keywordtype}{float}\ pos\_terrain\_target\_d\_m,\ \textcolor{keywordtype}{float}\ terrain\_margin\_m);}
+\DoxyCodeLine{00076\ }
+\DoxyCodeLine{00077\ \ \ \ \ \textcolor{comment}{//\ Returns\ a\ scaling\ factor\ for\ horizontal\ velocity\ in\ m/s\ to\ ensure}}
+\DoxyCodeLine{00078\ \ \ \ \ \textcolor{comment}{//\ the\ vertical\ controller\ maintains\ a\ safe\ distance\ above\ terrain.}}
+\DoxyCodeLine{00079\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___pos_control_a323d257ef16aef56761090baf7f7a118}{terrain\_scaler\_D\_m}}(\textcolor{keywordtype}{float}\ pos\_terrain\_d\_m,\ \textcolor{keywordtype}{float}\ terrain\_margin\_m)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00080\ }
+\DoxyCodeLine{00084\ }
+\DoxyCodeLine{00085\ \ \ \ \ \textcolor{comment}{//\ Sets\ maximum\ horizontal\ speed\ (cm/s)\ and\ acceleration\ (cm/s²)\ for\ NE-\/axis\ shaping.}}
+\DoxyCodeLine{00086\ \ \ \ \ \textcolor{comment}{//\ Can\ be\ called\ anytime;\ transitions\ are\ handled\ smoothly.}}
+\DoxyCodeLine{00087\ \ \ \ \ \textcolor{comment}{//\ All\ arguments\ should\ be\ positive.}}
+\DoxyCodeLine{00088\ \ \ \ \ \textcolor{comment}{//\ See\ NE\_set\_max\_speed\_accel\_m()\ for\ full\ details.}}
+\DoxyCodeLine{00089\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_abecad445cc8fc9caf729f60f36366781}{NE\_set\_max\_speed\_accel\_cm}}(\textcolor{keywordtype}{float}\ speed\_cms,\ \textcolor{keywordtype}{float}\ accel\_cmss);}
+\DoxyCodeLine{00090\ }
+\DoxyCodeLine{00091\ \ \ \ \ \textcolor{comment}{//\ Sets\ maximum\ horizontal\ speed\ (m/s)\ and\ acceleration\ (m/s²)\ for\ NE-\/axis\ shaping.}}
+\DoxyCodeLine{00092\ \ \ \ \ \textcolor{comment}{//\ These\ values\ constrain\ the\ kinematic\ trajectory\ used\ by\ the\ lateral\ controller.}}
+\DoxyCodeLine{00093\ \ \ \ \ \textcolor{comment}{//\ All\ arguments\ should\ be\ positive.}}
+\DoxyCodeLine{00094\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_a13c275cf1735e7e20b337f2045563052}{NE\_set\_max\_speed\_accel\_m}}(\textcolor{keywordtype}{float}\ speed\_ms,\ \textcolor{keywordtype}{float}\ accel\_mss);}
+\DoxyCodeLine{00095\ }
+\DoxyCodeLine{00096\ \ \ \ \ \textcolor{comment}{//\ Sets\ horizontal\ correction\ limits\ for\ velocity\ (cm/s)\ and\ acceleration\ (cm/s²).}}
+\DoxyCodeLine{00097\ \ \ \ \ \textcolor{comment}{//\ Should\ be\ called\ only\ during\ initialization\ to\ avoid\ control\ discontinuities.}}
+\DoxyCodeLine{00098\ \ \ \ \ \textcolor{comment}{//\ All\ arguments\ should\ be\ positive.}}
+\DoxyCodeLine{00099\ \ \ \ \ \textcolor{comment}{//\ See\ NE\_set\_correction\_speed\_accel\_m()\ for\ full\ details.}}
+\DoxyCodeLine{00100\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_aa22155ab1957d44a2e7831e4af665d73}{NE\_set\_correction\_speed\_accel\_cm}}(\textcolor{keywordtype}{float}\ speed\_cms,\ \textcolor{keywordtype}{float}\ accel\_cmss);}
+\DoxyCodeLine{00101\ }
+\DoxyCodeLine{00102\ \ \ \ \ \textcolor{comment}{//\ Sets\ horizontal\ correction\ limits\ for\ velocity\ (m/s)\ and\ acceleration\ (m/s²).}}
+\DoxyCodeLine{00103\ \ \ \ \ \textcolor{comment}{//\ These\ values\ constrain\ the\ PID\ correction\ path,\ not\ the\ desired\ trajectory.}}
+\DoxyCodeLine{00104\ \ \ \ \ \textcolor{comment}{//\ All\ arguments\ should\ be\ positive.}}
+\DoxyCodeLine{00105\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_a4239c953406b7fe3e7ec3d8876a87267}{NE\_set\_correction\_speed\_accel\_m}}(\textcolor{keywordtype}{float}\ speed\_ms,\ \textcolor{keywordtype}{float}\ accel\_mss);}
+\DoxyCodeLine{00106\ }
+\DoxyCodeLine{00107\ \ \ \ \ \textcolor{comment}{//\ Returns\ maximum\ horizontal\ speed\ in\ cm/s.}}
+\DoxyCodeLine{00108\ \ \ \ \ \textcolor{comment}{//\ See\ NE\_get\_max\_speed\_ms()\ for\ full\ details.}}
+\DoxyCodeLine{00109\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___pos_control_ac26fedaf73ca7a5863b9ed79812c1e4c}{NE\_get\_max\_speed\_cms}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___pos_control_aaa24182b25cf5084dcc6b5c12f3ead26}{NE\_get\_max\_speed\_ms}}()\ *\ 100.0;\ \}}
+\DoxyCodeLine{00110\ }
+\DoxyCodeLine{00111\ \ \ \ \ \textcolor{comment}{//\ Returns\ maximum\ horizontal\ speed\ in\ m/s\ used\ for\ shaping\ the\ trajectory.}}
+\DoxyCodeLine{00112\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___pos_control_aaa24182b25cf5084dcc6b5c12f3ead26}{NE\_get\_max\_speed\_ms}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___pos_control_a01a1c485c3d90bd51938cf0b2c270f33}{\_vel\_max\_ne\_ms}};\ \}}
+\DoxyCodeLine{00113\ }
+\DoxyCodeLine{00114\ \ \ \ \ \textcolor{comment}{//\ Returns\ maximum\ horizontal\ acceleration\ in\ m/s²\ used\ for\ trajectory\ shaping.}}
+\DoxyCodeLine{00115\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___pos_control_abe08ebdde04edf34675efdc487332394}{NE\_get\_max\_accel\_mss}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___pos_control_a255d94e954e9ca936ad6ee6137d20553}{\_accel\_max\_ne\_mss}};\ \}}
+\DoxyCodeLine{00116\ }
+\DoxyCodeLine{00117\ \ \ \ \ \textcolor{comment}{//\ Sets\ maximum\ allowed\ horizontal\ position\ error\ in\ meters.}}
+\DoxyCodeLine{00118\ \ \ \ \ \textcolor{comment}{//\ Used\ to\ constrain\ the\ output\ of\ the\ horizontal\ position\ P\ controller.}}
+\DoxyCodeLine{00119\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_af1ac1695921cff25eb5a2c9cf9cc7650}{NE\_set\_pos\_error\_max\_m}}(\textcolor{keywordtype}{float}\ error\_max\_m)\ \{\ \mbox{\hyperlink{class_a_c___pos_control_ab82a61b0a26374359179e99b631938cb}{\_p\_pos\_ne\_m}}.set\_error\_max(error\_max\_m);\ \}}
+\DoxyCodeLine{00120\ }
+\DoxyCodeLine{00121\ \ \ \ \ \textcolor{comment}{//\ Returns\ maximum\ allowed\ horizontal\ position\ error\ in\ meters.}}
+\DoxyCodeLine{00122\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___pos_control_a285c0765f01548de307fc7d4fb4e010d}{NE\_get\_pos\_error\_max\_m}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___pos_control_ab82a61b0a26374359179e99b631938cb}{\_p\_pos\_ne\_m}}.get\_error\_max();\ \}}
+\DoxyCodeLine{00123\ }
+\DoxyCodeLine{00124\ \ \ \ \ \textcolor{comment}{//\ Initializes\ NE\ controller\ to\ a\ stationary\ stopping\ point\ with\ zero\ velocity\ and\ acceleration.}}
+\DoxyCodeLine{00125\ \ \ \ \ \textcolor{comment}{//\ Use\ when\ the\ expected\ trajectory\ begins\ at\ rest\ but\ the\ starting\ position\ is\ unspecified.}}
+\DoxyCodeLine{00126\ \ \ \ \ \textcolor{comment}{//\ The\ starting\ position\ can\ be\ retrieved\ with\ get\_pos\_target\_NED\_m().}}
+\DoxyCodeLine{00127\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_a84f9186ab29a9f1528280d7c997e3b2f}{NE\_init\_controller\_stopping\_point}}();}
+\DoxyCodeLine{00128\ }
+\DoxyCodeLine{00129\ \ \ \ \ \textcolor{comment}{//\ Smoothly\ decays\ NE\ acceleration\ over\ time\ to\ zero\ while\ maintaining\ current\ velocity\ and\ position.}}
+\DoxyCodeLine{00130\ \ \ \ \ \textcolor{comment}{//\ Reduces\ output\ acceleration\ by\ \string~95\%\ over\ 0.5\ seconds\ to\ avoid\ abrupt\ transitions.}}
+\DoxyCodeLine{00131\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_a76788a3f1ae7e34a7d4136ce3b0efd99}{NE\_relax\_velocity\_controller}}();}
+\DoxyCodeLine{00132\ }
+\DoxyCodeLine{00133\ \ \ \ \ \textcolor{comment}{//\ Softens\ NE\ controller\ for\ landing\ by\ reducing\ position\ error\ and\ suppressing\ I-\/term\ windup.}}
+\DoxyCodeLine{00134\ \ \ \ \ \textcolor{comment}{//\ Used\ to\ make\ descent\ behavior\ more\ stable\ near\ ground\ contact.}}
+\DoxyCodeLine{00135\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_a79570a8d69bceb955b31d94b987ca840}{NE\_soften\_for\_landing}}();}
+\DoxyCodeLine{00136\ }
+\DoxyCodeLine{00137\ \ \ \ \ \textcolor{comment}{//\ Fully\ initializes\ the\ NE\ controller\ with\ current\ position,\ velocity,\ acceleration,\ and\ attitude.}}
+\DoxyCodeLine{00138\ \ \ \ \ \textcolor{comment}{//\ Intended\ for\ normal\ startup\ when\ the\ full\ state\ is\ known.}}
+\DoxyCodeLine{00139\ \ \ \ \ \textcolor{comment}{//\ Private\ function\ shared\ by\ other\ NE\ initializers.}}
+\DoxyCodeLine{00140\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_a3f2c154b6ec4ef88c026023a8f64a722}{NE\_init\_controller}}();}
+\DoxyCodeLine{00141\ }
+\DoxyCodeLine{00142\ \ \ \ \ \textcolor{comment}{//\ Sets\ the\ desired\ NE-\/plane\ acceleration\ in\ m/s²\ using\ jerk-\/limited\ shaping.}}
+\DoxyCodeLine{00143\ \ \ \ \ \textcolor{comment}{//\ Smoothly\ transitions\ to\ the\ specified\ acceleration\ from\ current\ kinematic\ state.}}
+\DoxyCodeLine{00144\ \ \ \ \ \textcolor{comment}{//\ Constraints:\ max\ acceleration\ and\ jerk\ set\ via\ NE\_set\_max\_speed\_accel\_m().}}
+\DoxyCodeLine{00145\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_a9058842649845ba9ca7e81f24a48f4e2}{input\_accel\_NE\_m}}(\textcolor{keyword}{const}\ Vector2f\&\ accel\_ne\_msss);}
+\DoxyCodeLine{00146\ }
+\DoxyCodeLine{00147\ \ \ \ \ \textcolor{comment}{//\ Sets\ desired\ NE-\/plane\ velocity\ and\ acceleration\ (cm/s,\ cm/s²)\ using\ jerk-\/limited\ shaping.}}
+\DoxyCodeLine{00148\ \ \ \ \ \textcolor{comment}{//\ See\ input\_vel\_accel\_NE\_m()\ for\ full\ details.}}
+\DoxyCodeLine{00149\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_aa15df9accd9b438be199e18210908491}{input\_vel\_accel\_NE\_cm}}(Vector2f\&\ vel\_ne\_cms,\ \textcolor{keyword}{const}\ Vector2f\&\ accel\_ne\_cmss,\ \textcolor{keywordtype}{bool}\ limit\_output\ =\ \textcolor{keyword}{true});}
+\DoxyCodeLine{00150\ }
+\DoxyCodeLine{00151\ \ \ \ \ \textcolor{comment}{//\ Sets\ desired\ NE-\/plane\ velocity\ and\ acceleration\ (m/s,\ m/s²)\ using\ jerk-\/limited\ shaping.}}
+\DoxyCodeLine{00152\ \ \ \ \ \textcolor{comment}{//\ Calculates\ target\ acceleration\ using\ current\ kinematics\ constrained\ by\ acceleration\ and\ jerk\ limits.}}
+\DoxyCodeLine{00153\ \ \ \ \ \textcolor{comment}{//\ If\ \`{}limit\_output`\ is\ true,\ applies\ limits\ to\ total\ command\ (desired\ +\ correction).}}
+\DoxyCodeLine{00154\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_a6615be978088f3980c424cd1833b408e}{input\_vel\_accel\_NE\_m}}(Vector2f\&\ vel\_ne\_ms,\ \textcolor{keyword}{const}\ Vector2f\&\ accel\_ne\_mss,\ \textcolor{keywordtype}{bool}\ limit\_output\ =\ \textcolor{keyword}{true});}
+\DoxyCodeLine{00155\ }
+\DoxyCodeLine{00156\ \ \ \ \ \textcolor{comment}{//\ Sets\ desired\ NE\ position,\ velocity,\ and\ acceleration\ (cm,\ cm/s,\ cm/s²)\ with\ jerk-\/limited\ shaping.}}
+\DoxyCodeLine{00157\ \ \ \ \ \textcolor{comment}{//\ See\ input\_pos\_vel\_accel\_NE\_m()\ for\ full\ details.}}
+\DoxyCodeLine{00158\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_a554c3a60f0d68842ed377a731ba413a0}{input\_pos\_vel\_accel\_NE\_cm}}(Vector2p\&\ pos\_ne\_cm,\ Vector2f\&\ vel\_ne\_cms,\ \textcolor{keyword}{const}\ Vector2f\&\ accel\_ne\_cmss,\ \textcolor{keywordtype}{bool}\ limit\_output\ =\ \textcolor{keyword}{true});}
+\DoxyCodeLine{00159\ }
+\DoxyCodeLine{00160\ \ \ \ \ \textcolor{comment}{//\ Sets\ desired\ NE\ position,\ velocity,\ and\ acceleration\ (m,\ m/s,\ m/s²)\ with\ jerk-\/limited\ shaping.}}
+\DoxyCodeLine{00161\ \ \ \ \ \textcolor{comment}{//\ Calculates\ acceleration\ trajectory\ based\ on\ current\ kinematics\ and\ constraints.}}
+\DoxyCodeLine{00162\ \ \ \ \ \textcolor{comment}{//\ If\ \`{}limit\_output`\ is\ true,\ limits\ apply\ to\ full\ command\ (desired\ +\ correction).}}
+\DoxyCodeLine{00163\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_a91f014c378d259b767f4de0944da2633}{input\_pos\_vel\_accel\_NE\_m}}(Vector2p\&\ pos\_ne\_m,\ Vector2f\&\ vel\_ne\_ms,\ \textcolor{keyword}{const}\ Vector2f\&\ accel\_ne\_mss,\ \textcolor{keywordtype}{bool}\ limit\_output\ =\ \textcolor{keyword}{true});}
+\DoxyCodeLine{00164\ }
+\DoxyCodeLine{00165\ \ \ \ \ \textcolor{comment}{//\ Returns\ true\ if\ the\ NE\ position\ controller\ has\ run\ in\ the\ last\ 5\ control\ loop\ cycles.}}
+\DoxyCodeLine{00166\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_c___pos_control_af5801d0554a71df32084f5baba9ffbde}{NE\_is\_active}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00167\ }
+\DoxyCodeLine{00168\ \ \ \ \ \textcolor{comment}{//\ Disables\ NE\ position\ correction\ by\ setting\ the\ target\ position\ to\ the\ current\ position.}}
+\DoxyCodeLine{00169\ \ \ \ \ \textcolor{comment}{//\ Useful\ to\ freeze\ positional\ control\ without\ disrupting\ velocity\ control.}}
+\DoxyCodeLine{00170\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_a14c7dff1794b20fda36461139d27bf78}{NE\_stop\_pos\_stabilisation}}();}
+\DoxyCodeLine{00171\ }
+\DoxyCodeLine{00172\ \ \ \ \ \textcolor{comment}{//\ Disables\ NE\ position\ and\ velocity\ correction\ by\ setting\ target\ values\ to\ current\ state.}}
+\DoxyCodeLine{00173\ \ \ \ \ \textcolor{comment}{//\ Useful\ to\ prevent\ further\ corrections\ and\ freeze\ motion\ stabilization\ in\ NE\ axes.}}
+\DoxyCodeLine{00174\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_aa82565a90437a9c4b6d3052661e0d4c5}{NE\_stop\_vel\_stabilisation}}();}
+\DoxyCodeLine{00175\ }
+\DoxyCodeLine{00176\ \ \ \ \ \textcolor{comment}{//\ Applies\ a\ scalar\ multiplier\ to\ the\ NE\ control\ loop.}}
+\DoxyCodeLine{00177\ \ \ \ \ \textcolor{comment}{//\ Set\ to\ 0\ to\ disable\ lateral\ control;\ 1\ for\ full\ authority.}}
+\DoxyCodeLine{00178\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_a18ad3115e551d5967cf1c4905287715b}{NE\_set\_control\_scale\_factor}}(\textcolor{keywordtype}{float}\ ne\_control\_scale\_factor)\ \{}
+\DoxyCodeLine{00179\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___pos_control_a82b5169f79b1644b753bc3e9ed759dfb}{\_ne\_control\_scale\_factor}}\ =\ ne\_control\_scale\_factor;}
+\DoxyCodeLine{00180\ \ \ \ \ \}}
+\DoxyCodeLine{00181\ }
+\DoxyCodeLine{00182\ \ \ \ \ \textcolor{comment}{//\ Runs\ the\ NE-\/axis\ position\ controller,\ computing\ output\ acceleration\ from\ position\ and\ velocity\ errors.}}
+\DoxyCodeLine{00183\ \ \ \ \ \textcolor{comment}{//\ Uses\ P\ and\ PID\ controllers\ to\ generate\ corrections\ which\ are\ added\ to\ feedforward\ velocity/acceleration.}}
+\DoxyCodeLine{00184\ \ \ \ \ \textcolor{comment}{//\ Requires\ all\ desired\ targets\ to\ be\ pre-\/set\ using\ the\ input\_*\ or\ set\_*\ methods.}}
+\DoxyCodeLine{00185\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_a6590df1ff15ad386e2bbf75876480019}{NE\_update\_controller}}();}
+\DoxyCodeLine{00186\ }
+\DoxyCodeLine{00190\ }
+\DoxyCodeLine{00191\ \ \ \ \ \textcolor{comment}{//\ Sets\ maximum\ climb/descent\ rate\ (cm/s)\ and\ vertical\ acceleration\ (cm/s²)\ for\ the\ U-\/axis.}}
+\DoxyCodeLine{00192\ \ \ \ \ \textcolor{comment}{//\ Descent\ rate\ may\ be\ positive\ or\ negative\ and\ is\ always\ interpreted\ as\ a\ descent.}}
+\DoxyCodeLine{00193\ \ \ \ \ \textcolor{comment}{//\ See\ D\_set\_max\_speed\_accel\_m()\ for\ full\ details.}}
+\DoxyCodeLine{00194\ \ \ \ \ \textcolor{comment}{//\ All\ values\ must\ be\ positive.}}
+\DoxyCodeLine{00195\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_a5dac09aa3f253f6c01c30d9a055f51a3}{D\_set\_max\_speed\_accel\_cm}}(\textcolor{keywordtype}{float}\ decent\_speed\_max\_cms,\ \textcolor{keywordtype}{float}\ climb\_speed\_max\_cms,\ \textcolor{keywordtype}{float}\ accel\_max\_u\_cmss);}
+\DoxyCodeLine{00196\ }
+\DoxyCodeLine{00197\ \ \ \ \ \textcolor{comment}{//\ Sets\ maximum\ climb/descent\ rate\ (m/s)\ and\ vertical\ acceleration\ (m/s²)\ for\ the\ U-\/axis.}}
+\DoxyCodeLine{00198\ \ \ \ \ \textcolor{comment}{//\ These\ values\ are\ used\ for\ jerk-\/limited\ kinematic\ shaping\ of\ the\ vertical\ trajectory.}}
+\DoxyCodeLine{00199\ \ \ \ \ \textcolor{comment}{//\ All\ values\ must\ be\ positive.}}
+\DoxyCodeLine{00200\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_af4cb4c3007cdc5cf290e9d64548a2d87}{D\_set\_max\_speed\_accel\_m}}(\textcolor{keywordtype}{float}\ decent\_speed\_max\_ms,\ \textcolor{keywordtype}{float}\ climb\_speed\_max\_ms,\ \textcolor{keywordtype}{float}\ accel\_max\_d\_mss);}
+\DoxyCodeLine{00201\ }
+\DoxyCodeLine{00202\ \ \ \ \ \textcolor{comment}{//\ Sets\ vertical\ correction\ velocity\ and\ acceleration\ limits\ (cm/s,\ cm/s²).}}
+\DoxyCodeLine{00203\ \ \ \ \ \textcolor{comment}{//\ Should\ only\ be\ called\ during\ initialization\ to\ avoid\ discontinuities.}}
+\DoxyCodeLine{00204\ \ \ \ \ \textcolor{comment}{//\ See\ D\_set\_correction\_speed\_accel\_m()\ for\ full\ details.}}
+\DoxyCodeLine{00205\ \ \ \ \ \textcolor{comment}{//\ All\ values\ must\ be\ positive.}}
+\DoxyCodeLine{00206\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_aa3f6063e34cb1738a0c5e88e858be2a9}{D\_set\_correction\_speed\_accel\_cm}}(\textcolor{keywordtype}{float}\ decent\_speed\_max\_cms,\ \textcolor{keywordtype}{float}\ climb\_speed\_max\_cms,\ \textcolor{keywordtype}{float}\ accel\_max\_u\_cmss);}
+\DoxyCodeLine{00207\ }
+\DoxyCodeLine{00208\ \ \ \ \ \textcolor{comment}{//\ Sets\ vertical\ correction\ velocity\ and\ acceleration\ limits\ (m/s,\ m/s²).}}
+\DoxyCodeLine{00209\ \ \ \ \ \textcolor{comment}{//\ These\ values\ constrain\ the\ correction\ output\ of\ the\ PID\ controller.}}
+\DoxyCodeLine{00210\ \ \ \ \ \textcolor{comment}{//\ All\ values\ must\ be\ positive.}}
+\DoxyCodeLine{00211\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_a015a1f768ff9ef095e7364a93198b009}{D\_set\_correction\_speed\_accel\_m}}(\textcolor{keywordtype}{float}\ decent\_speed\_max\_ms,\ \textcolor{keywordtype}{float}\ climb\_speed\_max\_ms,\ \textcolor{keywordtype}{float}\ accel\_max\_d\_mss);}
+\DoxyCodeLine{00212\ }
+\DoxyCodeLine{00213\ \ \ \ \ \textcolor{comment}{//\ Returns\ maximum\ vertical\ acceleration\ in\ m/s²\ used\ for\ shaping\ the\ climb/descent\ trajectory.}}
+\DoxyCodeLine{00214\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___pos_control_ad606b3069fee8a6857e173397e1c1012}{D\_get\_max\_accel\_mss}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___pos_control_aa88dc9e75fd748a1e9b08a7f66a191cb}{\_accel\_max\_d\_mss}};\ \}}
+\DoxyCodeLine{00215\ }
+\DoxyCodeLine{00216\ \ \ \ \ \textcolor{comment}{//\ Returns\ maximum\ allowed\ positive\ (upward)\ position\ error\ in\ meters.}}
+\DoxyCodeLine{00217\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___pos_control_a7c9108dce858cc295f434d342a00a638}{get\_pos\_error\_up\_m}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___pos_control_a10b58e365e5aa40f340d2c3414341694}{\_p\_pos\_d\_m}}.get\_error\_min();\ \}}
+\DoxyCodeLine{00218\ }
+\DoxyCodeLine{00219\ \ \ \ \ \textcolor{comment}{//\ Returns\ maximum\ allowed\ negative\ (downward)\ position\ error\ in\ meters.}}
+\DoxyCodeLine{00220\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___pos_control_a5ae7df35dc5d5affeb05a1ad9ba04de6}{get\_pos\_error\_down\_m}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___pos_control_a10b58e365e5aa40f340d2c3414341694}{\_p\_pos\_d\_m}}.get\_error\_max();\ \}}
+\DoxyCodeLine{00221\ }
+\DoxyCodeLine{00222\ \ \ \ \ \textcolor{comment}{//\ Returns\ maximum\ climb\ rate\ in\ cm/s.}}
+\DoxyCodeLine{00223\ \ \ \ \ \textcolor{comment}{//\ See\ get\_max\_speed\_up\_ms()\ for\ full\ details.}}
+\DoxyCodeLine{00224\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___pos_control_ae007ed7c61ad9ea1377a1b9c9e9018aa}{get\_max\_speed\_up\_cms}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___pos_control_a003151e16ded764bc80ebba52eb387be}{get\_max\_speed\_up\_ms}}()\ *\ 100.0;\ \}}
+\DoxyCodeLine{00225\ }
+\DoxyCodeLine{00226\ \ \ \ \ \textcolor{comment}{//\ Returns\ maximum\ climb\ rate\ in\ m/s\ used\ for\ shaping\ the\ vertical\ trajectory.}}
+\DoxyCodeLine{00227\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___pos_control_a003151e16ded764bc80ebba52eb387be}{get\_max\_speed\_up\_ms}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___pos_control_a2cdc9f08bc12f4ca1d3ad3a077d56a56}{\_vel\_max\_up\_ms}};\ \}}
+\DoxyCodeLine{00228\ }
+\DoxyCodeLine{00230\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___pos_control_a2f3a8ca402a563a9cfab620b2da6ebe5}{get\_max\_speed\_down\_ms}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___pos_control_afd730499562dc41a7c48d0ed15d7cffb}{\_vel\_max\_down\_ms}};\ \}}
+\DoxyCodeLine{00231\ }
+\DoxyCodeLine{00232\ \ \ \ \ \textcolor{comment}{//\ Initializes\ U-\/axis\ controller\ to\ current\ position,\ velocity,\ and\ acceleration,\ disallowing\ descent.}}
+\DoxyCodeLine{00233\ \ \ \ \ \textcolor{comment}{//\ Used\ for\ takeoff\ or\ hold\ scenarios\ where\ downward\ motion\ is\ prohibited.}}
+\DoxyCodeLine{00234\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_a5185090629437c040bc234882170829c}{D\_init\_controller\_no\_descent}}();}
+\DoxyCodeLine{00235\ }
+\DoxyCodeLine{00236\ \ \ \ \ \textcolor{comment}{//\ Initializes\ U-\/axis\ controller\ to\ a\ stationary\ stopping\ point\ with\ zero\ velocity\ and\ acceleration.}}
+\DoxyCodeLine{00237\ \ \ \ \ \textcolor{comment}{//\ Used\ when\ the\ trajectory\ starts\ at\ rest\ but\ the\ initial\ altitude\ is\ unspecified.}}
+\DoxyCodeLine{00238\ \ \ \ \ \textcolor{comment}{//\ The\ resulting\ position\ target\ can\ be\ retrieved\ with\ get\_pos\_target\_NED\_m().}}
+\DoxyCodeLine{00239\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_a22e2f74e758b2f6e5d99132bf0d4d581}{D\_init\_controller\_stopping\_point}}();}
+\DoxyCodeLine{00240\ }
+\DoxyCodeLine{00241\ \ \ \ \ \textcolor{comment}{//\ Smoothly\ decays\ U-\/axis\ acceleration\ to\ zero\ over\ time\ while\ maintaining\ current\ vertical\ velocity.}}
+\DoxyCodeLine{00242\ \ \ \ \ \textcolor{comment}{//\ Reduces\ requested\ acceleration\ by\ \string~95\%\ every\ 0.5\ seconds\ to\ avoid\ abrupt\ transitions.}}
+\DoxyCodeLine{00243\ \ \ \ \ \textcolor{comment}{//\ \`{}throttle\_setting`\ is\ used\ to\ determine\ whether\ to\ preserve\ positive\ acceleration\ in\ low-\/thrust\ cases.}}
+\DoxyCodeLine{00244\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_a617e988b40e965c7ad895dae51c91e53}{D\_relax\_controller}}(\textcolor{keywordtype}{float}\ throttle\_setting);}
+\DoxyCodeLine{00245\ }
+\DoxyCodeLine{00246\ \ \ \ \ \textcolor{comment}{//\ Fully\ initializes\ the\ U-\/axis\ controller\ with\ current\ position,\ velocity,\ acceleration,\ and\ attitude.}}
+\DoxyCodeLine{00247\ \ \ \ \ \textcolor{comment}{//\ Used\ during\ standard\ controller\ activation\ when\ full\ state\ is\ known.}}
+\DoxyCodeLine{00248\ \ \ \ \ \textcolor{comment}{//\ Private\ function\ shared\ by\ other\ vertical\ initializers.}}
+\DoxyCodeLine{00249\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_a1b215833c3729c25677a864be1edb201}{D\_init\_controller}}();}
+\DoxyCodeLine{00250\ }
+\DoxyCodeLine{00251\ \ \ \ \ \textcolor{comment}{//\ Sets\ the\ desired\ vertical\ acceleration\ in\ m/s²\ using\ jerk-\/limited\ shaping.}}
+\DoxyCodeLine{00252\ \ \ \ \ \textcolor{comment}{//\ Smoothly\ transitions\ to\ the\ target\ acceleration\ from\ current\ kinematic\ state.}}
+\DoxyCodeLine{00253\ \ \ \ \ \textcolor{comment}{//\ Constraints:\ max\ acceleration\ and\ jerk\ set\ via\ D\_set\_max\_speed\_accel\_m().}}
+\DoxyCodeLine{00254\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_a46fd236100e2db86699b8686da9d9b41}{input\_accel\_D\_m}}(\textcolor{keywordtype}{float}\ accel\_d\_mss);}
+\DoxyCodeLine{00255\ }
+\DoxyCodeLine{00256\ \ \ \ \ \textcolor{comment}{//\ Sets\ desired\ vertical\ velocity\ and\ acceleration\ (m/s,\ m/s²)\ using\ jerk-\/limited\ shaping.}}
+\DoxyCodeLine{00257\ \ \ \ \ \textcolor{comment}{//\ Calculates\ required\ acceleration\ using\ current\ vertical\ kinematics.}}
+\DoxyCodeLine{00258\ \ \ \ \ \textcolor{comment}{//\ If\ \`{}limit\_output`\ is\ true,\ limits\ apply\ to\ the\ combined\ (desired\ +\ correction)\ command.}}
+\DoxyCodeLine{00259\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_a752fe8bcb1f73693fb45286029aba003}{input\_vel\_accel\_D\_m}}(\textcolor{keywordtype}{float}\ \&vel\_d\_ms,\ \textcolor{keywordtype}{float}\ accel\_d\_mss,\ \textcolor{keywordtype}{bool}\ limit\_output\ =\ \textcolor{keyword}{true});}
+\DoxyCodeLine{00260\ }
+\DoxyCodeLine{00261\ \ \ \ \ \textcolor{comment}{//\ Generates\ a\ vertical\ trajectory\ using\ the\ given\ climb\ rate\ in\ cm/s\ and\ jerk-\/limited\ shaping.}}
+\DoxyCodeLine{00262\ \ \ \ \ \textcolor{comment}{//\ Adjusts\ the\ internal\ target\ altitude\ based\ on\ integrated\ climb\ rate.}}
+\DoxyCodeLine{00263\ \ \ \ \ \textcolor{comment}{//\ See\ D\_set\_pos\_target\_from\_climb\_rate\_ms()\ for\ full\ details.}}
+\DoxyCodeLine{00264\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_ae48d392a750a0f1761354bf682ffc6e1}{D\_set\_pos\_target\_from\_climb\_rate\_cms}}(\textcolor{keywordtype}{float}\ climb\_rate\_cms);}
+\DoxyCodeLine{00265\ }
+\DoxyCodeLine{00266\ \ \ \ \ \textcolor{comment}{//\ Generates\ a\ vertical\ trajectory\ using\ the\ given\ climb\ rate\ in\ m/s\ and\ jerk-\/limited\ shaping.}}
+\DoxyCodeLine{00267\ \ \ \ \ \textcolor{comment}{//\ Target\ altitude\ is\ updated\ over\ time\ by\ integrating\ the\ climb\ rate.}}
+\DoxyCodeLine{00268\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_ada9fb2c90287993e5dd79c464aeaed50}{D\_set\_pos\_target\_from\_climb\_rate\_ms}}(\textcolor{keywordtype}{float}\ climb\_rate\_ms,\ \textcolor{keywordtype}{bool}\ ignore\_descent\_limit\ =\ \textcolor{keyword}{false});}
+\DoxyCodeLine{00269\ }
+\DoxyCodeLine{00270\ \ \ \ \ \textcolor{comment}{//\ Sets\ vertical\ position,\ velocity,\ and\ acceleration\ in\ cm\ using\ jerk-\/limited\ shaping.}}
+\DoxyCodeLine{00271\ \ \ \ \ \textcolor{comment}{//\ See\ input\_pos\_vel\_accel\_D\_m()\ for\ full\ details.}}
+\DoxyCodeLine{00272\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_a1b2603e9271d69b971af528cf597e790}{input\_pos\_vel\_accel\_U\_cm}}(\textcolor{keywordtype}{float}\ \&pos\_u\_cm,\ \textcolor{keywordtype}{float}\ \&vel\_u\_cms,\ \textcolor{keywordtype}{float}\ accel\_u\_cmss,\ \textcolor{keywordtype}{bool}\ limit\_output\ =\ \textcolor{keyword}{true});}
+\DoxyCodeLine{00273\ }
+\DoxyCodeLine{00274\ \ \ \ \ \textcolor{comment}{//\ Sets\ vertical\ position,\ velocity,\ and\ acceleration\ in\ meters\ using\ jerk-\/limited\ shaping.}}
+\DoxyCodeLine{00275\ \ \ \ \ \textcolor{comment}{//\ Calculates\ required\ acceleration\ using\ current\ state\ and\ constraints.}}
+\DoxyCodeLine{00276\ \ \ \ \ \textcolor{comment}{//\ If\ \`{}limit\_output`\ is\ true,\ limits\ are\ applied\ to\ combined\ (desired\ +\ correction)\ command.}}
+\DoxyCodeLine{00277\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_a92db414fb169b483df0a3ef2c9751f6d}{input\_pos\_vel\_accel\_D\_m}}(\textcolor{keywordtype}{float}\ \&pos\_d\_m,\ \textcolor{keywordtype}{float}\ \&vel\_d\_ms,\ \textcolor{keywordtype}{float}\ accel\_d\_mss,\ \textcolor{keywordtype}{bool}\ limit\_output\ =\ \textcolor{keyword}{true});}
+\DoxyCodeLine{00278\ }
+\DoxyCodeLine{00279\ \ \ \ \ \textcolor{comment}{//\ Sets\ target\ altitude\ in\ cm\ using\ jerk-\/limited\ shaping\ to\ gradually\ move\ to\ the\ new\ position.}}
+\DoxyCodeLine{00280\ \ \ \ \ \textcolor{comment}{//\ See\ D\_set\_alt\_target\_with\_slew\_m()\ for\ full\ details.}}
+\DoxyCodeLine{00281\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_a9574d4a9a9d940fd93a8f83e00d2294b}{set\_alt\_target\_with\_slew\_cm}}(\textcolor{keywordtype}{float}\ pos\_u\_cm);}
+\DoxyCodeLine{00282\ }
+\DoxyCodeLine{00283\ \ \ \ \ \textcolor{comment}{//\ Sets\ target\ altitude\ in\ meters\ using\ jerk-\/limited\ shaping.}}
+\DoxyCodeLine{00284\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_a3ba67c67c52147337378159e595855a3}{D\_set\_alt\_target\_with\_slew\_m}}(\textcolor{keywordtype}{float}\ pos\_u\_m);}
+\DoxyCodeLine{00285\ }
+\DoxyCodeLine{00286\ \ \ \ \ \textcolor{comment}{//\ Returns\ true\ if\ the\ U-\/axis\ controller\ has\ run\ in\ the\ last\ 5\ control\ loop\ cycles.}}
+\DoxyCodeLine{00287\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_c___pos_control_ad23bd8639bd3f98c924c0a74337b6a32}{D\_is\_active}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00288\ }
+\DoxyCodeLine{00289\ \ \ \ \ \textcolor{comment}{//\ Runs\ the\ vertical\ (U-\/axis)\ position\ controller.}}
+\DoxyCodeLine{00290\ \ \ \ \ \textcolor{comment}{//\ Computes\ output\ acceleration\ based\ on\ position\ and\ velocity\ errors\ using\ PID\ correction.}}
+\DoxyCodeLine{00291\ \ \ \ \ \textcolor{comment}{//\ Feedforward\ velocity\ and\ acceleration\ are\ combined\ with\ corrections\ to\ produce\ a\ smooth\ vertical\ command.}}
+\DoxyCodeLine{00292\ \ \ \ \ \textcolor{comment}{//\ Desired\ position,\ velocity,\ and\ acceleration\ must\ be\ set\ before\ calling.}}
+\DoxyCodeLine{00293\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_a36304eb75e2171d1642ebece705d7013}{D\_update\_controller}}();}
+\DoxyCodeLine{00294\ }
+\DoxyCodeLine{00295\ }
+\DoxyCodeLine{00296\ }
+\DoxyCodeLine{00300\ }
+\DoxyCodeLine{00301\ \ \ \ \ \textcolor{comment}{//\ Sets\ externally\ computed\ NED\ position,\ velocity,\ and\ acceleration\ in\ meters,\ m/s,\ and\ m/s².}}
+\DoxyCodeLine{00302\ \ \ \ \ \textcolor{comment}{//\ Use\ when\ path\ planning\ or\ shaping\ is\ done\ outside\ this\ controller.}}
+\DoxyCodeLine{00303\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_ae59b8f844f8122ba970f4f456ec5c83f}{set\_pos\_vel\_accel\_NED\_m}}(\textcolor{keyword}{const}\ Vector3p\&\ pos\_ned\_m,\ \textcolor{keyword}{const}\ Vector3f\&\ vel\_ned\_ms,\ \textcolor{keyword}{const}\ Vector3f\&\ accel\_ned\_mss);}
+\DoxyCodeLine{00304\ }
+\DoxyCodeLine{00305\ \ \ \ \ \textcolor{comment}{//\ Sets\ externally\ computed\ NE\ position,\ velocity,\ and\ acceleration\ in\ meters,\ m/s,\ and\ m/s².}}
+\DoxyCodeLine{00306\ \ \ \ \ \textcolor{comment}{//\ Use\ when\ path\ planning\ or\ shaping\ is\ done\ outside\ this\ controller.}}
+\DoxyCodeLine{00307\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_ab24a428fbc4485f5c1f57663e41a9e2e}{set\_pos\_vel\_accel\_NE\_m}}(\textcolor{keyword}{const}\ Vector2p\&\ pos\_ne\_m,\ \textcolor{keyword}{const}\ Vector2f\&\ vel\_ne\_ms,\ \textcolor{keyword}{const}\ Vector2f\&\ accel\_ne\_mss);}
+\DoxyCodeLine{00308\ }
+\DoxyCodeLine{00309\ }
+\DoxyCodeLine{00311\ }
+\DoxyCodeLine{00312\ \ \ \ \ \textcolor{comment}{//\ Returns\ the\ estimated\ position\ in\ NED\ frame,\ in\ meters\ relative\ to\ EKF\ origin.}}
+\DoxyCodeLine{00313\ \ \ \ \ \textcolor{keyword}{const}\ Vector3p\&\ \mbox{\hyperlink{class_a_c___pos_control_a8a647924a9bc3529a6ac297472b0a6a6}{get\_pos\_estimate\_NED\_m}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___pos_control_a1cb9a1835a3822dfafb2d138b0269fff}{\_pos\_estimate\_ned\_m}};\ \}}
+\DoxyCodeLine{00314\ }
+\DoxyCodeLine{00315\ \ \ \ \ \textcolor{comment}{//\ Returns\ estimated\ altitude\ above\ EKF\ origin\ in\ meters.}}
+\DoxyCodeLine{00316\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___pos_control_ae3ca2bdf39ac3e722887cf511d7de299}{get\_pos\_estimate\_U\_m}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ -\/\mbox{\hyperlink{class_a_c___pos_control_a1cb9a1835a3822dfafb2d138b0269fff}{\_pos\_estimate\_ned\_m}}.z;\ \}}
+\DoxyCodeLine{00317\ }
+\DoxyCodeLine{00318\ \ \ \ \ \textcolor{comment}{//\ Returns\ the\ target\ position\ in\ NED\ frame,\ in\ meters\ relative\ to\ EKF\ origin.}}
+\DoxyCodeLine{00319\ \ \ \ \ \textcolor{keyword}{const}\ Vector3p\&\ \mbox{\hyperlink{class_a_c___pos_control_a2a1deb5daf2eabbb371cf16e652c5728}{get\_pos\_target\_NED\_m}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___pos_control_a8409141867ebed93ad208e07d40a55dc}{\_pos\_target\_ned\_m}};\ \}}
+\DoxyCodeLine{00320\ }
+\DoxyCodeLine{00321\ \ \ \ \ \textcolor{comment}{//\ Sets\ the\ desired\ NE\ position\ in\ meters\ relative\ to\ EKF\ origin.}}
+\DoxyCodeLine{00322\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_a6810a18030c8fa6220caed82dc17b34a}{set\_pos\_desired\_NE\_m}}(\textcolor{keyword}{const}\ Vector2p\&\ pos\_desired\_ne\_m)\ \{\ \mbox{\hyperlink{class_a_c___pos_control_a9ec8f4a1357d33e171113202300bf8df}{\_pos\_desired\_ned\_m}}.xy()\ =\ pos\_desired\_ne\_m;\ \}}
+\DoxyCodeLine{00323\ }
+\DoxyCodeLine{00324\ \ \ \ \ \textcolor{comment}{//\ Returns\ the\ desired\ position\ in\ NED\ frame,\ in\ meters\ relative\ to\ EKF\ origin.}}
+\DoxyCodeLine{00325\ \ \ \ \ \textcolor{keyword}{const}\ Vector3p\&\ \mbox{\hyperlink{class_a_c___pos_control_a08d35aab5cc2956ba2ae0bcce6fc96f1}{get\_pos\_desired\_NED\_m}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___pos_control_a9ec8f4a1357d33e171113202300bf8df}{\_pos\_desired\_ned\_m}};\ \}}
+\DoxyCodeLine{00326\ }
+\DoxyCodeLine{00327\ \ \ \ \ \textcolor{comment}{//\ Returns\ target\ altitude\ above\ EKF\ origin\ in\ centimeters.}}
+\DoxyCodeLine{00328\ \ \ \ \ \textcolor{comment}{//\ See\ get\_pos\_target\_U\_m()\ for\ full\ details.}}
+\DoxyCodeLine{00329\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___pos_control_a7873b789e67ba28c851f34ff34cb03b8}{get\_pos\_target\_U\_cm}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___pos_control_ac05c4c993c49e789666e5609c425569f}{get\_pos\_target\_U\_m}}()\ *\ 100.0;\ \}}
+\DoxyCodeLine{00330\ }
+\DoxyCodeLine{00331\ \ \ \ \ \textcolor{comment}{//\ Returns\ target\ altitude\ above\ EKF\ origin\ in\ meters.}}
+\DoxyCodeLine{00332\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___pos_control_ac05c4c993c49e789666e5609c425569f}{get\_pos\_target\_U\_m}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ -\/\mbox{\hyperlink{class_a_c___pos_control_a8409141867ebed93ad208e07d40a55dc}{\_pos\_target\_ned\_m}}.z;\ \}}
+\DoxyCodeLine{00333\ }
+\DoxyCodeLine{00334\ \ \ \ \ \textcolor{comment}{//\ Sets\ desired\ altitude\ above\ EKF\ origin\ in\ centimeters.}}
+\DoxyCodeLine{00335\ \ \ \ \ \textcolor{comment}{//\ See\ set\_pos\_desired\_U\_m()\ for\ full\ details.}}
+\DoxyCodeLine{00336\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_a26a1bfa2728589956f8abf18d1a8ea26}{set\_pos\_desired\_U\_cm}}(\textcolor{keywordtype}{float}\ pos\_desired\_u\_cm)\ \{\ \mbox{\hyperlink{class_a_c___pos_control_ada7756917bed066f24fffcef0218c36a}{set\_pos\_desired\_U\_m}}(pos\_desired\_u\_cm\ *\ 0.01);\ \}}
+\DoxyCodeLine{00337\ }
+\DoxyCodeLine{00338\ \ \ \ \ \textcolor{comment}{//\ Sets\ desired\ altitude\ above\ EKF\ origin\ in\ meters.}}
+\DoxyCodeLine{00339\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_ada7756917bed066f24fffcef0218c36a}{set\_pos\_desired\_U\_m}}(\textcolor{keywordtype}{float}\ pos\_desired\_u\_m)\ \{\ \mbox{\hyperlink{class_a_c___pos_control_a9ec8f4a1357d33e171113202300bf8df}{\_pos\_desired\_ned\_m}}.z\ =\ -\/pos\_desired\_u\_m;\ \}}
+\DoxyCodeLine{00340\ }
+\DoxyCodeLine{00341\ \ \ \ \ \textcolor{comment}{//\ Returns\ desired\ altitude\ above\ EKF\ origin\ in\ centimeters.}}
+\DoxyCodeLine{00342\ \ \ \ \ \textcolor{comment}{//\ See\ get\_pos\_desired\_U\_m()\ for\ full\ details.}}
+\DoxyCodeLine{00343\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___pos_control_a6f37d0100eeab037c7b208d4335ed3b7}{get\_pos\_desired\_U\_cm}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___pos_control_aa43dcaf18818d0156784dd2519816ce9}{get\_pos\_desired\_U\_m}}()\ *\ 100.0;\ \}}
+\DoxyCodeLine{00344\ }
+\DoxyCodeLine{00345\ \ \ \ \ \textcolor{comment}{//\ Returns\ desired\ altitude\ above\ EKF\ origin\ in\ meters.}}
+\DoxyCodeLine{00346\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___pos_control_aa43dcaf18818d0156784dd2519816ce9}{get\_pos\_desired\_U\_m}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ -\/\mbox{\hyperlink{class_a_c___pos_control_a9ec8f4a1357d33e171113202300bf8df}{\_pos\_desired\_ned\_m}}.z;\ \}}
+\DoxyCodeLine{00347\ }
+\DoxyCodeLine{00348\ }
+\DoxyCodeLine{00350\ }
+\DoxyCodeLine{00351\ \ \ \ \ \textcolor{comment}{//\ Computes\ NE\ stopping\ point\ in\ meters\ based\ on\ current\ position,\ velocity,\ and\ acceleration.}}
+\DoxyCodeLine{00352\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_afe6155e010452ff4923a45cd6f8679eb}{get\_stopping\_point\_NE\_m}}(Vector2p\ \&stopping\_point\_ne\_m)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00353\ }
+\DoxyCodeLine{00354\ \ \ \ \ \textcolor{comment}{//\ Computes\ vertical\ stopping\ point\ relative\ to\ EKF\ origin\ in\ meters,\ Down-\/positive.\ based\ on\ current\ velocity\ and\ acceleration.}}
+\DoxyCodeLine{00355\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_a971a5136d4560868850cae9d89aa26c4}{get\_stopping\_point\_D\_m}}(postype\_t\ \&stopping\_point\_d\_m)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00356\ }
+\DoxyCodeLine{00357\ }
+\DoxyCodeLine{00359\ }
+\DoxyCodeLine{00360\ \ \ \ \ \textcolor{comment}{//\ Returns\ NED\ position\ error\ vector\ in\ meters\ between\ current\ and\ target\ positions.}}
+\DoxyCodeLine{00361\ \ \ \ \ \textcolor{keyword}{const}\ Vector3f\ \mbox{\hyperlink{class_a_c___pos_control_ab52eaaef26c1f18677d274b7ed7fae2e}{get\_pos\_error\_NED\_m}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ Vector3f\{\mbox{\hyperlink{class_a_c___pos_control_ab82a61b0a26374359179e99b631938cb}{\_p\_pos\_ne\_m}}.get\_error().x,\ \mbox{\hyperlink{class_a_c___pos_control_ab82a61b0a26374359179e99b631938cb}{\_p\_pos\_ne\_m}}.get\_error().y,\ \mbox{\hyperlink{class_a_c___pos_control_a10b58e365e5aa40f340d2c3414341694}{\_p\_pos\_d\_m}}.get\_error()\};\ \}}
+\DoxyCodeLine{00362\ }
+\DoxyCodeLine{00363\ \ \ \ \ \textcolor{comment}{//\ Returns\ total\ NE-\/plane\ position\ error\ magnitude\ in\ meters.}}
+\DoxyCodeLine{00364\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___pos_control_a20b0d9749904a667810134cb1e87992e}{get\_pos\_error\_NE\_m}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___pos_control_ab82a61b0a26374359179e99b631938cb}{\_p\_pos\_ne\_m}}.get\_error().length();\ \}}
+\DoxyCodeLine{00365\ }
+\DoxyCodeLine{00366\ \ \ \ \ \textcolor{comment}{//\ Returns\ vertical\ position\ error\ (altitude)\ in\ centimeters.}}
+\DoxyCodeLine{00367\ \ \ \ \ \textcolor{comment}{//\ See\ get\_pos\_error\_D\_m()\ for\ full\ details.}}
+\DoxyCodeLine{00368\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___pos_control_a11af62e595758fd9ae2e92e6a1aeb02e}{get\_pos\_error\_U\_cm}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ -\/\mbox{\hyperlink{class_a_c___pos_control_a07ef85c74ef7d1ab44020044cf314551}{get\_pos\_error\_D\_m}}()\ *\ 100.0;\ \}}
+\DoxyCodeLine{00369\ }
+\DoxyCodeLine{00370\ \ \ \ \ \textcolor{comment}{//\ Returns\ vertical\ position\ error\ (altitude)\ in\ meters.}}
+\DoxyCodeLine{00371\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___pos_control_a07ef85c74ef7d1ab44020044cf314551}{get\_pos\_error\_D\_m}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___pos_control_a10b58e365e5aa40f340d2c3414341694}{\_p\_pos\_d\_m}}.get\_error();\ \}}
+\DoxyCodeLine{00372\ }
+\DoxyCodeLine{00373\ }
+\DoxyCodeLine{00375\ }
+\DoxyCodeLine{00376\ \ \ \ \ \textcolor{comment}{//\ Returns\ current\ velocity\ estimate\ in\ NED\ frame\ in\ m/s.}}
+\DoxyCodeLine{00377\ \ \ \ \ \textcolor{keyword}{const}\ Vector3f\&\ \mbox{\hyperlink{class_a_c___pos_control_a2e0e677321d6874e4d1f77bd8de2db65}{get\_vel\_estimate\_NED\_ms}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___pos_control_a8bb613c8c328767fb78dc6f820cbf6a7}{\_vel\_estimate\_ned\_ms}};\ \}}
+\DoxyCodeLine{00378\ }
+\DoxyCodeLine{00379\ \ \ \ \ \textcolor{comment}{//\ Returns\ current\ velocity\ estimate\ (Up)\ in\ m/s.}}
+\DoxyCodeLine{00380\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___pos_control_a78ce93d6a2bd173856343da351737cec}{get\_vel\_estimate\_U\_ms}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ -\/\mbox{\hyperlink{class_a_c___pos_control_a8bb613c8c328767fb78dc6f820cbf6a7}{\_vel\_estimate\_ned\_ms}}.z;\ \}}
+\DoxyCodeLine{00381\ }
+\DoxyCodeLine{00382\ \ \ \ \ \textcolor{comment}{//\ Sets\ desired\ velocity\ in\ NED\ frame\ in\ cm/s.}}
+\DoxyCodeLine{00383\ \ \ \ \ \textcolor{comment}{//\ See\ set\_vel\_desired\_NED\_ms()\ for\ full\ details.}}
+\DoxyCodeLine{00384\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_a674d952c34c5073fcd21751f46e67263}{set\_vel\_desired\_NEU\_cms}}(\textcolor{keyword}{const}\ Vector3f\ \&vel\_desired\_neu\_cms)\ \{\ \mbox{\hyperlink{class_a_c___pos_control_a0209d289fbb767e88215de603d07fe82}{set\_vel\_desired\_NED\_ms}}(Vector3f\{vel\_desired\_neu\_cms.x,\ vel\_desired\_neu\_cms.y,\ -\/vel\_desired\_neu\_cms.z\}\ *\ 0.01);\ \}}
+\DoxyCodeLine{00385\ }
+\DoxyCodeLine{00386\ \ \ \ \ \textcolor{comment}{//\ Sets\ desired\ velocity\ in\ NED\ frame\ in\ m/s.}}
+\DoxyCodeLine{00387\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_a0209d289fbb767e88215de603d07fe82}{set\_vel\_desired\_NED\_ms}}(\textcolor{keyword}{const}\ Vector3f\ \&vel\_desired\_ned\_ms)\ \{\ \mbox{\hyperlink{class_a_c___pos_control_a7e8f01530ae5c8bdacaf0f18b85e32d0}{\_vel\_desired\_ned\_ms}}\ =\ vel\_desired\_ned\_ms;\ \}}
+\DoxyCodeLine{00388\ }
+\DoxyCodeLine{00389\ \ \ \ \ \textcolor{comment}{//\ Sets\ desired\ horizontal\ (NE)\ velocity\ in\ m/s.}}
+\DoxyCodeLine{00390\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_a810302acb7d8532473907b508ac802a9}{set\_vel\_desired\_NE\_ms}}(\textcolor{keyword}{const}\ Vector2f\ \&vel\_desired\_ne\_ms)\ \{\ \mbox{\hyperlink{class_a_c___pos_control_a7e8f01530ae5c8bdacaf0f18b85e32d0}{\_vel\_desired\_ned\_ms}}.xy()\ =\ vel\_desired\_ne\_ms;\ \}}
+\DoxyCodeLine{00391\ }
+\DoxyCodeLine{00392\ \ \ \ \ \textcolor{comment}{//\ Returns\ desired\ velocity\ in\ NEU\ frame\ in\ cm/s.}}
+\DoxyCodeLine{00393\ \ \ \ \ \textcolor{comment}{//\ See\ get\_vel\_desired\_NED\_ms()\ for\ full\ details.}}
+\DoxyCodeLine{00394\ \ \ \ \ \textcolor{keyword}{const}\ Vector3f\ \mbox{\hyperlink{class_a_c___pos_control_a44f53e723ffbbfe14a76d4d8fafe0b69}{get\_vel\_desired\_NEU\_cms}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ Vector3f\{\mbox{\hyperlink{class_a_c___pos_control_a7e8f01530ae5c8bdacaf0f18b85e32d0}{\_vel\_desired\_ned\_ms}}.x,\ \mbox{\hyperlink{class_a_c___pos_control_a7e8f01530ae5c8bdacaf0f18b85e32d0}{\_vel\_desired\_ned\_ms}}.y,\ -\/\mbox{\hyperlink{class_a_c___pos_control_a7e8f01530ae5c8bdacaf0f18b85e32d0}{\_vel\_desired\_ned\_ms}}.z\}\ *\ 100.0;\ \}}
+\DoxyCodeLine{00395\ }
+\DoxyCodeLine{00396\ \ \ \ \ \textcolor{comment}{//\ Returns\ desired\ velocity\ in\ NED\ frame\ in\ m/s.}}
+\DoxyCodeLine{00397\ \ \ \ \ \textcolor{keyword}{const}\ Vector3f\&\ \mbox{\hyperlink{class_a_c___pos_control_a1385db80984901a93a1961552c2dbe74}{get\_vel\_desired\_NED\_ms}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___pos_control_a7e8f01530ae5c8bdacaf0f18b85e32d0}{\_vel\_desired\_ned\_ms}};\ \}}
+\DoxyCodeLine{00398\ }
+\DoxyCodeLine{00399\ \ \ \ \ \textcolor{comment}{//\ Returns\ desired\ velocity\ (Up)\ in\ m/s.}}
+\DoxyCodeLine{00400\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___pos_control_aa7ac441829273516641ede84cb47746b}{get\_vel\_desired\_U\_ms}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ -\/\mbox{\hyperlink{class_a_c___pos_control_a7e8f01530ae5c8bdacaf0f18b85e32d0}{\_vel\_desired\_ned\_ms}}.z;\ \}}
+\DoxyCodeLine{00401\ }
+\DoxyCodeLine{00402\ \ \ \ \ \textcolor{comment}{//\ Returns\ velocity\ target\ in\ NEU\ frame\ in\ cm/s.}}
+\DoxyCodeLine{00403\ \ \ \ \ \textcolor{comment}{//\ See\ get\_vel\_target\_NED\_ms()\ for\ full\ details.}}
+\DoxyCodeLine{00404\ \ \ \ \ \textcolor{keyword}{const}\ Vector3f\ \mbox{\hyperlink{class_a_c___pos_control_a65acec777172cb20c06551d605c5cba0}{get\_vel\_target\_NEU\_cms}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ Vector3f\{\mbox{\hyperlink{class_a_c___pos_control_a53221b7205ea3750a1e596490864796a}{\_vel\_target\_ned\_ms}}.x,\ \mbox{\hyperlink{class_a_c___pos_control_a53221b7205ea3750a1e596490864796a}{\_vel\_target\_ned\_ms}}.y,\ -\/\mbox{\hyperlink{class_a_c___pos_control_a53221b7205ea3750a1e596490864796a}{\_vel\_target\_ned\_ms}}.z\}\ *\ 100.0;\ \}}
+\DoxyCodeLine{00405\ }
+\DoxyCodeLine{00406\ \ \ \ \ \textcolor{comment}{//\ Returns\ velocity\ target\ in\ NED\ frame\ in\ m/s.}}
+\DoxyCodeLine{00407\ \ \ \ \ \textcolor{keyword}{const}\ Vector3f\&\ \mbox{\hyperlink{class_a_c___pos_control_a8fbf048341414b12f25b9f051cca7a61}{get\_vel\_target\_NED\_ms}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___pos_control_a53221b7205ea3750a1e596490864796a}{\_vel\_target\_ned\_ms}};\ \}}
+\DoxyCodeLine{00408\ }
+\DoxyCodeLine{00409\ \ \ \ \ \textcolor{comment}{//\ Sets\ desired\ vertical\ velocity\ (Up)\ in\ m/s.}}
+\DoxyCodeLine{00410\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_a6a867535d5b07fbe93cd802f0eb6a57e}{set\_vel\_desired\_D\_ms}}(\textcolor{keywordtype}{float}\ vel\_desired\_d\_ms)\ \{\ \mbox{\hyperlink{class_a_c___pos_control_a7e8f01530ae5c8bdacaf0f18b85e32d0}{\_vel\_desired\_ned\_ms}}.z\ =\ vel\_desired\_d\_ms;\ \}}
+\DoxyCodeLine{00411\ }
+\DoxyCodeLine{00412\ \ \ \ \ \textcolor{comment}{//\ Returns\ vertical\ velocity\ target\ (Up)\ in\ cm/s.}}
+\DoxyCodeLine{00413\ \ \ \ \ \textcolor{comment}{//\ See\ get\_vel\_target\_U\_ms()\ for\ full\ details.}}
+\DoxyCodeLine{00414\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___pos_control_aa70711214bdb883293fa17cde6294ffa}{get\_vel\_target\_U\_cms}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___pos_control_ac1c705b4def128054e7867566b1d7bcb}{get\_vel\_target\_U\_ms}}()\ *\ 100.0;\ \}}
+\DoxyCodeLine{00415\ }
+\DoxyCodeLine{00416\ \ \ \ \ \textcolor{comment}{//\ Returns\ vertical\ velocity\ target\ (Up)\ in\ m/s.}}
+\DoxyCodeLine{00417\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___pos_control_ac1c705b4def128054e7867566b1d7bcb}{get\_vel\_target\_U\_ms}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ -\/\mbox{\hyperlink{class_a_c___pos_control_a53221b7205ea3750a1e596490864796a}{\_vel\_target\_ned\_ms}}.z;\ \}}
+\DoxyCodeLine{00418\ }
+\DoxyCodeLine{00419\ }
+\DoxyCodeLine{00421\ }
+\DoxyCodeLine{00422\ \ \ \ \ \textcolor{comment}{//\ Sets\ desired\ horizontal\ acceleration\ in\ m/s².}}
+\DoxyCodeLine{00423\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_a06165cae6c5dcfeda8e3802a915dfce0}{set\_accel\_desired\_NE\_mss}}(\textcolor{keyword}{const}\ Vector2f\ \&accel\_desired\_ne\_mss)\ \{\ \mbox{\hyperlink{class_a_c___pos_control_a863851fc0bcc8ebd57ffcc8154d4b0bb}{\_accel\_desired\_ned\_mss}}.xy()\ =\ accel\_desired\_ne\_mss;\ \}}
+\DoxyCodeLine{00424\ }
+\DoxyCodeLine{00425\ \ \ \ \ \textcolor{comment}{//\ Returns\ target\ NED\ acceleration\ in\ m/s².}}
+\DoxyCodeLine{00426\ \ \ \ \ \textcolor{keyword}{const}\ Vector3f\&\ \mbox{\hyperlink{class_a_c___pos_control_a6cc97fcc66f5f228a3ca30f7d649a46f}{get\_accel\_target\_NED\_mss}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___pos_control_a08f62c91584edbdacdbd40f180951d49}{\_accel\_target\_ned\_mss}};\ \}}
+\DoxyCodeLine{00427\ }
+\DoxyCodeLine{00428\ }
+\DoxyCodeLine{00430\ }
+\DoxyCodeLine{00431\ \ \ \ \ \textcolor{comment}{//\ Sets\ both\ the\ terrain\ altitude\ and\ terrain\ target\ to\ the\ same\ value}}
+\DoxyCodeLine{00432\ \ \ \ \ \textcolor{comment}{//\ (altitude\ above\ EKF\ origin\ in\ centimeters,\ Up-\/positive).}}
+\DoxyCodeLine{00433\ \ \ \ \ \textcolor{comment}{//\ See\ set\_pos\_terrain\_target\_D\_m()\ for\ full\ description.}}
+\DoxyCodeLine{00434\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_aaa541d16fe690c4c067ea4f922317b93}{set\_pos\_terrain\_target\_U\_cm}}(\textcolor{keywordtype}{float}\ pos\_terrain\_target\_u\_cm)\ \{\ \mbox{\hyperlink{class_a_c___pos_control_a0fd1d4c4d68187006b0566df25da4b69}{set\_pos\_terrain\_target\_D\_m}}(-\/pos\_terrain\_target\_u\_cm\ *\ 0.01);\ \}}
+\DoxyCodeLine{00435\ }
+\DoxyCodeLine{00436\ \ \ \ \ \textcolor{comment}{//\ Sets\ both\ the\ terrain\ altitude\ and\ terrain\ target\ to\ the\ same\ value}}
+\DoxyCodeLine{00437\ \ \ \ \ \textcolor{comment}{//\ (relative\ to\ EKF\ origin\ in\ meters,\ Down-\/positive).}}
+\DoxyCodeLine{00438\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_a0fd1d4c4d68187006b0566df25da4b69}{set\_pos\_terrain\_target\_D\_m}}(\textcolor{keywordtype}{float}\ pos\_terrain\_target\_d\_m)\ \{\ \mbox{\hyperlink{class_a_c___pos_control_adeec4b8c202820295d595e2457ca7393}{\_pos\_terrain\_target\_d\_m}}\ =\ pos\_terrain\_target\_d\_m;\ \}}
+\DoxyCodeLine{00439\ }
+\DoxyCodeLine{00440\ \ \ \ \ \textcolor{comment}{//\ Initializes\ both\ the\ terrain\ altitude\ and\ terrain\ target\ to\ the\ same\ value}}
+\DoxyCodeLine{00441\ \ \ \ \ \textcolor{comment}{//\ (altitude\ above\ EKF\ origin\ in\ centimeters,\ Up-\/positive).}}
+\DoxyCodeLine{00442\ \ \ \ \ \textcolor{comment}{//\ See\ init\_pos\_terrain\_D\_m()\ for\ full\ description.}}
+\DoxyCodeLine{00443\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_a7a189fbf1d6f44de0f44f5bea8c6ae0d}{init\_pos\_terrain\_U\_cm}}(\textcolor{keywordtype}{float}\ pos\_terrain\_u\_cm);}
+\DoxyCodeLine{00444\ }
+\DoxyCodeLine{00445\ \ \ \ \ \textcolor{comment}{//\ Initializes\ both\ the\ terrain\ altitude\ and\ terrain\ target\ to\ the\ same\ value}}
+\DoxyCodeLine{00446\ \ \ \ \ \textcolor{comment}{//\ (relative\ to\ EKF\ origin\ in\ meters,\ Down-\/positive).}}
+\DoxyCodeLine{00447\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_ac8deb1942560fbd1168273b44ba5aa7a}{init\_pos\_terrain\_D\_m}}(\textcolor{keywordtype}{float}\ pos\_terrain\_d\_m);}
+\DoxyCodeLine{00448\ }
+\DoxyCodeLine{00449\ \ \ \ \ \textcolor{comment}{//\ Returns\ the\ current\ terrain\ altitude\ (Down-\/positive,\ relative\ to\ EKF\ origin,\ in\ meters).}}
+\DoxyCodeLine{00450\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___pos_control_ad54b8ae34ce4be1b77446332bd11d6b2}{get\_pos\_terrain\_D\_m}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___pos_control_a23745509bc6fd082221fcf8033a9323e}{\_pos\_terrain\_d\_m}};\ \}}
+\DoxyCodeLine{00451\ }
+\DoxyCodeLine{00452\ }
+\DoxyCodeLine{00454\ }
+\DoxyCodeLine{00455\ \textcolor{preprocessor}{\#if\ AP\_SCRIPTING\_ENABLED}}
+\DoxyCodeLine{00456\ \ \ \ \ \textcolor{comment}{//\ Sets\ additional\ position,\ velocity,\ and\ acceleration\ offsets\ in\ meters\ (NED\ frame)\ for\ scripting.}}
+\DoxyCodeLine{00457\ \ \ \ \ \textcolor{comment}{//\ Offsets\ are\ added\ to\ the\ controller’s\ internal\ target.}}
+\DoxyCodeLine{00458\ \ \ \ \ \textcolor{comment}{//\ Used\ in\ LUA}}
+\DoxyCodeLine{00459\ \ \ \ \ \textcolor{keywordtype}{bool}\ set\_posvelaccel\_offset(\textcolor{keyword}{const}\ Vector3f\ \&pos\_offset\_NED\_m,\ \textcolor{keyword}{const}\ Vector3f\ \&vel\_offset\_NED\_ms,\ \textcolor{keyword}{const}\ Vector3f\ \&accel\_offset\_NED\_mss);}
+\DoxyCodeLine{00460\ }
+\DoxyCodeLine{00461\ \ \ \ \ \textcolor{comment}{//\ Retrieves\ current\ scripted\ offsets\ in\ meters\ (NED\ frame).}}
+\DoxyCodeLine{00462\ \ \ \ \ \textcolor{comment}{//\ Used\ in\ LUA}}
+\DoxyCodeLine{00463\ }
+\DoxyCodeLine{00464\ \ \ \ \ \textcolor{keywordtype}{bool}\ get\_posvelaccel\_offset(Vector3f\ \&pos\_offset\_NED\_m,\ Vector3f\ \&vel\_offset\_NED\_ms,\ Vector3f\ \&accel\_offset\_NED\_mss);}
+\DoxyCodeLine{00465\ }
+\DoxyCodeLine{00466\ \ \ \ \ \textcolor{comment}{//\ Retrieves\ current\ target\ velocity\ (NED\ frame,\ m/s)\ including\ any\ scripted\ offset.}}
+\DoxyCodeLine{00467\ \ \ \ \ \textcolor{comment}{//\ Used\ in\ LUA}}
+\DoxyCodeLine{00468\ \ \ \ \ \textcolor{keywordtype}{bool}\ get\_vel\_target(Vector3f\ \&vel\_target\_NED\_ms);}
+\DoxyCodeLine{00469\ }
+\DoxyCodeLine{00470\ \ \ \ \ \textcolor{comment}{//\ Retrieves\ current\ target\ acceleration\ (NED\ frame,\ m/s²)\ including\ any\ scripted\ offset.}}
+\DoxyCodeLine{00471\ \ \ \ \ \textcolor{comment}{//\ Used\ in\ LUA}}
+\DoxyCodeLine{00472\ \ \ \ \ \textcolor{keywordtype}{bool}\ get\_accel\_target(Vector3f\ \&accel\_target\_NED\_mss);}
+\DoxyCodeLine{00473\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00474\ }
+\DoxyCodeLine{00475\ \ \ \ \ \textcolor{comment}{//\ Sets\ NE\ offset\ targets\ in\ meters,\ m/s,\ and\ m/s².}}
+\DoxyCodeLine{00476\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_a675a8479435f699e7e7fedeb32d689dc}{set\_posvelaccel\_offset\_target\_NE\_m}}(\textcolor{keyword}{const}\ Vector2p\&\ pos\_offset\_target\_ne\_m,\ \textcolor{keyword}{const}\ Vector2f\&\ vel\_offset\_target\_ne\_ms,\ \textcolor{keyword}{const}\ Vector2f\&\ accel\_offset\_target\_ne\_mss);}
+\DoxyCodeLine{00477\ }
+\DoxyCodeLine{00478\ \ \ \ \ \textcolor{comment}{//\ Sets\ vertical\ offset\ targets\ (m,\ m/s,\ m/s²)\ relative\ to\ EKF\ origin\ in\ meters,\ Down-\/positive.}}
+\DoxyCodeLine{00479\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_ae586737caa499cd96b3469f72cbba89e}{set\_posvelaccel\_offset\_target\_D\_m}}(\textcolor{keywordtype}{float}\ pos\_offset\_target\_d\_m,\ \textcolor{keywordtype}{float}\ vel\_offset\_target\_d\_ms,\ \textcolor{keywordtype}{float}\ accel\_offset\_target\_d\_mss);}
+\DoxyCodeLine{00480\ }
+\DoxyCodeLine{00481\ \ \ \ \ \textcolor{comment}{//\ Returns\ current\ NED\ position\ offset\ in\ meters.}}
+\DoxyCodeLine{00482\ \ \ \ \ \textcolor{keyword}{const}\ Vector3p\&\ \mbox{\hyperlink{class_a_c___pos_control_a5c9264c0688bff0c69e8171e5f65a4cb}{get\_pos\_offset\_NED\_m}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___pos_control_a00edeacdd9beecf4ce67b5156e0e7591}{\_pos\_offset\_ned\_m}};\ \}}
+\DoxyCodeLine{00483\ }
+\DoxyCodeLine{00484\ \ \ \ \ \textcolor{comment}{//\ Returns\ current\ NED\ velocity\ offset\ in\ m/s.}}
+\DoxyCodeLine{00485\ \ \ \ \ \textcolor{keyword}{const}\ Vector3f\&\ \mbox{\hyperlink{class_a_c___pos_control_a5eb94a3c641dd5cc41a8c2e266273cd4}{get\_vel\_offset\_NED\_ms}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___pos_control_a117195bab367bbc5155aee6956afd765}{\_vel\_offset\_ned\_ms}};\ \}}
+\DoxyCodeLine{00486\ }
+\DoxyCodeLine{00487\ \ \ \ \ \textcolor{comment}{//\ Returns\ current\ NED\ acceleration\ offset\ in\ m/s².}}
+\DoxyCodeLine{00488\ \ \ \ \ \textcolor{keyword}{const}\ Vector3f\&\ \mbox{\hyperlink{class_a_c___pos_control_ade9cfc3006b586ec50bd76de40846a7b}{get\_accel\_offset\_NED\_mss}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___pos_control_a113afbdc3ccc670052bf11618982dc31}{\_accel\_offset\_ned\_mss}};\ \}}
+\DoxyCodeLine{00489\ }
+\DoxyCodeLine{00490\ \ \ \ \ \textcolor{comment}{//\ Sets\ vertical\ position\ offset\ in\ meters\ relative\ to\ EKF\ origin\ in\ meters,\ Down-\/positive.}}
+\DoxyCodeLine{00491\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_a464f95542d1ab77a6c794290352ac4f2}{set\_pos\_offset\_D\_m}}(\textcolor{keywordtype}{float}\ pos\_offset\_d\_m)\ \{\ \mbox{\hyperlink{class_a_c___pos_control_a00edeacdd9beecf4ce67b5156e0e7591}{\_pos\_offset\_ned\_m}}.z\ =\ pos\_offset\_d\_m;\ \}}
+\DoxyCodeLine{00492\ }
+\DoxyCodeLine{00493\ \ \ \ \ \textcolor{comment}{//\ Returns\ vertical\ position\ offset\ in\ meters\ relative\ to\ EKF\ origin\ in\ meters,\ Down-\/positive.}}
+\DoxyCodeLine{00494\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___pos_control_accc609fb7fb64881fe54ff632b52d0e4}{get\_pos\_offset\_U\_m}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ -\/\mbox{\hyperlink{class_a_c___pos_control_a00edeacdd9beecf4ce67b5156e0e7591}{\_pos\_offset\_ned\_m}}.z;\ \}}
+\DoxyCodeLine{00495\ }
+\DoxyCodeLine{00496\ \ \ \ \ \textcolor{comment}{//\ Returns\ vertical\ velocity\ offset\ in\ m/s.}}
+\DoxyCodeLine{00497\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___pos_control_a8439afbe5cefbf01f2a82b1a87761013}{get\_vel\_offset\_D\_ms}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___pos_control_a117195bab367bbc5155aee6956afd765}{\_vel\_offset\_ned\_ms}}.z;\ \}}
+\DoxyCodeLine{00498\ }
+\DoxyCodeLine{00499\ \ \ \ \ \textcolor{comment}{//\ Returns\ vertical\ acceleration\ offset\ in\ m/s².}}
+\DoxyCodeLine{00500\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___pos_control_ac1f32f6175442bc7677ea5e0a7b80cfb}{get\_accel\_offset\_D\_mss}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___pos_control_a113afbdc3ccc670052bf11618982dc31}{\_accel\_offset\_ned\_mss}}.z;\ \}}
+\DoxyCodeLine{00501\ }
+\DoxyCodeLine{00503\ }
+\DoxyCodeLine{00504\ \ \ \ \ \textcolor{comment}{//\ Returns\ desired\ roll\ angle\ in\ radians\ for\ the\ attitude\ controller}}
+\DoxyCodeLine{00505\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___pos_control_a9176b2af50a045132f5179c1a25a529d}{get\_roll\_rad}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___pos_control_a0b2c8164ec02fcde451d846107b4cf1a}{\_roll\_target\_rad}};\ \}}
+\DoxyCodeLine{00506\ }
+\DoxyCodeLine{00507\ \ \ \ \ \textcolor{comment}{//\ Returns\ desired\ pitch\ angle\ in\ radians\ for\ the\ attitude\ controller.}}
+\DoxyCodeLine{00508\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___pos_control_abdc26590e2423803b6e36e68cdda889e}{get\_pitch\_rad}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___pos_control_a72b130f9c9e860300667f76f15c40050}{\_pitch\_target\_rad}};\ \}}
+\DoxyCodeLine{00509\ }
+\DoxyCodeLine{00510\ \ \ \ \ \textcolor{comment}{//\ Returns\ desired\ yaw\ angle\ in\ radians\ for\ the\ attitude\ controller.}}
+\DoxyCodeLine{00511\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___pos_control_a1b735691949830473ba4f49780ac6bf4}{get\_yaw\_rad}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___pos_control_a6a2d42fffe24d0a83e7b7a49026cf6f8}{\_yaw\_target\_rad}};\ \}}
+\DoxyCodeLine{00512\ }
+\DoxyCodeLine{00513\ \ \ \ \ \textcolor{comment}{//\ Returns\ desired\ yaw\ rate\ in\ radians/second\ for\ the\ attitude\ controller.}}
+\DoxyCodeLine{00514\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___pos_control_ace8cb9c4aad94dd15f2391a988e6a5bd}{get\_yaw\_rate\_rads}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___pos_control_a1108568b5237fb238107e6aed57f787f}{\_yaw\_rate\_target\_rads}};\ \}}
+\DoxyCodeLine{00515\ }
+\DoxyCodeLine{00516\ \ \ \ \ \textcolor{comment}{//\ Returns\ desired\ roll\ angle\ in\ centidegrees\ for\ the\ attitude\ controller.}}
+\DoxyCodeLine{00517\ \ \ \ \ \textcolor{comment}{//\ See\ get\_roll\_rad()\ for\ full\ details.}}
+\DoxyCodeLine{00518\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___pos_control_a067088b53088ddc1eaa078407b3894d3}{get\_roll\_cd}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ rad\_to\_cd(\mbox{\hyperlink{class_a_c___pos_control_a0b2c8164ec02fcde451d846107b4cf1a}{\_roll\_target\_rad}});\ \}}
+\DoxyCodeLine{00519\ }
+\DoxyCodeLine{00520\ \ \ \ \ \textcolor{comment}{//\ Returns\ desired\ pitch\ angle\ in\ centidegrees\ for\ the\ attitude\ controller.}}
+\DoxyCodeLine{00521\ \ \ \ \ \textcolor{comment}{//\ See\ get\_pitch\_rad()\ for\ full\ details.}}
+\DoxyCodeLine{00522\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___pos_control_a42a70b4b8c722414d7af6e4661e124ba}{get\_pitch\_cd}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ rad\_to\_cd(\mbox{\hyperlink{class_a_c___pos_control_a72b130f9c9e860300667f76f15c40050}{\_pitch\_target\_rad}});\ \}}
+\DoxyCodeLine{00523\ }
+\DoxyCodeLine{00524\ \ \ \ \ \textcolor{comment}{//\ Returns\ desired\ thrust\ direction\ as\ a\ unit\ vector\ in\ the\ body\ frame.}}
+\DoxyCodeLine{00525\ \ \ \ \ Vector3f\ \mbox{\hyperlink{class_a_c___pos_control_a592427072ada13e862249b780a7ee706}{get\_thrust\_vector}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00526\ }
+\DoxyCodeLine{00527\ \ \ \ \ \textcolor{comment}{//\ Returns\ bearing\ from\ current\ position\ to\ position\ target\ in\ radians.}}
+\DoxyCodeLine{00528\ \ \ \ \ \textcolor{comment}{//\ 0\ =\ North,\ positive\ =\ clockwise.}}
+\DoxyCodeLine{00529\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___pos_control_ac20a2ebe43d9b895264b1e2a9a4bb20f}{get\_bearing\_to\_target\_rad}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00530\ }
+\DoxyCodeLine{00531\ \ \ \ \ \textcolor{comment}{//\ Returns\ the\ maximum\ allowed\ roll/pitch\ angle\ in\ radians.}}
+\DoxyCodeLine{00532\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___pos_control_ae4c43a5169469a2b7db0fe8f777b1ce3}{get\_lean\_angle\_max\_rad}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00533\ }
+\DoxyCodeLine{00534\ \ \ \ \ \textcolor{comment}{//\ Overrides\ the\ maximum\ allowed\ roll/pitch\ angle\ in\ radians.}}
+\DoxyCodeLine{00535\ \ \ \ \ \textcolor{comment}{//\ A\ value\ of\ 0\ reverts\ to\ using\ the\ ANGLE\_MAX\ parameter.}}
+\DoxyCodeLine{00536\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_a4edde2c9577563752c4f87f2048ca56e}{set\_lean\_angle\_max\_rad}}(\textcolor{keywordtype}{float}\ angle\_max\_rad)\ \{\ \mbox{\hyperlink{class_a_c___pos_control_a61dadc5edfba82e31efab51c507fb58b}{\_angle\_max\_override\_rad}}\ =\ angle\_max\_rad;\ \}}
+\DoxyCodeLine{00537\ }
+\DoxyCodeLine{00538\ \ \ \ \ \textcolor{comment}{//\ Overrides\ the\ maximum\ allowed\ roll/pitch\ angle\ in\ degrees.}}
+\DoxyCodeLine{00539\ \ \ \ \ \textcolor{comment}{//\ See\ set\_lean\_angle\_max\_rad()\ for\ full\ details.}}
+\DoxyCodeLine{00540\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_a0108f68d150d9d8f51958bd2f8163321}{set\_lean\_angle\_max\_deg}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{float}\ angle\_max\_deg)\ \{\ \mbox{\hyperlink{class_a_c___pos_control_a4edde2c9577563752c4f87f2048ca56e}{set\_lean\_angle\_max\_rad}}(radians(angle\_max\_deg));\ \}}
+\DoxyCodeLine{00541\ }
+\DoxyCodeLine{00542\ \ \ \ \ \textcolor{comment}{//\ Overrides\ the\ maximum\ allowed\ roll/pitch\ angle\ in\ centidegrees.}}
+\DoxyCodeLine{00543\ \ \ \ \ \textcolor{comment}{//\ See\ set\_lean\_angle\_max\_rad()\ for\ full\ details.}}
+\DoxyCodeLine{00544\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_a8a7b1a716809d29a540d832c22b28614}{set\_lean\_angle\_max\_cd}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{float}\ angle\_max\_cd)\ \{\ \mbox{\hyperlink{class_a_c___pos_control_a4edde2c9577563752c4f87f2048ca56e}{set\_lean\_angle\_max\_rad}}(cd\_to\_rad(angle\_max\_cd));\ \}}
+\DoxyCodeLine{00545\ }
+\DoxyCodeLine{00547\ }
+\DoxyCodeLine{00548\ \ \ \ \ \textcolor{comment}{//\ Returns\ reference\ to\ the\ NE\ position\ P\ controller.}}
+\DoxyCodeLine{00549\ \ \ \ \ \mbox{\hyperlink{class_a_c___p__2_d}{AC\_P\_2D}}\&\ \mbox{\hyperlink{class_a_c___pos_control_a982561b89717e9e90b3a1ff3bc61ca1d}{NE\_get\_pos\_p}}()\ \{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___pos_control_ab82a61b0a26374359179e99b631938cb}{\_p\_pos\_ne\_m}};\ \}}
+\DoxyCodeLine{00550\ }
+\DoxyCodeLine{00551\ \ \ \ \ \textcolor{comment}{//\ Returns\ reference\ to\ the\ D\ (vertical)\ position\ P\ controller.}}
+\DoxyCodeLine{00552\ \ \ \ \ \mbox{\hyperlink{class_a_c___p__1_d}{AC\_P\_1D}}\&\ \mbox{\hyperlink{class_a_c___pos_control_aa1976d402b7fadb40ed83cd73e8650cc}{D\_get\_pos\_p}}()\ \{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___pos_control_a10b58e365e5aa40f340d2c3414341694}{\_p\_pos\_d\_m}};\ \}}
+\DoxyCodeLine{00553\ }
+\DoxyCodeLine{00554\ \ \ \ \ \textcolor{comment}{//\ Returns\ reference\ to\ the\ NE\ velocity\ PID\ controller.}}
+\DoxyCodeLine{00555\ \ \ \ \ \mbox{\hyperlink{class_a_c___p_i_d__2_d}{AC\_PID\_2D}}\&\ \mbox{\hyperlink{class_a_c___pos_control_a38cd5c66efca2cd1fa8bce816ee9303c}{NE\_get\_vel\_pid}}()\ \{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___pos_control_ae5f591dff17cbdacad38ca5c6e23d9d4}{\_pid\_vel\_ne\_m}};\ \}}
+\DoxyCodeLine{00556\ }
+\DoxyCodeLine{00557\ \ \ \ \ \textcolor{comment}{//\ Returns\ reference\ to\ the\ D\ (vertical)\ velocity\ PID\ controller.}}
+\DoxyCodeLine{00558\ \ \ \ \ \mbox{\hyperlink{class_a_c___p_i_d___basic}{AC\_PID\_Basic}}\&\ \mbox{\hyperlink{class_a_c___pos_control_a747e0772b867737bb12d1bb4bd09341a}{D\_get\_vel\_pid}}()\ \{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___pos_control_ab65d61b78aa5974ed5c780785ef5b794}{\_pid\_vel\_d\_m}};\ \}}
+\DoxyCodeLine{00559\ }
+\DoxyCodeLine{00560\ \ \ \ \ \textcolor{comment}{//\ Returns\ reference\ to\ the\ D\ acceleration\ PID\ controller.}}
+\DoxyCodeLine{00561\ \ \ \ \ \mbox{\hyperlink{class_a_c___p_i_d}{AC\_PID}}\&\ \mbox{\hyperlink{class_a_c___pos_control_aaa3718c607b27ab731119cadd52aea51}{D\_get\_accel\_pid}}()\ \{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___pos_control_a506c86fd84c835dbc08066409652e7ba}{\_pid\_accel\_d\_m}};\ \}}
+\DoxyCodeLine{00562\ }
+\DoxyCodeLine{00563\ \ \ \ \ \textcolor{comment}{//\ Marks\ that\ NE\ acceleration\ has\ been\ externally\ limited.}}
+\DoxyCodeLine{00564\ \ \ \ \ \textcolor{comment}{//\ Prevents\ I-\/term\ windup\ by\ storing\ the\ current\ target\ direction.}}
+\DoxyCodeLine{00565\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_ace0fc991aff84f2b58ea4d3f6ee86187}{NE\_set\_externally\_limited}}()\ \{\ \mbox{\hyperlink{class_a_c___pos_control_aa530e8123ef746debb60ac2791b4673e}{\_limit\_vector\_ned}}.x\ =\ \mbox{\hyperlink{class_a_c___pos_control_a08f62c91584edbdacdbd40f180951d49}{\_accel\_target\_ned\_mss}}.x;\ \mbox{\hyperlink{class_a_c___pos_control_aa530e8123ef746debb60ac2791b4673e}{\_limit\_vector\_ned}}.y\ =\ \mbox{\hyperlink{class_a_c___pos_control_a08f62c91584edbdacdbd40f180951d49}{\_accel\_target\_ned\_mss}}.y;\ \}}
+\DoxyCodeLine{00566\ }
+\DoxyCodeLine{00567\ \ \ \ \ \textcolor{comment}{//\ Converts\ lean\ angles\ (rad)\ to\ NED\ acceleration\ in\ m/s².}}
+\DoxyCodeLine{00568\ \ \ \ \ Vector3f\ \mbox{\hyperlink{class_a_c___pos_control_a25bb215ed48aa2cef3878549bbecba46}{lean\_angles\_rad\_to\_accel\_NED\_mss}}(\textcolor{keyword}{const}\ Vector3f\&\ att\_target\_euler\_rad)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00569\ }
+\DoxyCodeLine{00570\ \ \ \ \ \textcolor{comment}{//\ Writes\ position\ controller\ diagnostic\ logs\ (PSCN,\ PSCE,\ etc).}}
+\DoxyCodeLine{00571\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_a89336ae2d78ad12d7b273af115a9a5be}{write\_log}}();}
+\DoxyCodeLine{00572\ }
+\DoxyCodeLine{00573\ \ \ \ \ \textcolor{comment}{//\ Performs\ pre-\/arm\ checks\ for\ position\ control\ parameters\ and\ EKF\ readiness.}}
+\DoxyCodeLine{00574\ \ \ \ \ \textcolor{comment}{//\ Returns\ false\ if\ failure\_msg\ is\ populated.}}
+\DoxyCodeLine{00575\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_c___pos_control_abec87ee397915084c28abc7c0566aba2}{pre\_arm\_checks}}(\textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *param\_prefix,}
+\DoxyCodeLine{00576\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{char}\ *failure\_msg,}
+\DoxyCodeLine{00577\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ uint8\_t\ failure\_msg\_len);}
+\DoxyCodeLine{00578\ }
+\DoxyCodeLine{00579\ \ \ \ \ \textcolor{comment}{//\ Enables\ or\ disables\ vibration\ compensation\ mode.}}
+\DoxyCodeLine{00580\ \ \ \ \ \textcolor{comment}{//\ When\ enabled,\ disables\ use\ of\ horizontal\ velocity\ estimates.}}
+\DoxyCodeLine{00581\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_ae53e4238cb2260c911e181de2142229a}{set\_vibe\_comp}}(\textcolor{keywordtype}{bool}\ on\_off)\ \{\ \mbox{\hyperlink{class_a_c___pos_control_ae098838641b0f3ed078fbf043db3f7ea}{\_vibe\_comp\_enabled}}\ =\ on\_off;\ \}}
+\DoxyCodeLine{00582\ }
+\DoxyCodeLine{00583\ \ \ \ \ \textcolor{comment}{//\ Reset\ handling\ method}}
+\DoxyCodeLine{00584\ \ \ \ \ \textcolor{keyword}{enum\ class}\ \mbox{\hyperlink{class_a_c___pos_control_a22bbc7d66ffe71f1f43b412094596293}{EKFResetMethod}}\ :\ uint8\_t\ \{}
+\DoxyCodeLine{00585\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___pos_control_a22bbc7d66ffe71f1f43b412094596293ae4cc8c74ceefb0bab4667d078b97c022}{MoveTarget}}\ =\ 0,\ \ \ \ \ \textcolor{comment}{//\ the\ target\ position\ is\ reset\ so\ the\ vehicle\ does\ not\ physically\ move}}
+\DoxyCodeLine{00586\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___pos_control_a22bbc7d66ffe71f1f43b412094596293ad270dadaef19f84babd08117e5cb5998}{MoveVehicle}}\ =\ 1\ \ \ \ \ \textcolor{comment}{//\ the\ target\ position\ is\ smoothly\ transitioned\ so\ the\ vehicle\ moves\ to\ its\ previous\ position\ coordinates}}
+\DoxyCodeLine{00587\ \ \ \ \ \};}
+\DoxyCodeLine{00588\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_a824e994d08c90114288807707f3e90b0}{set\_reset\_handling\_method}}(\mbox{\hyperlink{class_a_c___pos_control_a22bbc7d66ffe71f1f43b412094596293}{EKFResetMethod}}\ reset\_method)\ \{\ \mbox{\hyperlink{class_a_c___pos_control_a4872048490f28ad46804b7a460114847}{\_ekf\_reset\_method}}\ =\ reset\_method;\ \}}
+\DoxyCodeLine{00589\ }
+\DoxyCodeLine{00590\ \ \ \ \ \textcolor{comment}{//\ Returns\ confidence\ (0–1)\ in\ vertical\ control\ authority\ based\ on\ output\ usage.}}
+\DoxyCodeLine{00591\ \ \ \ \ \textcolor{comment}{//\ Used\ to\ assess\ throttle\ margin\ and\ PID\ effectiveness.}}
+\DoxyCodeLine{00592\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___pos_control_a72ee25eb89bb867b5f80beb064d37c06}{get\_vel\_D\_control\_ratio}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ constrain\_float(\mbox{\hyperlink{class_a_c___pos_control_a855572266d19bc7329c5451361eeec05}{\_vel\_d\_control\_ratio}},\ 0.0f,\ 1.0f);\ \}}
+\DoxyCodeLine{00593\ }
+\DoxyCodeLine{00594\ \ \ \ \ \textcolor{comment}{//\ Returns\ lateral\ distance\ to\ closest\ point\ on\ active\ trajectory\ in\ meters.}}
+\DoxyCodeLine{00595\ \ \ \ \ \textcolor{comment}{//\ Used\ to\ assess\ horizontal\ deviation\ from\ path.}}
+\DoxyCodeLine{00596\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___pos_control_a753a8e0f498a4d42d18d190230efa4b2}{crosstrack\_error\_m}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00597\ }
+\DoxyCodeLine{00598\ \ \ \ \ \textcolor{comment}{//\ Resets\ NED\ position\ controller\ state\ to\ prevent\ transients\ when\ exiting\ standby.}}
+\DoxyCodeLine{00599\ \ \ \ \ \textcolor{comment}{//\ Zeros\ I-\/terms\ and\ aligns\ targets\ to\ current\ position.}}
+\DoxyCodeLine{00600\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_ac9c200919012d6b9b3d39331da96e266}{NED\_standby\_reset}}();}
+\DoxyCodeLine{00601\ }
+\DoxyCodeLine{00602\ \ \ \ \ \textcolor{comment}{//\ Returns\ measured\ vertical\ (Down)\ acceleration\ in\ m/s²\ (Earth\ frame,\ gravity-\/compensated).}}
+\DoxyCodeLine{00603\ \ \ \ \ \textcolor{comment}{//\ Positive\ =\ downward\ acceleration.}}
+\DoxyCodeLine{00604\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___pos_control_a7b54cbf361d5aecada1af86e3d03b095}{get\_estimated\_accel\_D\_mss}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___pos_control_a525cc391390006a4133d33cafda2d15a}{\_ahrs}}.get\_accel\_ef().z\ +\ GRAVITY\_MSS;\ \}}
+\DoxyCodeLine{00605\ }
+\DoxyCodeLine{00606\ \ \ \ \ \textcolor{comment}{//\ Returns\ measured\ vertical\ (Up)\ acceleration\ in\ m/s²\ (Earth\ frame,\ gravity-\/compensated).}}
+\DoxyCodeLine{00607\ \ \ \ \ \textcolor{comment}{//\ Positive\ =\ upward\ acceleration.}}
+\DoxyCodeLine{00608\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___pos_control_acb3fb59426fc65a96ecee11cd0b0bdaf}{get\_estimated\_accel\_U\_mss}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ -\/\mbox{\hyperlink{class_a_c___pos_control_a7b54cbf361d5aecada1af86e3d03b095}{get\_estimated\_accel\_D\_mss}}();\ \}}
+\DoxyCodeLine{00609\ }
+\DoxyCodeLine{00610\ \ \ \ \ \textcolor{comment}{//\ Returns\ true\ if\ the\ requested\ forward\ pitch\ is\ limited\ by\ the\ configured\ tilt\ constraint.}}
+\DoxyCodeLine{00611\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_c___pos_control_abbf650f0b15181b9ac27651d5a2e7a3e}{get\_fwd\_pitch\_is\_limited}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00612\ }
+\DoxyCodeLine{00613\ \ \ \ \ \textcolor{comment}{//\ Sets\ artificial\ NE\ position\ disturbance\ in\ meters.}}
+\DoxyCodeLine{00614\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_a91dbf317d814d7e44b8487a40533e2a1}{set\_disturb\_pos\_NE\_m}}(\textcolor{keyword}{const}\ Vector2f\&\ disturb\_pos\_m)\ \{\ \mbox{\hyperlink{class_a_c___pos_control_af1cb2492fafbc52ac51d3e27cc4ff89c}{\_disturb\_pos\_ne\_m}}\ =\ disturb\_pos\_m;\ \}}
+\DoxyCodeLine{00615\ }
+\DoxyCodeLine{00616\ \ \ \ \ \textcolor{comment}{//\ Sets\ artificial\ NE\ velocity\ disturbance\ in\ m/s.}}
+\DoxyCodeLine{00617\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_ae678ded73a0e921f793ef150551b1096}{set\_disturb\_vel\_NE\_ms}}(\textcolor{keyword}{const}\ Vector2f\&\ disturb\_vel\_ms)\ \{\ \mbox{\hyperlink{class_a_c___pos_control_aee3fa454d92a47389c6340cf3c3a6fe3}{\_disturb\_vel\_ne\_ms}}\ =\ disturb\_vel\_ms;\ \}}
+\DoxyCodeLine{00618\ }
+\DoxyCodeLine{00619\ \ \ \ \ \textcolor{comment}{//\ Logs\ position\ controller\ state\ along\ the\ North\ axis\ to\ PSCN..}}
+\DoxyCodeLine{00620\ \ \ \ \ \textcolor{comment}{//\ Logs\ desired,\ target,\ and\ actual\ position\ [m],\ velocity\ [m/s],\ and\ acceleration\ [m/s²].}}
+\DoxyCodeLine{00621\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_a8a356df670dab3f4ba064b8ef469771e}{Write\_PSCN}}(\textcolor{keywordtype}{float}\ pos\_desired\_m,\ \textcolor{keywordtype}{float}\ pos\_target\_m,\ \textcolor{keywordtype}{float}\ pos\_m,\ \textcolor{keywordtype}{float}\ vel\_desired\_ms,\ \textcolor{keywordtype}{float}\ vel\_target\_ms,\ \textcolor{keywordtype}{float}\ vel\_ms,\ \textcolor{keywordtype}{float}\ accel\_desired\_mss,\ \textcolor{keywordtype}{float}\ accel\_target\_mss,\ \textcolor{keywordtype}{float}\ accel\_mss);}
+\DoxyCodeLine{00622\ }
+\DoxyCodeLine{00623\ \ \ \ \ \textcolor{comment}{//\ Logs\ position\ controller\ state\ along\ the\ East\ axis\ to\ PSCE.}}
+\DoxyCodeLine{00624\ \ \ \ \ \textcolor{comment}{//\ Logs\ desired,\ target,\ and\ actual\ values\ for\ position\ [m],\ velocity\ [m/s],\ and\ acceleration\ [m/s²].}}
+\DoxyCodeLine{00625\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_aac74ac25fc9d77a655ac1f5d3cd56248}{Write\_PSCE}}(\textcolor{keywordtype}{float}\ pos\_desired\_m,\ \textcolor{keywordtype}{float}\ pos\_target\_m,\ \textcolor{keywordtype}{float}\ pos\_m,\ \textcolor{keywordtype}{float}\ vel\_desired\_ms,\ \textcolor{keywordtype}{float}\ vel\_target\_ms,\ \textcolor{keywordtype}{float}\ vel\_ms,\ \textcolor{keywordtype}{float}\ accel\_desired\_mss,\ \textcolor{keywordtype}{float}\ accel\_target\_mss,\ \textcolor{keywordtype}{float}\ accel\_mss);}
+\DoxyCodeLine{00626\ }
+\DoxyCodeLine{00627\ \ \ \ \ \textcolor{comment}{//\ Logs\ position\ controller\ state\ along\ the\ Down\ (vertical)\ axis\ to\ PSCD.}}
+\DoxyCodeLine{00628\ \ \ \ \ \textcolor{comment}{//\ Logs\ desired,\ target,\ and\ actual\ values\ for\ position\ [m],\ velocity\ [m/s],\ and\ acceleration\ [m/s²].}}
+\DoxyCodeLine{00629\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_a8f7f29fc3a65cccfeacef9deadce577e}{Write\_PSCD}}(\textcolor{keywordtype}{float}\ pos\_desired\_m,\ \textcolor{keywordtype}{float}\ pos\_target\_m,\ \textcolor{keywordtype}{float}\ pos\_m,\ \textcolor{keywordtype}{float}\ vel\_desired\_ms,\ \textcolor{keywordtype}{float}\ vel\_target\_ms,\ \textcolor{keywordtype}{float}\ vel\_ms,\ \textcolor{keywordtype}{float}\ accel\_desired\_mss,\ \textcolor{keywordtype}{float}\ accel\_target\_mss,\ \textcolor{keywordtype}{float}\ accel\_mss);}
+\DoxyCodeLine{00630\ }
+\DoxyCodeLine{00631\ \ \ \ \ \textcolor{comment}{//\ Logs\ offset\ tracking\ along\ the\ North\ axis\ to\ PSON.}}
+\DoxyCodeLine{00632\ \ \ \ \ \textcolor{comment}{//\ Logs\ target\ and\ actual\ offset\ for\ position\ [m],\ velocity\ [m/s],\ and\ acceleration\ [m/s²].}}
+\DoxyCodeLine{00633\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_a72090c4c8a4d8d980713e956992fb6e6}{Write\_PSON}}(\textcolor{keywordtype}{float}\ pos\_target\_offset\_m,\ \textcolor{keywordtype}{float}\ pos\_offset\_m,\ \textcolor{keywordtype}{float}\ vel\_target\_offset\_ms,\ \textcolor{keywordtype}{float}\ vel\_offset\_ms,\ \textcolor{keywordtype}{float}\ accel\_target\_offset\_mss,\ \textcolor{keywordtype}{float}\ accel\_offset\_mss);}
+\DoxyCodeLine{00634\ }
+\DoxyCodeLine{00635\ \ \ \ \ \textcolor{comment}{//\ Logs\ offset\ tracking\ along\ the\ East\ axis\ to\ PSOE.}}
+\DoxyCodeLine{00636\ \ \ \ \ \textcolor{comment}{//\ Logs\ target\ and\ actual\ offset\ for\ position\ [m],\ velocity\ [m/s],\ and\ acceleration\ [m/s²].}}
+\DoxyCodeLine{00637\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_ab2bbda0e437b77cdf44c94cd939203f5}{Write\_PSOE}}(\textcolor{keywordtype}{float}\ pos\_target\_offset\_m,\ \textcolor{keywordtype}{float}\ pos\_offset\_m,\ \textcolor{keywordtype}{float}\ vel\_target\_offset\_ms,\ \textcolor{keywordtype}{float}\ vel\_offset\_ms,\ \textcolor{keywordtype}{float}\ accel\_target\_offset\_mss,\ \textcolor{keywordtype}{float}\ accel\_offset\_mss);}
+\DoxyCodeLine{00638\ }
+\DoxyCodeLine{00639\ \ \ \ \ \textcolor{comment}{//\ Logs\ offset\ tracking\ along\ the\ Down\ axis\ to\ PSOD.}}
+\DoxyCodeLine{00640\ \ \ \ \ \textcolor{comment}{//\ Logs\ target\ and\ actual\ offset\ for\ position\ [m],\ velocity\ [m/s],\ and\ acceleration\ [m/s²].}}
+\DoxyCodeLine{00641\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_a64253b6743392acc3d997b2ac2911d26}{Write\_PSOD}}(\textcolor{keywordtype}{float}\ pos\_target\_offset\_m,\ \textcolor{keywordtype}{float}\ pos\_offset\_m,\ \textcolor{keywordtype}{float}\ vel\_target\_offset\_ms,\ \textcolor{keywordtype}{float}\ vel\_offset\_ms,\ \textcolor{keywordtype}{float}\ accel\_target\_offset\_mss,\ \textcolor{keywordtype}{float}\ accel\_offset\_mss);}
+\DoxyCodeLine{00642\ }
+\DoxyCodeLine{00643\ \ \ \ \ \textcolor{comment}{//\ Logs\ terrain-\/following\ offset\ tracking\ along\ the\ Down\ axis\ to\ PSOT.}}
+\DoxyCodeLine{00644\ \ \ \ \ \textcolor{comment}{//\ Logs\ target\ and\ actual\ offset\ for\ position\ [m],\ velocity\ [m/s],\ and\ acceleration\ [m/s²].}}
+\DoxyCodeLine{00645\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_a87b6b9e3787451fbfcfc43a76dba6d26}{Write\_PSOT}}(\textcolor{keywordtype}{float}\ pos\_target\_offset\_m,\ \textcolor{keywordtype}{float}\ pos\_offset\_m,\ \textcolor{keywordtype}{float}\ vel\_target\_offset\_ms,\ \textcolor{keywordtype}{float}\ vel\_offset\_ms,\ \textcolor{keywordtype}{float}\ accel\_target\_offset\_mss,\ \textcolor{keywordtype}{float}\ accel\_offset\_mss);}
+\DoxyCodeLine{00646\ }
+\DoxyCodeLine{00647\ \ \ \ \ \textcolor{comment}{//\ perform\ any\ required\ parameter\ conversions}}
+\DoxyCodeLine{00648\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_a22ee65380caec7ea87715dae2c2c5f09}{convert\_parameters}}();}
+\DoxyCodeLine{00649\ }
+\DoxyCodeLine{00650\ \ \ \ \ \textcolor{comment}{//\ Returns\ pointer\ to\ the\ global\ AC\_PosControl\ singleton.}}
+\DoxyCodeLine{00651\ \ \ \ \ \textcolor{keyword}{static}\ \mbox{\hyperlink{class_a_c___pos_control_a5770f9243472547651b1d10e00d1ee85}{AC\_PosControl}}\ *\mbox{\hyperlink{class_a_c___pos_control_ab92aa3e47c4c655c1a9186b98648dbd3}{get\_singleton}}(\textcolor{keywordtype}{void})\ \{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_c___pos_control_ad1d32576f3da0a1df6245f2bac43e7e4}{\_singleton}};\ \}}
+\DoxyCodeLine{00652\ }
+\DoxyCodeLine{00653\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_a_p___param_1_1_group_info}{AP\_Param::GroupInfo}}\ \mbox{\hyperlink{class_a_c___pos_control_a6930de8a51b44d6ebca90dfdb477352a}{var\_info}}[];}
+\DoxyCodeLine{00654\ }
+\DoxyCodeLine{00655\ \textcolor{keyword}{protected}:}
+\DoxyCodeLine{00656\ }
+\DoxyCodeLine{00657\ \ \ \ \ \textcolor{comment}{//\ Calculates\ vertical\ throttle\ using\ vibration-\/resistant\ feedforward\ estimation.}}
+\DoxyCodeLine{00658\ \ \ \ \ \textcolor{comment}{//\ Returns\ throttle\ output\ using\ manual\ feedforward\ gain\ for\ vibration\ compensation\ mode.}}
+\DoxyCodeLine{00659\ \ \ \ \ \textcolor{comment}{//\ Integrator\ is\ adjusted\ using\ velocity\ error\ when\ PID\ is\ being\ overridden.}}
+\DoxyCodeLine{00660\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___pos_control_a4141230da1a56074eb36f69ca0293d5d}{get\_throttle\_with\_vibration\_override}}();}
+\DoxyCodeLine{00661\ }
+\DoxyCodeLine{00662\ \ \ \ \ \textcolor{comment}{//\ Converts\ horizontal\ acceleration\ (m/s²)\ to\ roll/pitch\ lean\ angles\ in\ radians.}}
+\DoxyCodeLine{00663\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_a9b75f5e73b1bf0874497514c83809bab}{accel\_NE\_mss\_to\_lean\_angles\_rad}}(\textcolor{keywordtype}{float}\ accel\_n\_mss,\ \textcolor{keywordtype}{float}\ accel\_e\_mss,\ \textcolor{keywordtype}{float}\&\ roll\_target\_rad,\ \textcolor{keywordtype}{float}\&\ pitch\_target\_rad)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00664\ }
+\DoxyCodeLine{00665\ \ \ \ \ \textcolor{comment}{//\ Converts\ current\ target\ lean\ angles\ to\ NE\ acceleration\ in\ m/s².}}
+\DoxyCodeLine{00666\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_aafd87dd8345aedc2b23c4af133c4556d}{lean\_angles\_to\_accel\_NE\_mss}}(\textcolor{keywordtype}{float}\&\ accel\_n\_mss,\ \textcolor{keywordtype}{float}\&\ accel\_e\_mss)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00667\ }
+\DoxyCodeLine{00668\ \ \ \ \ \textcolor{comment}{//\ Computes\ desired\ yaw\ and\ yaw\ rate\ based\ on\ the\ NE\ acceleration\ and\ velocity\ vectors.}}
+\DoxyCodeLine{00669\ \ \ \ \ \textcolor{comment}{//\ Aligns\ yaw\ with\ the\ direction\ of\ travel\ if\ speed\ exceeds\ 5\%\ of\ maximum.}}
+\DoxyCodeLine{00670\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_aeacfa9dc01fde283e5a8e93dda2e8608}{calculate\_yaw\_and\_rate\_yaw}}();}
+\DoxyCodeLine{00671\ }
+\DoxyCodeLine{00672\ \ \ \ \ \textcolor{comment}{//\ Computes\ scaling\ factor\ to\ increase\ max\ vertical\ accel/jerk\ if\ vertical\ speed\ exceeds\ configured\ limits.}}
+\DoxyCodeLine{00673\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_c___pos_control_a99a5c7fd6cdb2597158082f50c806f2d}{calculate\_overspeed\_gain}}();}
+\DoxyCodeLine{00674\ }
+\DoxyCodeLine{00675\ }
+\DoxyCodeLine{00677\ }
+\DoxyCodeLine{00678\ \ \ \ \ \textcolor{comment}{//\ Initializes\ terrain\ position,\ velocity,\ and\ acceleration\ to\ match\ the\ terrain\ target.}}
+\DoxyCodeLine{00679\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_acfac33cf984f1462ec63a884a43dfcc2}{init\_terrain}}();}
+\DoxyCodeLine{00680\ }
+\DoxyCodeLine{00681\ \ \ \ \ \textcolor{comment}{//\ Updates\ terrain\ estimate\ (\_pos\_terrain\_d\_m)\ toward\ target\ using\ filter\ time\ constants.}}
+\DoxyCodeLine{00682\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_a5d453038a9df256d4ab203b83f113801}{update\_terrain}}();}
+\DoxyCodeLine{00683\ }
+\DoxyCodeLine{00684\ }
+\DoxyCodeLine{00686\ }
+\DoxyCodeLine{00687\ \ \ \ \ \textcolor{comment}{//\ Initializes\ NE\ position/velocity/acceleration\ offsets\ to\ match\ their\ respective\ targets.}}
+\DoxyCodeLine{00688\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_a49443bb3fc0defea5fb7444381b70bf5}{NE\_init\_offsets}}();}
+\DoxyCodeLine{00689\ }
+\DoxyCodeLine{00690\ \ \ \ \ \textcolor{comment}{//\ Initializes\ vertical\ (D)\ offsets\ to\ match\ their\ respective\ targets.}}
+\DoxyCodeLine{00691\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_a25236aa98b118a70169d9ce10305e750}{D\_init\_offsets}}();}
+\DoxyCodeLine{00692\ }
+\DoxyCodeLine{00693\ \ \ \ \ \textcolor{comment}{//\ Updates\ NE\ offsets\ by\ gradually\ moving\ them\ toward\ their\ targets.}}
+\DoxyCodeLine{00694\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_a84c8b44ee801ce4ecd54bde838d86480}{NE\_update\_offsets}}();}
+\DoxyCodeLine{00695\ }
+\DoxyCodeLine{00696\ \ \ \ \ \textcolor{comment}{//\ Updates\ vertical\ (D)\ offsets\ by\ gradually\ moving\ them\ toward\ their\ targets.}}
+\DoxyCodeLine{00697\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_ad86a2973048c048b94e9cb1191fcbe48}{D\_update\_offsets}}();}
+\DoxyCodeLine{00698\ }
+\DoxyCodeLine{00699\ \ \ \ \ \textcolor{comment}{//\ Initializes\ tracking\ of\ NE\ EKF\ position\ resets.}}
+\DoxyCodeLine{00700\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_a3ab632543e5716131b44d142aec5feaa}{NE\_init\_ekf\_reset}}();}
+\DoxyCodeLine{00701\ }
+\DoxyCodeLine{00702\ \ \ \ \ \textcolor{comment}{//\ Handles\ NE\ position\ reset\ detection\ and\ response\ (e.g.,\ clearing\ accumulated\ errors).}}
+\DoxyCodeLine{00703\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_a36f52c97a60ec9182ce699608bbc2e90}{NE\_handle\_ekf\_reset}}();}
+\DoxyCodeLine{00704\ }
+\DoxyCodeLine{00705\ \ \ \ \ \textcolor{comment}{//\ Initializes\ tracking\ of\ vertical\ (D)\ EKF\ resets.}}
+\DoxyCodeLine{00706\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_a6841a26d28a9cd9a14d71c0dc85db62c}{D\_init\_ekf\_reset}}();}
+\DoxyCodeLine{00707\ }
+\DoxyCodeLine{00708\ \ \ \ \ \textcolor{comment}{//\ Handles\ the\ vertical\ (D)\ EKF\ reset\ detection\ and\ response.}}
+\DoxyCodeLine{00709\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_a6fe7baaeb852befb86fc7f3ae55cd840}{D\_handle\_ekf\_reset}}();}
+\DoxyCodeLine{00710\ }
+\DoxyCodeLine{00711\ \ \ \ \ \textcolor{comment}{//\ references\ to\ inertial\ nav\ and\ ahrs\ libraries}}
+\DoxyCodeLine{00712\ \ \ \ \ \mbox{\hyperlink{class_a_p___a_h_r_s___view}{AP\_AHRS\_View}}\&\ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___pos_control_a525cc391390006a4133d33cafda2d15a}{\_ahrs}};}
+\DoxyCodeLine{00713\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_a_p___motors}{AP\_Motors}}\&\ \ \mbox{\hyperlink{class_a_c___pos_control_ab155841c0429dcb562d851cb6738c51c}{\_motors}};}
+\DoxyCodeLine{00714\ \ \ \ \ \mbox{\hyperlink{class_a_c___attitude_control}{AC\_AttitudeControl}}\&\ \ \ \ \ \mbox{\hyperlink{class_a_c___pos_control_a31c7968bfa87ec68c0b5d35504124fdd}{\_attitude\_control}};}
+\DoxyCodeLine{00715\ }
+\DoxyCodeLine{00716\ \ \ \ \ \textcolor{comment}{//\ parameters}}
+\DoxyCodeLine{00717\ \ \ \ \ AP\_Float\ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___pos_control_a419d5f4b150177d35a28c747af12d406}{\_lean\_angle\_max\_deg}};\ \ \ \ \textcolor{comment}{//\ Maximum\ autopilot\ commanded\ angle\ (in\ degrees).\ Set\ to\ zero\ for\ Angle\ Max}}
+\DoxyCodeLine{00718\ \ \ \ \ AP\_Float\ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___pos_control_a0878ce56a211cd9bdaa35fa57abded46}{\_shaping\_jerk\_ne\_msss}};\ \ \textcolor{comment}{//\ Jerk\ limit\ of\ the\ ne\ kinematic\ path\ generation\ in\ m/s³\ used\ to\ determine\ how\ quickly\ the\ aircraft\ varies\ the\ acceleration\ target}}
+\DoxyCodeLine{00719\ \ \ \ \ AP\_Float\ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___pos_control_a71a69cfcc63421b2ff86334b56d281f0}{\_shaping\_jerk\_d\_msss}};\ \ \ \textcolor{comment}{//\ Jerk\ limit\ of\ the\ u\ kinematic\ path\ generation\ in\ m/s³\ used\ to\ determine\ how\ quickly\ the\ aircraft\ varies\ the\ acceleration\ target}}
+\DoxyCodeLine{00720\ \ \ \ \ \mbox{\hyperlink{class_a_c___p__2_d}{AC\_P\_2D}}\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___pos_control_ab82a61b0a26374359179e99b631938cb}{\_p\_pos\_ne\_m}};\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ XY\ axis\ position\ controller\ to\ convert\ target\ distance\ (m)\ to\ target\ velocity\ (m/s)}}
+\DoxyCodeLine{00721\ \ \ \ \ \mbox{\hyperlink{class_a_c___p__1_d}{AC\_P\_1D}}\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___pos_control_a10b58e365e5aa40f340d2c3414341694}{\_p\_pos\_d\_m}};\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Z\ axis\ position\ controller\ to\ convert\ target\ altitude\ (m)\ to\ target\ climb\ rate\ (m/s)}}
+\DoxyCodeLine{00722\ \ \ \ \ \mbox{\hyperlink{class_a_c___p_i_d__2_d}{AC\_PID\_2D}}\ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___pos_control_ae5f591dff17cbdacad38ca5c6e23d9d4}{\_pid\_vel\_ne\_m}};\ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ XY\ axis\ velocity\ controller\ to\ convert\ target\ velocity\ (m/s)\ to\ target\ acceleration\ (m/s²)}}
+\DoxyCodeLine{00723\ \ \ \ \ \mbox{\hyperlink{class_a_c___p_i_d___basic}{AC\_PID\_Basic}}\ \ \ \ \mbox{\hyperlink{class_a_c___pos_control_ab65d61b78aa5974ed5c780785ef5b794}{\_pid\_vel\_d\_m}};\ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Z\ axis\ velocity\ controller\ to\ convert\ target\ climb\ rate\ (m/s)\ to\ target\ acceleration\ (m/s²)}}
+\DoxyCodeLine{00724\ \ \ \ \ \mbox{\hyperlink{class_a_c___p_i_d}{AC\_PID}}\ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___pos_control_a506c86fd84c835dbc08066409652e7ba}{\_pid\_accel\_d\_m}};\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Z\ axis\ acceleration\ controller\ to\ convert\ target\ acceleration\ (in\ units\ of\ gravity)\ to\ normalised\ throttle\ output}}
+\DoxyCodeLine{00725\ }
+\DoxyCodeLine{00726\ \ \ \ \ \textcolor{comment}{//\ internal\ variables}}
+\DoxyCodeLine{00727\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___pos_control_a8f034dec07e4151c59c2eef72840d8ec}{\_dt\_s}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ time\ difference\ (in\ seconds)\ since\ the\ last\ loop\ time}}
+\DoxyCodeLine{00728\ \ \ \ \ uint32\_t\ \ \ \ \mbox{\hyperlink{class_a_c___pos_control_a82d3c8e13017d9e86d3dfbe6eac567e5}{\_last\_update\_ne\_ticks}};\ \ \ \ \ \ \textcolor{comment}{//\ ticks\ of\ last\ NE\_update\_controller\ call}}
+\DoxyCodeLine{00729\ \ \ \ \ uint32\_t\ \ \ \ \mbox{\hyperlink{class_a_c___pos_control_ae6b28867f1dc52a2930830d8214f9c99}{\_last\_update\_d\_ticks}};\ \ \ \ \ \ \ \textcolor{comment}{//\ ticks\ of\ last\ update\_z\_controller\ call}}
+\DoxyCodeLine{00730\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___pos_control_a01a1c485c3d90bd51938cf0b2c270f33}{\_vel\_max\_ne\_ms}};\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ max\ horizontal\ speed\ in\ m/s\ used\ for\ kinematic\ shaping}}
+\DoxyCodeLine{00731\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___pos_control_a2cdc9f08bc12f4ca1d3ad3a077d56a56}{\_vel\_max\_up\_ms}};\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ max\ climb\ rate\ in\ m/s\ used\ for\ kinematic\ shaping}}
+\DoxyCodeLine{00732\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___pos_control_afd730499562dc41a7c48d0ed15d7cffb}{\_vel\_max\_down\_ms}};\ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ max\ descent\ rate\ in\ m/s\ used\ for\ kinematic\ shaping}}
+\DoxyCodeLine{00733\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___pos_control_a255d94e954e9ca936ad6ee6137d20553}{\_accel\_max\_ne\_mss}};\ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ max\ horizontal\ acceleration\ in\ m/s²\ used\ for\ kinematic\ shaping}}
+\DoxyCodeLine{00734\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___pos_control_aa88dc9e75fd748a1e9b08a7f66a191cb}{\_accel\_max\_d\_mss}};\ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ max\ vertical\ acceleration\ in\ m/s²\ used\ for\ kinematic\ shaping}}
+\DoxyCodeLine{00735\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___pos_control_a96b029ec13139d092108b3ade5a6b02a}{\_jerk\_max\_ne\_msss}};\ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Jerk\ limit\ of\ the\ ne\ kinematic\ path\ generation\ in\ m/s³\ used\ to\ determine\ how\ quickly\ the\ aircraft\ varies\ the\ acceleration\ target}}
+\DoxyCodeLine{00736\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___pos_control_a765b106a5d01a1c5ba365eaa20f7cfe2}{\_jerk\_max\_d\_msss}};\ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ Jerk\ limit\ of\ the\ z\ kinematic\ path\ generation\ in\ m/s³\ used\ to\ determine\ how\ quickly\ the\ aircraft\ varies\ the\ acceleration\ target}}
+\DoxyCodeLine{00737\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___pos_control_a855572266d19bc7329c5451361eeec05}{\_vel\_d\_control\_ratio}}\ =\ 2.0f;\textcolor{comment}{//\ confidence\ that\ we\ have\ control\ in\ the\ vertical\ axis}}
+\DoxyCodeLine{00738\ \ \ \ \ Vector2f\ \ \ \ \mbox{\hyperlink{class_a_c___pos_control_af1cb2492fafbc52ac51d3e27cc4ff89c}{\_disturb\_pos\_ne\_m}};\ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ position\ disturbance\ generated\ by\ system\ ID\ mode}}
+\DoxyCodeLine{00739\ \ \ \ \ Vector2f\ \ \ \ \mbox{\hyperlink{class_a_c___pos_control_aee3fa454d92a47389c6340cf3c3a6fe3}{\_disturb\_vel\_ne\_ms}};\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ velocity\ disturbance\ generated\ by\ system\ ID\ mode}}
+\DoxyCodeLine{00740\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___pos_control_a82b5169f79b1644b753bc3e9ed759dfb}{\_ne\_control\_scale\_factor}}\ =\ 1.0;\ \textcolor{comment}{//\ single\ loop\ scale\ factor\ for\ XY\ control}}
+\DoxyCodeLine{00741\ }
+\DoxyCodeLine{00742\ \ \ \ \ \textcolor{comment}{//\ output\ from\ controller}}
+\DoxyCodeLine{00743\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___pos_control_a0b2c8164ec02fcde451d846107b4cf1a}{\_roll\_target\_rad}};\ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ desired\ roll\ angle\ in\ radians\ calculated\ by\ position\ controller}}
+\DoxyCodeLine{00744\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___pos_control_a72b130f9c9e860300667f76f15c40050}{\_pitch\_target\_rad}};\ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ desired\ roll\ pitch\ in\ radians\ calculated\ by\ position\ controller}}
+\DoxyCodeLine{00745\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___pos_control_a6a2d42fffe24d0a83e7b7a49026cf6f8}{\_yaw\_target\_rad}};\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ desired\ yaw\ in\ radians\ calculated\ by\ position\ controller}}
+\DoxyCodeLine{00746\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___pos_control_a1108568b5237fb238107e6aed57f787f}{\_yaw\_rate\_target\_rads}};\ \ \ \ \ \ \textcolor{comment}{//\ desired\ yaw\ rate\ in\ radians\ per\ second\ calculated\ by\ position\ controller}}
+\DoxyCodeLine{00747\ }
+\DoxyCodeLine{00748\ \ \ \ \ \textcolor{comment}{//\ position\ controller\ internal\ variables}}
+\DoxyCodeLine{00749\ \ \ \ \ Vector3p\ \ \ \ \mbox{\hyperlink{class_a_c___pos_control_a1cb9a1835a3822dfafb2d138b0269fff}{\_pos\_estimate\_ned\_m}};\ \ \ \ \ \ \ \ \textcolor{comment}{//\ estimated\ location,\ frame\ NED\ in\ m\ relative\ to\ the\ EKF\ origin.}}
+\DoxyCodeLine{00750\ \ \ \ \ Vector3p\ \ \ \ \mbox{\hyperlink{class_a_c___pos_control_a9ec8f4a1357d33e171113202300bf8df}{\_pos\_desired\_ned\_m}};\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ desired\ location,\ frame\ NED\ in\ m\ relative\ to\ the\ EKF\ origin.\ This\ is\ equal\ to\ the\ \_pos\_target\_ned\_m\ minus\ offsets}}
+\DoxyCodeLine{00751\ \ \ \ \ Vector3p\ \ \ \ \mbox{\hyperlink{class_a_c___pos_control_a8409141867ebed93ad208e07d40a55dc}{\_pos\_target\_ned\_m}};\ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ target\ location,\ frame\ NED\ in\ m\ relative\ to\ the\ EKF\ origin.\ This\ is\ equal\ to\ the\ \_pos\_desired\_ned\_m\ plus\ offsets}}
+\DoxyCodeLine{00752\ \ \ \ \ Vector3f\ \ \ \ \mbox{\hyperlink{class_a_c___pos_control_a8bb613c8c328767fb78dc6f820cbf6a7}{\_vel\_estimate\_ned\_ms}};\ \ \ \ \ \ \ \textcolor{comment}{//\ estimated\ velocity\ in\ NED\ m/s}}
+\DoxyCodeLine{00753\ \ \ \ \ Vector3f\ \ \ \ \mbox{\hyperlink{class_a_c___pos_control_a7e8f01530ae5c8bdacaf0f18b85e32d0}{\_vel\_desired\_ned\_ms}};\ \ \ \ \ \ \ \ \textcolor{comment}{//\ desired\ velocity\ in\ NED\ m/s}}
+\DoxyCodeLine{00754\ \ \ \ \ Vector3f\ \ \ \ \mbox{\hyperlink{class_a_c___pos_control_a53221b7205ea3750a1e596490864796a}{\_vel\_target\_ned\_ms}};\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ velocity\ target\ in\ NED\ m/s\ calculated\ by\ pos\_to\_rate\ step}}
+\DoxyCodeLine{00755\ \ \ \ \ Vector3f\ \ \ \ \mbox{\hyperlink{class_a_c___pos_control_a863851fc0bcc8ebd57ffcc8154d4b0bb}{\_accel\_desired\_ned\_mss}};\ \ \ \ \ \textcolor{comment}{//\ desired\ acceleration\ in\ NED\ m/s²\ (feed\ forward)}}
+\DoxyCodeLine{00756\ \ \ \ \ Vector3f\ \ \ \ \mbox{\hyperlink{class_a_c___pos_control_a08f62c91584edbdacdbd40f180951d49}{\_accel\_target\_ned\_mss}};\ \ \ \ \ \ \textcolor{comment}{//\ acceleration\ target\ in\ NED\ m/s²}}
+\DoxyCodeLine{00757\ \ \ \ \ \textcolor{comment}{//\ todo:\ seperate\ the\ limit\ vector\ into\ ne\ and\ u.\ ne\ is\ based\ on\ acceleration\ while\ u\ is\ set\ +-\/1\ based\ on\ throttle\ saturation.\ Together\ they\ don't\ form\ a\ direction\ vector\ because\ the\ units\ are\ different.}}
+\DoxyCodeLine{00758\ \ \ \ \ Vector3f\ \ \ \ \mbox{\hyperlink{class_a_c___pos_control_aa530e8123ef746debb60ac2791b4673e}{\_limit\_vector\_ned}};\ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ the\ direction\ that\ the\ position\ controller\ is\ limited,\ zero\ when\ not\ limited}}
+\DoxyCodeLine{00759\ }
+\DoxyCodeLine{00760\ \ \ \ \ \textcolor{comment}{//\ terrain\ handling\ variables}}
+\DoxyCodeLine{00761\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \mbox{\hyperlink{class_a_c___pos_control_adeec4b8c202820295d595e2457ca7393}{\_pos\_terrain\_target\_d\_m}};\ \ \ \textcolor{comment}{//\ position\ terrain\ target\ in\ m\ relative\ to\ the\ EKF\ origin\ in\ NED\ frame}}
+\DoxyCodeLine{00762\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \mbox{\hyperlink{class_a_c___pos_control_a23745509bc6fd082221fcf8033a9323e}{\_pos\_terrain\_d\_m}};\ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ position\ terrain\ in\ m\ from\ the\ EKF\ origin\ in\ NED\ frame.\ This\ terrain\ moves\ towards\ \_pos\_terrain\_target\_d\_m}}
+\DoxyCodeLine{00763\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \mbox{\hyperlink{class_a_c___pos_control_a229bae5911a7cb1636f3a6bd8e166dde}{\_vel\_terrain\_d\_ms}};\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ velocity\ terrain\ in\ NED\ m/s\ calculated\ by\ pos\_to\_rate\ step.\ This\ terrain\ moves\ towards\ \_vel\_terrain\_target}}
+\DoxyCodeLine{00764\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \mbox{\hyperlink{class_a_c___pos_control_ad228aa459dc15cf6d05c5800ff4e5e26}{\_accel\_terrain\_d\_mss}};\ \ \ \ \ \ \textcolor{comment}{//\ acceleration\ terrain\ in\ NED\ m/s²}}
+\DoxyCodeLine{00765\ }
+\DoxyCodeLine{00766\ \ \ \ \ \textcolor{comment}{//\ offset\ handling\ variables}}
+\DoxyCodeLine{00767\ \ \ \ \ Vector3p\ \ \ \ \mbox{\hyperlink{class_a_c___pos_control_a94c58a6a507d5b20658c214ac9f12328}{\_pos\_offset\_target\_ned\_m}};\ \ \ \ \ \ \ \textcolor{comment}{//\ position\ offset\ target\ in\ m\ relative\ to\ the\ EKF\ origin\ in\ NED\ frame}}
+\DoxyCodeLine{00768\ \ \ \ \ Vector3p\ \ \ \ \mbox{\hyperlink{class_a_c___pos_control_a00edeacdd9beecf4ce67b5156e0e7591}{\_pos\_offset\_ned\_m}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ position\ offset\ in\ m\ from\ the\ EKF\ origin\ in\ NED\ frame.\ This\ offset\ moves\ towards\ \_pos\_offset\_target\_ned\_m}}
+\DoxyCodeLine{00769\ \ \ \ \ Vector3f\ \ \ \ \mbox{\hyperlink{class_a_c___pos_control_a1fb0fc13fe77f774a964021157162f28}{\_vel\_offset\_target\_ned\_ms}};\ \ \ \ \ \ \textcolor{comment}{//\ velocity\ offset\ target\ in\ m/s\ in\ NED\ frame}}
+\DoxyCodeLine{00770\ \ \ \ \ Vector3f\ \ \ \ \mbox{\hyperlink{class_a_c___pos_control_a117195bab367bbc5155aee6956afd765}{\_vel\_offset\_ned\_ms}};\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ velocity\ offset\ in\ NED\ m/s\ calculated\ by\ pos\_to\_rate\ step.\ This\ offset\ moves\ towards\ \_vel\_offset\_target\_ned\_ms}}
+\DoxyCodeLine{00771\ \ \ \ \ Vector3f\ \ \ \ \mbox{\hyperlink{class_a_c___pos_control_ac44b56f0f6e2d9d4dfe472ad8cd87787}{\_accel\_offset\_target\_ned\_mss}};\ \ \ \textcolor{comment}{//\ acceleration\ offset\ target\ in\ m/s²\ in\ NED\ frame}}
+\DoxyCodeLine{00772\ \ \ \ \ Vector3f\ \ \ \ \mbox{\hyperlink{class_a_c___pos_control_a113afbdc3ccc670052bf11618982dc31}{\_accel\_offset\_ned\_mss}};\ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ acceleration\ offset\ in\ NED\ m/s²}}
+\DoxyCodeLine{00773\ \ \ \ \ uint32\_t\ \ \ \ \mbox{\hyperlink{class_a_c___pos_control_aa16c7e9a58dfd420f323ca1bef6a5eb7}{\_posvelaccel\_offset\_target\_ne\_ms}};\ \ \ \textcolor{comment}{//\ system\ time\ that\ pos,\ vel,\ accel\ targets\ were\ set\ (used\ to\ implement\ timeouts)}}
+\DoxyCodeLine{00774\ \ \ \ \ uint32\_t\ \ \ \ \mbox{\hyperlink{class_a_c___pos_control_a2096006bae0063b1a37ebc6044f9a048}{\_posvelaccel\_offset\_target\_d\_ms}};\ \ \ \ \textcolor{comment}{//\ system\ time\ that\ pos,\ vel,\ accel\ targets\ were\ set\ (used\ to\ implement\ timeouts)}}
+\DoxyCodeLine{00775\ }
+\DoxyCodeLine{00776\ \ \ \ \ \textcolor{comment}{//\ ekf\ reset\ handling}}
+\DoxyCodeLine{00777\ \ \ \ \ uint32\_t\ \ \ \ \mbox{\hyperlink{class_a_c___pos_control_a2297496b4c904dcba71b37251680592e}{\_ekf\_ne\_reset\_ms}};\ \ \ \ \ \ \ \textcolor{comment}{//\ system\ time\ of\ last\ recorded\ ekf\ ne\ position\ reset}}
+\DoxyCodeLine{00778\ \ \ \ \ uint32\_t\ \ \ \ \mbox{\hyperlink{class_a_c___pos_control_a2d47aa532658d7f1e583c810bfa5135e}{\_ekf\_d\_reset\_ms}};\ \ \ \ \ \ \ \ \textcolor{comment}{//\ system\ time\ of\ last\ recorded\ ekf\ altitude\ reset}}
+\DoxyCodeLine{00779\ \ \ \ \ \mbox{\hyperlink{class_a_c___pos_control_a22bbc7d66ffe71f1f43b412094596293}{EKFResetMethod}}\ \mbox{\hyperlink{class_a_c___pos_control_a4872048490f28ad46804b7a460114847}{\_ekf\_reset\_method}}\ =\ \mbox{\hyperlink{class_a_c___pos_control_a22bbc7d66ffe71f1f43b412094596293ae4cc8c74ceefb0bab4667d078b97c022}{EKFResetMethod::MoveTarget}};\ \ \textcolor{comment}{//\ EKF\ reset\ handling\ method.\ \ Loiter\ should\ use\ MoveTarget,\ Auto\ should\ use\ MoveVehicle}}
+\DoxyCodeLine{00780\ }
+\DoxyCodeLine{00781\ \ \ \ \ \textcolor{comment}{//\ high\ vibration\ handling}}
+\DoxyCodeLine{00782\ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___pos_control_ae098838641b0f3ed078fbf043db3f7ea}{\_vibe\_comp\_enabled}};\ \ \ \ \ \textcolor{comment}{//\ true\ when\ high\ vibration\ compensation\ is\ on}}
+\DoxyCodeLine{00783\ }
+\DoxyCodeLine{00784\ \ \ \ \ \textcolor{comment}{//\ angle\ max\ override,\ if\ zero\ then\ use\ ANGLE\_MAX\ parameter}}
+\DoxyCodeLine{00785\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \mbox{\hyperlink{class_a_c___pos_control_a61dadc5edfba82e31efab51c507fb58b}{\_angle\_max\_override\_rad}};}
+\DoxyCodeLine{00786\ }
+\DoxyCodeLine{00787\ \ \ \ \ \textcolor{comment}{//\ return\ true\ if\ on\ a\ real\ vehicle\ or\ SITL\ with\ lock-\/step\ scheduling}}
+\DoxyCodeLine{00788\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_c___pos_control_a1f5a0edc937ca545a120b9353d16f2b3}{has\_good\_timing}}(\textcolor{keywordtype}{void})\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00789\ }
+\DoxyCodeLine{00790\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00791\ \ \ \ \ \textcolor{comment}{//\ Internal\ log\ writer\ for\ PSCx\ (North,\ East,\ Down\ tracking).}}
+\DoxyCodeLine{00792\ \ \ \ \ \textcolor{comment}{//\ Reduces\ duplication\ between\ Write\_PSCN,\ PSCE,\ and\ PSCD.}}
+\DoxyCodeLine{00793\ \ \ \ \ \textcolor{comment}{//\ Used\ for\ logging\ desired/target/actual\ position,\ velocity,\ and\ acceleration\ per\ axis.}}
+\DoxyCodeLine{00794\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_a88af17411626339a00461594881fb354}{Write\_PSCx}}(LogMessages\ ID,\ \textcolor{keywordtype}{float}\ pos\_desired\_m,\ \textcolor{keywordtype}{float}\ pos\_target\_m,\ \textcolor{keywordtype}{float}\ pos\_m,\ }
+\DoxyCodeLine{00795\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ vel\_desired\_ms,\ \textcolor{keywordtype}{float}\ vel\_target\_ms,\ \textcolor{keywordtype}{float}\ vel\_ms,\ }
+\DoxyCodeLine{00796\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ accel\_desired\_mss,\ \textcolor{keywordtype}{float}\ accel\_target\_mss,\ \textcolor{keywordtype}{float}\ accel\_mss);}
+\DoxyCodeLine{00797\ }
+\DoxyCodeLine{00798\ \ \ \ \ \textcolor{comment}{//\ Internal\ log\ writer\ for\ PSOx\ (North,\ East,\ Down\ tracking).}}
+\DoxyCodeLine{00799\ \ \ \ \ \textcolor{comment}{//\ Reduces\ duplication\ between\ Write\_PSON,\ PSOE,\ and\ PSOD.}}
+\DoxyCodeLine{00800\ \ \ \ \ \textcolor{comment}{//\ Used\ for\ logging\ the\ target/actual\ position,\ velocity,\ and\ acceleration\ offset\ per\ axis.}}
+\DoxyCodeLine{00801\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_c___pos_control_ae64f30150492173f7da0e1f101876de4}{Write\_PSOx}}(LogMessages\ \textcolor{keywordtype}{id},\ \textcolor{keywordtype}{float}\ pos\_target\_offset\_m,\ \textcolor{keywordtype}{float}\ pos\_offset\_m,}
+\DoxyCodeLine{00802\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ vel\_target\_offset\_ms,\ \textcolor{keywordtype}{float}\ vel\_offset\_ms,}
+\DoxyCodeLine{00803\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{float}\ accel\_target\_offset\_mss,\ \textcolor{keywordtype}{float}\ accel\_offset\_mss);}
+\DoxyCodeLine{00804\ }
+\DoxyCodeLine{00805\ \ \ \ \ \textcolor{comment}{//\ singleton}}
+\DoxyCodeLine{00806\ \ \ \ \ \textcolor{keyword}{static}\ \mbox{\hyperlink{class_a_c___pos_control_a5770f9243472547651b1d10e00d1ee85}{AC\_PosControl}}\ *\mbox{\hyperlink{class_a_c___pos_control_ad1d32576f3da0a1df6245f2bac43e7e4}{\_singleton}};}
+\DoxyCodeLine{00807\ \};}
+
+\end{DoxyCode}

@@ -1,0 +1,921 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.13.2" xml:lang="en-US">
+  <compounddef id="class_a_p___baro___keller_l_d" kind="class" language="C++" prot="public">
+    <compoundname>AP_Baro_KellerLD</compoundname>
+    <basecompoundref refid="class_a_p___baro___backend" prot="public" virt="non-virtual">AP_Baro_Backend</basecompoundref>
+    <includes refid="_a_p___baro___keller_l_d_8h" local="no">AP_Baro_KellerLD.h</includes>
+    <sectiondef kind="private-type">
+      <memberdef kind="enum" id="class_a_p___baro___keller_l_d_1ab7a3cf66db167ade18b3a83cff76f5d1" prot="private" static="no" strong="yes">
+        <type></type>
+        <name>SensorMode</name>
+        <qualifiedname>AP_Baro_KellerLD::SensorMode</qualifiedname>
+        <enumvalue id="class_a_p___baro___keller_l_d_1ab7a3cf66db167ade18b3a83cff76f5d1ab40d984bc3e28a7935a10692b27bba83" prot="private">
+          <name>PR_MODE</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_a_p___baro___keller_l_d_1ab7a3cf66db167ade18b3a83cff76f5d1a7d10e9a98c669d85d5b5ef23882de89c" prot="private">
+          <name>PA_MODE</name>
+          <initializer>= 1</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_a_p___baro___keller_l_d_1ab7a3cf66db167ade18b3a83cff76f5d1a546d722aefcc9d2ec50df8768313389d" prot="private">
+          <name>PAA_MODE</name>
+          <initializer>= 2</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_a_p___baro___keller_l_d_1ab7a3cf66db167ade18b3a83cff76f5d1a0db45d2a4141101bdfe48e3314cfbca3" prot="private">
+          <name>UNDEFINED</name>
+          <initializer>= 3</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_KellerLD.h" line="70" column="5" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_KellerLD.h" bodystart="70" bodyend="75"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="class_a_p___baro___keller_l_d_1a3e09afc0408506f68158d7f27f3085f3" prot="private" static="no" mutable="no">
+        <type>AP_HAL::Device *</type>
+        <definition>AP_HAL::Device* AP_Baro_KellerLD::_dev</definition>
+        <argsstring></argsstring>
+        <name>_dev</name>
+        <qualifiedname>AP_Baro_KellerLD::_dev</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_KellerLD.h" line="58" column="20" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_KellerLD.h" bodystart="58" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_p___baro___keller_l_d_1af07534b206ec4f900fc9180e9a840332" prot="private" static="no" mutable="no">
+        <type>struct <ref refid="class_a_p___baro___keller_l_d" kindref="compound">AP_Baro_KellerLD</ref></type>
+        <definition>struct AP_Baro_KellerLD AP_Baro_KellerLD::_accum</definition>
+        <argsstring></argsstring>
+        <name>_accum</name>
+        <qualifiedname>AP_Baro_KellerLD::_accum</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_KellerLD.h" line="66" column="12"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_p___baro___keller_l_d_1a7719059e8f89a9403762a8938413e922" prot="private" static="no" mutable="no">
+        <type>uint8_t</type>
+        <definition>uint8_t AP_Baro_KellerLD::_instance</definition>
+        <argsstring></argsstring>
+        <name>_instance</name>
+        <qualifiedname>AP_Baro_KellerLD::_instance</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_KellerLD.h" line="68" column="13" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_KellerLD.h" bodystart="68" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_p___baro___keller_l_d_1a60d4a2ef24f2c517508b0ec3c648f3cc" prot="private" static="no" mutable="no">
+        <type><ref refid="class_a_p___baro___keller_l_d_1ab7a3cf66db167ade18b3a83cff76f5d1" kindref="member">SensorMode</ref></type>
+        <definition>SensorMode AP_Baro_KellerLD::_p_mode</definition>
+        <argsstring></argsstring>
+        <name>_p_mode</name>
+        <qualifiedname>AP_Baro_KellerLD::_p_mode</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_KellerLD.h" line="78" column="16" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_KellerLD.h" bodystart="78" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_p___baro___keller_l_d_1a82d4b0a93a1096b8ee8a96fae52f8b81" prot="private" static="no" mutable="no">
+        <type>float</type>
+        <definition>float AP_Baro_KellerLD::_p_mode_offset</definition>
+        <argsstring></argsstring>
+        <name>_p_mode_offset</name>
+        <qualifiedname>AP_Baro_KellerLD::_p_mode_offset</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_KellerLD.h" line="81" column="11" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_KellerLD.h" bodystart="81" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_p___baro___keller_l_d_1affe6e5989ef88c7965f13be6dd3b7c4f" prot="private" static="no" mutable="no">
+        <type>float</type>
+        <definition>float AP_Baro_KellerLD::_p_min</definition>
+        <argsstring></argsstring>
+        <name>_p_min</name>
+        <qualifiedname>AP_Baro_KellerLD::_p_min</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_KellerLD.h" line="83" column="11" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_KellerLD.h" bodystart="83" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_p___baro___keller_l_d_1a011827d5ca1528746a7996ce9293a806" prot="private" static="no" mutable="no">
+        <type>float</type>
+        <definition>float AP_Baro_KellerLD::_p_max</definition>
+        <argsstring></argsstring>
+        <name>_p_max</name>
+        <qualifiedname>AP_Baro_KellerLD::_p_max</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_KellerLD.h" line="84" column="11" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_KellerLD.h" bodystart="84" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="class_a_p___baro___keller_l_d_1ae9219376c2468047d4a0c48cb4d0c4ed" prot="public" static="no" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t AP_Baro_KellerLD::sum_pressure</definition>
+        <argsstring></argsstring>
+        <name>sum_pressure</name>
+        <qualifiedname>AP_Baro_KellerLD::sum_pressure</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_KellerLD.h" line="63" column="18" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_KellerLD.h" bodystart="63" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_p___baro___keller_l_d_1a4107c37c07c8518ca8b09e5f8a90e6ca" prot="public" static="no" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t AP_Baro_KellerLD::sum_temperature</definition>
+        <argsstring></argsstring>
+        <name>sum_temperature</name>
+        <qualifiedname>AP_Baro_KellerLD::sum_temperature</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_KellerLD.h" line="64" column="18" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_KellerLD.h" bodystart="64" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_p___baro___keller_l_d_1af8764fbe3b5b84728d3e6817ebbbbc0f" prot="public" static="no" mutable="no">
+        <type>uint8_t</type>
+        <definition>uint8_t AP_Baro_KellerLD::num_samples</definition>
+        <argsstring></argsstring>
+        <name>num_samples</name>
+        <qualifiedname>AP_Baro_KellerLD::num_samples</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_KellerLD.h" line="65" column="17" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_KellerLD.h" bodystart="65" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_a_p___baro___keller_l_d_1a96cf71637255c93f4b5e5e99d9f6a7fb" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void AP_Baro_KellerLD::update</definition>
+        <argsstring>() override</argsstring>
+        <name>update</name>
+        <qualifiedname>AP_Baro_KellerLD::update</qualifiedname>
+        <reimplements refid="class_a_p___baro___backend_1a27149c1b07d599cf5a60baeb75e662d9">update</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_KellerLD.h" line="43" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_KellerLD.cpp" bodystart="286" bodyend="319"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___baro___backend_1afa358da6741812390e7e0009020944f6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_Baro_Backend::backend_update</definition>
+        <argsstring>(uint8_t instance)</argsstring>
+        <name>backend_update</name>
+        <qualifiedname>AP_Baro_Backend::backend_update</qualifiedname>
+        <param>
+          <type>uint8_t</type>
+          <declname>instance</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_Backend.h" line="15" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_Backend.cpp" bodystart="53" bodyend="57"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___baro___backend_1adf46bf795e1e13967264596cf4faadd7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_Baro_Backend::pressure_ok</definition>
+        <argsstring>(float press)</argsstring>
+        <name>pressure_ok</name>
+        <qualifiedname>AP_Baro_Backend::pressure_ok</qualifiedname>
+        <param>
+          <type>float</type>
+          <declname>press</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_Backend.h" line="19" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_Backend.cpp" bodystart="87" bodyend="115"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___baro___backend_1ac767be0ab0b7ddd7e97272ee56ce13f8" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>uint32_t</type>
+        <definition>uint32_t AP_Baro_Backend::get_error_count</definition>
+        <argsstring>() const</argsstring>
+        <name>get_error_count</name>
+        <qualifiedname>AP_Baro_Backend::get_error_count</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_Backend.h" line="20" column="14" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_Backend.h" bodystart="20" bodyend="20"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_a_p___baro___keller_l_d_1aa0ffe5bf8cac683fcb43b3bb147d9e77" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="class_a_p___baro___backend" kindref="compound">AP_Baro_Backend</ref> *</type>
+        <definition>AP_Baro_Backend * AP_Baro_KellerLD::probe</definition>
+        <argsstring>(AP_Baro &amp;baro, AP_HAL::Device &amp;dev)</argsstring>
+        <name>probe</name>
+        <qualifiedname>AP_Baro_KellerLD::probe</qualifiedname>
+        <param>
+          <type><ref refid="class_a_p___baro" kindref="compound">AP_Baro</ref> &amp;</type>
+          <declname>baro</declname>
+        </param>
+        <param>
+          <type>AP_HAL::Device &amp;</type>
+          <declname>dev</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_KellerLD.h" line="45" column="28" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_KellerLD.cpp" bodystart="52" bodyend="60"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="class_a_p___baro___keller_l_d_1a4c4165afdaa762ef5a6156455df1678f" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AP_Baro_KellerLD::AP_Baro_KellerLD</definition>
+        <argsstring>(AP_Baro &amp;baro, AP_HAL::Device &amp;dev)</argsstring>
+        <name>AP_Baro_KellerLD</name>
+        <qualifiedname>AP_Baro_KellerLD::AP_Baro_KellerLD</qualifiedname>
+        <param>
+          <type><ref refid="class_a_p___baro" kindref="compound">AP_Baro</ref> &amp;</type>
+          <declname>baro</declname>
+        </param>
+        <param>
+          <type>AP_HAL::Device &amp;</type>
+          <declname>dev</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_KellerLD.h" line="48" column="5" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_KellerLD.cpp" bodystart="45" bodyend="49"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___baro___keller_l_d_1a6f7c4e59c8260e188689eed557a04d58" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_Baro_KellerLD::_init</definition>
+        <argsstring>()</argsstring>
+        <name>_init</name>
+        <qualifiedname>AP_Baro_KellerLD::_init</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_KellerLD.h" line="50" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_KellerLD.cpp" bodystart="174" bodyend="220"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___baro___keller_l_d_1a3f50979f6924faf7fc9bebe4b7399cc8" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_Baro_KellerLD::_timer</definition>
+        <argsstring>()</argsstring>
+        <name>_timer</name>
+        <qualifiedname>AP_Baro_KellerLD::_timer</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_KellerLD.h" line="52" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_KellerLD.cpp" bodystart="265" bodyend="269"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___baro___keller_l_d_1a0d84976b3f14c14fbbe555579e61dff9" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_Baro_KellerLD::_read</definition>
+        <argsstring>()</argsstring>
+        <name>_read</name>
+        <qualifiedname>AP_Baro_KellerLD::_read</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_KellerLD.h" line="54" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_KellerLD.cpp" bodystart="223" bodyend="258"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___baro___keller_l_d_1ac198bf23a0936fa3ce62f45a4617f1c4" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_Baro_KellerLD::_update_and_wrap_accumulator</definition>
+        <argsstring>(uint16_t pressure, uint16_t temperature, uint8_t max_count)</argsstring>
+        <name>_update_and_wrap_accumulator</name>
+        <qualifiedname>AP_Baro_KellerLD::_update_and_wrap_accumulator</qualifiedname>
+        <param>
+          <type>uint16_t</type>
+          <declname>pressure</declname>
+        </param>
+        <param>
+          <type>uint16_t</type>
+          <declname>temperature</declname>
+        </param>
+        <param>
+          <type>uint8_t</type>
+          <declname>max_count</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_KellerLD.h" line="56" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_KellerLD.cpp" bodystart="272" bodyend="283"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___baro___keller_l_d_1a822ac46b6ca3a99eb4af09041843db72" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_Baro_KellerLD::transfer_with_delays</definition>
+        <argsstring>(uint8_t *send, uint8_t sendlen, uint8_t *recv, uint8_t recvlen)</argsstring>
+        <name>transfer_with_delays</name>
+        <qualifiedname>AP_Baro_KellerLD::transfer_with_delays</qualifiedname>
+        <param>
+          <type>uint8_t *</type>
+          <declname>send</declname>
+        </param>
+        <param>
+          <type>uint8_t</type>
+          <declname>sendlen</declname>
+        </param>
+        <param>
+          <type>uint8_t *</type>
+          <declname>recv</declname>
+        </param>
+        <param>
+          <type>uint8_t</type>
+          <declname>recvlen</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_KellerLD.h" line="87" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_KellerLD.cpp" bodystart="64" bodyend="76"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___baro___keller_l_d_1a373e1fdf466af801d7067a32f7302350" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_Baro_KellerLD::read_measurement_limit</definition>
+        <argsstring>(float *limit, uint8_t msb_addr, uint8_t lsb_addr)</argsstring>
+        <name>read_measurement_limit</name>
+        <qualifiedname>AP_Baro_KellerLD::read_measurement_limit</qualifiedname>
+        <param>
+          <type>float *</type>
+          <declname>limit</declname>
+        </param>
+        <param>
+          <type>uint8_t</type>
+          <declname>msb_addr</declname>
+        </param>
+        <param>
+          <type>uint8_t</type>
+          <declname>lsb_addr</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_KellerLD.h" line="88" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_KellerLD.cpp" bodystart="84" bodyend="111"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___baro___keller_l_d_1af6b94833833e8e45c089b12b88dc3e28" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_Baro_KellerLD::read_cal</definition>
+        <argsstring>()</argsstring>
+        <name>read_cal</name>
+        <qualifiedname>AP_Baro_KellerLD::read_cal</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_KellerLD.h" line="89" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_KellerLD.cpp" bodystart="113" bodyend="129"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___baro___keller_l_d_1a46b7c378efc589682b284aa8c868cc9a" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_Baro_KellerLD::read_mode_type</definition>
+        <argsstring>()</argsstring>
+        <name>read_mode_type</name>
+        <qualifiedname>AP_Baro_KellerLD::read_mode_type</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_KellerLD.h" line="90" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_KellerLD.cpp" bodystart="134" bodyend="171"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-type">
+      <memberdef kind="enum" id="class_a_p___baro___backend_1a99630e6d46bdd78453179e1e844c35cb" prot="public" static="no" strong="no">
+        <type></type>
+        <name>DevTypes</name>
+        <qualifiedname>AP_Baro_Backend::DevTypes</qualifiedname>
+        <enumvalue id="class_a_p___baro___backend_1a99630e6d46bdd78453179e1e844c35cbadcb25c977d0a7a90e69cbc7f5041f828" prot="public">
+          <name>DEVTYPE_BARO_SITL</name>
+          <initializer>= 0x01</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_a_p___baro___backend_1a99630e6d46bdd78453179e1e844c35cba22c32f9673d128396657138c938d8c9c" prot="public">
+          <name>DEVTYPE_BARO_BMP085</name>
+          <initializer>= 0x02</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_a_p___baro___backend_1a99630e6d46bdd78453179e1e844c35cba264ce13fa71bb7b58bfdfb278bdef4cf" prot="public">
+          <name>DEVTYPE_BARO_BMP280</name>
+          <initializer>= 0x03</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_a_p___baro___backend_1a99630e6d46bdd78453179e1e844c35cbaa5d1a4247e64906206af442ac4052580" prot="public">
+          <name>DEVTYPE_BARO_BMP388</name>
+          <initializer>= 0x04</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_a_p___baro___backend_1a99630e6d46bdd78453179e1e844c35cba668ccb35f9aa268bdf320c77fde9bc4a" prot="public">
+          <name>DEVTYPE_BARO_DPS280</name>
+          <initializer>= 0x05</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_a_p___baro___backend_1a99630e6d46bdd78453179e1e844c35cbaf02fc48eba6d5e055e32405f36157d6e" prot="public">
+          <name>DEVTYPE_BARO_DPS310</name>
+          <initializer>= 0x06</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_a_p___baro___backend_1a99630e6d46bdd78453179e1e844c35cbac748b40dd62359da70793b08f786ed01" prot="public">
+          <name>DEVTYPE_BARO_FBM320</name>
+          <initializer>= 0x07</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_a_p___baro___backend_1a99630e6d46bdd78453179e1e844c35cba5d6d26e5135ecc16f2d8d06d35fd6376" prot="public">
+          <name>DEVTYPE_BARO_ICM20789</name>
+          <initializer>= 0x08</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_a_p___baro___backend_1a99630e6d46bdd78453179e1e844c35cbaa0a354963c53a56a6c998a95cf70d26a" prot="public">
+          <name>DEVTYPE_BARO_KELLERLD</name>
+          <initializer>= 0x09</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_a_p___baro___backend_1a99630e6d46bdd78453179e1e844c35cbac935af77d7322b0b307701132c72ca19" prot="public">
+          <name>DEVTYPE_BARO_LPS2XH</name>
+          <initializer>= 0x0A</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_a_p___baro___backend_1a99630e6d46bdd78453179e1e844c35cba79b47b699cf1e23a7b2c97448d91f8af" prot="public">
+          <name>DEVTYPE_BARO_MS5611</name>
+          <initializer>= 0x0B</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_a_p___baro___backend_1a99630e6d46bdd78453179e1e844c35cbaf9e2f4abcb4037c210ce29b0b6a7c496" prot="public">
+          <name>DEVTYPE_BARO_SPL06</name>
+          <initializer>= 0x0C</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_a_p___baro___backend_1a99630e6d46bdd78453179e1e844c35cba2ce25bd5b8ce79cc7034bcb323accee8" prot="public">
+          <name>DEVTYPE_BARO_UAVCAN</name>
+          <initializer>= 0x0D</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_a_p___baro___backend_1a99630e6d46bdd78453179e1e844c35cba4bc58064423a2c8d25bf5ba7d4fe2d7f" prot="public">
+          <name>DEVTYPE_BARO_MSP</name>
+          <initializer>= 0x0E</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_a_p___baro___backend_1a99630e6d46bdd78453179e1e844c35cba36ef2352b8ac5d0fcc8a8e7080794ef1" prot="public">
+          <name>DEVTYPE_BARO_ICP101XX</name>
+          <initializer>= 0x0F</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_a_p___baro___backend_1a99630e6d46bdd78453179e1e844c35cba040d57204fe7feaaeda3985810096993" prot="public">
+          <name>DEVTYPE_BARO_ICP201XX</name>
+          <initializer>= 0x10</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_a_p___baro___backend_1a99630e6d46bdd78453179e1e844c35cba3cc89da825d056c0666458a2ec31e576" prot="public">
+          <name>DEVTYPE_BARO_MS5607</name>
+          <initializer>= 0x11</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_a_p___baro___backend_1a99630e6d46bdd78453179e1e844c35cba26bb523083d6fb380d06baf15567ae0d" prot="public">
+          <name>DEVTYPE_BARO_MS5837_30BA</name>
+          <initializer>= 0x12</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_a_p___baro___backend_1a99630e6d46bdd78453179e1e844c35cba068a783cf25ae02e2d039fd30178ceb8" prot="public">
+          <name>DEVTYPE_BARO_MS5637</name>
+          <initializer>= 0x13</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_a_p___baro___backend_1a99630e6d46bdd78453179e1e844c35cba6f7af857a8a85a93788bffa6a06f742b" prot="public">
+          <name>DEVTYPE_BARO_BMP390</name>
+          <initializer>= 0x14</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_a_p___baro___backend_1a99630e6d46bdd78453179e1e844c35cba7bb128e108bf72ec781842a660fd83ca" prot="public">
+          <name>DEVTYPE_BARO_BMP581</name>
+          <initializer>= 0x15</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_a_p___baro___backend_1a99630e6d46bdd78453179e1e844c35cba9c4a412a5b84271940e4215ac3d0d892" prot="public">
+          <name>DEVTYPE_BARO_SPA06</name>
+          <initializer>= 0x16</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_a_p___baro___backend_1a99630e6d46bdd78453179e1e844c35cba9eae57eb76ab277ad776da0a5b5915ad" prot="public">
+          <name>DEVTYPE_BARO_AUAV</name>
+          <initializer>= 0x17</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_a_p___baro___backend_1a99630e6d46bdd78453179e1e844c35cba6c6bafe03ebaf029dc75ed45af1359fe" prot="public">
+          <name>DEVTYPE_BARO_MS5837_02BA</name>
+          <initializer>= 0x18</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_Backend.h" line="35" column="5" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_Backend.h" bodystart="35" bodyend="60"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="protected-attrib">
+      <memberdef kind="variable" id="class_a_p___baro___backend_1a091f7a92eadf74e5881cba45fe815adc" prot="protected" static="no" mutable="no">
+        <type><ref refid="class_a_p___baro" kindref="compound">AP_Baro</ref> &amp;</type>
+        <definition>AP_Baro&amp; AP_Baro_Backend::_frontend</definition>
+        <argsstring></argsstring>
+        <name>_frontend</name>
+        <qualifiedname>AP_Baro_Backend::_frontend</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_Backend.h" line="64" column="13" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_Backend.h" bodystart="64" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_p___baro___backend_1a193045ac1ce4fb1e933a1e67690db77b" prot="protected" static="no" mutable="no">
+        <type>HAL_Semaphore</type>
+        <definition>HAL_Semaphore AP_Baro_Backend::_sem</definition>
+        <argsstring></argsstring>
+        <name>_sem</name>
+        <qualifiedname>AP_Baro_Backend::_sem</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_Backend.h" line="69" column="19" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_Backend.h" bodystart="69" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_p___baro___backend_1a778011ff72cc9da29a703467735d9658" prot="protected" static="no" mutable="no">
+        <type>float</type>
+        <definition>float AP_Baro_Backend::_mean_pressure</definition>
+        <argsstring></argsstring>
+        <name>_mean_pressure</name>
+        <qualifiedname>AP_Baro_Backend::_mean_pressure</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_Backend.h" line="74" column="11" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_Backend.h" bodystart="74" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_p___baro___backend_1a8ed600338553d3bf4e0abf10ae0a0df6" prot="protected" static="no" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t AP_Baro_Backend::_error_count</definition>
+        <argsstring></argsstring>
+        <name>_error_count</name>
+        <qualifiedname>AP_Baro_Backend::_error_count</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_Backend.h" line="76" column="14" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_Backend.h" bodystart="76" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="protected-func">
+      <memberdef kind="function" id="class_a_p___baro___backend_1ad70c9cb450b4a7f5085d5b118ad90325" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_Baro_Backend::_copy_to_frontend</definition>
+        <argsstring>(uint8_t instance, float pressure, float temperature)</argsstring>
+        <name>_copy_to_frontend</name>
+        <qualifiedname>AP_Baro_Backend::_copy_to_frontend</qualifiedname>
+        <param>
+          <type>uint8_t</type>
+          <declname>instance</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>pressure</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>temperature</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_Backend.h" line="66" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_Backend.cpp" bodystart="63" bodyend="79"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___baro___backend_1a4fd279ed9d0d2e2c2087ef735bc2f074" prot="protected" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void AP_Baro_Backend::update_healthy_flag</definition>
+        <argsstring>(uint8_t instance)</argsstring>
+        <name>update_healthy_flag</name>
+        <qualifiedname>AP_Baro_Backend::update_healthy_flag</qualifiedname>
+        <param>
+          <type>uint8_t</type>
+          <declname>instance</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_Backend.h" line="71" column="18" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_Backend.cpp" bodystart="28" bodyend="51"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___baro___backend_1a403306e8c9b696437c13a2f0af427c9c" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_Baro_Backend::set_bus_id</definition>
+        <argsstring>(uint8_t instance, uint32_t id)</argsstring>
+        <name>set_bus_id</name>
+        <qualifiedname>AP_Baro_Backend::set_bus_id</qualifiedname>
+        <param>
+          <type>uint8_t</type>
+          <declname>instance</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>id</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_Backend.h" line="79" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_Backend.cpp" bodystart="23" bodyend="26"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>AP_Baro_Backend</label>
+        <link refid="class_a_p___baro___backend"/>
+      </node>
+      <node id="1">
+        <label>AP_Baro_KellerLD</label>
+        <link refid="class_a_p___baro___keller_l_d"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="3">
+        <label>AP_Baro</label>
+        <link refid="class_a_p___baro"/>
+        <childnode refid="4" relation="usage">
+          <edgelabel>var_info</edgelabel>
+        </childnode>
+        <childnode refid="3" relation="usage">
+          <edgelabel>_singleton</edgelabel>
+        </childnode>
+        <childnode refid="2" relation="usage">
+          <edgelabel>drivers</edgelabel>
+        </childnode>
+        <childnode refid="5" relation="usage">
+          <edgelabel>wind_coeff</edgelabel>
+        </childnode>
+      </node>
+      <node id="5">
+        <label>AP_Baro::WindCoeff</label>
+        <link refid="class_a_p___baro_1_1_wind_coeff"/>
+        <childnode refid="4" relation="usage">
+          <edgelabel>var_info</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>AP_Baro_Backend</label>
+        <link refid="class_a_p___baro___backend"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>_frontend</edgelabel>
+        </childnode>
+      </node>
+      <node id="1">
+        <label>AP_Baro_KellerLD</label>
+        <link refid="class_a_p___baro___keller_l_d"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>AP_Param::GroupInfo</label>
+        <link refid="struct_a_p___param_1_1_group_info"/>
+        <childnode refid="4" relation="usage">
+          <edgelabel>group_info</edgelabel>
+          <edgelabel>group_info_ptr</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_KellerLD.h" line="40" column="1" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Baro/AP_Baro_KellerLD.h" bodystart="41" bodyend="91"/>
+    <listofallmembers>
+      <member refid="class_a_p___baro___keller_l_d_1af07534b206ec4f900fc9180e9a840332" prot="private" virt="non-virtual"><scope>AP_Baro_KellerLD</scope><name>_accum</name></member>
+      <member refid="class_a_p___baro___backend_1ad70c9cb450b4a7f5085d5b118ad90325" prot="protected" virt="non-virtual"><scope>AP_Baro_KellerLD</scope><name>_copy_to_frontend</name></member>
+      <member refid="class_a_p___baro___keller_l_d_1a3e09afc0408506f68158d7f27f3085f3" prot="private" virt="non-virtual"><scope>AP_Baro_KellerLD</scope><name>_dev</name></member>
+      <member refid="class_a_p___baro___backend_1a8ed600338553d3bf4e0abf10ae0a0df6" prot="protected" virt="non-virtual"><scope>AP_Baro_KellerLD</scope><name>_error_count</name></member>
+      <member refid="class_a_p___baro___backend_1a091f7a92eadf74e5881cba45fe815adc" prot="protected" virt="non-virtual"><scope>AP_Baro_KellerLD</scope><name>_frontend</name></member>
+      <member refid="class_a_p___baro___keller_l_d_1a6f7c4e59c8260e188689eed557a04d58" prot="private" virt="non-virtual"><scope>AP_Baro_KellerLD</scope><name>_init</name></member>
+      <member refid="class_a_p___baro___keller_l_d_1a7719059e8f89a9403762a8938413e922" prot="private" virt="non-virtual"><scope>AP_Baro_KellerLD</scope><name>_instance</name></member>
+      <member refid="class_a_p___baro___backend_1a778011ff72cc9da29a703467735d9658" prot="protected" virt="non-virtual"><scope>AP_Baro_KellerLD</scope><name>_mean_pressure</name></member>
+      <member refid="class_a_p___baro___keller_l_d_1a011827d5ca1528746a7996ce9293a806" prot="private" virt="non-virtual"><scope>AP_Baro_KellerLD</scope><name>_p_max</name></member>
+      <member refid="class_a_p___baro___keller_l_d_1affe6e5989ef88c7965f13be6dd3b7c4f" prot="private" virt="non-virtual"><scope>AP_Baro_KellerLD</scope><name>_p_min</name></member>
+      <member refid="class_a_p___baro___keller_l_d_1a60d4a2ef24f2c517508b0ec3c648f3cc" prot="private" virt="non-virtual"><scope>AP_Baro_KellerLD</scope><name>_p_mode</name></member>
+      <member refid="class_a_p___baro___keller_l_d_1a82d4b0a93a1096b8ee8a96fae52f8b81" prot="private" virt="non-virtual"><scope>AP_Baro_KellerLD</scope><name>_p_mode_offset</name></member>
+      <member refid="class_a_p___baro___keller_l_d_1a0d84976b3f14c14fbbe555579e61dff9" prot="private" virt="non-virtual"><scope>AP_Baro_KellerLD</scope><name>_read</name></member>
+      <member refid="class_a_p___baro___backend_1a193045ac1ce4fb1e933a1e67690db77b" prot="protected" virt="non-virtual"><scope>AP_Baro_KellerLD</scope><name>_sem</name></member>
+      <member refid="class_a_p___baro___keller_l_d_1a3f50979f6924faf7fc9bebe4b7399cc8" prot="private" virt="non-virtual"><scope>AP_Baro_KellerLD</scope><name>_timer</name></member>
+      <member refid="class_a_p___baro___keller_l_d_1ac198bf23a0936fa3ce62f45a4617f1c4" prot="private" virt="non-virtual"><scope>AP_Baro_KellerLD</scope><name>_update_and_wrap_accumulator</name></member>
+      <member refid="class_a_p___baro___backend_1a84ad142bb62eda0d8cdff9f90c5b65d3" prot="public" virt="non-virtual"><scope>AP_Baro_KellerLD</scope><name>AP_Baro_Backend</name></member>
+      <member refid="class_a_p___baro___keller_l_d_1a4c4165afdaa762ef5a6156455df1678f" prot="private" virt="non-virtual"><scope>AP_Baro_KellerLD</scope><name>AP_Baro_KellerLD</name></member>
+      <member refid="class_a_p___baro___backend_1afa358da6741812390e7e0009020944f6" prot="public" virt="non-virtual"><scope>AP_Baro_KellerLD</scope><name>backend_update</name></member>
+      <member refid="class_a_p___baro___backend_1a99630e6d46bdd78453179e1e844c35cba9eae57eb76ab277ad776da0a5b5915ad" prot="public" virt="non-virtual"><scope>AP_Baro_KellerLD</scope><name>DEVTYPE_BARO_AUAV</name></member>
+      <member refid="class_a_p___baro___backend_1a99630e6d46bdd78453179e1e844c35cba22c32f9673d128396657138c938d8c9c" prot="public" virt="non-virtual"><scope>AP_Baro_KellerLD</scope><name>DEVTYPE_BARO_BMP085</name></member>
+      <member refid="class_a_p___baro___backend_1a99630e6d46bdd78453179e1e844c35cba264ce13fa71bb7b58bfdfb278bdef4cf" prot="public" virt="non-virtual"><scope>AP_Baro_KellerLD</scope><name>DEVTYPE_BARO_BMP280</name></member>
+      <member refid="class_a_p___baro___backend_1a99630e6d46bdd78453179e1e844c35cbaa5d1a4247e64906206af442ac4052580" prot="public" virt="non-virtual"><scope>AP_Baro_KellerLD</scope><name>DEVTYPE_BARO_BMP388</name></member>
+      <member refid="class_a_p___baro___backend_1a99630e6d46bdd78453179e1e844c35cba6f7af857a8a85a93788bffa6a06f742b" prot="public" virt="non-virtual"><scope>AP_Baro_KellerLD</scope><name>DEVTYPE_BARO_BMP390</name></member>
+      <member refid="class_a_p___baro___backend_1a99630e6d46bdd78453179e1e844c35cba7bb128e108bf72ec781842a660fd83ca" prot="public" virt="non-virtual"><scope>AP_Baro_KellerLD</scope><name>DEVTYPE_BARO_BMP581</name></member>
+      <member refid="class_a_p___baro___backend_1a99630e6d46bdd78453179e1e844c35cba668ccb35f9aa268bdf320c77fde9bc4a" prot="public" virt="non-virtual"><scope>AP_Baro_KellerLD</scope><name>DEVTYPE_BARO_DPS280</name></member>
+      <member refid="class_a_p___baro___backend_1a99630e6d46bdd78453179e1e844c35cbaf02fc48eba6d5e055e32405f36157d6e" prot="public" virt="non-virtual"><scope>AP_Baro_KellerLD</scope><name>DEVTYPE_BARO_DPS310</name></member>
+      <member refid="class_a_p___baro___backend_1a99630e6d46bdd78453179e1e844c35cbac748b40dd62359da70793b08f786ed01" prot="public" virt="non-virtual"><scope>AP_Baro_KellerLD</scope><name>DEVTYPE_BARO_FBM320</name></member>
+      <member refid="class_a_p___baro___backend_1a99630e6d46bdd78453179e1e844c35cba5d6d26e5135ecc16f2d8d06d35fd6376" prot="public" virt="non-virtual"><scope>AP_Baro_KellerLD</scope><name>DEVTYPE_BARO_ICM20789</name></member>
+      <member refid="class_a_p___baro___backend_1a99630e6d46bdd78453179e1e844c35cba36ef2352b8ac5d0fcc8a8e7080794ef1" prot="public" virt="non-virtual"><scope>AP_Baro_KellerLD</scope><name>DEVTYPE_BARO_ICP101XX</name></member>
+      <member refid="class_a_p___baro___backend_1a99630e6d46bdd78453179e1e844c35cba040d57204fe7feaaeda3985810096993" prot="public" virt="non-virtual"><scope>AP_Baro_KellerLD</scope><name>DEVTYPE_BARO_ICP201XX</name></member>
+      <member refid="class_a_p___baro___backend_1a99630e6d46bdd78453179e1e844c35cbaa0a354963c53a56a6c998a95cf70d26a" prot="public" virt="non-virtual"><scope>AP_Baro_KellerLD</scope><name>DEVTYPE_BARO_KELLERLD</name></member>
+      <member refid="class_a_p___baro___backend_1a99630e6d46bdd78453179e1e844c35cbac935af77d7322b0b307701132c72ca19" prot="public" virt="non-virtual"><scope>AP_Baro_KellerLD</scope><name>DEVTYPE_BARO_LPS2XH</name></member>
+      <member refid="class_a_p___baro___backend_1a99630e6d46bdd78453179e1e844c35cba3cc89da825d056c0666458a2ec31e576" prot="public" virt="non-virtual"><scope>AP_Baro_KellerLD</scope><name>DEVTYPE_BARO_MS5607</name></member>
+      <member refid="class_a_p___baro___backend_1a99630e6d46bdd78453179e1e844c35cba79b47b699cf1e23a7b2c97448d91f8af" prot="public" virt="non-virtual"><scope>AP_Baro_KellerLD</scope><name>DEVTYPE_BARO_MS5611</name></member>
+      <member refid="class_a_p___baro___backend_1a99630e6d46bdd78453179e1e844c35cba068a783cf25ae02e2d039fd30178ceb8" prot="public" virt="non-virtual"><scope>AP_Baro_KellerLD</scope><name>DEVTYPE_BARO_MS5637</name></member>
+      <member refid="class_a_p___baro___backend_1a99630e6d46bdd78453179e1e844c35cba6c6bafe03ebaf029dc75ed45af1359fe" prot="public" virt="non-virtual"><scope>AP_Baro_KellerLD</scope><name>DEVTYPE_BARO_MS5837_02BA</name></member>
+      <member refid="class_a_p___baro___backend_1a99630e6d46bdd78453179e1e844c35cba26bb523083d6fb380d06baf15567ae0d" prot="public" virt="non-virtual"><scope>AP_Baro_KellerLD</scope><name>DEVTYPE_BARO_MS5837_30BA</name></member>
+      <member refid="class_a_p___baro___backend_1a99630e6d46bdd78453179e1e844c35cba4bc58064423a2c8d25bf5ba7d4fe2d7f" prot="public" virt="non-virtual"><scope>AP_Baro_KellerLD</scope><name>DEVTYPE_BARO_MSP</name></member>
+      <member refid="class_a_p___baro___backend_1a99630e6d46bdd78453179e1e844c35cbadcb25c977d0a7a90e69cbc7f5041f828" prot="public" virt="non-virtual"><scope>AP_Baro_KellerLD</scope><name>DEVTYPE_BARO_SITL</name></member>
+      <member refid="class_a_p___baro___backend_1a99630e6d46bdd78453179e1e844c35cba9c4a412a5b84271940e4215ac3d0d892" prot="public" virt="non-virtual"><scope>AP_Baro_KellerLD</scope><name>DEVTYPE_BARO_SPA06</name></member>
+      <member refid="class_a_p___baro___backend_1a99630e6d46bdd78453179e1e844c35cbaf9e2f4abcb4037c210ce29b0b6a7c496" prot="public" virt="non-virtual"><scope>AP_Baro_KellerLD</scope><name>DEVTYPE_BARO_SPL06</name></member>
+      <member refid="class_a_p___baro___backend_1a99630e6d46bdd78453179e1e844c35cba2ce25bd5b8ce79cc7034bcb323accee8" prot="public" virt="non-virtual"><scope>AP_Baro_KellerLD</scope><name>DEVTYPE_BARO_UAVCAN</name></member>
+      <member refid="class_a_p___baro___backend_1a99630e6d46bdd78453179e1e844c35cb" prot="public" virt="non-virtual"><scope>AP_Baro_KellerLD</scope><name>DevTypes</name></member>
+      <member refid="class_a_p___baro___backend_1ac767be0ab0b7ddd7e97272ee56ce13f8" prot="public" virt="non-virtual"><scope>AP_Baro_KellerLD</scope><name>get_error_count</name></member>
+      <member refid="class_a_p___baro___keller_l_d_1af8764fbe3b5b84728d3e6817ebbbbc0f" prot="public" virt="non-virtual"><scope>AP_Baro_KellerLD</scope><name>num_samples</name></member>
+      <member refid="class_a_p___baro___backend_1adf46bf795e1e13967264596cf4faadd7" prot="public" virt="non-virtual"><scope>AP_Baro_KellerLD</scope><name>pressure_ok</name></member>
+      <member refid="class_a_p___baro___keller_l_d_1aa0ffe5bf8cac683fcb43b3bb147d9e77" prot="public" virt="non-virtual"><scope>AP_Baro_KellerLD</scope><name>probe</name></member>
+      <member refid="class_a_p___baro___keller_l_d_1af6b94833833e8e45c089b12b88dc3e28" prot="private" virt="non-virtual"><scope>AP_Baro_KellerLD</scope><name>read_cal</name></member>
+      <member refid="class_a_p___baro___keller_l_d_1a373e1fdf466af801d7067a32f7302350" prot="private" virt="non-virtual"><scope>AP_Baro_KellerLD</scope><name>read_measurement_limit</name></member>
+      <member refid="class_a_p___baro___keller_l_d_1a46b7c378efc589682b284aa8c868cc9a" prot="private" virt="non-virtual"><scope>AP_Baro_KellerLD</scope><name>read_mode_type</name></member>
+      <member refid="class_a_p___baro___keller_l_d_1ab7a3cf66db167ade18b3a83cff76f5d1" prot="private" virt="non-virtual"><scope>AP_Baro_KellerLD</scope><name>SensorMode</name></member>
+      <member refid="class_a_p___baro___backend_1a403306e8c9b696437c13a2f0af427c9c" prot="protected" virt="non-virtual"><scope>AP_Baro_KellerLD</scope><name>set_bus_id</name></member>
+      <member refid="class_a_p___baro___keller_l_d_1ae9219376c2468047d4a0c48cb4d0c4ed" prot="public" virt="non-virtual"><scope>AP_Baro_KellerLD</scope><name>sum_pressure</name></member>
+      <member refid="class_a_p___baro___keller_l_d_1a4107c37c07c8518ca8b09e5f8a90e6ca" prot="public" virt="non-virtual"><scope>AP_Baro_KellerLD</scope><name>sum_temperature</name></member>
+      <member refid="class_a_p___baro___keller_l_d_1a822ac46b6ca3a99eb4af09041843db72" prot="private" virt="non-virtual"><scope>AP_Baro_KellerLD</scope><name>transfer_with_delays</name></member>
+      <member refid="class_a_p___baro___keller_l_d_1a96cf71637255c93f4b5e5e99d9f6a7fb" prot="public" virt="virtual"><scope>AP_Baro_KellerLD</scope><name>update</name></member>
+      <member refid="class_a_p___baro___backend_1a4fd279ed9d0d2e2c2087ef735bc2f074" prot="protected" virt="virtual"><scope>AP_Baro_KellerLD</scope><name>update_healthy_flag</name></member>
+      <member refid="class_a_p___baro___backend_1a907ddc585dbcd44dbf6e2658b03abf28" prot="public" virt="virtual"><scope>AP_Baro_KellerLD</scope><name>~AP_Baro_Backend</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

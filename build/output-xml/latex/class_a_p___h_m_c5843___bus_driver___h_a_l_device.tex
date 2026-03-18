@@ -1,0 +1,155 @@
+\doxysection{AP\+\_\+\+HMC5843\+\_\+\+Bus\+Driver\+\_\+\+HALDevice Class Reference}
+\hypertarget{class_a_p___h_m_c5843___bus_driver___h_a_l_device}{}\label{class_a_p___h_m_c5843___bus_driver___h_a_l_device}\index{AP\_HMC5843\_BusDriver\_HALDevice@{AP\_HMC5843\_BusDriver\_HALDevice}}
+
+
+{\ttfamily \#include $<$AP\+\_\+\+Compass\+\_\+\+HMC5843.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_a_p___h_m_c5843___bus_driver___h_a_l_device_a439982354af321f02b49b91f751990fc}{AP\+\_\+\+HMC5843\+\_\+\+Bus\+Driver\+\_\+\+HALDevice}} (AP\+\_\+\+HAL\+::\+Own\+Ptr$<$ AP\+\_\+\+HAL\+::\+Device $>$ dev)
+\item 
+bool \mbox{\hyperlink{class_a_p___h_m_c5843___bus_driver___h_a_l_device_a6b1ea4950157f2269b27b0d018a88e76}{block\+\_\+read}} (uint8\+\_\+t reg, uint8\+\_\+t \texorpdfstring{$\ast$}{*}buf, uint32\+\_\+t size) override
+\item 
+bool \mbox{\hyperlink{class_a_p___h_m_c5843___bus_driver___h_a_l_device_aec508caf7f197c20b8947bc043222bda}{register\+\_\+read}} (uint8\+\_\+t reg, uint8\+\_\+t \texorpdfstring{$\ast$}{*}val) override
+\item 
+bool \mbox{\hyperlink{class_a_p___h_m_c5843___bus_driver___h_a_l_device_a9c385c936b925b703f597ed87a9033ed}{register\+\_\+write}} (uint8\+\_\+t reg, uint8\+\_\+t val) override
+\item 
+AP\+\_\+\+HAL\+::\+Semaphore \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_a_p___h_m_c5843___bus_driver___h_a_l_device_afb321276688ef164ff5821d58fb2c6ba}{get\+\_\+semaphore}} () override
+\item 
+AP\+\_\+\+HAL\+::\+Device\+::\+Periodic\+Handle \mbox{\hyperlink{class_a_p___h_m_c5843___bus_driver___h_a_l_device_a19f9ddbae79c1999879ff909dceeaaac}{register\+\_\+periodic\+\_\+callback}} (uint32\+\_\+t period\+\_\+usec, AP\+\_\+\+HAL\+::\+Device\+::\+Periodic\+Cb) override
+\item 
+void \mbox{\hyperlink{class_a_p___h_m_c5843___bus_driver___h_a_l_device_adcf137e2fbae296771b867229a1a3607}{set\+\_\+device\+\_\+type}} (uint8\+\_\+t devtype) override
+\item 
+uint32\+\_\+t \mbox{\hyperlink{class_a_p___h_m_c5843___bus_driver___h_a_l_device_a10bb87a91a64b55855b1f5fb2599dae0}{get\+\_\+bus\+\_\+id}} (void) const override
+\item 
+void \mbox{\hyperlink{class_a_p___h_m_c5843___bus_driver___h_a_l_device_a96227b45a5c0b31f2874a0b567f75ac1}{set\+\_\+retries}} (uint8\+\_\+t retries) override
+\item 
+virtual bool \mbox{\hyperlink{class_a_p___h_m_c5843___bus_driver_a7a17bf1b9161692e56ecf7fd54fe9955}{configure}} ()
+\item 
+virtual bool \mbox{\hyperlink{class_a_p___h_m_c5843___bus_driver_af073dbf439f46b69a576648bf785db6e}{start\+\_\+measurements}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+AP\+\_\+\+HAL\+::\+Own\+Ptr$<$ AP\+\_\+\+HAL\+::\+Device $>$ \mbox{\hyperlink{class_a_p___h_m_c5843___bus_driver___h_a_l_device_aaf5f8d73e4ff888dd4559f06bb0a6613}{\+\_\+dev}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_a_p___h_m_c5843___bus_driver___h_a_l_device_a439982354af321f02b49b91f751990fc}\index{AP\_HMC5843\_BusDriver\_HALDevice@{AP\_HMC5843\_BusDriver\_HALDevice}!AP\_HMC5843\_BusDriver\_HALDevice@{AP\_HMC5843\_BusDriver\_HALDevice}}
+\index{AP\_HMC5843\_BusDriver\_HALDevice@{AP\_HMC5843\_BusDriver\_HALDevice}!AP\_HMC5843\_BusDriver\_HALDevice@{AP\_HMC5843\_BusDriver\_HALDevice}}
+\doxysubsubsection{\texorpdfstring{AP\_HMC5843\_BusDriver\_HALDevice()}{AP\_HMC5843\_BusDriver\_HALDevice()}}
+{\footnotesize\ttfamily \label{class_a_p___h_m_c5843___bus_driver___h_a_l_device_a439982354af321f02b49b91f751990fc} 
+AP\+\_\+\+HMC5843\+\_\+\+Bus\+Driver\+\_\+\+HALDevice\+::\+AP\+\_\+\+HMC5843\+\_\+\+Bus\+Driver\+\_\+\+HALDevice (\begin{DoxyParamCaption}\item[{AP\+\_\+\+HAL\+::\+Own\+Ptr$<$ AP\+\_\+\+HAL\+::\+Device $>$}]{dev}{}\end{DoxyParamCaption})}
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_a_p___h_m_c5843___bus_driver___h_a_l_device_a6b1ea4950157f2269b27b0d018a88e76}\index{AP\_HMC5843\_BusDriver\_HALDevice@{AP\_HMC5843\_BusDriver\_HALDevice}!block\_read@{block\_read}}
+\index{block\_read@{block\_read}!AP\_HMC5843\_BusDriver\_HALDevice@{AP\_HMC5843\_BusDriver\_HALDevice}}
+\doxysubsubsection{\texorpdfstring{block\_read()}{block\_read()}}
+{\footnotesize\ttfamily \label{class_a_p___h_m_c5843___bus_driver___h_a_l_device_a6b1ea4950157f2269b27b0d018a88e76} 
+bool AP\+\_\+\+HMC5843\+\_\+\+Bus\+Driver\+\_\+\+HALDevice\+::block\+\_\+read (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{reg}{, }\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{buf}{, }\item[{uint32\+\_\+t}]{size}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{class_a_p___h_m_c5843___bus_driver_aae7326bdef5bba0af3c846154d0b17b3}{AP\+\_\+\+HMC5843\+\_\+\+Bus\+Driver}}.
+
+\Hypertarget{class_a_p___h_m_c5843___bus_driver_a7a17bf1b9161692e56ecf7fd54fe9955}\index{AP\_HMC5843\_BusDriver\_HALDevice@{AP\_HMC5843\_BusDriver\_HALDevice}!configure@{configure}}
+\index{configure@{configure}!AP\_HMC5843\_BusDriver\_HALDevice@{AP\_HMC5843\_BusDriver\_HALDevice}}
+\doxysubsubsection{\texorpdfstring{configure()}{configure()}}
+{\footnotesize\ttfamily \label{class_a_p___h_m_c5843___bus_driver_a7a17bf1b9161692e56ecf7fd54fe9955} 
+virtual bool AP\+\_\+\+HMC5843\+\_\+\+Bus\+Driver\+::configure (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}, {\ttfamily [inherited]}}
+
+\Hypertarget{class_a_p___h_m_c5843___bus_driver___h_a_l_device_a10bb87a91a64b55855b1f5fb2599dae0}\index{AP\_HMC5843\_BusDriver\_HALDevice@{AP\_HMC5843\_BusDriver\_HALDevice}!get\_bus\_id@{get\_bus\_id}}
+\index{get\_bus\_id@{get\_bus\_id}!AP\_HMC5843\_BusDriver\_HALDevice@{AP\_HMC5843\_BusDriver\_HALDevice}}
+\doxysubsubsection{\texorpdfstring{get\_bus\_id()}{get\_bus\_id()}}
+{\footnotesize\ttfamily \label{class_a_p___h_m_c5843___bus_driver___h_a_l_device_a10bb87a91a64b55855b1f5fb2599dae0} 
+uint32\+\_\+t AP\+\_\+\+HMC5843\+\_\+\+Bus\+Driver\+\_\+\+HALDevice\+::get\+\_\+bus\+\_\+id (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{class_a_p___h_m_c5843___bus_driver_a37dcef63b83ed8c871cf2a72c5b0af01}{AP\+\_\+\+HMC5843\+\_\+\+Bus\+Driver}}.
+
+\Hypertarget{class_a_p___h_m_c5843___bus_driver___h_a_l_device_afb321276688ef164ff5821d58fb2c6ba}\index{AP\_HMC5843\_BusDriver\_HALDevice@{AP\_HMC5843\_BusDriver\_HALDevice}!get\_semaphore@{get\_semaphore}}
+\index{get\_semaphore@{get\_semaphore}!AP\_HMC5843\_BusDriver\_HALDevice@{AP\_HMC5843\_BusDriver\_HALDevice}}
+\doxysubsubsection{\texorpdfstring{get\_semaphore()}{get\_semaphore()}}
+{\footnotesize\ttfamily \label{class_a_p___h_m_c5843___bus_driver___h_a_l_device_afb321276688ef164ff5821d58fb2c6ba} 
+AP\+\_\+\+HAL\+::\+Semaphore \texorpdfstring{$\ast$}{*} AP\+\_\+\+HMC5843\+\_\+\+Bus\+Driver\+\_\+\+HALDevice\+::get\+\_\+semaphore (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{class_a_p___h_m_c5843___bus_driver_aed9ffb35840ca9bc67102575035caf24}{AP\+\_\+\+HMC5843\+\_\+\+Bus\+Driver}}.
+
+\Hypertarget{class_a_p___h_m_c5843___bus_driver___h_a_l_device_a19f9ddbae79c1999879ff909dceeaaac}\index{AP\_HMC5843\_BusDriver\_HALDevice@{AP\_HMC5843\_BusDriver\_HALDevice}!register\_periodic\_callback@{register\_periodic\_callback}}
+\index{register\_periodic\_callback@{register\_periodic\_callback}!AP\_HMC5843\_BusDriver\_HALDevice@{AP\_HMC5843\_BusDriver\_HALDevice}}
+\doxysubsubsection{\texorpdfstring{register\_periodic\_callback()}{register\_periodic\_callback()}}
+{\footnotesize\ttfamily \label{class_a_p___h_m_c5843___bus_driver___h_a_l_device_a19f9ddbae79c1999879ff909dceeaaac} 
+AP\+\_\+\+HAL\+::\+Device\+::\+Periodic\+Handle AP\+\_\+\+HMC5843\+\_\+\+Bus\+Driver\+\_\+\+HALDevice\+::register\+\_\+periodic\+\_\+callback (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{period\+\_\+usec}{, }\item[{AP\+\_\+\+HAL\+::\+Device\+::\+Periodic\+Cb}]{cb}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{class_a_p___h_m_c5843___bus_driver_ac929e025bc375029ef44a2c69c7c73d8}{AP\+\_\+\+HMC5843\+\_\+\+Bus\+Driver}}.
+
+\Hypertarget{class_a_p___h_m_c5843___bus_driver___h_a_l_device_aec508caf7f197c20b8947bc043222bda}\index{AP\_HMC5843\_BusDriver\_HALDevice@{AP\_HMC5843\_BusDriver\_HALDevice}!register\_read@{register\_read}}
+\index{register\_read@{register\_read}!AP\_HMC5843\_BusDriver\_HALDevice@{AP\_HMC5843\_BusDriver\_HALDevice}}
+\doxysubsubsection{\texorpdfstring{register\_read()}{register\_read()}}
+{\footnotesize\ttfamily \label{class_a_p___h_m_c5843___bus_driver___h_a_l_device_aec508caf7f197c20b8947bc043222bda} 
+bool AP\+\_\+\+HMC5843\+\_\+\+Bus\+Driver\+\_\+\+HALDevice\+::register\+\_\+read (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{reg}{, }\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{val}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{class_a_p___h_m_c5843___bus_driver_a8eb89b77a06351663f806796606b8803}{AP\+\_\+\+HMC5843\+\_\+\+Bus\+Driver}}.
+
+\Hypertarget{class_a_p___h_m_c5843___bus_driver___h_a_l_device_a9c385c936b925b703f597ed87a9033ed}\index{AP\_HMC5843\_BusDriver\_HALDevice@{AP\_HMC5843\_BusDriver\_HALDevice}!register\_write@{register\_write}}
+\index{register\_write@{register\_write}!AP\_HMC5843\_BusDriver\_HALDevice@{AP\_HMC5843\_BusDriver\_HALDevice}}
+\doxysubsubsection{\texorpdfstring{register\_write()}{register\_write()}}
+{\footnotesize\ttfamily \label{class_a_p___h_m_c5843___bus_driver___h_a_l_device_a9c385c936b925b703f597ed87a9033ed} 
+bool AP\+\_\+\+HMC5843\+\_\+\+Bus\+Driver\+\_\+\+HALDevice\+::register\+\_\+write (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{reg}{, }\item[{uint8\+\_\+t}]{val}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{class_a_p___h_m_c5843___bus_driver_ac0ec06d008bf5f947700e7816179ae72}{AP\+\_\+\+HMC5843\+\_\+\+Bus\+Driver}}.
+
+\Hypertarget{class_a_p___h_m_c5843___bus_driver___h_a_l_device_adcf137e2fbae296771b867229a1a3607}\index{AP\_HMC5843\_BusDriver\_HALDevice@{AP\_HMC5843\_BusDriver\_HALDevice}!set\_device\_type@{set\_device\_type}}
+\index{set\_device\_type@{set\_device\_type}!AP\_HMC5843\_BusDriver\_HALDevice@{AP\_HMC5843\_BusDriver\_HALDevice}}
+\doxysubsubsection{\texorpdfstring{set\_device\_type()}{set\_device\_type()}}
+{\footnotesize\ttfamily \label{class_a_p___h_m_c5843___bus_driver___h_a_l_device_adcf137e2fbae296771b867229a1a3607} 
+void AP\+\_\+\+HMC5843\+\_\+\+Bus\+Driver\+\_\+\+HALDevice\+::set\+\_\+device\+\_\+type (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{devtype}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{class_a_p___h_m_c5843___bus_driver_a42ac5c4775a6b18ff71db1c07ff4bdf1}{AP\+\_\+\+HMC5843\+\_\+\+Bus\+Driver}}.
+
+\Hypertarget{class_a_p___h_m_c5843___bus_driver___h_a_l_device_a96227b45a5c0b31f2874a0b567f75ac1}\index{AP\_HMC5843\_BusDriver\_HALDevice@{AP\_HMC5843\_BusDriver\_HALDevice}!set\_retries@{set\_retries}}
+\index{set\_retries@{set\_retries}!AP\_HMC5843\_BusDriver\_HALDevice@{AP\_HMC5843\_BusDriver\_HALDevice}}
+\doxysubsubsection{\texorpdfstring{set\_retries()}{set\_retries()}}
+{\footnotesize\ttfamily \label{class_a_p___h_m_c5843___bus_driver___h_a_l_device_a96227b45a5c0b31f2874a0b567f75ac1} 
+void AP\+\_\+\+HMC5843\+\_\+\+Bus\+Driver\+\_\+\+HALDevice\+::set\+\_\+retries (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{retries}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Reimplemented from \mbox{\hyperlink{class_a_p___h_m_c5843___bus_driver_a03c9b527275a0f7c4f8ff83c94691ac5}{AP\+\_\+\+HMC5843\+\_\+\+Bus\+Driver}}.
+
+\Hypertarget{class_a_p___h_m_c5843___bus_driver_af073dbf439f46b69a576648bf785db6e}\index{AP\_HMC5843\_BusDriver\_HALDevice@{AP\_HMC5843\_BusDriver\_HALDevice}!start\_measurements@{start\_measurements}}
+\index{start\_measurements@{start\_measurements}!AP\_HMC5843\_BusDriver\_HALDevice@{AP\_HMC5843\_BusDriver\_HALDevice}}
+\doxysubsubsection{\texorpdfstring{start\_measurements()}{start\_measurements()}}
+{\footnotesize\ttfamily \label{class_a_p___h_m_c5843___bus_driver_af073dbf439f46b69a576648bf785db6e} 
+virtual bool AP\+\_\+\+HMC5843\+\_\+\+Bus\+Driver\+::start\+\_\+measurements (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}, {\ttfamily [inherited]}}
+
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{class_a_p___h_m_c5843___bus_driver___h_a_l_device_aaf5f8d73e4ff888dd4559f06bb0a6613}\index{AP\_HMC5843\_BusDriver\_HALDevice@{AP\_HMC5843\_BusDriver\_HALDevice}!\_dev@{\_dev}}
+\index{\_dev@{\_dev}!AP\_HMC5843\_BusDriver\_HALDevice@{AP\_HMC5843\_BusDriver\_HALDevice}}
+\doxysubsubsection{\texorpdfstring{\_dev}{\_dev}}
+{\footnotesize\ttfamily \label{class_a_p___h_m_c5843___bus_driver___h_a_l_device_aaf5f8d73e4ff888dd4559f06bb0a6613} 
+AP\+\_\+\+HAL\+::\+Own\+Ptr$<$AP\+\_\+\+HAL\+::\+Device$>$ AP\+\_\+\+HMC5843\+\_\+\+Bus\+Driver\+\_\+\+HALDevice\+::\+\_\+dev\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+/\+Users/ywm/\+Desktop/\+Flight/ardupilot/libraries/\+AP\+\_\+\+Compass/\mbox{\hyperlink{_a_p___compass___h_m_c5843_8h}{AP\+\_\+\+Compass\+\_\+\+HMC5843.\+h}}\item 
+/\+Users/ywm/\+Desktop/\+Flight/ardupilot/libraries/\+AP\+\_\+\+Compass/\mbox{\hyperlink{_a_p___compass___h_m_c5843_8cpp}{AP\+\_\+\+Compass\+\_\+\+HMC5843.\+cpp}}\end{DoxyCompactItemize}

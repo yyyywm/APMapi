@@ -1,0 +1,1868 @@
+\doxysection{AC\+\_\+\+Pos\+Control Class Reference}
+\hypertarget{class_a_c___pos_control}{}\label{class_a_c___pos_control}\index{AC\_PosControl@{AC\_PosControl}}
+
+
+{\ttfamily \#include $<$AC\+\_\+\+Pos\+Control.\+h$>$}
+
+\doxysubsubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+enum class \mbox{\hyperlink{class_a_c___pos_control_a22bbc7d66ffe71f1f43b412094596293}{EKFReset\+Method}} \+: uint8\+\_\+t \{ \mbox{\hyperlink{class_a_c___pos_control_a22bbc7d66ffe71f1f43b412094596293ae4cc8c74ceefb0bab4667d078b97c022}{Move\+Target}} = 0
+, \mbox{\hyperlink{class_a_c___pos_control_a22bbc7d66ffe71f1f43b412094596293ad270dadaef19f84babd08117e5cb5998}{Move\+Vehicle}} = 1
+ \}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_a_c___pos_control_a5770f9243472547651b1d10e00d1ee85}{AC\+\_\+\+Pos\+Control}} (\mbox{\hyperlink{class_a_p___a_h_r_s___view}{AP\+\_\+\+AHRS\+\_\+\+View}} \&\mbox{\hyperlink{_b_a_r_o__generic_8cpp_a82e1ddfe4434568cad8c0e1902b52737}{ahrs}}, const class \mbox{\hyperlink{class_a_p___motors}{AP\+\_\+\+Motors}} \&\mbox{\hyperlink{_a_p___motors__test_8cpp_ae9423e0933058bde714e7a4c915a7df9}{motors}}, \mbox{\hyperlink{class_a_c___attitude_control}{AC\+\_\+\+Attitude\+Control}} \&attitude\+\_\+control)
+\begin{DoxyCompactList}\small\item\em Constructor. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_a_c___pos_control_a6e0334766f37e4a3696bcc517e28750e}{CLASS\+\_\+\+NO\+\_\+\+COPY}} (\mbox{\hyperlink{class_a_c___pos_control}{AC\+\_\+\+Pos\+Control}})
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_a1fa89b5a54bebc807c21fdd10a523a55}{set\+\_\+dt\+\_\+s}} (float dt)
+\item 
+float \mbox{\hyperlink{class_a_c___pos_control_a801b6b834217557f27670b11dd1d845a}{get\+\_\+dt\+\_\+s}} () const
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_a271b2ba1ccb388ae1ca4f9ee2e9f5456}{update\+\_\+estimates}} (bool high\+\_\+vibes=false)
+\item 
+float \mbox{\hyperlink{class_a_c___pos_control_aad905d0659b75ca6cfb20c3d024e9199}{get\+\_\+shaping\+\_\+jerk\+\_\+\+NE\+\_\+msss}} () const
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_abf1f045a5847022be5c09b84433778c1}{input\+\_\+pos\+\_\+\+NED\+\_\+m}} (const Vector3p \&pos\+\_\+ned\+\_\+m, float pos\+\_\+terrain\+\_\+target\+\_\+d\+\_\+m, float terrain\+\_\+margin\+\_\+m)
+\item 
+float \mbox{\hyperlink{class_a_c___pos_control_a323d257ef16aef56761090baf7f7a118}{terrain\+\_\+scaler\+\_\+\+D\+\_\+m}} (float pos\+\_\+terrain\+\_\+d\+\_\+m, float terrain\+\_\+margin\+\_\+m) const
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_abecad445cc8fc9caf729f60f36366781}{NE\+\_\+set\+\_\+max\+\_\+speed\+\_\+accel\+\_\+cm}} (float speed\+\_\+cms, float accel\+\_\+cmss)
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_a13c275cf1735e7e20b337f2045563052}{NE\+\_\+set\+\_\+max\+\_\+speed\+\_\+accel\+\_\+m}} (float speed\+\_\+ms, float accel\+\_\+mss)
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_aa22155ab1957d44a2e7831e4af665d73}{NE\+\_\+set\+\_\+correction\+\_\+speed\+\_\+accel\+\_\+cm}} (float speed\+\_\+cms, float accel\+\_\+cmss)
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_a4239c953406b7fe3e7ec3d8876a87267}{NE\+\_\+set\+\_\+correction\+\_\+speed\+\_\+accel\+\_\+m}} (float speed\+\_\+ms, float accel\+\_\+mss)
+\item 
+float \mbox{\hyperlink{class_a_c___pos_control_ac26fedaf73ca7a5863b9ed79812c1e4c}{NE\+\_\+get\+\_\+max\+\_\+speed\+\_\+cms}} () const
+\item 
+float \mbox{\hyperlink{class_a_c___pos_control_aaa24182b25cf5084dcc6b5c12f3ead26}{NE\+\_\+get\+\_\+max\+\_\+speed\+\_\+ms}} () const
+\item 
+float \mbox{\hyperlink{class_a_c___pos_control_abe08ebdde04edf34675efdc487332394}{NE\+\_\+get\+\_\+max\+\_\+accel\+\_\+mss}} () const
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_af1ac1695921cff25eb5a2c9cf9cc7650}{NE\+\_\+set\+\_\+pos\+\_\+error\+\_\+max\+\_\+m}} (float error\+\_\+max\+\_\+m)
+\item 
+float \mbox{\hyperlink{class_a_c___pos_control_a285c0765f01548de307fc7d4fb4e010d}{NE\+\_\+get\+\_\+pos\+\_\+error\+\_\+max\+\_\+m}} () const
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_a84f9186ab29a9f1528280d7c997e3b2f}{NE\+\_\+init\+\_\+controller\+\_\+stopping\+\_\+point}} ()
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_a76788a3f1ae7e34a7d4136ce3b0efd99}{NE\+\_\+relax\+\_\+velocity\+\_\+controller}} ()
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_a79570a8d69bceb955b31d94b987ca840}{NE\+\_\+soften\+\_\+for\+\_\+landing}} ()
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_a3f2c154b6ec4ef88c026023a8f64a722}{NE\+\_\+init\+\_\+controller}} ()
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_a9058842649845ba9ca7e81f24a48f4e2}{input\+\_\+accel\+\_\+\+NE\+\_\+m}} (const Vector2f \&accel\+\_\+ne\+\_\+msss)
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_aa15df9accd9b438be199e18210908491}{input\+\_\+vel\+\_\+accel\+\_\+\+NE\+\_\+cm}} (Vector2f \&vel\+\_\+ne\+\_\+cms, const Vector2f \&accel\+\_\+ne\+\_\+cmss, bool limit\+\_\+output=true)
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_a6615be978088f3980c424cd1833b408e}{input\+\_\+vel\+\_\+accel\+\_\+\+NE\+\_\+m}} (Vector2f \&vel\+\_\+ne\+\_\+ms, const Vector2f \&accel\+\_\+ne\+\_\+mss, bool limit\+\_\+output=true)
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_a554c3a60f0d68842ed377a731ba413a0}{input\+\_\+pos\+\_\+vel\+\_\+accel\+\_\+\+NE\+\_\+cm}} (Vector2p \&pos\+\_\+ne\+\_\+cm, Vector2f \&vel\+\_\+ne\+\_\+cms, const Vector2f \&accel\+\_\+ne\+\_\+cmss, bool limit\+\_\+output=true)
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_a91f014c378d259b767f4de0944da2633}{input\+\_\+pos\+\_\+vel\+\_\+accel\+\_\+\+NE\+\_\+m}} (Vector2p \&pos\+\_\+ne\+\_\+m, Vector2f \&vel\+\_\+ne\+\_\+ms, const Vector2f \&accel\+\_\+ne\+\_\+mss, bool limit\+\_\+output=true)
+\item 
+bool \mbox{\hyperlink{class_a_c___pos_control_af5801d0554a71df32084f5baba9ffbde}{NE\+\_\+is\+\_\+active}} () const
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_a14c7dff1794b20fda36461139d27bf78}{NE\+\_\+stop\+\_\+pos\+\_\+stabilisation}} ()
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_aa82565a90437a9c4b6d3052661e0d4c5}{NE\+\_\+stop\+\_\+vel\+\_\+stabilisation}} ()
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_a18ad3115e551d5967cf1c4905287715b}{NE\+\_\+set\+\_\+control\+\_\+scale\+\_\+factor}} (float ne\+\_\+control\+\_\+scale\+\_\+factor)
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_a6590df1ff15ad386e2bbf75876480019}{NE\+\_\+update\+\_\+controller}} ()
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_a5dac09aa3f253f6c01c30d9a055f51a3}{D\+\_\+set\+\_\+max\+\_\+speed\+\_\+accel\+\_\+cm}} (float decent\+\_\+speed\+\_\+max\+\_\+cms, float climb\+\_\+speed\+\_\+max\+\_\+cms, float accel\+\_\+max\+\_\+u\+\_\+cmss)
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_af4cb4c3007cdc5cf290e9d64548a2d87}{D\+\_\+set\+\_\+max\+\_\+speed\+\_\+accel\+\_\+m}} (float decent\+\_\+speed\+\_\+max\+\_\+ms, float climb\+\_\+speed\+\_\+max\+\_\+ms, float accel\+\_\+max\+\_\+d\+\_\+mss)
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_aa3f6063e34cb1738a0c5e88e858be2a9}{D\+\_\+set\+\_\+correction\+\_\+speed\+\_\+accel\+\_\+cm}} (float decent\+\_\+speed\+\_\+max\+\_\+cms, float climb\+\_\+speed\+\_\+max\+\_\+cms, float accel\+\_\+max\+\_\+u\+\_\+cmss)
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_a015a1f768ff9ef095e7364a93198b009}{D\+\_\+set\+\_\+correction\+\_\+speed\+\_\+accel\+\_\+m}} (float decent\+\_\+speed\+\_\+max\+\_\+ms, float climb\+\_\+speed\+\_\+max\+\_\+ms, float accel\+\_\+max\+\_\+d\+\_\+mss)
+\item 
+float \mbox{\hyperlink{class_a_c___pos_control_ad606b3069fee8a6857e173397e1c1012}{D\+\_\+get\+\_\+max\+\_\+accel\+\_\+mss}} () const
+\item 
+float \mbox{\hyperlink{class_a_c___pos_control_a7c9108dce858cc295f434d342a00a638}{get\+\_\+pos\+\_\+error\+\_\+up\+\_\+m}} () const
+\item 
+float \mbox{\hyperlink{class_a_c___pos_control_a5ae7df35dc5d5affeb05a1ad9ba04de6}{get\+\_\+pos\+\_\+error\+\_\+down\+\_\+m}} () const
+\item 
+float \mbox{\hyperlink{class_a_c___pos_control_ae007ed7c61ad9ea1377a1b9c9e9018aa}{get\+\_\+max\+\_\+speed\+\_\+up\+\_\+cms}} () const
+\item 
+float \mbox{\hyperlink{class_a_c___pos_control_a003151e16ded764bc80ebba52eb387be}{get\+\_\+max\+\_\+speed\+\_\+up\+\_\+ms}} () const
+\item 
+float \mbox{\hyperlink{class_a_c___pos_control_a2f3a8ca402a563a9cfab620b2da6ebe5}{get\+\_\+max\+\_\+speed\+\_\+down\+\_\+ms}} () const
+\begin{DoxyCompactList}\small\item\em Returns maximum descent rate in m/s (zero or positive). \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_a_c___pos_control_a5185090629437c040bc234882170829c}{D\+\_\+init\+\_\+controller\+\_\+no\+\_\+descent}} ()
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_a22e2f74e758b2f6e5d99132bf0d4d581}{D\+\_\+init\+\_\+controller\+\_\+stopping\+\_\+point}} ()
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_a617e988b40e965c7ad895dae51c91e53}{D\+\_\+relax\+\_\+controller}} (float throttle\+\_\+setting)
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_a1b215833c3729c25677a864be1edb201}{D\+\_\+init\+\_\+controller}} ()
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_a46fd236100e2db86699b8686da9d9b41}{input\+\_\+accel\+\_\+\+D\+\_\+m}} (float accel\+\_\+d\+\_\+mss)
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_a752fe8bcb1f73693fb45286029aba003}{input\+\_\+vel\+\_\+accel\+\_\+\+D\+\_\+m}} (float \&vel\+\_\+d\+\_\+ms, float accel\+\_\+d\+\_\+mss, bool limit\+\_\+output=true)
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_ae48d392a750a0f1761354bf682ffc6e1}{D\+\_\+set\+\_\+pos\+\_\+target\+\_\+from\+\_\+climb\+\_\+rate\+\_\+cms}} (float climb\+\_\+rate\+\_\+cms)
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_ada9fb2c90287993e5dd79c464aeaed50}{D\+\_\+set\+\_\+pos\+\_\+target\+\_\+from\+\_\+climb\+\_\+rate\+\_\+ms}} (float climb\+\_\+rate\+\_\+ms, bool ignore\+\_\+descent\+\_\+limit=false)
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_a1b2603e9271d69b971af528cf597e790}{input\+\_\+pos\+\_\+vel\+\_\+accel\+\_\+\+U\+\_\+cm}} (float \&pos\+\_\+u\+\_\+cm, float \&vel\+\_\+u\+\_\+cms, float accel\+\_\+u\+\_\+cmss, bool limit\+\_\+output=true)
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_a92db414fb169b483df0a3ef2c9751f6d}{input\+\_\+pos\+\_\+vel\+\_\+accel\+\_\+\+D\+\_\+m}} (float \&pos\+\_\+d\+\_\+m, float \&vel\+\_\+d\+\_\+ms, float accel\+\_\+d\+\_\+mss, bool limit\+\_\+output=true)
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_a9574d4a9a9d940fd93a8f83e00d2294b}{set\+\_\+alt\+\_\+target\+\_\+with\+\_\+slew\+\_\+cm}} (float pos\+\_\+u\+\_\+cm)
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_a3ba67c67c52147337378159e595855a3}{D\+\_\+set\+\_\+alt\+\_\+target\+\_\+with\+\_\+slew\+\_\+m}} (float pos\+\_\+u\+\_\+m)
+\item 
+bool \mbox{\hyperlink{class_a_c___pos_control_ad23bd8639bd3f98c924c0a74337b6a32}{D\+\_\+is\+\_\+active}} () const
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_a36304eb75e2171d1642ebece705d7013}{D\+\_\+update\+\_\+controller}} ()
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_ae59b8f844f8122ba970f4f456ec5c83f}{set\+\_\+pos\+\_\+vel\+\_\+accel\+\_\+\+NED\+\_\+m}} (const Vector3p \&pos\+\_\+ned\+\_\+m, const Vector3f \&vel\+\_\+ned\+\_\+ms, const Vector3f \&accel\+\_\+ned\+\_\+mss)
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_ab24a428fbc4485f5c1f57663e41a9e2e}{set\+\_\+pos\+\_\+vel\+\_\+accel\+\_\+\+NE\+\_\+m}} (const Vector2p \&pos\+\_\+ne\+\_\+m, const Vector2f \&vel\+\_\+ne\+\_\+ms, const Vector2f \&accel\+\_\+ne\+\_\+mss)
+\item 
+const Vector3p \& \mbox{\hyperlink{class_a_c___pos_control_a8a647924a9bc3529a6ac297472b0a6a6}{get\+\_\+pos\+\_\+estimate\+\_\+\+NED\+\_\+m}} () const
+\begin{DoxyCompactList}\small\item\em Position. \end{DoxyCompactList}\item 
+float \mbox{\hyperlink{class_a_c___pos_control_ae3ca2bdf39ac3e722887cf511d7de299}{get\+\_\+pos\+\_\+estimate\+\_\+\+U\+\_\+m}} () const
+\item 
+const Vector3p \& \mbox{\hyperlink{class_a_c___pos_control_a2a1deb5daf2eabbb371cf16e652c5728}{get\+\_\+pos\+\_\+target\+\_\+\+NED\+\_\+m}} () const
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_a6810a18030c8fa6220caed82dc17b34a}{set\+\_\+pos\+\_\+desired\+\_\+\+NE\+\_\+m}} (const Vector2p \&pos\+\_\+desired\+\_\+ne\+\_\+m)
+\item 
+const Vector3p \& \mbox{\hyperlink{class_a_c___pos_control_a08d35aab5cc2956ba2ae0bcce6fc96f1}{get\+\_\+pos\+\_\+desired\+\_\+\+NED\+\_\+m}} () const
+\item 
+float \mbox{\hyperlink{class_a_c___pos_control_a7873b789e67ba28c851f34ff34cb03b8}{get\+\_\+pos\+\_\+target\+\_\+\+U\+\_\+cm}} () const
+\item 
+float \mbox{\hyperlink{class_a_c___pos_control_ac05c4c993c49e789666e5609c425569f}{get\+\_\+pos\+\_\+target\+\_\+\+U\+\_\+m}} () const
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_a26a1bfa2728589956f8abf18d1a8ea26}{set\+\_\+pos\+\_\+desired\+\_\+\+U\+\_\+cm}} (float pos\+\_\+desired\+\_\+u\+\_\+cm)
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_ada7756917bed066f24fffcef0218c36a}{set\+\_\+pos\+\_\+desired\+\_\+\+U\+\_\+m}} (float pos\+\_\+desired\+\_\+u\+\_\+m)
+\item 
+float \mbox{\hyperlink{class_a_c___pos_control_a6f37d0100eeab037c7b208d4335ed3b7}{get\+\_\+pos\+\_\+desired\+\_\+\+U\+\_\+cm}} () const
+\item 
+float \mbox{\hyperlink{class_a_c___pos_control_aa43dcaf18818d0156784dd2519816ce9}{get\+\_\+pos\+\_\+desired\+\_\+\+U\+\_\+m}} () const
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_afe6155e010452ff4923a45cd6f8679eb}{get\+\_\+stopping\+\_\+point\+\_\+\+NE\+\_\+m}} (Vector2p \&stopping\+\_\+point\+\_\+ne\+\_\+m) const
+\begin{DoxyCompactList}\small\item\em Stopping Point. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_a_c___pos_control_a971a5136d4560868850cae9d89aa26c4}{get\+\_\+stopping\+\_\+point\+\_\+\+D\+\_\+m}} (postype\+\_\+t \&stopping\+\_\+point\+\_\+d\+\_\+m) const
+\item 
+const Vector3f \mbox{\hyperlink{class_a_c___pos_control_ab52eaaef26c1f18677d274b7ed7fae2e}{get\+\_\+pos\+\_\+error\+\_\+\+NED\+\_\+m}} () const
+\begin{DoxyCompactList}\small\item\em Position Error. \end{DoxyCompactList}\item 
+float \mbox{\hyperlink{class_a_c___pos_control_a20b0d9749904a667810134cb1e87992e}{get\+\_\+pos\+\_\+error\+\_\+\+NE\+\_\+m}} () const
+\item 
+float \mbox{\hyperlink{class_a_c___pos_control_a11af62e595758fd9ae2e92e6a1aeb02e}{get\+\_\+pos\+\_\+error\+\_\+\+U\+\_\+cm}} () const
+\item 
+float \mbox{\hyperlink{class_a_c___pos_control_a07ef85c74ef7d1ab44020044cf314551}{get\+\_\+pos\+\_\+error\+\_\+\+D\+\_\+m}} () const
+\item 
+const Vector3f \& \mbox{\hyperlink{class_a_c___pos_control_a2e0e677321d6874e4d1f77bd8de2db65}{get\+\_\+vel\+\_\+estimate\+\_\+\+NED\+\_\+ms}} () const
+\begin{DoxyCompactList}\small\item\em Velocity. \end{DoxyCompactList}\item 
+float \mbox{\hyperlink{class_a_c___pos_control_a78ce93d6a2bd173856343da351737cec}{get\+\_\+vel\+\_\+estimate\+\_\+\+U\+\_\+ms}} () const
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_a674d952c34c5073fcd21751f46e67263}{set\+\_\+vel\+\_\+desired\+\_\+\+NEU\+\_\+cms}} (const Vector3f \&vel\+\_\+desired\+\_\+neu\+\_\+cms)
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_a0209d289fbb767e88215de603d07fe82}{set\+\_\+vel\+\_\+desired\+\_\+\+NED\+\_\+ms}} (const Vector3f \&vel\+\_\+desired\+\_\+ned\+\_\+ms)
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_a810302acb7d8532473907b508ac802a9}{set\+\_\+vel\+\_\+desired\+\_\+\+NE\+\_\+ms}} (const Vector2f \&vel\+\_\+desired\+\_\+ne\+\_\+ms)
+\item 
+const Vector3f \mbox{\hyperlink{class_a_c___pos_control_a44f53e723ffbbfe14a76d4d8fafe0b69}{get\+\_\+vel\+\_\+desired\+\_\+\+NEU\+\_\+cms}} () const
+\item 
+const Vector3f \& \mbox{\hyperlink{class_a_c___pos_control_a1385db80984901a93a1961552c2dbe74}{get\+\_\+vel\+\_\+desired\+\_\+\+NED\+\_\+ms}} () const
+\item 
+float \mbox{\hyperlink{class_a_c___pos_control_aa7ac441829273516641ede84cb47746b}{get\+\_\+vel\+\_\+desired\+\_\+\+U\+\_\+ms}} () const
+\item 
+const Vector3f \mbox{\hyperlink{class_a_c___pos_control_a65acec777172cb20c06551d605c5cba0}{get\+\_\+vel\+\_\+target\+\_\+\+NEU\+\_\+cms}} () const
+\item 
+const Vector3f \& \mbox{\hyperlink{class_a_c___pos_control_a8fbf048341414b12f25b9f051cca7a61}{get\+\_\+vel\+\_\+target\+\_\+\+NED\+\_\+ms}} () const
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_a6a867535d5b07fbe93cd802f0eb6a57e}{set\+\_\+vel\+\_\+desired\+\_\+\+D\+\_\+ms}} (float vel\+\_\+desired\+\_\+d\+\_\+ms)
+\item 
+float \mbox{\hyperlink{class_a_c___pos_control_aa70711214bdb883293fa17cde6294ffa}{get\+\_\+vel\+\_\+target\+\_\+\+U\+\_\+cms}} () const
+\item 
+float \mbox{\hyperlink{class_a_c___pos_control_ac1c705b4def128054e7867566b1d7bcb}{get\+\_\+vel\+\_\+target\+\_\+\+U\+\_\+ms}} () const
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_a06165cae6c5dcfeda8e3802a915dfce0}{set\+\_\+accel\+\_\+desired\+\_\+\+NE\+\_\+mss}} (const Vector2f \&accel\+\_\+desired\+\_\+ne\+\_\+mss)
+\begin{DoxyCompactList}\small\item\em Acceleration. \end{DoxyCompactList}\item 
+const Vector3f \& \mbox{\hyperlink{class_a_c___pos_control_a6cc97fcc66f5f228a3ca30f7d649a46f}{get\+\_\+accel\+\_\+target\+\_\+\+NED\+\_\+mss}} () const
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_aaa541d16fe690c4c067ea4f922317b93}{set\+\_\+pos\+\_\+terrain\+\_\+target\+\_\+\+U\+\_\+cm}} (float pos\+\_\+terrain\+\_\+target\+\_\+u\+\_\+cm)
+\begin{DoxyCompactList}\small\item\em Terrain. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_a_c___pos_control_a0fd1d4c4d68187006b0566df25da4b69}{set\+\_\+pos\+\_\+terrain\+\_\+target\+\_\+\+D\+\_\+m}} (float pos\+\_\+terrain\+\_\+target\+\_\+d\+\_\+m)
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_a7a189fbf1d6f44de0f44f5bea8c6ae0d}{init\+\_\+pos\+\_\+terrain\+\_\+\+U\+\_\+cm}} (float pos\+\_\+terrain\+\_\+u\+\_\+cm)
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_ac8deb1942560fbd1168273b44ba5aa7a}{init\+\_\+pos\+\_\+terrain\+\_\+\+D\+\_\+m}} (float pos\+\_\+terrain\+\_\+d\+\_\+m)
+\item 
+float \mbox{\hyperlink{class_a_c___pos_control_ad54b8ae34ce4be1b77446332bd11d6b2}{get\+\_\+pos\+\_\+terrain\+\_\+\+D\+\_\+m}} () const
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_a675a8479435f699e7e7fedeb32d689dc}{set\+\_\+posvelaccel\+\_\+offset\+\_\+target\+\_\+\+NE\+\_\+m}} (const Vector2p \&pos\+\_\+offset\+\_\+target\+\_\+ne\+\_\+m, const Vector2f \&vel\+\_\+offset\+\_\+target\+\_\+ne\+\_\+ms, const Vector2f \&accel\+\_\+offset\+\_\+target\+\_\+ne\+\_\+mss)
+\begin{DoxyCompactList}\small\item\em Offset. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_a_c___pos_control_ae586737caa499cd96b3469f72cbba89e}{set\+\_\+posvelaccel\+\_\+offset\+\_\+target\+\_\+\+D\+\_\+m}} (float pos\+\_\+offset\+\_\+target\+\_\+d\+\_\+m, float vel\+\_\+offset\+\_\+target\+\_\+d\+\_\+ms, float accel\+\_\+offset\+\_\+target\+\_\+d\+\_\+mss)
+\item 
+const Vector3p \& \mbox{\hyperlink{class_a_c___pos_control_a5c9264c0688bff0c69e8171e5f65a4cb}{get\+\_\+pos\+\_\+offset\+\_\+\+NED\+\_\+m}} () const
+\item 
+const Vector3f \& \mbox{\hyperlink{class_a_c___pos_control_a5eb94a3c641dd5cc41a8c2e266273cd4}{get\+\_\+vel\+\_\+offset\+\_\+\+NED\+\_\+ms}} () const
+\item 
+const Vector3f \& \mbox{\hyperlink{class_a_c___pos_control_ade9cfc3006b586ec50bd76de40846a7b}{get\+\_\+accel\+\_\+offset\+\_\+\+NED\+\_\+mss}} () const
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_a464f95542d1ab77a6c794290352ac4f2}{set\+\_\+pos\+\_\+offset\+\_\+\+D\+\_\+m}} (float pos\+\_\+offset\+\_\+d\+\_\+m)
+\item 
+float \mbox{\hyperlink{class_a_c___pos_control_accc609fb7fb64881fe54ff632b52d0e4}{get\+\_\+pos\+\_\+offset\+\_\+\+U\+\_\+m}} () const
+\item 
+float \mbox{\hyperlink{class_a_c___pos_control_a8439afbe5cefbf01f2a82b1a87761013}{get\+\_\+vel\+\_\+offset\+\_\+\+D\+\_\+ms}} () const
+\item 
+float \mbox{\hyperlink{class_a_c___pos_control_ac1f32f6175442bc7677ea5e0a7b80cfb}{get\+\_\+accel\+\_\+offset\+\_\+\+D\+\_\+mss}} () const
+\item 
+float \mbox{\hyperlink{class_a_c___pos_control_a9176b2af50a045132f5179c1a25a529d}{get\+\_\+roll\+\_\+rad}} () const
+\begin{DoxyCompactList}\small\item\em Outputs. \end{DoxyCompactList}\item 
+float \mbox{\hyperlink{class_a_c___pos_control_abdc26590e2423803b6e36e68cdda889e}{get\+\_\+pitch\+\_\+rad}} () const
+\item 
+float \mbox{\hyperlink{class_a_c___pos_control_a1b735691949830473ba4f49780ac6bf4}{get\+\_\+yaw\+\_\+rad}} () const
+\item 
+float \mbox{\hyperlink{class_a_c___pos_control_ace8cb9c4aad94dd15f2391a988e6a5bd}{get\+\_\+yaw\+\_\+rate\+\_\+rads}} () const
+\item 
+float \mbox{\hyperlink{class_a_c___pos_control_a067088b53088ddc1eaa078407b3894d3}{get\+\_\+roll\+\_\+cd}} () const
+\item 
+float \mbox{\hyperlink{class_a_c___pos_control_a42a70b4b8c722414d7af6e4661e124ba}{get\+\_\+pitch\+\_\+cd}} () const
+\item 
+Vector3f \mbox{\hyperlink{class_a_c___pos_control_a592427072ada13e862249b780a7ee706}{get\+\_\+thrust\+\_\+vector}} () const
+\item 
+float \mbox{\hyperlink{class_a_c___pos_control_ac20a2ebe43d9b895264b1e2a9a4bb20f}{get\+\_\+bearing\+\_\+to\+\_\+target\+\_\+rad}} () const
+\item 
+float \mbox{\hyperlink{class_a_c___pos_control_ae4c43a5169469a2b7db0fe8f777b1ce3}{get\+\_\+lean\+\_\+angle\+\_\+max\+\_\+rad}} () const
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_a4edde2c9577563752c4f87f2048ca56e}{set\+\_\+lean\+\_\+angle\+\_\+max\+\_\+rad}} (float angle\+\_\+max\+\_\+rad)
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_a0108f68d150d9d8f51958bd2f8163321}{set\+\_\+lean\+\_\+angle\+\_\+max\+\_\+deg}} (const float angle\+\_\+max\+\_\+deg)
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_a8a7b1a716809d29a540d832c22b28614}{set\+\_\+lean\+\_\+angle\+\_\+max\+\_\+cd}} (const float angle\+\_\+max\+\_\+cd)
+\item 
+\mbox{\hyperlink{class_a_c___p__2_d}{AC\+\_\+\+P\+\_\+2D}} \& \mbox{\hyperlink{class_a_c___pos_control_a982561b89717e9e90b3a1ff3bc61ca1d}{NE\+\_\+get\+\_\+pos\+\_\+p}} ()
+\begin{DoxyCompactList}\small\item\em Other. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{class_a_c___p__1_d}{AC\+\_\+\+P\+\_\+1D}} \& \mbox{\hyperlink{class_a_c___pos_control_aa1976d402b7fadb40ed83cd73e8650cc}{D\+\_\+get\+\_\+pos\+\_\+p}} ()
+\item 
+\mbox{\hyperlink{class_a_c___p_i_d__2_d}{AC\+\_\+\+PID\+\_\+2D}} \& \mbox{\hyperlink{class_a_c___pos_control_a38cd5c66efca2cd1fa8bce816ee9303c}{NE\+\_\+get\+\_\+vel\+\_\+pid}} ()
+\item 
+\mbox{\hyperlink{class_a_c___p_i_d___basic}{AC\+\_\+\+PID\+\_\+\+Basic}} \& \mbox{\hyperlink{class_a_c___pos_control_a747e0772b867737bb12d1bb4bd09341a}{D\+\_\+get\+\_\+vel\+\_\+pid}} ()
+\item 
+\mbox{\hyperlink{class_a_c___p_i_d}{AC\+\_\+\+PID}} \& \mbox{\hyperlink{class_a_c___pos_control_aaa3718c607b27ab731119cadd52aea51}{D\+\_\+get\+\_\+accel\+\_\+pid}} ()
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_ace0fc991aff84f2b58ea4d3f6ee86187}{NE\+\_\+set\+\_\+externally\+\_\+limited}} ()
+\item 
+Vector3f \mbox{\hyperlink{class_a_c___pos_control_a25bb215ed48aa2cef3878549bbecba46}{lean\+\_\+angles\+\_\+rad\+\_\+to\+\_\+accel\+\_\+\+NED\+\_\+mss}} (const Vector3f \&att\+\_\+target\+\_\+euler\+\_\+rad) const
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_a89336ae2d78ad12d7b273af115a9a5be}{write\+\_\+log}} ()
+\item 
+bool \mbox{\hyperlink{class_a_c___pos_control_abec87ee397915084c28abc7c0566aba2}{pre\+\_\+arm\+\_\+checks}} (const char \texorpdfstring{$\ast$}{*}param\+\_\+prefix, char \texorpdfstring{$\ast$}{*}failure\+\_\+msg, const uint8\+\_\+t failure\+\_\+msg\+\_\+len)
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_ae53e4238cb2260c911e181de2142229a}{set\+\_\+vibe\+\_\+comp}} (bool on\+\_\+off)
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_a824e994d08c90114288807707f3e90b0}{set\+\_\+reset\+\_\+handling\+\_\+method}} (\mbox{\hyperlink{class_a_c___pos_control_a22bbc7d66ffe71f1f43b412094596293}{EKFReset\+Method}} reset\+\_\+method)
+\item 
+float \mbox{\hyperlink{class_a_c___pos_control_a72ee25eb89bb867b5f80beb064d37c06}{get\+\_\+vel\+\_\+\+D\+\_\+control\+\_\+ratio}} () const
+\item 
+float \mbox{\hyperlink{class_a_c___pos_control_a753a8e0f498a4d42d18d190230efa4b2}{crosstrack\+\_\+error\+\_\+m}} () const
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_ac9c200919012d6b9b3d39331da96e266}{NED\+\_\+standby\+\_\+reset}} ()
+\item 
+float \mbox{\hyperlink{class_a_c___pos_control_a7b54cbf361d5aecada1af86e3d03b095}{get\+\_\+estimated\+\_\+accel\+\_\+\+D\+\_\+mss}} () const
+\item 
+float \mbox{\hyperlink{class_a_c___pos_control_acb3fb59426fc65a96ecee11cd0b0bdaf}{get\+\_\+estimated\+\_\+accel\+\_\+\+U\+\_\+mss}} () const
+\item 
+bool \mbox{\hyperlink{class_a_c___pos_control_abbf650f0b15181b9ac27651d5a2e7a3e}{get\+\_\+fwd\+\_\+pitch\+\_\+is\+\_\+limited}} () const
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_a91dbf317d814d7e44b8487a40533e2a1}{set\+\_\+disturb\+\_\+pos\+\_\+\+NE\+\_\+m}} (const Vector2f \&disturb\+\_\+pos\+\_\+m)
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_ae678ded73a0e921f793ef150551b1096}{set\+\_\+disturb\+\_\+vel\+\_\+\+NE\+\_\+ms}} (const Vector2f \&disturb\+\_\+vel\+\_\+ms)
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_a22ee65380caec7ea87715dae2c2c5f09}{convert\+\_\+parameters}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static void \mbox{\hyperlink{class_a_c___pos_control_a8a356df670dab3f4ba064b8ef469771e}{Write\+\_\+\+PSCN}} (float pos\+\_\+desired\+\_\+m, float pos\+\_\+target\+\_\+m, float pos\+\_\+m, float vel\+\_\+desired\+\_\+ms, float vel\+\_\+target\+\_\+ms, float vel\+\_\+ms, float accel\+\_\+desired\+\_\+mss, float accel\+\_\+target\+\_\+mss, float accel\+\_\+mss)
+\item 
+static void \mbox{\hyperlink{class_a_c___pos_control_aac74ac25fc9d77a655ac1f5d3cd56248}{Write\+\_\+\+PSCE}} (float pos\+\_\+desired\+\_\+m, float pos\+\_\+target\+\_\+m, float pos\+\_\+m, float vel\+\_\+desired\+\_\+ms, float vel\+\_\+target\+\_\+ms, float vel\+\_\+ms, float accel\+\_\+desired\+\_\+mss, float accel\+\_\+target\+\_\+mss, float accel\+\_\+mss)
+\item 
+static void \mbox{\hyperlink{class_a_c___pos_control_a8f7f29fc3a65cccfeacef9deadce577e}{Write\+\_\+\+PSCD}} (float pos\+\_\+desired\+\_\+m, float pos\+\_\+target\+\_\+m, float pos\+\_\+m, float vel\+\_\+desired\+\_\+ms, float vel\+\_\+target\+\_\+ms, float vel\+\_\+ms, float accel\+\_\+desired\+\_\+mss, float accel\+\_\+target\+\_\+mss, float accel\+\_\+mss)
+\item 
+static void \mbox{\hyperlink{class_a_c___pos_control_a72090c4c8a4d8d980713e956992fb6e6}{Write\+\_\+\+PSON}} (float pos\+\_\+target\+\_\+offset\+\_\+m, float pos\+\_\+offset\+\_\+m, float vel\+\_\+target\+\_\+offset\+\_\+ms, float vel\+\_\+offset\+\_\+ms, float accel\+\_\+target\+\_\+offset\+\_\+mss, float accel\+\_\+offset\+\_\+mss)
+\item 
+static void \mbox{\hyperlink{class_a_c___pos_control_ab2bbda0e437b77cdf44c94cd939203f5}{Write\+\_\+\+PSOE}} (float pos\+\_\+target\+\_\+offset\+\_\+m, float pos\+\_\+offset\+\_\+m, float vel\+\_\+target\+\_\+offset\+\_\+ms, float vel\+\_\+offset\+\_\+ms, float accel\+\_\+target\+\_\+offset\+\_\+mss, float accel\+\_\+offset\+\_\+mss)
+\item 
+static void \mbox{\hyperlink{class_a_c___pos_control_a64253b6743392acc3d997b2ac2911d26}{Write\+\_\+\+PSOD}} (float pos\+\_\+target\+\_\+offset\+\_\+m, float pos\+\_\+offset\+\_\+m, float vel\+\_\+target\+\_\+offset\+\_\+ms, float vel\+\_\+offset\+\_\+ms, float accel\+\_\+target\+\_\+offset\+\_\+mss, float accel\+\_\+offset\+\_\+mss)
+\item 
+static void \mbox{\hyperlink{class_a_c___pos_control_a87b6b9e3787451fbfcfc43a76dba6d26}{Write\+\_\+\+PSOT}} (float pos\+\_\+target\+\_\+offset\+\_\+m, float pos\+\_\+offset\+\_\+m, float vel\+\_\+target\+\_\+offset\+\_\+ms, float vel\+\_\+offset\+\_\+ms, float accel\+\_\+target\+\_\+offset\+\_\+mss, float accel\+\_\+offset\+\_\+mss)
+\item 
+static \mbox{\hyperlink{class_a_c___pos_control}{AC\+\_\+\+Pos\+Control}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_a_c___pos_control_ab92aa3e47c4c655c1a9186b98648dbd3}{get\+\_\+singleton}} (void)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+static const struct \mbox{\hyperlink{struct_a_p___param_1_1_group_info}{AP\+\_\+\+Param\+::\+Group\+Info}} \mbox{\hyperlink{class_a_c___pos_control_a6930de8a51b44d6ebca90dfdb477352a}{var\+\_\+info}} \mbox{[}$\,$\mbox{]}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Protected Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+float \mbox{\hyperlink{class_a_c___pos_control_a4141230da1a56074eb36f69ca0293d5d}{get\+\_\+throttle\+\_\+with\+\_\+vibration\+\_\+override}} ()
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_a9b75f5e73b1bf0874497514c83809bab}{accel\+\_\+\+NE\+\_\+mss\+\_\+to\+\_\+lean\+\_\+angles\+\_\+rad}} (float accel\+\_\+n\+\_\+mss, float accel\+\_\+e\+\_\+mss, float \&roll\+\_\+target\+\_\+rad, float \&pitch\+\_\+target\+\_\+rad) const
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_aafd87dd8345aedc2b23c4af133c4556d}{lean\+\_\+angles\+\_\+to\+\_\+accel\+\_\+\+NE\+\_\+mss}} (float \&accel\+\_\+n\+\_\+mss, float \&accel\+\_\+e\+\_\+mss) const
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_aeacfa9dc01fde283e5a8e93dda2e8608}{calculate\+\_\+yaw\+\_\+and\+\_\+rate\+\_\+yaw}} ()
+\item 
+float \mbox{\hyperlink{class_a_c___pos_control_a99a5c7fd6cdb2597158082f50c806f2d}{calculate\+\_\+overspeed\+\_\+gain}} ()
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_acfac33cf984f1462ec63a884a43dfcc2}{init\+\_\+terrain}} ()
+\begin{DoxyCompactList}\small\item\em Terrain Following. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_a_c___pos_control_a5d453038a9df256d4ab203b83f113801}{update\+\_\+terrain}} ()
+\begin{DoxyCompactList}\small\item\em Terrain. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_a_c___pos_control_a49443bb3fc0defea5fb7444381b70bf5}{NE\+\_\+init\+\_\+offsets}} ()
+\begin{DoxyCompactList}\small\item\em Offsets. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_a_c___pos_control_a25236aa98b118a70169d9ce10305e750}{D\+\_\+init\+\_\+offsets}} ()
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_a84c8b44ee801ce4ecd54bde838d86480}{NE\+\_\+update\+\_\+offsets}} ()
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_ad86a2973048c048b94e9cb1191fcbe48}{D\+\_\+update\+\_\+offsets}} ()
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_a3ab632543e5716131b44d142aec5feaa}{NE\+\_\+init\+\_\+ekf\+\_\+reset}} ()
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_a36f52c97a60ec9182ce699608bbc2e90}{NE\+\_\+handle\+\_\+ekf\+\_\+reset}} ()
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_a6841a26d28a9cd9a14d71c0dc85db62c}{D\+\_\+init\+\_\+ekf\+\_\+reset}} ()
+\item 
+void \mbox{\hyperlink{class_a_c___pos_control_a6fe7baaeb852befb86fc7f3ae55cd840}{D\+\_\+handle\+\_\+ekf\+\_\+reset}} ()
+\item 
+bool \mbox{\hyperlink{class_a_c___pos_control_a1f5a0edc937ca545a120b9353d16f2b3}{has\+\_\+good\+\_\+timing}} (void) const
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Protected Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_a_p___a_h_r_s___view}{AP\+\_\+\+AHRS\+\_\+\+View}} \& \mbox{\hyperlink{class_a_c___pos_control_a525cc391390006a4133d33cafda2d15a}{\+\_\+ahrs}}
+\item 
+const class \mbox{\hyperlink{class_a_p___motors}{AP\+\_\+\+Motors}} \& \mbox{\hyperlink{class_a_c___pos_control_ab155841c0429dcb562d851cb6738c51c}{\+\_\+motors}}
+\item 
+\mbox{\hyperlink{class_a_c___attitude_control}{AC\+\_\+\+Attitude\+Control}} \& \mbox{\hyperlink{class_a_c___pos_control_a31c7968bfa87ec68c0b5d35504124fdd}{\+\_\+attitude\+\_\+control}}
+\item 
+AP\+\_\+\+Float \mbox{\hyperlink{class_a_c___pos_control_a419d5f4b150177d35a28c747af12d406}{\+\_\+lean\+\_\+angle\+\_\+max\+\_\+deg}}
+\item 
+AP\+\_\+\+Float \mbox{\hyperlink{class_a_c___pos_control_a0878ce56a211cd9bdaa35fa57abded46}{\+\_\+shaping\+\_\+jerk\+\_\+ne\+\_\+msss}}
+\item 
+AP\+\_\+\+Float \mbox{\hyperlink{class_a_c___pos_control_a71a69cfcc63421b2ff86334b56d281f0}{\+\_\+shaping\+\_\+jerk\+\_\+d\+\_\+msss}}
+\item 
+\mbox{\hyperlink{class_a_c___p__2_d}{AC\+\_\+\+P\+\_\+2D}} \mbox{\hyperlink{class_a_c___pos_control_ab82a61b0a26374359179e99b631938cb}{\+\_\+p\+\_\+pos\+\_\+ne\+\_\+m}}
+\item 
+\mbox{\hyperlink{class_a_c___p__1_d}{AC\+\_\+\+P\+\_\+1D}} \mbox{\hyperlink{class_a_c___pos_control_a10b58e365e5aa40f340d2c3414341694}{\+\_\+p\+\_\+pos\+\_\+d\+\_\+m}}
+\item 
+\mbox{\hyperlink{class_a_c___p_i_d__2_d}{AC\+\_\+\+PID\+\_\+2D}} \mbox{\hyperlink{class_a_c___pos_control_ae5f591dff17cbdacad38ca5c6e23d9d4}{\+\_\+pid\+\_\+vel\+\_\+ne\+\_\+m}}
+\item 
+\mbox{\hyperlink{class_a_c___p_i_d___basic}{AC\+\_\+\+PID\+\_\+\+Basic}} \mbox{\hyperlink{class_a_c___pos_control_ab65d61b78aa5974ed5c780785ef5b794}{\+\_\+pid\+\_\+vel\+\_\+d\+\_\+m}}
+\item 
+\mbox{\hyperlink{class_a_c___p_i_d}{AC\+\_\+\+PID}} \mbox{\hyperlink{class_a_c___pos_control_a506c86fd84c835dbc08066409652e7ba}{\+\_\+pid\+\_\+accel\+\_\+d\+\_\+m}}
+\item 
+float \mbox{\hyperlink{class_a_c___pos_control_a8f034dec07e4151c59c2eef72840d8ec}{\+\_\+dt\+\_\+s}}
+\item 
+uint32\+\_\+t \mbox{\hyperlink{class_a_c___pos_control_a82d3c8e13017d9e86d3dfbe6eac567e5}{\+\_\+last\+\_\+update\+\_\+ne\+\_\+ticks}}
+\item 
+uint32\+\_\+t \mbox{\hyperlink{class_a_c___pos_control_ae6b28867f1dc52a2930830d8214f9c99}{\+\_\+last\+\_\+update\+\_\+d\+\_\+ticks}}
+\item 
+float \mbox{\hyperlink{class_a_c___pos_control_a01a1c485c3d90bd51938cf0b2c270f33}{\+\_\+vel\+\_\+max\+\_\+ne\+\_\+ms}}
+\item 
+float \mbox{\hyperlink{class_a_c___pos_control_a2cdc9f08bc12f4ca1d3ad3a077d56a56}{\+\_\+vel\+\_\+max\+\_\+up\+\_\+ms}}
+\item 
+float \mbox{\hyperlink{class_a_c___pos_control_afd730499562dc41a7c48d0ed15d7cffb}{\+\_\+vel\+\_\+max\+\_\+down\+\_\+ms}}
+\item 
+float \mbox{\hyperlink{class_a_c___pos_control_a255d94e954e9ca936ad6ee6137d20553}{\+\_\+accel\+\_\+max\+\_\+ne\+\_\+mss}}
+\item 
+float \mbox{\hyperlink{class_a_c___pos_control_aa88dc9e75fd748a1e9b08a7f66a191cb}{\+\_\+accel\+\_\+max\+\_\+d\+\_\+mss}}
+\item 
+float \mbox{\hyperlink{class_a_c___pos_control_a96b029ec13139d092108b3ade5a6b02a}{\+\_\+jerk\+\_\+max\+\_\+ne\+\_\+msss}}
+\item 
+float \mbox{\hyperlink{class_a_c___pos_control_a765b106a5d01a1c5ba365eaa20f7cfe2}{\+\_\+jerk\+\_\+max\+\_\+d\+\_\+msss}}
+\item 
+float \mbox{\hyperlink{class_a_c___pos_control_a855572266d19bc7329c5451361eeec05}{\+\_\+vel\+\_\+d\+\_\+control\+\_\+ratio}} = 2.\+0f
+\item 
+Vector2f \mbox{\hyperlink{class_a_c___pos_control_af1cb2492fafbc52ac51d3e27cc4ff89c}{\+\_\+disturb\+\_\+pos\+\_\+ne\+\_\+m}}
+\item 
+Vector2f \mbox{\hyperlink{class_a_c___pos_control_aee3fa454d92a47389c6340cf3c3a6fe3}{\+\_\+disturb\+\_\+vel\+\_\+ne\+\_\+ms}}
+\item 
+float \mbox{\hyperlink{class_a_c___pos_control_a82b5169f79b1644b753bc3e9ed759dfb}{\+\_\+ne\+\_\+control\+\_\+scale\+\_\+factor}} = 1.\+0
+\item 
+float \mbox{\hyperlink{class_a_c___pos_control_a0b2c8164ec02fcde451d846107b4cf1a}{\+\_\+roll\+\_\+target\+\_\+rad}}
+\item 
+float \mbox{\hyperlink{class_a_c___pos_control_a72b130f9c9e860300667f76f15c40050}{\+\_\+pitch\+\_\+target\+\_\+rad}}
+\item 
+float \mbox{\hyperlink{class_a_c___pos_control_a6a2d42fffe24d0a83e7b7a49026cf6f8}{\+\_\+yaw\+\_\+target\+\_\+rad}}
+\item 
+float \mbox{\hyperlink{class_a_c___pos_control_a1108568b5237fb238107e6aed57f787f}{\+\_\+yaw\+\_\+rate\+\_\+target\+\_\+rads}}
+\item 
+Vector3p \mbox{\hyperlink{class_a_c___pos_control_a1cb9a1835a3822dfafb2d138b0269fff}{\+\_\+pos\+\_\+estimate\+\_\+ned\+\_\+m}}
+\item 
+Vector3p \mbox{\hyperlink{class_a_c___pos_control_a9ec8f4a1357d33e171113202300bf8df}{\+\_\+pos\+\_\+desired\+\_\+ned\+\_\+m}}
+\item 
+Vector3p \mbox{\hyperlink{class_a_c___pos_control_a8409141867ebed93ad208e07d40a55dc}{\+\_\+pos\+\_\+target\+\_\+ned\+\_\+m}}
+\item 
+Vector3f \mbox{\hyperlink{class_a_c___pos_control_a8bb613c8c328767fb78dc6f820cbf6a7}{\+\_\+vel\+\_\+estimate\+\_\+ned\+\_\+ms}}
+\item 
+Vector3f \mbox{\hyperlink{class_a_c___pos_control_a7e8f01530ae5c8bdacaf0f18b85e32d0}{\+\_\+vel\+\_\+desired\+\_\+ned\+\_\+ms}}
+\item 
+Vector3f \mbox{\hyperlink{class_a_c___pos_control_a53221b7205ea3750a1e596490864796a}{\+\_\+vel\+\_\+target\+\_\+ned\+\_\+ms}}
+\item 
+Vector3f \mbox{\hyperlink{class_a_c___pos_control_a863851fc0bcc8ebd57ffcc8154d4b0bb}{\+\_\+accel\+\_\+desired\+\_\+ned\+\_\+mss}}
+\item 
+Vector3f \mbox{\hyperlink{class_a_c___pos_control_a08f62c91584edbdacdbd40f180951d49}{\+\_\+accel\+\_\+target\+\_\+ned\+\_\+mss}}
+\item 
+Vector3f \mbox{\hyperlink{class_a_c___pos_control_aa530e8123ef746debb60ac2791b4673e}{\+\_\+limit\+\_\+vector\+\_\+ned}}
+\item 
+float \mbox{\hyperlink{class_a_c___pos_control_adeec4b8c202820295d595e2457ca7393}{\+\_\+pos\+\_\+terrain\+\_\+target\+\_\+d\+\_\+m}}
+\item 
+float \mbox{\hyperlink{class_a_c___pos_control_a23745509bc6fd082221fcf8033a9323e}{\+\_\+pos\+\_\+terrain\+\_\+d\+\_\+m}}
+\item 
+float \mbox{\hyperlink{class_a_c___pos_control_a229bae5911a7cb1636f3a6bd8e166dde}{\+\_\+vel\+\_\+terrain\+\_\+d\+\_\+ms}}
+\item 
+float \mbox{\hyperlink{class_a_c___pos_control_ad228aa459dc15cf6d05c5800ff4e5e26}{\+\_\+accel\+\_\+terrain\+\_\+d\+\_\+mss}}
+\item 
+Vector3p \mbox{\hyperlink{class_a_c___pos_control_a94c58a6a507d5b20658c214ac9f12328}{\+\_\+pos\+\_\+offset\+\_\+target\+\_\+ned\+\_\+m}}
+\item 
+Vector3p \mbox{\hyperlink{class_a_c___pos_control_a00edeacdd9beecf4ce67b5156e0e7591}{\+\_\+pos\+\_\+offset\+\_\+ned\+\_\+m}}
+\item 
+Vector3f \mbox{\hyperlink{class_a_c___pos_control_a1fb0fc13fe77f774a964021157162f28}{\+\_\+vel\+\_\+offset\+\_\+target\+\_\+ned\+\_\+ms}}
+\item 
+Vector3f \mbox{\hyperlink{class_a_c___pos_control_a117195bab367bbc5155aee6956afd765}{\+\_\+vel\+\_\+offset\+\_\+ned\+\_\+ms}}
+\item 
+Vector3f \mbox{\hyperlink{class_a_c___pos_control_ac44b56f0f6e2d9d4dfe472ad8cd87787}{\+\_\+accel\+\_\+offset\+\_\+target\+\_\+ned\+\_\+mss}}
+\item 
+Vector3f \mbox{\hyperlink{class_a_c___pos_control_a113afbdc3ccc670052bf11618982dc31}{\+\_\+accel\+\_\+offset\+\_\+ned\+\_\+mss}}
+\item 
+uint32\+\_\+t \mbox{\hyperlink{class_a_c___pos_control_aa16c7e9a58dfd420f323ca1bef6a5eb7}{\+\_\+posvelaccel\+\_\+offset\+\_\+target\+\_\+ne\+\_\+ms}}
+\item 
+uint32\+\_\+t \mbox{\hyperlink{class_a_c___pos_control_a2096006bae0063b1a37ebc6044f9a048}{\+\_\+posvelaccel\+\_\+offset\+\_\+target\+\_\+d\+\_\+ms}}
+\item 
+uint32\+\_\+t \mbox{\hyperlink{class_a_c___pos_control_a2297496b4c904dcba71b37251680592e}{\+\_\+ekf\+\_\+ne\+\_\+reset\+\_\+ms}}
+\item 
+uint32\+\_\+t \mbox{\hyperlink{class_a_c___pos_control_a2d47aa532658d7f1e583c810bfa5135e}{\+\_\+ekf\+\_\+d\+\_\+reset\+\_\+ms}}
+\item 
+\mbox{\hyperlink{class_a_c___pos_control_a22bbc7d66ffe71f1f43b412094596293}{EKFReset\+Method}} \mbox{\hyperlink{class_a_c___pos_control_a4872048490f28ad46804b7a460114847}{\+\_\+ekf\+\_\+reset\+\_\+method}} = \mbox{\hyperlink{class_a_c___pos_control_a22bbc7d66ffe71f1f43b412094596293ae4cc8c74ceefb0bab4667d078b97c022}{EKFReset\+Method\+::\+Move\+Target}}
+\item 
+bool \mbox{\hyperlink{class_a_c___pos_control_ae098838641b0f3ed078fbf043db3f7ea}{\+\_\+vibe\+\_\+comp\+\_\+enabled}}
+\item 
+float \mbox{\hyperlink{class_a_c___pos_control_a61dadc5edfba82e31efab51c507fb58b}{\+\_\+angle\+\_\+max\+\_\+override\+\_\+rad}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static void \mbox{\hyperlink{class_a_c___pos_control_a88af17411626339a00461594881fb354}{Write\+\_\+\+PSCx}} (Log\+Messages ID, float pos\+\_\+desired\+\_\+m, float pos\+\_\+target\+\_\+m, float pos\+\_\+m, float vel\+\_\+desired\+\_\+ms, float vel\+\_\+target\+\_\+ms, float vel\+\_\+ms, float accel\+\_\+desired\+\_\+mss, float accel\+\_\+target\+\_\+mss, float accel\+\_\+mss)
+\item 
+static void \mbox{\hyperlink{class_a_c___pos_control_ae64f30150492173f7da0e1f101876de4}{Write\+\_\+\+PSOx}} (Log\+Messages id, float pos\+\_\+target\+\_\+offset\+\_\+m, float pos\+\_\+offset\+\_\+m, float vel\+\_\+target\+\_\+offset\+\_\+ms, float vel\+\_\+offset\+\_\+ms, float accel\+\_\+target\+\_\+offset\+\_\+mss, float accel\+\_\+offset\+\_\+mss)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+static \mbox{\hyperlink{class_a_c___pos_control}{AC\+\_\+\+Pos\+Control}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_a_c___pos_control_ad1d32576f3da0a1df6245f2bac43e7e4}{\+\_\+singleton}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Member Enumeration Documentation}
+\Hypertarget{class_a_c___pos_control_a22bbc7d66ffe71f1f43b412094596293}\index{AC\_PosControl@{AC\_PosControl}!EKFResetMethod@{EKFResetMethod}}
+\index{EKFResetMethod@{EKFResetMethod}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{EKFResetMethod}{EKFResetMethod}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a22bbc7d66ffe71f1f43b412094596293} 
+enum class \mbox{\hyperlink{class_a_c___pos_control_a22bbc7d66ffe71f1f43b412094596293}{AC\+\_\+\+Pos\+Control\+::\+EKFReset\+Method}} \+: uint8\+\_\+t\hspace{0.3cm}{\ttfamily [strong]}}
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MoveTarget@{MoveTarget}!AC\_PosControl@{AC\_PosControl}}\index{AC\_PosControl@{AC\_PosControl}!MoveTarget@{MoveTarget}}}\Hypertarget{class_a_c___pos_control_a22bbc7d66ffe71f1f43b412094596293ae4cc8c74ceefb0bab4667d078b97c022}\label{class_a_c___pos_control_a22bbc7d66ffe71f1f43b412094596293ae4cc8c74ceefb0bab4667d078b97c022} 
+Move\+Target&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MoveVehicle@{MoveVehicle}!AC\_PosControl@{AC\_PosControl}}\index{AC\_PosControl@{AC\_PosControl}!MoveVehicle@{MoveVehicle}}}\Hypertarget{class_a_c___pos_control_a22bbc7d66ffe71f1f43b412094596293ad270dadaef19f84babd08117e5cb5998}\label{class_a_c___pos_control_a22bbc7d66ffe71f1f43b412094596293ad270dadaef19f84babd08117e5cb5998} 
+Move\+Vehicle&\\
+\hline
+
+\end{DoxyEnumFields}
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_a_c___pos_control_a5770f9243472547651b1d10e00d1ee85}\index{AC\_PosControl@{AC\_PosControl}!AC\_PosControl@{AC\_PosControl}}
+\index{AC\_PosControl@{AC\_PosControl}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{AC\_PosControl()}{AC\_PosControl()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a5770f9243472547651b1d10e00d1ee85} 
+AC\+\_\+\+Pos\+Control\+::\+AC\+\_\+\+Pos\+Control (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_a_p___a_h_r_s___view}{AP\+\_\+\+AHRS\+\_\+\+View}} \&}]{ahrs}{, }\item[{const class \mbox{\hyperlink{class_a_p___motors}{AP\+\_\+\+Motors}} \&}]{motors}{, }\item[{\mbox{\hyperlink{class_a_c___attitude_control}{AC\+\_\+\+Attitude\+Control}} \&}]{attitude\+\_\+control}{}\end{DoxyParamCaption})}
+
+
+
+Constructor. 
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_a_c___pos_control_a9b75f5e73b1bf0874497514c83809bab}\index{AC\_PosControl@{AC\_PosControl}!accel\_NE\_mss\_to\_lean\_angles\_rad@{accel\_NE\_mss\_to\_lean\_angles\_rad}}
+\index{accel\_NE\_mss\_to\_lean\_angles\_rad@{accel\_NE\_mss\_to\_lean\_angles\_rad}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{accel\_NE\_mss\_to\_lean\_angles\_rad()}{accel\_NE\_mss\_to\_lean\_angles\_rad()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a9b75f5e73b1bf0874497514c83809bab} 
+void AC\+\_\+\+Pos\+Control\+::accel\+\_\+\+NE\+\_\+mss\+\_\+to\+\_\+lean\+\_\+angles\+\_\+rad (\begin{DoxyParamCaption}\item[{float}]{accel\+\_\+n\+\_\+mss}{, }\item[{float}]{accel\+\_\+e\+\_\+mss}{, }\item[{float \&}]{roll\+\_\+target\+\_\+rad}{, }\item[{float \&}]{pitch\+\_\+target\+\_\+rad}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_a99a5c7fd6cdb2597158082f50c806f2d}\index{AC\_PosControl@{AC\_PosControl}!calculate\_overspeed\_gain@{calculate\_overspeed\_gain}}
+\index{calculate\_overspeed\_gain@{calculate\_overspeed\_gain}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{calculate\_overspeed\_gain()}{calculate\_overspeed\_gain()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a99a5c7fd6cdb2597158082f50c806f2d} 
+float AC\+\_\+\+Pos\+Control\+::calculate\+\_\+overspeed\+\_\+gain (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_aeacfa9dc01fde283e5a8e93dda2e8608}\index{AC\_PosControl@{AC\_PosControl}!calculate\_yaw\_and\_rate\_yaw@{calculate\_yaw\_and\_rate\_yaw}}
+\index{calculate\_yaw\_and\_rate\_yaw@{calculate\_yaw\_and\_rate\_yaw}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{calculate\_yaw\_and\_rate\_yaw()}{calculate\_yaw\_and\_rate\_yaw()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_aeacfa9dc01fde283e5a8e93dda2e8608} 
+void AC\+\_\+\+Pos\+Control\+::calculate\+\_\+yaw\+\_\+and\+\_\+rate\+\_\+yaw (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_a6e0334766f37e4a3696bcc517e28750e}\index{AC\_PosControl@{AC\_PosControl}!CLASS\_NO\_COPY@{CLASS\_NO\_COPY}}
+\index{CLASS\_NO\_COPY@{CLASS\_NO\_COPY}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{CLASS\_NO\_COPY()}{CLASS\_NO\_COPY()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a6e0334766f37e4a3696bcc517e28750e} 
+AC\+\_\+\+Pos\+Control\+::\+CLASS\+\_\+\+NO\+\_\+\+COPY (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_a_c___pos_control}{AC\+\_\+\+Pos\+Control}}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_a_c___pos_control_a22ee65380caec7ea87715dae2c2c5f09}\index{AC\_PosControl@{AC\_PosControl}!convert\_parameters@{convert\_parameters}}
+\index{convert\_parameters@{convert\_parameters}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{convert\_parameters()}{convert\_parameters()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a22ee65380caec7ea87715dae2c2c5f09} 
+void AC\+\_\+\+Pos\+Control\+::convert\+\_\+parameters (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_a_c___pos_control_a753a8e0f498a4d42d18d190230efa4b2}\index{AC\_PosControl@{AC\_PosControl}!crosstrack\_error\_m@{crosstrack\_error\_m}}
+\index{crosstrack\_error\_m@{crosstrack\_error\_m}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{crosstrack\_error\_m()}{crosstrack\_error\_m()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a753a8e0f498a4d42d18d190230efa4b2} 
+float AC\+\_\+\+Pos\+Control\+::crosstrack\+\_\+error\+\_\+m (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{class_a_c___pos_control_aaa3718c607b27ab731119cadd52aea51}\index{AC\_PosControl@{AC\_PosControl}!D\_get\_accel\_pid@{D\_get\_accel\_pid}}
+\index{D\_get\_accel\_pid@{D\_get\_accel\_pid}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{D\_get\_accel\_pid()}{D\_get\_accel\_pid()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_aaa3718c607b27ab731119cadd52aea51} 
+\mbox{\hyperlink{class_a_c___p_i_d}{AC\+\_\+\+PID}} \& AC\+\_\+\+Pos\+Control\+::\+D\+\_\+get\+\_\+accel\+\_\+pid (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_ad606b3069fee8a6857e173397e1c1012}\index{AC\_PosControl@{AC\_PosControl}!D\_get\_max\_accel\_mss@{D\_get\_max\_accel\_mss}}
+\index{D\_get\_max\_accel\_mss@{D\_get\_max\_accel\_mss}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{D\_get\_max\_accel\_mss()}{D\_get\_max\_accel\_mss()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_ad606b3069fee8a6857e173397e1c1012} 
+float AC\+\_\+\+Pos\+Control\+::\+D\+\_\+get\+\_\+max\+\_\+accel\+\_\+mss (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_aa1976d402b7fadb40ed83cd73e8650cc}\index{AC\_PosControl@{AC\_PosControl}!D\_get\_pos\_p@{D\_get\_pos\_p}}
+\index{D\_get\_pos\_p@{D\_get\_pos\_p}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{D\_get\_pos\_p()}{D\_get\_pos\_p()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_aa1976d402b7fadb40ed83cd73e8650cc} 
+\mbox{\hyperlink{class_a_c___p__1_d}{AC\+\_\+\+P\+\_\+1D}} \& AC\+\_\+\+Pos\+Control\+::\+D\+\_\+get\+\_\+pos\+\_\+p (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_a747e0772b867737bb12d1bb4bd09341a}\index{AC\_PosControl@{AC\_PosControl}!D\_get\_vel\_pid@{D\_get\_vel\_pid}}
+\index{D\_get\_vel\_pid@{D\_get\_vel\_pid}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{D\_get\_vel\_pid()}{D\_get\_vel\_pid()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a747e0772b867737bb12d1bb4bd09341a} 
+\mbox{\hyperlink{class_a_c___p_i_d___basic}{AC\+\_\+\+PID\+\_\+\+Basic}} \& AC\+\_\+\+Pos\+Control\+::\+D\+\_\+get\+\_\+vel\+\_\+pid (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_a6fe7baaeb852befb86fc7f3ae55cd840}\index{AC\_PosControl@{AC\_PosControl}!D\_handle\_ekf\_reset@{D\_handle\_ekf\_reset}}
+\index{D\_handle\_ekf\_reset@{D\_handle\_ekf\_reset}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{D\_handle\_ekf\_reset()}{D\_handle\_ekf\_reset()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a6fe7baaeb852befb86fc7f3ae55cd840} 
+void AC\+\_\+\+Pos\+Control\+::\+D\+\_\+handle\+\_\+ekf\+\_\+reset (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_a1b215833c3729c25677a864be1edb201}\index{AC\_PosControl@{AC\_PosControl}!D\_init\_controller@{D\_init\_controller}}
+\index{D\_init\_controller@{D\_init\_controller}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{D\_init\_controller()}{D\_init\_controller()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a1b215833c3729c25677a864be1edb201} 
+void AC\+\_\+\+Pos\+Control\+::\+D\+\_\+init\+\_\+controller (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_a_c___pos_control_a5185090629437c040bc234882170829c}\index{AC\_PosControl@{AC\_PosControl}!D\_init\_controller\_no\_descent@{D\_init\_controller\_no\_descent}}
+\index{D\_init\_controller\_no\_descent@{D\_init\_controller\_no\_descent}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{D\_init\_controller\_no\_descent()}{D\_init\_controller\_no\_descent()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a5185090629437c040bc234882170829c} 
+void AC\+\_\+\+Pos\+Control\+::\+D\+\_\+init\+\_\+controller\+\_\+no\+\_\+descent (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_a_c___pos_control_a22e2f74e758b2f6e5d99132bf0d4d581}\index{AC\_PosControl@{AC\_PosControl}!D\_init\_controller\_stopping\_point@{D\_init\_controller\_stopping\_point}}
+\index{D\_init\_controller\_stopping\_point@{D\_init\_controller\_stopping\_point}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{D\_init\_controller\_stopping\_point()}{D\_init\_controller\_stopping\_point()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a22e2f74e758b2f6e5d99132bf0d4d581} 
+void AC\+\_\+\+Pos\+Control\+::\+D\+\_\+init\+\_\+controller\+\_\+stopping\+\_\+point (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_a_c___pos_control_a6841a26d28a9cd9a14d71c0dc85db62c}\index{AC\_PosControl@{AC\_PosControl}!D\_init\_ekf\_reset@{D\_init\_ekf\_reset}}
+\index{D\_init\_ekf\_reset@{D\_init\_ekf\_reset}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{D\_init\_ekf\_reset()}{D\_init\_ekf\_reset()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a6841a26d28a9cd9a14d71c0dc85db62c} 
+void AC\+\_\+\+Pos\+Control\+::\+D\+\_\+init\+\_\+ekf\+\_\+reset (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_a25236aa98b118a70169d9ce10305e750}\index{AC\_PosControl@{AC\_PosControl}!D\_init\_offsets@{D\_init\_offsets}}
+\index{D\_init\_offsets@{D\_init\_offsets}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{D\_init\_offsets()}{D\_init\_offsets()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a25236aa98b118a70169d9ce10305e750} 
+void AC\+\_\+\+Pos\+Control\+::\+D\+\_\+init\+\_\+offsets (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_ad23bd8639bd3f98c924c0a74337b6a32}\index{AC\_PosControl@{AC\_PosControl}!D\_is\_active@{D\_is\_active}}
+\index{D\_is\_active@{D\_is\_active}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{D\_is\_active()}{D\_is\_active()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_ad23bd8639bd3f98c924c0a74337b6a32} 
+bool AC\+\_\+\+Pos\+Control\+::\+D\+\_\+is\+\_\+active (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{class_a_c___pos_control_a617e988b40e965c7ad895dae51c91e53}\index{AC\_PosControl@{AC\_PosControl}!D\_relax\_controller@{D\_relax\_controller}}
+\index{D\_relax\_controller@{D\_relax\_controller}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{D\_relax\_controller()}{D\_relax\_controller()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a617e988b40e965c7ad895dae51c91e53} 
+void AC\+\_\+\+Pos\+Control\+::\+D\+\_\+relax\+\_\+controller (\begin{DoxyParamCaption}\item[{float}]{throttle\+\_\+setting}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_a_c___pos_control_a3ba67c67c52147337378159e595855a3}\index{AC\_PosControl@{AC\_PosControl}!D\_set\_alt\_target\_with\_slew\_m@{D\_set\_alt\_target\_with\_slew\_m}}
+\index{D\_set\_alt\_target\_with\_slew\_m@{D\_set\_alt\_target\_with\_slew\_m}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{D\_set\_alt\_target\_with\_slew\_m()}{D\_set\_alt\_target\_with\_slew\_m()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a3ba67c67c52147337378159e595855a3} 
+void AC\+\_\+\+Pos\+Control\+::\+D\+\_\+set\+\_\+alt\+\_\+target\+\_\+with\+\_\+slew\+\_\+m (\begin{DoxyParamCaption}\item[{float}]{pos\+\_\+u\+\_\+m}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_a_c___pos_control_aa3f6063e34cb1738a0c5e88e858be2a9}\index{AC\_PosControl@{AC\_PosControl}!D\_set\_correction\_speed\_accel\_cm@{D\_set\_correction\_speed\_accel\_cm}}
+\index{D\_set\_correction\_speed\_accel\_cm@{D\_set\_correction\_speed\_accel\_cm}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{D\_set\_correction\_speed\_accel\_cm()}{D\_set\_correction\_speed\_accel\_cm()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_aa3f6063e34cb1738a0c5e88e858be2a9} 
+void AC\+\_\+\+Pos\+Control\+::\+D\+\_\+set\+\_\+correction\+\_\+speed\+\_\+accel\+\_\+cm (\begin{DoxyParamCaption}\item[{float}]{decent\+\_\+speed\+\_\+max\+\_\+cms}{, }\item[{float}]{climb\+\_\+speed\+\_\+max\+\_\+cms}{, }\item[{float}]{accel\+\_\+max\+\_\+u\+\_\+cmss}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_a_c___pos_control_a015a1f768ff9ef095e7364a93198b009}\index{AC\_PosControl@{AC\_PosControl}!D\_set\_correction\_speed\_accel\_m@{D\_set\_correction\_speed\_accel\_m}}
+\index{D\_set\_correction\_speed\_accel\_m@{D\_set\_correction\_speed\_accel\_m}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{D\_set\_correction\_speed\_accel\_m()}{D\_set\_correction\_speed\_accel\_m()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a015a1f768ff9ef095e7364a93198b009} 
+void AC\+\_\+\+Pos\+Control\+::\+D\+\_\+set\+\_\+correction\+\_\+speed\+\_\+accel\+\_\+m (\begin{DoxyParamCaption}\item[{float}]{decent\+\_\+speed\+\_\+max\+\_\+ms}{, }\item[{float}]{climb\+\_\+speed\+\_\+max\+\_\+ms}{, }\item[{float}]{accel\+\_\+max\+\_\+d\+\_\+mss}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_a_c___pos_control_a5dac09aa3f253f6c01c30d9a055f51a3}\index{AC\_PosControl@{AC\_PosControl}!D\_set\_max\_speed\_accel\_cm@{D\_set\_max\_speed\_accel\_cm}}
+\index{D\_set\_max\_speed\_accel\_cm@{D\_set\_max\_speed\_accel\_cm}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{D\_set\_max\_speed\_accel\_cm()}{D\_set\_max\_speed\_accel\_cm()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a5dac09aa3f253f6c01c30d9a055f51a3} 
+void AC\+\_\+\+Pos\+Control\+::\+D\+\_\+set\+\_\+max\+\_\+speed\+\_\+accel\+\_\+cm (\begin{DoxyParamCaption}\item[{float}]{decent\+\_\+speed\+\_\+max\+\_\+cms}{, }\item[{float}]{climb\+\_\+speed\+\_\+max\+\_\+cms}{, }\item[{float}]{accel\+\_\+max\+\_\+u\+\_\+cmss}{}\end{DoxyParamCaption})}
+
+Vertical position controller \Hypertarget{class_a_c___pos_control_af4cb4c3007cdc5cf290e9d64548a2d87}\index{AC\_PosControl@{AC\_PosControl}!D\_set\_max\_speed\_accel\_m@{D\_set\_max\_speed\_accel\_m}}
+\index{D\_set\_max\_speed\_accel\_m@{D\_set\_max\_speed\_accel\_m}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{D\_set\_max\_speed\_accel\_m()}{D\_set\_max\_speed\_accel\_m()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_af4cb4c3007cdc5cf290e9d64548a2d87} 
+void AC\+\_\+\+Pos\+Control\+::\+D\+\_\+set\+\_\+max\+\_\+speed\+\_\+accel\+\_\+m (\begin{DoxyParamCaption}\item[{float}]{decent\+\_\+speed\+\_\+max\+\_\+ms}{, }\item[{float}]{climb\+\_\+speed\+\_\+max\+\_\+ms}{, }\item[{float}]{accel\+\_\+max\+\_\+d\+\_\+mss}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_a_c___pos_control_ae48d392a750a0f1761354bf682ffc6e1}\index{AC\_PosControl@{AC\_PosControl}!D\_set\_pos\_target\_from\_climb\_rate\_cms@{D\_set\_pos\_target\_from\_climb\_rate\_cms}}
+\index{D\_set\_pos\_target\_from\_climb\_rate\_cms@{D\_set\_pos\_target\_from\_climb\_rate\_cms}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{D\_set\_pos\_target\_from\_climb\_rate\_cms()}{D\_set\_pos\_target\_from\_climb\_rate\_cms()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_ae48d392a750a0f1761354bf682ffc6e1} 
+void AC\+\_\+\+Pos\+Control\+::\+D\+\_\+set\+\_\+pos\+\_\+target\+\_\+from\+\_\+climb\+\_\+rate\+\_\+cms (\begin{DoxyParamCaption}\item[{float}]{climb\+\_\+rate\+\_\+cms}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_a_c___pos_control_ada9fb2c90287993e5dd79c464aeaed50}\index{AC\_PosControl@{AC\_PosControl}!D\_set\_pos\_target\_from\_climb\_rate\_ms@{D\_set\_pos\_target\_from\_climb\_rate\_ms}}
+\index{D\_set\_pos\_target\_from\_climb\_rate\_ms@{D\_set\_pos\_target\_from\_climb\_rate\_ms}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{D\_set\_pos\_target\_from\_climb\_rate\_ms()}{D\_set\_pos\_target\_from\_climb\_rate\_ms()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_ada9fb2c90287993e5dd79c464aeaed50} 
+void AC\+\_\+\+Pos\+Control\+::\+D\+\_\+set\+\_\+pos\+\_\+target\+\_\+from\+\_\+climb\+\_\+rate\+\_\+ms (\begin{DoxyParamCaption}\item[{float}]{climb\+\_\+rate\+\_\+ms}{, }\item[{bool}]{ignore\+\_\+descent\+\_\+limit}{ = {\ttfamily false}}\end{DoxyParamCaption})}
+
+\Hypertarget{class_a_c___pos_control_a36304eb75e2171d1642ebece705d7013}\index{AC\_PosControl@{AC\_PosControl}!D\_update\_controller@{D\_update\_controller}}
+\index{D\_update\_controller@{D\_update\_controller}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{D\_update\_controller()}{D\_update\_controller()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a36304eb75e2171d1642ebece705d7013} 
+void AC\+\_\+\+Pos\+Control\+::\+D\+\_\+update\+\_\+controller (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_a_c___pos_control_ad86a2973048c048b94e9cb1191fcbe48}\index{AC\_PosControl@{AC\_PosControl}!D\_update\_offsets@{D\_update\_offsets}}
+\index{D\_update\_offsets@{D\_update\_offsets}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{D\_update\_offsets()}{D\_update\_offsets()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_ad86a2973048c048b94e9cb1191fcbe48} 
+void AC\+\_\+\+Pos\+Control\+::\+D\+\_\+update\+\_\+offsets (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_ac1f32f6175442bc7677ea5e0a7b80cfb}\index{AC\_PosControl@{AC\_PosControl}!get\_accel\_offset\_D\_mss@{get\_accel\_offset\_D\_mss}}
+\index{get\_accel\_offset\_D\_mss@{get\_accel\_offset\_D\_mss}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{get\_accel\_offset\_D\_mss()}{get\_accel\_offset\_D\_mss()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_ac1f32f6175442bc7677ea5e0a7b80cfb} 
+float AC\+\_\+\+Pos\+Control\+::get\+\_\+accel\+\_\+offset\+\_\+\+D\+\_\+mss (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_ade9cfc3006b586ec50bd76de40846a7b}\index{AC\_PosControl@{AC\_PosControl}!get\_accel\_offset\_NED\_mss@{get\_accel\_offset\_NED\_mss}}
+\index{get\_accel\_offset\_NED\_mss@{get\_accel\_offset\_NED\_mss}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{get\_accel\_offset\_NED\_mss()}{get\_accel\_offset\_NED\_mss()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_ade9cfc3006b586ec50bd76de40846a7b} 
+const Vector3f \& AC\+\_\+\+Pos\+Control\+::get\+\_\+accel\+\_\+offset\+\_\+\+NED\+\_\+mss (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_a6cc97fcc66f5f228a3ca30f7d649a46f}\index{AC\_PosControl@{AC\_PosControl}!get\_accel\_target\_NED\_mss@{get\_accel\_target\_NED\_mss}}
+\index{get\_accel\_target\_NED\_mss@{get\_accel\_target\_NED\_mss}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{get\_accel\_target\_NED\_mss()}{get\_accel\_target\_NED\_mss()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a6cc97fcc66f5f228a3ca30f7d649a46f} 
+const Vector3f \& AC\+\_\+\+Pos\+Control\+::get\+\_\+accel\+\_\+target\+\_\+\+NED\+\_\+mss (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_ac20a2ebe43d9b895264b1e2a9a4bb20f}\index{AC\_PosControl@{AC\_PosControl}!get\_bearing\_to\_target\_rad@{get\_bearing\_to\_target\_rad}}
+\index{get\_bearing\_to\_target\_rad@{get\_bearing\_to\_target\_rad}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{get\_bearing\_to\_target\_rad()}{get\_bearing\_to\_target\_rad()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_ac20a2ebe43d9b895264b1e2a9a4bb20f} 
+float AC\+\_\+\+Pos\+Control\+::get\+\_\+bearing\+\_\+to\+\_\+target\+\_\+rad (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{class_a_c___pos_control_a801b6b834217557f27670b11dd1d845a}\index{AC\_PosControl@{AC\_PosControl}!get\_dt\_s@{get\_dt\_s}}
+\index{get\_dt\_s@{get\_dt\_s}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{get\_dt\_s()}{get\_dt\_s()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a801b6b834217557f27670b11dd1d845a} 
+float AC\+\_\+\+Pos\+Control\+::get\+\_\+dt\+\_\+s (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_a7b54cbf361d5aecada1af86e3d03b095}\index{AC\_PosControl@{AC\_PosControl}!get\_estimated\_accel\_D\_mss@{get\_estimated\_accel\_D\_mss}}
+\index{get\_estimated\_accel\_D\_mss@{get\_estimated\_accel\_D\_mss}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{get\_estimated\_accel\_D\_mss()}{get\_estimated\_accel\_D\_mss()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a7b54cbf361d5aecada1af86e3d03b095} 
+float AC\+\_\+\+Pos\+Control\+::get\+\_\+estimated\+\_\+accel\+\_\+\+D\+\_\+mss (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_acb3fb59426fc65a96ecee11cd0b0bdaf}\index{AC\_PosControl@{AC\_PosControl}!get\_estimated\_accel\_U\_mss@{get\_estimated\_accel\_U\_mss}}
+\index{get\_estimated\_accel\_U\_mss@{get\_estimated\_accel\_U\_mss}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{get\_estimated\_accel\_U\_mss()}{get\_estimated\_accel\_U\_mss()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_acb3fb59426fc65a96ecee11cd0b0bdaf} 
+float AC\+\_\+\+Pos\+Control\+::get\+\_\+estimated\+\_\+accel\+\_\+\+U\+\_\+mss (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_abbf650f0b15181b9ac27651d5a2e7a3e}\index{AC\_PosControl@{AC\_PosControl}!get\_fwd\_pitch\_is\_limited@{get\_fwd\_pitch\_is\_limited}}
+\index{get\_fwd\_pitch\_is\_limited@{get\_fwd\_pitch\_is\_limited}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{get\_fwd\_pitch\_is\_limited()}{get\_fwd\_pitch\_is\_limited()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_abbf650f0b15181b9ac27651d5a2e7a3e} 
+bool AC\+\_\+\+Pos\+Control\+::get\+\_\+fwd\+\_\+pitch\+\_\+is\+\_\+limited (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{class_a_c___pos_control_ae4c43a5169469a2b7db0fe8f777b1ce3}\index{AC\_PosControl@{AC\_PosControl}!get\_lean\_angle\_max\_rad@{get\_lean\_angle\_max\_rad}}
+\index{get\_lean\_angle\_max\_rad@{get\_lean\_angle\_max\_rad}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{get\_lean\_angle\_max\_rad()}{get\_lean\_angle\_max\_rad()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_ae4c43a5169469a2b7db0fe8f777b1ce3} 
+float AC\+\_\+\+Pos\+Control\+::get\+\_\+lean\+\_\+angle\+\_\+max\+\_\+rad (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+Accessors \Hypertarget{class_a_c___pos_control_a2f3a8ca402a563a9cfab620b2da6ebe5}\index{AC\_PosControl@{AC\_PosControl}!get\_max\_speed\_down\_ms@{get\_max\_speed\_down\_ms}}
+\index{get\_max\_speed\_down\_ms@{get\_max\_speed\_down\_ms}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{get\_max\_speed\_down\_ms()}{get\_max\_speed\_down\_ms()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a2f3a8ca402a563a9cfab620b2da6ebe5} 
+float AC\+\_\+\+Pos\+Control\+::get\+\_\+max\+\_\+speed\+\_\+down\+\_\+ms (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Returns maximum descent rate in m/s (zero or positive). 
+
+\Hypertarget{class_a_c___pos_control_ae007ed7c61ad9ea1377a1b9c9e9018aa}\index{AC\_PosControl@{AC\_PosControl}!get\_max\_speed\_up\_cms@{get\_max\_speed\_up\_cms}}
+\index{get\_max\_speed\_up\_cms@{get\_max\_speed\_up\_cms}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{get\_max\_speed\_up\_cms()}{get\_max\_speed\_up\_cms()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_ae007ed7c61ad9ea1377a1b9c9e9018aa} 
+float AC\+\_\+\+Pos\+Control\+::get\+\_\+max\+\_\+speed\+\_\+up\+\_\+cms (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_a003151e16ded764bc80ebba52eb387be}\index{AC\_PosControl@{AC\_PosControl}!get\_max\_speed\_up\_ms@{get\_max\_speed\_up\_ms}}
+\index{get\_max\_speed\_up\_ms@{get\_max\_speed\_up\_ms}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{get\_max\_speed\_up\_ms()}{get\_max\_speed\_up\_ms()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a003151e16ded764bc80ebba52eb387be} 
+float AC\+\_\+\+Pos\+Control\+::get\+\_\+max\+\_\+speed\+\_\+up\+\_\+ms (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_a42a70b4b8c722414d7af6e4661e124ba}\index{AC\_PosControl@{AC\_PosControl}!get\_pitch\_cd@{get\_pitch\_cd}}
+\index{get\_pitch\_cd@{get\_pitch\_cd}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{get\_pitch\_cd()}{get\_pitch\_cd()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a42a70b4b8c722414d7af6e4661e124ba} 
+float AC\+\_\+\+Pos\+Control\+::get\+\_\+pitch\+\_\+cd (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_abdc26590e2423803b6e36e68cdda889e}\index{AC\_PosControl@{AC\_PosControl}!get\_pitch\_rad@{get\_pitch\_rad}}
+\index{get\_pitch\_rad@{get\_pitch\_rad}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{get\_pitch\_rad()}{get\_pitch\_rad()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_abdc26590e2423803b6e36e68cdda889e} 
+float AC\+\_\+\+Pos\+Control\+::get\+\_\+pitch\+\_\+rad (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_a08d35aab5cc2956ba2ae0bcce6fc96f1}\index{AC\_PosControl@{AC\_PosControl}!get\_pos\_desired\_NED\_m@{get\_pos\_desired\_NED\_m}}
+\index{get\_pos\_desired\_NED\_m@{get\_pos\_desired\_NED\_m}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{get\_pos\_desired\_NED\_m()}{get\_pos\_desired\_NED\_m()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a08d35aab5cc2956ba2ae0bcce6fc96f1} 
+const Vector3p \& AC\+\_\+\+Pos\+Control\+::get\+\_\+pos\+\_\+desired\+\_\+\+NED\+\_\+m (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_a6f37d0100eeab037c7b208d4335ed3b7}\index{AC\_PosControl@{AC\_PosControl}!get\_pos\_desired\_U\_cm@{get\_pos\_desired\_U\_cm}}
+\index{get\_pos\_desired\_U\_cm@{get\_pos\_desired\_U\_cm}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{get\_pos\_desired\_U\_cm()}{get\_pos\_desired\_U\_cm()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a6f37d0100eeab037c7b208d4335ed3b7} 
+float AC\+\_\+\+Pos\+Control\+::get\+\_\+pos\+\_\+desired\+\_\+\+U\+\_\+cm (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_aa43dcaf18818d0156784dd2519816ce9}\index{AC\_PosControl@{AC\_PosControl}!get\_pos\_desired\_U\_m@{get\_pos\_desired\_U\_m}}
+\index{get\_pos\_desired\_U\_m@{get\_pos\_desired\_U\_m}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{get\_pos\_desired\_U\_m()}{get\_pos\_desired\_U\_m()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_aa43dcaf18818d0156784dd2519816ce9} 
+float AC\+\_\+\+Pos\+Control\+::get\+\_\+pos\+\_\+desired\+\_\+\+U\+\_\+m (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_a07ef85c74ef7d1ab44020044cf314551}\index{AC\_PosControl@{AC\_PosControl}!get\_pos\_error\_D\_m@{get\_pos\_error\_D\_m}}
+\index{get\_pos\_error\_D\_m@{get\_pos\_error\_D\_m}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{get\_pos\_error\_D\_m()}{get\_pos\_error\_D\_m()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a07ef85c74ef7d1ab44020044cf314551} 
+float AC\+\_\+\+Pos\+Control\+::get\+\_\+pos\+\_\+error\+\_\+\+D\+\_\+m (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_a5ae7df35dc5d5affeb05a1ad9ba04de6}\index{AC\_PosControl@{AC\_PosControl}!get\_pos\_error\_down\_m@{get\_pos\_error\_down\_m}}
+\index{get\_pos\_error\_down\_m@{get\_pos\_error\_down\_m}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{get\_pos\_error\_down\_m()}{get\_pos\_error\_down\_m()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a5ae7df35dc5d5affeb05a1ad9ba04de6} 
+float AC\+\_\+\+Pos\+Control\+::get\+\_\+pos\+\_\+error\+\_\+down\+\_\+m (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_a20b0d9749904a667810134cb1e87992e}\index{AC\_PosControl@{AC\_PosControl}!get\_pos\_error\_NE\_m@{get\_pos\_error\_NE\_m}}
+\index{get\_pos\_error\_NE\_m@{get\_pos\_error\_NE\_m}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{get\_pos\_error\_NE\_m()}{get\_pos\_error\_NE\_m()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a20b0d9749904a667810134cb1e87992e} 
+float AC\+\_\+\+Pos\+Control\+::get\+\_\+pos\+\_\+error\+\_\+\+NE\+\_\+m (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_ab52eaaef26c1f18677d274b7ed7fae2e}\index{AC\_PosControl@{AC\_PosControl}!get\_pos\_error\_NED\_m@{get\_pos\_error\_NED\_m}}
+\index{get\_pos\_error\_NED\_m@{get\_pos\_error\_NED\_m}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{get\_pos\_error\_NED\_m()}{get\_pos\_error\_NED\_m()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_ab52eaaef26c1f18677d274b7ed7fae2e} 
+const Vector3f AC\+\_\+\+Pos\+Control\+::get\+\_\+pos\+\_\+error\+\_\+\+NED\+\_\+m (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Position Error. 
+
+\Hypertarget{class_a_c___pos_control_a11af62e595758fd9ae2e92e6a1aeb02e}\index{AC\_PosControl@{AC\_PosControl}!get\_pos\_error\_U\_cm@{get\_pos\_error\_U\_cm}}
+\index{get\_pos\_error\_U\_cm@{get\_pos\_error\_U\_cm}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{get\_pos\_error\_U\_cm()}{get\_pos\_error\_U\_cm()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a11af62e595758fd9ae2e92e6a1aeb02e} 
+float AC\+\_\+\+Pos\+Control\+::get\+\_\+pos\+\_\+error\+\_\+\+U\+\_\+cm (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_a7c9108dce858cc295f434d342a00a638}\index{AC\_PosControl@{AC\_PosControl}!get\_pos\_error\_up\_m@{get\_pos\_error\_up\_m}}
+\index{get\_pos\_error\_up\_m@{get\_pos\_error\_up\_m}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{get\_pos\_error\_up\_m()}{get\_pos\_error\_up\_m()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a7c9108dce858cc295f434d342a00a638} 
+float AC\+\_\+\+Pos\+Control\+::get\+\_\+pos\+\_\+error\+\_\+up\+\_\+m (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_a8a647924a9bc3529a6ac297472b0a6a6}\index{AC\_PosControl@{AC\_PosControl}!get\_pos\_estimate\_NED\_m@{get\_pos\_estimate\_NED\_m}}
+\index{get\_pos\_estimate\_NED\_m@{get\_pos\_estimate\_NED\_m}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{get\_pos\_estimate\_NED\_m()}{get\_pos\_estimate\_NED\_m()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a8a647924a9bc3529a6ac297472b0a6a6} 
+const Vector3p \& AC\+\_\+\+Pos\+Control\+::get\+\_\+pos\+\_\+estimate\+\_\+\+NED\+\_\+m (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Position. 
+
+\Hypertarget{class_a_c___pos_control_ae3ca2bdf39ac3e722887cf511d7de299}\index{AC\_PosControl@{AC\_PosControl}!get\_pos\_estimate\_U\_m@{get\_pos\_estimate\_U\_m}}
+\index{get\_pos\_estimate\_U\_m@{get\_pos\_estimate\_U\_m}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{get\_pos\_estimate\_U\_m()}{get\_pos\_estimate\_U\_m()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_ae3ca2bdf39ac3e722887cf511d7de299} 
+float AC\+\_\+\+Pos\+Control\+::get\+\_\+pos\+\_\+estimate\+\_\+\+U\+\_\+m (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_a5c9264c0688bff0c69e8171e5f65a4cb}\index{AC\_PosControl@{AC\_PosControl}!get\_pos\_offset\_NED\_m@{get\_pos\_offset\_NED\_m}}
+\index{get\_pos\_offset\_NED\_m@{get\_pos\_offset\_NED\_m}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{get\_pos\_offset\_NED\_m()}{get\_pos\_offset\_NED\_m()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a5c9264c0688bff0c69e8171e5f65a4cb} 
+const Vector3p \& AC\+\_\+\+Pos\+Control\+::get\+\_\+pos\+\_\+offset\+\_\+\+NED\+\_\+m (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_accc609fb7fb64881fe54ff632b52d0e4}\index{AC\_PosControl@{AC\_PosControl}!get\_pos\_offset\_U\_m@{get\_pos\_offset\_U\_m}}
+\index{get\_pos\_offset\_U\_m@{get\_pos\_offset\_U\_m}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{get\_pos\_offset\_U\_m()}{get\_pos\_offset\_U\_m()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_accc609fb7fb64881fe54ff632b52d0e4} 
+float AC\+\_\+\+Pos\+Control\+::get\+\_\+pos\+\_\+offset\+\_\+\+U\+\_\+m (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_a2a1deb5daf2eabbb371cf16e652c5728}\index{AC\_PosControl@{AC\_PosControl}!get\_pos\_target\_NED\_m@{get\_pos\_target\_NED\_m}}
+\index{get\_pos\_target\_NED\_m@{get\_pos\_target\_NED\_m}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{get\_pos\_target\_NED\_m()}{get\_pos\_target\_NED\_m()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a2a1deb5daf2eabbb371cf16e652c5728} 
+const Vector3p \& AC\+\_\+\+Pos\+Control\+::get\+\_\+pos\+\_\+target\+\_\+\+NED\+\_\+m (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_a7873b789e67ba28c851f34ff34cb03b8}\index{AC\_PosControl@{AC\_PosControl}!get\_pos\_target\_U\_cm@{get\_pos\_target\_U\_cm}}
+\index{get\_pos\_target\_U\_cm@{get\_pos\_target\_U\_cm}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{get\_pos\_target\_U\_cm()}{get\_pos\_target\_U\_cm()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a7873b789e67ba28c851f34ff34cb03b8} 
+float AC\+\_\+\+Pos\+Control\+::get\+\_\+pos\+\_\+target\+\_\+\+U\+\_\+cm (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_ac05c4c993c49e789666e5609c425569f}\index{AC\_PosControl@{AC\_PosControl}!get\_pos\_target\_U\_m@{get\_pos\_target\_U\_m}}
+\index{get\_pos\_target\_U\_m@{get\_pos\_target\_U\_m}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{get\_pos\_target\_U\_m()}{get\_pos\_target\_U\_m()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_ac05c4c993c49e789666e5609c425569f} 
+float AC\+\_\+\+Pos\+Control\+::get\+\_\+pos\+\_\+target\+\_\+\+U\+\_\+m (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_ad54b8ae34ce4be1b77446332bd11d6b2}\index{AC\_PosControl@{AC\_PosControl}!get\_pos\_terrain\_D\_m@{get\_pos\_terrain\_D\_m}}
+\index{get\_pos\_terrain\_D\_m@{get\_pos\_terrain\_D\_m}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{get\_pos\_terrain\_D\_m()}{get\_pos\_terrain\_D\_m()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_ad54b8ae34ce4be1b77446332bd11d6b2} 
+float AC\+\_\+\+Pos\+Control\+::get\+\_\+pos\+\_\+terrain\+\_\+\+D\+\_\+m (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_a067088b53088ddc1eaa078407b3894d3}\index{AC\_PosControl@{AC\_PosControl}!get\_roll\_cd@{get\_roll\_cd}}
+\index{get\_roll\_cd@{get\_roll\_cd}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{get\_roll\_cd()}{get\_roll\_cd()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a067088b53088ddc1eaa078407b3894d3} 
+float AC\+\_\+\+Pos\+Control\+::get\+\_\+roll\+\_\+cd (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_a9176b2af50a045132f5179c1a25a529d}\index{AC\_PosControl@{AC\_PosControl}!get\_roll\_rad@{get\_roll\_rad}}
+\index{get\_roll\_rad@{get\_roll\_rad}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{get\_roll\_rad()}{get\_roll\_rad()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a9176b2af50a045132f5179c1a25a529d} 
+float AC\+\_\+\+Pos\+Control\+::get\+\_\+roll\+\_\+rad (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Outputs. 
+
+\Hypertarget{class_a_c___pos_control_aad905d0659b75ca6cfb20c3d024e9199}\index{AC\_PosControl@{AC\_PosControl}!get\_shaping\_jerk\_NE\_msss@{get\_shaping\_jerk\_NE\_msss}}
+\index{get\_shaping\_jerk\_NE\_msss@{get\_shaping\_jerk\_NE\_msss}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{get\_shaping\_jerk\_NE\_msss()}{get\_shaping\_jerk\_NE\_msss()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_aad905d0659b75ca6cfb20c3d024e9199} 
+float AC\+\_\+\+Pos\+Control\+::get\+\_\+shaping\+\_\+jerk\+\_\+\+NE\+\_\+msss (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_ab92aa3e47c4c655c1a9186b98648dbd3}\index{AC\_PosControl@{AC\_PosControl}!get\_singleton@{get\_singleton}}
+\index{get\_singleton@{get\_singleton}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{get\_singleton()}{get\_singleton()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_ab92aa3e47c4c655c1a9186b98648dbd3} 
+static \mbox{\hyperlink{class_a_c___pos_control}{AC\+\_\+\+Pos\+Control}} \texorpdfstring{$\ast$}{*} AC\+\_\+\+Pos\+Control\+::get\+\_\+singleton (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+\Hypertarget{class_a_c___pos_control_a971a5136d4560868850cae9d89aa26c4}\index{AC\_PosControl@{AC\_PosControl}!get\_stopping\_point\_D\_m@{get\_stopping\_point\_D\_m}}
+\index{get\_stopping\_point\_D\_m@{get\_stopping\_point\_D\_m}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{get\_stopping\_point\_D\_m()}{get\_stopping\_point\_D\_m()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a971a5136d4560868850cae9d89aa26c4} 
+void AC\+\_\+\+Pos\+Control\+::get\+\_\+stopping\+\_\+point\+\_\+\+D\+\_\+m (\begin{DoxyParamCaption}\item[{postype\+\_\+t \&}]{stopping\+\_\+point\+\_\+d\+\_\+m}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{class_a_c___pos_control_afe6155e010452ff4923a45cd6f8679eb}\index{AC\_PosControl@{AC\_PosControl}!get\_stopping\_point\_NE\_m@{get\_stopping\_point\_NE\_m}}
+\index{get\_stopping\_point\_NE\_m@{get\_stopping\_point\_NE\_m}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{get\_stopping\_point\_NE\_m()}{get\_stopping\_point\_NE\_m()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_afe6155e010452ff4923a45cd6f8679eb} 
+void AC\+\_\+\+Pos\+Control\+::get\+\_\+stopping\+\_\+point\+\_\+\+NE\+\_\+m (\begin{DoxyParamCaption}\item[{Vector2p \&}]{stopping\+\_\+point\+\_\+ne\+\_\+m}{}\end{DoxyParamCaption}) const}
+
+
+
+Stopping Point. 
+
+\Hypertarget{class_a_c___pos_control_a4141230da1a56074eb36f69ca0293d5d}\index{AC\_PosControl@{AC\_PosControl}!get\_throttle\_with\_vibration\_override@{get\_throttle\_with\_vibration\_override}}
+\index{get\_throttle\_with\_vibration\_override@{get\_throttle\_with\_vibration\_override}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{get\_throttle\_with\_vibration\_override()}{get\_throttle\_with\_vibration\_override()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a4141230da1a56074eb36f69ca0293d5d} 
+float AC\+\_\+\+Pos\+Control\+::get\+\_\+throttle\+\_\+with\+\_\+vibration\+\_\+override (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_a592427072ada13e862249b780a7ee706}\index{AC\_PosControl@{AC\_PosControl}!get\_thrust\_vector@{get\_thrust\_vector}}
+\index{get\_thrust\_vector@{get\_thrust\_vector}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{get\_thrust\_vector()}{get\_thrust\_vector()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a592427072ada13e862249b780a7ee706} 
+Vector3f AC\+\_\+\+Pos\+Control\+::get\+\_\+thrust\+\_\+vector (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{class_a_c___pos_control_a72ee25eb89bb867b5f80beb064d37c06}\index{AC\_PosControl@{AC\_PosControl}!get\_vel\_D\_control\_ratio@{get\_vel\_D\_control\_ratio}}
+\index{get\_vel\_D\_control\_ratio@{get\_vel\_D\_control\_ratio}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{get\_vel\_D\_control\_ratio()}{get\_vel\_D\_control\_ratio()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a72ee25eb89bb867b5f80beb064d37c06} 
+float AC\+\_\+\+Pos\+Control\+::get\+\_\+vel\+\_\+\+D\+\_\+control\+\_\+ratio (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_a1385db80984901a93a1961552c2dbe74}\index{AC\_PosControl@{AC\_PosControl}!get\_vel\_desired\_NED\_ms@{get\_vel\_desired\_NED\_ms}}
+\index{get\_vel\_desired\_NED\_ms@{get\_vel\_desired\_NED\_ms}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{get\_vel\_desired\_NED\_ms()}{get\_vel\_desired\_NED\_ms()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a1385db80984901a93a1961552c2dbe74} 
+const Vector3f \& AC\+\_\+\+Pos\+Control\+::get\+\_\+vel\+\_\+desired\+\_\+\+NED\+\_\+ms (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_a44f53e723ffbbfe14a76d4d8fafe0b69}\index{AC\_PosControl@{AC\_PosControl}!get\_vel\_desired\_NEU\_cms@{get\_vel\_desired\_NEU\_cms}}
+\index{get\_vel\_desired\_NEU\_cms@{get\_vel\_desired\_NEU\_cms}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{get\_vel\_desired\_NEU\_cms()}{get\_vel\_desired\_NEU\_cms()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a44f53e723ffbbfe14a76d4d8fafe0b69} 
+const Vector3f AC\+\_\+\+Pos\+Control\+::get\+\_\+vel\+\_\+desired\+\_\+\+NEU\+\_\+cms (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_aa7ac441829273516641ede84cb47746b}\index{AC\_PosControl@{AC\_PosControl}!get\_vel\_desired\_U\_ms@{get\_vel\_desired\_U\_ms}}
+\index{get\_vel\_desired\_U\_ms@{get\_vel\_desired\_U\_ms}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{get\_vel\_desired\_U\_ms()}{get\_vel\_desired\_U\_ms()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_aa7ac441829273516641ede84cb47746b} 
+float AC\+\_\+\+Pos\+Control\+::get\+\_\+vel\+\_\+desired\+\_\+\+U\+\_\+ms (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_a2e0e677321d6874e4d1f77bd8de2db65}\index{AC\_PosControl@{AC\_PosControl}!get\_vel\_estimate\_NED\_ms@{get\_vel\_estimate\_NED\_ms}}
+\index{get\_vel\_estimate\_NED\_ms@{get\_vel\_estimate\_NED\_ms}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{get\_vel\_estimate\_NED\_ms()}{get\_vel\_estimate\_NED\_ms()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a2e0e677321d6874e4d1f77bd8de2db65} 
+const Vector3f \& AC\+\_\+\+Pos\+Control\+::get\+\_\+vel\+\_\+estimate\+\_\+\+NED\+\_\+ms (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Velocity. 
+
+\Hypertarget{class_a_c___pos_control_a78ce93d6a2bd173856343da351737cec}\index{AC\_PosControl@{AC\_PosControl}!get\_vel\_estimate\_U\_ms@{get\_vel\_estimate\_U\_ms}}
+\index{get\_vel\_estimate\_U\_ms@{get\_vel\_estimate\_U\_ms}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{get\_vel\_estimate\_U\_ms()}{get\_vel\_estimate\_U\_ms()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a78ce93d6a2bd173856343da351737cec} 
+float AC\+\_\+\+Pos\+Control\+::get\+\_\+vel\+\_\+estimate\+\_\+\+U\+\_\+ms (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_a8439afbe5cefbf01f2a82b1a87761013}\index{AC\_PosControl@{AC\_PosControl}!get\_vel\_offset\_D\_ms@{get\_vel\_offset\_D\_ms}}
+\index{get\_vel\_offset\_D\_ms@{get\_vel\_offset\_D\_ms}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{get\_vel\_offset\_D\_ms()}{get\_vel\_offset\_D\_ms()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a8439afbe5cefbf01f2a82b1a87761013} 
+float AC\+\_\+\+Pos\+Control\+::get\+\_\+vel\+\_\+offset\+\_\+\+D\+\_\+ms (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_a5eb94a3c641dd5cc41a8c2e266273cd4}\index{AC\_PosControl@{AC\_PosControl}!get\_vel\_offset\_NED\_ms@{get\_vel\_offset\_NED\_ms}}
+\index{get\_vel\_offset\_NED\_ms@{get\_vel\_offset\_NED\_ms}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{get\_vel\_offset\_NED\_ms()}{get\_vel\_offset\_NED\_ms()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a5eb94a3c641dd5cc41a8c2e266273cd4} 
+const Vector3f \& AC\+\_\+\+Pos\+Control\+::get\+\_\+vel\+\_\+offset\+\_\+\+NED\+\_\+ms (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_a8fbf048341414b12f25b9f051cca7a61}\index{AC\_PosControl@{AC\_PosControl}!get\_vel\_target\_NED\_ms@{get\_vel\_target\_NED\_ms}}
+\index{get\_vel\_target\_NED\_ms@{get\_vel\_target\_NED\_ms}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{get\_vel\_target\_NED\_ms()}{get\_vel\_target\_NED\_ms()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a8fbf048341414b12f25b9f051cca7a61} 
+const Vector3f \& AC\+\_\+\+Pos\+Control\+::get\+\_\+vel\+\_\+target\+\_\+\+NED\+\_\+ms (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_a65acec777172cb20c06551d605c5cba0}\index{AC\_PosControl@{AC\_PosControl}!get\_vel\_target\_NEU\_cms@{get\_vel\_target\_NEU\_cms}}
+\index{get\_vel\_target\_NEU\_cms@{get\_vel\_target\_NEU\_cms}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{get\_vel\_target\_NEU\_cms()}{get\_vel\_target\_NEU\_cms()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a65acec777172cb20c06551d605c5cba0} 
+const Vector3f AC\+\_\+\+Pos\+Control\+::get\+\_\+vel\+\_\+target\+\_\+\+NEU\+\_\+cms (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_aa70711214bdb883293fa17cde6294ffa}\index{AC\_PosControl@{AC\_PosControl}!get\_vel\_target\_U\_cms@{get\_vel\_target\_U\_cms}}
+\index{get\_vel\_target\_U\_cms@{get\_vel\_target\_U\_cms}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{get\_vel\_target\_U\_cms()}{get\_vel\_target\_U\_cms()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_aa70711214bdb883293fa17cde6294ffa} 
+float AC\+\_\+\+Pos\+Control\+::get\+\_\+vel\+\_\+target\+\_\+\+U\+\_\+cms (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_ac1c705b4def128054e7867566b1d7bcb}\index{AC\_PosControl@{AC\_PosControl}!get\_vel\_target\_U\_ms@{get\_vel\_target\_U\_ms}}
+\index{get\_vel\_target\_U\_ms@{get\_vel\_target\_U\_ms}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{get\_vel\_target\_U\_ms()}{get\_vel\_target\_U\_ms()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_ac1c705b4def128054e7867566b1d7bcb} 
+float AC\+\_\+\+Pos\+Control\+::get\+\_\+vel\+\_\+target\+\_\+\+U\+\_\+ms (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_a1b735691949830473ba4f49780ac6bf4}\index{AC\_PosControl@{AC\_PosControl}!get\_yaw\_rad@{get\_yaw\_rad}}
+\index{get\_yaw\_rad@{get\_yaw\_rad}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{get\_yaw\_rad()}{get\_yaw\_rad()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a1b735691949830473ba4f49780ac6bf4} 
+float AC\+\_\+\+Pos\+Control\+::get\+\_\+yaw\+\_\+rad (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_ace8cb9c4aad94dd15f2391a988e6a5bd}\index{AC\_PosControl@{AC\_PosControl}!get\_yaw\_rate\_rads@{get\_yaw\_rate\_rads}}
+\index{get\_yaw\_rate\_rads@{get\_yaw\_rate\_rads}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{get\_yaw\_rate\_rads()}{get\_yaw\_rate\_rads()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_ace8cb9c4aad94dd15f2391a988e6a5bd} 
+float AC\+\_\+\+Pos\+Control\+::get\+\_\+yaw\+\_\+rate\+\_\+rads (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_a1f5a0edc937ca545a120b9353d16f2b3}\index{AC\_PosControl@{AC\_PosControl}!has\_good\_timing@{has\_good\_timing}}
+\index{has\_good\_timing@{has\_good\_timing}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{has\_good\_timing()}{has\_good\_timing()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a1f5a0edc937ca545a120b9353d16f2b3} 
+bool AC\+\_\+\+Pos\+Control\+::has\+\_\+good\+\_\+timing (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_ac8deb1942560fbd1168273b44ba5aa7a}\index{AC\_PosControl@{AC\_PosControl}!init\_pos\_terrain\_D\_m@{init\_pos\_terrain\_D\_m}}
+\index{init\_pos\_terrain\_D\_m@{init\_pos\_terrain\_D\_m}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{init\_pos\_terrain\_D\_m()}{init\_pos\_terrain\_D\_m()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_ac8deb1942560fbd1168273b44ba5aa7a} 
+void AC\+\_\+\+Pos\+Control\+::init\+\_\+pos\+\_\+terrain\+\_\+\+D\+\_\+m (\begin{DoxyParamCaption}\item[{float}]{pos\+\_\+terrain\+\_\+d\+\_\+m}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_a_c___pos_control_a7a189fbf1d6f44de0f44f5bea8c6ae0d}\index{AC\_PosControl@{AC\_PosControl}!init\_pos\_terrain\_U\_cm@{init\_pos\_terrain\_U\_cm}}
+\index{init\_pos\_terrain\_U\_cm@{init\_pos\_terrain\_U\_cm}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{init\_pos\_terrain\_U\_cm()}{init\_pos\_terrain\_U\_cm()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a7a189fbf1d6f44de0f44f5bea8c6ae0d} 
+void AC\+\_\+\+Pos\+Control\+::init\+\_\+pos\+\_\+terrain\+\_\+\+U\+\_\+cm (\begin{DoxyParamCaption}\item[{float}]{pos\+\_\+terrain\+\_\+u\+\_\+cm}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_a_c___pos_control_acfac33cf984f1462ec63a884a43dfcc2}\index{AC\_PosControl@{AC\_PosControl}!init\_terrain@{init\_terrain}}
+\index{init\_terrain@{init\_terrain}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{init\_terrain()}{init\_terrain()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_acfac33cf984f1462ec63a884a43dfcc2} 
+void AC\+\_\+\+Pos\+Control\+::init\+\_\+terrain (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}}
+
+
+
+Terrain Following. 
+
+Terrain. \Hypertarget{class_a_c___pos_control_a46fd236100e2db86699b8686da9d9b41}\index{AC\_PosControl@{AC\_PosControl}!input\_accel\_D\_m@{input\_accel\_D\_m}}
+\index{input\_accel\_D\_m@{input\_accel\_D\_m}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{input\_accel\_D\_m()}{input\_accel\_D\_m()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a46fd236100e2db86699b8686da9d9b41} 
+void AC\+\_\+\+Pos\+Control\+::input\+\_\+accel\+\_\+\+D\+\_\+m (\begin{DoxyParamCaption}\item[{float}]{accel\+\_\+d\+\_\+mss}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_a_c___pos_control_a9058842649845ba9ca7e81f24a48f4e2}\index{AC\_PosControl@{AC\_PosControl}!input\_accel\_NE\_m@{input\_accel\_NE\_m}}
+\index{input\_accel\_NE\_m@{input\_accel\_NE\_m}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{input\_accel\_NE\_m()}{input\_accel\_NE\_m()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a9058842649845ba9ca7e81f24a48f4e2} 
+void AC\+\_\+\+Pos\+Control\+::input\+\_\+accel\+\_\+\+NE\+\_\+m (\begin{DoxyParamCaption}\item[{const Vector2f \&}]{accel\+\_\+ne\+\_\+msss}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_a_c___pos_control_abf1f045a5847022be5c09b84433778c1}\index{AC\_PosControl@{AC\_PosControl}!input\_pos\_NED\_m@{input\_pos\_NED\_m}}
+\index{input\_pos\_NED\_m@{input\_pos\_NED\_m}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{input\_pos\_NED\_m()}{input\_pos\_NED\_m()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_abf1f045a5847022be5c09b84433778c1} 
+void AC\+\_\+\+Pos\+Control\+::input\+\_\+pos\+\_\+\+NED\+\_\+m (\begin{DoxyParamCaption}\item[{const Vector3p \&}]{pos\+\_\+ned\+\_\+m}{, }\item[{float}]{pos\+\_\+terrain\+\_\+target\+\_\+d\+\_\+m}{, }\item[{float}]{terrain\+\_\+margin\+\_\+m}{}\end{DoxyParamCaption})}
+
+3D position shaper \Hypertarget{class_a_c___pos_control_a92db414fb169b483df0a3ef2c9751f6d}\index{AC\_PosControl@{AC\_PosControl}!input\_pos\_vel\_accel\_D\_m@{input\_pos\_vel\_accel\_D\_m}}
+\index{input\_pos\_vel\_accel\_D\_m@{input\_pos\_vel\_accel\_D\_m}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{input\_pos\_vel\_accel\_D\_m()}{input\_pos\_vel\_accel\_D\_m()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a92db414fb169b483df0a3ef2c9751f6d} 
+void AC\+\_\+\+Pos\+Control\+::input\+\_\+pos\+\_\+vel\+\_\+accel\+\_\+\+D\+\_\+m (\begin{DoxyParamCaption}\item[{float \&}]{pos\+\_\+d\+\_\+m}{, }\item[{float \&}]{vel\+\_\+d\+\_\+ms}{, }\item[{float}]{accel\+\_\+d\+\_\+mss}{, }\item[{bool}]{limit\+\_\+output}{ = {\ttfamily true}}\end{DoxyParamCaption})}
+
+\Hypertarget{class_a_c___pos_control_a554c3a60f0d68842ed377a731ba413a0}\index{AC\_PosControl@{AC\_PosControl}!input\_pos\_vel\_accel\_NE\_cm@{input\_pos\_vel\_accel\_NE\_cm}}
+\index{input\_pos\_vel\_accel\_NE\_cm@{input\_pos\_vel\_accel\_NE\_cm}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{input\_pos\_vel\_accel\_NE\_cm()}{input\_pos\_vel\_accel\_NE\_cm()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a554c3a60f0d68842ed377a731ba413a0} 
+void AC\+\_\+\+Pos\+Control\+::input\+\_\+pos\+\_\+vel\+\_\+accel\+\_\+\+NE\+\_\+cm (\begin{DoxyParamCaption}\item[{Vector2p \&}]{pos\+\_\+ne\+\_\+cm}{, }\item[{Vector2f \&}]{vel\+\_\+ne\+\_\+cms}{, }\item[{const Vector2f \&}]{accel\+\_\+ne\+\_\+cmss}{, }\item[{bool}]{limit\+\_\+output}{ = {\ttfamily true}}\end{DoxyParamCaption})}
+
+\Hypertarget{class_a_c___pos_control_a91f014c378d259b767f4de0944da2633}\index{AC\_PosControl@{AC\_PosControl}!input\_pos\_vel\_accel\_NE\_m@{input\_pos\_vel\_accel\_NE\_m}}
+\index{input\_pos\_vel\_accel\_NE\_m@{input\_pos\_vel\_accel\_NE\_m}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{input\_pos\_vel\_accel\_NE\_m()}{input\_pos\_vel\_accel\_NE\_m()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a91f014c378d259b767f4de0944da2633} 
+void AC\+\_\+\+Pos\+Control\+::input\+\_\+pos\+\_\+vel\+\_\+accel\+\_\+\+NE\+\_\+m (\begin{DoxyParamCaption}\item[{Vector2p \&}]{pos\+\_\+ne\+\_\+m}{, }\item[{Vector2f \&}]{vel\+\_\+ne\+\_\+ms}{, }\item[{const Vector2f \&}]{accel\+\_\+ne\+\_\+mss}{, }\item[{bool}]{limit\+\_\+output}{ = {\ttfamily true}}\end{DoxyParamCaption})}
+
+\Hypertarget{class_a_c___pos_control_a1b2603e9271d69b971af528cf597e790}\index{AC\_PosControl@{AC\_PosControl}!input\_pos\_vel\_accel\_U\_cm@{input\_pos\_vel\_accel\_U\_cm}}
+\index{input\_pos\_vel\_accel\_U\_cm@{input\_pos\_vel\_accel\_U\_cm}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{input\_pos\_vel\_accel\_U\_cm()}{input\_pos\_vel\_accel\_U\_cm()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a1b2603e9271d69b971af528cf597e790} 
+void AC\+\_\+\+Pos\+Control\+::input\+\_\+pos\+\_\+vel\+\_\+accel\+\_\+\+U\+\_\+cm (\begin{DoxyParamCaption}\item[{float \&}]{pos\+\_\+u\+\_\+cm}{, }\item[{float \&}]{vel\+\_\+u\+\_\+cms}{, }\item[{float}]{accel\+\_\+u\+\_\+cmss}{, }\item[{bool}]{limit\+\_\+output}{ = {\ttfamily true}}\end{DoxyParamCaption})}
+
+\Hypertarget{class_a_c___pos_control_a752fe8bcb1f73693fb45286029aba003}\index{AC\_PosControl@{AC\_PosControl}!input\_vel\_accel\_D\_m@{input\_vel\_accel\_D\_m}}
+\index{input\_vel\_accel\_D\_m@{input\_vel\_accel\_D\_m}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{input\_vel\_accel\_D\_m()}{input\_vel\_accel\_D\_m()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a752fe8bcb1f73693fb45286029aba003} 
+void AC\+\_\+\+Pos\+Control\+::input\+\_\+vel\+\_\+accel\+\_\+\+D\+\_\+m (\begin{DoxyParamCaption}\item[{float \&}]{vel\+\_\+d\+\_\+ms}{, }\item[{float}]{accel\+\_\+d\+\_\+mss}{, }\item[{bool}]{limit\+\_\+output}{ = {\ttfamily true}}\end{DoxyParamCaption})}
+
+\Hypertarget{class_a_c___pos_control_aa15df9accd9b438be199e18210908491}\index{AC\_PosControl@{AC\_PosControl}!input\_vel\_accel\_NE\_cm@{input\_vel\_accel\_NE\_cm}}
+\index{input\_vel\_accel\_NE\_cm@{input\_vel\_accel\_NE\_cm}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{input\_vel\_accel\_NE\_cm()}{input\_vel\_accel\_NE\_cm()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_aa15df9accd9b438be199e18210908491} 
+void AC\+\_\+\+Pos\+Control\+::input\+\_\+vel\+\_\+accel\+\_\+\+NE\+\_\+cm (\begin{DoxyParamCaption}\item[{Vector2f \&}]{vel\+\_\+ne\+\_\+cms}{, }\item[{const Vector2f \&}]{accel\+\_\+ne\+\_\+cmss}{, }\item[{bool}]{limit\+\_\+output}{ = {\ttfamily true}}\end{DoxyParamCaption})}
+
+\Hypertarget{class_a_c___pos_control_a6615be978088f3980c424cd1833b408e}\index{AC\_PosControl@{AC\_PosControl}!input\_vel\_accel\_NE\_m@{input\_vel\_accel\_NE\_m}}
+\index{input\_vel\_accel\_NE\_m@{input\_vel\_accel\_NE\_m}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{input\_vel\_accel\_NE\_m()}{input\_vel\_accel\_NE\_m()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a6615be978088f3980c424cd1833b408e} 
+void AC\+\_\+\+Pos\+Control\+::input\+\_\+vel\+\_\+accel\+\_\+\+NE\+\_\+m (\begin{DoxyParamCaption}\item[{Vector2f \&}]{vel\+\_\+ne\+\_\+ms}{, }\item[{const Vector2f \&}]{accel\+\_\+ne\+\_\+mss}{, }\item[{bool}]{limit\+\_\+output}{ = {\ttfamily true}}\end{DoxyParamCaption})}
+
+\Hypertarget{class_a_c___pos_control_a25bb215ed48aa2cef3878549bbecba46}\index{AC\_PosControl@{AC\_PosControl}!lean\_angles\_rad\_to\_accel\_NED\_mss@{lean\_angles\_rad\_to\_accel\_NED\_mss}}
+\index{lean\_angles\_rad\_to\_accel\_NED\_mss@{lean\_angles\_rad\_to\_accel\_NED\_mss}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{lean\_angles\_rad\_to\_accel\_NED\_mss()}{lean\_angles\_rad\_to\_accel\_NED\_mss()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a25bb215ed48aa2cef3878549bbecba46} 
+Vector3f AC\+\_\+\+Pos\+Control\+::lean\+\_\+angles\+\_\+rad\+\_\+to\+\_\+accel\+\_\+\+NED\+\_\+mss (\begin{DoxyParamCaption}\item[{const Vector3f \&}]{att\+\_\+target\+\_\+euler\+\_\+rad}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{class_a_c___pos_control_aafd87dd8345aedc2b23c4af133c4556d}\index{AC\_PosControl@{AC\_PosControl}!lean\_angles\_to\_accel\_NE\_mss@{lean\_angles\_to\_accel\_NE\_mss}}
+\index{lean\_angles\_to\_accel\_NE\_mss@{lean\_angles\_to\_accel\_NE\_mss}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{lean\_angles\_to\_accel\_NE\_mss()}{lean\_angles\_to\_accel\_NE\_mss()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_aafd87dd8345aedc2b23c4af133c4556d} 
+void AC\+\_\+\+Pos\+Control\+::lean\+\_\+angles\+\_\+to\+\_\+accel\+\_\+\+NE\+\_\+mss (\begin{DoxyParamCaption}\item[{float \&}]{accel\+\_\+n\+\_\+mss}{, }\item[{float \&}]{accel\+\_\+e\+\_\+mss}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_abe08ebdde04edf34675efdc487332394}\index{AC\_PosControl@{AC\_PosControl}!NE\_get\_max\_accel\_mss@{NE\_get\_max\_accel\_mss}}
+\index{NE\_get\_max\_accel\_mss@{NE\_get\_max\_accel\_mss}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{NE\_get\_max\_accel\_mss()}{NE\_get\_max\_accel\_mss()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_abe08ebdde04edf34675efdc487332394} 
+float AC\+\_\+\+Pos\+Control\+::\+NE\+\_\+get\+\_\+max\+\_\+accel\+\_\+mss (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_ac26fedaf73ca7a5863b9ed79812c1e4c}\index{AC\_PosControl@{AC\_PosControl}!NE\_get\_max\_speed\_cms@{NE\_get\_max\_speed\_cms}}
+\index{NE\_get\_max\_speed\_cms@{NE\_get\_max\_speed\_cms}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{NE\_get\_max\_speed\_cms()}{NE\_get\_max\_speed\_cms()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_ac26fedaf73ca7a5863b9ed79812c1e4c} 
+float AC\+\_\+\+Pos\+Control\+::\+NE\+\_\+get\+\_\+max\+\_\+speed\+\_\+cms (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_aaa24182b25cf5084dcc6b5c12f3ead26}\index{AC\_PosControl@{AC\_PosControl}!NE\_get\_max\_speed\_ms@{NE\_get\_max\_speed\_ms}}
+\index{NE\_get\_max\_speed\_ms@{NE\_get\_max\_speed\_ms}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{NE\_get\_max\_speed\_ms()}{NE\_get\_max\_speed\_ms()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_aaa24182b25cf5084dcc6b5c12f3ead26} 
+float AC\+\_\+\+Pos\+Control\+::\+NE\+\_\+get\+\_\+max\+\_\+speed\+\_\+ms (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_a285c0765f01548de307fc7d4fb4e010d}\index{AC\_PosControl@{AC\_PosControl}!NE\_get\_pos\_error\_max\_m@{NE\_get\_pos\_error\_max\_m}}
+\index{NE\_get\_pos\_error\_max\_m@{NE\_get\_pos\_error\_max\_m}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{NE\_get\_pos\_error\_max\_m()}{NE\_get\_pos\_error\_max\_m()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a285c0765f01548de307fc7d4fb4e010d} 
+float AC\+\_\+\+Pos\+Control\+::\+NE\+\_\+get\+\_\+pos\+\_\+error\+\_\+max\+\_\+m (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_a982561b89717e9e90b3a1ff3bc61ca1d}\index{AC\_PosControl@{AC\_PosControl}!NE\_get\_pos\_p@{NE\_get\_pos\_p}}
+\index{NE\_get\_pos\_p@{NE\_get\_pos\_p}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{NE\_get\_pos\_p()}{NE\_get\_pos\_p()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a982561b89717e9e90b3a1ff3bc61ca1d} 
+\mbox{\hyperlink{class_a_c___p__2_d}{AC\+\_\+\+P\+\_\+2D}} \& AC\+\_\+\+Pos\+Control\+::\+NE\+\_\+get\+\_\+pos\+\_\+p (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Other. 
+
+\Hypertarget{class_a_c___pos_control_a38cd5c66efca2cd1fa8bce816ee9303c}\index{AC\_PosControl@{AC\_PosControl}!NE\_get\_vel\_pid@{NE\_get\_vel\_pid}}
+\index{NE\_get\_vel\_pid@{NE\_get\_vel\_pid}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{NE\_get\_vel\_pid()}{NE\_get\_vel\_pid()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a38cd5c66efca2cd1fa8bce816ee9303c} 
+\mbox{\hyperlink{class_a_c___p_i_d__2_d}{AC\+\_\+\+PID\+\_\+2D}} \& AC\+\_\+\+Pos\+Control\+::\+NE\+\_\+get\+\_\+vel\+\_\+pid (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_a36f52c97a60ec9182ce699608bbc2e90}\index{AC\_PosControl@{AC\_PosControl}!NE\_handle\_ekf\_reset@{NE\_handle\_ekf\_reset}}
+\index{NE\_handle\_ekf\_reset@{NE\_handle\_ekf\_reset}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{NE\_handle\_ekf\_reset()}{NE\_handle\_ekf\_reset()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a36f52c97a60ec9182ce699608bbc2e90} 
+void AC\+\_\+\+Pos\+Control\+::\+NE\+\_\+handle\+\_\+ekf\+\_\+reset (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_a3f2c154b6ec4ef88c026023a8f64a722}\index{AC\_PosControl@{AC\_PosControl}!NE\_init\_controller@{NE\_init\_controller}}
+\index{NE\_init\_controller@{NE\_init\_controller}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{NE\_init\_controller()}{NE\_init\_controller()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a3f2c154b6ec4ef88c026023a8f64a722} 
+void AC\+\_\+\+Pos\+Control\+::\+NE\+\_\+init\+\_\+controller (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_a_c___pos_control_a84f9186ab29a9f1528280d7c997e3b2f}\index{AC\_PosControl@{AC\_PosControl}!NE\_init\_controller\_stopping\_point@{NE\_init\_controller\_stopping\_point}}
+\index{NE\_init\_controller\_stopping\_point@{NE\_init\_controller\_stopping\_point}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{NE\_init\_controller\_stopping\_point()}{NE\_init\_controller\_stopping\_point()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a84f9186ab29a9f1528280d7c997e3b2f} 
+void AC\+\_\+\+Pos\+Control\+::\+NE\+\_\+init\+\_\+controller\+\_\+stopping\+\_\+point (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_a_c___pos_control_a3ab632543e5716131b44d142aec5feaa}\index{AC\_PosControl@{AC\_PosControl}!NE\_init\_ekf\_reset@{NE\_init\_ekf\_reset}}
+\index{NE\_init\_ekf\_reset@{NE\_init\_ekf\_reset}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{NE\_init\_ekf\_reset()}{NE\_init\_ekf\_reset()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a3ab632543e5716131b44d142aec5feaa} 
+void AC\+\_\+\+Pos\+Control\+::\+NE\+\_\+init\+\_\+ekf\+\_\+reset (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_a49443bb3fc0defea5fb7444381b70bf5}\index{AC\_PosControl@{AC\_PosControl}!NE\_init\_offsets@{NE\_init\_offsets}}
+\index{NE\_init\_offsets@{NE\_init\_offsets}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{NE\_init\_offsets()}{NE\_init\_offsets()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a49443bb3fc0defea5fb7444381b70bf5} 
+void AC\+\_\+\+Pos\+Control\+::\+NE\+\_\+init\+\_\+offsets (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}}
+
+
+
+Offsets. 
+
+\Hypertarget{class_a_c___pos_control_af5801d0554a71df32084f5baba9ffbde}\index{AC\_PosControl@{AC\_PosControl}!NE\_is\_active@{NE\_is\_active}}
+\index{NE\_is\_active@{NE\_is\_active}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{NE\_is\_active()}{NE\_is\_active()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_af5801d0554a71df32084f5baba9ffbde} 
+bool AC\+\_\+\+Pos\+Control\+::\+NE\+\_\+is\+\_\+active (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{class_a_c___pos_control_a76788a3f1ae7e34a7d4136ce3b0efd99}\index{AC\_PosControl@{AC\_PosControl}!NE\_relax\_velocity\_controller@{NE\_relax\_velocity\_controller}}
+\index{NE\_relax\_velocity\_controller@{NE\_relax\_velocity\_controller}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{NE\_relax\_velocity\_controller()}{NE\_relax\_velocity\_controller()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a76788a3f1ae7e34a7d4136ce3b0efd99} 
+void AC\+\_\+\+Pos\+Control\+::\+NE\+\_\+relax\+\_\+velocity\+\_\+controller (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_a_c___pos_control_a18ad3115e551d5967cf1c4905287715b}\index{AC\_PosControl@{AC\_PosControl}!NE\_set\_control\_scale\_factor@{NE\_set\_control\_scale\_factor}}
+\index{NE\_set\_control\_scale\_factor@{NE\_set\_control\_scale\_factor}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{NE\_set\_control\_scale\_factor()}{NE\_set\_control\_scale\_factor()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a18ad3115e551d5967cf1c4905287715b} 
+void AC\+\_\+\+Pos\+Control\+::\+NE\+\_\+set\+\_\+control\+\_\+scale\+\_\+factor (\begin{DoxyParamCaption}\item[{float}]{ne\+\_\+control\+\_\+scale\+\_\+factor}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_aa22155ab1957d44a2e7831e4af665d73}\index{AC\_PosControl@{AC\_PosControl}!NE\_set\_correction\_speed\_accel\_cm@{NE\_set\_correction\_speed\_accel\_cm}}
+\index{NE\_set\_correction\_speed\_accel\_cm@{NE\_set\_correction\_speed\_accel\_cm}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{NE\_set\_correction\_speed\_accel\_cm()}{NE\_set\_correction\_speed\_accel\_cm()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_aa22155ab1957d44a2e7831e4af665d73} 
+void AC\+\_\+\+Pos\+Control\+::\+NE\+\_\+set\+\_\+correction\+\_\+speed\+\_\+accel\+\_\+cm (\begin{DoxyParamCaption}\item[{float}]{speed\+\_\+cms}{, }\item[{float}]{accel\+\_\+cmss}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_a_c___pos_control_a4239c953406b7fe3e7ec3d8876a87267}\index{AC\_PosControl@{AC\_PosControl}!NE\_set\_correction\_speed\_accel\_m@{NE\_set\_correction\_speed\_accel\_m}}
+\index{NE\_set\_correction\_speed\_accel\_m@{NE\_set\_correction\_speed\_accel\_m}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{NE\_set\_correction\_speed\_accel\_m()}{NE\_set\_correction\_speed\_accel\_m()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a4239c953406b7fe3e7ec3d8876a87267} 
+void AC\+\_\+\+Pos\+Control\+::\+NE\+\_\+set\+\_\+correction\+\_\+speed\+\_\+accel\+\_\+m (\begin{DoxyParamCaption}\item[{float}]{speed\+\_\+ms}{, }\item[{float}]{accel\+\_\+mss}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_a_c___pos_control_ace0fc991aff84f2b58ea4d3f6ee86187}\index{AC\_PosControl@{AC\_PosControl}!NE\_set\_externally\_limited@{NE\_set\_externally\_limited}}
+\index{NE\_set\_externally\_limited@{NE\_set\_externally\_limited}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{NE\_set\_externally\_limited()}{NE\_set\_externally\_limited()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_ace0fc991aff84f2b58ea4d3f6ee86187} 
+void AC\+\_\+\+Pos\+Control\+::\+NE\+\_\+set\+\_\+externally\+\_\+limited (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_abecad445cc8fc9caf729f60f36366781}\index{AC\_PosControl@{AC\_PosControl}!NE\_set\_max\_speed\_accel\_cm@{NE\_set\_max\_speed\_accel\_cm}}
+\index{NE\_set\_max\_speed\_accel\_cm@{NE\_set\_max\_speed\_accel\_cm}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{NE\_set\_max\_speed\_accel\_cm()}{NE\_set\_max\_speed\_accel\_cm()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_abecad445cc8fc9caf729f60f36366781} 
+void AC\+\_\+\+Pos\+Control\+::\+NE\+\_\+set\+\_\+max\+\_\+speed\+\_\+accel\+\_\+cm (\begin{DoxyParamCaption}\item[{float}]{speed\+\_\+ne\+\_\+cms}{, }\item[{float}]{accel\+\_\+ne\+\_\+cmss}{}\end{DoxyParamCaption})}
+
+Lateral position controller \Hypertarget{class_a_c___pos_control_a13c275cf1735e7e20b337f2045563052}\index{AC\_PosControl@{AC\_PosControl}!NE\_set\_max\_speed\_accel\_m@{NE\_set\_max\_speed\_accel\_m}}
+\index{NE\_set\_max\_speed\_accel\_m@{NE\_set\_max\_speed\_accel\_m}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{NE\_set\_max\_speed\_accel\_m()}{NE\_set\_max\_speed\_accel\_m()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a13c275cf1735e7e20b337f2045563052} 
+void AC\+\_\+\+Pos\+Control\+::\+NE\+\_\+set\+\_\+max\+\_\+speed\+\_\+accel\+\_\+m (\begin{DoxyParamCaption}\item[{float}]{speed\+\_\+ms}{, }\item[{float}]{accel\+\_\+mss}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_a_c___pos_control_af1ac1695921cff25eb5a2c9cf9cc7650}\index{AC\_PosControl@{AC\_PosControl}!NE\_set\_pos\_error\_max\_m@{NE\_set\_pos\_error\_max\_m}}
+\index{NE\_set\_pos\_error\_max\_m@{NE\_set\_pos\_error\_max\_m}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{NE\_set\_pos\_error\_max\_m()}{NE\_set\_pos\_error\_max\_m()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_af1ac1695921cff25eb5a2c9cf9cc7650} 
+void AC\+\_\+\+Pos\+Control\+::\+NE\+\_\+set\+\_\+pos\+\_\+error\+\_\+max\+\_\+m (\begin{DoxyParamCaption}\item[{float}]{error\+\_\+max\+\_\+m}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_a79570a8d69bceb955b31d94b987ca840}\index{AC\_PosControl@{AC\_PosControl}!NE\_soften\_for\_landing@{NE\_soften\_for\_landing}}
+\index{NE\_soften\_for\_landing@{NE\_soften\_for\_landing}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{NE\_soften\_for\_landing()}{NE\_soften\_for\_landing()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a79570a8d69bceb955b31d94b987ca840} 
+void AC\+\_\+\+Pos\+Control\+::\+NE\+\_\+soften\+\_\+for\+\_\+landing (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_a_c___pos_control_a14c7dff1794b20fda36461139d27bf78}\index{AC\_PosControl@{AC\_PosControl}!NE\_stop\_pos\_stabilisation@{NE\_stop\_pos\_stabilisation}}
+\index{NE\_stop\_pos\_stabilisation@{NE\_stop\_pos\_stabilisation}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{NE\_stop\_pos\_stabilisation()}{NE\_stop\_pos\_stabilisation()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a14c7dff1794b20fda36461139d27bf78} 
+void AC\+\_\+\+Pos\+Control\+::\+NE\+\_\+stop\+\_\+pos\+\_\+stabilisation (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_a_c___pos_control_aa82565a90437a9c4b6d3052661e0d4c5}\index{AC\_PosControl@{AC\_PosControl}!NE\_stop\_vel\_stabilisation@{NE\_stop\_vel\_stabilisation}}
+\index{NE\_stop\_vel\_stabilisation@{NE\_stop\_vel\_stabilisation}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{NE\_stop\_vel\_stabilisation()}{NE\_stop\_vel\_stabilisation()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_aa82565a90437a9c4b6d3052661e0d4c5} 
+void AC\+\_\+\+Pos\+Control\+::\+NE\+\_\+stop\+\_\+vel\+\_\+stabilisation (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_a_c___pos_control_a6590df1ff15ad386e2bbf75876480019}\index{AC\_PosControl@{AC\_PosControl}!NE\_update\_controller@{NE\_update\_controller}}
+\index{NE\_update\_controller@{NE\_update\_controller}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{NE\_update\_controller()}{NE\_update\_controller()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a6590df1ff15ad386e2bbf75876480019} 
+void AC\+\_\+\+Pos\+Control\+::\+NE\+\_\+update\+\_\+controller (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_a_c___pos_control_a84c8b44ee801ce4ecd54bde838d86480}\index{AC\_PosControl@{AC\_PosControl}!NE\_update\_offsets@{NE\_update\_offsets}}
+\index{NE\_update\_offsets@{NE\_update\_offsets}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{NE\_update\_offsets()}{NE\_update\_offsets()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a84c8b44ee801ce4ecd54bde838d86480} 
+void AC\+\_\+\+Pos\+Control\+::\+NE\+\_\+update\+\_\+offsets (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_ac9c200919012d6b9b3d39331da96e266}\index{AC\_PosControl@{AC\_PosControl}!NED\_standby\_reset@{NED\_standby\_reset}}
+\index{NED\_standby\_reset@{NED\_standby\_reset}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{NED\_standby\_reset()}{NED\_standby\_reset()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_ac9c200919012d6b9b3d39331da96e266} 
+void AC\+\_\+\+Pos\+Control\+::\+NED\+\_\+standby\+\_\+reset (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_a_c___pos_control_abec87ee397915084c28abc7c0566aba2}\index{AC\_PosControl@{AC\_PosControl}!pre\_arm\_checks@{pre\_arm\_checks}}
+\index{pre\_arm\_checks@{pre\_arm\_checks}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{pre\_arm\_checks()}{pre\_arm\_checks()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_abec87ee397915084c28abc7c0566aba2} 
+bool AC\+\_\+\+Pos\+Control\+::pre\+\_\+arm\+\_\+checks (\begin{DoxyParamCaption}\item[{const char \texorpdfstring{$\ast$}{*}}]{param\+\_\+prefix}{, }\item[{char \texorpdfstring{$\ast$}{*}}]{failure\+\_\+msg}{, }\item[{const uint8\+\_\+t}]{failure\+\_\+msg\+\_\+len}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_a_c___pos_control_a06165cae6c5dcfeda8e3802a915dfce0}\index{AC\_PosControl@{AC\_PosControl}!set\_accel\_desired\_NE\_mss@{set\_accel\_desired\_NE\_mss}}
+\index{set\_accel\_desired\_NE\_mss@{set\_accel\_desired\_NE\_mss}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{set\_accel\_desired\_NE\_mss()}{set\_accel\_desired\_NE\_mss()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a06165cae6c5dcfeda8e3802a915dfce0} 
+void AC\+\_\+\+Pos\+Control\+::set\+\_\+accel\+\_\+desired\+\_\+\+NE\+\_\+mss (\begin{DoxyParamCaption}\item[{const Vector2f \&}]{accel\+\_\+desired\+\_\+ne\+\_\+mss}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Acceleration. 
+
+\Hypertarget{class_a_c___pos_control_a9574d4a9a9d940fd93a8f83e00d2294b}\index{AC\_PosControl@{AC\_PosControl}!set\_alt\_target\_with\_slew\_cm@{set\_alt\_target\_with\_slew\_cm}}
+\index{set\_alt\_target\_with\_slew\_cm@{set\_alt\_target\_with\_slew\_cm}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{set\_alt\_target\_with\_slew\_cm()}{set\_alt\_target\_with\_slew\_cm()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a9574d4a9a9d940fd93a8f83e00d2294b} 
+void AC\+\_\+\+Pos\+Control\+::set\+\_\+alt\+\_\+target\+\_\+with\+\_\+slew\+\_\+cm (\begin{DoxyParamCaption}\item[{float}]{pos\+\_\+u\+\_\+cm}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_a_c___pos_control_a91dbf317d814d7e44b8487a40533e2a1}\index{AC\_PosControl@{AC\_PosControl}!set\_disturb\_pos\_NE\_m@{set\_disturb\_pos\_NE\_m}}
+\index{set\_disturb\_pos\_NE\_m@{set\_disturb\_pos\_NE\_m}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{set\_disturb\_pos\_NE\_m()}{set\_disturb\_pos\_NE\_m()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a91dbf317d814d7e44b8487a40533e2a1} 
+void AC\+\_\+\+Pos\+Control\+::set\+\_\+disturb\+\_\+pos\+\_\+\+NE\+\_\+m (\begin{DoxyParamCaption}\item[{const Vector2f \&}]{disturb\+\_\+pos\+\_\+m}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_ae678ded73a0e921f793ef150551b1096}\index{AC\_PosControl@{AC\_PosControl}!set\_disturb\_vel\_NE\_ms@{set\_disturb\_vel\_NE\_ms}}
+\index{set\_disturb\_vel\_NE\_ms@{set\_disturb\_vel\_NE\_ms}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{set\_disturb\_vel\_NE\_ms()}{set\_disturb\_vel\_NE\_ms()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_ae678ded73a0e921f793ef150551b1096} 
+void AC\+\_\+\+Pos\+Control\+::set\+\_\+disturb\+\_\+vel\+\_\+\+NE\+\_\+ms (\begin{DoxyParamCaption}\item[{const Vector2f \&}]{disturb\+\_\+vel\+\_\+ms}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_a1fa89b5a54bebc807c21fdd10a523a55}\index{AC\_PosControl@{AC\_PosControl}!set\_dt\_s@{set\_dt\_s}}
+\index{set\_dt\_s@{set\_dt\_s}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{set\_dt\_s()}{set\_dt\_s()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a1fa89b5a54bebc807c21fdd10a523a55} 
+void AC\+\_\+\+Pos\+Control\+::set\+\_\+dt\+\_\+s (\begin{DoxyParamCaption}\item[{float}]{dt}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_a8a7b1a716809d29a540d832c22b28614}\index{AC\_PosControl@{AC\_PosControl}!set\_lean\_angle\_max\_cd@{set\_lean\_angle\_max\_cd}}
+\index{set\_lean\_angle\_max\_cd@{set\_lean\_angle\_max\_cd}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{set\_lean\_angle\_max\_cd()}{set\_lean\_angle\_max\_cd()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a8a7b1a716809d29a540d832c22b28614} 
+void AC\+\_\+\+Pos\+Control\+::set\+\_\+lean\+\_\+angle\+\_\+max\+\_\+cd (\begin{DoxyParamCaption}\item[{const float}]{angle\+\_\+max\+\_\+cd}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_a0108f68d150d9d8f51958bd2f8163321}\index{AC\_PosControl@{AC\_PosControl}!set\_lean\_angle\_max\_deg@{set\_lean\_angle\_max\_deg}}
+\index{set\_lean\_angle\_max\_deg@{set\_lean\_angle\_max\_deg}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{set\_lean\_angle\_max\_deg()}{set\_lean\_angle\_max\_deg()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a0108f68d150d9d8f51958bd2f8163321} 
+void AC\+\_\+\+Pos\+Control\+::set\+\_\+lean\+\_\+angle\+\_\+max\+\_\+deg (\begin{DoxyParamCaption}\item[{const float}]{angle\+\_\+max\+\_\+deg}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_a4edde2c9577563752c4f87f2048ca56e}\index{AC\_PosControl@{AC\_PosControl}!set\_lean\_angle\_max\_rad@{set\_lean\_angle\_max\_rad}}
+\index{set\_lean\_angle\_max\_rad@{set\_lean\_angle\_max\_rad}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{set\_lean\_angle\_max\_rad()}{set\_lean\_angle\_max\_rad()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a4edde2c9577563752c4f87f2048ca56e} 
+void AC\+\_\+\+Pos\+Control\+::set\+\_\+lean\+\_\+angle\+\_\+max\+\_\+rad (\begin{DoxyParamCaption}\item[{float}]{angle\+\_\+max\+\_\+rad}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_a6810a18030c8fa6220caed82dc17b34a}\index{AC\_PosControl@{AC\_PosControl}!set\_pos\_desired\_NE\_m@{set\_pos\_desired\_NE\_m}}
+\index{set\_pos\_desired\_NE\_m@{set\_pos\_desired\_NE\_m}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{set\_pos\_desired\_NE\_m()}{set\_pos\_desired\_NE\_m()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a6810a18030c8fa6220caed82dc17b34a} 
+void AC\+\_\+\+Pos\+Control\+::set\+\_\+pos\+\_\+desired\+\_\+\+NE\+\_\+m (\begin{DoxyParamCaption}\item[{const Vector2p \&}]{pos\+\_\+desired\+\_\+ne\+\_\+m}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_a26a1bfa2728589956f8abf18d1a8ea26}\index{AC\_PosControl@{AC\_PosControl}!set\_pos\_desired\_U\_cm@{set\_pos\_desired\_U\_cm}}
+\index{set\_pos\_desired\_U\_cm@{set\_pos\_desired\_U\_cm}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{set\_pos\_desired\_U\_cm()}{set\_pos\_desired\_U\_cm()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a26a1bfa2728589956f8abf18d1a8ea26} 
+void AC\+\_\+\+Pos\+Control\+::set\+\_\+pos\+\_\+desired\+\_\+\+U\+\_\+cm (\begin{DoxyParamCaption}\item[{float}]{pos\+\_\+desired\+\_\+u\+\_\+cm}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_ada7756917bed066f24fffcef0218c36a}\index{AC\_PosControl@{AC\_PosControl}!set\_pos\_desired\_U\_m@{set\_pos\_desired\_U\_m}}
+\index{set\_pos\_desired\_U\_m@{set\_pos\_desired\_U\_m}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{set\_pos\_desired\_U\_m()}{set\_pos\_desired\_U\_m()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_ada7756917bed066f24fffcef0218c36a} 
+void AC\+\_\+\+Pos\+Control\+::set\+\_\+pos\+\_\+desired\+\_\+\+U\+\_\+m (\begin{DoxyParamCaption}\item[{float}]{pos\+\_\+desired\+\_\+u\+\_\+m}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_a464f95542d1ab77a6c794290352ac4f2}\index{AC\_PosControl@{AC\_PosControl}!set\_pos\_offset\_D\_m@{set\_pos\_offset\_D\_m}}
+\index{set\_pos\_offset\_D\_m@{set\_pos\_offset\_D\_m}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{set\_pos\_offset\_D\_m()}{set\_pos\_offset\_D\_m()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a464f95542d1ab77a6c794290352ac4f2} 
+void AC\+\_\+\+Pos\+Control\+::set\+\_\+pos\+\_\+offset\+\_\+\+D\+\_\+m (\begin{DoxyParamCaption}\item[{float}]{pos\+\_\+offset\+\_\+d\+\_\+m}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_a0fd1d4c4d68187006b0566df25da4b69}\index{AC\_PosControl@{AC\_PosControl}!set\_pos\_terrain\_target\_D\_m@{set\_pos\_terrain\_target\_D\_m}}
+\index{set\_pos\_terrain\_target\_D\_m@{set\_pos\_terrain\_target\_D\_m}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{set\_pos\_terrain\_target\_D\_m()}{set\_pos\_terrain\_target\_D\_m()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a0fd1d4c4d68187006b0566df25da4b69} 
+void AC\+\_\+\+Pos\+Control\+::set\+\_\+pos\+\_\+terrain\+\_\+target\+\_\+\+D\+\_\+m (\begin{DoxyParamCaption}\item[{float}]{pos\+\_\+terrain\+\_\+target\+\_\+d\+\_\+m}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_aaa541d16fe690c4c067ea4f922317b93}\index{AC\_PosControl@{AC\_PosControl}!set\_pos\_terrain\_target\_U\_cm@{set\_pos\_terrain\_target\_U\_cm}}
+\index{set\_pos\_terrain\_target\_U\_cm@{set\_pos\_terrain\_target\_U\_cm}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{set\_pos\_terrain\_target\_U\_cm()}{set\_pos\_terrain\_target\_U\_cm()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_aaa541d16fe690c4c067ea4f922317b93} 
+void AC\+\_\+\+Pos\+Control\+::set\+\_\+pos\+\_\+terrain\+\_\+target\+\_\+\+U\+\_\+cm (\begin{DoxyParamCaption}\item[{float}]{pos\+\_\+terrain\+\_\+target\+\_\+u\+\_\+cm}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Terrain. 
+
+\Hypertarget{class_a_c___pos_control_ab24a428fbc4485f5c1f57663e41a9e2e}\index{AC\_PosControl@{AC\_PosControl}!set\_pos\_vel\_accel\_NE\_m@{set\_pos\_vel\_accel\_NE\_m}}
+\index{set\_pos\_vel\_accel\_NE\_m@{set\_pos\_vel\_accel\_NE\_m}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{set\_pos\_vel\_accel\_NE\_m()}{set\_pos\_vel\_accel\_NE\_m()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_ab24a428fbc4485f5c1f57663e41a9e2e} 
+void AC\+\_\+\+Pos\+Control\+::set\+\_\+pos\+\_\+vel\+\_\+accel\+\_\+\+NE\+\_\+m (\begin{DoxyParamCaption}\item[{const Vector2p \&}]{pos\+\_\+ne\+\_\+m}{, }\item[{const Vector2f \&}]{vel\+\_\+ne\+\_\+ms}{, }\item[{const Vector2f \&}]{accel\+\_\+ne\+\_\+mss}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_a_c___pos_control_ae59b8f844f8122ba970f4f456ec5c83f}\index{AC\_PosControl@{AC\_PosControl}!set\_pos\_vel\_accel\_NED\_m@{set\_pos\_vel\_accel\_NED\_m}}
+\index{set\_pos\_vel\_accel\_NED\_m@{set\_pos\_vel\_accel\_NED\_m}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{set\_pos\_vel\_accel\_NED\_m()}{set\_pos\_vel\_accel\_NED\_m()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_ae59b8f844f8122ba970f4f456ec5c83f} 
+void AC\+\_\+\+Pos\+Control\+::set\+\_\+pos\+\_\+vel\+\_\+accel\+\_\+\+NED\+\_\+m (\begin{DoxyParamCaption}\item[{const Vector3p \&}]{pos\+\_\+ned\+\_\+m}{, }\item[{const Vector3f \&}]{vel\+\_\+ned\+\_\+ms}{, }\item[{const Vector3f \&}]{accel\+\_\+ned\+\_\+mss}{}\end{DoxyParamCaption})}
+
+Accessors \Hypertarget{class_a_c___pos_control_ae586737caa499cd96b3469f72cbba89e}\index{AC\_PosControl@{AC\_PosControl}!set\_posvelaccel\_offset\_target\_D\_m@{set\_posvelaccel\_offset\_target\_D\_m}}
+\index{set\_posvelaccel\_offset\_target\_D\_m@{set\_posvelaccel\_offset\_target\_D\_m}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{set\_posvelaccel\_offset\_target\_D\_m()}{set\_posvelaccel\_offset\_target\_D\_m()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_ae586737caa499cd96b3469f72cbba89e} 
+void AC\+\_\+\+Pos\+Control\+::set\+\_\+posvelaccel\+\_\+offset\+\_\+target\+\_\+\+D\+\_\+m (\begin{DoxyParamCaption}\item[{float}]{pos\+\_\+offset\+\_\+target\+\_\+d\+\_\+m}{, }\item[{float}]{vel\+\_\+offset\+\_\+target\+\_\+d\+\_\+ms}{, }\item[{float}]{accel\+\_\+offset\+\_\+target\+\_\+d\+\_\+mss}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_a_c___pos_control_a675a8479435f699e7e7fedeb32d689dc}\index{AC\_PosControl@{AC\_PosControl}!set\_posvelaccel\_offset\_target\_NE\_m@{set\_posvelaccel\_offset\_target\_NE\_m}}
+\index{set\_posvelaccel\_offset\_target\_NE\_m@{set\_posvelaccel\_offset\_target\_NE\_m}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{set\_posvelaccel\_offset\_target\_NE\_m()}{set\_posvelaccel\_offset\_target\_NE\_m()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a675a8479435f699e7e7fedeb32d689dc} 
+void AC\+\_\+\+Pos\+Control\+::set\+\_\+posvelaccel\+\_\+offset\+\_\+target\+\_\+\+NE\+\_\+m (\begin{DoxyParamCaption}\item[{const Vector2p \&}]{pos\+\_\+offset\+\_\+target\+\_\+ne\+\_\+m}{, }\item[{const Vector2f \&}]{vel\+\_\+offset\+\_\+target\+\_\+ne\+\_\+ms}{, }\item[{const Vector2f \&}]{accel\+\_\+offset\+\_\+target\+\_\+ne\+\_\+mss}{}\end{DoxyParamCaption})}
+
+
+
+Offset. 
+
+\Hypertarget{class_a_c___pos_control_a824e994d08c90114288807707f3e90b0}\index{AC\_PosControl@{AC\_PosControl}!set\_reset\_handling\_method@{set\_reset\_handling\_method}}
+\index{set\_reset\_handling\_method@{set\_reset\_handling\_method}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{set\_reset\_handling\_method()}{set\_reset\_handling\_method()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a824e994d08c90114288807707f3e90b0} 
+void AC\+\_\+\+Pos\+Control\+::set\+\_\+reset\+\_\+handling\+\_\+method (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_a_c___pos_control_a22bbc7d66ffe71f1f43b412094596293}{EKFReset\+Method}}}]{reset\+\_\+method}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_a6a867535d5b07fbe93cd802f0eb6a57e}\index{AC\_PosControl@{AC\_PosControl}!set\_vel\_desired\_D\_ms@{set\_vel\_desired\_D\_ms}}
+\index{set\_vel\_desired\_D\_ms@{set\_vel\_desired\_D\_ms}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{set\_vel\_desired\_D\_ms()}{set\_vel\_desired\_D\_ms()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a6a867535d5b07fbe93cd802f0eb6a57e} 
+void AC\+\_\+\+Pos\+Control\+::set\+\_\+vel\+\_\+desired\+\_\+\+D\+\_\+ms (\begin{DoxyParamCaption}\item[{float}]{vel\+\_\+desired\+\_\+d\+\_\+ms}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_a810302acb7d8532473907b508ac802a9}\index{AC\_PosControl@{AC\_PosControl}!set\_vel\_desired\_NE\_ms@{set\_vel\_desired\_NE\_ms}}
+\index{set\_vel\_desired\_NE\_ms@{set\_vel\_desired\_NE\_ms}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{set\_vel\_desired\_NE\_ms()}{set\_vel\_desired\_NE\_ms()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a810302acb7d8532473907b508ac802a9} 
+void AC\+\_\+\+Pos\+Control\+::set\+\_\+vel\+\_\+desired\+\_\+\+NE\+\_\+ms (\begin{DoxyParamCaption}\item[{const Vector2f \&}]{vel\+\_\+desired\+\_\+ne\+\_\+ms}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_a0209d289fbb767e88215de603d07fe82}\index{AC\_PosControl@{AC\_PosControl}!set\_vel\_desired\_NED\_ms@{set\_vel\_desired\_NED\_ms}}
+\index{set\_vel\_desired\_NED\_ms@{set\_vel\_desired\_NED\_ms}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{set\_vel\_desired\_NED\_ms()}{set\_vel\_desired\_NED\_ms()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a0209d289fbb767e88215de603d07fe82} 
+void AC\+\_\+\+Pos\+Control\+::set\+\_\+vel\+\_\+desired\+\_\+\+NED\+\_\+ms (\begin{DoxyParamCaption}\item[{const Vector3f \&}]{vel\+\_\+desired\+\_\+ned\+\_\+ms}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_a674d952c34c5073fcd21751f46e67263}\index{AC\_PosControl@{AC\_PosControl}!set\_vel\_desired\_NEU\_cms@{set\_vel\_desired\_NEU\_cms}}
+\index{set\_vel\_desired\_NEU\_cms@{set\_vel\_desired\_NEU\_cms}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{set\_vel\_desired\_NEU\_cms()}{set\_vel\_desired\_NEU\_cms()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a674d952c34c5073fcd21751f46e67263} 
+void AC\+\_\+\+Pos\+Control\+::set\+\_\+vel\+\_\+desired\+\_\+\+NEU\+\_\+cms (\begin{DoxyParamCaption}\item[{const Vector3f \&}]{vel\+\_\+desired\+\_\+neu\+\_\+cms}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_ae53e4238cb2260c911e181de2142229a}\index{AC\_PosControl@{AC\_PosControl}!set\_vibe\_comp@{set\_vibe\_comp}}
+\index{set\_vibe\_comp@{set\_vibe\_comp}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{set\_vibe\_comp()}{set\_vibe\_comp()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_ae53e4238cb2260c911e181de2142229a} 
+void AC\+\_\+\+Pos\+Control\+::set\+\_\+vibe\+\_\+comp (\begin{DoxyParamCaption}\item[{bool}]{on\+\_\+off}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___pos_control_a323d257ef16aef56761090baf7f7a118}\index{AC\_PosControl@{AC\_PosControl}!terrain\_scaler\_D\_m@{terrain\_scaler\_D\_m}}
+\index{terrain\_scaler\_D\_m@{terrain\_scaler\_D\_m}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{terrain\_scaler\_D\_m()}{terrain\_scaler\_D\_m()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a323d257ef16aef56761090baf7f7a118} 
+float AC\+\_\+\+Pos\+Control\+::terrain\+\_\+scaler\+\_\+\+D\+\_\+m (\begin{DoxyParamCaption}\item[{float}]{pos\+\_\+terrain\+\_\+d\+\_\+m}{, }\item[{float}]{terrain\+\_\+margin\+\_\+m}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{class_a_c___pos_control_a271b2ba1ccb388ae1ca4f9ee2e9f5456}\index{AC\_PosControl@{AC\_PosControl}!update\_estimates@{update\_estimates}}
+\index{update\_estimates@{update\_estimates}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{update\_estimates()}{update\_estimates()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a271b2ba1ccb388ae1ca4f9ee2e9f5456} 
+void AC\+\_\+\+Pos\+Control\+::update\+\_\+estimates (\begin{DoxyParamCaption}\item[{bool}]{high\+\_\+vibes}{ = {\ttfamily false}}\end{DoxyParamCaption})}
+
+System methods \Hypertarget{class_a_c___pos_control_a5d453038a9df256d4ab203b83f113801}\index{AC\_PosControl@{AC\_PosControl}!update\_terrain@{update\_terrain}}
+\index{update\_terrain@{update\_terrain}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{update\_terrain()}{update\_terrain()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a5d453038a9df256d4ab203b83f113801} 
+void AC\+\_\+\+Pos\+Control\+::update\+\_\+terrain (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}}
+
+
+
+Terrain. 
+
+private methods \Hypertarget{class_a_c___pos_control_a89336ae2d78ad12d7b273af115a9a5be}\index{AC\_PosControl@{AC\_PosControl}!write\_log@{write\_log}}
+\index{write\_log@{write\_log}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{write\_log()}{write\_log()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a89336ae2d78ad12d7b273af115a9a5be} 
+void AC\+\_\+\+Pos\+Control\+::write\+\_\+log (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_a_c___pos_control_a8f7f29fc3a65cccfeacef9deadce577e}\index{AC\_PosControl@{AC\_PosControl}!Write\_PSCD@{Write\_PSCD}}
+\index{Write\_PSCD@{Write\_PSCD}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{Write\_PSCD()}{Write\_PSCD()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a8f7f29fc3a65cccfeacef9deadce577e} 
+static void AC\+\_\+\+Pos\+Control\+::\+Write\+\_\+\+PSCD (\begin{DoxyParamCaption}\item[{float}]{pos\+\_\+desired\+\_\+m}{, }\item[{float}]{pos\+\_\+target\+\_\+m}{, }\item[{float}]{pos\+\_\+m}{, }\item[{float}]{vel\+\_\+desired\+\_\+ms}{, }\item[{float}]{vel\+\_\+target\+\_\+ms}{, }\item[{float}]{vel\+\_\+ms}{, }\item[{float}]{accel\+\_\+desired\+\_\+mss}{, }\item[{float}]{accel\+\_\+target\+\_\+mss}{, }\item[{float}]{accel\+\_\+mss}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{class_a_c___pos_control_aac74ac25fc9d77a655ac1f5d3cd56248}\index{AC\_PosControl@{AC\_PosControl}!Write\_PSCE@{Write\_PSCE}}
+\index{Write\_PSCE@{Write\_PSCE}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{Write\_PSCE()}{Write\_PSCE()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_aac74ac25fc9d77a655ac1f5d3cd56248} 
+static void AC\+\_\+\+Pos\+Control\+::\+Write\+\_\+\+PSCE (\begin{DoxyParamCaption}\item[{float}]{pos\+\_\+desired\+\_\+m}{, }\item[{float}]{pos\+\_\+target\+\_\+m}{, }\item[{float}]{pos\+\_\+m}{, }\item[{float}]{vel\+\_\+desired\+\_\+ms}{, }\item[{float}]{vel\+\_\+target\+\_\+ms}{, }\item[{float}]{vel\+\_\+ms}{, }\item[{float}]{accel\+\_\+desired\+\_\+mss}{, }\item[{float}]{accel\+\_\+target\+\_\+mss}{, }\item[{float}]{accel\+\_\+mss}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{class_a_c___pos_control_a8a356df670dab3f4ba064b8ef469771e}\index{AC\_PosControl@{AC\_PosControl}!Write\_PSCN@{Write\_PSCN}}
+\index{Write\_PSCN@{Write\_PSCN}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{Write\_PSCN()}{Write\_PSCN()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a8a356df670dab3f4ba064b8ef469771e} 
+static void AC\+\_\+\+Pos\+Control\+::\+Write\+\_\+\+PSCN (\begin{DoxyParamCaption}\item[{float}]{pos\+\_\+desired\+\_\+m}{, }\item[{float}]{pos\+\_\+target\+\_\+m}{, }\item[{float}]{pos\+\_\+m}{, }\item[{float}]{vel\+\_\+desired\+\_\+ms}{, }\item[{float}]{vel\+\_\+target\+\_\+ms}{, }\item[{float}]{vel\+\_\+ms}{, }\item[{float}]{accel\+\_\+desired\+\_\+mss}{, }\item[{float}]{accel\+\_\+target\+\_\+mss}{, }\item[{float}]{accel\+\_\+mss}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{class_a_c___pos_control_a88af17411626339a00461594881fb354}\index{AC\_PosControl@{AC\_PosControl}!Write\_PSCx@{Write\_PSCx}}
+\index{Write\_PSCx@{Write\_PSCx}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{Write\_PSCx()}{Write\_PSCx()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a88af17411626339a00461594881fb354} 
+static void AC\+\_\+\+Pos\+Control\+::\+Write\+\_\+\+PSCx (\begin{DoxyParamCaption}\item[{Log\+Messages}]{ID}{, }\item[{float}]{pos\+\_\+desired\+\_\+m}{, }\item[{float}]{pos\+\_\+target\+\_\+m}{, }\item[{float}]{pos\+\_\+m}{, }\item[{float}]{vel\+\_\+desired\+\_\+ms}{, }\item[{float}]{vel\+\_\+target\+\_\+ms}{, }\item[{float}]{vel\+\_\+ms}{, }\item[{float}]{accel\+\_\+desired\+\_\+mss}{, }\item[{float}]{accel\+\_\+target\+\_\+mss}{, }\item[{float}]{accel\+\_\+mss}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{class_a_c___pos_control_a64253b6743392acc3d997b2ac2911d26}\index{AC\_PosControl@{AC\_PosControl}!Write\_PSOD@{Write\_PSOD}}
+\index{Write\_PSOD@{Write\_PSOD}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{Write\_PSOD()}{Write\_PSOD()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a64253b6743392acc3d997b2ac2911d26} 
+static void AC\+\_\+\+Pos\+Control\+::\+Write\+\_\+\+PSOD (\begin{DoxyParamCaption}\item[{float}]{pos\+\_\+target\+\_\+offset\+\_\+m}{, }\item[{float}]{pos\+\_\+offset\+\_\+m}{, }\item[{float}]{vel\+\_\+target\+\_\+offset\+\_\+ms}{, }\item[{float}]{vel\+\_\+offset\+\_\+ms}{, }\item[{float}]{accel\+\_\+target\+\_\+offset\+\_\+mss}{, }\item[{float}]{accel\+\_\+offset\+\_\+mss}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{class_a_c___pos_control_ab2bbda0e437b77cdf44c94cd939203f5}\index{AC\_PosControl@{AC\_PosControl}!Write\_PSOE@{Write\_PSOE}}
+\index{Write\_PSOE@{Write\_PSOE}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{Write\_PSOE()}{Write\_PSOE()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_ab2bbda0e437b77cdf44c94cd939203f5} 
+static void AC\+\_\+\+Pos\+Control\+::\+Write\+\_\+\+PSOE (\begin{DoxyParamCaption}\item[{float}]{pos\+\_\+target\+\_\+offset\+\_\+m}{, }\item[{float}]{pos\+\_\+offset\+\_\+m}{, }\item[{float}]{vel\+\_\+target\+\_\+offset\+\_\+ms}{, }\item[{float}]{vel\+\_\+offset\+\_\+ms}{, }\item[{float}]{accel\+\_\+target\+\_\+offset\+\_\+mss}{, }\item[{float}]{accel\+\_\+offset\+\_\+mss}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{class_a_c___pos_control_a72090c4c8a4d8d980713e956992fb6e6}\index{AC\_PosControl@{AC\_PosControl}!Write\_PSON@{Write\_PSON}}
+\index{Write\_PSON@{Write\_PSON}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{Write\_PSON()}{Write\_PSON()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a72090c4c8a4d8d980713e956992fb6e6} 
+static void AC\+\_\+\+Pos\+Control\+::\+Write\+\_\+\+PSON (\begin{DoxyParamCaption}\item[{float}]{pos\+\_\+target\+\_\+offset\+\_\+m}{, }\item[{float}]{pos\+\_\+offset\+\_\+m}{, }\item[{float}]{vel\+\_\+target\+\_\+offset\+\_\+ms}{, }\item[{float}]{vel\+\_\+offset\+\_\+ms}{, }\item[{float}]{accel\+\_\+target\+\_\+offset\+\_\+mss}{, }\item[{float}]{accel\+\_\+offset\+\_\+mss}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{class_a_c___pos_control_a87b6b9e3787451fbfcfc43a76dba6d26}\index{AC\_PosControl@{AC\_PosControl}!Write\_PSOT@{Write\_PSOT}}
+\index{Write\_PSOT@{Write\_PSOT}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{Write\_PSOT()}{Write\_PSOT()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a87b6b9e3787451fbfcfc43a76dba6d26} 
+static void AC\+\_\+\+Pos\+Control\+::\+Write\+\_\+\+PSOT (\begin{DoxyParamCaption}\item[{float}]{pos\+\_\+target\+\_\+offset\+\_\+m}{, }\item[{float}]{pos\+\_\+offset\+\_\+m}{, }\item[{float}]{vel\+\_\+target\+\_\+offset\+\_\+ms}{, }\item[{float}]{vel\+\_\+offset\+\_\+ms}{, }\item[{float}]{accel\+\_\+target\+\_\+offset\+\_\+mss}{, }\item[{float}]{accel\+\_\+offset\+\_\+mss}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{class_a_c___pos_control_ae64f30150492173f7da0e1f101876de4}\index{AC\_PosControl@{AC\_PosControl}!Write\_PSOx@{Write\_PSOx}}
+\index{Write\_PSOx@{Write\_PSOx}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{Write\_PSOx()}{Write\_PSOx()}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_ae64f30150492173f7da0e1f101876de4} 
+static void AC\+\_\+\+Pos\+Control\+::\+Write\+\_\+\+PSOx (\begin{DoxyParamCaption}\item[{Log\+Messages}]{id}{, }\item[{float}]{pos\+\_\+target\+\_\+offset\+\_\+m}{, }\item[{float}]{pos\+\_\+offset\+\_\+m}{, }\item[{float}]{vel\+\_\+target\+\_\+offset\+\_\+ms}{, }\item[{float}]{vel\+\_\+offset\+\_\+ms}{, }\item[{float}]{accel\+\_\+target\+\_\+offset\+\_\+mss}{, }\item[{float}]{accel\+\_\+offset\+\_\+mss}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{class_a_c___pos_control_a863851fc0bcc8ebd57ffcc8154d4b0bb}\index{AC\_PosControl@{AC\_PosControl}!\_accel\_desired\_ned\_mss@{\_accel\_desired\_ned\_mss}}
+\index{\_accel\_desired\_ned\_mss@{\_accel\_desired\_ned\_mss}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{\_accel\_desired\_ned\_mss}{\_accel\_desired\_ned\_mss}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a863851fc0bcc8ebd57ffcc8154d4b0bb} 
+Vector3f AC\+\_\+\+Pos\+Control\+::\+\_\+accel\+\_\+desired\+\_\+ned\+\_\+mss\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_aa88dc9e75fd748a1e9b08a7f66a191cb}\index{AC\_PosControl@{AC\_PosControl}!\_accel\_max\_d\_mss@{\_accel\_max\_d\_mss}}
+\index{\_accel\_max\_d\_mss@{\_accel\_max\_d\_mss}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{\_accel\_max\_d\_mss}{\_accel\_max\_d\_mss}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_aa88dc9e75fd748a1e9b08a7f66a191cb} 
+float AC\+\_\+\+Pos\+Control\+::\+\_\+accel\+\_\+max\+\_\+d\+\_\+mss\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_a255d94e954e9ca936ad6ee6137d20553}\index{AC\_PosControl@{AC\_PosControl}!\_accel\_max\_ne\_mss@{\_accel\_max\_ne\_mss}}
+\index{\_accel\_max\_ne\_mss@{\_accel\_max\_ne\_mss}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{\_accel\_max\_ne\_mss}{\_accel\_max\_ne\_mss}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a255d94e954e9ca936ad6ee6137d20553} 
+float AC\+\_\+\+Pos\+Control\+::\+\_\+accel\+\_\+max\+\_\+ne\+\_\+mss\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_a113afbdc3ccc670052bf11618982dc31}\index{AC\_PosControl@{AC\_PosControl}!\_accel\_offset\_ned\_mss@{\_accel\_offset\_ned\_mss}}
+\index{\_accel\_offset\_ned\_mss@{\_accel\_offset\_ned\_mss}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{\_accel\_offset\_ned\_mss}{\_accel\_offset\_ned\_mss}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a113afbdc3ccc670052bf11618982dc31} 
+Vector3f AC\+\_\+\+Pos\+Control\+::\+\_\+accel\+\_\+offset\+\_\+ned\+\_\+mss\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_ac44b56f0f6e2d9d4dfe472ad8cd87787}\index{AC\_PosControl@{AC\_PosControl}!\_accel\_offset\_target\_ned\_mss@{\_accel\_offset\_target\_ned\_mss}}
+\index{\_accel\_offset\_target\_ned\_mss@{\_accel\_offset\_target\_ned\_mss}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{\_accel\_offset\_target\_ned\_mss}{\_accel\_offset\_target\_ned\_mss}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_ac44b56f0f6e2d9d4dfe472ad8cd87787} 
+Vector3f AC\+\_\+\+Pos\+Control\+::\+\_\+accel\+\_\+offset\+\_\+target\+\_\+ned\+\_\+mss\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_a08f62c91584edbdacdbd40f180951d49}\index{AC\_PosControl@{AC\_PosControl}!\_accel\_target\_ned\_mss@{\_accel\_target\_ned\_mss}}
+\index{\_accel\_target\_ned\_mss@{\_accel\_target\_ned\_mss}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{\_accel\_target\_ned\_mss}{\_accel\_target\_ned\_mss}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a08f62c91584edbdacdbd40f180951d49} 
+Vector3f AC\+\_\+\+Pos\+Control\+::\+\_\+accel\+\_\+target\+\_\+ned\+\_\+mss\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_ad228aa459dc15cf6d05c5800ff4e5e26}\index{AC\_PosControl@{AC\_PosControl}!\_accel\_terrain\_d\_mss@{\_accel\_terrain\_d\_mss}}
+\index{\_accel\_terrain\_d\_mss@{\_accel\_terrain\_d\_mss}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{\_accel\_terrain\_d\_mss}{\_accel\_terrain\_d\_mss}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_ad228aa459dc15cf6d05c5800ff4e5e26} 
+float AC\+\_\+\+Pos\+Control\+::\+\_\+accel\+\_\+terrain\+\_\+d\+\_\+mss\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_a525cc391390006a4133d33cafda2d15a}\index{AC\_PosControl@{AC\_PosControl}!\_ahrs@{\_ahrs}}
+\index{\_ahrs@{\_ahrs}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{\_ahrs}{\_ahrs}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a525cc391390006a4133d33cafda2d15a} 
+\mbox{\hyperlink{class_a_p___a_h_r_s___view}{AP\+\_\+\+AHRS\+\_\+\+View}}\& AC\+\_\+\+Pos\+Control\+::\+\_\+ahrs\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_a61dadc5edfba82e31efab51c507fb58b}\index{AC\_PosControl@{AC\_PosControl}!\_angle\_max\_override\_rad@{\_angle\_max\_override\_rad}}
+\index{\_angle\_max\_override\_rad@{\_angle\_max\_override\_rad}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{\_angle\_max\_override\_rad}{\_angle\_max\_override\_rad}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a61dadc5edfba82e31efab51c507fb58b} 
+float AC\+\_\+\+Pos\+Control\+::\+\_\+angle\+\_\+max\+\_\+override\+\_\+rad\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_a31c7968bfa87ec68c0b5d35504124fdd}\index{AC\_PosControl@{AC\_PosControl}!\_attitude\_control@{\_attitude\_control}}
+\index{\_attitude\_control@{\_attitude\_control}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{\_attitude\_control}{\_attitude\_control}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a31c7968bfa87ec68c0b5d35504124fdd} 
+\mbox{\hyperlink{class_a_c___attitude_control}{AC\+\_\+\+Attitude\+Control}}\& AC\+\_\+\+Pos\+Control\+::\+\_\+attitude\+\_\+control\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_af1cb2492fafbc52ac51d3e27cc4ff89c}\index{AC\_PosControl@{AC\_PosControl}!\_disturb\_pos\_ne\_m@{\_disturb\_pos\_ne\_m}}
+\index{\_disturb\_pos\_ne\_m@{\_disturb\_pos\_ne\_m}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{\_disturb\_pos\_ne\_m}{\_disturb\_pos\_ne\_m}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_af1cb2492fafbc52ac51d3e27cc4ff89c} 
+Vector2f AC\+\_\+\+Pos\+Control\+::\+\_\+disturb\+\_\+pos\+\_\+ne\+\_\+m\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_aee3fa454d92a47389c6340cf3c3a6fe3}\index{AC\_PosControl@{AC\_PosControl}!\_disturb\_vel\_ne\_ms@{\_disturb\_vel\_ne\_ms}}
+\index{\_disturb\_vel\_ne\_ms@{\_disturb\_vel\_ne\_ms}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{\_disturb\_vel\_ne\_ms}{\_disturb\_vel\_ne\_ms}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_aee3fa454d92a47389c6340cf3c3a6fe3} 
+Vector2f AC\+\_\+\+Pos\+Control\+::\+\_\+disturb\+\_\+vel\+\_\+ne\+\_\+ms\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_a8f034dec07e4151c59c2eef72840d8ec}\index{AC\_PosControl@{AC\_PosControl}!\_dt\_s@{\_dt\_s}}
+\index{\_dt\_s@{\_dt\_s}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{\_dt\_s}{\_dt\_s}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a8f034dec07e4151c59c2eef72840d8ec} 
+float AC\+\_\+\+Pos\+Control\+::\+\_\+dt\+\_\+s\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_a2d47aa532658d7f1e583c810bfa5135e}\index{AC\_PosControl@{AC\_PosControl}!\_ekf\_d\_reset\_ms@{\_ekf\_d\_reset\_ms}}
+\index{\_ekf\_d\_reset\_ms@{\_ekf\_d\_reset\_ms}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{\_ekf\_d\_reset\_ms}{\_ekf\_d\_reset\_ms}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a2d47aa532658d7f1e583c810bfa5135e} 
+uint32\+\_\+t AC\+\_\+\+Pos\+Control\+::\+\_\+ekf\+\_\+d\+\_\+reset\+\_\+ms\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_a2297496b4c904dcba71b37251680592e}\index{AC\_PosControl@{AC\_PosControl}!\_ekf\_ne\_reset\_ms@{\_ekf\_ne\_reset\_ms}}
+\index{\_ekf\_ne\_reset\_ms@{\_ekf\_ne\_reset\_ms}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{\_ekf\_ne\_reset\_ms}{\_ekf\_ne\_reset\_ms}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a2297496b4c904dcba71b37251680592e} 
+uint32\+\_\+t AC\+\_\+\+Pos\+Control\+::\+\_\+ekf\+\_\+ne\+\_\+reset\+\_\+ms\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_a4872048490f28ad46804b7a460114847}\index{AC\_PosControl@{AC\_PosControl}!\_ekf\_reset\_method@{\_ekf\_reset\_method}}
+\index{\_ekf\_reset\_method@{\_ekf\_reset\_method}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{\_ekf\_reset\_method}{\_ekf\_reset\_method}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a4872048490f28ad46804b7a460114847} 
+\mbox{\hyperlink{class_a_c___pos_control_a22bbc7d66ffe71f1f43b412094596293}{EKFReset\+Method}} AC\+\_\+\+Pos\+Control\+::\+\_\+ekf\+\_\+reset\+\_\+method = \mbox{\hyperlink{class_a_c___pos_control_a22bbc7d66ffe71f1f43b412094596293ae4cc8c74ceefb0bab4667d078b97c022}{EKFReset\+Method\+::\+Move\+Target}}\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_a765b106a5d01a1c5ba365eaa20f7cfe2}\index{AC\_PosControl@{AC\_PosControl}!\_jerk\_max\_d\_msss@{\_jerk\_max\_d\_msss}}
+\index{\_jerk\_max\_d\_msss@{\_jerk\_max\_d\_msss}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{\_jerk\_max\_d\_msss}{\_jerk\_max\_d\_msss}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a765b106a5d01a1c5ba365eaa20f7cfe2} 
+float AC\+\_\+\+Pos\+Control\+::\+\_\+jerk\+\_\+max\+\_\+d\+\_\+msss\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_a96b029ec13139d092108b3ade5a6b02a}\index{AC\_PosControl@{AC\_PosControl}!\_jerk\_max\_ne\_msss@{\_jerk\_max\_ne\_msss}}
+\index{\_jerk\_max\_ne\_msss@{\_jerk\_max\_ne\_msss}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{\_jerk\_max\_ne\_msss}{\_jerk\_max\_ne\_msss}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a96b029ec13139d092108b3ade5a6b02a} 
+float AC\+\_\+\+Pos\+Control\+::\+\_\+jerk\+\_\+max\+\_\+ne\+\_\+msss\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_ae6b28867f1dc52a2930830d8214f9c99}\index{AC\_PosControl@{AC\_PosControl}!\_last\_update\_d\_ticks@{\_last\_update\_d\_ticks}}
+\index{\_last\_update\_d\_ticks@{\_last\_update\_d\_ticks}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{\_last\_update\_d\_ticks}{\_last\_update\_d\_ticks}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_ae6b28867f1dc52a2930830d8214f9c99} 
+uint32\+\_\+t AC\+\_\+\+Pos\+Control\+::\+\_\+last\+\_\+update\+\_\+d\+\_\+ticks\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_a82d3c8e13017d9e86d3dfbe6eac567e5}\index{AC\_PosControl@{AC\_PosControl}!\_last\_update\_ne\_ticks@{\_last\_update\_ne\_ticks}}
+\index{\_last\_update\_ne\_ticks@{\_last\_update\_ne\_ticks}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{\_last\_update\_ne\_ticks}{\_last\_update\_ne\_ticks}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a82d3c8e13017d9e86d3dfbe6eac567e5} 
+uint32\+\_\+t AC\+\_\+\+Pos\+Control\+::\+\_\+last\+\_\+update\+\_\+ne\+\_\+ticks\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_a419d5f4b150177d35a28c747af12d406}\index{AC\_PosControl@{AC\_PosControl}!\_lean\_angle\_max\_deg@{\_lean\_angle\_max\_deg}}
+\index{\_lean\_angle\_max\_deg@{\_lean\_angle\_max\_deg}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{\_lean\_angle\_max\_deg}{\_lean\_angle\_max\_deg}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a419d5f4b150177d35a28c747af12d406} 
+AP\+\_\+\+Float AC\+\_\+\+Pos\+Control\+::\+\_\+lean\+\_\+angle\+\_\+max\+\_\+deg\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_aa530e8123ef746debb60ac2791b4673e}\index{AC\_PosControl@{AC\_PosControl}!\_limit\_vector\_ned@{\_limit\_vector\_ned}}
+\index{\_limit\_vector\_ned@{\_limit\_vector\_ned}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{\_limit\_vector\_ned}{\_limit\_vector\_ned}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_aa530e8123ef746debb60ac2791b4673e} 
+Vector3f AC\+\_\+\+Pos\+Control\+::\+\_\+limit\+\_\+vector\+\_\+ned\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_ab155841c0429dcb562d851cb6738c51c}\index{AC\_PosControl@{AC\_PosControl}!\_motors@{\_motors}}
+\index{\_motors@{\_motors}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{\_motors}{\_motors}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_ab155841c0429dcb562d851cb6738c51c} 
+const class \mbox{\hyperlink{class_a_p___motors}{AP\+\_\+\+Motors}}\& AC\+\_\+\+Pos\+Control\+::\+\_\+motors\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_a82b5169f79b1644b753bc3e9ed759dfb}\index{AC\_PosControl@{AC\_PosControl}!\_ne\_control\_scale\_factor@{\_ne\_control\_scale\_factor}}
+\index{\_ne\_control\_scale\_factor@{\_ne\_control\_scale\_factor}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{\_ne\_control\_scale\_factor}{\_ne\_control\_scale\_factor}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a82b5169f79b1644b753bc3e9ed759dfb} 
+float AC\+\_\+\+Pos\+Control\+::\+\_\+ne\+\_\+control\+\_\+scale\+\_\+factor = 1.\+0\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_a10b58e365e5aa40f340d2c3414341694}\index{AC\_PosControl@{AC\_PosControl}!\_p\_pos\_d\_m@{\_p\_pos\_d\_m}}
+\index{\_p\_pos\_d\_m@{\_p\_pos\_d\_m}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{\_p\_pos\_d\_m}{\_p\_pos\_d\_m}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a10b58e365e5aa40f340d2c3414341694} 
+\mbox{\hyperlink{class_a_c___p__1_d}{AC\+\_\+\+P\+\_\+1D}} AC\+\_\+\+Pos\+Control\+::\+\_\+p\+\_\+pos\+\_\+d\+\_\+m\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_ab82a61b0a26374359179e99b631938cb}\index{AC\_PosControl@{AC\_PosControl}!\_p\_pos\_ne\_m@{\_p\_pos\_ne\_m}}
+\index{\_p\_pos\_ne\_m@{\_p\_pos\_ne\_m}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{\_p\_pos\_ne\_m}{\_p\_pos\_ne\_m}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_ab82a61b0a26374359179e99b631938cb} 
+\mbox{\hyperlink{class_a_c___p__2_d}{AC\+\_\+\+P\+\_\+2D}} AC\+\_\+\+Pos\+Control\+::\+\_\+p\+\_\+pos\+\_\+ne\+\_\+m\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_a506c86fd84c835dbc08066409652e7ba}\index{AC\_PosControl@{AC\_PosControl}!\_pid\_accel\_d\_m@{\_pid\_accel\_d\_m}}
+\index{\_pid\_accel\_d\_m@{\_pid\_accel\_d\_m}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{\_pid\_accel\_d\_m}{\_pid\_accel\_d\_m}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a506c86fd84c835dbc08066409652e7ba} 
+\mbox{\hyperlink{class_a_c___p_i_d}{AC\+\_\+\+PID}} AC\+\_\+\+Pos\+Control\+::\+\_\+pid\+\_\+accel\+\_\+d\+\_\+m\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_ab65d61b78aa5974ed5c780785ef5b794}\index{AC\_PosControl@{AC\_PosControl}!\_pid\_vel\_d\_m@{\_pid\_vel\_d\_m}}
+\index{\_pid\_vel\_d\_m@{\_pid\_vel\_d\_m}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{\_pid\_vel\_d\_m}{\_pid\_vel\_d\_m}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_ab65d61b78aa5974ed5c780785ef5b794} 
+\mbox{\hyperlink{class_a_c___p_i_d___basic}{AC\+\_\+\+PID\+\_\+\+Basic}} AC\+\_\+\+Pos\+Control\+::\+\_\+pid\+\_\+vel\+\_\+d\+\_\+m\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_ae5f591dff17cbdacad38ca5c6e23d9d4}\index{AC\_PosControl@{AC\_PosControl}!\_pid\_vel\_ne\_m@{\_pid\_vel\_ne\_m}}
+\index{\_pid\_vel\_ne\_m@{\_pid\_vel\_ne\_m}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{\_pid\_vel\_ne\_m}{\_pid\_vel\_ne\_m}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_ae5f591dff17cbdacad38ca5c6e23d9d4} 
+\mbox{\hyperlink{class_a_c___p_i_d__2_d}{AC\+\_\+\+PID\+\_\+2D}} AC\+\_\+\+Pos\+Control\+::\+\_\+pid\+\_\+vel\+\_\+ne\+\_\+m\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_a72b130f9c9e860300667f76f15c40050}\index{AC\_PosControl@{AC\_PosControl}!\_pitch\_target\_rad@{\_pitch\_target\_rad}}
+\index{\_pitch\_target\_rad@{\_pitch\_target\_rad}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{\_pitch\_target\_rad}{\_pitch\_target\_rad}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a72b130f9c9e860300667f76f15c40050} 
+float AC\+\_\+\+Pos\+Control\+::\+\_\+pitch\+\_\+target\+\_\+rad\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_a9ec8f4a1357d33e171113202300bf8df}\index{AC\_PosControl@{AC\_PosControl}!\_pos\_desired\_ned\_m@{\_pos\_desired\_ned\_m}}
+\index{\_pos\_desired\_ned\_m@{\_pos\_desired\_ned\_m}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{\_pos\_desired\_ned\_m}{\_pos\_desired\_ned\_m}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a9ec8f4a1357d33e171113202300bf8df} 
+Vector3p AC\+\_\+\+Pos\+Control\+::\+\_\+pos\+\_\+desired\+\_\+ned\+\_\+m\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_a1cb9a1835a3822dfafb2d138b0269fff}\index{AC\_PosControl@{AC\_PosControl}!\_pos\_estimate\_ned\_m@{\_pos\_estimate\_ned\_m}}
+\index{\_pos\_estimate\_ned\_m@{\_pos\_estimate\_ned\_m}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{\_pos\_estimate\_ned\_m}{\_pos\_estimate\_ned\_m}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a1cb9a1835a3822dfafb2d138b0269fff} 
+Vector3p AC\+\_\+\+Pos\+Control\+::\+\_\+pos\+\_\+estimate\+\_\+ned\+\_\+m\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_a00edeacdd9beecf4ce67b5156e0e7591}\index{AC\_PosControl@{AC\_PosControl}!\_pos\_offset\_ned\_m@{\_pos\_offset\_ned\_m}}
+\index{\_pos\_offset\_ned\_m@{\_pos\_offset\_ned\_m}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{\_pos\_offset\_ned\_m}{\_pos\_offset\_ned\_m}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a00edeacdd9beecf4ce67b5156e0e7591} 
+Vector3p AC\+\_\+\+Pos\+Control\+::\+\_\+pos\+\_\+offset\+\_\+ned\+\_\+m\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_a94c58a6a507d5b20658c214ac9f12328}\index{AC\_PosControl@{AC\_PosControl}!\_pos\_offset\_target\_ned\_m@{\_pos\_offset\_target\_ned\_m}}
+\index{\_pos\_offset\_target\_ned\_m@{\_pos\_offset\_target\_ned\_m}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{\_pos\_offset\_target\_ned\_m}{\_pos\_offset\_target\_ned\_m}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a94c58a6a507d5b20658c214ac9f12328} 
+Vector3p AC\+\_\+\+Pos\+Control\+::\+\_\+pos\+\_\+offset\+\_\+target\+\_\+ned\+\_\+m\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_a8409141867ebed93ad208e07d40a55dc}\index{AC\_PosControl@{AC\_PosControl}!\_pos\_target\_ned\_m@{\_pos\_target\_ned\_m}}
+\index{\_pos\_target\_ned\_m@{\_pos\_target\_ned\_m}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{\_pos\_target\_ned\_m}{\_pos\_target\_ned\_m}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a8409141867ebed93ad208e07d40a55dc} 
+Vector3p AC\+\_\+\+Pos\+Control\+::\+\_\+pos\+\_\+target\+\_\+ned\+\_\+m\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_a23745509bc6fd082221fcf8033a9323e}\index{AC\_PosControl@{AC\_PosControl}!\_pos\_terrain\_d\_m@{\_pos\_terrain\_d\_m}}
+\index{\_pos\_terrain\_d\_m@{\_pos\_terrain\_d\_m}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{\_pos\_terrain\_d\_m}{\_pos\_terrain\_d\_m}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a23745509bc6fd082221fcf8033a9323e} 
+float AC\+\_\+\+Pos\+Control\+::\+\_\+pos\+\_\+terrain\+\_\+d\+\_\+m\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_adeec4b8c202820295d595e2457ca7393}\index{AC\_PosControl@{AC\_PosControl}!\_pos\_terrain\_target\_d\_m@{\_pos\_terrain\_target\_d\_m}}
+\index{\_pos\_terrain\_target\_d\_m@{\_pos\_terrain\_target\_d\_m}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{\_pos\_terrain\_target\_d\_m}{\_pos\_terrain\_target\_d\_m}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_adeec4b8c202820295d595e2457ca7393} 
+float AC\+\_\+\+Pos\+Control\+::\+\_\+pos\+\_\+terrain\+\_\+target\+\_\+d\+\_\+m\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_a2096006bae0063b1a37ebc6044f9a048}\index{AC\_PosControl@{AC\_PosControl}!\_posvelaccel\_offset\_target\_d\_ms@{\_posvelaccel\_offset\_target\_d\_ms}}
+\index{\_posvelaccel\_offset\_target\_d\_ms@{\_posvelaccel\_offset\_target\_d\_ms}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{\_posvelaccel\_offset\_target\_d\_ms}{\_posvelaccel\_offset\_target\_d\_ms}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a2096006bae0063b1a37ebc6044f9a048} 
+uint32\+\_\+t AC\+\_\+\+Pos\+Control\+::\+\_\+posvelaccel\+\_\+offset\+\_\+target\+\_\+d\+\_\+ms\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_aa16c7e9a58dfd420f323ca1bef6a5eb7}\index{AC\_PosControl@{AC\_PosControl}!\_posvelaccel\_offset\_target\_ne\_ms@{\_posvelaccel\_offset\_target\_ne\_ms}}
+\index{\_posvelaccel\_offset\_target\_ne\_ms@{\_posvelaccel\_offset\_target\_ne\_ms}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{\_posvelaccel\_offset\_target\_ne\_ms}{\_posvelaccel\_offset\_target\_ne\_ms}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_aa16c7e9a58dfd420f323ca1bef6a5eb7} 
+uint32\+\_\+t AC\+\_\+\+Pos\+Control\+::\+\_\+posvelaccel\+\_\+offset\+\_\+target\+\_\+ne\+\_\+ms\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_a0b2c8164ec02fcde451d846107b4cf1a}\index{AC\_PosControl@{AC\_PosControl}!\_roll\_target\_rad@{\_roll\_target\_rad}}
+\index{\_roll\_target\_rad@{\_roll\_target\_rad}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{\_roll\_target\_rad}{\_roll\_target\_rad}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a0b2c8164ec02fcde451d846107b4cf1a} 
+float AC\+\_\+\+Pos\+Control\+::\+\_\+roll\+\_\+target\+\_\+rad\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_a71a69cfcc63421b2ff86334b56d281f0}\index{AC\_PosControl@{AC\_PosControl}!\_shaping\_jerk\_d\_msss@{\_shaping\_jerk\_d\_msss}}
+\index{\_shaping\_jerk\_d\_msss@{\_shaping\_jerk\_d\_msss}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{\_shaping\_jerk\_d\_msss}{\_shaping\_jerk\_d\_msss}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a71a69cfcc63421b2ff86334b56d281f0} 
+AP\+\_\+\+Float AC\+\_\+\+Pos\+Control\+::\+\_\+shaping\+\_\+jerk\+\_\+d\+\_\+msss\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_a0878ce56a211cd9bdaa35fa57abded46}\index{AC\_PosControl@{AC\_PosControl}!\_shaping\_jerk\_ne\_msss@{\_shaping\_jerk\_ne\_msss}}
+\index{\_shaping\_jerk\_ne\_msss@{\_shaping\_jerk\_ne\_msss}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{\_shaping\_jerk\_ne\_msss}{\_shaping\_jerk\_ne\_msss}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a0878ce56a211cd9bdaa35fa57abded46} 
+AP\+\_\+\+Float AC\+\_\+\+Pos\+Control\+::\+\_\+shaping\+\_\+jerk\+\_\+ne\+\_\+msss\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_ad1d32576f3da0a1df6245f2bac43e7e4}\index{AC\_PosControl@{AC\_PosControl}!\_singleton@{\_singleton}}
+\index{\_singleton@{\_singleton}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{\_singleton}{\_singleton}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_ad1d32576f3da0a1df6245f2bac43e7e4} 
+\mbox{\hyperlink{class_a_c___pos_control}{AC\+\_\+\+Pos\+Control}} \texorpdfstring{$\ast$}{*} AC\+\_\+\+Pos\+Control\+::\+\_\+singleton\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{class_a_c___pos_control_a855572266d19bc7329c5451361eeec05}\index{AC\_PosControl@{AC\_PosControl}!\_vel\_d\_control\_ratio@{\_vel\_d\_control\_ratio}}
+\index{\_vel\_d\_control\_ratio@{\_vel\_d\_control\_ratio}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{\_vel\_d\_control\_ratio}{\_vel\_d\_control\_ratio}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a855572266d19bc7329c5451361eeec05} 
+float AC\+\_\+\+Pos\+Control\+::\+\_\+vel\+\_\+d\+\_\+control\+\_\+ratio = 2.\+0f\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_a7e8f01530ae5c8bdacaf0f18b85e32d0}\index{AC\_PosControl@{AC\_PosControl}!\_vel\_desired\_ned\_ms@{\_vel\_desired\_ned\_ms}}
+\index{\_vel\_desired\_ned\_ms@{\_vel\_desired\_ned\_ms}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{\_vel\_desired\_ned\_ms}{\_vel\_desired\_ned\_ms}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a7e8f01530ae5c8bdacaf0f18b85e32d0} 
+Vector3f AC\+\_\+\+Pos\+Control\+::\+\_\+vel\+\_\+desired\+\_\+ned\+\_\+ms\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_a8bb613c8c328767fb78dc6f820cbf6a7}\index{AC\_PosControl@{AC\_PosControl}!\_vel\_estimate\_ned\_ms@{\_vel\_estimate\_ned\_ms}}
+\index{\_vel\_estimate\_ned\_ms@{\_vel\_estimate\_ned\_ms}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{\_vel\_estimate\_ned\_ms}{\_vel\_estimate\_ned\_ms}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a8bb613c8c328767fb78dc6f820cbf6a7} 
+Vector3f AC\+\_\+\+Pos\+Control\+::\+\_\+vel\+\_\+estimate\+\_\+ned\+\_\+ms\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_afd730499562dc41a7c48d0ed15d7cffb}\index{AC\_PosControl@{AC\_PosControl}!\_vel\_max\_down\_ms@{\_vel\_max\_down\_ms}}
+\index{\_vel\_max\_down\_ms@{\_vel\_max\_down\_ms}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{\_vel\_max\_down\_ms}{\_vel\_max\_down\_ms}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_afd730499562dc41a7c48d0ed15d7cffb} 
+float AC\+\_\+\+Pos\+Control\+::\+\_\+vel\+\_\+max\+\_\+down\+\_\+ms\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_a01a1c485c3d90bd51938cf0b2c270f33}\index{AC\_PosControl@{AC\_PosControl}!\_vel\_max\_ne\_ms@{\_vel\_max\_ne\_ms}}
+\index{\_vel\_max\_ne\_ms@{\_vel\_max\_ne\_ms}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{\_vel\_max\_ne\_ms}{\_vel\_max\_ne\_ms}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a01a1c485c3d90bd51938cf0b2c270f33} 
+float AC\+\_\+\+Pos\+Control\+::\+\_\+vel\+\_\+max\+\_\+ne\+\_\+ms\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_a2cdc9f08bc12f4ca1d3ad3a077d56a56}\index{AC\_PosControl@{AC\_PosControl}!\_vel\_max\_up\_ms@{\_vel\_max\_up\_ms}}
+\index{\_vel\_max\_up\_ms@{\_vel\_max\_up\_ms}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{\_vel\_max\_up\_ms}{\_vel\_max\_up\_ms}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a2cdc9f08bc12f4ca1d3ad3a077d56a56} 
+float AC\+\_\+\+Pos\+Control\+::\+\_\+vel\+\_\+max\+\_\+up\+\_\+ms\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_a117195bab367bbc5155aee6956afd765}\index{AC\_PosControl@{AC\_PosControl}!\_vel\_offset\_ned\_ms@{\_vel\_offset\_ned\_ms}}
+\index{\_vel\_offset\_ned\_ms@{\_vel\_offset\_ned\_ms}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{\_vel\_offset\_ned\_ms}{\_vel\_offset\_ned\_ms}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a117195bab367bbc5155aee6956afd765} 
+Vector3f AC\+\_\+\+Pos\+Control\+::\+\_\+vel\+\_\+offset\+\_\+ned\+\_\+ms\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_a1fb0fc13fe77f774a964021157162f28}\index{AC\_PosControl@{AC\_PosControl}!\_vel\_offset\_target\_ned\_ms@{\_vel\_offset\_target\_ned\_ms}}
+\index{\_vel\_offset\_target\_ned\_ms@{\_vel\_offset\_target\_ned\_ms}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{\_vel\_offset\_target\_ned\_ms}{\_vel\_offset\_target\_ned\_ms}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a1fb0fc13fe77f774a964021157162f28} 
+Vector3f AC\+\_\+\+Pos\+Control\+::\+\_\+vel\+\_\+offset\+\_\+target\+\_\+ned\+\_\+ms\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_a53221b7205ea3750a1e596490864796a}\index{AC\_PosControl@{AC\_PosControl}!\_vel\_target\_ned\_ms@{\_vel\_target\_ned\_ms}}
+\index{\_vel\_target\_ned\_ms@{\_vel\_target\_ned\_ms}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{\_vel\_target\_ned\_ms}{\_vel\_target\_ned\_ms}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a53221b7205ea3750a1e596490864796a} 
+Vector3f AC\+\_\+\+Pos\+Control\+::\+\_\+vel\+\_\+target\+\_\+ned\+\_\+ms\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_a229bae5911a7cb1636f3a6bd8e166dde}\index{AC\_PosControl@{AC\_PosControl}!\_vel\_terrain\_d\_ms@{\_vel\_terrain\_d\_ms}}
+\index{\_vel\_terrain\_d\_ms@{\_vel\_terrain\_d\_ms}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{\_vel\_terrain\_d\_ms}{\_vel\_terrain\_d\_ms}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a229bae5911a7cb1636f3a6bd8e166dde} 
+float AC\+\_\+\+Pos\+Control\+::\+\_\+vel\+\_\+terrain\+\_\+d\+\_\+ms\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_ae098838641b0f3ed078fbf043db3f7ea}\index{AC\_PosControl@{AC\_PosControl}!\_vibe\_comp\_enabled@{\_vibe\_comp\_enabled}}
+\index{\_vibe\_comp\_enabled@{\_vibe\_comp\_enabled}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{\_vibe\_comp\_enabled}{\_vibe\_comp\_enabled}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_ae098838641b0f3ed078fbf043db3f7ea} 
+bool AC\+\_\+\+Pos\+Control\+::\+\_\+vibe\+\_\+comp\+\_\+enabled\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_a1108568b5237fb238107e6aed57f787f}\index{AC\_PosControl@{AC\_PosControl}!\_yaw\_rate\_target\_rads@{\_yaw\_rate\_target\_rads}}
+\index{\_yaw\_rate\_target\_rads@{\_yaw\_rate\_target\_rads}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{\_yaw\_rate\_target\_rads}{\_yaw\_rate\_target\_rads}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a1108568b5237fb238107e6aed57f787f} 
+float AC\+\_\+\+Pos\+Control\+::\+\_\+yaw\+\_\+rate\+\_\+target\+\_\+rads\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_a6a2d42fffe24d0a83e7b7a49026cf6f8}\index{AC\_PosControl@{AC\_PosControl}!\_yaw\_target\_rad@{\_yaw\_target\_rad}}
+\index{\_yaw\_target\_rad@{\_yaw\_target\_rad}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{\_yaw\_target\_rad}{\_yaw\_target\_rad}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a6a2d42fffe24d0a83e7b7a49026cf6f8} 
+float AC\+\_\+\+Pos\+Control\+::\+\_\+yaw\+\_\+target\+\_\+rad\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___pos_control_a6930de8a51b44d6ebca90dfdb477352a}\index{AC\_PosControl@{AC\_PosControl}!var\_info@{var\_info}}
+\index{var\_info@{var\_info}!AC\_PosControl@{AC\_PosControl}}
+\doxysubsubsection{\texorpdfstring{var\_info}{var\_info}}
+{\footnotesize\ttfamily \label{class_a_c___pos_control_a6930de8a51b44d6ebca90dfdb477352a} 
+const \mbox{\hyperlink{struct_a_p___param_1_1_group_info}{AP\+\_\+\+Param\+::\+Group\+Info}} AC\+\_\+\+Pos\+Control\+::var\+\_\+info\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+/\+Users/ywm/\+Desktop/\+Flight/ardupilot/libraries/\+AC\+\_\+\+Attitude\+Control/\mbox{\hyperlink{_a_c___pos_control_8h}{AC\+\_\+\+Pos\+Control.\+h}}\item 
+/\+Users/ywm/\+Desktop/\+Flight/ardupilot/libraries/\+AC\+\_\+\+Attitude\+Control/\mbox{\hyperlink{_a_c___pos_control_8cpp}{AC\+\_\+\+Pos\+Control.\+cpp}}\end{DoxyCompactItemize}

@@ -1,0 +1,38 @@
+var class_a_p___airspeed___backend =
+[
+    [ "DevType", "class_a_p___airspeed___backend.html#af11600637ecb4acd86b2673f902a94ee", [
+      [ "SITL", "class_a_p___airspeed___backend.html#af11600637ecb4acd86b2673f902a94eea22fc21a8b548904810852732ff5d6723", null ],
+      [ "MS4525", "class_a_p___airspeed___backend.html#af11600637ecb4acd86b2673f902a94eea9667538a4e67ae1aafa9615864118253", null ],
+      [ "MS5525", "class_a_p___airspeed___backend.html#af11600637ecb4acd86b2673f902a94eea2e0403645857d9a569b2f91453de258d", null ],
+      [ "DLVR", "class_a_p___airspeed___backend.html#af11600637ecb4acd86b2673f902a94eea7effb4e7fcdda8b1fd3bfd7e200e5011", null ],
+      [ "MSP", "class_a_p___airspeed___backend.html#af11600637ecb4acd86b2673f902a94eea4b6544406098f683478fca26b2589e6d", null ],
+      [ "SDP3X", "class_a_p___airspeed___backend.html#af11600637ecb4acd86b2673f902a94eea615ca81bec57e5525049213b08d085ba", null ],
+      [ "UAVCAN", "class_a_p___airspeed___backend.html#af11600637ecb4acd86b2673f902a94eeab306cf555899afdb0f7c7f50be2a2bea", null ],
+      [ "ANALOG", "class_a_p___airspeed___backend.html#af11600637ecb4acd86b2673f902a94eea8b7d08163aa92ed2a8aceb06b9488e60", null ],
+      [ "NMEA", "class_a_p___airspeed___backend.html#af11600637ecb4acd86b2673f902a94eea462b58b8c721708ca95d4ddf1b5bcfba", null ],
+      [ "ASP5033", "class_a_p___airspeed___backend.html#af11600637ecb4acd86b2673f902a94eead3df56ff6c7318fe1403862a0c393333", null ],
+      [ "AUAV", "class_a_p___airspeed___backend.html#af11600637ecb4acd86b2673f902a94eeac3a265292d123d151f706b7c29cde48f", null ]
+    ] ],
+    [ "AP_Airspeed_Backend", "class_a_p___airspeed___backend.html#ae516abd17f17185ed9b84ac57f422fdd", null ],
+    [ "~AP_Airspeed_Backend", "class_a_p___airspeed___backend.html#affb7c797161ee2da4bc5dadd122db567", null ],
+    [ "bus_is_configured", "class_a_p___airspeed___backend.html#a99e23da1b58749fa8d4f9e88c09954af", null ],
+    [ "disable_voltage_correction", "class_a_p___airspeed___backend.html#a77ded2617d24188794cea15ca8d14a7e", null ],
+    [ "get_airspeed", "class_a_p___airspeed___backend.html#a80325707842252be140a6add3362e52f", null ],
+    [ "get_airspeed_ratio", "class_a_p___airspeed___backend.html#a3376c50d39c5a682bdb4c7e7ed4ad9d3", null ],
+    [ "get_bus", "class_a_p___airspeed___backend.html#a03d78e02f280fca3e5ca6f920396ff8d", null ],
+    [ "get_differential_pressure", "class_a_p___airspeed___backend.html#ab240679cb0ed94c70730cd4cb76382ec", null ],
+    [ "get_instance", "class_a_p___airspeed___backend.html#a2b32183f8cbbce8b7d2be686e18b6239", null ],
+    [ "get_pin", "class_a_p___airspeed___backend.html#af78414057efaac395025d27872ab4a86", null ],
+    [ "get_psi_range", "class_a_p___airspeed___backend.html#afcf4ff84af40538f4538afc2603636f2", null ],
+    [ "get_temperature", "class_a_p___airspeed___backend.html#ab0e4ed6819fefd4da1c7a8e30a595186", null ],
+    [ "get_tube_order", "class_a_p___airspeed___backend.html#a0994e5f3ebeece5007315c01bfba8093", null ],
+    [ "handle_msp", "class_a_p___airspeed___backend.html#a669905425db7a26691423a20b33efa80", null ],
+    [ "has_airspeed", "class_a_p___airspeed___backend.html#ab33e51a7fb245bc2ccb174ae72713afe", null ],
+    [ "init", "class_a_p___airspeed___backend.html#a7eb6ac6b2e7d860ad1e8a556c0b77701", null ],
+    [ "set_bus_id", "class_a_p___airspeed___backend.html#aa802950c7cb4241e7346b401ef14dced", null ],
+    [ "set_use", "class_a_p___airspeed___backend.html#a7d6e6175c737c226f0c1888b9c417005", null ],
+    [ "set_use_zero_offset", "class_a_p___airspeed___backend.html#a3122a78c7444c353c811a15e9c9c926a", null ],
+    [ "frontend", "class_a_p___airspeed___backend.html#a74326a8980ccbad5c30c536338728e0f", null ],
+    [ "instance", "class_a_p___airspeed___backend.html#a8eb9626a8ae72ddd723e567bb948af30", null ],
+    [ "sem", "class_a_p___airspeed___backend.html#aa91c99a5cfb37eda9bcd49537b5afe25", null ]
+];

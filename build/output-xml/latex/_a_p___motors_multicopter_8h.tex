@@ -1,0 +1,153 @@
+\doxysection{/\+Users/ywm/\+Desktop/\+Flight/ardupilot/libraries/\+AP\+\_\+\+Motors/\+AP\+\_\+\+Motors\+Multicopter.h File Reference}
+\hypertarget{_a_p___motors_multicopter_8h}{}\label{_a_p___motors_multicopter_8h}\index{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Motors/AP\_MotorsMulticopter.h@{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Motors/AP\_MotorsMulticopter.h}}
+
+
+Motor control class for Multicopters.  
+
+
+{\ttfamily \#include "{}AP\+\_\+\+Motors\+\_\+\+Class.\+h"{}}\newline
+{\ttfamily \#include "{}AP\+\_\+\+Motors\+\_\+\+Thrust\+\_\+\+Linearization.\+h"{}}\newline
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{class_a_p___motors_multicopter}{AP\+\_\+\+Motors\+Multicopter}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{_a_p___motors_multicopter_8h_ac4aec329dd492eb8206b328f32ef2cc3}{AP\+\_\+\+MOTORS\+\_\+\+YAW\+\_\+\+HEADROOM\+\_\+\+DEFAULT}}~200
+\item 
+\#define \mbox{\hyperlink{_a_p___motors_multicopter_8h_ac12a3ce48c63c3db103938fc18b651d4}{AP\+\_\+\+MOTORS\+\_\+\+THST\+\_\+\+EXPO\+\_\+\+DEFAULT}}~0.\+65f
+\item 
+\#define \mbox{\hyperlink{_a_p___motors_multicopter_8h_a759d5af4f8a1cdd0a46701a4a34ab114}{AP\+\_\+\+MOTORS\+\_\+\+THST\+\_\+\+HOVER\+\_\+\+DEFAULT}}~0.\+35f
+\item 
+\#define \mbox{\hyperlink{_a_p___motors_multicopter_8h_ad78befe866f81df0ceb1f3703c0718e4}{AP\+\_\+\+MOTORS\+\_\+\+THST\+\_\+\+HOVER\+\_\+\+TC}}~10.\+0f
+\item 
+\#define \mbox{\hyperlink{_a_p___motors_multicopter_8h_a57f33f1d3516349440705eee7c4e9cf2}{AP\+\_\+\+MOTORS\+\_\+\+THST\+\_\+\+HOVER\+\_\+\+MIN}}~0.\+125f
+\item 
+\#define \mbox{\hyperlink{_a_p___motors_multicopter_8h_acd7f0d31a20a85c35659640772945782}{AP\+\_\+\+MOTORS\+\_\+\+THST\+\_\+\+HOVER\+\_\+\+MAX}}~0.\+6875f
+\item 
+\#define \mbox{\hyperlink{_a_p___motors_multicopter_8h_a240d3abe52479607a7d9c12eda0ea87c}{AP\+\_\+\+MOTORS\+\_\+\+SPIN\+\_\+\+MIN\+\_\+\+DEFAULT}}~0.\+15f
+\item 
+\#define \mbox{\hyperlink{_a_p___motors_multicopter_8h_aea1dad5f534bfd85e944c274af07c04e}{AP\+\_\+\+MOTORS\+\_\+\+SPIN\+\_\+\+MAX\+\_\+\+DEFAULT}}~0.\+95f
+\item 
+\#define \mbox{\hyperlink{_a_p___motors_multicopter_8h_a1ff3be966f8041e184596f194772e50c}{AP\+\_\+\+MOTORS\+\_\+\+SPIN\+\_\+\+ARM\+\_\+\+DEFAULT}}~0.\+10f
+\item 
+\#define \mbox{\hyperlink{_a_p___motors_multicopter_8h_afee5d4a1bbd9971853bf9e96f1fe5aab}{AP\+\_\+\+MOTORS\+\_\+\+BAT\+\_\+\+VOLT\+\_\+\+MAX\+\_\+\+DEFAULT}}~0.\+0f
+\item 
+\#define \mbox{\hyperlink{_a_p___motors_multicopter_8h_af7199a78907d3daa65c28d42b4a544fc}{AP\+\_\+\+MOTORS\+\_\+\+BAT\+\_\+\+VOLT\+\_\+\+MIN\+\_\+\+DEFAULT}}~0.\+0f
+\item 
+\#define \mbox{\hyperlink{_a_p___motors_multicopter_8h_a291b83198d3a1faab90356e652017f75}{AP\+\_\+\+MOTORS\+\_\+\+BAT\+\_\+\+CURR\+\_\+\+MAX\+\_\+\+DEFAULT}}~0.\+0f
+\item 
+\#define \mbox{\hyperlink{_a_p___motors_multicopter_8h_a0bf4f35f3f1fe8b555be87f222724798}{AP\+\_\+\+MOTORS\+\_\+\+BAT\+\_\+\+CURR\+\_\+\+TC\+\_\+\+DEFAULT}}~5.\+0f
+\item 
+\#define \mbox{\hyperlink{_a_p___motors_multicopter_8h_ae42919c9ef735eb777421f423961813e}{AP\+\_\+\+MOTORS\+\_\+\+SLEW\+\_\+\+TIME\+\_\+\+DEFAULT}}~0.\+0f
+\item 
+\#define \mbox{\hyperlink{_a_p___motors_multicopter_8h_acb7b099773273ecd8b0cf30b95da646d}{AP\+\_\+\+MOTORS\+\_\+\+SAFE\+\_\+\+TIME\+\_\+\+DEFAULT}}~1.\+0f
+\item 
+\#define \mbox{\hyperlink{_a_p___motors_multicopter_8h_aadfe63a41a6ec63d1ff0e435aa401820}{AP\+\_\+\+MOTORS\+\_\+\+SPOOL\+\_\+\+UP\+\_\+\+TIME\+\_\+\+DEFAULT}}~0.\+5f
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Motor control class for Multicopters. 
+
+
+
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{_a_p___motors_multicopter_8h_a291b83198d3a1faab90356e652017f75}\index{AP\_MotorsMulticopter.h@{AP\_MotorsMulticopter.h}!AP\_MOTORS\_BAT\_CURR\_MAX\_DEFAULT@{AP\_MOTORS\_BAT\_CURR\_MAX\_DEFAULT}}
+\index{AP\_MOTORS\_BAT\_CURR\_MAX\_DEFAULT@{AP\_MOTORS\_BAT\_CURR\_MAX\_DEFAULT}!AP\_MotorsMulticopter.h@{AP\_MotorsMulticopter.h}}
+\doxysubsubsection{\texorpdfstring{AP\_MOTORS\_BAT\_CURR\_MAX\_DEFAULT}{AP\_MOTORS\_BAT\_CURR\_MAX\_DEFAULT}}
+{\footnotesize\ttfamily \label{_a_p___motors_multicopter_8h_a291b83198d3a1faab90356e652017f75} 
+\#define AP\+\_\+\+MOTORS\+\_\+\+BAT\+\_\+\+CURR\+\_\+\+MAX\+\_\+\+DEFAULT~0.\+0f}
+
+\Hypertarget{_a_p___motors_multicopter_8h_a0bf4f35f3f1fe8b555be87f222724798}\index{AP\_MotorsMulticopter.h@{AP\_MotorsMulticopter.h}!AP\_MOTORS\_BAT\_CURR\_TC\_DEFAULT@{AP\_MOTORS\_BAT\_CURR\_TC\_DEFAULT}}
+\index{AP\_MOTORS\_BAT\_CURR\_TC\_DEFAULT@{AP\_MOTORS\_BAT\_CURR\_TC\_DEFAULT}!AP\_MotorsMulticopter.h@{AP\_MotorsMulticopter.h}}
+\doxysubsubsection{\texorpdfstring{AP\_MOTORS\_BAT\_CURR\_TC\_DEFAULT}{AP\_MOTORS\_BAT\_CURR\_TC\_DEFAULT}}
+{\footnotesize\ttfamily \label{_a_p___motors_multicopter_8h_a0bf4f35f3f1fe8b555be87f222724798} 
+\#define AP\+\_\+\+MOTORS\+\_\+\+BAT\+\_\+\+CURR\+\_\+\+TC\+\_\+\+DEFAULT~5.\+0f}
+
+\Hypertarget{_a_p___motors_multicopter_8h_afee5d4a1bbd9971853bf9e96f1fe5aab}\index{AP\_MotorsMulticopter.h@{AP\_MotorsMulticopter.h}!AP\_MOTORS\_BAT\_VOLT\_MAX\_DEFAULT@{AP\_MOTORS\_BAT\_VOLT\_MAX\_DEFAULT}}
+\index{AP\_MOTORS\_BAT\_VOLT\_MAX\_DEFAULT@{AP\_MOTORS\_BAT\_VOLT\_MAX\_DEFAULT}!AP\_MotorsMulticopter.h@{AP\_MotorsMulticopter.h}}
+\doxysubsubsection{\texorpdfstring{AP\_MOTORS\_BAT\_VOLT\_MAX\_DEFAULT}{AP\_MOTORS\_BAT\_VOLT\_MAX\_DEFAULT}}
+{\footnotesize\ttfamily \label{_a_p___motors_multicopter_8h_afee5d4a1bbd9971853bf9e96f1fe5aab} 
+\#define AP\+\_\+\+MOTORS\+\_\+\+BAT\+\_\+\+VOLT\+\_\+\+MAX\+\_\+\+DEFAULT~0.\+0f}
+
+\Hypertarget{_a_p___motors_multicopter_8h_af7199a78907d3daa65c28d42b4a544fc}\index{AP\_MotorsMulticopter.h@{AP\_MotorsMulticopter.h}!AP\_MOTORS\_BAT\_VOLT\_MIN\_DEFAULT@{AP\_MOTORS\_BAT\_VOLT\_MIN\_DEFAULT}}
+\index{AP\_MOTORS\_BAT\_VOLT\_MIN\_DEFAULT@{AP\_MOTORS\_BAT\_VOLT\_MIN\_DEFAULT}!AP\_MotorsMulticopter.h@{AP\_MotorsMulticopter.h}}
+\doxysubsubsection{\texorpdfstring{AP\_MOTORS\_BAT\_VOLT\_MIN\_DEFAULT}{AP\_MOTORS\_BAT\_VOLT\_MIN\_DEFAULT}}
+{\footnotesize\ttfamily \label{_a_p___motors_multicopter_8h_af7199a78907d3daa65c28d42b4a544fc} 
+\#define AP\+\_\+\+MOTORS\+\_\+\+BAT\+\_\+\+VOLT\+\_\+\+MIN\+\_\+\+DEFAULT~0.\+0f}
+
+\Hypertarget{_a_p___motors_multicopter_8h_acb7b099773273ecd8b0cf30b95da646d}\index{AP\_MotorsMulticopter.h@{AP\_MotorsMulticopter.h}!AP\_MOTORS\_SAFE\_TIME\_DEFAULT@{AP\_MOTORS\_SAFE\_TIME\_DEFAULT}}
+\index{AP\_MOTORS\_SAFE\_TIME\_DEFAULT@{AP\_MOTORS\_SAFE\_TIME\_DEFAULT}!AP\_MotorsMulticopter.h@{AP\_MotorsMulticopter.h}}
+\doxysubsubsection{\texorpdfstring{AP\_MOTORS\_SAFE\_TIME\_DEFAULT}{AP\_MOTORS\_SAFE\_TIME\_DEFAULT}}
+{\footnotesize\ttfamily \label{_a_p___motors_multicopter_8h_acb7b099773273ecd8b0cf30b95da646d} 
+\#define AP\+\_\+\+MOTORS\+\_\+\+SAFE\+\_\+\+TIME\+\_\+\+DEFAULT~1.\+0f}
+
+\Hypertarget{_a_p___motors_multicopter_8h_ae42919c9ef735eb777421f423961813e}\index{AP\_MotorsMulticopter.h@{AP\_MotorsMulticopter.h}!AP\_MOTORS\_SLEW\_TIME\_DEFAULT@{AP\_MOTORS\_SLEW\_TIME\_DEFAULT}}
+\index{AP\_MOTORS\_SLEW\_TIME\_DEFAULT@{AP\_MOTORS\_SLEW\_TIME\_DEFAULT}!AP\_MotorsMulticopter.h@{AP\_MotorsMulticopter.h}}
+\doxysubsubsection{\texorpdfstring{AP\_MOTORS\_SLEW\_TIME\_DEFAULT}{AP\_MOTORS\_SLEW\_TIME\_DEFAULT}}
+{\footnotesize\ttfamily \label{_a_p___motors_multicopter_8h_ae42919c9ef735eb777421f423961813e} 
+\#define AP\+\_\+\+MOTORS\+\_\+\+SLEW\+\_\+\+TIME\+\_\+\+DEFAULT~0.\+0f}
+
+\Hypertarget{_a_p___motors_multicopter_8h_a1ff3be966f8041e184596f194772e50c}\index{AP\_MotorsMulticopter.h@{AP\_MotorsMulticopter.h}!AP\_MOTORS\_SPIN\_ARM\_DEFAULT@{AP\_MOTORS\_SPIN\_ARM\_DEFAULT}}
+\index{AP\_MOTORS\_SPIN\_ARM\_DEFAULT@{AP\_MOTORS\_SPIN\_ARM\_DEFAULT}!AP\_MotorsMulticopter.h@{AP\_MotorsMulticopter.h}}
+\doxysubsubsection{\texorpdfstring{AP\_MOTORS\_SPIN\_ARM\_DEFAULT}{AP\_MOTORS\_SPIN\_ARM\_DEFAULT}}
+{\footnotesize\ttfamily \label{_a_p___motors_multicopter_8h_a1ff3be966f8041e184596f194772e50c} 
+\#define AP\+\_\+\+MOTORS\+\_\+\+SPIN\+\_\+\+ARM\+\_\+\+DEFAULT~0.\+10f}
+
+\Hypertarget{_a_p___motors_multicopter_8h_aea1dad5f534bfd85e944c274af07c04e}\index{AP\_MotorsMulticopter.h@{AP\_MotorsMulticopter.h}!AP\_MOTORS\_SPIN\_MAX\_DEFAULT@{AP\_MOTORS\_SPIN\_MAX\_DEFAULT}}
+\index{AP\_MOTORS\_SPIN\_MAX\_DEFAULT@{AP\_MOTORS\_SPIN\_MAX\_DEFAULT}!AP\_MotorsMulticopter.h@{AP\_MotorsMulticopter.h}}
+\doxysubsubsection{\texorpdfstring{AP\_MOTORS\_SPIN\_MAX\_DEFAULT}{AP\_MOTORS\_SPIN\_MAX\_DEFAULT}}
+{\footnotesize\ttfamily \label{_a_p___motors_multicopter_8h_aea1dad5f534bfd85e944c274af07c04e} 
+\#define AP\+\_\+\+MOTORS\+\_\+\+SPIN\+\_\+\+MAX\+\_\+\+DEFAULT~0.\+95f}
+
+\Hypertarget{_a_p___motors_multicopter_8h_a240d3abe52479607a7d9c12eda0ea87c}\index{AP\_MotorsMulticopter.h@{AP\_MotorsMulticopter.h}!AP\_MOTORS\_SPIN\_MIN\_DEFAULT@{AP\_MOTORS\_SPIN\_MIN\_DEFAULT}}
+\index{AP\_MOTORS\_SPIN\_MIN\_DEFAULT@{AP\_MOTORS\_SPIN\_MIN\_DEFAULT}!AP\_MotorsMulticopter.h@{AP\_MotorsMulticopter.h}}
+\doxysubsubsection{\texorpdfstring{AP\_MOTORS\_SPIN\_MIN\_DEFAULT}{AP\_MOTORS\_SPIN\_MIN\_DEFAULT}}
+{\footnotesize\ttfamily \label{_a_p___motors_multicopter_8h_a240d3abe52479607a7d9c12eda0ea87c} 
+\#define AP\+\_\+\+MOTORS\+\_\+\+SPIN\+\_\+\+MIN\+\_\+\+DEFAULT~0.\+15f}
+
+\Hypertarget{_a_p___motors_multicopter_8h_aadfe63a41a6ec63d1ff0e435aa401820}\index{AP\_MotorsMulticopter.h@{AP\_MotorsMulticopter.h}!AP\_MOTORS\_SPOOL\_UP\_TIME\_DEFAULT@{AP\_MOTORS\_SPOOL\_UP\_TIME\_DEFAULT}}
+\index{AP\_MOTORS\_SPOOL\_UP\_TIME\_DEFAULT@{AP\_MOTORS\_SPOOL\_UP\_TIME\_DEFAULT}!AP\_MotorsMulticopter.h@{AP\_MotorsMulticopter.h}}
+\doxysubsubsection{\texorpdfstring{AP\_MOTORS\_SPOOL\_UP\_TIME\_DEFAULT}{AP\_MOTORS\_SPOOL\_UP\_TIME\_DEFAULT}}
+{\footnotesize\ttfamily \label{_a_p___motors_multicopter_8h_aadfe63a41a6ec63d1ff0e435aa401820} 
+\#define AP\+\_\+\+MOTORS\+\_\+\+SPOOL\+\_\+\+UP\+\_\+\+TIME\+\_\+\+DEFAULT~0.\+5f}
+
+\Hypertarget{_a_p___motors_multicopter_8h_ac12a3ce48c63c3db103938fc18b651d4}\index{AP\_MotorsMulticopter.h@{AP\_MotorsMulticopter.h}!AP\_MOTORS\_THST\_EXPO\_DEFAULT@{AP\_MOTORS\_THST\_EXPO\_DEFAULT}}
+\index{AP\_MOTORS\_THST\_EXPO\_DEFAULT@{AP\_MOTORS\_THST\_EXPO\_DEFAULT}!AP\_MotorsMulticopter.h@{AP\_MotorsMulticopter.h}}
+\doxysubsubsection{\texorpdfstring{AP\_MOTORS\_THST\_EXPO\_DEFAULT}{AP\_MOTORS\_THST\_EXPO\_DEFAULT}}
+{\footnotesize\ttfamily \label{_a_p___motors_multicopter_8h_ac12a3ce48c63c3db103938fc18b651d4} 
+\#define AP\+\_\+\+MOTORS\+\_\+\+THST\+\_\+\+EXPO\+\_\+\+DEFAULT~0.\+65f}
+
+\Hypertarget{_a_p___motors_multicopter_8h_a759d5af4f8a1cdd0a46701a4a34ab114}\index{AP\_MotorsMulticopter.h@{AP\_MotorsMulticopter.h}!AP\_MOTORS\_THST\_HOVER\_DEFAULT@{AP\_MOTORS\_THST\_HOVER\_DEFAULT}}
+\index{AP\_MOTORS\_THST\_HOVER\_DEFAULT@{AP\_MOTORS\_THST\_HOVER\_DEFAULT}!AP\_MotorsMulticopter.h@{AP\_MotorsMulticopter.h}}
+\doxysubsubsection{\texorpdfstring{AP\_MOTORS\_THST\_HOVER\_DEFAULT}{AP\_MOTORS\_THST\_HOVER\_DEFAULT}}
+{\footnotesize\ttfamily \label{_a_p___motors_multicopter_8h_a759d5af4f8a1cdd0a46701a4a34ab114} 
+\#define AP\+\_\+\+MOTORS\+\_\+\+THST\+\_\+\+HOVER\+\_\+\+DEFAULT~0.\+35f}
+
+\Hypertarget{_a_p___motors_multicopter_8h_acd7f0d31a20a85c35659640772945782}\index{AP\_MotorsMulticopter.h@{AP\_MotorsMulticopter.h}!AP\_MOTORS\_THST\_HOVER\_MAX@{AP\_MOTORS\_THST\_HOVER\_MAX}}
+\index{AP\_MOTORS\_THST\_HOVER\_MAX@{AP\_MOTORS\_THST\_HOVER\_MAX}!AP\_MotorsMulticopter.h@{AP\_MotorsMulticopter.h}}
+\doxysubsubsection{\texorpdfstring{AP\_MOTORS\_THST\_HOVER\_MAX}{AP\_MOTORS\_THST\_HOVER\_MAX}}
+{\footnotesize\ttfamily \label{_a_p___motors_multicopter_8h_acd7f0d31a20a85c35659640772945782} 
+\#define AP\+\_\+\+MOTORS\+\_\+\+THST\+\_\+\+HOVER\+\_\+\+MAX~0.\+6875f}
+
+\Hypertarget{_a_p___motors_multicopter_8h_a57f33f1d3516349440705eee7c4e9cf2}\index{AP\_MotorsMulticopter.h@{AP\_MotorsMulticopter.h}!AP\_MOTORS\_THST\_HOVER\_MIN@{AP\_MOTORS\_THST\_HOVER\_MIN}}
+\index{AP\_MOTORS\_THST\_HOVER\_MIN@{AP\_MOTORS\_THST\_HOVER\_MIN}!AP\_MotorsMulticopter.h@{AP\_MotorsMulticopter.h}}
+\doxysubsubsection{\texorpdfstring{AP\_MOTORS\_THST\_HOVER\_MIN}{AP\_MOTORS\_THST\_HOVER\_MIN}}
+{\footnotesize\ttfamily \label{_a_p___motors_multicopter_8h_a57f33f1d3516349440705eee7c4e9cf2} 
+\#define AP\+\_\+\+MOTORS\+\_\+\+THST\+\_\+\+HOVER\+\_\+\+MIN~0.\+125f}
+
+\Hypertarget{_a_p___motors_multicopter_8h_ad78befe866f81df0ceb1f3703c0718e4}\index{AP\_MotorsMulticopter.h@{AP\_MotorsMulticopter.h}!AP\_MOTORS\_THST\_HOVER\_TC@{AP\_MOTORS\_THST\_HOVER\_TC}}
+\index{AP\_MOTORS\_THST\_HOVER\_TC@{AP\_MOTORS\_THST\_HOVER\_TC}!AP\_MotorsMulticopter.h@{AP\_MotorsMulticopter.h}}
+\doxysubsubsection{\texorpdfstring{AP\_MOTORS\_THST\_HOVER\_TC}{AP\_MOTORS\_THST\_HOVER\_TC}}
+{\footnotesize\ttfamily \label{_a_p___motors_multicopter_8h_ad78befe866f81df0ceb1f3703c0718e4} 
+\#define AP\+\_\+\+MOTORS\+\_\+\+THST\+\_\+\+HOVER\+\_\+\+TC~10.\+0f}
+
+\Hypertarget{_a_p___motors_multicopter_8h_ac4aec329dd492eb8206b328f32ef2cc3}\index{AP\_MotorsMulticopter.h@{AP\_MotorsMulticopter.h}!AP\_MOTORS\_YAW\_HEADROOM\_DEFAULT@{AP\_MOTORS\_YAW\_HEADROOM\_DEFAULT}}
+\index{AP\_MOTORS\_YAW\_HEADROOM\_DEFAULT@{AP\_MOTORS\_YAW\_HEADROOM\_DEFAULT}!AP\_MotorsMulticopter.h@{AP\_MotorsMulticopter.h}}
+\doxysubsubsection{\texorpdfstring{AP\_MOTORS\_YAW\_HEADROOM\_DEFAULT}{AP\_MOTORS\_YAW\_HEADROOM\_DEFAULT}}
+{\footnotesize\ttfamily \label{_a_p___motors_multicopter_8h_ac4aec329dd492eb8206b328f32ef2cc3} 
+\#define AP\+\_\+\+MOTORS\+\_\+\+YAW\+\_\+\+HEADROOM\+\_\+\+DEFAULT~200}
+

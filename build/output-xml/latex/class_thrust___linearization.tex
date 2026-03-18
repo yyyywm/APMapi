@@ -1,0 +1,247 @@
+\doxysection{Thrust\+\_\+\+Linearization Class Reference}
+\hypertarget{class_thrust___linearization}{}\label{class_thrust___linearization}\index{Thrust\_Linearization@{Thrust\_Linearization}}
+
+
+{\ttfamily \#include $<$AP\+\_\+\+Motors\+\_\+\+Thrust\+\_\+\+Linearization.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_thrust___linearization_a19b22c685f2a0cffa7e0f05e49e73c84}{Thrust\+\_\+\+Linearization}} (\mbox{\hyperlink{class_a_p___motors}{AP\+\_\+\+Motors}} \&\+\_\+motors)
+\item 
+float \mbox{\hyperlink{class_thrust___linearization_a2c5c6c9a9ecab8054853c782469d3003}{apply\+\_\+thrust\+\_\+curve\+\_\+and\+\_\+volt\+\_\+scaling}} (float thrust) const
+\item 
+float \mbox{\hyperlink{class_thrust___linearization_a1ae5a4c72c08c25497311a246f24dab2}{remove\+\_\+thrust\+\_\+curve\+\_\+and\+\_\+volt\+\_\+scaling}} (float throttle) const
+\item 
+float \mbox{\hyperlink{class_thrust___linearization_a2bde89cc6e42e5135f0ad0d459ea32cf}{thrust\+\_\+to\+\_\+actuator}} (float thrust\+\_\+in) const
+\item 
+float \mbox{\hyperlink{class_thrust___linearization_a6b3022dd8b01786ee4ba6377893875f2}{actuator\+\_\+to\+\_\+thrust}} (float actuator) const
+\item 
+void \mbox{\hyperlink{class_thrust___linearization_ad7de350d2606aa173c9a74f9c6cd4f59}{update\+\_\+lift\+\_\+max\+\_\+from\+\_\+batt\+\_\+voltage}} ()
+\item 
+float \mbox{\hyperlink{class_thrust___linearization_a5f406dd159bae09cbba26e1f2b5f94b6}{get\+\_\+compensation\+\_\+gain}} () const
+\item 
+float \mbox{\hyperlink{class_thrust___linearization_a44e7ca9e20bad4d4723b289c6cab87db}{get\+\_\+spin\+\_\+min}} () const
+\item 
+float \mbox{\hyperlink{class_thrust___linearization_abff8134b701d1a745b73115f879a54e0}{get\+\_\+spin\+\_\+max}} () const
+\item 
+int8\+\_\+t \mbox{\hyperlink{class_thrust___linearization_ab36b77c29c559ee7c2e6131a8bd623ea}{get\+\_\+battery\+\_\+index}} () const
+\item 
+float \mbox{\hyperlink{class_thrust___linearization_a64a33b64722efdd395cb1ddc2f59c42b}{get\+\_\+battery\+\_\+min\+\_\+voltage}} () const
+\item 
+float \mbox{\hyperlink{class_thrust___linearization_a58af6219f221ac19255f327964c168f9}{get\+\_\+lift\+\_\+max}} () const
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+static const struct \mbox{\hyperlink{struct_a_p___param_1_1_group_info}{AP\+\_\+\+Param\+::\+Group\+Info}} \mbox{\hyperlink{class_thrust___linearization_a8f6d3924853b627525bba4c29c32b241}{var\+\_\+info}} \mbox{[}$\,$\mbox{]}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Protected Attributes}
+\begin{DoxyCompactItemize}
+\item 
+AP\+\_\+\+Float \mbox{\hyperlink{class_thrust___linearization_abca72787f0e43a3a3cfef73fe4fcefc1}{curve\+\_\+expo}}
+\item 
+AP\+\_\+\+Float \mbox{\hyperlink{class_thrust___linearization_a9003fc57f0c930c8a145114e5d7fe210}{spin\+\_\+min}}
+\item 
+AP\+\_\+\+Float \mbox{\hyperlink{class_thrust___linearization_ae18999c6f1318fb084efb01e01aa0f6d}{spin\+\_\+max}}
+\item 
+AP\+\_\+\+Int8 \mbox{\hyperlink{class_thrust___linearization_a26bf4ecc46db6381806fddaa8eb7a707}{batt\+\_\+idx}}
+\item 
+AP\+\_\+\+Float \mbox{\hyperlink{class_thrust___linearization_a1a041c4103e5f8a8dfddc6b6379c0b8e}{batt\+\_\+voltage\+\_\+max}}
+\item 
+AP\+\_\+\+Float \mbox{\hyperlink{class_thrust___linearization_a5cc57efbbca9a21da8fd98ccd91764e9}{batt\+\_\+voltage\+\_\+min}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+float \mbox{\hyperlink{class_thrust___linearization_a8e7a4891904b785448482c927d6a9fa6}{lift\+\_\+max}}
+\item 
+float \mbox{\hyperlink{class_thrust___linearization_a0d6660553e81fdb989688a23aeab6e0f}{throttle\+\_\+limit}}
+\item 
+Low\+Pass\+Filter\+Float \mbox{\hyperlink{class_thrust___linearization_aab1961f2bfe5490c1340b716b92273d3}{batt\+\_\+voltage\+\_\+filt}}
+\item 
+\mbox{\hyperlink{class_a_p___motors}{AP\+\_\+\+Motors}} \& \mbox{\hyperlink{class_thrust___linearization_a04e097460b86e25bc02b508858ca8e3d}{motors}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Friends}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{class_thrust___linearization_ac82fa748d2ec2211d376164b526ca7a6}{AP\+\_\+\+Motors\+Multicopter}}
+\item 
+class \mbox{\hyperlink{class_thrust___linearization_abb73625a8cde6f189d3927d87964d04c}{AP\+\_\+\+Motors\+Multicopter\+\_\+test}}
+\item 
+class \mbox{\hyperlink{class_thrust___linearization_ab95e6bb40c3d2d7c887d932ef9d5eb91}{AP\+\_\+\+Motors\+Heli\+\_\+\+Single}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_thrust___linearization_a19b22c685f2a0cffa7e0f05e49e73c84}\index{Thrust\_Linearization@{Thrust\_Linearization}!Thrust\_Linearization@{Thrust\_Linearization}}
+\index{Thrust\_Linearization@{Thrust\_Linearization}!Thrust\_Linearization@{Thrust\_Linearization}}
+\doxysubsubsection{\texorpdfstring{Thrust\_Linearization()}{Thrust\_Linearization()}}
+{\footnotesize\ttfamily \label{class_thrust___linearization_a19b22c685f2a0cffa7e0f05e49e73c84} 
+Thrust\+\_\+\+Linearization\+::\+Thrust\+\_\+\+Linearization (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_a_p___motors}{AP\+\_\+\+Motors}} \&}]{\+\_\+motors}{}\end{DoxyParamCaption})}
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_thrust___linearization_a6b3022dd8b01786ee4ba6377893875f2}\index{Thrust\_Linearization@{Thrust\_Linearization}!actuator\_to\_thrust@{actuator\_to\_thrust}}
+\index{actuator\_to\_thrust@{actuator\_to\_thrust}!Thrust\_Linearization@{Thrust\_Linearization}}
+\doxysubsubsection{\texorpdfstring{actuator\_to\_thrust()}{actuator\_to\_thrust()}}
+{\footnotesize\ttfamily \label{class_thrust___linearization_a6b3022dd8b01786ee4ba6377893875f2} 
+float Thrust\+\_\+\+Linearization\+::actuator\+\_\+to\+\_\+thrust (\begin{DoxyParamCaption}\item[{float}]{actuator}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{class_thrust___linearization_a2c5c6c9a9ecab8054853c782469d3003}\index{Thrust\_Linearization@{Thrust\_Linearization}!apply\_thrust\_curve\_and\_volt\_scaling@{apply\_thrust\_curve\_and\_volt\_scaling}}
+\index{apply\_thrust\_curve\_and\_volt\_scaling@{apply\_thrust\_curve\_and\_volt\_scaling}!Thrust\_Linearization@{Thrust\_Linearization}}
+\doxysubsubsection{\texorpdfstring{apply\_thrust\_curve\_and\_volt\_scaling()}{apply\_thrust\_curve\_and\_volt\_scaling()}}
+{\footnotesize\ttfamily \label{class_thrust___linearization_a2c5c6c9a9ecab8054853c782469d3003} 
+float Thrust\+\_\+\+Linearization\+::apply\+\_\+thrust\+\_\+curve\+\_\+and\+\_\+volt\+\_\+scaling (\begin{DoxyParamCaption}\item[{float}]{thrust}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{class_thrust___linearization_ab36b77c29c559ee7c2e6131a8bd623ea}\index{Thrust\_Linearization@{Thrust\_Linearization}!get\_battery\_index@{get\_battery\_index}}
+\index{get\_battery\_index@{get\_battery\_index}!Thrust\_Linearization@{Thrust\_Linearization}}
+\doxysubsubsection{\texorpdfstring{get\_battery\_index()}{get\_battery\_index()}}
+{\footnotesize\ttfamily \label{class_thrust___linearization_ab36b77c29c559ee7c2e6131a8bd623ea} 
+int8\+\_\+t Thrust\+\_\+\+Linearization\+::get\+\_\+battery\+\_\+index (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_thrust___linearization_a64a33b64722efdd395cb1ddc2f59c42b}\index{Thrust\_Linearization@{Thrust\_Linearization}!get\_battery\_min\_voltage@{get\_battery\_min\_voltage}}
+\index{get\_battery\_min\_voltage@{get\_battery\_min\_voltage}!Thrust\_Linearization@{Thrust\_Linearization}}
+\doxysubsubsection{\texorpdfstring{get\_battery\_min\_voltage()}{get\_battery\_min\_voltage()}}
+{\footnotesize\ttfamily \label{class_thrust___linearization_a64a33b64722efdd395cb1ddc2f59c42b} 
+float Thrust\+\_\+\+Linearization\+::get\+\_\+battery\+\_\+min\+\_\+voltage (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_thrust___linearization_a5f406dd159bae09cbba26e1f2b5f94b6}\index{Thrust\_Linearization@{Thrust\_Linearization}!get\_compensation\_gain@{get\_compensation\_gain}}
+\index{get\_compensation\_gain@{get\_compensation\_gain}!Thrust\_Linearization@{Thrust\_Linearization}}
+\doxysubsubsection{\texorpdfstring{get\_compensation\_gain()}{get\_compensation\_gain()}}
+{\footnotesize\ttfamily \label{class_thrust___linearization_a5f406dd159bae09cbba26e1f2b5f94b6} 
+float Thrust\+\_\+\+Linearization\+::get\+\_\+compensation\+\_\+gain (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{class_thrust___linearization_a58af6219f221ac19255f327964c168f9}\index{Thrust\_Linearization@{Thrust\_Linearization}!get\_lift\_max@{get\_lift\_max}}
+\index{get\_lift\_max@{get\_lift\_max}!Thrust\_Linearization@{Thrust\_Linearization}}
+\doxysubsubsection{\texorpdfstring{get\_lift\_max()}{get\_lift\_max()}}
+{\footnotesize\ttfamily \label{class_thrust___linearization_a58af6219f221ac19255f327964c168f9} 
+float Thrust\+\_\+\+Linearization\+::get\+\_\+lift\+\_\+max (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_thrust___linearization_abff8134b701d1a745b73115f879a54e0}\index{Thrust\_Linearization@{Thrust\_Linearization}!get\_spin\_max@{get\_spin\_max}}
+\index{get\_spin\_max@{get\_spin\_max}!Thrust\_Linearization@{Thrust\_Linearization}}
+\doxysubsubsection{\texorpdfstring{get\_spin\_max()}{get\_spin\_max()}}
+{\footnotesize\ttfamily \label{class_thrust___linearization_abff8134b701d1a745b73115f879a54e0} 
+float Thrust\+\_\+\+Linearization\+::get\+\_\+spin\+\_\+max (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_thrust___linearization_a44e7ca9e20bad4d4723b289c6cab87db}\index{Thrust\_Linearization@{Thrust\_Linearization}!get\_spin\_min@{get\_spin\_min}}
+\index{get\_spin\_min@{get\_spin\_min}!Thrust\_Linearization@{Thrust\_Linearization}}
+\doxysubsubsection{\texorpdfstring{get\_spin\_min()}{get\_spin\_min()}}
+{\footnotesize\ttfamily \label{class_thrust___linearization_a44e7ca9e20bad4d4723b289c6cab87db} 
+float Thrust\+\_\+\+Linearization\+::get\+\_\+spin\+\_\+min (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_thrust___linearization_a1ae5a4c72c08c25497311a246f24dab2}\index{Thrust\_Linearization@{Thrust\_Linearization}!remove\_thrust\_curve\_and\_volt\_scaling@{remove\_thrust\_curve\_and\_volt\_scaling}}
+\index{remove\_thrust\_curve\_and\_volt\_scaling@{remove\_thrust\_curve\_and\_volt\_scaling}!Thrust\_Linearization@{Thrust\_Linearization}}
+\doxysubsubsection{\texorpdfstring{remove\_thrust\_curve\_and\_volt\_scaling()}{remove\_thrust\_curve\_and\_volt\_scaling()}}
+{\footnotesize\ttfamily \label{class_thrust___linearization_a1ae5a4c72c08c25497311a246f24dab2} 
+float Thrust\+\_\+\+Linearization\+::remove\+\_\+thrust\+\_\+curve\+\_\+and\+\_\+volt\+\_\+scaling (\begin{DoxyParamCaption}\item[{float}]{throttle}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{class_thrust___linearization_a2bde89cc6e42e5135f0ad0d459ea32cf}\index{Thrust\_Linearization@{Thrust\_Linearization}!thrust\_to\_actuator@{thrust\_to\_actuator}}
+\index{thrust\_to\_actuator@{thrust\_to\_actuator}!Thrust\_Linearization@{Thrust\_Linearization}}
+\doxysubsubsection{\texorpdfstring{thrust\_to\_actuator()}{thrust\_to\_actuator()}}
+{\footnotesize\ttfamily \label{class_thrust___linearization_a2bde89cc6e42e5135f0ad0d459ea32cf} 
+float Thrust\+\_\+\+Linearization\+::thrust\+\_\+to\+\_\+actuator (\begin{DoxyParamCaption}\item[{float}]{thrust\+\_\+in}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{class_thrust___linearization_ad7de350d2606aa173c9a74f9c6cd4f59}\index{Thrust\_Linearization@{Thrust\_Linearization}!update\_lift\_max\_from\_batt\_voltage@{update\_lift\_max\_from\_batt\_voltage}}
+\index{update\_lift\_max\_from\_batt\_voltage@{update\_lift\_max\_from\_batt\_voltage}!Thrust\_Linearization@{Thrust\_Linearization}}
+\doxysubsubsection{\texorpdfstring{update\_lift\_max\_from\_batt\_voltage()}{update\_lift\_max\_from\_batt\_voltage()}}
+{\footnotesize\ttfamily \label{class_thrust___linearization_ad7de350d2606aa173c9a74f9c6cd4f59} 
+void Thrust\+\_\+\+Linearization\+::update\+\_\+lift\+\_\+max\+\_\+from\+\_\+batt\+\_\+voltage (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+\doxysubsection{Friends And Related Symbol Documentation}
+\Hypertarget{class_thrust___linearization_ab95e6bb40c3d2d7c887d932ef9d5eb91}\index{Thrust\_Linearization@{Thrust\_Linearization}!AP\_MotorsHeli\_Single@{AP\_MotorsHeli\_Single}}
+\index{AP\_MotorsHeli\_Single@{AP\_MotorsHeli\_Single}!Thrust\_Linearization@{Thrust\_Linearization}}
+\doxysubsubsection{\texorpdfstring{AP\_MotorsHeli\_Single}{AP\_MotorsHeli\_Single}}
+{\footnotesize\ttfamily \label{class_thrust___linearization_ab95e6bb40c3d2d7c887d932ef9d5eb91} 
+friend class \mbox{\hyperlink{class_a_p___motors_heli___single}{AP\+\_\+\+Motors\+Heli\+\_\+\+Single}}\hspace{0.3cm}{\ttfamily [friend]}}
+
+\Hypertarget{class_thrust___linearization_ac82fa748d2ec2211d376164b526ca7a6}\index{Thrust\_Linearization@{Thrust\_Linearization}!AP\_MotorsMulticopter@{AP\_MotorsMulticopter}}
+\index{AP\_MotorsMulticopter@{AP\_MotorsMulticopter}!Thrust\_Linearization@{Thrust\_Linearization}}
+\doxysubsubsection{\texorpdfstring{AP\_MotorsMulticopter}{AP\_MotorsMulticopter}}
+{\footnotesize\ttfamily \label{class_thrust___linearization_ac82fa748d2ec2211d376164b526ca7a6} 
+friend class \mbox{\hyperlink{class_a_p___motors_multicopter}{AP\+\_\+\+Motors\+Multicopter}}\hspace{0.3cm}{\ttfamily [friend]}}
+
+\Hypertarget{class_thrust___linearization_abb73625a8cde6f189d3927d87964d04c}\index{Thrust\_Linearization@{Thrust\_Linearization}!AP\_MotorsMulticopter\_test@{AP\_MotorsMulticopter\_test}}
+\index{AP\_MotorsMulticopter\_test@{AP\_MotorsMulticopter\_test}!Thrust\_Linearization@{Thrust\_Linearization}}
+\doxysubsubsection{\texorpdfstring{AP\_MotorsMulticopter\_test}{AP\_MotorsMulticopter\_test}}
+{\footnotesize\ttfamily \label{class_thrust___linearization_abb73625a8cde6f189d3927d87964d04c} 
+friend class \mbox{\hyperlink{class_a_p___motors_multicopter__test}{AP\+\_\+\+Motors\+Multicopter\+\_\+test}}\hspace{0.3cm}{\ttfamily [friend]}}
+
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{class_thrust___linearization_a26bf4ecc46db6381806fddaa8eb7a707}\index{Thrust\_Linearization@{Thrust\_Linearization}!batt\_idx@{batt\_idx}}
+\index{batt\_idx@{batt\_idx}!Thrust\_Linearization@{Thrust\_Linearization}}
+\doxysubsubsection{\texorpdfstring{batt\_idx}{batt\_idx}}
+{\footnotesize\ttfamily \label{class_thrust___linearization_a26bf4ecc46db6381806fddaa8eb7a707} 
+AP\+\_\+\+Int8 Thrust\+\_\+\+Linearization\+::batt\+\_\+idx\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_thrust___linearization_aab1961f2bfe5490c1340b716b92273d3}\index{Thrust\_Linearization@{Thrust\_Linearization}!batt\_voltage\_filt@{batt\_voltage\_filt}}
+\index{batt\_voltage\_filt@{batt\_voltage\_filt}!Thrust\_Linearization@{Thrust\_Linearization}}
+\doxysubsubsection{\texorpdfstring{batt\_voltage\_filt}{batt\_voltage\_filt}}
+{\footnotesize\ttfamily \label{class_thrust___linearization_aab1961f2bfe5490c1340b716b92273d3} 
+Low\+Pass\+Filter\+Float Thrust\+\_\+\+Linearization\+::batt\+\_\+voltage\+\_\+filt\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_thrust___linearization_a1a041c4103e5f8a8dfddc6b6379c0b8e}\index{Thrust\_Linearization@{Thrust\_Linearization}!batt\_voltage\_max@{batt\_voltage\_max}}
+\index{batt\_voltage\_max@{batt\_voltage\_max}!Thrust\_Linearization@{Thrust\_Linearization}}
+\doxysubsubsection{\texorpdfstring{batt\_voltage\_max}{batt\_voltage\_max}}
+{\footnotesize\ttfamily \label{class_thrust___linearization_a1a041c4103e5f8a8dfddc6b6379c0b8e} 
+AP\+\_\+\+Float Thrust\+\_\+\+Linearization\+::batt\+\_\+voltage\+\_\+max\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_thrust___linearization_a5cc57efbbca9a21da8fd98ccd91764e9}\index{Thrust\_Linearization@{Thrust\_Linearization}!batt\_voltage\_min@{batt\_voltage\_min}}
+\index{batt\_voltage\_min@{batt\_voltage\_min}!Thrust\_Linearization@{Thrust\_Linearization}}
+\doxysubsubsection{\texorpdfstring{batt\_voltage\_min}{batt\_voltage\_min}}
+{\footnotesize\ttfamily \label{class_thrust___linearization_a5cc57efbbca9a21da8fd98ccd91764e9} 
+AP\+\_\+\+Float Thrust\+\_\+\+Linearization\+::batt\+\_\+voltage\+\_\+min\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_thrust___linearization_abca72787f0e43a3a3cfef73fe4fcefc1}\index{Thrust\_Linearization@{Thrust\_Linearization}!curve\_expo@{curve\_expo}}
+\index{curve\_expo@{curve\_expo}!Thrust\_Linearization@{Thrust\_Linearization}}
+\doxysubsubsection{\texorpdfstring{curve\_expo}{curve\_expo}}
+{\footnotesize\ttfamily \label{class_thrust___linearization_abca72787f0e43a3a3cfef73fe4fcefc1} 
+AP\+\_\+\+Float Thrust\+\_\+\+Linearization\+::curve\+\_\+expo\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_thrust___linearization_a8e7a4891904b785448482c927d6a9fa6}\index{Thrust\_Linearization@{Thrust\_Linearization}!lift\_max@{lift\_max}}
+\index{lift\_max@{lift\_max}!Thrust\_Linearization@{Thrust\_Linearization}}
+\doxysubsubsection{\texorpdfstring{lift\_max}{lift\_max}}
+{\footnotesize\ttfamily \label{class_thrust___linearization_a8e7a4891904b785448482c927d6a9fa6} 
+float Thrust\+\_\+\+Linearization\+::lift\+\_\+max\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_thrust___linearization_a04e097460b86e25bc02b508858ca8e3d}\index{Thrust\_Linearization@{Thrust\_Linearization}!motors@{motors}}
+\index{motors@{motors}!Thrust\_Linearization@{Thrust\_Linearization}}
+\doxysubsubsection{\texorpdfstring{motors}{motors}}
+{\footnotesize\ttfamily \label{class_thrust___linearization_a04e097460b86e25bc02b508858ca8e3d} 
+\mbox{\hyperlink{class_a_p___motors}{AP\+\_\+\+Motors}}\& Thrust\+\_\+\+Linearization\+::motors\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_thrust___linearization_ae18999c6f1318fb084efb01e01aa0f6d}\index{Thrust\_Linearization@{Thrust\_Linearization}!spin\_max@{spin\_max}}
+\index{spin\_max@{spin\_max}!Thrust\_Linearization@{Thrust\_Linearization}}
+\doxysubsubsection{\texorpdfstring{spin\_max}{spin\_max}}
+{\footnotesize\ttfamily \label{class_thrust___linearization_ae18999c6f1318fb084efb01e01aa0f6d} 
+AP\+\_\+\+Float Thrust\+\_\+\+Linearization\+::spin\+\_\+max\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_thrust___linearization_a9003fc57f0c930c8a145114e5d7fe210}\index{Thrust\_Linearization@{Thrust\_Linearization}!spin\_min@{spin\_min}}
+\index{spin\_min@{spin\_min}!Thrust\_Linearization@{Thrust\_Linearization}}
+\doxysubsubsection{\texorpdfstring{spin\_min}{spin\_min}}
+{\footnotesize\ttfamily \label{class_thrust___linearization_a9003fc57f0c930c8a145114e5d7fe210} 
+AP\+\_\+\+Float Thrust\+\_\+\+Linearization\+::spin\+\_\+min\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_thrust___linearization_a0d6660553e81fdb989688a23aeab6e0f}\index{Thrust\_Linearization@{Thrust\_Linearization}!throttle\_limit@{throttle\_limit}}
+\index{throttle\_limit@{throttle\_limit}!Thrust\_Linearization@{Thrust\_Linearization}}
+\doxysubsubsection{\texorpdfstring{throttle\_limit}{throttle\_limit}}
+{\footnotesize\ttfamily \label{class_thrust___linearization_a0d6660553e81fdb989688a23aeab6e0f} 
+float Thrust\+\_\+\+Linearization\+::throttle\+\_\+limit\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_thrust___linearization_a8f6d3924853b627525bba4c29c32b241}\index{Thrust\_Linearization@{Thrust\_Linearization}!var\_info@{var\_info}}
+\index{var\_info@{var\_info}!Thrust\_Linearization@{Thrust\_Linearization}}
+\doxysubsubsection{\texorpdfstring{var\_info}{var\_info}}
+{\footnotesize\ttfamily \label{class_thrust___linearization_a8f6d3924853b627525bba4c29c32b241} 
+const \mbox{\hyperlink{struct_a_p___param_1_1_group_info}{AP\+\_\+\+Param\+::\+Group\+Info}} Thrust\+\_\+\+Linearization\+::var\+\_\+info\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+/\+Users/ywm/\+Desktop/\+Flight/ardupilot/libraries/\+AP\+\_\+\+Motors/\mbox{\hyperlink{_a_p___motors___thrust___linearization_8h}{AP\+\_\+\+Motors\+\_\+\+Thrust\+\_\+\+Linearization.\+h}}\item 
+/\+Users/ywm/\+Desktop/\+Flight/ardupilot/libraries/\+AP\+\_\+\+Motors/\mbox{\hyperlink{_a_p___motors___thrust___linearization_8cpp}{AP\+\_\+\+Motors\+\_\+\+Thrust\+\_\+\+Linearization.\+cpp}}\end{DoxyCompactItemize}

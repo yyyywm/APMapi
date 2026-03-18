@@ -1,0 +1,1733 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.13.2" xml:lang="en-US">
+  <compounddef id="class_a_p___airspeed" kind="class" language="C++" prot="public">
+    <compoundname>AP_Airspeed</compoundname>
+    <includes refid="_a_p___airspeed_8h" local="no">AP_Airspeed.h</includes>
+    <innerclass refid="struct_a_p___airspeed_1_1airspeed__state" prot="private">AP_Airspeed::airspeed_state</innerclass>
+    <sectiondef kind="public-type">
+      <memberdef kind="enum" id="class_a_p___airspeed_1a5fe60e527bcf3fc74c5e08b6d3f14e79" prot="public" static="no" strong="no">
+        <type></type>
+        <name>pitot_tube_order</name>
+        <qualifiedname>AP_Airspeed::pitot_tube_order</qualifiedname>
+        <enumvalue id="class_a_p___airspeed_1a5fe60e527bcf3fc74c5e08b6d3f14e79aab15a46a527e1bf4889bddc31332222a" prot="public">
+          <name>PITOT_TUBE_ORDER_POSITIVE</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_a_p___airspeed_1a5fe60e527bcf3fc74c5e08b6d3f14e79a5f6870ea399dc3d3893009a212282aa9" prot="public">
+          <name>PITOT_TUBE_ORDER_NEGATIVE</name>
+          <initializer>= 1</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_a_p___airspeed_1a5fe60e527bcf3fc74c5e08b6d3f14e79aadd488c9906fa816a58feefd09aab8b2" prot="public">
+          <name>PITOT_TUBE_ORDER_AUTO</name>
+          <initializer>= 2</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="176" column="5" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" bodystart="176" bodyend="178"/>
+      </memberdef>
+      <memberdef kind="enum" id="class_a_p___airspeed_1ae2606c58810cc14ddde2644ef401f55d" prot="public" static="no" strong="no">
+        <type></type>
+        <name>OptionsMask</name>
+        <qualifiedname>AP_Airspeed::OptionsMask</qualifiedname>
+        <enumvalue id="class_a_p___airspeed_1ae2606c58810cc14ddde2644ef401f55da73bf26fed9fafe13a408f5d25707e7b1" prot="public">
+          <name>ON_FAILURE_AHRS_WIND_MAX_DO_DISABLE</name>
+          <initializer>= (1&lt;&lt;0)</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_a_p___airspeed_1ae2606c58810cc14ddde2644ef401f55da6b78973bc5d2cb438cc0765fa370ff07" prot="public">
+          <name>ON_FAILURE_AHRS_WIND_MAX_RECOVERY_DO_REENABLE</name>
+          <initializer>= (1&lt;&lt;1)</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_a_p___airspeed_1ae2606c58810cc14ddde2644ef401f55da3c0c5b004fe542aaf2da5a539aa22fd0" prot="public">
+          <name>DISABLE_VOLTAGE_CORRECTION</name>
+          <initializer>= (1&lt;&lt;2)</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_a_p___airspeed_1ae2606c58810cc14ddde2644ef401f55da40d408d55c08b0ad3e75c8214cc86db6" prot="public">
+          <name>USE_EKF_CONSISTENCY</name>
+          <initializer>= (1&lt;&lt;3)</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_a_p___airspeed_1ae2606c58810cc14ddde2644ef401f55dae4df0d68046a88ca762fc387d4c9f935" prot="public">
+          <name>REPORT_OFFSET</name>
+          <initializer>= (1&lt;&lt;4)</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="180" column="5" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" bodystart="180" bodyend="186"/>
+      </memberdef>
+      <memberdef kind="enum" id="class_a_p___airspeed_1a28fac64070d5958b6f60e9ce5d329e74" prot="public" static="no" strong="no">
+        <type></type>
+        <name>airspeed_type</name>
+        <qualifiedname>AP_Airspeed::airspeed_type</qualifiedname>
+        <enumvalue id="class_a_p___airspeed_1a28fac64070d5958b6f60e9ce5d329e74addc8ea54d6633d54192f428bb33aa104" prot="public">
+          <name>TYPE_NONE</name>
+          <initializer>=0</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_a_p___airspeed_1a28fac64070d5958b6f60e9ce5d329e74a0975db540d936db370d698708553feea" prot="public">
+          <name>TYPE_I2C_MS4525</name>
+          <initializer>=1</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_a_p___airspeed_1a28fac64070d5958b6f60e9ce5d329e74acd1a6c66bf16056b667197aaf48c32bf" prot="public">
+          <name>TYPE_ANALOG</name>
+          <initializer>=2</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_a_p___airspeed_1a28fac64070d5958b6f60e9ce5d329e74ad8362365edb40fd6c8b6c4d63f1c3f97" prot="public">
+          <name>TYPE_I2C_MS5525</name>
+          <initializer>=3</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_a_p___airspeed_1a28fac64070d5958b6f60e9ce5d329e74a41e13c618d983e15e669d1868394a250" prot="public">
+          <name>TYPE_I2C_MS5525_ADDRESS_1</name>
+          <initializer>=4</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_a_p___airspeed_1a28fac64070d5958b6f60e9ce5d329e74af161b354bbcb00f55934ddada42c724e" prot="public">
+          <name>TYPE_I2C_MS5525_ADDRESS_2</name>
+          <initializer>=5</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_a_p___airspeed_1a28fac64070d5958b6f60e9ce5d329e74a076a654ca4145911f7d3e1a0ab4d5c33" prot="public">
+          <name>TYPE_I2C_SDP3X</name>
+          <initializer>=6</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_a_p___airspeed_1a28fac64070d5958b6f60e9ce5d329e74ab759906368a717c8fc931a60e78050b2" prot="public">
+          <name>TYPE_I2C_DLVR_5IN</name>
+          <initializer>=7</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_a_p___airspeed_1a28fac64070d5958b6f60e9ce5d329e74ad6f0cd62402784c987785a490e3744c6" prot="public">
+          <name>TYPE_I2C_DLVR_10IN</name>
+          <initializer>=9</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_a_p___airspeed_1a28fac64070d5958b6f60e9ce5d329e74a5c76413fcd37d4908c36c78b176d3006" prot="public">
+          <name>TYPE_I2C_DLVR_20IN</name>
+          <initializer>=10</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_a_p___airspeed_1a28fac64070d5958b6f60e9ce5d329e74aca4effcf13abf30571a8f2af626729ba" prot="public">
+          <name>TYPE_I2C_DLVR_30IN</name>
+          <initializer>=11</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_a_p___airspeed_1a28fac64070d5958b6f60e9ce5d329e74adbc5b5322d96fcc6b0114af28906bd7b" prot="public">
+          <name>TYPE_I2C_DLVR_60IN</name>
+          <initializer>=12</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_a_p___airspeed_1a28fac64070d5958b6f60e9ce5d329e74a0690146c56f88ec20259aabe4f803d5b" prot="public">
+          <name>TYPE_NMEA_WATER</name>
+          <initializer>=13</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_a_p___airspeed_1a28fac64070d5958b6f60e9ce5d329e74a60cab921f380a206b8fc17b7b2494c6e" prot="public">
+          <name>TYPE_I2C_ASP5033</name>
+          <initializer>=15</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_a_p___airspeed_1a28fac64070d5958b6f60e9ce5d329e74a719d22d539a48e6bd4577c478907ea9b" prot="public">
+          <name>TYPE_AUAV_10IN</name>
+          <initializer>=17</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_a_p___airspeed_1a28fac64070d5958b6f60e9ce5d329e74ae81471941a0bb5b15618e4ea8cd4dde3" prot="public">
+          <name>TYPE_AUAV_5IN</name>
+          <initializer>=18</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_a_p___airspeed_1a28fac64070d5958b6f60e9ce5d329e74a4517e05bbf2629119b14631add027fa9" prot="public">
+          <name>TYPE_AUAV_30IN</name>
+          <initializer>=19</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="188" column="5" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" bodystart="188" bodyend="236"/>
+      </memberdef>
+      <memberdef kind="enum" id="class_a_p___airspeed_1a387f7254276f51f1b6a323da979971aa" prot="public" static="no" strong="yes">
+        <type></type>
+        <name>CalibrationState</name>
+        <qualifiedname>AP_Airspeed::CalibrationState</qualifiedname>
+        <enumvalue id="class_a_p___airspeed_1a387f7254276f51f1b6a323da979971aaa06972acc3aafeb3a65dbd996c8dedc73" prot="public">
+          <name>NOT_STARTED</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_a_p___airspeed_1a387f7254276f51f1b6a323da979971aaaaec09d37d6ae073f7f1167f7daa428b9" prot="public">
+          <name>NOT_REQUIRED_ZERO_OFFSET</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_a_p___airspeed_1a387f7254276f51f1b6a323da979971aaaca69f96c768067fbff6c911ca87bccc9" prot="public">
+          <name>IN_PROGRESS</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_a_p___airspeed_1a387f7254276f51f1b6a323da979971aaad0749aaba8b833466dfcbb0428e4f89c" prot="public">
+          <name>SUCCESS</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_a_p___airspeed_1a387f7254276f51f1b6a323da979971aaab9e14d9b2886bcff408b85aefa780419" prot="public">
+          <name>FAILED</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="260" column="5" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" bodystart="260" bodyend="266"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="friend">
+      <memberdef kind="friend" id="class_a_p___airspeed_1ae5a1fbbd6884d875a9c836524bad190b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>class</type>
+        <definition>friend class AP_Airspeed_Backend</definition>
+        <argsstring></argsstring>
+        <name>AP_Airspeed_Backend</name>
+        <qualifiedname>AP_Airspeed::AP_Airspeed_Backend</qualifiedname>
+        <param>
+          <type><ref refid="class_a_p___airspeed___backend" kindref="compound">AP_Airspeed_Backend</ref></type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="83" column="18" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" bodystart="83" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="class_a_p___airspeed_1af399a129f73b4b75e7c453bdb51358a3" prot="public" static="yes" mutable="no">
+        <type>const struct <ref refid="struct_a_p___param_1_1_group_info" kindref="compound">AP_Param::GroupInfo</ref></type>
+        <definition>const AP_Param::GroupInfo AP_Airspeed::var_info</definition>
+        <argsstring>[]</argsstring>
+        <name>var_info</name>
+        <qualifiedname>AP_Airspeed::var_info</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="174" column="43" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" bodystart="98" bodyend="209"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="class_a_p___airspeed_1ae5e13883f8e997681a969b213cbad4e9" prot="private" static="yes" mutable="no">
+        <type><ref refid="class_a_p___airspeed" kindref="compound">AP_Airspeed</ref> *</type>
+        <definition>AP_Airspeed * AP_Airspeed::_singleton</definition>
+        <argsstring></argsstring>
+        <name>_singleton</name>
+        <qualifiedname>AP_Airspeed::_singleton</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="275" column="24" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" bodystart="275" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="class_a_p___airspeed_1a7cc75e190d3bf25aceeeb29f536659ff" prot="private" static="no" mutable="no">
+        <type>AP_Int8</type>
+        <definition>AP_Int8 AP_Airspeed::_enable</definition>
+        <argsstring></argsstring>
+        <name>_enable</name>
+        <qualifiedname>AP_Airspeed::_enable</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="277" column="13" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" bodystart="277" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_p___airspeed_1aa4ac5108744a4b04eb11043acd6d4bbf" prot="private" static="no" mutable="no">
+        <type>AP_Int8</type>
+        <definition>AP_Int8 AP_Airspeed::primary_sensor</definition>
+        <argsstring></argsstring>
+        <name>primary_sensor</name>
+        <qualifiedname>AP_Airspeed::primary_sensor</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="280" column="13" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" bodystart="280" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_p___airspeed_1aeff64f2b0e0e1312d85720fbc9cd7166" prot="private" static="no" mutable="no">
+        <type>AP_Int8</type>
+        <definition>AP_Int8 AP_Airspeed::max_speed_pcnt</definition>
+        <argsstring></argsstring>
+        <name>max_speed_pcnt</name>
+        <qualifiedname>AP_Airspeed::max_speed_pcnt</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="281" column="13" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" bodystart="281" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_p___airspeed_1a06c23a15750a1866fda02fc2fbd610c1" prot="private" static="no" mutable="no">
+        <type>AP_Int32</type>
+        <definition>AP_Int32 AP_Airspeed::_options</definition>
+        <argsstring></argsstring>
+        <name>_options</name>
+        <qualifiedname>AP_Airspeed::_options</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="282" column="14" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" bodystart="282" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_p___airspeed_1a1654a5f4037d15053bc7a662d211da43" prot="private" static="no" mutable="no">
+        <type>AP_Float</type>
+        <definition>AP_Float AP_Airspeed::_wind_max</definition>
+        <argsstring></argsstring>
+        <name>_wind_max</name>
+        <qualifiedname>AP_Airspeed::_wind_max</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="283" column="14" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" bodystart="283" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_p___airspeed_1a3b5ca192dcbf8848a751886acc2b946c" prot="private" static="no" mutable="no">
+        <type>AP_Float</type>
+        <definition>AP_Float AP_Airspeed::_wind_warn</definition>
+        <argsstring></argsstring>
+        <name>_wind_warn</name>
+        <qualifiedname>AP_Airspeed::_wind_warn</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="284" column="14" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" bodystart="284" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_p___airspeed_1a21b644a56dd396600cff88233dfe847d" prot="private" static="no" mutable="no">
+        <type>AP_Float</type>
+        <definition>AP_Float AP_Airspeed::_wind_gate</definition>
+        <argsstring></argsstring>
+        <name>_wind_gate</name>
+        <qualifiedname>AP_Airspeed::_wind_gate</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="285" column="14" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" bodystart="285" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_p___airspeed_1a68b852e7a4b4b62aca331472ce3e8419" prot="private" static="no" mutable="no">
+        <type><ref refid="class_a_p___airspeed___params" kindref="compound">AP_Airspeed_Params</ref></type>
+        <definition>AP_Airspeed_Params AP_Airspeed::param[AIRSPEED_MAX_SENSORS]</definition>
+        <argsstring>[AIRSPEED_MAX_SENSORS]</argsstring>
+        <name>param</name>
+        <qualifiedname>AP_Airspeed::param</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="287" column="24" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" bodystart="287" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_p___airspeed_1adc6aea205428c39d3ff51f335769647e" prot="private" static="no" mutable="no">
+        <type>struct <ref refid="struct_a_p___airspeed_1_1airspeed__state" kindref="compound">AP_Airspeed::airspeed_state</ref></type>
+        <definition>struct AP_Airspeed::airspeed_state AP_Airspeed::state[AIRSPEED_MAX_SENSORS]</definition>
+        <argsstring>[AIRSPEED_MAX_SENSORS]</argsstring>
+        <name>state</name>
+        <qualifiedname>AP_Airspeed::state</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="325" column="33"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_p___airspeed_1aafbe26145da267f31cc25c6005ae204e" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool AP_Airspeed::calibration_enabled</definition>
+        <argsstring></argsstring>
+        <name>calibration_enabled</name>
+        <qualifiedname>AP_Airspeed::calibration_enabled</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="327" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" bodystart="327" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_p___airspeed_1a55bb3c0d9c379be14922a721659a256e" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool AP_Airspeed::_force_disable_use</definition>
+        <argsstring></argsstring>
+        <name>_force_disable_use</name>
+        <qualifiedname>AP_Airspeed::_force_disable_use</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="330" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" bodystart="330" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_p___airspeed_1a1e2e1e0de2732a77b04ba358d58c1a45" prot="private" static="no" mutable="no">
+        <type>uint8_t</type>
+        <definition>uint8_t AP_Airspeed::primary</definition>
+        <argsstring></argsstring>
+        <name>primary</name>
+        <qualifiedname>AP_Airspeed::primary</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="333" column="13" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" bodystart="333" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_p___airspeed_1a891e28450f972899afe3c4af4d3cd664" prot="private" static="no" mutable="no">
+        <type>uint8_t</type>
+        <definition>uint8_t AP_Airspeed::num_sensors</definition>
+        <argsstring></argsstring>
+        <name>num_sensors</name>
+        <qualifiedname>AP_Airspeed::num_sensors</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="334" column="13" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" bodystart="334" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_p___airspeed_1a8fb04cbcabf1be9782b8c9482f200ea2" prot="private" static="no" mutable="no">
+        <type>uint8_t</type>
+        <definition>uint8_t AP_Airspeed::last_user_primary</definition>
+        <argsstring></argsstring>
+        <name>last_user_primary</name>
+        <qualifiedname>AP_Airspeed::last_user_primary</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="337" column="13" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" bodystart="337" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_p___airspeed_1ac5e344d640297f0567d4a208a273b3c5" prot="private" static="no" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t AP_Airspeed::_log_bit</definition>
+        <argsstring></argsstring>
+        <name>_log_bit</name>
+        <qualifiedname>AP_Airspeed::_log_bit</qualifiedname>
+        <initializer>= -1</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="339" column="14" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" bodystart="339" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_p___airspeed_1ab7acb1a2e812dabbf0a0cb4eebc7b851" prot="private" static="no" mutable="no">
+        <type><ref refid="class_a_p___airspeed___backend" kindref="compound">AP_Airspeed_Backend</ref> *</type>
+        <definition>AP_Airspeed_Backend* AP_Airspeed::sensor[AIRSPEED_MAX_SENSORS]</definition>
+        <argsstring>[AIRSPEED_MAX_SENSORS]</argsstring>
+        <name>sensor</name>
+        <qualifiedname>AP_Airspeed::sensor</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="369" column="25" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" bodystart="369" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_p___airspeed_1a66e50c03fea9586cc259e68f6870d3de" prot="private" static="no" mutable="no">
+        <type>const AP_FixedWing *</type>
+        <definition>const AP_FixedWing* AP_Airspeed::fixed_wing_parameters</definition>
+        <argsstring></argsstring>
+        <name>fixed_wing_parameters</name>
+        <qualifiedname>AP_Airspeed::fixed_wing_parameters</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="375" column="24" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" bodystart="375" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_a_p___airspeed_1ab3f44b666b8fd9389ea97a868139d1a7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AP_Airspeed::AP_Airspeed</definition>
+        <argsstring>()</argsstring>
+        <name>AP_Airspeed</name>
+        <qualifiedname>AP_Airspeed::AP_Airspeed</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="86" column="5" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.cpp" bodystart="218" bodyend="233"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___airspeed_1a341abf569fd3f03f96ef792a992c2fd1" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_Airspeed::set_fixedwing_parameters</definition>
+        <argsstring>(const class AP_FixedWing *_fixed_wing_parameters)</argsstring>
+        <name>set_fixedwing_parameters</name>
+        <qualifiedname>AP_Airspeed::set_fixedwing_parameters</qualifiedname>
+        <param>
+          <type>const class AP_FixedWing *</type>
+          <declname>_fixed_wing_parameters</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="88" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.cpp" bodystart="235" bodyend="238"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___airspeed_1a7499575104f24c6502e1148c353d9637" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_Airspeed::init</definition>
+        <argsstring>(void)</argsstring>
+        <name>init</name>
+        <qualifiedname>AP_Airspeed::init</qualifiedname>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="90" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.cpp" bodystart="338" bodyend="361"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___airspeed_1a79e1c8c2181a403fd1d99a5669fc4795" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_Airspeed::allocate</definition>
+        <argsstring>()</argsstring>
+        <name>allocate</name>
+        <qualifiedname>AP_Airspeed::allocate</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="91" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.cpp" bodystart="363" bodyend="512"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___airspeed_1adb993637a352f21741ad33ba0ac40f37" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_Airspeed::set_log_bit</definition>
+        <argsstring>(uint32_t log_bit)</argsstring>
+        <name>set_log_bit</name>
+        <qualifiedname>AP_Airspeed::set_log_bit</qualifiedname>
+        <param>
+          <type>uint32_t</type>
+          <declname>log_bit</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="95" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" bodystart="95" bodyend="95"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___airspeed_1a3915d95b7ddc3cfea7c0526888406128" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_Airspeed::set_calibration_enabled</definition>
+        <argsstring>(bool enable)</argsstring>
+        <name>set_calibration_enabled</name>
+        <qualifiedname>AP_Airspeed::set_calibration_enabled</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>enable</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="99" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" bodystart="99" bodyend="99"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___airspeed_1a694a19befdc15d84bccbbae3c348f52d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_Airspeed::update</definition>
+        <argsstring>(void)</argsstring>
+        <name>update</name>
+        <qualifiedname>AP_Airspeed::update</qualifiedname>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="103" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.cpp" bodystart="791" bodyend="829"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___airspeed_1afb7c91590b3efc00ee2d72cc6bcc856f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_Airspeed::calibrate</definition>
+        <argsstring>(bool in_startup)</argsstring>
+        <name>calibrate</name>
+        <qualifiedname>AP_Airspeed::calibrate</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>in_startup</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="107" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.cpp" bodystart="528" bodyend="572"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___airspeed_1a02885c320f3cedbc08c02bc8894aba04" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>float</type>
+        <definition>float AP_Airspeed::get_airspeed</definition>
+        <argsstring>(uint8_t i) const</argsstring>
+        <name>get_airspeed</name>
+        <qualifiedname>AP_Airspeed::get_airspeed</qualifiedname>
+        <param>
+          <type>uint8_t</type>
+          <declname>i</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="110" column="11" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.cpp" bodystart="1002" bodyend="1008"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___airspeed_1ab82c0541f8a638719b255bc3c973df80" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>float</type>
+        <definition>float AP_Airspeed::get_airspeed</definition>
+        <argsstring>(void) const</argsstring>
+        <name>get_airspeed</name>
+        <qualifiedname>AP_Airspeed::get_airspeed</qualifiedname>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="111" column="11" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" bodystart="111" bodyend="111"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___airspeed_1af5df43c2989bfc8fb20a3099eef726e5" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>float</type>
+        <definition>float AP_Airspeed::get_raw_airspeed</definition>
+        <argsstring>(uint8_t i) const</argsstring>
+        <name>get_raw_airspeed</name>
+        <qualifiedname>AP_Airspeed::get_raw_airspeed</qualifiedname>
+        <param>
+          <type>uint8_t</type>
+          <declname>i</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="114" column="11" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.cpp" bodystart="1011" bodyend="1017"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___airspeed_1ab94424cff1556776d75bda1f86fc2051" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>float</type>
+        <definition>float AP_Airspeed::get_raw_airspeed</definition>
+        <argsstring>(void) const</argsstring>
+        <name>get_raw_airspeed</name>
+        <qualifiedname>AP_Airspeed::get_raw_airspeed</qualifiedname>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="115" column="11" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" bodystart="115" bodyend="115"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___airspeed_1a5206cb80ff27b07ba5e08a90af9035b6" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>float</type>
+        <definition>float AP_Airspeed::get_airspeed_ratio</definition>
+        <argsstring>(uint8_t i) const</argsstring>
+        <name>get_airspeed_ratio</name>
+        <qualifiedname>AP_Airspeed::get_airspeed_ratio</qualifiedname>
+        <param>
+          <type>uint8_t</type>
+          <declname>i</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="118" column="11" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" bodystart="118" bodyend="124"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___airspeed_1ac49c3a89a936849d9fe8f50fa5db6095" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>float</type>
+        <definition>float AP_Airspeed::get_airspeed_ratio</definition>
+        <argsstring>(void) const</argsstring>
+        <name>get_airspeed_ratio</name>
+        <qualifiedname>AP_Airspeed::get_airspeed_ratio</qualifiedname>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="125" column="11" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" bodystart="125" bodyend="125"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___airspeed_1a41abcf6912fe9b984d696b7cd184d550" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_Airspeed::get_temperature</definition>
+        <argsstring>(uint8_t i, float &amp;temperature) const</argsstring>
+        <name>get_temperature</name>
+        <qualifiedname>AP_Airspeed::get_temperature</qualifiedname>
+        <param>
+          <type>uint8_t</type>
+          <declname>i</declname>
+        </param>
+        <param>
+          <type>float &amp;</type>
+          <declname>temperature</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="128" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.cpp" bodystart="515" bodyend="524"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___airspeed_1aa6051558bfa4b7d3c25a7aaa8b2fe496" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_Airspeed::get_temperature</definition>
+        <argsstring>(float &amp;temperature) const</argsstring>
+        <name>get_temperature</name>
+        <qualifiedname>AP_Airspeed::get_temperature</qualifiedname>
+        <param>
+          <type>float &amp;</type>
+          <declname>temperature</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="129" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" bodystart="129" bodyend="129"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___airspeed_1ad301675707f06819f34075afab7e9fbb" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_Airspeed::set_airspeed_ratio</definition>
+        <argsstring>(uint8_t i, float ratio)</argsstring>
+        <name>set_airspeed_ratio</name>
+        <qualifiedname>AP_Airspeed::set_airspeed_ratio</qualifiedname>
+        <param>
+          <type>uint8_t</type>
+          <declname>i</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>ratio</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="133" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" bodystart="133" bodyend="135"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___airspeed_1a8f3466a0748362a3d2b39624babb0a81" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_Airspeed::set_airspeed_ratio</definition>
+        <argsstring>(float ratio)</argsstring>
+        <name>set_airspeed_ratio</name>
+        <qualifiedname>AP_Airspeed::set_airspeed_ratio</qualifiedname>
+        <param>
+          <type>float</type>
+          <declname>ratio</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="136" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" bodystart="136" bodyend="136"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___airspeed_1aaf33aa667bfae26a81099a47e41212ce" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_Airspeed::use</definition>
+        <argsstring>(uint8_t i) const</argsstring>
+        <name>use</name>
+        <qualifiedname>AP_Airspeed::use</qualifiedname>
+        <param>
+          <type>uint8_t</type>
+          <declname>i</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="140" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.cpp" bodystart="931" bodyend="953"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___airspeed_1a81cc77a3b3c952151261b53fc4467443" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_Airspeed::use</definition>
+        <argsstring>(void) const</argsstring>
+        <name>use</name>
+        <qualifiedname>AP_Airspeed::use</qualifiedname>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="141" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" bodystart="141" bodyend="141"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___airspeed_1af6728a0260ffe4dcd5bc075e85e978ef" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_Airspeed::force_disable_use</definition>
+        <argsstring>(bool value)</argsstring>
+        <name>force_disable_use</name>
+        <qualifiedname>AP_Airspeed::force_disable_use</qualifiedname>
+        <param>
+          <type>bool</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="144" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" bodystart="144" bodyend="146"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___airspeed_1aa17de10e34d65c132353ddc6373f0e99" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_Airspeed::enabled</definition>
+        <argsstring>(uint8_t i) const</argsstring>
+        <name>enabled</name>
+        <qualifiedname>AP_Airspeed::enabled</qualifiedname>
+        <param>
+          <type>uint8_t</type>
+          <declname>i</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="149" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.cpp" bodystart="976" bodyend="984"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___airspeed_1a86b49520d90ba23d15fb79614605e522" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_Airspeed::enabled</definition>
+        <argsstring>(void) const</argsstring>
+        <name>enabled</name>
+        <qualifiedname>AP_Airspeed::enabled</qualifiedname>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="150" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" bodystart="150" bodyend="150"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___airspeed_1ae49f4cf8da709c27d7a713eaa7f1eefa" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>float</type>
+        <definition>float AP_Airspeed::get_differential_pressure</definition>
+        <argsstring>(uint8_t i) const</argsstring>
+        <name>get_differential_pressure</name>
+        <qualifiedname>AP_Airspeed::get_differential_pressure</qualifiedname>
+        <param>
+          <type>uint8_t</type>
+          <declname>i</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="153" column="11" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.cpp" bodystart="1020" bodyend="1025"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___airspeed_1a0786aed3054f8798262803767d7d4ced" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>float</type>
+        <definition>float AP_Airspeed::get_differential_pressure</definition>
+        <argsstring>(void) const</argsstring>
+        <name>get_differential_pressure</name>
+        <qualifiedname>AP_Airspeed::get_differential_pressure</qualifiedname>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="154" column="11" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" bodystart="154" bodyend="154"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___airspeed_1ac6be10dda7f4ce96b0e9fd6d30ea9c85" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_Airspeed::update_calibration</definition>
+        <argsstring>(const Vector3f &amp;vground, int16_t max_airspeed_allowed_during_cal)</argsstring>
+        <name>update_calibration</name>
+        <qualifiedname>AP_Airspeed::update_calibration</qualifiedname>
+        <param>
+          <type>const Vector3f &amp;</type>
+          <declname>vground</declname>
+        </param>
+        <param>
+          <type>int16_t</type>
+          <declname>max_airspeed_allowed_during_cal</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="157" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/Airspeed_Calibration.cpp" bodystart="169" bodyend="177"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___airspeed_1a1f93ae84c30efc1375765b835004e7a9" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_Airspeed::healthy</definition>
+        <argsstring>(uint8_t i) const</argsstring>
+        <name>healthy</name>
+        <qualifiedname>AP_Airspeed::healthy</qualifiedname>
+        <param>
+          <type>uint8_t</type>
+          <declname>i</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="160" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.cpp" bodystart="987" bodyend="999"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___airspeed_1a8aa12f7192b881def04e782ae04835a9" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_Airspeed::healthy</definition>
+        <argsstring>(void) const</argsstring>
+        <name>healthy</name>
+        <qualifiedname>AP_Airspeed::healthy</qualifiedname>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="161" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" bodystart="161" bodyend="161"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___airspeed_1a026632eec4016aa6508389cd8ccf385d" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_Airspeed::all_healthy</definition>
+        <argsstring>(void) const</argsstring>
+        <name>all_healthy</name>
+        <qualifiedname>AP_Airspeed::all_healthy</qualifiedname>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="164" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.cpp" bodystart="958" bodyend="966"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___airspeed_1a871b19d05ef2261d27e08c60f74ac9ce" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>uint32_t</type>
+        <definition>uint32_t AP_Airspeed::last_update_ms</definition>
+        <argsstring>(uint8_t i) const</argsstring>
+        <name>last_update_ms</name>
+        <qualifiedname>AP_Airspeed::last_update_ms</qualifiedname>
+        <param>
+          <type>uint8_t</type>
+          <declname>i</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="167" column="14" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" bodystart="167" bodyend="167"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___airspeed_1aed767be73f4d7f858c2610223c84971e" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>uint32_t</type>
+        <definition>uint32_t AP_Airspeed::last_update_ms</definition>
+        <argsstring>(void) const</argsstring>
+        <name>last_update_ms</name>
+        <qualifiedname>AP_Airspeed::last_update_ms</qualifiedname>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="168" column="14" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" bodystart="168" bodyend="168"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___airspeed_1a74526546605e6ece5a67890c3dcd6967" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>uint8_t</type>
+        <definition>uint8_t AP_Airspeed::get_primary</definition>
+        <argsstring>(void) const</argsstring>
+        <name>get_primary</name>
+        <qualifiedname>AP_Airspeed::get_primary</qualifiedname>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="239" column="13" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" bodystart="239" bodyend="239"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___airspeed_1aab8ee529218d74a3fc29b3aa3a78b2f9" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>uint8_t</type>
+        <definition>uint8_t AP_Airspeed::get_num_sensors</definition>
+        <argsstring>(void) const</argsstring>
+        <name>get_num_sensors</name>
+        <qualifiedname>AP_Airspeed::get_num_sensors</qualifiedname>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="242" column="13" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" bodystart="242" bodyend="242"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___airspeed_1afd418b54591fe4b46fec540fa740b8cb" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>float</type>
+        <definition>float AP_Airspeed::get_corrected_pressure</definition>
+        <argsstring>(uint8_t i) const</argsstring>
+        <name>get_corrected_pressure</name>
+        <qualifiedname>AP_Airspeed::get_corrected_pressure</qualifiedname>
+        <param>
+          <type>uint8_t</type>
+          <declname>i</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="247" column="11" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.cpp" bodystart="1028" bodyend="1033"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___airspeed_1ad726cb155dae53f791866de0a6e7efc5" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>float</type>
+        <definition>float AP_Airspeed::get_corrected_pressure</definition>
+        <argsstring>(void) const</argsstring>
+        <name>get_corrected_pressure</name>
+        <qualifiedname>AP_Airspeed::get_corrected_pressure</qualifiedname>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="248" column="11" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" bodystart="248" bodyend="250"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___airspeed_1a4bd2b71e32fa79eed03ff26744c94803" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="class_a_p___airspeed_1a387f7254276f51f1b6a323da979971aa" kindref="member">CalibrationState</ref></type>
+        <definition>AP_Airspeed::CalibrationState AP_Airspeed::get_calibration_state</definition>
+        <argsstring>() const</argsstring>
+        <name>get_calibration_state</name>
+        <qualifiedname>AP_Airspeed::get_calibration_state</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="269" column="22" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.cpp" bodystart="623" bodyend="643"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___airspeed_1aa29a9f9819fda4d4ca36251da883f5de" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_Airspeed::arming_checks</definition>
+        <argsstring>(size_t buflen, char *buffer) const</argsstring>
+        <name>arming_checks</name>
+        <qualifiedname>AP_Airspeed::arming_checks</qualifiedname>
+        <param>
+          <type>size_t</type>
+          <declname>buflen</declname>
+        </param>
+        <param>
+          <type>char *</type>
+          <declname>buffer</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="272" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.cpp" bodystart="1059" bodyend="1102"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_a_p___airspeed_1af8fe29e897226fc9e3f797c67e4c31fa" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="class_a_p___airspeed" kindref="compound">AP_Airspeed</ref> *</type>
+        <definition>static AP_Airspeed * AP_Airspeed::get_singleton</definition>
+        <argsstring>()</argsstring>
+        <name>get_singleton</name>
+        <qualifiedname>AP_Airspeed::get_singleton</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="244" column="24" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" bodystart="244" bodyend="244"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="class_a_p___airspeed_1ab77effd1e8538594b0d10180d027ba2f" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_Airspeed::lib_enabled</definition>
+        <argsstring>() const</argsstring>
+        <name>lib_enabled</name>
+        <qualifiedname>AP_Airspeed::lib_enabled</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="278" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.cpp" bodystart="968" bodyend="973"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___airspeed_1acccc2efc4ab9b5dbcf4932fb422cbae7" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_Airspeed::read</definition>
+        <argsstring>(uint8_t i)</argsstring>
+        <name>read</name>
+        <qualifiedname>AP_Airspeed::read</qualifiedname>
+        <param>
+          <type>uint8_t</type>
+          <declname>i</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="341" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.cpp" bodystart="646" bodyend="713"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___airspeed_1af0bd8829d6255a1911c93b9937391250" prot="private" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>float</type>
+        <definition>float AP_Airspeed::get_health_probability</definition>
+        <argsstring>(uint8_t i) const</argsstring>
+        <name>get_health_probability</name>
+        <qualifiedname>AP_Airspeed::get_health_probability</qualifiedname>
+        <param>
+          <type>uint8_t</type>
+          <declname>i</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="344" column="11" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" bodystart="344" bodyend="346"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___airspeed_1a2620644e8dd8aadd023f0e5524ec5291" prot="private" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>float</type>
+        <definition>float AP_Airspeed::get_health_probability</definition>
+        <argsstring>(void) const</argsstring>
+        <name>get_health_probability</name>
+        <qualifiedname>AP_Airspeed::get_health_probability</qualifiedname>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="347" column="11" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" bodystart="347" bodyend="349"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___airspeed_1ac167e687951155caca27b950340f0e97" prot="private" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>float</type>
+        <definition>float AP_Airspeed::get_test_ratio</definition>
+        <argsstring>(uint8_t i) const</argsstring>
+        <name>get_test_ratio</name>
+        <qualifiedname>AP_Airspeed::get_test_ratio</qualifiedname>
+        <param>
+          <type>uint8_t</type>
+          <declname>i</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="352" column="11" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" bodystart="352" bodyend="354"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___airspeed_1a80130b8764676a21f84878e7307eab91" prot="private" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>float</type>
+        <definition>float AP_Airspeed::get_test_ratio</definition>
+        <argsstring>(void) const</argsstring>
+        <name>get_test_ratio</name>
+        <qualifiedname>AP_Airspeed::get_test_ratio</qualifiedname>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="355" column="11" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" bodystart="355" bodyend="357"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___airspeed_1a4fcbb494a95e1043ef3242d7524cce90" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_Airspeed::update_calibration</definition>
+        <argsstring>(uint8_t i, float raw_pressure)</argsstring>
+        <name>update_calibration</name>
+        <qualifiedname>AP_Airspeed::update_calibration</qualifiedname>
+        <param>
+          <type>uint8_t</type>
+          <declname>i</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>raw_pressure</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="359" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.cpp" bodystart="577" bodyend="620"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___airspeed_1aff2f7adfe0276998bb1fad214d192cda" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_Airspeed::update_calibration</definition>
+        <argsstring>(uint8_t i, const Vector3f &amp;vground, int16_t max_airspeed_allowed_during_cal)</argsstring>
+        <name>update_calibration</name>
+        <qualifiedname>AP_Airspeed::update_calibration</qualifiedname>
+        <param>
+          <type>uint8_t</type>
+          <declname>i</declname>
+        </param>
+        <param>
+          <type>const Vector3f &amp;</type>
+          <declname>vground</declname>
+        </param>
+        <param>
+          <type>int16_t</type>
+          <declname>max_airspeed_allowed_during_cal</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="360" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/Airspeed_Calibration.cpp" bodystart="117" bodyend="164"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___airspeed_1a7398c15d4d5cb2762b7abb71659f7e37" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_Airspeed::send_airspeed_calibration</definition>
+        <argsstring>(const Vector3f &amp;vg)</argsstring>
+        <name>send_airspeed_calibration</name>
+        <qualifiedname>AP_Airspeed::send_airspeed_calibration</qualifiedname>
+        <param>
+          <type>const Vector3f &amp;</type>
+          <declname>vg</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="361" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___airspeed_1a28516331bfddd9c8eaf31114c4893009" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>float</type>
+        <definition>float AP_Airspeed::get_offset</definition>
+        <argsstring>(uint8_t i) const</argsstring>
+        <name>get_offset</name>
+        <qualifiedname>AP_Airspeed::get_offset</qualifiedname>
+        <param>
+          <type>uint8_t</type>
+          <declname>i</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="363" column="11" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.cpp" bodystart="1036" bodyend="1045"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___airspeed_1aa1d987e4060ba1751e6be89f7f51a9b5" prot="private" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>float</type>
+        <definition>float AP_Airspeed::get_offset</definition>
+        <argsstring>(void) const</argsstring>
+        <name>get_offset</name>
+        <qualifiedname>AP_Airspeed::get_offset</qualifiedname>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="364" column="11" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" bodystart="364" bodyend="364"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___airspeed_1a454316cc394033c2f636a5e86f9f49f8" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_Airspeed::check_sensor_failures</definition>
+        <argsstring>()</argsstring>
+        <name>check_sensor_failures</name>
+        <qualifiedname>AP_Airspeed::check_sensor_failures</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="366" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed_Health.cpp" bodystart="14" bodyend="21"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___airspeed_1aebcdd0d7d5c8b342a59f8abf28c31d86" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_Airspeed::check_sensor_ahrs_wind_max_failures</definition>
+        <argsstring>(uint8_t i)</argsstring>
+        <name>check_sensor_ahrs_wind_max_failures</name>
+        <qualifiedname>AP_Airspeed::check_sensor_ahrs_wind_max_failures</qualifiedname>
+        <param>
+          <type>uint8_t</type>
+          <declname>i</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="367" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed_Health.cpp" bodystart="23" bodyend="126"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___airspeed_1ac4301d128dccde68d647bc3c191d6461" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_Airspeed::Log_Airspeed</definition>
+        <argsstring>()</argsstring>
+        <name>Log_Airspeed</name>
+        <qualifiedname>AP_Airspeed::Log_Airspeed</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="371" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___airspeed_1a46530aeab7b4604a07bfbd14a948d13c" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_Airspeed::add_backend</definition>
+        <argsstring>(AP_Airspeed_Backend *backend)</argsstring>
+        <name>add_backend</name>
+        <qualifiedname>AP_Airspeed::add_backend</qualifiedname>
+        <param>
+          <type><ref refid="class_a_p___airspeed___backend" kindref="compound">AP_Airspeed_Backend</ref> *</type>
+          <declname>backend</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="373" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.cpp" bodystart="243" bodyend="259"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___airspeed_1ab8bcd187bf41538705278aaa92889328" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_Airspeed::convert_per_instance</definition>
+        <argsstring>()</argsstring>
+        <name>convert_per_instance</name>
+        <qualifiedname>AP_Airspeed::convert_per_instance</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="377" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.cpp" bodystart="273" bodyend="336"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___airspeed_1abf0c569dd63ae64598e98b56098b2fb4" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint8_t</type>
+        <definition>uint8_t AP_Airspeed::select_primary</definition>
+        <argsstring>()</argsstring>
+        <name>select_primary</name>
+        <qualifiedname>AP_Airspeed::select_primary</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="380" column="13" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.cpp" bodystart="716" bodyend="788"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>AP_Airspeed</label>
+        <link refid="class_a_p___airspeed"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>var_info</edgelabel>
+        </childnode>
+        <childnode refid="1" relation="usage">
+          <edgelabel>_singleton</edgelabel>
+        </childnode>
+        <childnode refid="3" relation="usage">
+          <edgelabel>param</edgelabel>
+        </childnode>
+        <childnode refid="6" relation="usage">
+          <edgelabel>state</edgelabel>
+        </childnode>
+        <childnode refid="8" relation="usage">
+          <edgelabel>sensor</edgelabel>
+        </childnode>
+      </node>
+      <node id="6">
+        <label>AP_Airspeed::airspeed_state</label>
+        <link refid="struct_a_p___airspeed_1_1airspeed__state"/>
+        <childnode refid="7" relation="usage">
+          <edgelabel>calibration</edgelabel>
+        </childnode>
+      </node>
+      <node id="8">
+        <label>AP_Airspeed_Backend</label>
+        <link refid="class_a_p___airspeed___backend"/>
+        <childnode refid="1" relation="usage">
+          <edgelabel>frontend</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>AP_Airspeed_Params</label>
+        <link refid="class_a_p___airspeed___params"/>
+        <childnode refid="4" relation="usage">
+          <edgelabel>skip_cal</edgelabel>
+        </childnode>
+        <childnode refid="2" relation="usage">
+          <edgelabel>var_info</edgelabel>
+        </childnode>
+      </node>
+      <node id="4">
+        <label>AP_Enum&lt; SkipCalType &gt;</label>
+        <link refid="class_a_p___enum"/>
+        <childnode refid="5" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>AP_Int8</label>
+      </node>
+      <node id="2">
+        <label>AP_Param::GroupInfo</label>
+        <link refid="struct_a_p___param_1_1_group_info"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>group_info</edgelabel>
+          <edgelabel>group_info_ptr</edgelabel>
+        </childnode>
+      </node>
+      <node id="7">
+        <label>Airspeed_Calibration</label>
+        <link refid="class_airspeed___calibration"/>
+      </node>
+    </collaborationgraph>
+    <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" line="80" column="1" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Airspeed/AP_Airspeed.h" bodystart="81" bodyend="382"/>
+    <listofallmembers>
+      <member refid="class_a_p___airspeed_1a7cc75e190d3bf25aceeeb29f536659ff" prot="private" virt="non-virtual"><scope>AP_Airspeed</scope><name>_enable</name></member>
+      <member refid="class_a_p___airspeed_1a55bb3c0d9c379be14922a721659a256e" prot="private" virt="non-virtual"><scope>AP_Airspeed</scope><name>_force_disable_use</name></member>
+      <member refid="class_a_p___airspeed_1ac5e344d640297f0567d4a208a273b3c5" prot="private" virt="non-virtual"><scope>AP_Airspeed</scope><name>_log_bit</name></member>
+      <member refid="class_a_p___airspeed_1a06c23a15750a1866fda02fc2fbd610c1" prot="private" virt="non-virtual"><scope>AP_Airspeed</scope><name>_options</name></member>
+      <member refid="class_a_p___airspeed_1ae5e13883f8e997681a969b213cbad4e9" prot="private" virt="non-virtual"><scope>AP_Airspeed</scope><name>_singleton</name></member>
+      <member refid="class_a_p___airspeed_1a21b644a56dd396600cff88233dfe847d" prot="private" virt="non-virtual"><scope>AP_Airspeed</scope><name>_wind_gate</name></member>
+      <member refid="class_a_p___airspeed_1a1654a5f4037d15053bc7a662d211da43" prot="private" virt="non-virtual"><scope>AP_Airspeed</scope><name>_wind_max</name></member>
+      <member refid="class_a_p___airspeed_1a3b5ca192dcbf8848a751886acc2b946c" prot="private" virt="non-virtual"><scope>AP_Airspeed</scope><name>_wind_warn</name></member>
+      <member refid="class_a_p___airspeed_1a46530aeab7b4604a07bfbd14a948d13c" prot="private" virt="non-virtual"><scope>AP_Airspeed</scope><name>add_backend</name></member>
+      <member refid="class_a_p___airspeed_1a28fac64070d5958b6f60e9ce5d329e74" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>airspeed_type</name></member>
+      <member refid="class_a_p___airspeed_1a026632eec4016aa6508389cd8ccf385d" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>all_healthy</name></member>
+      <member refid="class_a_p___airspeed_1a79e1c8c2181a403fd1d99a5669fc4795" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>allocate</name></member>
+      <member refid="class_a_p___airspeed_1ab3f44b666b8fd9389ea97a868139d1a7" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>AP_Airspeed</name></member>
+      <member refid="class_a_p___airspeed_1ae5a1fbbd6884d875a9c836524bad190b" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>AP_Airspeed_Backend</name></member>
+      <member refid="class_a_p___airspeed_1aa29a9f9819fda4d4ca36251da883f5de" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>arming_checks</name></member>
+      <member refid="class_a_p___airspeed_1afb7c91590b3efc00ee2d72cc6bcc856f" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>calibrate</name></member>
+      <member refid="class_a_p___airspeed_1aafbe26145da267f31cc25c6005ae204e" prot="private" virt="non-virtual"><scope>AP_Airspeed</scope><name>calibration_enabled</name></member>
+      <member refid="class_a_p___airspeed_1a387f7254276f51f1b6a323da979971aa" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>CalibrationState</name></member>
+      <member refid="class_a_p___airspeed_1aebcdd0d7d5c8b342a59f8abf28c31d86" prot="private" virt="non-virtual"><scope>AP_Airspeed</scope><name>check_sensor_ahrs_wind_max_failures</name></member>
+      <member refid="class_a_p___airspeed_1a454316cc394033c2f636a5e86f9f49f8" prot="private" virt="non-virtual"><scope>AP_Airspeed</scope><name>check_sensor_failures</name></member>
+      <member refid="class_a_p___airspeed_1ab8bcd187bf41538705278aaa92889328" prot="private" virt="non-virtual"><scope>AP_Airspeed</scope><name>convert_per_instance</name></member>
+      <member refid="class_a_p___airspeed_1ae2606c58810cc14ddde2644ef401f55da3c0c5b004fe542aaf2da5a539aa22fd0" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>DISABLE_VOLTAGE_CORRECTION</name></member>
+      <member refid="class_a_p___airspeed_1aa17de10e34d65c132353ddc6373f0e99" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>enabled</name></member>
+      <member refid="class_a_p___airspeed_1a86b49520d90ba23d15fb79614605e522" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>enabled</name></member>
+      <member refid="class_a_p___airspeed_1a66e50c03fea9586cc259e68f6870d3de" prot="private" virt="non-virtual"><scope>AP_Airspeed</scope><name>fixed_wing_parameters</name></member>
+      <member refid="class_a_p___airspeed_1af6728a0260ffe4dcd5bc075e85e978ef" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>force_disable_use</name></member>
+      <member refid="class_a_p___airspeed_1a02885c320f3cedbc08c02bc8894aba04" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>get_airspeed</name></member>
+      <member refid="class_a_p___airspeed_1ab82c0541f8a638719b255bc3c973df80" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>get_airspeed</name></member>
+      <member refid="class_a_p___airspeed_1a5206cb80ff27b07ba5e08a90af9035b6" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>get_airspeed_ratio</name></member>
+      <member refid="class_a_p___airspeed_1ac49c3a89a936849d9fe8f50fa5db6095" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>get_airspeed_ratio</name></member>
+      <member refid="class_a_p___airspeed_1a4bd2b71e32fa79eed03ff26744c94803" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>get_calibration_state</name></member>
+      <member refid="class_a_p___airspeed_1afd418b54591fe4b46fec540fa740b8cb" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>get_corrected_pressure</name></member>
+      <member refid="class_a_p___airspeed_1ad726cb155dae53f791866de0a6e7efc5" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>get_corrected_pressure</name></member>
+      <member refid="class_a_p___airspeed_1ae49f4cf8da709c27d7a713eaa7f1eefa" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>get_differential_pressure</name></member>
+      <member refid="class_a_p___airspeed_1a0786aed3054f8798262803767d7d4ced" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>get_differential_pressure</name></member>
+      <member refid="class_a_p___airspeed_1af0bd8829d6255a1911c93b9937391250" prot="private" virt="non-virtual"><scope>AP_Airspeed</scope><name>get_health_probability</name></member>
+      <member refid="class_a_p___airspeed_1a2620644e8dd8aadd023f0e5524ec5291" prot="private" virt="non-virtual"><scope>AP_Airspeed</scope><name>get_health_probability</name></member>
+      <member refid="class_a_p___airspeed_1aab8ee529218d74a3fc29b3aa3a78b2f9" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>get_num_sensors</name></member>
+      <member refid="class_a_p___airspeed_1a28516331bfddd9c8eaf31114c4893009" prot="private" virt="non-virtual"><scope>AP_Airspeed</scope><name>get_offset</name></member>
+      <member refid="class_a_p___airspeed_1aa1d987e4060ba1751e6be89f7f51a9b5" prot="private" virt="non-virtual"><scope>AP_Airspeed</scope><name>get_offset</name></member>
+      <member refid="class_a_p___airspeed_1a74526546605e6ece5a67890c3dcd6967" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>get_primary</name></member>
+      <member refid="class_a_p___airspeed_1af5df43c2989bfc8fb20a3099eef726e5" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>get_raw_airspeed</name></member>
+      <member refid="class_a_p___airspeed_1ab94424cff1556776d75bda1f86fc2051" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>get_raw_airspeed</name></member>
+      <member refid="class_a_p___airspeed_1af8fe29e897226fc9e3f797c67e4c31fa" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>get_singleton</name></member>
+      <member refid="class_a_p___airspeed_1a41abcf6912fe9b984d696b7cd184d550" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>get_temperature</name></member>
+      <member refid="class_a_p___airspeed_1aa6051558bfa4b7d3c25a7aaa8b2fe496" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>get_temperature</name></member>
+      <member refid="class_a_p___airspeed_1ac167e687951155caca27b950340f0e97" prot="private" virt="non-virtual"><scope>AP_Airspeed</scope><name>get_test_ratio</name></member>
+      <member refid="class_a_p___airspeed_1a80130b8764676a21f84878e7307eab91" prot="private" virt="non-virtual"><scope>AP_Airspeed</scope><name>get_test_ratio</name></member>
+      <member refid="class_a_p___airspeed_1a1f93ae84c30efc1375765b835004e7a9" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>healthy</name></member>
+      <member refid="class_a_p___airspeed_1a8aa12f7192b881def04e782ae04835a9" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>healthy</name></member>
+      <member refid="class_a_p___airspeed_1a7499575104f24c6502e1148c353d9637" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>init</name></member>
+      <member refid="class_a_p___airspeed_1a871b19d05ef2261d27e08c60f74ac9ce" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>last_update_ms</name></member>
+      <member refid="class_a_p___airspeed_1aed767be73f4d7f858c2610223c84971e" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>last_update_ms</name></member>
+      <member refid="class_a_p___airspeed_1a8fb04cbcabf1be9782b8c9482f200ea2" prot="private" virt="non-virtual"><scope>AP_Airspeed</scope><name>last_user_primary</name></member>
+      <member refid="class_a_p___airspeed_1ab77effd1e8538594b0d10180d027ba2f" prot="private" virt="non-virtual"><scope>AP_Airspeed</scope><name>lib_enabled</name></member>
+      <member refid="class_a_p___airspeed_1ac4301d128dccde68d647bc3c191d6461" prot="private" virt="non-virtual"><scope>AP_Airspeed</scope><name>Log_Airspeed</name></member>
+      <member refid="class_a_p___airspeed_1aeff64f2b0e0e1312d85720fbc9cd7166" prot="private" virt="non-virtual"><scope>AP_Airspeed</scope><name>max_speed_pcnt</name></member>
+      <member refid="class_a_p___airspeed_1a891e28450f972899afe3c4af4d3cd664" prot="private" virt="non-virtual"><scope>AP_Airspeed</scope><name>num_sensors</name></member>
+      <member refid="class_a_p___airspeed_1ae2606c58810cc14ddde2644ef401f55da73bf26fed9fafe13a408f5d25707e7b1" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>ON_FAILURE_AHRS_WIND_MAX_DO_DISABLE</name></member>
+      <member refid="class_a_p___airspeed_1ae2606c58810cc14ddde2644ef401f55da6b78973bc5d2cb438cc0765fa370ff07" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>ON_FAILURE_AHRS_WIND_MAX_RECOVERY_DO_REENABLE</name></member>
+      <member refid="class_a_p___airspeed_1ae2606c58810cc14ddde2644ef401f55d" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>OptionsMask</name></member>
+      <member refid="class_a_p___airspeed_1a68b852e7a4b4b62aca331472ce3e8419" prot="private" virt="non-virtual"><scope>AP_Airspeed</scope><name>param</name></member>
+      <member refid="class_a_p___airspeed_1a5fe60e527bcf3fc74c5e08b6d3f14e79" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>pitot_tube_order</name></member>
+      <member refid="class_a_p___airspeed_1a5fe60e527bcf3fc74c5e08b6d3f14e79aadd488c9906fa816a58feefd09aab8b2" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>PITOT_TUBE_ORDER_AUTO</name></member>
+      <member refid="class_a_p___airspeed_1a5fe60e527bcf3fc74c5e08b6d3f14e79a5f6870ea399dc3d3893009a212282aa9" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>PITOT_TUBE_ORDER_NEGATIVE</name></member>
+      <member refid="class_a_p___airspeed_1a5fe60e527bcf3fc74c5e08b6d3f14e79aab15a46a527e1bf4889bddc31332222a" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>PITOT_TUBE_ORDER_POSITIVE</name></member>
+      <member refid="class_a_p___airspeed_1a1e2e1e0de2732a77b04ba358d58c1a45" prot="private" virt="non-virtual"><scope>AP_Airspeed</scope><name>primary</name></member>
+      <member refid="class_a_p___airspeed_1aa4ac5108744a4b04eb11043acd6d4bbf" prot="private" virt="non-virtual"><scope>AP_Airspeed</scope><name>primary_sensor</name></member>
+      <member refid="class_a_p___airspeed_1acccc2efc4ab9b5dbcf4932fb422cbae7" prot="private" virt="non-virtual"><scope>AP_Airspeed</scope><name>read</name></member>
+      <member refid="class_a_p___airspeed_1ae2606c58810cc14ddde2644ef401f55dae4df0d68046a88ca762fc387d4c9f935" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>REPORT_OFFSET</name></member>
+      <member refid="class_a_p___airspeed_1abf0c569dd63ae64598e98b56098b2fb4" prot="private" virt="non-virtual"><scope>AP_Airspeed</scope><name>select_primary</name></member>
+      <member refid="class_a_p___airspeed_1a7398c15d4d5cb2762b7abb71659f7e37" prot="private" virt="non-virtual"><scope>AP_Airspeed</scope><name>send_airspeed_calibration</name></member>
+      <member refid="class_a_p___airspeed_1ab7acb1a2e812dabbf0a0cb4eebc7b851" prot="private" virt="non-virtual"><scope>AP_Airspeed</scope><name>sensor</name></member>
+      <member refid="class_a_p___airspeed_1ad301675707f06819f34075afab7e9fbb" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>set_airspeed_ratio</name></member>
+      <member refid="class_a_p___airspeed_1a8f3466a0748362a3d2b39624babb0a81" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>set_airspeed_ratio</name></member>
+      <member refid="class_a_p___airspeed_1a3915d95b7ddc3cfea7c0526888406128" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>set_calibration_enabled</name></member>
+      <member refid="class_a_p___airspeed_1a341abf569fd3f03f96ef792a992c2fd1" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>set_fixedwing_parameters</name></member>
+      <member refid="class_a_p___airspeed_1adb993637a352f21741ad33ba0ac40f37" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>set_log_bit</name></member>
+      <member refid="class_a_p___airspeed_1adc6aea205428c39d3ff51f335769647e" prot="private" virt="non-virtual"><scope>AP_Airspeed</scope><name>state</name></member>
+      <member refid="class_a_p___airspeed_1a28fac64070d5958b6f60e9ce5d329e74acd1a6c66bf16056b667197aaf48c32bf" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>TYPE_ANALOG</name></member>
+      <member refid="class_a_p___airspeed_1a28fac64070d5958b6f60e9ce5d329e74a719d22d539a48e6bd4577c478907ea9b" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>TYPE_AUAV_10IN</name></member>
+      <member refid="class_a_p___airspeed_1a28fac64070d5958b6f60e9ce5d329e74a4517e05bbf2629119b14631add027fa9" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>TYPE_AUAV_30IN</name></member>
+      <member refid="class_a_p___airspeed_1a28fac64070d5958b6f60e9ce5d329e74ae81471941a0bb5b15618e4ea8cd4dde3" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>TYPE_AUAV_5IN</name></member>
+      <member refid="class_a_p___airspeed_1a28fac64070d5958b6f60e9ce5d329e74a60cab921f380a206b8fc17b7b2494c6e" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>TYPE_I2C_ASP5033</name></member>
+      <member refid="class_a_p___airspeed_1a28fac64070d5958b6f60e9ce5d329e74ad6f0cd62402784c987785a490e3744c6" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>TYPE_I2C_DLVR_10IN</name></member>
+      <member refid="class_a_p___airspeed_1a28fac64070d5958b6f60e9ce5d329e74a5c76413fcd37d4908c36c78b176d3006" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>TYPE_I2C_DLVR_20IN</name></member>
+      <member refid="class_a_p___airspeed_1a28fac64070d5958b6f60e9ce5d329e74aca4effcf13abf30571a8f2af626729ba" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>TYPE_I2C_DLVR_30IN</name></member>
+      <member refid="class_a_p___airspeed_1a28fac64070d5958b6f60e9ce5d329e74ab759906368a717c8fc931a60e78050b2" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>TYPE_I2C_DLVR_5IN</name></member>
+      <member refid="class_a_p___airspeed_1a28fac64070d5958b6f60e9ce5d329e74adbc5b5322d96fcc6b0114af28906bd7b" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>TYPE_I2C_DLVR_60IN</name></member>
+      <member refid="class_a_p___airspeed_1a28fac64070d5958b6f60e9ce5d329e74a0975db540d936db370d698708553feea" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>TYPE_I2C_MS4525</name></member>
+      <member refid="class_a_p___airspeed_1a28fac64070d5958b6f60e9ce5d329e74ad8362365edb40fd6c8b6c4d63f1c3f97" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>TYPE_I2C_MS5525</name></member>
+      <member refid="class_a_p___airspeed_1a28fac64070d5958b6f60e9ce5d329e74a41e13c618d983e15e669d1868394a250" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>TYPE_I2C_MS5525_ADDRESS_1</name></member>
+      <member refid="class_a_p___airspeed_1a28fac64070d5958b6f60e9ce5d329e74af161b354bbcb00f55934ddada42c724e" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>TYPE_I2C_MS5525_ADDRESS_2</name></member>
+      <member refid="class_a_p___airspeed_1a28fac64070d5958b6f60e9ce5d329e74a076a654ca4145911f7d3e1a0ab4d5c33" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>TYPE_I2C_SDP3X</name></member>
+      <member refid="class_a_p___airspeed_1a28fac64070d5958b6f60e9ce5d329e74a0690146c56f88ec20259aabe4f803d5b" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>TYPE_NMEA_WATER</name></member>
+      <member refid="class_a_p___airspeed_1a28fac64070d5958b6f60e9ce5d329e74addc8ea54d6633d54192f428bb33aa104" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>TYPE_NONE</name></member>
+      <member refid="class_a_p___airspeed_1a694a19befdc15d84bccbbae3c348f52d" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>update</name></member>
+      <member refid="class_a_p___airspeed_1ac6be10dda7f4ce96b0e9fd6d30ea9c85" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>update_calibration</name></member>
+      <member refid="class_a_p___airspeed_1a4fcbb494a95e1043ef3242d7524cce90" prot="private" virt="non-virtual"><scope>AP_Airspeed</scope><name>update_calibration</name></member>
+      <member refid="class_a_p___airspeed_1aff2f7adfe0276998bb1fad214d192cda" prot="private" virt="non-virtual"><scope>AP_Airspeed</scope><name>update_calibration</name></member>
+      <member refid="class_a_p___airspeed_1aaf33aa667bfae26a81099a47e41212ce" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>use</name></member>
+      <member refid="class_a_p___airspeed_1a81cc77a3b3c952151261b53fc4467443" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>use</name></member>
+      <member refid="class_a_p___airspeed_1ae2606c58810cc14ddde2644ef401f55da40d408d55c08b0ad3e75c8214cc86db6" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>USE_EKF_CONSISTENCY</name></member>
+      <member refid="class_a_p___airspeed_1af399a129f73b4b75e7c453bdb51358a3" prot="public" virt="non-virtual"><scope>AP_Airspeed</scope><name>var_info</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

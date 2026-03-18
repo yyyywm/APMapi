@@ -1,0 +1,72 @@
+\doxysection{AP\+\_\+\+Motors\+\_\+config.\+h}
+\hypertarget{_a_p___motors__config_8h_source}{}\label{_a_p___motors__config_8h_source}\index{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Motors/AP\_Motors\_config.h@{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Motors/AP\_Motors\_config.h}}
+\mbox{\hyperlink{_a_p___motors__config_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ <AP\_HAL/AP\_HAL\_Boards.h>}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <AP\_Scripting/AP\_Scripting\_config.h>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <SRV\_Channel/SRV\_Channel\_config.h>}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#ifndef\ AP\_MOTORS\_MAX\_NUM\_MOTORS}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#if\ AP\_SCRIPTING\_ENABLED}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_MAX\_NUM\_MOTORS\ 32}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_MAX\_NUM\_MOTORS\ 12}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \textcolor{comment}{//\ doesn't\ make\ sense\ to\ have\ more\ motors\ than\ servo\ channels,\ so\ clamp:}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#if\ NUM\_SERVO\_CHANNELS\ <\ AP\_MOTORS\_MAX\_NUM\_MOTORS}}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#undef\ AP\_MOTORS\_MAX\_NUM\_MOTORS}}
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_MAX\_NUM\_MOTORS\ NUM\_SERVO\_CHANNELS}}
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \textcolor{comment}{//\ various\ Motors\ backends\ will\ not\ compile\ if\ we\ don't\ have\ 16\ motors}}
+\DoxyCodeLine{00021\ \textcolor{comment}{//\ available\ (eg.\ AP\_Motors6DOF).\ \ Until\ we\ stop\ compiling\ those}}
+\DoxyCodeLine{00022\ \textcolor{comment}{//\ backends\ in\ when\ there\ aren't\ enough\ motors\ to\ support\ those}}
+\DoxyCodeLine{00023\ \textcolor{comment}{//\ backends\ we\ will\ support\ a\ minimum\ of\ 12\ motors,\ the\ limit\ before}}
+\DoxyCodeLine{00024\ \textcolor{comment}{//\ we\ moved\ to\ 32\ motor\ support:}}
+\DoxyCodeLine{00025\ \textcolor{preprocessor}{\#if\ AP\_MOTORS\_MAX\_NUM\_MOTORS\ <\ 12}}
+\DoxyCodeLine{00026\ \textcolor{preprocessor}{\#undef\ AP\_MOTORS\_MAX\_NUM\_MOTORS}}
+\DoxyCodeLine{00027\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_MAX\_NUM\_MOTORS\ 12}}
+\DoxyCodeLine{00028\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ defined\ (AP\_MOTORS\_MAX\_NUM\_MOTORS)}}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ \textcolor{preprocessor}{\#ifndef\ AP\_MOTORS\_TRI\_ENABLED}}
+\DoxyCodeLine{00033\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_TRI\_ENABLED\ 1}}
+\DoxyCodeLine{00034\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ AP\_MOTORS\_TRI\_ENABLED}}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00036\ \textcolor{preprocessor}{\#ifndef\ AP\_MOTORS\_FRAME\_DEFAULT\_ENABLED}}
+\DoxyCodeLine{00037\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_FRAME\_DEFAULT\_ENABLED\ 1}}
+\DoxyCodeLine{00038\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00040\ \textcolor{preprocessor}{\#ifndef\ AP\_MOTORS\_FRAME\_QUAD\_ENABLED}}
+\DoxyCodeLine{00041\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_FRAME\_QUAD\_ENABLED\ AP\_MOTORS\_FRAME\_DEFAULT\_ENABLED}}
+\DoxyCodeLine{00042\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00043\ \textcolor{preprocessor}{\#ifndef\ AP\_MOTORS\_FRAME\_HEXA\_ENABLED}}
+\DoxyCodeLine{00044\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_FRAME\_HEXA\_ENABLED\ AP\_MOTORS\_FRAME\_DEFAULT\_ENABLED}}
+\DoxyCodeLine{00045\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00046\ \textcolor{preprocessor}{\#ifndef\ AP\_MOTORS\_FRAME\_OCTA\_ENABLED}}
+\DoxyCodeLine{00047\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_FRAME\_OCTA\_ENABLED\ AP\_MOTORS\_FRAME\_DEFAULT\_ENABLED}}
+\DoxyCodeLine{00048\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00049\ \textcolor{preprocessor}{\#ifndef\ AP\_MOTORS\_FRAME\_DECA\_ENABLED}}
+\DoxyCodeLine{00050\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_FRAME\_DECA\_ENABLED\ AP\_MOTORS\_FRAME\_DEFAULT\_ENABLED}}
+\DoxyCodeLine{00051\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00052\ \textcolor{preprocessor}{\#ifndef\ AP\_MOTORS\_FRAME\_DODECAHEXA\_ENABLED}}
+\DoxyCodeLine{00053\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_FRAME\_DODECAHEXA\_ENABLED\ AP\_MOTORS\_FRAME\_DEFAULT\_ENABLED}}
+\DoxyCodeLine{00054\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00055\ \textcolor{preprocessor}{\#ifndef\ AP\_MOTORS\_FRAME\_Y6\_ENABLED}}
+\DoxyCodeLine{00056\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_FRAME\_Y6\_ENABLED\ AP\_MOTORS\_FRAME\_DEFAULT\_ENABLED}}
+\DoxyCodeLine{00057\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00058\ \textcolor{preprocessor}{\#ifndef\ AP\_MOTORS\_FRAME\_OCTAQUAD\_ENABLED}}
+\DoxyCodeLine{00059\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_FRAME\_OCTAQUAD\_ENABLED\ AP\_MOTORS\_FRAME\_DEFAULT\_ENABLED}}
+\DoxyCodeLine{00060\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00061\ }
+\DoxyCodeLine{00062\ \textcolor{comment}{//\ scale\ factor\ for\ top\ layer\ to\ prevent\ beat\ frequency\ between\ top\ and\ bottom}}
+\DoxyCodeLine{00063\ \textcolor{comment}{//\ layers\ of\ co-\/rotating\ motors.\ Must\ be\ less\ than\ 1.0}}
+\DoxyCodeLine{00064\ \textcolor{preprocessor}{\#ifndef\ AP\_MOTORS\_FRAME\_OCTAQUAD\_COROTATING\_SCALE\_FACTOR}}
+\DoxyCodeLine{00065\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_FRAME\_OCTAQUAD\_COROTATING\_SCALE\_FACTOR\ 0.9}}
+\DoxyCodeLine{00066\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

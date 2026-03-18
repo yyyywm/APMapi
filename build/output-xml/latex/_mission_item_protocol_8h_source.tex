@@ -1,0 +1,151 @@
+\doxysection{Mission\+Item\+Protocol.\+h}
+\hypertarget{_mission_item_protocol_8h_source}{}\label{_mission_item_protocol_8h_source}\index{/Users/ywm/Desktop/Flight/ardupilot/libraries/GCS\_MAVLink/MissionItemProtocol.h@{/Users/ywm/Desktop/Flight/ardupilot/libraries/GCS\_MAVLink/MissionItemProtocol.h}}
+\mbox{\hyperlink{_mission_item_protocol_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_g_c_s___m_a_v_link_8h}{GCS\_MAVLink.h}}"{}}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{ap__message_8h}{ap\_message.h}}"{}}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <stdint.h>}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{comment}{//\ MissionItemProtocol\ objects\ are\ used\ for\ transfering\ missions\ from}}
+\DoxyCodeLine{00010\ \textcolor{comment}{//\ a\ GCS\ to\ ArduPilot\ and\ vice-\/versa.}}
+\DoxyCodeLine{00011\ \textcolor{comment}{//}}
+\DoxyCodeLine{00012\ \textcolor{comment}{//\ There\ exists\ one\ MissionItemProtocol\ instance\ for\ each\ of\ the\ types}}
+\DoxyCodeLine{00013\ \textcolor{comment}{//\ of\ item\ that\ might\ be\ transfered\ -\/\ e.g.\ MissionItemProtocol\_Rally}}
+\DoxyCodeLine{00014\ \textcolor{comment}{//\ for\ rally\ point\ uploads.\ \ These\ objects\ are\ static\ in\ GCS\_MAVLINK}}
+\DoxyCodeLine{00015\ \textcolor{comment}{//\ and\ used\ by\ all\ of\ the\ backends.}}
+\DoxyCodeLine{00016\ \textcolor{comment}{//}}
+\DoxyCodeLine{00017\ \textcolor{comment}{//\ While\ prompting\ the\ GCS\ for\ items\ required\ to\ complete\ the\ mission,}}
+\DoxyCodeLine{00018\ \textcolor{comment}{//\ a\ link\ is\ stored\ to\ the\ link\ the\ MissionItemProtocol\ should\ send}}
+\DoxyCodeLine{00019\ \textcolor{comment}{//\ requests\ out\ on,\ and\ the\ "{}receiving"{}\ boolean\ is\ true.\ \ In\ this}}
+\DoxyCodeLine{00020\ \textcolor{comment}{//\ state\ downloading\ of\ items\ (and\ the\ item\ count!)\ is\ blocked.}}
+\DoxyCodeLine{00021\ \textcolor{comment}{//\ Starting\ of\ uploads\ (for\ the\ same\ protocol)\ is\ also\ blocked\ -\/}}
+\DoxyCodeLine{00022\ \textcolor{comment}{//\ essentially\ the\ GCS\ uploading\ a\ set\ of\ items\ (e.g.\ a\ mission)\ has\ a}}
+\DoxyCodeLine{00023\ \textcolor{comment}{//\ mutex\ over\ the\ mission.}}
+\DoxyCodeLine{00024\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_mission_item_protocol}{MissionItemProtocol}}}
+\DoxyCodeLine{00025\ \{}
+\DoxyCodeLine{00026\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ \ \ \ \ \textcolor{comment}{//\ note\ that\ all\ of\ these\ methods\ are\ named\ after\ the\ packet\ they}}
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{comment}{//\ are\ handling;\ the\ "{}mission"{}\ part\ just\ comes\ as\ part\ of\ that.}}
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_mission_item_protocol_a4a6bba19b003c4be81a44906ef78a54c}{handle\_mission\_request\_list}}(\textcolor{keyword}{const}\ \textcolor{keyword}{class}\ \mbox{\hyperlink{class_g_c_s___m_a_v_l_i_n_k}{GCS\_MAVLINK}}\ \&\mbox{\hyperlink{class_mission_item_protocol_ad5e2f0616260b53ffe638c67a33b6cb6}{link}},}
+\DoxyCodeLine{00031\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ mavlink\_mission\_request\_list\_t\ \&packet,}
+\DoxyCodeLine{00032\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ mavlink\_message\_t\ \&msg);}
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_mission_item_protocol_a5c0d61e9b2ac114a2267d62d23d6fb65}{handle\_mission\_request\_int}}(\mbox{\hyperlink{class_g_c_s___m_a_v_l_i_n_k}{GCS\_MAVLINK}}\ \&\mbox{\hyperlink{class_mission_item_protocol_ad5e2f0616260b53ffe638c67a33b6cb6}{link}},}
+\DoxyCodeLine{00034\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ mavlink\_mission\_request\_int\_t\ \&packet,}
+\DoxyCodeLine{00035\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ mavlink\_message\_t\ \&msg);}
+\DoxyCodeLine{00036\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_mission_item_protocol_aa776e58d68d432af9a57e9185ca17dbf}{handle\_mission\_request}}(\mbox{\hyperlink{class_g_c_s___m_a_v_l_i_n_k}{GCS\_MAVLINK}}\ \&\mbox{\hyperlink{class_mission_item_protocol_ad5e2f0616260b53ffe638c67a33b6cb6}{link}},}
+\DoxyCodeLine{00037\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ mavlink\_mission\_request\_t\ \&packet,}
+\DoxyCodeLine{00038\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ mavlink\_message\_t\ \&msg);}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00040\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_mission_item_protocol_a9f034118a8749c649fcf3c9aec0c75a9}{handle\_mission\_count}}(\textcolor{keyword}{class}\ \mbox{\hyperlink{class_g_c_s___m_a_v_l_i_n_k}{GCS\_MAVLINK}}\ \&\mbox{\hyperlink{class_mission_item_protocol_ad5e2f0616260b53ffe638c67a33b6cb6}{link}},}
+\DoxyCodeLine{00041\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ mavlink\_mission\_count\_t\ \&packet,}
+\DoxyCodeLine{00042\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ mavlink\_message\_t\ \&msg);}
+\DoxyCodeLine{00043\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_mission_item_protocol_a5755d38a2d4438d7b3f108dc4aea3aeb}{handle\_mission\_write\_partial\_list}}(\mbox{\hyperlink{class_g_c_s___m_a_v_l_i_n_k}{GCS\_MAVLINK}}\ \&\mbox{\hyperlink{class_mission_item_protocol_ad5e2f0616260b53ffe638c67a33b6cb6}{link}},}
+\DoxyCodeLine{00044\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ mavlink\_message\_t\ \&msg,}
+\DoxyCodeLine{00045\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ mavlink\_mission\_write\_partial\_list\_t\ \&packet);}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00047\ \ \ \ \ \textcolor{comment}{//\ called\ on\ receipt\ of\ a\ MISSION\_ITEM\ or\ MISSION\_ITEM\_INT\ packet;}}
+\DoxyCodeLine{00048\ \ \ \ \ \textcolor{comment}{//\ the\ former\ is\ converted\ to\ the\ latter.}}
+\DoxyCodeLine{00049\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_mission_item_protocol_a36a327a6e9d0bb9ea09e77e123ead57d}{handle\_mission\_item}}(\textcolor{keyword}{const}\ mavlink\_message\_t\ \&msg,}
+\DoxyCodeLine{00050\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ mavlink\_mission\_item\_int\_t\ \&cmd);}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00052\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_mission_item_protocol_a5610350178de3d189f4fa7cda9d61b1d}{handle\_mission\_clear\_all}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{class_g_c_s___m_a_v_l_i_n_k}{GCS\_MAVLINK}}\ \&\mbox{\hyperlink{class_mission_item_protocol_ad5e2f0616260b53ffe638c67a33b6cb6}{link}},}
+\DoxyCodeLine{00053\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ mavlink\_message\_t\ \&msg);}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00055\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_mission_item_protocol_af7af44856eb9316f160b1a6fbe22f263}{queued\_request\_send}}();}
+\DoxyCodeLine{00056\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_mission_item_protocol_a67284962b370e99cdde2e8b3a141f9d4}{update}}();}
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00058\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_mission_item_protocol_adb22fed2472be40ae618335d8c2c9afe}{active\_link\_is}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{class_g_c_s___m_a_v_l_i_n_k}{GCS\_MAVLINK}}\ *\_link)\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \_link\ ==\ \mbox{\hyperlink{class_mission_item_protocol_ad5e2f0616260b53ffe638c67a33b6cb6}{link}};\ \};}
+\DoxyCodeLine{00059\ }
+\DoxyCodeLine{00060\ \ \ \ \ \textcolor{keyword}{virtual}\ MAV\_MISSION\_TYPE\ \mbox{\hyperlink{class_mission_item_protocol_a6fbc4c50f6d6dc42d4ca7bae23a39bf4}{mission\_type}}()\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00061\ }
+\DoxyCodeLine{00062\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_mission_item_protocol_a80ae9862a352375154b98922c8c64bd5}{receiving}};\ \textcolor{comment}{//\ currently\ sending\ requests\ and\ expecting\ items}}
+\DoxyCodeLine{00063\ }
+\DoxyCodeLine{00064\ \ \ \ \ \textcolor{comment}{//\ a\ method\ for\ GCS\_MAVLINK\ to\ send\ warnings\ about\ received}}
+\DoxyCodeLine{00065\ \ \ \ \ \textcolor{comment}{//\ MISSION\_ITEM\ messages\ (we\ should\ be\ getting\ MISSION\_ITEM\_INT)}}
+\DoxyCodeLine{00066\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_mission_item_protocol_aa1393a2e6e665fbe14d0d2952f533479}{send\_mission\_item\_warning}}();}
+\DoxyCodeLine{00067\ }
+\DoxyCodeLine{00068\ \textcolor{keyword}{protected}:}
+\DoxyCodeLine{00069\ }
+\DoxyCodeLine{00070\ \ \ \ \ \mbox{\hyperlink{class_g_c_s___m_a_v_l_i_n_k}{GCS\_MAVLINK}}\ *\mbox{\hyperlink{class_mission_item_protocol_ad5e2f0616260b53ffe638c67a33b6cb6}{link}};\ \textcolor{comment}{//\ link\ currently\ receiving\ waypoints\ on}}
+\DoxyCodeLine{00071\ }
+\DoxyCodeLine{00072\ \ \ \ \ \textcolor{comment}{//\ return\ the\ ap\_message\ which\ can\ be\ queued\ to\ be\ sent\ to\ send\ a}}
+\DoxyCodeLine{00073\ \ \ \ \ \textcolor{comment}{//\ item\ request\ to\ the\ GCS:}}
+\DoxyCodeLine{00074\ \ \ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991}{ap\_message}}\ \mbox{\hyperlink{class_mission_item_protocol_a6f29a676bf0839e2e8387c8e0baf40af}{next\_item\_ap\_message\_id}}()\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00075\ }
+\DoxyCodeLine{00076\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_mission_item_protocol_a6d0d1f12eb58204423ff0d80e4ceb21e}{clear\_all\_items}}()\ =\ 0;}
+\DoxyCodeLine{00077\ }
+\DoxyCodeLine{00078\ \ \ \ \ uint16\_t\ \ \ \ \ \ \ \ \mbox{\hyperlink{class_mission_item_protocol_af312b1e6bbfbb7569d4911794987a2b3}{request\_last}};\ \textcolor{comment}{//\ last\ request\ index}}
+\DoxyCodeLine{00079\ }
+\DoxyCodeLine{00080\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00081\ }
+\DoxyCodeLine{00082\ \ \ \ \ \textcolor{comment}{//\ returns\ true\ if\ we\ are\ either\ not\ receiving,\ or\ we\ successfully}}
+\DoxyCodeLine{00083\ \ \ \ \ \textcolor{comment}{//\ cancelled\ an\ existing\ upload:}}
+\DoxyCodeLine{00084\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_mission_item_protocol_a9a80903ce803a9305070e24f44e7aff7}{cancel\_upload}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{class_g_c_s___m_a_v_l_i_n_k}{GCS\_MAVLINK}}\ \&\_link,\ \textcolor{keyword}{const}\ mavlink\_message\_t\ \&msg);}
+\DoxyCodeLine{00085\ }
+\DoxyCodeLine{00086\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_mission_item_protocol_af677687f0f9d6099f54f547e9f627c98}{truncate}}(\textcolor{keyword}{const}\ mavlink\_mission\_count\_t\ \&packet)\ =\ 0;}
+\DoxyCodeLine{00087\ }
+\DoxyCodeLine{00088\ \ \ \ \ uint16\_t\ \ \ \ \ \ \ \ \mbox{\hyperlink{class_mission_item_protocol_a6c42049687ff033895c71c94fd9b5e74}{request\_i}};\ \textcolor{comment}{//\ request\ index}}
+\DoxyCodeLine{00089\ }
+\DoxyCodeLine{00090\ \ \ \ \ \textcolor{comment}{//\ waypoints}}
+\DoxyCodeLine{00091\ \ \ \ \ uint8\_t\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_mission_item_protocol_a4985b68aa93fa710429ad8ec9dde1984}{dest\_sysid}};\ \ \textcolor{comment}{//\ where\ to\ send\ requests}}
+\DoxyCodeLine{00092\ \ \ \ \ uint8\_t\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_mission_item_protocol_af1281432f3f97242df8821a79548b211}{dest\_compid}};\ \textcolor{comment}{//\ "{}}}
+\DoxyCodeLine{00093\ \ \ \ \ uint32\_t\ \ \ \ \ \ \ \ \mbox{\hyperlink{class_mission_item_protocol_a3c6d228d5f6dc89c95ac4916e234c5da}{timelast\_receive\_ms}};}
+\DoxyCodeLine{00094\ \ \ \ \ uint32\_t\ \ \ \ \ \ \ \ \mbox{\hyperlink{class_mission_item_protocol_a16c007f154400b86f892c56eed21f4cc}{timelast\_request\_ms}};}
+\DoxyCodeLine{00095\ \ \ \ \ \textcolor{keyword}{const}\ uint16\_t\ \ \mbox{\hyperlink{class_mission_item_protocol_a8b9f877cd987606c65875254387f892c}{upload\_timeout\_ms}}\ =\ 8000;}
+\DoxyCodeLine{00096\ }
+\DoxyCodeLine{00097\ \ \ \ \ \textcolor{comment}{//\ if\ a\ transfer\ is\ made\ with\ MISSION\_REQUEST\ rather\ than}}
+\DoxyCodeLine{00098\ \ \ \ \ \textcolor{comment}{//\ MISSION\_REQUEST\ we\ issue\ a\ warning\ -\/\ once\ per\ transfer.}}
+\DoxyCodeLine{00099\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_mission_item_protocol_a1bee2a72b6c0e30d4302d8b919d5c78b}{mission\_request\_warning\_sent}}\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00100\ \ \ \ \ \textcolor{comment}{//\ if\ a\ GCS\ supplied\ a\ MISSION\_ITEM\ instead\ of\ a\ MISSION\_ITEM\_INT}}
+\DoxyCodeLine{00101\ \ \ \ \ \textcolor{comment}{//\ then\ we\ issue\ a\ warning\ -\/\ once\ per\ transfer.}}
+\DoxyCodeLine{00102\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_mission_item_protocol_a2d0add6852b7cb2569210e5c033f7cb9}{mission\_item\_warning\_sent}}\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00103\ }
+\DoxyCodeLine{00104\ \ \ \ \ \textcolor{comment}{//\ support\ for\ GCS\ getting\ waypoints\ etc\ from\ us:}}
+\DoxyCodeLine{00105\ \ \ \ \ \textcolor{keyword}{virtual}\ MAV\_MISSION\_RESULT\ \mbox{\hyperlink{class_mission_item_protocol_a65791d50da9878aa98cecd75bcd4ca1e}{get\_item}}(uint16\_t\ seq,}
+\DoxyCodeLine{00106\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ mavlink\_mission\_item\_int\_t\ \&ret\_packet)\ =\ 0;}
+\DoxyCodeLine{00107\ }
+\DoxyCodeLine{00108\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_mission_item_protocol_ae6305563c701e1d649ff432b1fb75245}{init\_send\_requests}}(\mbox{\hyperlink{class_g_c_s___m_a_v_l_i_n_k}{GCS\_MAVLINK}}\ \&\_link,}
+\DoxyCodeLine{00109\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ mavlink\_message\_t\ \&msg,}
+\DoxyCodeLine{00110\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ int16\_t\ \_request\_first,}
+\DoxyCodeLine{00111\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ int16\_t\ \_request\_last);}
+\DoxyCodeLine{00112\ \ \ \ \ \textcolor{keyword}{virtual}\ MAV\_MISSION\_RESULT\ \mbox{\hyperlink{class_mission_item_protocol_a54be20a1fa3fba32f1b5b5c565e80b6d}{allocate\_receive\_resources}}(\textcolor{keyword}{const}\ uint16\_t\ count)\ WARN\_IF\_UNUSED\ \{}
+\DoxyCodeLine{00113\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ MAV\_MISSION\_ACCEPTED;}
+\DoxyCodeLine{00114\ \ \ \ \ \}}
+\DoxyCodeLine{00115\ \ \ \ \ \textcolor{keyword}{virtual}\ MAV\_MISSION\_RESULT\ \mbox{\hyperlink{class_mission_item_protocol_a3587a0a5f9661d2aa64e55c4b1924299}{allocate\_update\_resources}}()\ WARN\_IF\_UNUSED\ \{}
+\DoxyCodeLine{00116\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ MAV\_MISSION\_ACCEPTED;}
+\DoxyCodeLine{00117\ \ \ \ \ \}}
+\DoxyCodeLine{00118\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_mission_item_protocol_ae1eff1177fbb207ff074ae071285994d}{free\_upload\_resources}}()\ \{\ \}}
+\DoxyCodeLine{00119\ }
+\DoxyCodeLine{00120\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_mission_item_protocol_a0f57a2ceddc8d639f51e138c266179b8}{send\_mission\_ack}}(\textcolor{keyword}{const}\ mavlink\_message\_t\ \&msg,\ MAV\_MISSION\_RESULT\ result)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00121\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_mission_item_protocol_a0f57a2ceddc8d639f51e138c266179b8}{send\_mission\_ack}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{class_g_c_s___m_a_v_l_i_n_k}{GCS\_MAVLINK}}\ \&\mbox{\hyperlink{class_mission_item_protocol_ad5e2f0616260b53ffe638c67a33b6cb6}{link}},\ \textcolor{keyword}{const}\ mavlink\_message\_t\ \&msg,\ MAV\_MISSION\_RESULT\ result)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00122\ }
+\DoxyCodeLine{00123\ \ \ \ \ \textcolor{keyword}{virtual}\ uint16\_t\ \mbox{\hyperlink{class_mission_item_protocol_ab4042b8086fe6c2fe661ac138187d9ff}{item\_count}}()\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00124\ \ \ \ \ \textcolor{keyword}{virtual}\ uint16\_t\ \mbox{\hyperlink{class_mission_item_protocol_a9122e2c065e836cac2ca356ef9897590}{max\_items}}()\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00125\ }
+\DoxyCodeLine{00126\ \ \ \ \ \textcolor{keyword}{virtual}\ MAV\_MISSION\_RESULT\ \mbox{\hyperlink{class_mission_item_protocol_aec96576835fe03f45e09e07f1915f31b}{replace\_item}}(\textcolor{keyword}{const}\ mavlink\_mission\_item\_int\_t\ \&mission\_item\_int)\ =\ 0;}
+\DoxyCodeLine{00127\ \ \ \ \ \textcolor{keyword}{virtual}\ MAV\_MISSION\_RESULT\ \mbox{\hyperlink{class_mission_item_protocol_abfe7fcef112784317a64ffec9904d150}{append\_item}}(\textcolor{keyword}{const}\ mavlink\_mission\_item\_int\_t\ \&mission\_item\_int)\ =\ 0;}
+\DoxyCodeLine{00128\ }
+\DoxyCodeLine{00129\ \ \ \ \ \textcolor{comment}{//\ complete\ -\/\ method\ called\ when\ transfer\ is\ complete\ -\/\ backends}}
+\DoxyCodeLine{00130\ \ \ \ \ \textcolor{comment}{//\ are\ expected\ to\ override\ this\ method\ to\ do\ any\ required\ tidy\ up.}}
+\DoxyCodeLine{00131\ \ \ \ \ \textcolor{keyword}{virtual}\ MAV\_MISSION\_RESULT\ \mbox{\hyperlink{class_mission_item_protocol_a941a3c4c6843ec327ad0db087eca5ba5}{complete}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{class_g_c_s___m_a_v_l_i_n_k}{GCS\_MAVLINK}}\ \&\_link)\ \{}
+\DoxyCodeLine{00132\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ MAV\_MISSION\_ACCEPTED;}
+\DoxyCodeLine{00133\ \ \ \ \ \};}
+\DoxyCodeLine{00134\ \ \ \ \ \textcolor{comment}{//\ transfer\_is\_complete\ -\/\ tidy\ up\ after\ a\ transfer\ is\ complete;}}
+\DoxyCodeLine{00135\ \ \ \ \ \textcolor{comment}{//\ this\ method\ will\ call\ complete()\ so\ the\ backends\ can\ do\ their}}
+\DoxyCodeLine{00136\ \ \ \ \ \textcolor{comment}{//\ bit.}}
+\DoxyCodeLine{00137\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_mission_item_protocol_ac504be58d6dd773e14deb0994c5aa7c5}{transfer\_is\_complete}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{class_g_c_s___m_a_v_l_i_n_k}{GCS\_MAVLINK}}\ \&\_link,\ \textcolor{keyword}{const}\ mavlink\_message\_t\ \&msg);}
+\DoxyCodeLine{00138\ }
+\DoxyCodeLine{00139\ \ \ \ \ \textcolor{comment}{//\ timeout\ -\/\ called\ if\ the\ GCS\ fails\ to\ continue\ to\ supply\ items}}
+\DoxyCodeLine{00140\ \ \ \ \ \textcolor{comment}{//\ in\ a\ transfer.\ \ Backends\ are\ expected\ to\ tidy\ themselves\ up\ in}}
+\DoxyCodeLine{00141\ \ \ \ \ \textcolor{comment}{//\ this\ routine}}
+\DoxyCodeLine{00142\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_mission_item_protocol_a57a903def01c5bcd0069f306d7656884}{timeout}}()\ \{\};}
+\DoxyCodeLine{00143\ }
+\DoxyCodeLine{00144\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_mission_item_protocol_ac6f6c7e89f013de82752c165ea66a159}{mavlink2\_requirement\_met}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{class_g_c_s___m_a_v_l_i_n_k}{GCS\_MAVLINK}}\ \&\_link,\ \textcolor{keyword}{const}\ mavlink\_message\_t\ \&msg)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00145\ \};}
+
+\end{DoxyCode}

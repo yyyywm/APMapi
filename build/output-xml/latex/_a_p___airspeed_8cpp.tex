@@ -1,0 +1,147 @@
+\doxysection{/\+Users/ywm/\+Desktop/\+Flight/ardupilot/libraries/\+AP\+\_\+\+Airspeed/\+AP\+\_\+\+Airspeed.cpp File Reference}
+\hypertarget{_a_p___airspeed_8cpp}{}\label{_a_p___airspeed_8cpp}\index{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Airspeed/AP\_Airspeed.cpp@{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Airspeed/AP\_Airspeed.cpp}}
+{\ttfamily \#include "{}AP\+\_\+\+Airspeed\+\_\+config.\+h"{}}\newline
+{\ttfamily \#include "{}AP\+\_\+\+Airspeed.\+h"{}}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Vehicle/\+AP\+\_\+\+Vehicle\+\_\+\+Type.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Common/\+AP\+\_\+\+Common.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+HAL/\+AP\+\_\+\+HAL.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+HAL/\+I2\+CDevice.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Math/\+AP\+\_\+\+Math.\+h$>$}\newline
+{\ttfamily \#include $<$GCS\+\_\+\+MAVLink/\+GCS.\+h$>$}\newline
+{\ttfamily \#include $<$SRV\+\_\+\+Channel/\+SRV\+\_\+\+Channel.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Logger/\+AP\+\_\+\+Logger.\+h$>$}\newline
+{\ttfamily \#include $<$utility$>$}\newline
+{\ttfamily \#include "{}AP\+\_\+\+Airspeed\+\_\+\+MS4525.\+h"{}}\newline
+{\ttfamily \#include "{}AP\+\_\+\+Airspeed\+\_\+\+MS5525.\+h"{}}\newline
+{\ttfamily \#include "{}AP\+\_\+\+Airspeed\+\_\+\+SDP3\+X.\+h"{}}\newline
+{\ttfamily \#include "{}AP\+\_\+\+Airspeed\+\_\+\+DLVR.\+h"{}}\newline
+{\ttfamily \#include "{}AP\+\_\+\+Airspeed\+\_\+analog.\+h"{}}\newline
+{\ttfamily \#include "{}AP\+\_\+\+Airspeed\+\_\+\+ASP5033.\+h"{}}\newline
+{\ttfamily \#include "{}AP\+\_\+\+Airspeed\+\_\+\+Backend.\+h"{}}\newline
+{\ttfamily \#include "{}AP\+\_\+\+Airspeed\+\_\+\+Drone\+CAN.\+h"{}}\newline
+{\ttfamily \#include "{}AP\+\_\+\+Airspeed\+\_\+\+NMEA.\+h"{}}\newline
+{\ttfamily \#include "{}AP\+\_\+\+Airspeed\+\_\+\+MSP.\+h"{}}\newline
+{\ttfamily \#include "{}AP\+\_\+\+Airspeed\+\_\+\+AUAV.\+h"{}}\newline
+{\ttfamily \#include "{}AP\+\_\+\+Airspeed\+\_\+\+External.\+h"{}}\newline
+{\ttfamily \#include "{}AP\+\_\+\+Airspeed\+\_\+\+SITL.\+h"{}}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Vehicle/\+AP\+\_\+\+Fixed\+Wing.\+h$>$}\newline
+\doxysubsubsection*{Namespaces}
+\begin{DoxyCompactItemize}
+\item 
+namespace \mbox{\hyperlink{namespace_a_p}{AP}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{_a_p___airspeed_8cpp_a1618c8c14d5926adbc4564c7768bf4ab}{AP\+\_\+\+AIRSPEED\+\_\+\+DUMMY\+\_\+\+METHODS\+\_\+\+ENABLED}}
+\item 
+\#define \mbox{\hyperlink{_a_p___airspeed_8cpp_a9053ed1dcbc482203ed6f3331b373feb}{ARSPD\+\_\+\+DEFAULT\+\_\+\+TYPE}}~TYPE\+\_\+\+NONE
+\item 
+\#define \mbox{\hyperlink{_a_p___airspeed_8cpp_a131dd3a1aba6cbae5d330c5161ccfe9e}{ARSPD\+\_\+\+DEFAULT\+\_\+\+PIN}}~15
+\item 
+\#define \mbox{\hyperlink{_a_p___airspeed_8cpp_a377009f4985fcdc2969d2bf887b0e555}{HAL\+\_\+\+AIRSPEED\+\_\+\+BUS\+\_\+\+DEFAULT}}~1
+\item 
+\#define \mbox{\hyperlink{_a_p___airspeed_8cpp_ac89232e447b6bfab4f1cdd92259b5348}{OPTIONS\+\_\+\+DEFAULT}}~\mbox{\hyperlink{class_a_p___airspeed_ae2606c58810cc14ddde2644ef401f55da73bf26fed9fafe13a408f5d25707e7b1}{AP\+\_\+\+Airspeed\+::\+Options\+Mask\+::\+ON\+\_\+\+FAILURE\+\_\+\+AHRS\+\_\+\+WIND\+\_\+\+MAX\+\_\+\+DO\+\_\+\+DISABLE}} \texorpdfstring{$\vert$}{|} \mbox{\hyperlink{class_a_p___airspeed_ae2606c58810cc14ddde2644ef401f55da6b78973bc5d2cb438cc0765fa370ff07}{AP\+\_\+\+Airspeed\+::\+Options\+Mask\+::\+ON\+\_\+\+FAILURE\+\_\+\+AHRS\+\_\+\+WIND\+\_\+\+MAX\+\_\+\+RECOVERY\+\_\+\+DO\+\_\+\+REENABLE}} \texorpdfstring{$\vert$}{|} \mbox{\hyperlink{class_a_p___airspeed_ae2606c58810cc14ddde2644ef401f55da40d408d55c08b0ad3e75c8214cc86db6}{AP\+\_\+\+Airspeed\+::\+Options\+Mask\+::\+USE\+\_\+\+EKF\+\_\+\+CONSISTENCY}}
+\item 
+\#define \mbox{\hyperlink{_a_p___airspeed_8cpp_ab19ec8ab84dd9d2beb14abc066383563}{ENABLE\+\_\+\+PARAMETER}}~!(APM\+\_\+\+BUILD\+\_\+\+TYPE(APM\+\_\+\+BUILD\+\_\+\+Ardu\+Plane) \texorpdfstring{$\vert$}{|}\texorpdfstring{$\vert$}{|} defined(HAL\+\_\+\+BUILD\+\_\+\+AP\+\_\+\+PERIPH))
+\item 
+\#define \mbox{\hyperlink{_a_p___airspeed_8cpp_aac6646b1879de350161c105ea856c2c3}{SCALING\+\_\+\+OLD\+\_\+\+CALIBRATION}}~819
+\item 
+\#define \mbox{\hyperlink{_a_p___airspeed_8cpp_a1d1ca2e01f4d02fdb3e3e66c46739c02}{GET\+\_\+\+I2\+C\+\_\+\+DEVICE}}(bus,  address)
+\item 
+\#define \mbox{\hyperlink{_a_p___airspeed_8cpp_a839fcd37cc527c893f6d41ecfc80aeac}{ADD\+\_\+\+BACKEND}}(backend)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_a_p___airspeed}{AP\+\_\+\+Airspeed}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{namespace_a_p_a8d01caed65921a37d8d68f70ac255aa5}{AP\+::airspeed}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+const AP\+\_\+\+HAL\+::\+HAL \& \mbox{\hyperlink{_a_p___airspeed_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785}{hal}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{_a_p___airspeed_8cpp_a839fcd37cc527c893f6d41ecfc80aeac}\index{AP\_Airspeed.cpp@{AP\_Airspeed.cpp}!ADD\_BACKEND@{ADD\_BACKEND}}
+\index{ADD\_BACKEND@{ADD\_BACKEND}!AP\_Airspeed.cpp@{AP\_Airspeed.cpp}}
+\doxysubsubsection{\texorpdfstring{ADD\_BACKEND}{ADD\_BACKEND}}
+{\footnotesize\ttfamily \label{_a_p___airspeed_8cpp_a839fcd37cc527c893f6d41ecfc80aeac} 
+\#define ADD\+\_\+\+BACKEND(\begin{DoxyParamCaption}\item[{}]{backend}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordflow}{do}\ \{\ add\_backend(backend);\ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ if\ (num\_sensors\ ==\ \mbox{\hyperlink{_a_p___airspeed__config_8h_a093927e601750464a5455025b142a7ce}{AIRSPEED\_MAX\_SENSORS}})\ \{\ \textcolor{keywordflow}{return};\ \}\ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \}\ \textcolor{keywordflow}{while}\ (0)}
+
+\end{DoxyCode}
+\Hypertarget{_a_p___airspeed_8cpp_a1618c8c14d5926adbc4564c7768bf4ab}\index{AP\_Airspeed.cpp@{AP\_Airspeed.cpp}!AP\_AIRSPEED\_DUMMY\_METHODS\_ENABLED@{AP\_AIRSPEED\_DUMMY\_METHODS\_ENABLED}}
+\index{AP\_AIRSPEED\_DUMMY\_METHODS\_ENABLED@{AP\_AIRSPEED\_DUMMY\_METHODS\_ENABLED}!AP\_Airspeed.cpp@{AP\_Airspeed.cpp}}
+\doxysubsubsection{\texorpdfstring{AP\_AIRSPEED\_DUMMY\_METHODS\_ENABLED}{AP\_AIRSPEED\_DUMMY\_METHODS\_ENABLED}}
+{\footnotesize\ttfamily \label{_a_p___airspeed_8cpp_a1618c8c14d5926adbc4564c7768bf4ab} 
+\#define AP\+\_\+\+AIRSPEED\+\_\+\+DUMMY\+\_\+\+METHODS\+\_\+\+ENABLED}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ ((APM\_BUILD\_COPTER\_OR\_HELI\ \&\&\ HAL\_PROGRAM\_SIZE\_LIMIT\_KB\ <=\ 1024)\ ||\ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ APM\_BUILD\_TYPE(APM\_BUILD\_AntennaTracker)\ ||\ APM\_BUILD\_TYPE(APM\_BUILD\_Blimp))}
+
+\end{DoxyCode}
+\Hypertarget{_a_p___airspeed_8cpp_a131dd3a1aba6cbae5d330c5161ccfe9e}\index{AP\_Airspeed.cpp@{AP\_Airspeed.cpp}!ARSPD\_DEFAULT\_PIN@{ARSPD\_DEFAULT\_PIN}}
+\index{ARSPD\_DEFAULT\_PIN@{ARSPD\_DEFAULT\_PIN}!AP\_Airspeed.cpp@{AP\_Airspeed.cpp}}
+\doxysubsubsection{\texorpdfstring{ARSPD\_DEFAULT\_PIN}{ARSPD\_DEFAULT\_PIN}}
+{\footnotesize\ttfamily \label{_a_p___airspeed_8cpp_a131dd3a1aba6cbae5d330c5161ccfe9e} 
+\#define ARSPD\+\_\+\+DEFAULT\+\_\+\+PIN~15}
+
+\Hypertarget{_a_p___airspeed_8cpp_a9053ed1dcbc482203ed6f3331b373feb}\index{AP\_Airspeed.cpp@{AP\_Airspeed.cpp}!ARSPD\_DEFAULT\_TYPE@{ARSPD\_DEFAULT\_TYPE}}
+\index{ARSPD\_DEFAULT\_TYPE@{ARSPD\_DEFAULT\_TYPE}!AP\_Airspeed.cpp@{AP\_Airspeed.cpp}}
+\doxysubsubsection{\texorpdfstring{ARSPD\_DEFAULT\_TYPE}{ARSPD\_DEFAULT\_TYPE}}
+{\footnotesize\ttfamily \label{_a_p___airspeed_8cpp_a9053ed1dcbc482203ed6f3331b373feb} 
+\#define ARSPD\+\_\+\+DEFAULT\+\_\+\+TYPE~TYPE\+\_\+\+NONE}
+
+\Hypertarget{_a_p___airspeed_8cpp_ab19ec8ab84dd9d2beb14abc066383563}\index{AP\_Airspeed.cpp@{AP\_Airspeed.cpp}!ENABLE\_PARAMETER@{ENABLE\_PARAMETER}}
+\index{ENABLE\_PARAMETER@{ENABLE\_PARAMETER}!AP\_Airspeed.cpp@{AP\_Airspeed.cpp}}
+\doxysubsubsection{\texorpdfstring{ENABLE\_PARAMETER}{ENABLE\_PARAMETER}}
+{\footnotesize\ttfamily \label{_a_p___airspeed_8cpp_ab19ec8ab84dd9d2beb14abc066383563} 
+\#define ENABLE\+\_\+\+PARAMETER~!(APM\+\_\+\+BUILD\+\_\+\+TYPE(APM\+\_\+\+BUILD\+\_\+\+Ardu\+Plane) \texorpdfstring{$\vert$}{|}\texorpdfstring{$\vert$}{|} defined(HAL\+\_\+\+BUILD\+\_\+\+AP\+\_\+\+PERIPH))}
+
+\Hypertarget{_a_p___airspeed_8cpp_a1d1ca2e01f4d02fdb3e3e66c46739c02}\index{AP\_Airspeed.cpp@{AP\_Airspeed.cpp}!GET\_I2C\_DEVICE@{GET\_I2C\_DEVICE}}
+\index{GET\_I2C\_DEVICE@{GET\_I2C\_DEVICE}!AP\_Airspeed.cpp@{AP\_Airspeed.cpp}}
+\doxysubsubsection{\texorpdfstring{GET\_I2C\_DEVICE}{GET\_I2C\_DEVICE}}
+{\footnotesize\ttfamily \label{_a_p___airspeed_8cpp_a1d1ca2e01f4d02fdb3e3e66c46739c02} 
+\#define GET\+\_\+\+I2\+C\+\_\+\+DEVICE(\begin{DoxyParamCaption}\item[{}]{bus}{, }\item[{}]{address}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\mbox{\hyperlink{_a_p___g_p_s_8cpp_a240c1a4ae2a70d1855f91e4a0b1ac938}{hal}}.i2c\_mgr-\/>get\_device\_ptr(bus,\ address)}
+
+\end{DoxyCode}
+\Hypertarget{_a_p___airspeed_8cpp_a377009f4985fcdc2969d2bf887b0e555}\index{AP\_Airspeed.cpp@{AP\_Airspeed.cpp}!HAL\_AIRSPEED\_BUS\_DEFAULT@{HAL\_AIRSPEED\_BUS\_DEFAULT}}
+\index{HAL\_AIRSPEED\_BUS\_DEFAULT@{HAL\_AIRSPEED\_BUS\_DEFAULT}!AP\_Airspeed.cpp@{AP\_Airspeed.cpp}}
+\doxysubsubsection{\texorpdfstring{HAL\_AIRSPEED\_BUS\_DEFAULT}{HAL\_AIRSPEED\_BUS\_DEFAULT}}
+{\footnotesize\ttfamily \label{_a_p___airspeed_8cpp_a377009f4985fcdc2969d2bf887b0e555} 
+\#define HAL\+\_\+\+AIRSPEED\+\_\+\+BUS\+\_\+\+DEFAULT~1}
+
+\Hypertarget{_a_p___airspeed_8cpp_ac89232e447b6bfab4f1cdd92259b5348}\index{AP\_Airspeed.cpp@{AP\_Airspeed.cpp}!OPTIONS\_DEFAULT@{OPTIONS\_DEFAULT}}
+\index{OPTIONS\_DEFAULT@{OPTIONS\_DEFAULT}!AP\_Airspeed.cpp@{AP\_Airspeed.cpp}}
+\doxysubsubsection{\texorpdfstring{OPTIONS\_DEFAULT}{OPTIONS\_DEFAULT}}
+{\footnotesize\ttfamily \label{_a_p___airspeed_8cpp_ac89232e447b6bfab4f1cdd92259b5348} 
+\#define OPTIONS\+\_\+\+DEFAULT~\mbox{\hyperlink{class_a_p___airspeed_ae2606c58810cc14ddde2644ef401f55da73bf26fed9fafe13a408f5d25707e7b1}{AP\+\_\+\+Airspeed\+::\+Options\+Mask\+::\+ON\+\_\+\+FAILURE\+\_\+\+AHRS\+\_\+\+WIND\+\_\+\+MAX\+\_\+\+DO\+\_\+\+DISABLE}} \texorpdfstring{$\vert$}{|} \mbox{\hyperlink{class_a_p___airspeed_ae2606c58810cc14ddde2644ef401f55da6b78973bc5d2cb438cc0765fa370ff07}{AP\+\_\+\+Airspeed\+::\+Options\+Mask\+::\+ON\+\_\+\+FAILURE\+\_\+\+AHRS\+\_\+\+WIND\+\_\+\+MAX\+\_\+\+RECOVERY\+\_\+\+DO\+\_\+\+REENABLE}} \texorpdfstring{$\vert$}{|} \mbox{\hyperlink{class_a_p___airspeed_ae2606c58810cc14ddde2644ef401f55da40d408d55c08b0ad3e75c8214cc86db6}{AP\+\_\+\+Airspeed\+::\+Options\+Mask\+::\+USE\+\_\+\+EKF\+\_\+\+CONSISTENCY}}}
+
+\Hypertarget{_a_p___airspeed_8cpp_aac6646b1879de350161c105ea856c2c3}\index{AP\_Airspeed.cpp@{AP\_Airspeed.cpp}!SCALING\_OLD\_CALIBRATION@{SCALING\_OLD\_CALIBRATION}}
+\index{SCALING\_OLD\_CALIBRATION@{SCALING\_OLD\_CALIBRATION}!AP\_Airspeed.cpp@{AP\_Airspeed.cpp}}
+\doxysubsubsection{\texorpdfstring{SCALING\_OLD\_CALIBRATION}{SCALING\_OLD\_CALIBRATION}}
+{\footnotesize\ttfamily \label{_a_p___airspeed_8cpp_aac6646b1879de350161c105ea856c2c3} 
+\#define SCALING\+\_\+\+OLD\+\_\+\+CALIBRATION~819}
+
+
+
+\doxysubsection{Variable Documentation}
+\Hypertarget{_a_p___airspeed_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785}\index{AP\_Airspeed.cpp@{AP\_Airspeed.cpp}!hal@{hal}}
+\index{hal@{hal}!AP\_Airspeed.cpp@{AP\_Airspeed.cpp}}
+\doxysubsubsection{\texorpdfstring{hal}{hal}}
+{\footnotesize\ttfamily \label{_a_p___airspeed_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785} 
+const AP\+\_\+\+HAL\+::\+HAL\& hal\hspace{0.3cm}{\ttfamily [extern]}}
+

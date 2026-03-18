@@ -1,0 +1,100 @@
+\doxysection{AP\+\_\+\+Baro\+\_\+\+Keller\+LD.\+h}
+\hypertarget{_a_p___baro___keller_l_d_8h_source}{}\label{_a_p___baro___keller_l_d_8h_source}\index{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Baro/AP\_Baro\_KellerLD.h@{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Baro/AP\_Baro\_KellerLD.h}}
+\mbox{\hyperlink{_a_p___baro___keller_l_d_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ \ \ This\ program\ is\ free\ software:\ you\ can\ redistribute\ it\ and/or\ modify}}
+\DoxyCodeLine{00003\ \textcolor{comment}{\ \ \ it\ under\ the\ terms\ of\ the\ GNU\ General\ Public\ License\ as\ published\ by}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ \ \ the\ Free\ Software\ Foundation,\ either\ version\ 3\ of\ the\ License,\ or}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ \ \ (at\ your\ option)\ any\ later\ version.}}
+\DoxyCodeLine{00006\ \textcolor{comment}{}}
+\DoxyCodeLine{00007\ \textcolor{comment}{\ \ \ This\ program\ is\ distributed\ in\ the\ hope\ that\ it\ will\ be\ useful,}}
+\DoxyCodeLine{00008\ \textcolor{comment}{\ \ \ but\ WITHOUT\ ANY\ WARRANTY;\ without\ even\ the\ implied\ warranty\ of}}
+\DoxyCodeLine{00009\ \textcolor{comment}{\ \ \ MERCHANTABILITY\ or\ FITNESS\ FOR\ A\ PARTICULAR\ PURPOSE.\ \ See\ the}}
+\DoxyCodeLine{00010\ \textcolor{comment}{\ \ \ GNU\ General\ Public\ License\ for\ more\ details.}}
+\DoxyCodeLine{00011\ \textcolor{comment}{}}
+\DoxyCodeLine{00012\ \textcolor{comment}{\ \ \ You\ should\ have\ received\ a\ copy\ of\ the\ GNU\ General\ Public\ License}}
+\DoxyCodeLine{00013\ \textcolor{comment}{\ \ \ along\ with\ this\ program.\ \ If\ not,\ see\ <http://www.gnu.org/licenses/>.}}
+\DoxyCodeLine{00014\ \textcolor{comment}{}}
+\DoxyCodeLine{00015\ \textcolor{comment}{}}
+\DoxyCodeLine{00016\ \textcolor{comment}{\ *\ Driver\ for\ 4\ LD\ ...\ 9\ LD\ line\ of\ pressure\ transducers\ from\ Keller:}}
+\DoxyCodeLine{00017\ \textcolor{comment}{\ *\ http://www.keller-\/druck.com/home\_e/paprod\_e/4ld\_e.asp}}
+\DoxyCodeLine{00018\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00019\ \textcolor{comment}{\ *\ These\ sensors\ operate\ on\ I2C\ and\ come\ in\ a\ variety\ of\ form\ factors.}}
+\DoxyCodeLine{00020\ \textcolor{comment}{\ *\ The\ measurement\ range\ is\ between\ 0-\/200\ bar\ depbending\ on\ the\ model.}}
+\DoxyCodeLine{00021\ \textcolor{comment}{\ *\ They\ are\ definitely\ not\ the\ worlds\ smallest\ pressure\ transmitter.}}
+\DoxyCodeLine{00022\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00023\ \textcolor{comment}{\ *\ Default\ address\ is\ 0x40.}}
+\DoxyCodeLine{00024\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_a_p___baro___backend_8h}{AP\_Baro\_Backend.h}}"{}}}
+\DoxyCodeLine{00029\ }
+\DoxyCodeLine{00030\ \textcolor{preprocessor}{\#if\ AP\_BARO\_KELLERLD\_ENABLED}}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ \textcolor{preprocessor}{\#include\ <AP\_HAL/AP\_HAL.h>}}
+\DoxyCodeLine{00033\ \textcolor{preprocessor}{\#include\ <AP\_HAL/Semaphores.h>}}
+\DoxyCodeLine{00034\ \textcolor{preprocessor}{\#include\ <AP\_HAL/Device.h>}}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00036\ \textcolor{preprocessor}{\#ifndef\ HAL\_BARO\_KELLERLD\_I2C\_ADDR}}
+\DoxyCodeLine{00037\ \textcolor{preprocessor}{\#define\ HAL\_BARO\_KELLERLD\_I2C\_ADDR\ 0x40}}
+\DoxyCodeLine{00038\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00040\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_a_p___baro___keller_l_d_a4c4165afdaa762ef5a6156455df1678f}{AP\_Baro\_KellerLD}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{class_a_p___baro___backend_a84ad142bb62eda0d8cdff9f90c5b65d3}{AP\_Baro\_Backend}}}
+\DoxyCodeLine{00041\ \{}
+\DoxyCodeLine{00042\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00043\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___baro___keller_l_d_a96cf71637255c93f4b5e5e99d9f6a7fb}{update}}()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00045\ \ \ \ \ \textcolor{keyword}{static}\ \mbox{\hyperlink{class_a_p___baro___backend_a84ad142bb62eda0d8cdff9f90c5b65d3}{AP\_Baro\_Backend}}\ *\mbox{\hyperlink{class_a_p___baro___keller_l_d_aa0ffe5bf8cac683fcb43b3bb147d9e77}{probe}}(\mbox{\hyperlink{class_a_p___baro}{AP\_Baro}}\ \&baro,\ AP\_HAL::Device\ \&dev);}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00047\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00048\ \ \ \ \ \mbox{\hyperlink{class_a_p___baro___keller_l_d_a4c4165afdaa762ef5a6156455df1678f}{AP\_Baro\_KellerLD}}(\mbox{\hyperlink{class_a_p___baro}{AP\_Baro}}\ \&baro,\ AP\_HAL::Device\ \&dev);}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00050\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___baro___keller_l_d_a6f7c4e59c8260e188689eed557a04d58}{\_init}}();}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00052\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___baro___keller_l_d_a3f50979f6924faf7fc9bebe4b7399cc8}{\_timer}}();}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00054\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___baro___keller_l_d_a0d84976b3f14c14fbbe555579e61dff9}{\_read}}();}
+\DoxyCodeLine{00055\ }
+\DoxyCodeLine{00056\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___baro___keller_l_d_ac198bf23a0936fa3ce62f45a4617f1c4}{\_update\_and\_wrap\_accumulator}}(uint16\_t\ pressure,\ uint16\_t\ \mbox{\hyperlink{_airspeed_8cpp_afc1d28cfbce795d6ea954ebe725241f5}{temperature}},\ uint8\_t\ max\_count);}
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00058\ \ \ \ \ AP\_HAL::Device\ *\mbox{\hyperlink{class_a_p___baro___keller_l_d_a3e09afc0408506f68158d7f27f3085f3}{\_dev}};}
+\DoxyCodeLine{00059\ }
+\DoxyCodeLine{00060\ \ \ \ \ \textcolor{comment}{/*\ Shared\ values\ between\ thread\ sampling\ the\ HW\ and\ main\ thread\ */}}
+\DoxyCodeLine{00061\ \ \ \ \ \textcolor{comment}{/*\ These\ are\ raw\ outputs,\ not\ calculated\ values\ */}}
+\DoxyCodeLine{00062\ \ \ \ \ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00063\ \ \ \ \ \ \ \ \ uint32\_t\ \mbox{\hyperlink{class_a_p___baro___keller_l_d_ae9219376c2468047d4a0c48cb4d0c4ed}{sum\_pressure}};}
+\DoxyCodeLine{00064\ \ \ \ \ \ \ \ \ uint32\_t\ \mbox{\hyperlink{class_a_p___baro___keller_l_d_a4107c37c07c8518ca8b09e5f8a90e6ca}{sum\_temperature}};}
+\DoxyCodeLine{00065\ \ \ \ \ \ \ \ \ uint8\_t\ \mbox{\hyperlink{class_a_p___baro___keller_l_d_af8764fbe3b5b84728d3e6817ebbbbc0f}{num\_samples}};}
+\DoxyCodeLine{00066\ \ \ \ \ \}\ \mbox{\hyperlink{class_a_p___baro___keller_l_d_af07534b206ec4f900fc9180e9a840332}{\_accum}};}
+\DoxyCodeLine{00067\ }
+\DoxyCodeLine{00068\ \ \ \ \ uint8\_t\ \mbox{\hyperlink{class_a_p___baro___keller_l_d_a7719059e8f89a9403762a8938413e922}{\_instance}};}
+\DoxyCodeLine{00069\ }
+\DoxyCodeLine{00070\ \ \ \ \ \textcolor{keyword}{enum\ class}\ \mbox{\hyperlink{class_a_p___baro___keller_l_d_ab7a3cf66db167ade18b3a83cff76f5d1}{SensorMode}}\ \{}
+\DoxyCodeLine{00071\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___baro___keller_l_d_ab7a3cf66db167ade18b3a83cff76f5d1ab40d984bc3e28a7935a10692b27bba83}{PR\_MODE}}\ =\ 0,\ \ \ \ \textcolor{comment}{//\ Vented\ gauge}}
+\DoxyCodeLine{00072\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___baro___keller_l_d_ab7a3cf66db167ade18b3a83cff76f5d1a7d10e9a98c669d85d5b5ef23882de89c}{PA\_MODE}}\ =\ 1,\ \ \ \ \textcolor{comment}{//\ Sealed\ gauge}}
+\DoxyCodeLine{00073\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___baro___keller_l_d_ab7a3cf66db167ade18b3a83cff76f5d1a546d722aefcc9d2ec50df8768313389d}{PAA\_MODE}}\ =\ 2,\ \ \ \textcolor{comment}{//\ Absolute}}
+\DoxyCodeLine{00074\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___baro___keller_l_d_ab7a3cf66db167ade18b3a83cff76f5d1a0db45d2a4141101bdfe48e3314cfbca3}{UNDEFINED}}\ =\ 3,\ \ }
+\DoxyCodeLine{00075\ \ \ \ \ \};}
+\DoxyCodeLine{00076\ }
+\DoxyCodeLine{00077\ \ \ \ \ \textcolor{comment}{//\ to\ store\ sensor\ mode}}
+\DoxyCodeLine{00078\ \ \ \ \ \mbox{\hyperlink{class_a_p___baro___keller_l_d_ab7a3cf66db167ade18b3a83cff76f5d1}{SensorMode}}\ \mbox{\hyperlink{class_a_p___baro___keller_l_d_a60d4a2ef24f2c517508b0ec3c648f3cc}{\_p\_mode}};}
+\DoxyCodeLine{00079\ \ \ \ \ \textcolor{comment}{//\ Model-\/specific\ offset/calibration\ values\ stored\ in\ device\ ROM}}
+\DoxyCodeLine{00080\ \ \ \ \ \textcolor{comment}{//\ \ pressure\ offset\ used\ in\ pressure\ calculation}}
+\DoxyCodeLine{00081\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_p___baro___keller_l_d_a82d4b0a93a1096b8ee8a96fae52f8b81}{\_p\_mode\_offset}};}
+\DoxyCodeLine{00082\ \ \ \ \ \textcolor{comment}{//\ \ measurement\ range\ parameters\ used\ in\ pressure\ calculation}}
+\DoxyCodeLine{00083\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_p___baro___keller_l_d_affe6e5989ef88c7965f13be6dd3b7c4f}{\_p\_min}};}
+\DoxyCodeLine{00084\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_p___baro___keller_l_d_a011827d5ca1528746a7996ce9293a806}{\_p\_max}};}
+\DoxyCodeLine{00085\ }
+\DoxyCodeLine{00086\ \ \ \ \ \textcolor{comment}{//\ helpers\ for\ reading\ out\ calibration\ information:}}
+\DoxyCodeLine{00087\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___baro___keller_l_d_a822ac46b6ca3a99eb4af09041843db72}{transfer\_with\_delays}}(uint8\_t\ *send,\ uint8\_t\ sendlen,\ uint8\_t\ *recv,\ uint8\_t\ recvlen);}
+\DoxyCodeLine{00088\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___baro___keller_l_d_a373e1fdf466af801d7067a32f7302350}{read\_measurement\_limit}}(\textcolor{keywordtype}{float}\ *limit,\ uint8\_t\ msb\_addr,\ uint8\_t\ lsb\_addr);}
+\DoxyCodeLine{00089\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___baro___keller_l_d_af6b94833833e8e45c089b12b88dc3e28}{read\_cal}}();}
+\DoxyCodeLine{00090\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___baro___keller_l_d_a46b7c378efc589682b284aa8c868cc9a}{read\_mode\_type}}();}
+\DoxyCodeLine{00091\ \};}
+\DoxyCodeLine{00092\ }
+\DoxyCodeLine{00093\ }
+\DoxyCodeLine{00094\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ AP\_BARO\_KELLERLD\_ENABLED}}
+
+\end{DoxyCode}

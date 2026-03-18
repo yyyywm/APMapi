@@ -1,0 +1,971 @@
+\doxysection{AC\+\_\+\+WPNav Class Reference}
+\hypertarget{class_a_c___w_p_nav}{}\label{class_a_c___w_p_nav}\index{AC\_WPNav@{AC\_WPNav}}
+
+
+{\ttfamily \#include $<$AC\+\_\+\+WPNav.\+h$>$}
+
+\doxysubsubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{struct_a_c___w_p_nav_1_1wpnav__flags}{wpnav\+\_\+flags}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+enum class \mbox{\hyperlink{class_a_c___w_p_nav_ae0c8e3b308f4e51492492926ba688e32}{Terrain\+Source}} \{ \mbox{\hyperlink{class_a_c___w_p_nav_ae0c8e3b308f4e51492492926ba688e32af6f3bae60393a30c0eb2d3dbfcac4120}{TERRAIN\+\_\+\+UNAVAILABLE}}
+, \mbox{\hyperlink{class_a_c___w_p_nav_ae0c8e3b308f4e51492492926ba688e32a6691e79ffe1df559123f662c8e2a15c3}{TERRAIN\+\_\+\+FROM\+\_\+\+RANGEFINDER}}
+, \mbox{\hyperlink{class_a_c___w_p_nav_ae0c8e3b308f4e51492492926ba688e32a0cd598254a2009d89afbadf9b539c958}{TERRAIN\+\_\+\+FROM\+\_\+\+TERRAINDATABASE}}
+ \}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_a_c___w_p_nav_a45819f70c97fc465456ccd32a838fb23}{AC\+\_\+\+WPNav}} (const \mbox{\hyperlink{class_a_p___a_h_r_s___view}{AP\+\_\+\+AHRS\+\_\+\+View}} \&\mbox{\hyperlink{_b_a_r_o__generic_8cpp_a82e1ddfe4434568cad8c0e1902b52737}{ahrs}}, \mbox{\hyperlink{class_a_c___pos_control}{AC\+\_\+\+Pos\+Control}} \&pos\+\_\+control, const \mbox{\hyperlink{class_a_c___attitude_control}{AC\+\_\+\+Attitude\+Control}} \&attitude\+\_\+control)
+\begin{DoxyCompactList}\small\item\em Constructor. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{class_a_c___w_p_nav_a02b2d8cfda08f57a9e76e72293c33412}{set\+\_\+rangefinder\+\_\+terrain\+\_\+\+U\+\_\+cm}} (bool use, bool healthy, float terrain\+\_\+u\+\_\+cm)
+\item 
+void \mbox{\hyperlink{class_a_c___w_p_nav_a2e446cb9166115b286ad4dd9f6e4a1af}{set\+\_\+rangefinder\+\_\+terrain\+\_\+\+U\+\_\+m}} (bool use, bool healthy, float terrain\+\_\+u\+\_\+m)
+\item 
+bool \mbox{\hyperlink{class_a_c___w_p_nav_abc8d4b7cf1842d4ccab1fe5ced2cdbed}{rangefinder\+\_\+used}} () const
+\item 
+bool \mbox{\hyperlink{class_a_c___w_p_nav_a1180b094d50dfc19b00633cf71b1f06e}{rangefinder\+\_\+used\+\_\+and\+\_\+healthy}} () const
+\item 
+\mbox{\hyperlink{class_a_c___w_p_nav_ae0c8e3b308f4e51492492926ba688e32}{AC\+\_\+\+WPNav\+::\+Terrain\+Source}} \mbox{\hyperlink{class_a_c___w_p_nav_a5a6820e2fd46b372ee6dd7386038a03d}{get\+\_\+terrain\+\_\+source}} () const
+\item 
+bool \mbox{\hyperlink{class_a_c___w_p_nav_a8492954240e987b86de8a94cfb6037f5}{get\+\_\+terrain\+\_\+\+U\+\_\+m}} (float \&terrain\+\_\+u\+\_\+m)
+\item 
+bool \mbox{\hyperlink{class_a_c___w_p_nav_a1b5795c1f6337cf14a588bcadee1e106}{get\+\_\+terrain\+\_\+\+D\+\_\+m}} (float \&terrain\+\_\+d\+\_\+m)
+\item 
+float \mbox{\hyperlink{class_a_c___w_p_nav_ab65a3599359a4e7692ab2cb18af223e7}{get\+\_\+terrain\+\_\+margin\+\_\+m}} () const
+\item 
+bool \mbox{\hyperlink{class_a_c___w_p_nav_ae532e276e533ad86fd7102c09ea995e6}{get\+\_\+vector\+\_\+\+NED\+\_\+m}} (const Location \&loc, Vector3p \&pos\+\_\+from\+\_\+origin\+\_\+ned\+\_\+m, bool \&is\+\_\+terrain\+\_\+alt)
+\item 
+void \mbox{\hyperlink{class_a_c___w_p_nav_acaaa81e6ec4e1257e9fbeeb497ebfae4}{wp\+\_\+and\+\_\+spline\+\_\+init\+\_\+m}} (float speed\+\_\+ms=0.\+0f, Vector3p stopping\+\_\+point\+\_\+ned\+\_\+m=Vector3p\{\})
+\item 
+void \mbox{\hyperlink{class_a_c___w_p_nav_ac8b79474384c172a3b5ee717d21b9b56}{set\+\_\+speed\+\_\+\+NE\+\_\+cms}} (float speed\+\_\+cms)
+\item 
+void \mbox{\hyperlink{class_a_c___w_p_nav_a72cedb2ec6d8ccfce64d1f54e40ccc68}{set\+\_\+speed\+\_\+\+NE\+\_\+ms}} (float speed\+\_\+ms)
+\item 
+void \mbox{\hyperlink{class_a_c___w_p_nav_a0c2001a5ed78f6fdc120836451134dc5}{set\+\_\+pause}} ()
+\item 
+void \mbox{\hyperlink{class_a_c___w_p_nav_a6a246cbe5e2ee7927cd333218bf87cc4}{set\+\_\+resume}} ()
+\item 
+bool \mbox{\hyperlink{class_a_c___w_p_nav_a374d32fcca6a56c1ddfaae56903e4832}{paused}} ()
+\item 
+void \mbox{\hyperlink{class_a_c___w_p_nav_a07451296ffbe38e6ac24d74fd54b8497}{set\+\_\+speed\+\_\+up\+\_\+ms}} (float speed\+\_\+up\+\_\+ms)
+\item 
+void \mbox{\hyperlink{class_a_c___w_p_nav_a5b3ba2f4e1342d73e311f46754cdb232}{set\+\_\+speed\+\_\+down\+\_\+ms}} (float speed\+\_\+down\+\_\+ms)
+\item 
+float \mbox{\hyperlink{class_a_c___w_p_nav_a2b7e6209323dc1576a8ed886afb8648f}{get\+\_\+default\+\_\+speed\+\_\+\+NE\+\_\+cms}} () const
+\item 
+float \mbox{\hyperlink{class_a_c___w_p_nav_a373ca5fd46318d3d40f881cc70f2726f}{get\+\_\+default\+\_\+speed\+\_\+\+NE\+\_\+ms}} () const
+\item 
+float \mbox{\hyperlink{class_a_c___w_p_nav_af06d0a9659f08f326f6711b1d50c689b}{get\+\_\+default\+\_\+speed\+\_\+up\+\_\+cms}} () const
+\item 
+float \mbox{\hyperlink{class_a_c___w_p_nav_a7085bcd328c22a9c14f0560e0db8b759}{get\+\_\+default\+\_\+speed\+\_\+up\+\_\+ms}} () const
+\item 
+float \mbox{\hyperlink{class_a_c___w_p_nav_a260691f788bfb955e25f90d9c18d4ee4}{get\+\_\+default\+\_\+speed\+\_\+down\+\_\+cms}} () const
+\item 
+float \mbox{\hyperlink{class_a_c___w_p_nav_aede0ea70a8c1d115c539de4836851224}{get\+\_\+default\+\_\+speed\+\_\+down\+\_\+ms}} () const
+\item 
+float \mbox{\hyperlink{class_a_c___w_p_nav_aaee42681c4e887d65efbf63a0ae9391d}{get\+\_\+accel\+\_\+\+D\+\_\+cmss}} () const
+\item 
+float \mbox{\hyperlink{class_a_c___w_p_nav_a7c0113aeaee535660600c095a4cd74db}{get\+\_\+accel\+\_\+\+D\+\_\+mss}} () const
+\item 
+float \mbox{\hyperlink{class_a_c___w_p_nav_a0cb2a64b392dcc8e5df2680f440e455b}{get\+\_\+wp\+\_\+acceleration\+\_\+cmss}} () const
+\item 
+float \mbox{\hyperlink{class_a_c___w_p_nav_a782e788a5e9e11bc0d46c81206e27113}{get\+\_\+wp\+\_\+acceleration\+\_\+mss}} () const
+\item 
+float \mbox{\hyperlink{class_a_c___w_p_nav_ad7df9322aa151253a0be7288459e17e5}{get\+\_\+corner\+\_\+acceleration\+\_\+mss}} () const
+\item 
+const Vector3f \mbox{\hyperlink{class_a_c___w_p_nav_ab0aea0177e42609ed8ade79bf310ddce}{get\+\_\+wp\+\_\+destination\+\_\+\+NEU\+\_\+cm}} () const
+\item 
+const Vector3p \& \mbox{\hyperlink{class_a_c___w_p_nav_a732cb297ef9d18589ee2e52c71e1c442}{get\+\_\+wp\+\_\+destination\+\_\+\+NED\+\_\+m}} () const
+\item 
+const Vector3f \mbox{\hyperlink{class_a_c___w_p_nav_a422b3129bf62066eb27e71453b060c31}{get\+\_\+wp\+\_\+origin\+\_\+\+NEU\+\_\+cm}} () const
+\item 
+const Vector3p \& \mbox{\hyperlink{class_a_c___w_p_nav_a58eab7fb51995a070858e2371c723e6a}{get\+\_\+wp\+\_\+origin\+\_\+\+NED\+\_\+m}} () const
+\item 
+bool \mbox{\hyperlink{class_a_c___w_p_nav_a609248f1d6a75820fa03f8acf99bd1c0}{origin\+\_\+and\+\_\+destination\+\_\+are\+\_\+terrain\+\_\+alt}} () const
+\item 
+bool \mbox{\hyperlink{class_a_c___w_p_nav_a472d2dbe662326c29f990b0a5c3ef1e9}{set\+\_\+wp\+\_\+destination\+\_\+loc}} (const Location \&destination, float arc\+\_\+rad=0.\+0)
+\item 
+bool \mbox{\hyperlink{class_a_c___w_p_nav_a010f0aacc8651ef8d052fca91ee40015}{set\+\_\+wp\+\_\+destination\+\_\+next\+\_\+loc}} (const Location \&destination, float arc\+\_\+rad=0.\+0)
+\item 
+bool \mbox{\hyperlink{class_a_c___w_p_nav_a7ef97d5b439068f25715c266fed99c4e}{get\+\_\+wp\+\_\+destination\+\_\+loc}} (Location \&destination) const
+\item 
+virtual bool \mbox{\hyperlink{class_a_c___w_p_nav_a474758e48fbddaf95de4587bbcb45284}{get\+\_\+oa\+\_\+wp\+\_\+destination}} (Location \&destination) const
+\item 
+virtual bool \mbox{\hyperlink{class_a_c___w_p_nav_ac28d4d89e2c5abb38dbd92ddc774b258}{set\+\_\+wp\+\_\+destination\+\_\+\+NEU\+\_\+cm}} (const Vector3f \&destination\+\_\+neu\+\_\+cm, bool is\+\_\+terrain\+\_\+alt=false)
+\item 
+virtual bool \mbox{\hyperlink{class_a_c___w_p_nav_a7278ee386d267e59e6fe54c0dfd7a3ce}{set\+\_\+wp\+\_\+destination\+\_\+\+NED\+\_\+m}} (const Vector3p \&destination\+\_\+ned\+\_\+m, bool is\+\_\+terrain\+\_\+alt=false, float arc\+\_\+rad=0.\+0)
+\item 
+bool \mbox{\hyperlink{class_a_c___w_p_nav_a7e2d48a0e7d2cf1ac21f357298eb5d2b}{set\+\_\+wp\+\_\+destination\+\_\+next\+\_\+\+NED\+\_\+m}} (const Vector3p \&destination\+\_\+ned\+\_\+m, bool is\+\_\+terrain\+\_\+alt=false, float arc\+\_\+rad=0.\+0)
+\item 
+void \mbox{\hyperlink{class_a_c___w_p_nav_a80e193800c7e195ce2a64862e057d0c6}{get\+\_\+wp\+\_\+stopping\+\_\+point\+\_\+\+NE\+\_\+cm}} (Vector2f \&stopping\+\_\+point\+\_\+ne\+\_\+cm) const
+\item 
+void \mbox{\hyperlink{class_a_c___w_p_nav_a327580f86666ccf2d94d1a96d736234d}{get\+\_\+wp\+\_\+stopping\+\_\+point\+\_\+\+NE\+\_\+m}} (Vector2p \&stopping\+\_\+point\+\_\+ne\+\_\+m) const
+\item 
+void \mbox{\hyperlink{class_a_c___w_p_nav_ac5390d1c6164b541dea59ee604331eb0}{get\+\_\+wp\+\_\+stopping\+\_\+point\+\_\+\+NEU\+\_\+cm}} (Vector3f \&stopping\+\_\+point\+\_\+neu\+\_\+cm) const
+\item 
+void \mbox{\hyperlink{class_a_c___w_p_nav_ae0764a01053c154f5ffeb9e1f9e27a2d}{get\+\_\+wp\+\_\+stopping\+\_\+point\+\_\+\+NED\+\_\+m}} (Vector3p \&stopping\+\_\+point\+\_\+ned\+\_\+m) const
+\item 
+virtual float \mbox{\hyperlink{class_a_c___w_p_nav_a273438728b447f3ef5359a6982281ba4}{get\+\_\+wp\+\_\+distance\+\_\+to\+\_\+destination\+\_\+cm}} () const
+\item 
+virtual float \mbox{\hyperlink{class_a_c___w_p_nav_ac8614db17a759a33376bcb3d49773399}{get\+\_\+wp\+\_\+distance\+\_\+to\+\_\+destination\+\_\+m}} () const
+\item 
+virtual int32\+\_\+t \mbox{\hyperlink{class_a_c___w_p_nav_a4af0718781037269b2ebfc1e3aef63d5}{get\+\_\+wp\+\_\+bearing\+\_\+to\+\_\+destination\+\_\+cd}} () const
+\item 
+virtual float \mbox{\hyperlink{class_a_c___w_p_nav_ac86c12b3370471900f257c3d50458916}{get\+\_\+wp\+\_\+bearing\+\_\+to\+\_\+destination\+\_\+rad}} () const
+\item 
+virtual bool \mbox{\hyperlink{class_a_c___w_p_nav_a05b9b9a06f9d5a516f930b5258405e87}{reached\+\_\+wp\+\_\+destination}} () const
+\item 
+bool \mbox{\hyperlink{class_a_c___w_p_nav_a40783b15a51a63b0bcc2a8ea94284b80}{reached\+\_\+wp\+\_\+destination\+\_\+\+NE}} () const
+\item 
+float \mbox{\hyperlink{class_a_c___w_p_nav_a06aa4251440c90defcd81ceb6da7e97b}{get\+\_\+wp\+\_\+radius\+\_\+m}} () const
+\item 
+void \mbox{\hyperlink{class_a_c___w_p_nav_ae1682984936962e976c84569428d65d3}{convert\+\_\+parameters}} ()
+\item 
+virtual bool \mbox{\hyperlink{class_a_c___w_p_nav_a7dc4785fbce8364d7eb3d8e2d0c1b987}{update\+\_\+wpnav}} ()
+\item 
+bool \mbox{\hyperlink{class_a_c___w_p_nav_af531b1c7479672623f8f95df5a8144ab}{is\+\_\+active}} () const
+\item 
+bool \mbox{\hyperlink{class_a_c___w_p_nav_a641cd6127b1d2d633ba20a396997519a}{force\+\_\+stop\+\_\+at\+\_\+next\+\_\+wp}} ()
+\item 
+bool \mbox{\hyperlink{class_a_c___w_p_nav_a913ef01327eea5b15c9e6f98bb6ad1b0}{set\+\_\+spline\+\_\+destination\+\_\+loc}} (const Location \&destination, const Location \&next\+\_\+destination, bool next\+\_\+is\+\_\+spline)
+\item 
+bool \mbox{\hyperlink{class_a_c___w_p_nav_a5c893580a6eda11dee05133b560d871e}{set\+\_\+spline\+\_\+destination\+\_\+next\+\_\+loc}} (const Location \&next\+\_\+destination, const Location \&next\+\_\+next\+\_\+destination, bool next\+\_\+next\+\_\+is\+\_\+spline)
+\item 
+bool \mbox{\hyperlink{class_a_c___w_p_nav_a9654718366598dc9b5bd45c47c3f05b0}{set\+\_\+spline\+\_\+destination\+\_\+\+NED\+\_\+m}} (const Vector3p \&destination\+\_\+ned\+\_\+m, bool is\+\_\+terrain\+\_\+alt, const Vector3p \&next\+\_\+destination\+\_\+ned\+\_\+m, bool next\+\_\+terrain\+\_\+alt, bool next\+\_\+is\+\_\+spline)
+\item 
+bool \mbox{\hyperlink{class_a_c___w_p_nav_a07ddeede236eb63646a039514183e1b7}{set\+\_\+spline\+\_\+destination\+\_\+next\+\_\+\+NED\+\_\+m}} (const Vector3p \&next\+\_\+destination\+\_\+ned\+\_\+m, bool next\+\_\+is\+\_\+terrain\+\_\+alt, const Vector3p \&next\+\_\+next\+\_\+destination\+\_\+ned\+\_\+m, bool next\+\_\+next\+\_\+is\+\_\+terrain\+\_\+alt, bool next\+\_\+next\+\_\+is\+\_\+spline)
+\item 
+float \mbox{\hyperlink{class_a_c___w_p_nav_a1b2240ea8f260bc49f0735f3e4ac908d}{get\+\_\+roll\+\_\+rad}} () const
+\item 
+float \mbox{\hyperlink{class_a_c___w_p_nav_a3afa5db5d92eed80c4580f759491172c}{get\+\_\+pitch\+\_\+rad}} () const
+\item 
+float \mbox{\hyperlink{class_a_c___w_p_nav_a1424cfcc49af8da4a8605900f721e278}{get\+\_\+yaw\+\_\+rad}} () const
+\item 
+Vector3f \mbox{\hyperlink{class_a_c___w_p_nav_a3a833937a7a894e34b44c0c185cf888b}{get\+\_\+thrust\+\_\+vector}} () const
+\item 
+float \mbox{\hyperlink{class_a_c___w_p_nav_a09359f3f218efd8b5a39a8218a5ddea0}{get\+\_\+roll}} () const
+\item 
+float \mbox{\hyperlink{class_a_c___w_p_nav_ac00ca93a1df9abfcf54f2c602ab9ed04}{get\+\_\+pitch}} () const
+\item 
+float \mbox{\hyperlink{class_a_c___w_p_nav_a9ed757d159a184b2dbac405bddafae00}{get\+\_\+yaw}} () const
+\item 
+bool \mbox{\hyperlink{class_a_c___w_p_nav_a603ec5c1a7654ccd9a227565cdbee275}{advance\+\_\+wp\+\_\+target\+\_\+along\+\_\+track}} (float dt)
+\item 
+void \mbox{\hyperlink{class_a_c___w_p_nav_af613fb5b41e15d673f66391cbac2fbb4}{update\+\_\+track\+\_\+with\+\_\+speed\+\_\+accel\+\_\+limits}} ()
+\item 
+float \mbox{\hyperlink{class_a_c___w_p_nav_ab15ff128069502a14bb6f4507b99ec76}{crosstrack\+\_\+error\+\_\+m}} () const
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+static const struct \mbox{\hyperlink{struct_a_p___param_1_1_group_info}{AP\+\_\+\+Param\+::\+Group\+Info}} \mbox{\hyperlink{class_a_c___w_p_nav_a2016e7949dc1d451bdfd72285ea38cec}{var\+\_\+info}} \mbox{[}$\,$\mbox{]}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Protected Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{class_a_c___w_p_nav_add894c6adc7bf8fee21061f596a330e8}{calc\+\_\+scurve\+\_\+jerk\+\_\+and\+\_\+snap}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Protected Attributes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{struct_a_c___w_p_nav_1_1wpnav__flags}{AC\+\_\+\+WPNav\+::wpnav\+\_\+flags}} \mbox{\hyperlink{class_a_c___w_p_nav_a14cb1046cac176e1e50fd5fde298109e}{\+\_\+flags}}
+\item 
+const \mbox{\hyperlink{class_a_p___a_h_r_s___view}{AP\+\_\+\+AHRS\+\_\+\+View}} \& \mbox{\hyperlink{class_a_c___w_p_nav_ada2525084222dd59a209b2d1870dbdd3}{\+\_\+ahrs}}
+\item 
+\mbox{\hyperlink{class_a_c___pos_control}{AC\+\_\+\+Pos\+Control}} \& \mbox{\hyperlink{class_a_c___w_p_nav_aee3a84147a966fd219eca67beb9d5b5f}{\+\_\+pos\+\_\+control}}
+\item 
+const \mbox{\hyperlink{class_a_c___attitude_control}{AC\+\_\+\+Attitude\+Control}} \& \mbox{\hyperlink{class_a_c___w_p_nav_a17bf8df6a841f35e17641984fa46bab0}{\+\_\+attitude\+\_\+control}}
+\item 
+AP\+\_\+\+Float \mbox{\hyperlink{class_a_c___w_p_nav_aefc7db5bb38db43181c97123609fb651}{\+\_\+wp\+\_\+speed\+\_\+ms}}
+\item 
+AP\+\_\+\+Float \mbox{\hyperlink{class_a_c___w_p_nav_a4732862d713945b870096f565d1c530f}{\+\_\+wp\+\_\+speed\+\_\+up\+\_\+ms}}
+\item 
+AP\+\_\+\+Float \mbox{\hyperlink{class_a_c___w_p_nav_a13194a127907e590391ba61f80d0b6a9}{\+\_\+wp\+\_\+speed\+\_\+down\+\_\+ms}}
+\item 
+AP\+\_\+\+Float \mbox{\hyperlink{class_a_c___w_p_nav_a4e5611106fe249228b26b485765c20d4}{\+\_\+wp\+\_\+radius\+\_\+m}}
+\item 
+AP\+\_\+\+Float \mbox{\hyperlink{class_a_c___w_p_nav_a625f86c5d5937e07ec393970daa5e668}{\+\_\+wp\+\_\+accel\+\_\+mss}}
+\item 
+AP\+\_\+\+Float \mbox{\hyperlink{class_a_c___w_p_nav_a8327efba07b251ba10e467ff7254dea9}{\+\_\+wp\+\_\+accel\+\_\+c\+\_\+mss}}
+\item 
+AP\+\_\+\+Float \mbox{\hyperlink{class_a_c___w_p_nav_a751c9cf356d524117891c80ee19dae76}{\+\_\+wp\+\_\+accel\+\_\+z\+\_\+mss}}
+\item 
+AP\+\_\+\+Float \mbox{\hyperlink{class_a_c___w_p_nav_a046c3381601cb61d4ac2124eea2054b2}{\+\_\+wp\+\_\+jerk\+\_\+msss}}
+\item 
+AP\+\_\+\+Float \mbox{\hyperlink{class_a_c___w_p_nav_a0eeb9d2a5d5222fcc70671b9cd642a00}{\+\_\+terrain\+\_\+margin\+\_\+m}}
+\item 
+bool \mbox{\hyperlink{class_a_c___w_p_nav_aea3110edc9229f9a82961f00981c45a9}{\+\_\+check\+\_\+wp\+\_\+speed\+\_\+change}}
+\item 
+float \mbox{\hyperlink{class_a_c___w_p_nav_aab7a1e4a2e24b357af71ea256a310c37}{\+\_\+last\+\_\+wp\+\_\+speed\+\_\+ms}}
+\item 
+float \mbox{\hyperlink{class_a_c___w_p_nav_ab1fb56652046fd271fb1574b86865f00}{\+\_\+last\+\_\+wp\+\_\+speed\+\_\+up\+\_\+ms}}
+\item 
+float \mbox{\hyperlink{class_a_c___w_p_nav_adc2a355d06a47e4292c421f8b302c554}{\+\_\+last\+\_\+wp\+\_\+speed\+\_\+down\+\_\+ms}}
+\item 
+SCurve \mbox{\hyperlink{class_a_c___w_p_nav_a2cd6b0f01687a790a0a0f30cfa505a7d}{\+\_\+scurve\+\_\+prev\+\_\+leg}}
+\item 
+SCurve \mbox{\hyperlink{class_a_c___w_p_nav_a76ce5be1d43a936672bb8b434c0fdffb}{\+\_\+scurve\+\_\+this\+\_\+leg}}
+\item 
+SCurve \mbox{\hyperlink{class_a_c___w_p_nav_ab60932460234484144f2a6d8a455cc39}{\+\_\+scurve\+\_\+next\+\_\+leg}}
+\item 
+float \mbox{\hyperlink{class_a_c___w_p_nav_a3cbbbb2ede1c7870dc7da1304baa3aec}{\+\_\+scurve\+\_\+jerk\+\_\+max\+\_\+msss}}
+\item 
+float \mbox{\hyperlink{class_a_c___w_p_nav_ad8c25674079161ea2ebfff92192e683e}{\+\_\+scurve\+\_\+snap\+\_\+max\+\_\+mssss}}
+\item 
+Spline\+Curve \mbox{\hyperlink{class_a_c___w_p_nav_a9fd4fc2b2ee11ce7bfc7179617e1e615}{\+\_\+spline\+\_\+this\+\_\+leg}}
+\item 
+Spline\+Curve \mbox{\hyperlink{class_a_c___w_p_nav_a31bab189c08340d4c0404a47266151c5}{\+\_\+spline\+\_\+next\+\_\+leg}}
+\item 
+bool \mbox{\hyperlink{class_a_c___w_p_nav_ac87eebf83d0680f952076bd398171c6e}{\+\_\+this\+\_\+leg\+\_\+is\+\_\+spline}}
+\item 
+bool \mbox{\hyperlink{class_a_c___w_p_nav_a1df611b36d963f16f62886385b13134a}{\+\_\+next\+\_\+leg\+\_\+is\+\_\+spline}}
+\item 
+uint32\+\_\+t \mbox{\hyperlink{class_a_c___w_p_nav_a4a7a835f994e97f99091bb800a7e4271}{\+\_\+wp\+\_\+last\+\_\+update\+\_\+ms}}
+\item 
+float \mbox{\hyperlink{class_a_c___w_p_nav_a01d3cf4f1b5a74fbd449c6eefd4d7fb1}{\+\_\+wp\+\_\+desired\+\_\+speed\+\_\+ne\+\_\+ms}}
+\item 
+Vector3p \mbox{\hyperlink{class_a_c___w_p_nav_a5c7cfbbd8fd696c8c3f84118e6f9384a}{\+\_\+origin\+\_\+ned\+\_\+m}}
+\item 
+Vector3p \mbox{\hyperlink{class_a_c___w_p_nav_aa6e7f740f32e2dd24b7dab1cf0d5b441}{\+\_\+destination\+\_\+ned\+\_\+m}}
+\item 
+Vector3p \mbox{\hyperlink{class_a_c___w_p_nav_ad00ed54ec6c2d0887125e1e12f895303}{\+\_\+next\+\_\+destination\+\_\+ned\+\_\+m}}
+\item 
+float \mbox{\hyperlink{class_a_c___w_p_nav_af588598eed2a14540e01b8e86526970c}{\+\_\+track\+\_\+dt\+\_\+scalar}}
+\item 
+float \mbox{\hyperlink{class_a_c___w_p_nav_a1c60c421b6953895f04ca831ab6323ca}{\+\_\+offset\+\_\+vel\+\_\+ms}}
+\item 
+float \mbox{\hyperlink{class_a_c___w_p_nav_a7a0c7866d8963e4a5c0413550d4ed13e}{\+\_\+offset\+\_\+accel\+\_\+mss}}
+\item 
+bool \mbox{\hyperlink{class_a_c___w_p_nav_a4bc2d1758c9207ac73213714b8496f60}{\+\_\+paused}}
+\item 
+bool \mbox{\hyperlink{class_a_c___w_p_nav_ae5711d9f0d56b3c5d94509ba32768740}{\+\_\+is\+\_\+terrain\+\_\+alt}}
+\item 
+bool \mbox{\hyperlink{class_a_c___w_p_nav_ae14683f14855bb0f7b794f49da0ccd0a}{\+\_\+rangefinder\+\_\+available}}
+\item 
+AP\+\_\+\+Int8 \mbox{\hyperlink{class_a_c___w_p_nav_adff30a2eb74e9b17040c1398264d324c}{\+\_\+rangefinder\+\_\+use}}
+\item 
+bool \mbox{\hyperlink{class_a_c___w_p_nav_a3706d8bb66c86d005c7bc7ddbe6f42c5}{\+\_\+rangefinder\+\_\+healthy}}
+\item 
+float \mbox{\hyperlink{class_a_c___w_p_nav_a963e4ceedbdb4c6e7ec31472e9883197}{\+\_\+rangefinder\+\_\+terrain\+\_\+u\+\_\+m}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Member Enumeration Documentation}
+\Hypertarget{class_a_c___w_p_nav_ae0c8e3b308f4e51492492926ba688e32}\index{AC\_WPNav@{AC\_WPNav}!TerrainSource@{TerrainSource}}
+\index{TerrainSource@{TerrainSource}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{TerrainSource}{TerrainSource}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_ae0c8e3b308f4e51492492926ba688e32} 
+enum class \mbox{\hyperlink{class_a_c___w_p_nav_ae0c8e3b308f4e51492492926ba688e32}{AC\+\_\+\+WPNav\+::\+Terrain\+Source}}\hspace{0.3cm}{\ttfamily [strong]}}
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{TERRAIN\_UNAVAILABLE@{TERRAIN\_UNAVAILABLE}!AC\_WPNav@{AC\_WPNav}}\index{AC\_WPNav@{AC\_WPNav}!TERRAIN\_UNAVAILABLE@{TERRAIN\_UNAVAILABLE}}}\Hypertarget{class_a_c___w_p_nav_ae0c8e3b308f4e51492492926ba688e32af6f3bae60393a30c0eb2d3dbfcac4120}\label{class_a_c___w_p_nav_ae0c8e3b308f4e51492492926ba688e32af6f3bae60393a30c0eb2d3dbfcac4120} 
+TERRAIN\+\_\+\+UNAVAILABLE&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{TERRAIN\_FROM\_RANGEFINDER@{TERRAIN\_FROM\_RANGEFINDER}!AC\_WPNav@{AC\_WPNav}}\index{AC\_WPNav@{AC\_WPNav}!TERRAIN\_FROM\_RANGEFINDER@{TERRAIN\_FROM\_RANGEFINDER}}}\Hypertarget{class_a_c___w_p_nav_ae0c8e3b308f4e51492492926ba688e32a6691e79ffe1df559123f662c8e2a15c3}\label{class_a_c___w_p_nav_ae0c8e3b308f4e51492492926ba688e32a6691e79ffe1df559123f662c8e2a15c3} 
+TERRAIN\+\_\+\+FROM\+\_\+\+RANGEFINDER&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{TERRAIN\_FROM\_TERRAINDATABASE@{TERRAIN\_FROM\_TERRAINDATABASE}!AC\_WPNav@{AC\_WPNav}}\index{AC\_WPNav@{AC\_WPNav}!TERRAIN\_FROM\_TERRAINDATABASE@{TERRAIN\_FROM\_TERRAINDATABASE}}}\Hypertarget{class_a_c___w_p_nav_ae0c8e3b308f4e51492492926ba688e32a0cd598254a2009d89afbadf9b539c958}\label{class_a_c___w_p_nav_ae0c8e3b308f4e51492492926ba688e32a0cd598254a2009d89afbadf9b539c958} 
+TERRAIN\+\_\+\+FROM\+\_\+\+TERRAINDATABASE&\\
+\hline
+
+\end{DoxyEnumFields}
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_a_c___w_p_nav_a45819f70c97fc465456ccd32a838fb23}\index{AC\_WPNav@{AC\_WPNav}!AC\_WPNav@{AC\_WPNav}}
+\index{AC\_WPNav@{AC\_WPNav}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{AC\_WPNav()}{AC\_WPNav()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a45819f70c97fc465456ccd32a838fb23} 
+AC\+\_\+\+WPNav\+::\+AC\+\_\+\+WPNav (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{class_a_p___a_h_r_s___view}{AP\+\_\+\+AHRS\+\_\+\+View}} \&}]{ahrs}{, }\item[{\mbox{\hyperlink{class_a_c___pos_control}{AC\+\_\+\+Pos\+Control}} \&}]{pos\+\_\+control}{, }\item[{const \mbox{\hyperlink{class_a_c___attitude_control}{AC\+\_\+\+Attitude\+Control}} \&}]{attitude\+\_\+control}{}\end{DoxyParamCaption})}
+
+
+
+Constructor. 
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_a_c___w_p_nav_a603ec5c1a7654ccd9a227565cdbee275}\index{AC\_WPNav@{AC\_WPNav}!advance\_wp\_target\_along\_track@{advance\_wp\_target\_along\_track}}
+\index{advance\_wp\_target\_along\_track@{advance\_wp\_target\_along\_track}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{advance\_wp\_target\_along\_track()}{advance\_wp\_target\_along\_track()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a603ec5c1a7654ccd9a227565cdbee275} 
+bool AC\+\_\+\+WPNav\+::advance\+\_\+wp\+\_\+target\+\_\+along\+\_\+track (\begin{DoxyParamCaption}\item[{float}]{dt}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_a_c___w_p_nav_add894c6adc7bf8fee21061f596a330e8}\index{AC\_WPNav@{AC\_WPNav}!calc\_scurve\_jerk\_and\_snap@{calc\_scurve\_jerk\_and\_snap}}
+\index{calc\_scurve\_jerk\_and\_snap@{calc\_scurve\_jerk\_and\_snap}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{calc\_scurve\_jerk\_and\_snap()}{calc\_scurve\_jerk\_and\_snap()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_add894c6adc7bf8fee21061f596a330e8} 
+void AC\+\_\+\+WPNav\+::calc\+\_\+scurve\+\_\+jerk\+\_\+and\+\_\+snap (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___w_p_nav_ae1682984936962e976c84569428d65d3}\index{AC\_WPNav@{AC\_WPNav}!convert\_parameters@{convert\_parameters}}
+\index{convert\_parameters@{convert\_parameters}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{convert\_parameters()}{convert\_parameters()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_ae1682984936962e976c84569428d65d3} 
+void AC\+\_\+\+WPNav\+::convert\+\_\+parameters (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_a_c___w_p_nav_ab15ff128069502a14bb6f4507b99ec76}\index{AC\_WPNav@{AC\_WPNav}!crosstrack\_error\_m@{crosstrack\_error\_m}}
+\index{crosstrack\_error\_m@{crosstrack\_error\_m}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{crosstrack\_error\_m()}{crosstrack\_error\_m()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_ab15ff128069502a14bb6f4507b99ec76} 
+float AC\+\_\+\+WPNav\+::crosstrack\+\_\+error\+\_\+m (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___w_p_nav_a641cd6127b1d2d633ba20a396997519a}\index{AC\_WPNav@{AC\_WPNav}!force\_stop\_at\_next\_wp@{force\_stop\_at\_next\_wp}}
+\index{force\_stop\_at\_next\_wp@{force\_stop\_at\_next\_wp}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{force\_stop\_at\_next\_wp()}{force\_stop\_at\_next\_wp()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a641cd6127b1d2d633ba20a396997519a} 
+bool AC\+\_\+\+WPNav\+::force\+\_\+stop\+\_\+at\+\_\+next\+\_\+wp (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_a_c___w_p_nav_aaee42681c4e887d65efbf63a0ae9391d}\index{AC\_WPNav@{AC\_WPNav}!get\_accel\_D\_cmss@{get\_accel\_D\_cmss}}
+\index{get\_accel\_D\_cmss@{get\_accel\_D\_cmss}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{get\_accel\_D\_cmss()}{get\_accel\_D\_cmss()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_aaee42681c4e887d65efbf63a0ae9391d} 
+float AC\+\_\+\+WPNav\+::get\+\_\+accel\+\_\+\+D\+\_\+cmss (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___w_p_nav_a7c0113aeaee535660600c095a4cd74db}\index{AC\_WPNav@{AC\_WPNav}!get\_accel\_D\_mss@{get\_accel\_D\_mss}}
+\index{get\_accel\_D\_mss@{get\_accel\_D\_mss}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{get\_accel\_D\_mss()}{get\_accel\_D\_mss()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a7c0113aeaee535660600c095a4cd74db} 
+float AC\+\_\+\+WPNav\+::get\+\_\+accel\+\_\+\+D\+\_\+mss (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___w_p_nav_ad7df9322aa151253a0be7288459e17e5}\index{AC\_WPNav@{AC\_WPNav}!get\_corner\_acceleration\_mss@{get\_corner\_acceleration\_mss}}
+\index{get\_corner\_acceleration\_mss@{get\_corner\_acceleration\_mss}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{get\_corner\_acceleration\_mss()}{get\_corner\_acceleration\_mss()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_ad7df9322aa151253a0be7288459e17e5} 
+float AC\+\_\+\+WPNav\+::get\+\_\+corner\+\_\+acceleration\+\_\+mss (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___w_p_nav_a260691f788bfb955e25f90d9c18d4ee4}\index{AC\_WPNav@{AC\_WPNav}!get\_default\_speed\_down\_cms@{get\_default\_speed\_down\_cms}}
+\index{get\_default\_speed\_down\_cms@{get\_default\_speed\_down\_cms}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{get\_default\_speed\_down\_cms()}{get\_default\_speed\_down\_cms()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a260691f788bfb955e25f90d9c18d4ee4} 
+float AC\+\_\+\+WPNav\+::get\+\_\+default\+\_\+speed\+\_\+down\+\_\+cms (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___w_p_nav_aede0ea70a8c1d115c539de4836851224}\index{AC\_WPNav@{AC\_WPNav}!get\_default\_speed\_down\_ms@{get\_default\_speed\_down\_ms}}
+\index{get\_default\_speed\_down\_ms@{get\_default\_speed\_down\_ms}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{get\_default\_speed\_down\_ms()}{get\_default\_speed\_down\_ms()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_aede0ea70a8c1d115c539de4836851224} 
+float AC\+\_\+\+WPNav\+::get\+\_\+default\+\_\+speed\+\_\+down\+\_\+ms (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___w_p_nav_a2b7e6209323dc1576a8ed886afb8648f}\index{AC\_WPNav@{AC\_WPNav}!get\_default\_speed\_NE\_cms@{get\_default\_speed\_NE\_cms}}
+\index{get\_default\_speed\_NE\_cms@{get\_default\_speed\_NE\_cms}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{get\_default\_speed\_NE\_cms()}{get\_default\_speed\_NE\_cms()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a2b7e6209323dc1576a8ed886afb8648f} 
+float AC\+\_\+\+WPNav\+::get\+\_\+default\+\_\+speed\+\_\+\+NE\+\_\+cms (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___w_p_nav_a373ca5fd46318d3d40f881cc70f2726f}\index{AC\_WPNav@{AC\_WPNav}!get\_default\_speed\_NE\_ms@{get\_default\_speed\_NE\_ms}}
+\index{get\_default\_speed\_NE\_ms@{get\_default\_speed\_NE\_ms}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{get\_default\_speed\_NE\_ms()}{get\_default\_speed\_NE\_ms()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a373ca5fd46318d3d40f881cc70f2726f} 
+float AC\+\_\+\+WPNav\+::get\+\_\+default\+\_\+speed\+\_\+\+NE\+\_\+ms (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___w_p_nav_af06d0a9659f08f326f6711b1d50c689b}\index{AC\_WPNav@{AC\_WPNav}!get\_default\_speed\_up\_cms@{get\_default\_speed\_up\_cms}}
+\index{get\_default\_speed\_up\_cms@{get\_default\_speed\_up\_cms}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{get\_default\_speed\_up\_cms()}{get\_default\_speed\_up\_cms()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_af06d0a9659f08f326f6711b1d50c689b} 
+float AC\+\_\+\+WPNav\+::get\+\_\+default\+\_\+speed\+\_\+up\+\_\+cms (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___w_p_nav_a7085bcd328c22a9c14f0560e0db8b759}\index{AC\_WPNav@{AC\_WPNav}!get\_default\_speed\_up\_ms@{get\_default\_speed\_up\_ms}}
+\index{get\_default\_speed\_up\_ms@{get\_default\_speed\_up\_ms}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{get\_default\_speed\_up\_ms()}{get\_default\_speed\_up\_ms()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a7085bcd328c22a9c14f0560e0db8b759} 
+float AC\+\_\+\+WPNav\+::get\+\_\+default\+\_\+speed\+\_\+up\+\_\+ms (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___w_p_nav_a474758e48fbddaf95de4587bbcb45284}\index{AC\_WPNav@{AC\_WPNav}!get\_oa\_wp\_destination@{get\_oa\_wp\_destination}}
+\index{get\_oa\_wp\_destination@{get\_oa\_wp\_destination}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{get\_oa\_wp\_destination()}{get\_oa\_wp\_destination()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a474758e48fbddaf95de4587bbcb45284} 
+virtual bool AC\+\_\+\+WPNav\+::get\+\_\+oa\+\_\+wp\+\_\+destination (\begin{DoxyParamCaption}\item[{Location \&}]{destination}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+\Hypertarget{class_a_c___w_p_nav_ac00ca93a1df9abfcf54f2c602ab9ed04}\index{AC\_WPNav@{AC\_WPNav}!get\_pitch@{get\_pitch}}
+\index{get\_pitch@{get\_pitch}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{get\_pitch()}{get\_pitch()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_ac00ca93a1df9abfcf54f2c602ab9ed04} 
+float AC\+\_\+\+WPNav\+::get\+\_\+pitch (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___w_p_nav_a3afa5db5d92eed80c4580f759491172c}\index{AC\_WPNav@{AC\_WPNav}!get\_pitch\_rad@{get\_pitch\_rad}}
+\index{get\_pitch\_rad@{get\_pitch\_rad}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{get\_pitch\_rad()}{get\_pitch\_rad()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a3afa5db5d92eed80c4580f759491172c} 
+float AC\+\_\+\+WPNav\+::get\+\_\+pitch\+\_\+rad (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___w_p_nav_a09359f3f218efd8b5a39a8218a5ddea0}\index{AC\_WPNav@{AC\_WPNav}!get\_roll@{get\_roll}}
+\index{get\_roll@{get\_roll}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{get\_roll()}{get\_roll()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a09359f3f218efd8b5a39a8218a5ddea0} 
+float AC\+\_\+\+WPNav\+::get\+\_\+roll (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___w_p_nav_a1b2240ea8f260bc49f0735f3e4ac908d}\index{AC\_WPNav@{AC\_WPNav}!get\_roll\_rad@{get\_roll\_rad}}
+\index{get\_roll\_rad@{get\_roll\_rad}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{get\_roll\_rad()}{get\_roll\_rad()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a1b2240ea8f260bc49f0735f3e4ac908d} 
+float AC\+\_\+\+WPNav\+::get\+\_\+roll\+\_\+rad (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+shared methods \Hypertarget{class_a_c___w_p_nav_a1b5795c1f6337cf14a588bcadee1e106}\index{AC\_WPNav@{AC\_WPNav}!get\_terrain\_D\_m@{get\_terrain\_D\_m}}
+\index{get\_terrain\_D\_m@{get\_terrain\_D\_m}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{get\_terrain\_D\_m()}{get\_terrain\_D\_m()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a1b5795c1f6337cf14a588bcadee1e106} 
+bool AC\+\_\+\+WPNav\+::get\+\_\+terrain\+\_\+\+D\+\_\+m (\begin{DoxyParamCaption}\item[{float \&}]{terrain\+\_\+d\+\_\+m}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_a_c___w_p_nav_ab65a3599359a4e7692ab2cb18af223e7}\index{AC\_WPNav@{AC\_WPNav}!get\_terrain\_margin\_m@{get\_terrain\_margin\_m}}
+\index{get\_terrain\_margin\_m@{get\_terrain\_margin\_m}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{get\_terrain\_margin\_m()}{get\_terrain\_margin\_m()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_ab65a3599359a4e7692ab2cb18af223e7} 
+float AC\+\_\+\+WPNav\+::get\+\_\+terrain\+\_\+margin\+\_\+m (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___w_p_nav_a5a6820e2fd46b372ee6dd7386038a03d}\index{AC\_WPNav@{AC\_WPNav}!get\_terrain\_source@{get\_terrain\_source}}
+\index{get\_terrain\_source@{get\_terrain\_source}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{get\_terrain\_source()}{get\_terrain\_source()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a5a6820e2fd46b372ee6dd7386038a03d} 
+\mbox{\hyperlink{class_a_c___w_p_nav_ae0c8e3b308f4e51492492926ba688e32}{AC\+\_\+\+WPNav\+::\+Terrain\+Source}} AC\+\_\+\+WPNav\+::get\+\_\+terrain\+\_\+source (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{class_a_c___w_p_nav_a8492954240e987b86de8a94cfb6037f5}\index{AC\_WPNav@{AC\_WPNav}!get\_terrain\_U\_m@{get\_terrain\_U\_m}}
+\index{get\_terrain\_U\_m@{get\_terrain\_U\_m}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{get\_terrain\_U\_m()}{get\_terrain\_U\_m()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a8492954240e987b86de8a94cfb6037f5} 
+bool AC\+\_\+\+WPNav\+::get\+\_\+terrain\+\_\+\+U\+\_\+m (\begin{DoxyParamCaption}\item[{float \&}]{terrain\+\_\+u\+\_\+m}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_a_c___w_p_nav_a3a833937a7a894e34b44c0c185cf888b}\index{AC\_WPNav@{AC\_WPNav}!get\_thrust\_vector@{get\_thrust\_vector}}
+\index{get\_thrust\_vector@{get\_thrust\_vector}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{get\_thrust\_vector()}{get\_thrust\_vector()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a3a833937a7a894e34b44c0c185cf888b} 
+Vector3f AC\+\_\+\+WPNav\+::get\+\_\+thrust\+\_\+vector (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___w_p_nav_ae532e276e533ad86fd7102c09ea995e6}\index{AC\_WPNav@{AC\_WPNav}!get\_vector\_NED\_m@{get\_vector\_NED\_m}}
+\index{get\_vector\_NED\_m@{get\_vector\_NED\_m}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{get\_vector\_NED\_m()}{get\_vector\_NED\_m()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_ae532e276e533ad86fd7102c09ea995e6} 
+bool AC\+\_\+\+WPNav\+::get\+\_\+vector\+\_\+\+NED\+\_\+m (\begin{DoxyParamCaption}\item[{const Location \&}]{loc}{, }\item[{Vector3p \&}]{pos\+\_\+from\+\_\+origin\+\_\+ned\+\_\+m}{, }\item[{bool \&}]{is\+\_\+terrain\+\_\+alt}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_a_c___w_p_nav_a0cb2a64b392dcc8e5df2680f440e455b}\index{AC\_WPNav@{AC\_WPNav}!get\_wp\_acceleration\_cmss@{get\_wp\_acceleration\_cmss}}
+\index{get\_wp\_acceleration\_cmss@{get\_wp\_acceleration\_cmss}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{get\_wp\_acceleration\_cmss()}{get\_wp\_acceleration\_cmss()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a0cb2a64b392dcc8e5df2680f440e455b} 
+float AC\+\_\+\+WPNav\+::get\+\_\+wp\+\_\+acceleration\+\_\+cmss (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___w_p_nav_a782e788a5e9e11bc0d46c81206e27113}\index{AC\_WPNav@{AC\_WPNav}!get\_wp\_acceleration\_mss@{get\_wp\_acceleration\_mss}}
+\index{get\_wp\_acceleration\_mss@{get\_wp\_acceleration\_mss}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{get\_wp\_acceleration\_mss()}{get\_wp\_acceleration\_mss()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a782e788a5e9e11bc0d46c81206e27113} 
+float AC\+\_\+\+WPNav\+::get\+\_\+wp\+\_\+acceleration\+\_\+mss (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___w_p_nav_a4af0718781037269b2ebfc1e3aef63d5}\index{AC\_WPNav@{AC\_WPNav}!get\_wp\_bearing\_to\_destination\_cd@{get\_wp\_bearing\_to\_destination\_cd}}
+\index{get\_wp\_bearing\_to\_destination\_cd@{get\_wp\_bearing\_to\_destination\_cd}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{get\_wp\_bearing\_to\_destination\_cd()}{get\_wp\_bearing\_to\_destination\_cd()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a4af0718781037269b2ebfc1e3aef63d5} 
+int32\+\_\+t AC\+\_\+\+WPNav\+::get\+\_\+wp\+\_\+bearing\+\_\+to\+\_\+destination\+\_\+cd (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [virtual]}}
+
+\Hypertarget{class_a_c___w_p_nav_ac86c12b3370471900f257c3d50458916}\index{AC\_WPNav@{AC\_WPNav}!get\_wp\_bearing\_to\_destination\_rad@{get\_wp\_bearing\_to\_destination\_rad}}
+\index{get\_wp\_bearing\_to\_destination\_rad@{get\_wp\_bearing\_to\_destination\_rad}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{get\_wp\_bearing\_to\_destination\_rad()}{get\_wp\_bearing\_to\_destination\_rad()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_ac86c12b3370471900f257c3d50458916} 
+float AC\+\_\+\+WPNav\+::get\+\_\+wp\+\_\+bearing\+\_\+to\+\_\+destination\+\_\+rad (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [virtual]}}
+
+\Hypertarget{class_a_c___w_p_nav_a7ef97d5b439068f25715c266fed99c4e}\index{AC\_WPNav@{AC\_WPNav}!get\_wp\_destination\_loc@{get\_wp\_destination\_loc}}
+\index{get\_wp\_destination\_loc@{get\_wp\_destination\_loc}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{get\_wp\_destination\_loc()}{get\_wp\_destination\_loc()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a7ef97d5b439068f25715c266fed99c4e} 
+bool AC\+\_\+\+WPNav\+::get\+\_\+wp\+\_\+destination\+\_\+loc (\begin{DoxyParamCaption}\item[{Location \&}]{destination}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{class_a_c___w_p_nav_a732cb297ef9d18589ee2e52c71e1c442}\index{AC\_WPNav@{AC\_WPNav}!get\_wp\_destination\_NED\_m@{get\_wp\_destination\_NED\_m}}
+\index{get\_wp\_destination\_NED\_m@{get\_wp\_destination\_NED\_m}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{get\_wp\_destination\_NED\_m()}{get\_wp\_destination\_NED\_m()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a732cb297ef9d18589ee2e52c71e1c442} 
+const Vector3p \& AC\+\_\+\+WPNav\+::get\+\_\+wp\+\_\+destination\+\_\+\+NED\+\_\+m (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___w_p_nav_ab0aea0177e42609ed8ade79bf310ddce}\index{AC\_WPNav@{AC\_WPNav}!get\_wp\_destination\_NEU\_cm@{get\_wp\_destination\_NEU\_cm}}
+\index{get\_wp\_destination\_NEU\_cm@{get\_wp\_destination\_NEU\_cm}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{get\_wp\_destination\_NEU\_cm()}{get\_wp\_destination\_NEU\_cm()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_ab0aea0177e42609ed8ade79bf310ddce} 
+const Vector3f AC\+\_\+\+WPNav\+::get\+\_\+wp\+\_\+destination\+\_\+\+NEU\+\_\+cm (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___w_p_nav_a273438728b447f3ef5359a6982281ba4}\index{AC\_WPNav@{AC\_WPNav}!get\_wp\_distance\_to\_destination\_cm@{get\_wp\_distance\_to\_destination\_cm}}
+\index{get\_wp\_distance\_to\_destination\_cm@{get\_wp\_distance\_to\_destination\_cm}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{get\_wp\_distance\_to\_destination\_cm()}{get\_wp\_distance\_to\_destination\_cm()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a273438728b447f3ef5359a6982281ba4} 
+float AC\+\_\+\+WPNav\+::get\+\_\+wp\+\_\+distance\+\_\+to\+\_\+destination\+\_\+cm (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [virtual]}}
+
+\Hypertarget{class_a_c___w_p_nav_ac8614db17a759a33376bcb3d49773399}\index{AC\_WPNav@{AC\_WPNav}!get\_wp\_distance\_to\_destination\_m@{get\_wp\_distance\_to\_destination\_m}}
+\index{get\_wp\_distance\_to\_destination\_m@{get\_wp\_distance\_to\_destination\_m}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{get\_wp\_distance\_to\_destination\_m()}{get\_wp\_distance\_to\_destination\_m()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_ac8614db17a759a33376bcb3d49773399} 
+float AC\+\_\+\+WPNav\+::get\+\_\+wp\+\_\+distance\+\_\+to\+\_\+destination\+\_\+m (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [virtual]}}
+
+\Hypertarget{class_a_c___w_p_nav_a58eab7fb51995a070858e2371c723e6a}\index{AC\_WPNav@{AC\_WPNav}!get\_wp\_origin\_NED\_m@{get\_wp\_origin\_NED\_m}}
+\index{get\_wp\_origin\_NED\_m@{get\_wp\_origin\_NED\_m}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{get\_wp\_origin\_NED\_m()}{get\_wp\_origin\_NED\_m()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a58eab7fb51995a070858e2371c723e6a} 
+const Vector3p \& AC\+\_\+\+WPNav\+::get\+\_\+wp\+\_\+origin\+\_\+\+NED\+\_\+m (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___w_p_nav_a422b3129bf62066eb27e71453b060c31}\index{AC\_WPNav@{AC\_WPNav}!get\_wp\_origin\_NEU\_cm@{get\_wp\_origin\_NEU\_cm}}
+\index{get\_wp\_origin\_NEU\_cm@{get\_wp\_origin\_NEU\_cm}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{get\_wp\_origin\_NEU\_cm()}{get\_wp\_origin\_NEU\_cm()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a422b3129bf62066eb27e71453b060c31} 
+const Vector3f AC\+\_\+\+WPNav\+::get\+\_\+wp\+\_\+origin\+\_\+\+NEU\+\_\+cm (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___w_p_nav_a06aa4251440c90defcd81ceb6da7e97b}\index{AC\_WPNav@{AC\_WPNav}!get\_wp\_radius\_m@{get\_wp\_radius\_m}}
+\index{get\_wp\_radius\_m@{get\_wp\_radius\_m}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{get\_wp\_radius\_m()}{get\_wp\_radius\_m()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a06aa4251440c90defcd81ceb6da7e97b} 
+float AC\+\_\+\+WPNav\+::get\+\_\+wp\+\_\+radius\+\_\+m (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___w_p_nav_a80e193800c7e195ce2a64862e057d0c6}\index{AC\_WPNav@{AC\_WPNav}!get\_wp\_stopping\_point\_NE\_cm@{get\_wp\_stopping\_point\_NE\_cm}}
+\index{get\_wp\_stopping\_point\_NE\_cm@{get\_wp\_stopping\_point\_NE\_cm}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{get\_wp\_stopping\_point\_NE\_cm()}{get\_wp\_stopping\_point\_NE\_cm()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a80e193800c7e195ce2a64862e057d0c6} 
+void AC\+\_\+\+WPNav\+::get\+\_\+wp\+\_\+stopping\+\_\+point\+\_\+\+NE\+\_\+cm (\begin{DoxyParamCaption}\item[{Vector2f \&}]{stopping\+\_\+point\+\_\+ne\+\_\+cm}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{class_a_c___w_p_nav_a327580f86666ccf2d94d1a96d736234d}\index{AC\_WPNav@{AC\_WPNav}!get\_wp\_stopping\_point\_NE\_m@{get\_wp\_stopping\_point\_NE\_m}}
+\index{get\_wp\_stopping\_point\_NE\_m@{get\_wp\_stopping\_point\_NE\_m}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{get\_wp\_stopping\_point\_NE\_m()}{get\_wp\_stopping\_point\_NE\_m()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a327580f86666ccf2d94d1a96d736234d} 
+void AC\+\_\+\+WPNav\+::get\+\_\+wp\+\_\+stopping\+\_\+point\+\_\+\+NE\+\_\+m (\begin{DoxyParamCaption}\item[{Vector2p \&}]{stopping\+\_\+point\+\_\+ne\+\_\+m}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{class_a_c___w_p_nav_ae0764a01053c154f5ffeb9e1f9e27a2d}\index{AC\_WPNav@{AC\_WPNav}!get\_wp\_stopping\_point\_NED\_m@{get\_wp\_stopping\_point\_NED\_m}}
+\index{get\_wp\_stopping\_point\_NED\_m@{get\_wp\_stopping\_point\_NED\_m}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{get\_wp\_stopping\_point\_NED\_m()}{get\_wp\_stopping\_point\_NED\_m()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_ae0764a01053c154f5ffeb9e1f9e27a2d} 
+void AC\+\_\+\+WPNav\+::get\+\_\+wp\+\_\+stopping\+\_\+point\+\_\+\+NED\+\_\+m (\begin{DoxyParamCaption}\item[{Vector3p \&}]{stopping\+\_\+point\+\_\+ned\+\_\+m}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{class_a_c___w_p_nav_ac5390d1c6164b541dea59ee604331eb0}\index{AC\_WPNav@{AC\_WPNav}!get\_wp\_stopping\_point\_NEU\_cm@{get\_wp\_stopping\_point\_NEU\_cm}}
+\index{get\_wp\_stopping\_point\_NEU\_cm@{get\_wp\_stopping\_point\_NEU\_cm}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{get\_wp\_stopping\_point\_NEU\_cm()}{get\_wp\_stopping\_point\_NEU\_cm()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_ac5390d1c6164b541dea59ee604331eb0} 
+void AC\+\_\+\+WPNav\+::get\+\_\+wp\+\_\+stopping\+\_\+point\+\_\+\+NEU\+\_\+cm (\begin{DoxyParamCaption}\item[{Vector3f \&}]{stopping\+\_\+point\+\_\+neu\+\_\+cm}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{class_a_c___w_p_nav_a9ed757d159a184b2dbac405bddafae00}\index{AC\_WPNav@{AC\_WPNav}!get\_yaw@{get\_yaw}}
+\index{get\_yaw@{get\_yaw}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{get\_yaw()}{get\_yaw()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a9ed757d159a184b2dbac405bddafae00} 
+float AC\+\_\+\+WPNav\+::get\+\_\+yaw (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___w_p_nav_a1424cfcc49af8da4a8605900f721e278}\index{AC\_WPNav@{AC\_WPNav}!get\_yaw\_rad@{get\_yaw\_rad}}
+\index{get\_yaw\_rad@{get\_yaw\_rad}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{get\_yaw\_rad()}{get\_yaw\_rad()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a1424cfcc49af8da4a8605900f721e278} 
+float AC\+\_\+\+WPNav\+::get\+\_\+yaw\+\_\+rad (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___w_p_nav_af531b1c7479672623f8f95df5a8144ab}\index{AC\_WPNav@{AC\_WPNav}!is\_active@{is\_active}}
+\index{is\_active@{is\_active}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{is\_active()}{is\_active()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_af531b1c7479672623f8f95df5a8144ab} 
+bool AC\+\_\+\+WPNav\+::is\+\_\+active (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{class_a_c___w_p_nav_a609248f1d6a75820fa03f8acf99bd1c0}\index{AC\_WPNav@{AC\_WPNav}!origin\_and\_destination\_are\_terrain\_alt@{origin\_and\_destination\_are\_terrain\_alt}}
+\index{origin\_and\_destination\_are\_terrain\_alt@{origin\_and\_destination\_are\_terrain\_alt}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{origin\_and\_destination\_are\_terrain\_alt()}{origin\_and\_destination\_are\_terrain\_alt()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a609248f1d6a75820fa03f8acf99bd1c0} 
+bool AC\+\_\+\+WPNav\+::origin\+\_\+and\+\_\+destination\+\_\+are\+\_\+terrain\+\_\+alt (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___w_p_nav_a374d32fcca6a56c1ddfaae56903e4832}\index{AC\_WPNav@{AC\_WPNav}!paused@{paused}}
+\index{paused@{paused}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{paused()}{paused()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a374d32fcca6a56c1ddfaae56903e4832} 
+bool AC\+\_\+\+WPNav\+::paused (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___w_p_nav_abc8d4b7cf1842d4ccab1fe5ced2cdbed}\index{AC\_WPNav@{AC\_WPNav}!rangefinder\_used@{rangefinder\_used}}
+\index{rangefinder\_used@{rangefinder\_used}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{rangefinder\_used()}{rangefinder\_used()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_abc8d4b7cf1842d4ccab1fe5ced2cdbed} 
+bool AC\+\_\+\+WPNav\+::rangefinder\+\_\+used (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___w_p_nav_a1180b094d50dfc19b00633cf71b1f06e}\index{AC\_WPNav@{AC\_WPNav}!rangefinder\_used\_and\_healthy@{rangefinder\_used\_and\_healthy}}
+\index{rangefinder\_used\_and\_healthy@{rangefinder\_used\_and\_healthy}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{rangefinder\_used\_and\_healthy()}{rangefinder\_used\_and\_healthy()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a1180b094d50dfc19b00633cf71b1f06e} 
+bool AC\+\_\+\+WPNav\+::rangefinder\+\_\+used\+\_\+and\+\_\+healthy (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___w_p_nav_a05b9b9a06f9d5a516f930b5258405e87}\index{AC\_WPNav@{AC\_WPNav}!reached\_wp\_destination@{reached\_wp\_destination}}
+\index{reached\_wp\_destination@{reached\_wp\_destination}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{reached\_wp\_destination()}{reached\_wp\_destination()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a05b9b9a06f9d5a516f930b5258405e87} 
+virtual bool AC\+\_\+\+WPNav\+::reached\+\_\+wp\+\_\+destination (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+\Hypertarget{class_a_c___w_p_nav_a40783b15a51a63b0bcc2a8ea94284b80}\index{AC\_WPNav@{AC\_WPNav}!reached\_wp\_destination\_NE@{reached\_wp\_destination\_NE}}
+\index{reached\_wp\_destination\_NE@{reached\_wp\_destination\_NE}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{reached\_wp\_destination\_NE()}{reached\_wp\_destination\_NE()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a40783b15a51a63b0bcc2a8ea94284b80} 
+bool AC\+\_\+\+WPNav\+::reached\+\_\+wp\+\_\+destination\+\_\+\+NE (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___w_p_nav_a0c2001a5ed78f6fdc120836451134dc5}\index{AC\_WPNav@{AC\_WPNav}!set\_pause@{set\_pause}}
+\index{set\_pause@{set\_pause}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{set\_pause()}{set\_pause()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a0c2001a5ed78f6fdc120836451134dc5} 
+void AC\+\_\+\+WPNav\+::set\+\_\+pause (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___w_p_nav_a02b2d8cfda08f57a9e76e72293c33412}\index{AC\_WPNav@{AC\_WPNav}!set\_rangefinder\_terrain\_U\_cm@{set\_rangefinder\_terrain\_U\_cm}}
+\index{set\_rangefinder\_terrain\_U\_cm@{set\_rangefinder\_terrain\_U\_cm}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{set\_rangefinder\_terrain\_U\_cm()}{set\_rangefinder\_terrain\_U\_cm()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a02b2d8cfda08f57a9e76e72293c33412} 
+void AC\+\_\+\+WPNav\+::set\+\_\+rangefinder\+\_\+terrain\+\_\+\+U\+\_\+cm (\begin{DoxyParamCaption}\item[{bool}]{use}{, }\item[{bool}]{healthy}{, }\item[{float}]{terrain\+\_\+u\+\_\+cm}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___w_p_nav_a2e446cb9166115b286ad4dd9f6e4a1af}\index{AC\_WPNav@{AC\_WPNav}!set\_rangefinder\_terrain\_U\_m@{set\_rangefinder\_terrain\_U\_m}}
+\index{set\_rangefinder\_terrain\_U\_m@{set\_rangefinder\_terrain\_U\_m}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{set\_rangefinder\_terrain\_U\_m()}{set\_rangefinder\_terrain\_U\_m()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a2e446cb9166115b286ad4dd9f6e4a1af} 
+void AC\+\_\+\+WPNav\+::set\+\_\+rangefinder\+\_\+terrain\+\_\+\+U\+\_\+m (\begin{DoxyParamCaption}\item[{bool}]{use}{, }\item[{bool}]{healthy}{, }\item[{float}]{terrain\+\_\+u\+\_\+m}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___w_p_nav_a6a246cbe5e2ee7927cd333218bf87cc4}\index{AC\_WPNav@{AC\_WPNav}!set\_resume@{set\_resume}}
+\index{set\_resume@{set\_resume}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{set\_resume()}{set\_resume()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a6a246cbe5e2ee7927cd333218bf87cc4} 
+void AC\+\_\+\+WPNav\+::set\+\_\+resume (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_c___w_p_nav_a5b3ba2f4e1342d73e311f46754cdb232}\index{AC\_WPNav@{AC\_WPNav}!set\_speed\_down\_ms@{set\_speed\_down\_ms}}
+\index{set\_speed\_down\_ms@{set\_speed\_down\_ms}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{set\_speed\_down\_ms()}{set\_speed\_down\_ms()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a5b3ba2f4e1342d73e311f46754cdb232} 
+void AC\+\_\+\+WPNav\+::set\+\_\+speed\+\_\+down\+\_\+ms (\begin{DoxyParamCaption}\item[{float}]{speed\+\_\+down\+\_\+ms}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_a_c___w_p_nav_ac8b79474384c172a3b5ee717d21b9b56}\index{AC\_WPNav@{AC\_WPNav}!set\_speed\_NE\_cms@{set\_speed\_NE\_cms}}
+\index{set\_speed\_NE\_cms@{set\_speed\_NE\_cms}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{set\_speed\_NE\_cms()}{set\_speed\_NE\_cms()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_ac8b79474384c172a3b5ee717d21b9b56} 
+void AC\+\_\+\+WPNav\+::set\+\_\+speed\+\_\+\+NE\+\_\+cms (\begin{DoxyParamCaption}\item[{float}]{speed\+\_\+cms}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_a_c___w_p_nav_a72cedb2ec6d8ccfce64d1f54e40ccc68}\index{AC\_WPNav@{AC\_WPNav}!set\_speed\_NE\_ms@{set\_speed\_NE\_ms}}
+\index{set\_speed\_NE\_ms@{set\_speed\_NE\_ms}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{set\_speed\_NE\_ms()}{set\_speed\_NE\_ms()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a72cedb2ec6d8ccfce64d1f54e40ccc68} 
+void AC\+\_\+\+WPNav\+::set\+\_\+speed\+\_\+\+NE\+\_\+ms (\begin{DoxyParamCaption}\item[{float}]{speed\+\_\+ms}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_a_c___w_p_nav_a07451296ffbe38e6ac24d74fd54b8497}\index{AC\_WPNav@{AC\_WPNav}!set\_speed\_up\_ms@{set\_speed\_up\_ms}}
+\index{set\_speed\_up\_ms@{set\_speed\_up\_ms}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{set\_speed\_up\_ms()}{set\_speed\_up\_ms()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a07451296ffbe38e6ac24d74fd54b8497} 
+void AC\+\_\+\+WPNav\+::set\+\_\+speed\+\_\+up\+\_\+ms (\begin{DoxyParamCaption}\item[{float}]{speed\+\_\+up\+\_\+ms}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_a_c___w_p_nav_a913ef01327eea5b15c9e6f98bb6ad1b0}\index{AC\_WPNav@{AC\_WPNav}!set\_spline\_destination\_loc@{set\_spline\_destination\_loc}}
+\index{set\_spline\_destination\_loc@{set\_spline\_destination\_loc}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{set\_spline\_destination\_loc()}{set\_spline\_destination\_loc()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a913ef01327eea5b15c9e6f98bb6ad1b0} 
+bool AC\+\_\+\+WPNav\+::set\+\_\+spline\+\_\+destination\+\_\+loc (\begin{DoxyParamCaption}\item[{const Location \&}]{destination}{, }\item[{const Location \&}]{next\+\_\+destination}{, }\item[{bool}]{next\+\_\+is\+\_\+spline}{}\end{DoxyParamCaption})}
+
+spline methods \Hypertarget{class_a_c___w_p_nav_a9654718366598dc9b5bd45c47c3f05b0}\index{AC\_WPNav@{AC\_WPNav}!set\_spline\_destination\_NED\_m@{set\_spline\_destination\_NED\_m}}
+\index{set\_spline\_destination\_NED\_m@{set\_spline\_destination\_NED\_m}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{set\_spline\_destination\_NED\_m()}{set\_spline\_destination\_NED\_m()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a9654718366598dc9b5bd45c47c3f05b0} 
+bool AC\+\_\+\+WPNav\+::set\+\_\+spline\+\_\+destination\+\_\+\+NED\+\_\+m (\begin{DoxyParamCaption}\item[{const Vector3p \&}]{destination\+\_\+ned\+\_\+m}{, }\item[{bool}]{is\+\_\+terrain\+\_\+alt}{, }\item[{const Vector3p \&}]{next\+\_\+destination\+\_\+ned\+\_\+m}{, }\item[{bool}]{next\+\_\+terrain\+\_\+alt}{, }\item[{bool}]{next\+\_\+is\+\_\+spline}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_a_c___w_p_nav_a5c893580a6eda11dee05133b560d871e}\index{AC\_WPNav@{AC\_WPNav}!set\_spline\_destination\_next\_loc@{set\_spline\_destination\_next\_loc}}
+\index{set\_spline\_destination\_next\_loc@{set\_spline\_destination\_next\_loc}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{set\_spline\_destination\_next\_loc()}{set\_spline\_destination\_next\_loc()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a5c893580a6eda11dee05133b560d871e} 
+bool AC\+\_\+\+WPNav\+::set\+\_\+spline\+\_\+destination\+\_\+next\+\_\+loc (\begin{DoxyParamCaption}\item[{const Location \&}]{next\+\_\+destination}{, }\item[{const Location \&}]{next\+\_\+next\+\_\+destination}{, }\item[{bool}]{next\+\_\+next\+\_\+is\+\_\+spline}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_a_c___w_p_nav_a07ddeede236eb63646a039514183e1b7}\index{AC\_WPNav@{AC\_WPNav}!set\_spline\_destination\_next\_NED\_m@{set\_spline\_destination\_next\_NED\_m}}
+\index{set\_spline\_destination\_next\_NED\_m@{set\_spline\_destination\_next\_NED\_m}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{set\_spline\_destination\_next\_NED\_m()}{set\_spline\_destination\_next\_NED\_m()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a07ddeede236eb63646a039514183e1b7} 
+bool AC\+\_\+\+WPNav\+::set\+\_\+spline\+\_\+destination\+\_\+next\+\_\+\+NED\+\_\+m (\begin{DoxyParamCaption}\item[{const Vector3p \&}]{next\+\_\+destination\+\_\+ned\+\_\+m}{, }\item[{bool}]{next\+\_\+is\+\_\+terrain\+\_\+alt}{, }\item[{const Vector3p \&}]{next\+\_\+next\+\_\+destination\+\_\+ned\+\_\+m}{, }\item[{bool}]{next\+\_\+next\+\_\+is\+\_\+terrain\+\_\+alt}{, }\item[{bool}]{next\+\_\+next\+\_\+is\+\_\+spline}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_a_c___w_p_nav_a472d2dbe662326c29f990b0a5c3ef1e9}\index{AC\_WPNav@{AC\_WPNav}!set\_wp\_destination\_loc@{set\_wp\_destination\_loc}}
+\index{set\_wp\_destination\_loc@{set\_wp\_destination\_loc}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{set\_wp\_destination\_loc()}{set\_wp\_destination\_loc()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a472d2dbe662326c29f990b0a5c3ef1e9} 
+bool AC\+\_\+\+WPNav\+::set\+\_\+wp\+\_\+destination\+\_\+loc (\begin{DoxyParamCaption}\item[{const Location \&}]{destination}{, }\item[{float}]{arc\+\_\+rad}{ = {\ttfamily 0.0}}\end{DoxyParamCaption})}
+
+\Hypertarget{class_a_c___w_p_nav_a7278ee386d267e59e6fe54c0dfd7a3ce}\index{AC\_WPNav@{AC\_WPNav}!set\_wp\_destination\_NED\_m@{set\_wp\_destination\_NED\_m}}
+\index{set\_wp\_destination\_NED\_m@{set\_wp\_destination\_NED\_m}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{set\_wp\_destination\_NED\_m()}{set\_wp\_destination\_NED\_m()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a7278ee386d267e59e6fe54c0dfd7a3ce} 
+bool AC\+\_\+\+WPNav\+::set\+\_\+wp\+\_\+destination\+\_\+\+NED\+\_\+m (\begin{DoxyParamCaption}\item[{const Vector3p \&}]{destination\+\_\+ned\+\_\+m}{, }\item[{bool}]{is\+\_\+terrain\+\_\+alt}{ = {\ttfamily false}, }\item[{float}]{arc\+\_\+rad}{ = {\ttfamily 0.0}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+\Hypertarget{class_a_c___w_p_nav_ac28d4d89e2c5abb38dbd92ddc774b258}\index{AC\_WPNav@{AC\_WPNav}!set\_wp\_destination\_NEU\_cm@{set\_wp\_destination\_NEU\_cm}}
+\index{set\_wp\_destination\_NEU\_cm@{set\_wp\_destination\_NEU\_cm}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{set\_wp\_destination\_NEU\_cm()}{set\_wp\_destination\_NEU\_cm()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_ac28d4d89e2c5abb38dbd92ddc774b258} 
+bool AC\+\_\+\+WPNav\+::set\+\_\+wp\+\_\+destination\+\_\+\+NEU\+\_\+cm (\begin{DoxyParamCaption}\item[{const Vector3f \&}]{destination\+\_\+neu\+\_\+cm}{, }\item[{bool}]{is\+\_\+terrain\+\_\+alt}{ = {\ttfamily false}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+\Hypertarget{class_a_c___w_p_nav_a010f0aacc8651ef8d052fca91ee40015}\index{AC\_WPNav@{AC\_WPNav}!set\_wp\_destination\_next\_loc@{set\_wp\_destination\_next\_loc}}
+\index{set\_wp\_destination\_next\_loc@{set\_wp\_destination\_next\_loc}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{set\_wp\_destination\_next\_loc()}{set\_wp\_destination\_next\_loc()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a010f0aacc8651ef8d052fca91ee40015} 
+bool AC\+\_\+\+WPNav\+::set\+\_\+wp\+\_\+destination\+\_\+next\+\_\+loc (\begin{DoxyParamCaption}\item[{const Location \&}]{destination}{, }\item[{float}]{arc\+\_\+rad}{ = {\ttfamily 0.0}}\end{DoxyParamCaption})}
+
+\Hypertarget{class_a_c___w_p_nav_a7e2d48a0e7d2cf1ac21f357298eb5d2b}\index{AC\_WPNav@{AC\_WPNav}!set\_wp\_destination\_next\_NED\_m@{set\_wp\_destination\_next\_NED\_m}}
+\index{set\_wp\_destination\_next\_NED\_m@{set\_wp\_destination\_next\_NED\_m}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{set\_wp\_destination\_next\_NED\_m()}{set\_wp\_destination\_next\_NED\_m()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a7e2d48a0e7d2cf1ac21f357298eb5d2b} 
+bool AC\+\_\+\+WPNav\+::set\+\_\+wp\+\_\+destination\+\_\+next\+\_\+\+NED\+\_\+m (\begin{DoxyParamCaption}\item[{const Vector3p \&}]{destination\+\_\+ned\+\_\+m}{, }\item[{bool}]{is\+\_\+terrain\+\_\+alt}{ = {\ttfamily false}, }\item[{float}]{arc\+\_\+rad}{ = {\ttfamily 0.0}}\end{DoxyParamCaption})}
+
+\Hypertarget{class_a_c___w_p_nav_af613fb5b41e15d673f66391cbac2fbb4}\index{AC\_WPNav@{AC\_WPNav}!update\_track\_with\_speed\_accel\_limits@{update\_track\_with\_speed\_accel\_limits}}
+\index{update\_track\_with\_speed\_accel\_limits@{update\_track\_with\_speed\_accel\_limits}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{update\_track\_with\_speed\_accel\_limits()}{update\_track\_with\_speed\_accel\_limits()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_af613fb5b41e15d673f66391cbac2fbb4} 
+void AC\+\_\+\+WPNav\+::update\+\_\+track\+\_\+with\+\_\+speed\+\_\+accel\+\_\+limits (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_a_c___w_p_nav_a7dc4785fbce8364d7eb3d8e2d0c1b987}\index{AC\_WPNav@{AC\_WPNav}!update\_wpnav@{update\_wpnav}}
+\index{update\_wpnav@{update\_wpnav}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{update\_wpnav()}{update\_wpnav()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a7dc4785fbce8364d7eb3d8e2d0c1b987} 
+bool AC\+\_\+\+WPNav\+::update\+\_\+wpnav (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+\Hypertarget{class_a_c___w_p_nav_acaaa81e6ec4e1257e9fbeeb497ebfae4}\index{AC\_WPNav@{AC\_WPNav}!wp\_and\_spline\_init\_m@{wp\_and\_spline\_init\_m}}
+\index{wp\_and\_spline\_init\_m@{wp\_and\_spline\_init\_m}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{wp\_and\_spline\_init\_m()}{wp\_and\_spline\_init\_m()}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_acaaa81e6ec4e1257e9fbeeb497ebfae4} 
+void AC\+\_\+\+WPNav\+::wp\+\_\+and\+\_\+spline\+\_\+init\+\_\+m (\begin{DoxyParamCaption}\item[{float}]{speed\+\_\+ms}{ = {\ttfamily 0.0f}, }\item[{Vector3p}]{stopping\+\_\+point\+\_\+ned\+\_\+m}{ = {\ttfamily Vector3p\{\}}}\end{DoxyParamCaption})}
+
+waypoint controller
+
+waypoint navigation 
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{class_a_c___w_p_nav_ada2525084222dd59a209b2d1870dbdd3}\index{AC\_WPNav@{AC\_WPNav}!\_ahrs@{\_ahrs}}
+\index{\_ahrs@{\_ahrs}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{\_ahrs}{\_ahrs}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_ada2525084222dd59a209b2d1870dbdd3} 
+const \mbox{\hyperlink{class_a_p___a_h_r_s___view}{AP\+\_\+\+AHRS\+\_\+\+View}}\& AC\+\_\+\+WPNav\+::\+\_\+ahrs\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___w_p_nav_a17bf8df6a841f35e17641984fa46bab0}\index{AC\_WPNav@{AC\_WPNav}!\_attitude\_control@{\_attitude\_control}}
+\index{\_attitude\_control@{\_attitude\_control}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{\_attitude\_control}{\_attitude\_control}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a17bf8df6a841f35e17641984fa46bab0} 
+const \mbox{\hyperlink{class_a_c___attitude_control}{AC\+\_\+\+Attitude\+Control}}\& AC\+\_\+\+WPNav\+::\+\_\+attitude\+\_\+control\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___w_p_nav_aea3110edc9229f9a82961f00981c45a9}\index{AC\_WPNav@{AC\_WPNav}!\_check\_wp\_speed\_change@{\_check\_wp\_speed\_change}}
+\index{\_check\_wp\_speed\_change@{\_check\_wp\_speed\_change}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{\_check\_wp\_speed\_change}{\_check\_wp\_speed\_change}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_aea3110edc9229f9a82961f00981c45a9} 
+bool AC\+\_\+\+WPNav\+::\+\_\+check\+\_\+wp\+\_\+speed\+\_\+change\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___w_p_nav_aa6e7f740f32e2dd24b7dab1cf0d5b441}\index{AC\_WPNav@{AC\_WPNav}!\_destination\_ned\_m@{\_destination\_ned\_m}}
+\index{\_destination\_ned\_m@{\_destination\_ned\_m}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{\_destination\_ned\_m}{\_destination\_ned\_m}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_aa6e7f740f32e2dd24b7dab1cf0d5b441} 
+Vector3p AC\+\_\+\+WPNav\+::\+\_\+destination\+\_\+ned\+\_\+m\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___w_p_nav_a14cb1046cac176e1e50fd5fde298109e}\index{AC\_WPNav@{AC\_WPNav}!\_flags@{\_flags}}
+\index{\_flags@{\_flags}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{\_flags}{\_flags}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a14cb1046cac176e1e50fd5fde298109e} 
+struct \mbox{\hyperlink{struct_a_c___w_p_nav_1_1wpnav__flags}{AC\+\_\+\+WPNav\+::wpnav\+\_\+flags}} AC\+\_\+\+WPNav\+::\+\_\+flags\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___w_p_nav_ae5711d9f0d56b3c5d94509ba32768740}\index{AC\_WPNav@{AC\_WPNav}!\_is\_terrain\_alt@{\_is\_terrain\_alt}}
+\index{\_is\_terrain\_alt@{\_is\_terrain\_alt}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{\_is\_terrain\_alt}{\_is\_terrain\_alt}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_ae5711d9f0d56b3c5d94509ba32768740} 
+bool AC\+\_\+\+WPNav\+::\+\_\+is\+\_\+terrain\+\_\+alt\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___w_p_nav_adc2a355d06a47e4292c421f8b302c554}\index{AC\_WPNav@{AC\_WPNav}!\_last\_wp\_speed\_down\_ms@{\_last\_wp\_speed\_down\_ms}}
+\index{\_last\_wp\_speed\_down\_ms@{\_last\_wp\_speed\_down\_ms}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{\_last\_wp\_speed\_down\_ms}{\_last\_wp\_speed\_down\_ms}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_adc2a355d06a47e4292c421f8b302c554} 
+float AC\+\_\+\+WPNav\+::\+\_\+last\+\_\+wp\+\_\+speed\+\_\+down\+\_\+ms\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___w_p_nav_aab7a1e4a2e24b357af71ea256a310c37}\index{AC\_WPNav@{AC\_WPNav}!\_last\_wp\_speed\_ms@{\_last\_wp\_speed\_ms}}
+\index{\_last\_wp\_speed\_ms@{\_last\_wp\_speed\_ms}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{\_last\_wp\_speed\_ms}{\_last\_wp\_speed\_ms}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_aab7a1e4a2e24b357af71ea256a310c37} 
+float AC\+\_\+\+WPNav\+::\+\_\+last\+\_\+wp\+\_\+speed\+\_\+ms\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___w_p_nav_ab1fb56652046fd271fb1574b86865f00}\index{AC\_WPNav@{AC\_WPNav}!\_last\_wp\_speed\_up\_ms@{\_last\_wp\_speed\_up\_ms}}
+\index{\_last\_wp\_speed\_up\_ms@{\_last\_wp\_speed\_up\_ms}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{\_last\_wp\_speed\_up\_ms}{\_last\_wp\_speed\_up\_ms}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_ab1fb56652046fd271fb1574b86865f00} 
+float AC\+\_\+\+WPNav\+::\+\_\+last\+\_\+wp\+\_\+speed\+\_\+up\+\_\+ms\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___w_p_nav_ad00ed54ec6c2d0887125e1e12f895303}\index{AC\_WPNav@{AC\_WPNav}!\_next\_destination\_ned\_m@{\_next\_destination\_ned\_m}}
+\index{\_next\_destination\_ned\_m@{\_next\_destination\_ned\_m}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{\_next\_destination\_ned\_m}{\_next\_destination\_ned\_m}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_ad00ed54ec6c2d0887125e1e12f895303} 
+Vector3p AC\+\_\+\+WPNav\+::\+\_\+next\+\_\+destination\+\_\+ned\+\_\+m\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___w_p_nav_a1df611b36d963f16f62886385b13134a}\index{AC\_WPNav@{AC\_WPNav}!\_next\_leg\_is\_spline@{\_next\_leg\_is\_spline}}
+\index{\_next\_leg\_is\_spline@{\_next\_leg\_is\_spline}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{\_next\_leg\_is\_spline}{\_next\_leg\_is\_spline}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a1df611b36d963f16f62886385b13134a} 
+bool AC\+\_\+\+WPNav\+::\+\_\+next\+\_\+leg\+\_\+is\+\_\+spline\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___w_p_nav_a7a0c7866d8963e4a5c0413550d4ed13e}\index{AC\_WPNav@{AC\_WPNav}!\_offset\_accel\_mss@{\_offset\_accel\_mss}}
+\index{\_offset\_accel\_mss@{\_offset\_accel\_mss}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{\_offset\_accel\_mss}{\_offset\_accel\_mss}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a7a0c7866d8963e4a5c0413550d4ed13e} 
+float AC\+\_\+\+WPNav\+::\+\_\+offset\+\_\+accel\+\_\+mss\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___w_p_nav_a1c60c421b6953895f04ca831ab6323ca}\index{AC\_WPNav@{AC\_WPNav}!\_offset\_vel\_ms@{\_offset\_vel\_ms}}
+\index{\_offset\_vel\_ms@{\_offset\_vel\_ms}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{\_offset\_vel\_ms}{\_offset\_vel\_ms}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a1c60c421b6953895f04ca831ab6323ca} 
+float AC\+\_\+\+WPNav\+::\+\_\+offset\+\_\+vel\+\_\+ms\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___w_p_nav_a5c7cfbbd8fd696c8c3f84118e6f9384a}\index{AC\_WPNav@{AC\_WPNav}!\_origin\_ned\_m@{\_origin\_ned\_m}}
+\index{\_origin\_ned\_m@{\_origin\_ned\_m}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{\_origin\_ned\_m}{\_origin\_ned\_m}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a5c7cfbbd8fd696c8c3f84118e6f9384a} 
+Vector3p AC\+\_\+\+WPNav\+::\+\_\+origin\+\_\+ned\+\_\+m\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___w_p_nav_a4bc2d1758c9207ac73213714b8496f60}\index{AC\_WPNav@{AC\_WPNav}!\_paused@{\_paused}}
+\index{\_paused@{\_paused}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{\_paused}{\_paused}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a4bc2d1758c9207ac73213714b8496f60} 
+bool AC\+\_\+\+WPNav\+::\+\_\+paused\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___w_p_nav_aee3a84147a966fd219eca67beb9d5b5f}\index{AC\_WPNav@{AC\_WPNav}!\_pos\_control@{\_pos\_control}}
+\index{\_pos\_control@{\_pos\_control}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{\_pos\_control}{\_pos\_control}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_aee3a84147a966fd219eca67beb9d5b5f} 
+\mbox{\hyperlink{class_a_c___pos_control}{AC\+\_\+\+Pos\+Control}}\& AC\+\_\+\+WPNav\+::\+\_\+pos\+\_\+control\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___w_p_nav_ae14683f14855bb0f7b794f49da0ccd0a}\index{AC\_WPNav@{AC\_WPNav}!\_rangefinder\_available@{\_rangefinder\_available}}
+\index{\_rangefinder\_available@{\_rangefinder\_available}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{\_rangefinder\_available}{\_rangefinder\_available}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_ae14683f14855bb0f7b794f49da0ccd0a} 
+bool AC\+\_\+\+WPNav\+::\+\_\+rangefinder\+\_\+available\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___w_p_nav_a3706d8bb66c86d005c7bc7ddbe6f42c5}\index{AC\_WPNav@{AC\_WPNav}!\_rangefinder\_healthy@{\_rangefinder\_healthy}}
+\index{\_rangefinder\_healthy@{\_rangefinder\_healthy}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{\_rangefinder\_healthy}{\_rangefinder\_healthy}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a3706d8bb66c86d005c7bc7ddbe6f42c5} 
+bool AC\+\_\+\+WPNav\+::\+\_\+rangefinder\+\_\+healthy\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___w_p_nav_a963e4ceedbdb4c6e7ec31472e9883197}\index{AC\_WPNav@{AC\_WPNav}!\_rangefinder\_terrain\_u\_m@{\_rangefinder\_terrain\_u\_m}}
+\index{\_rangefinder\_terrain\_u\_m@{\_rangefinder\_terrain\_u\_m}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{\_rangefinder\_terrain\_u\_m}{\_rangefinder\_terrain\_u\_m}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a963e4ceedbdb4c6e7ec31472e9883197} 
+float AC\+\_\+\+WPNav\+::\+\_\+rangefinder\+\_\+terrain\+\_\+u\+\_\+m\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___w_p_nav_adff30a2eb74e9b17040c1398264d324c}\index{AC\_WPNav@{AC\_WPNav}!\_rangefinder\_use@{\_rangefinder\_use}}
+\index{\_rangefinder\_use@{\_rangefinder\_use}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{\_rangefinder\_use}{\_rangefinder\_use}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_adff30a2eb74e9b17040c1398264d324c} 
+AP\+\_\+\+Int8 AC\+\_\+\+WPNav\+::\+\_\+rangefinder\+\_\+use\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___w_p_nav_a3cbbbb2ede1c7870dc7da1304baa3aec}\index{AC\_WPNav@{AC\_WPNav}!\_scurve\_jerk\_max\_msss@{\_scurve\_jerk\_max\_msss}}
+\index{\_scurve\_jerk\_max\_msss@{\_scurve\_jerk\_max\_msss}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{\_scurve\_jerk\_max\_msss}{\_scurve\_jerk\_max\_msss}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a3cbbbb2ede1c7870dc7da1304baa3aec} 
+float AC\+\_\+\+WPNav\+::\+\_\+scurve\+\_\+jerk\+\_\+max\+\_\+msss\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___w_p_nav_ab60932460234484144f2a6d8a455cc39}\index{AC\_WPNav@{AC\_WPNav}!\_scurve\_next\_leg@{\_scurve\_next\_leg}}
+\index{\_scurve\_next\_leg@{\_scurve\_next\_leg}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{\_scurve\_next\_leg}{\_scurve\_next\_leg}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_ab60932460234484144f2a6d8a455cc39} 
+SCurve AC\+\_\+\+WPNav\+::\+\_\+scurve\+\_\+next\+\_\+leg\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___w_p_nav_a2cd6b0f01687a790a0a0f30cfa505a7d}\index{AC\_WPNav@{AC\_WPNav}!\_scurve\_prev\_leg@{\_scurve\_prev\_leg}}
+\index{\_scurve\_prev\_leg@{\_scurve\_prev\_leg}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{\_scurve\_prev\_leg}{\_scurve\_prev\_leg}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a2cd6b0f01687a790a0a0f30cfa505a7d} 
+SCurve AC\+\_\+\+WPNav\+::\+\_\+scurve\+\_\+prev\+\_\+leg\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___w_p_nav_ad8c25674079161ea2ebfff92192e683e}\index{AC\_WPNav@{AC\_WPNav}!\_scurve\_snap\_max\_mssss@{\_scurve\_snap\_max\_mssss}}
+\index{\_scurve\_snap\_max\_mssss@{\_scurve\_snap\_max\_mssss}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{\_scurve\_snap\_max\_mssss}{\_scurve\_snap\_max\_mssss}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_ad8c25674079161ea2ebfff92192e683e} 
+float AC\+\_\+\+WPNav\+::\+\_\+scurve\+\_\+snap\+\_\+max\+\_\+mssss\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___w_p_nav_a76ce5be1d43a936672bb8b434c0fdffb}\index{AC\_WPNav@{AC\_WPNav}!\_scurve\_this\_leg@{\_scurve\_this\_leg}}
+\index{\_scurve\_this\_leg@{\_scurve\_this\_leg}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{\_scurve\_this\_leg}{\_scurve\_this\_leg}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a76ce5be1d43a936672bb8b434c0fdffb} 
+SCurve AC\+\_\+\+WPNav\+::\+\_\+scurve\+\_\+this\+\_\+leg\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___w_p_nav_a31bab189c08340d4c0404a47266151c5}\index{AC\_WPNav@{AC\_WPNav}!\_spline\_next\_leg@{\_spline\_next\_leg}}
+\index{\_spline\_next\_leg@{\_spline\_next\_leg}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{\_spline\_next\_leg}{\_spline\_next\_leg}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a31bab189c08340d4c0404a47266151c5} 
+Spline\+Curve AC\+\_\+\+WPNav\+::\+\_\+spline\+\_\+next\+\_\+leg\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___w_p_nav_a9fd4fc2b2ee11ce7bfc7179617e1e615}\index{AC\_WPNav@{AC\_WPNav}!\_spline\_this\_leg@{\_spline\_this\_leg}}
+\index{\_spline\_this\_leg@{\_spline\_this\_leg}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{\_spline\_this\_leg}{\_spline\_this\_leg}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a9fd4fc2b2ee11ce7bfc7179617e1e615} 
+Spline\+Curve AC\+\_\+\+WPNav\+::\+\_\+spline\+\_\+this\+\_\+leg\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___w_p_nav_a0eeb9d2a5d5222fcc70671b9cd642a00}\index{AC\_WPNav@{AC\_WPNav}!\_terrain\_margin\_m@{\_terrain\_margin\_m}}
+\index{\_terrain\_margin\_m@{\_terrain\_margin\_m}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{\_terrain\_margin\_m}{\_terrain\_margin\_m}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a0eeb9d2a5d5222fcc70671b9cd642a00} 
+AP\+\_\+\+Float AC\+\_\+\+WPNav\+::\+\_\+terrain\+\_\+margin\+\_\+m\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___w_p_nav_ac87eebf83d0680f952076bd398171c6e}\index{AC\_WPNav@{AC\_WPNav}!\_this\_leg\_is\_spline@{\_this\_leg\_is\_spline}}
+\index{\_this\_leg\_is\_spline@{\_this\_leg\_is\_spline}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{\_this\_leg\_is\_spline}{\_this\_leg\_is\_spline}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_ac87eebf83d0680f952076bd398171c6e} 
+bool AC\+\_\+\+WPNav\+::\+\_\+this\+\_\+leg\+\_\+is\+\_\+spline\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___w_p_nav_af588598eed2a14540e01b8e86526970c}\index{AC\_WPNav@{AC\_WPNav}!\_track\_dt\_scalar@{\_track\_dt\_scalar}}
+\index{\_track\_dt\_scalar@{\_track\_dt\_scalar}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{\_track\_dt\_scalar}{\_track\_dt\_scalar}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_af588598eed2a14540e01b8e86526970c} 
+float AC\+\_\+\+WPNav\+::\+\_\+track\+\_\+dt\+\_\+scalar\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___w_p_nav_a8327efba07b251ba10e467ff7254dea9}\index{AC\_WPNav@{AC\_WPNav}!\_wp\_accel\_c\_mss@{\_wp\_accel\_c\_mss}}
+\index{\_wp\_accel\_c\_mss@{\_wp\_accel\_c\_mss}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{\_wp\_accel\_c\_mss}{\_wp\_accel\_c\_mss}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a8327efba07b251ba10e467ff7254dea9} 
+AP\+\_\+\+Float AC\+\_\+\+WPNav\+::\+\_\+wp\+\_\+accel\+\_\+c\+\_\+mss\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___w_p_nav_a625f86c5d5937e07ec393970daa5e668}\index{AC\_WPNav@{AC\_WPNav}!\_wp\_accel\_mss@{\_wp\_accel\_mss}}
+\index{\_wp\_accel\_mss@{\_wp\_accel\_mss}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{\_wp\_accel\_mss}{\_wp\_accel\_mss}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a625f86c5d5937e07ec393970daa5e668} 
+AP\+\_\+\+Float AC\+\_\+\+WPNav\+::\+\_\+wp\+\_\+accel\+\_\+mss\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___w_p_nav_a751c9cf356d524117891c80ee19dae76}\index{AC\_WPNav@{AC\_WPNav}!\_wp\_accel\_z\_mss@{\_wp\_accel\_z\_mss}}
+\index{\_wp\_accel\_z\_mss@{\_wp\_accel\_z\_mss}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{\_wp\_accel\_z\_mss}{\_wp\_accel\_z\_mss}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a751c9cf356d524117891c80ee19dae76} 
+AP\+\_\+\+Float AC\+\_\+\+WPNav\+::\+\_\+wp\+\_\+accel\+\_\+z\+\_\+mss\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___w_p_nav_a01d3cf4f1b5a74fbd449c6eefd4d7fb1}\index{AC\_WPNav@{AC\_WPNav}!\_wp\_desired\_speed\_ne\_ms@{\_wp\_desired\_speed\_ne\_ms}}
+\index{\_wp\_desired\_speed\_ne\_ms@{\_wp\_desired\_speed\_ne\_ms}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{\_wp\_desired\_speed\_ne\_ms}{\_wp\_desired\_speed\_ne\_ms}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a01d3cf4f1b5a74fbd449c6eefd4d7fb1} 
+float AC\+\_\+\+WPNav\+::\+\_\+wp\+\_\+desired\+\_\+speed\+\_\+ne\+\_\+ms\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___w_p_nav_a046c3381601cb61d4ac2124eea2054b2}\index{AC\_WPNav@{AC\_WPNav}!\_wp\_jerk\_msss@{\_wp\_jerk\_msss}}
+\index{\_wp\_jerk\_msss@{\_wp\_jerk\_msss}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{\_wp\_jerk\_msss}{\_wp\_jerk\_msss}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a046c3381601cb61d4ac2124eea2054b2} 
+AP\+\_\+\+Float AC\+\_\+\+WPNav\+::\+\_\+wp\+\_\+jerk\+\_\+msss\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___w_p_nav_a4a7a835f994e97f99091bb800a7e4271}\index{AC\_WPNav@{AC\_WPNav}!\_wp\_last\_update\_ms@{\_wp\_last\_update\_ms}}
+\index{\_wp\_last\_update\_ms@{\_wp\_last\_update\_ms}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{\_wp\_last\_update\_ms}{\_wp\_last\_update\_ms}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a4a7a835f994e97f99091bb800a7e4271} 
+uint32\+\_\+t AC\+\_\+\+WPNav\+::\+\_\+wp\+\_\+last\+\_\+update\+\_\+ms\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___w_p_nav_a4e5611106fe249228b26b485765c20d4}\index{AC\_WPNav@{AC\_WPNav}!\_wp\_radius\_m@{\_wp\_radius\_m}}
+\index{\_wp\_radius\_m@{\_wp\_radius\_m}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{\_wp\_radius\_m}{\_wp\_radius\_m}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a4e5611106fe249228b26b485765c20d4} 
+AP\+\_\+\+Float AC\+\_\+\+WPNav\+::\+\_\+wp\+\_\+radius\+\_\+m\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___w_p_nav_a13194a127907e590391ba61f80d0b6a9}\index{AC\_WPNav@{AC\_WPNav}!\_wp\_speed\_down\_ms@{\_wp\_speed\_down\_ms}}
+\index{\_wp\_speed\_down\_ms@{\_wp\_speed\_down\_ms}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{\_wp\_speed\_down\_ms}{\_wp\_speed\_down\_ms}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a13194a127907e590391ba61f80d0b6a9} 
+AP\+\_\+\+Float AC\+\_\+\+WPNav\+::\+\_\+wp\+\_\+speed\+\_\+down\+\_\+ms\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___w_p_nav_aefc7db5bb38db43181c97123609fb651}\index{AC\_WPNav@{AC\_WPNav}!\_wp\_speed\_ms@{\_wp\_speed\_ms}}
+\index{\_wp\_speed\_ms@{\_wp\_speed\_ms}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{\_wp\_speed\_ms}{\_wp\_speed\_ms}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_aefc7db5bb38db43181c97123609fb651} 
+AP\+\_\+\+Float AC\+\_\+\+WPNav\+::\+\_\+wp\+\_\+speed\+\_\+ms\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___w_p_nav_a4732862d713945b870096f565d1c530f}\index{AC\_WPNav@{AC\_WPNav}!\_wp\_speed\_up\_ms@{\_wp\_speed\_up\_ms}}
+\index{\_wp\_speed\_up\_ms@{\_wp\_speed\_up\_ms}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{\_wp\_speed\_up\_ms}{\_wp\_speed\_up\_ms}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a4732862d713945b870096f565d1c530f} 
+AP\+\_\+\+Float AC\+\_\+\+WPNav\+::\+\_\+wp\+\_\+speed\+\_\+up\+\_\+ms\hspace{0.3cm}{\ttfamily [protected]}}
+
+\Hypertarget{class_a_c___w_p_nav_a2016e7949dc1d451bdfd72285ea38cec}\index{AC\_WPNav@{AC\_WPNav}!var\_info@{var\_info}}
+\index{var\_info@{var\_info}!AC\_WPNav@{AC\_WPNav}}
+\doxysubsubsection{\texorpdfstring{var\_info}{var\_info}}
+{\footnotesize\ttfamily \label{class_a_c___w_p_nav_a2016e7949dc1d451bdfd72285ea38cec} 
+const \mbox{\hyperlink{struct_a_p___param_1_1_group_info}{AP\+\_\+\+Param\+::\+Group\+Info}} AC\+\_\+\+WPNav\+::var\+\_\+info\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+/\+Users/ywm/\+Desktop/\+Flight/ardupilot/libraries/\+AC\+\_\+\+WPNav/\mbox{\hyperlink{_a_c___w_p_nav_8h}{AC\+\_\+\+WPNav.\+h}}\item 
+/\+Users/ywm/\+Desktop/\+Flight/ardupilot/libraries/\+AC\+\_\+\+WPNav/\mbox{\hyperlink{_a_c___w_p_nav_8cpp}{AC\+\_\+\+WPNav.\+cpp}}\end{DoxyCompactItemize}

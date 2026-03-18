@@ -1,0 +1,70 @@
+\doxysection{AP\+\_\+\+Motors\+\_\+\+Thrust\+\_\+\+Linearization.\+h}
+\hypertarget{_a_p___motors___thrust___linearization_8h_source}{}\label{_a_p___motors___thrust___linearization_8h_source}\index{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Motors/AP\_Motors\_Thrust\_Linearization.h@{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Motors/AP\_Motors\_Thrust\_Linearization.h}}
+\mbox{\hyperlink{_a_p___motors___thrust___linearization_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{_a_p___param_8h}{AP\_Param/AP\_Param.h}}>}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <Filter/LowPassFilter.h>}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_a_p___motors}{AP\_Motors}};}
+\DoxyCodeLine{00007\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_thrust___linearization_a19b22c685f2a0cffa7e0f05e49e73c84}{Thrust\_Linearization}}\ \{}
+\DoxyCodeLine{00008\ \textcolor{keyword}{friend}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_thrust___linearization_ac82fa748d2ec2211d376164b526ca7a6}{AP\_MotorsMulticopter}};}
+\DoxyCodeLine{00009\ \textcolor{keyword}{friend}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_thrust___linearization_abb73625a8cde6f189d3927d87964d04c}{AP\_MotorsMulticopter\_test}};}
+\DoxyCodeLine{00010\ \textcolor{keyword}{friend}\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_thrust___linearization_ab95e6bb40c3d2d7c887d932ef9d5eb91}{AP\_MotorsHeli\_Single}};}
+\DoxyCodeLine{00011\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00012\ \ \ \ \ \mbox{\hyperlink{class_thrust___linearization_a19b22c685f2a0cffa7e0f05e49e73c84}{Thrust\_Linearization}}(\mbox{\hyperlink{class_a_p___motors}{AP\_Motors}}\&\ \_motors);}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00014\ \ \ \ \ \textcolor{comment}{//\ Apply\_thrust\_curve\_and\_volt\_scaling\ -\/\ returns\ throttle\ in\ the\ range\ 0\ \string~\ 1}}
+\DoxyCodeLine{00015\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_thrust___linearization_a2c5c6c9a9ecab8054853c782469d3003}{apply\_thrust\_curve\_and\_volt\_scaling}}(\textcolor{keywordtype}{float}\ thrust)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \ \ \ \ \textcolor{comment}{//\ Inverse\ of\ above}}
+\DoxyCodeLine{00018\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_thrust___linearization_a1ae5a4c72c08c25497311a246f24dab2}{remove\_thrust\_curve\_and\_volt\_scaling}}(\textcolor{keywordtype}{float}\ throttle)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{comment}{//\ Converts\ desired\ thrust\ to\ linearized\ actuator\ output\ in\ a\ range\ of\ 0\string~1}}
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_thrust___linearization_a2bde89cc6e42e5135f0ad0d459ea32cf}{thrust\_to\_actuator}}(\textcolor{keywordtype}{float}\ thrust\_in)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{comment}{//\ Inverse\ of\ above}}
+\DoxyCodeLine{00024\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_thrust___linearization_a6b3022dd8b01786ee4ba6377893875f2}{actuator\_to\_thrust}}(\textcolor{keywordtype}{float}\ actuator)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{comment}{//\ Update\_lift\_max\_from\_batt\_voltage\ -\/\ used\ for\ voltage\ compensation}}
+\DoxyCodeLine{00027\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_thrust___linearization_ad7de350d2606aa173c9a74f9c6cd4f59}{update\_lift\_max\_from\_batt\_voltage}}();}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{comment}{//\ return\ gain\ scheduling\ gain\ based\ on\ voltage\ and\ air\ density}}
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_thrust___linearization_a5f406dd159bae09cbba26e1f2b5f94b6}{get\_compensation\_gain}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ \ \ \ \ \textcolor{comment}{//\ Get\ spin\ min\ parameter\ value}}
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_thrust___linearization_a44e7ca9e20bad4d4723b289c6cab87db}{get\_spin\_min}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_thrust___linearization_a9003fc57f0c930c8a145114e5d7fe210}{spin\_min}}.get();\ \}}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ \ \ \ \ \textcolor{comment}{//\ Get\ spin\ max\ parameter\ value}}
+\DoxyCodeLine{00036\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_thrust___linearization_abff8134b701d1a745b73115f879a54e0}{get\_spin\_max}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_thrust___linearization_ae18999c6f1318fb084efb01e01aa0f6d}{spin\_max}}.get();\ \}}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{comment}{//\ Get\ spin\ max\ parameter\ value}}
+\DoxyCodeLine{00039\ \ \ \ \ int8\_t\ \mbox{\hyperlink{class_thrust___linearization_ab36b77c29c559ee7c2e6131a8bd623ea}{get\_battery\_index}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_thrust___linearization_a26bf4ecc46db6381806fddaa8eb7a707}{batt\_idx}}.get();\ \}}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ \ \ \ \ \textcolor{comment}{//\ Get\ min\ battery\ voltage}}
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_thrust___linearization_a64a33b64722efdd395cb1ddc2f59c42b}{get\_battery\_min\_voltage}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_thrust___linearization_a5cc57efbbca9a21da8fd98ccd91764e9}{batt\_voltage\_min}}.get();\ \}}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00044\ \ \ \ \ \textcolor{comment}{//\ Get\ lift\ max}}
+\DoxyCodeLine{00045\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_thrust___linearization_a58af6219f221ac19255f327964c168f9}{get\_lift\_max}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_thrust___linearization_a8e7a4891904b785448482c927d6a9fa6}{lift\_max}};\ \}}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00047\ \ \ \ \ \textcolor{comment}{//\ var\_info\ for\ holding\ Parameter\ information}}
+\DoxyCodeLine{00048\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_a_p___param_1_1_group_info}{AP\_Param::GroupInfo}}\ \mbox{\hyperlink{class_thrust___linearization_a8f6d3924853b627525bba4c29c32b241}{var\_info}}[];}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00050\ \textcolor{keyword}{protected}:}
+\DoxyCodeLine{00051\ \ \ \ \ AP\_Float\ \mbox{\hyperlink{class_thrust___linearization_abca72787f0e43a3a3cfef73fe4fcefc1}{curve\_expo}};\ \ \ \ \ \ \ \textcolor{comment}{//\ curve\ used\ to\ linearize\ pwm\ to\ thrust\ conversion.\ \ set\ to\ 0\ for\ linear\ and\ 1\ for\ second\ order\ approximation}}
+\DoxyCodeLine{00052\ \ \ \ \ AP\_Float\ \mbox{\hyperlink{class_thrust___linearization_a9003fc57f0c930c8a145114e5d7fe210}{spin\_min}};\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ throttle\ out\ ratio\ which\ produces\ the\ minimum\ thrust.\ \ (i.e.\ 0\ \string~\ 1\ )\ of\ the\ full\ throttle\ range}}
+\DoxyCodeLine{00053\ \ \ \ \ AP\_Float\ \mbox{\hyperlink{class_thrust___linearization_ae18999c6f1318fb084efb01e01aa0f6d}{spin\_max}};\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ throttle\ out\ ratio\ which\ produces\ the\ maximum\ thrust.\ \ (i.e.\ 0\ \string~\ 1\ )\ of\ the\ full\ throttle\ range}}
+\DoxyCodeLine{00054\ \ \ \ \ AP\_Int8\ \ \mbox{\hyperlink{class_thrust___linearization_a26bf4ecc46db6381806fddaa8eb7a707}{batt\_idx}};\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ battery\ index\ used\ for\ compensation}}
+\DoxyCodeLine{00055\ \ \ \ \ AP\_Float\ \mbox{\hyperlink{class_thrust___linearization_a1a041c4103e5f8a8dfddc6b6379c0b8e}{batt\_voltage\_max}};\ \textcolor{comment}{//\ maximum\ voltage\ used\ to\ scale\ lift}}
+\DoxyCodeLine{00056\ \ \ \ \ AP\_Float\ \mbox{\hyperlink{class_thrust___linearization_a5cc57efbbca9a21da8fd98ccd91764e9}{batt\_voltage\_min}};\ \textcolor{comment}{//\ minimum\ voltage\ used\ to\ scale\ lift}}
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00058\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00059\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_thrust___linearization_a8e7a4891904b785448482c927d6a9fa6}{lift\_max}};\ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ maximum\ lift\ ratio\ from\ battery\ voltage}}
+\DoxyCodeLine{00060\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_thrust___linearization_a0d6660553e81fdb989688a23aeab6e0f}{throttle\_limit}};\ \ \ \ \textcolor{comment}{//\ ratio\ of\ throttle\ limit\ between\ hover\ and\ maximum}}
+\DoxyCodeLine{00061\ \ \ \ \ LowPassFilterFloat\ \ \mbox{\hyperlink{class_thrust___linearization_aab1961f2bfe5490c1340b716b92273d3}{batt\_voltage\_filt}};\ \textcolor{comment}{//\ filtered\ battery\ voltage\ expressed\ as\ a\ percentage\ (0\ \string~\ 1.0)\ of\ batt\_voltage\_max}}
+\DoxyCodeLine{00062\ }
+\DoxyCodeLine{00063\ \ \ \ \ \mbox{\hyperlink{class_a_p___motors}{AP\_Motors}}\&\ \mbox{\hyperlink{class_thrust___linearization_a04e097460b86e25bc02b508858ca8e3d}{motors}};}
+\DoxyCodeLine{00064\ \};}
+
+\end{DoxyCode}

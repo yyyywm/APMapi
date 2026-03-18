@@ -1,0 +1,1499 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.13.2" xml:lang="en-US">
+  <compounddef id="class_a_p___g_p_s___e_r_b" kind="class" language="C++" prot="public">
+    <compoundname>AP_GPS_ERB</compoundname>
+    <basecompoundref refid="class_a_p___g_p_s___backend" prot="public" virt="non-virtual">AP_GPS_Backend</basecompoundref>
+    <includes refid="_a_p___g_p_s___e_r_b_8h" local="no">AP_GPS_ERB.h</includes>
+    <innerclass refid="struct_a_p___g_p_s___e_r_b_1_1erb__dops" prot="private">AP_GPS_ERB::erb_dops</innerclass>
+    <innerclass refid="struct_a_p___g_p_s___e_r_b_1_1erb__header" prot="private">AP_GPS_ERB::erb_header</innerclass>
+    <innerclass refid="struct_a_p___g_p_s___e_r_b_1_1erb__pos" prot="private">AP_GPS_ERB::erb_pos</innerclass>
+    <innerclass refid="struct_a_p___g_p_s___e_r_b_1_1erb__rtk" prot="private">AP_GPS_ERB::erb_rtk</innerclass>
+    <innerclass refid="struct_a_p___g_p_s___e_r_b_1_1erb__stat" prot="private">AP_GPS_ERB::erb_stat</innerclass>
+    <innerclass refid="struct_a_p___g_p_s___e_r_b_1_1erb__vel" prot="private">AP_GPS_ERB::erb_vel</innerclass>
+    <innerclass refid="struct_a_p___g_p_s___e_r_b_1_1erb__ver" prot="private">AP_GPS_ERB::erb_ver</innerclass>
+    <innerclass refid="union_a_p___g_p_s___e_r_b_1_1_p_a_c_k_e_d" prot="private">AP_GPS_ERB::PACKED</innerclass>
+    <sectiondef kind="private-type">
+      <memberdef kind="enum" id="class_a_p___g_p_s___e_r_b_1a786979553f260f45ffdd4183d4544697" prot="private" static="no" strong="no">
+        <type></type>
+        <name>erb_protocol_bytes</name>
+        <qualifiedname>AP_GPS_ERB::erb_protocol_bytes</qualifiedname>
+        <enumvalue id="class_a_p___g_p_s___e_r_b_1a786979553f260f45ffdd4183d4544697a91ba0eb6bafc988b134bfd23dfe7022d" prot="private">
+          <name>PREAMBLE1</name>
+          <initializer>= 0x45</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_a_p___g_p_s___e_r_b_1a786979553f260f45ffdd4183d4544697a0d7948e215532fa2f5d55f56ce29935d" prot="private">
+          <name>PREAMBLE2</name>
+          <initializer>= 0x52</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_a_p___g_p_s___e_r_b_1a786979553f260f45ffdd4183d4544697afeda9e62922008f60f9e2986e01f4fa6" prot="private">
+          <name>MSG_VER</name>
+          <initializer>= 0x01</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_a_p___g_p_s___e_r_b_1a786979553f260f45ffdd4183d4544697a0ace3cc57ff762a96e7b1e44ca31b621" prot="private">
+          <name>MSG_POS</name>
+          <initializer>= 0x02</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_a_p___g_p_s___e_r_b_1a786979553f260f45ffdd4183d4544697a9fecaf0006cac6bf7e9843b847bee802" prot="private">
+          <name>MSG_STAT</name>
+          <initializer>= 0x03</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_a_p___g_p_s___e_r_b_1a786979553f260f45ffdd4183d4544697a0fc4c6a9687732b69583a30268d83fa8" prot="private">
+          <name>MSG_DOPS</name>
+          <initializer>= 0x04</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_a_p___g_p_s___e_r_b_1a786979553f260f45ffdd4183d4544697a66aa888a8eca7cc931da9687c4dfb7f1" prot="private">
+          <name>MSG_VEL</name>
+          <initializer>= 0x05</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_a_p___g_p_s___e_r_b_1a786979553f260f45ffdd4183d4544697af8099bfc8c9e40f329e69f5a47c4be25" prot="private">
+          <name>MSG_RTK</name>
+          <initializer>= 0x07</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/AP_GPS_ERB.h" line="112" column="5" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/AP_GPS_ERB.h" bodystart="112" bodyend="121"/>
+      </memberdef>
+      <memberdef kind="enum" id="class_a_p___g_p_s___e_r_b_1a6cde06de3285332cd76539bfd5c3ae6a" prot="private" static="no" strong="no">
+        <type></type>
+        <name>erb_fix_type</name>
+        <qualifiedname>AP_GPS_ERB::erb_fix_type</qualifiedname>
+        <enumvalue id="class_a_p___g_p_s___e_r_b_1a6cde06de3285332cd76539bfd5c3ae6aa1bc628788eb106e40f7b8f1c03b44ee7" prot="private">
+          <name>FIX_NONE</name>
+          <initializer>= 0x00</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_a_p___g_p_s___e_r_b_1a6cde06de3285332cd76539bfd5c3ae6aaadf3c77b174f74a1ac912d5617b4316b" prot="private">
+          <name>FIX_SINGLE</name>
+          <initializer>= 0x01</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_a_p___g_p_s___e_r_b_1a6cde06de3285332cd76539bfd5c3ae6aa9d9d3373e5d65ba6ac6112746544771b" prot="private">
+          <name>FIX_FLOAT</name>
+          <initializer>= 0x02</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_a_p___g_p_s___e_r_b_1a6cde06de3285332cd76539bfd5c3ae6aa1f028d01c4bcf7feb0e9e3712d1b27a1" prot="private">
+          <name>FIX_FIX</name>
+          <initializer>= 0x03</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/AP_GPS_ERB.h" line="123" column="5" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/AP_GPS_ERB.h" bodystart="123" bodyend="128"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="class_a_p___g_p_s___e_r_b_1ac953c9557ee0488b5806c3bab2100f88" prot="private" static="no" mutable="no">
+        <type>union <ref refid="union_a_p___g_p_s___e_r_b_1_1_p_a_c_k_e_d" kindref="compound">AP_GPS_ERB::PACKED</ref></type>
+        <definition>union AP_GPS_ERB::PACKED AP_GPS_ERB::_buffer</definition>
+        <argsstring></argsstring>
+        <name>_buffer</name>
+        <qualifiedname>AP_GPS_ERB::_buffer</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/AP_GPS_ERB.h" line="110" column="13"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_p___g_p_s___e_r_b_1a6c1f6bcabe0ae8cef71068305b44f03c" prot="private" static="no" mutable="no">
+        <type>uint8_t</type>
+        <definition>uint8_t AP_GPS_ERB::_ck_a</definition>
+        <argsstring></argsstring>
+        <name>_ck_a</name>
+        <qualifiedname>AP_GPS_ERB::_ck_a</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/AP_GPS_ERB.h" line="131" column="13" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/AP_GPS_ERB.h" bodystart="131" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_p___g_p_s___e_r_b_1a53ac32ba88d7b501dedbafc3fa5c6c91" prot="private" static="no" mutable="no">
+        <type>uint8_t</type>
+        <definition>uint8_t AP_GPS_ERB::_ck_b</definition>
+        <argsstring></argsstring>
+        <name>_ck_b</name>
+        <qualifiedname>AP_GPS_ERB::_ck_b</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/AP_GPS_ERB.h" line="132" column="13" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/AP_GPS_ERB.h" bodystart="132" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_p___g_p_s___e_r_b_1a4b09c1184642cf33785cfb9562354f41" prot="private" static="no" mutable="no">
+        <type>uint8_t</type>
+        <definition>uint8_t AP_GPS_ERB::_step</definition>
+        <argsstring></argsstring>
+        <name>_step</name>
+        <qualifiedname>AP_GPS_ERB::_step</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/AP_GPS_ERB.h" line="135" column="13" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/AP_GPS_ERB.h" bodystart="135" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_p___g_p_s___e_r_b_1abd977bb63cef08ccb2ac30a3bf7ded10" prot="private" static="no" mutable="no">
+        <type>uint8_t</type>
+        <definition>uint8_t AP_GPS_ERB::_msg_id</definition>
+        <argsstring></argsstring>
+        <name>_msg_id</name>
+        <qualifiedname>AP_GPS_ERB::_msg_id</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/AP_GPS_ERB.h" line="136" column="13" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/AP_GPS_ERB.h" bodystart="136" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_p___g_p_s___e_r_b_1a429053895cecba8474b9be683fb0c8f9" prot="private" static="no" mutable="no">
+        <type>uint16_t</type>
+        <definition>uint16_t AP_GPS_ERB::_payload_length</definition>
+        <argsstring></argsstring>
+        <name>_payload_length</name>
+        <qualifiedname>AP_GPS_ERB::_payload_length</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/AP_GPS_ERB.h" line="137" column="14" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/AP_GPS_ERB.h" bodystart="137" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_p___g_p_s___e_r_b_1a55daf19b66d39a664e057d001a4faf80" prot="private" static="no" mutable="no">
+        <type>uint16_t</type>
+        <definition>uint16_t AP_GPS_ERB::_payload_counter</definition>
+        <argsstring></argsstring>
+        <name>_payload_counter</name>
+        <qualifiedname>AP_GPS_ERB::_payload_counter</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/AP_GPS_ERB.h" line="138" column="14" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/AP_GPS_ERB.h" bodystart="138" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_p___g_p_s___e_r_b_1a7f746f6071badda1af41a6cad4795693" prot="private" static="no" mutable="no">
+        <type>uint8_t</type>
+        <definition>uint8_t AP_GPS_ERB::_fix_count</definition>
+        <argsstring></argsstring>
+        <name>_fix_count</name>
+        <qualifiedname>AP_GPS_ERB::_fix_count</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/AP_GPS_ERB.h" line="141" column="13" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/AP_GPS_ERB.h" bodystart="141" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_p___g_p_s___e_r_b_1ab8aa1dc9ed5eaeff4228b32d4e5bbe74" prot="private" static="no" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t AP_GPS_ERB::_last_pos_time</definition>
+        <argsstring></argsstring>
+        <name>_last_pos_time</name>
+        <qualifiedname>AP_GPS_ERB::_last_pos_time</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/AP_GPS_ERB.h" line="143" column="14" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/AP_GPS_ERB.h" bodystart="143" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_p___g_p_s___e_r_b_1acf0411f2690f40afc5d5f686ac0221cc" prot="private" static="no" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t AP_GPS_ERB::_last_vel_time</definition>
+        <argsstring></argsstring>
+        <name>_last_vel_time</name>
+        <qualifiedname>AP_GPS_ERB::_last_vel_time</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/AP_GPS_ERB.h" line="144" column="14" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/AP_GPS_ERB.h" bodystart="144" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_p___g_p_s___e_r_b_1a29f80826482be5ba51254f47027e9dbb" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool AP_GPS_ERB::_new_position</definition>
+        <argsstring></argsstring>
+        <name>_new_position</name>
+        <qualifiedname>AP_GPS_ERB::_new_position</qualifiedname>
+        <bitfield>1</bitfield>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/AP_GPS_ERB.h" line="147" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/AP_GPS_ERB.h" bodystart="147" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_p___g_p_s___e_r_b_1aa739a9c7bb49eaff23b690289f036532" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool AP_GPS_ERB::_new_speed</definition>
+        <argsstring></argsstring>
+        <name>_new_speed</name>
+        <qualifiedname>AP_GPS_ERB::_new_speed</qualifiedname>
+        <bitfield>1</bitfield>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/AP_GPS_ERB.h" line="149" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/AP_GPS_ERB.h" bodystart="149" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_p___g_p_s___e_r_b_1a3aecab167fcabc8200fc996f5b663ed6" prot="private" static="no" mutable="no">
+        <type><ref refid="class_a_p___g_p_s_1a7409121ce557236dce2fd541309af5fc" kindref="member">AP_GPS::GPS_Status</ref></type>
+        <definition>AP_GPS::GPS_Status AP_GPS_ERB::next_fix</definition>
+        <argsstring></argsstring>
+        <name>next_fix</name>
+        <qualifiedname>AP_GPS_ERB::next_fix</qualifiedname>
+        <initializer>= <ref refid="class_a_p___g_p_s_1a7409121ce557236dce2fd541309af5fca4166c675325c7b3e3e83c7c3ec1fbafb" kindref="member">AP_GPS::NO_FIX</ref></initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/AP_GPS_ERB.h" line="155" column="24" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/AP_GPS_ERB.h" bodystart="155" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_p___g_p_s___backend_1aec2ed9b3edc5f79c74a7c53273483e7b" prot="private" static="no" mutable="no">
+        <type>uint64_t</type>
+        <definition>uint64_t AP_GPS_Backend::_pseudo_itow</definition>
+        <argsstring></argsstring>
+        <name>_pseudo_itow</name>
+        <qualifiedname>AP_GPS_Backend::_pseudo_itow</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" line="181" column="14" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" bodystart="181" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_p___g_p_s___backend_1ad50cc39415de790316f597b32ba855d9" prot="private" static="no" mutable="no">
+        <type>int32_t</type>
+        <definition>int32_t AP_GPS_Backend::_pseudo_itow_delta_ms</definition>
+        <argsstring></argsstring>
+        <name>_pseudo_itow_delta_ms</name>
+        <qualifiedname>AP_GPS_Backend::_pseudo_itow_delta_ms</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" line="182" column="13" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" bodystart="182" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_p___g_p_s___backend_1a5340de0914d9ce1e1b074308092d89fc" prot="private" static="no" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t AP_GPS_Backend::_last_ms</definition>
+        <argsstring></argsstring>
+        <name>_last_ms</name>
+        <qualifiedname>AP_GPS_Backend::_last_ms</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" line="183" column="14" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" bodystart="183" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_p___g_p_s___backend_1a893f10dedf475fcb30b1057079605d54" prot="private" static="no" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t AP_GPS_Backend::_rate_ms</definition>
+        <argsstring></argsstring>
+        <name>_rate_ms</name>
+        <qualifiedname>AP_GPS_Backend::_rate_ms</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" line="184" column="14" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" bodystart="184" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_p___g_p_s___backend_1a2f2c674eac3767f1b27fa78418cfd1d9" prot="private" static="no" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t AP_GPS_Backend::_last_rate_ms</definition>
+        <argsstring></argsstring>
+        <name>_last_rate_ms</name>
+        <qualifiedname>AP_GPS_Backend::_last_rate_ms</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" line="185" column="14" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" bodystart="185" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_p___g_p_s___backend_1a1d16ca6a3afbf8052f5cae3eda7ae71c" prot="private" static="no" mutable="no">
+        <type>uint16_t</type>
+        <definition>uint16_t AP_GPS_Backend::_rate_counter</definition>
+        <argsstring></argsstring>
+        <name>_rate_counter</name>
+        <qualifiedname>AP_GPS_Backend::_rate_counter</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" line="186" column="14" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" bodystart="186" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_a_p___g_p_s___e_r_b_1acb1854e2e1a5e42ad36e2c9a29df2e2d" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>bool</type>
+        <definition>bool AP_GPS_ERB::read</definition>
+        <argsstring>() override</argsstring>
+        <name>read</name>
+        <qualifiedname>AP_GPS_ERB::read</qualifiedname>
+        <reimplements refid="class_a_p___g_p_s___backend_1a4da5fd4a69edd3a0a393e74cc0ca391a">read</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/AP_GPS_ERB.h" line="33" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/AP_GPS_ERB.cpp" bodystart="49" bodyend="136"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___g_p_s___e_r_b_1a69dd78acc0b38e238c7a314ff8400c4a" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type><ref refid="class_a_p___g_p_s_1a7409121ce557236dce2fd541309af5fc" kindref="member">AP_GPS::GPS_Status</ref></type>
+        <definition>AP_GPS::GPS_Status AP_GPS_ERB::highest_supported_status</definition>
+        <argsstring>(void) override</argsstring>
+        <name>highest_supported_status</name>
+        <qualifiedname>AP_GPS_ERB::highest_supported_status</qualifiedname>
+        <reimplements refid="class_a_p___g_p_s___backend_1a8c5b16c4ac289e283effa184eb9df9c8">highest_supported_status</reimplements>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/AP_GPS_ERB.h" line="35" column="24" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/AP_GPS_ERB.h" bodystart="35" bodyend="35"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___g_p_s___e_r_b_1a9e782c06cb39d4edd0a9aa6f7e7ab310" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>bool AP_GPS_ERB::supports_mavlink_gps_rtk_message</definition>
+        <argsstring>() const override</argsstring>
+        <name>supports_mavlink_gps_rtk_message</name>
+        <qualifiedname>AP_GPS_ERB::supports_mavlink_gps_rtk_message</qualifiedname>
+        <reimplements refid="class_a_p___g_p_s___backend_1a383ab1322153fd43e886da13e43fa650">supports_mavlink_gps_rtk_message</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/AP_GPS_ERB.h" line="38" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/AP_GPS_ERB.h" bodystart="38" bodyend="38"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___g_p_s___e_r_b_1a3260f582b2c75ff60b0d590343b763e2" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>const char *</type>
+        <definition>const char * AP_GPS_ERB::name</definition>
+        <argsstring>() const override</argsstring>
+        <name>name</name>
+        <qualifiedname>AP_GPS_ERB::name</qualifiedname>
+        <reimplements refid="class_a_p___g_p_s___backend_1a72d8044ad1facf211ad1d4c46605c0c2">name</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/AP_GPS_ERB.h" line="43" column="16" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/AP_GPS_ERB.h" bodystart="43" bodyend="43"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___g_p_s___e_r_b_1a1f6b8c2739d6ff735c9e9610473cc726" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AP_GPS_Backend::AP_GPS_Backend</definition>
+        <argsstring>(AP_GPS &amp;_gps, AP_GPS::Params &amp;_params, AP_GPS::GPS_State &amp;_state, AP_HAL::UARTDriver *_port)</argsstring>
+        <name>AP_GPS_Backend</name>
+        <qualifiedname>AP_GPS_ERB::AP_GPS_Backend</qualifiedname>
+        <param>
+          <type><ref refid="class_a_p___g_p_s" kindref="compound">AP_GPS</ref> &amp;</type>
+          <declname>_gps</declname>
+        </param>
+        <param>
+          <type><ref refid="class_a_p___g_p_s_1_1_params" kindref="compound">AP_GPS::Params</ref> &amp;</type>
+          <declname>_params</declname>
+        </param>
+        <param>
+          <type><ref refid="struct_a_p___g_p_s_1_1_g_p_s___state" kindref="compound">AP_GPS::GPS_State</ref> &amp;</type>
+          <declname>_state</declname>
+        </param>
+        <param>
+          <type>AP_HAL::UARTDriver *</type>
+          <declname>_port</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/AP_GPS_ERB.h" line="30" column="5" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.cpp" bodystart="44" bodyend="53"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___g_p_s___backend_1a3f89b09bcfe0edc1fee0bd420bd9582b" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>virtual bool AP_GPS_Backend::is_configured</definition>
+        <argsstring>(void) const</argsstring>
+        <name>is_configured</name>
+        <qualifiedname>AP_GPS_Backend::is_configured</qualifiedname>
+        <reimplementedby refid="class_a_p___g_p_s___s_b_f_1abe83c0fa16c26950b8148fd4064163b3">is_configured</reimplementedby>
+        <reimplementedby refid="class_a_p___g_p_s___u_b_l_o_x_1a5143728ca065a0db8f8f8b0dd913b298">is_configured</reimplementedby>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" line="67" column="18" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" bodystart="67" bodyend="67"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___g_p_s___backend_1a1d0f842ede7aff19b688f948d8d9231b" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void AP_GPS_Backend::inject_data</definition>
+        <argsstring>(const uint8_t *data, uint16_t len)</argsstring>
+        <name>inject_data</name>
+        <qualifiedname>AP_GPS_Backend::inject_data</qualifiedname>
+        <reimplementedby refid="class_a_p___g_p_s___s_b_p2_1a0aaeed6ec2a8c82124d72e2056de5808">inject_data</reimplementedby>
+        <reimplementedby refid="class_a_p___g_p_s___s_b_p_1a6658172928d44e372b33b6f66af042b1">inject_data</reimplementedby>
+        <param>
+          <type>const uint8_t *</type>
+          <declname>data</declname>
+        </param>
+        <param>
+          <type>uint16_t</type>
+          <declname>len</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" line="69" column="18" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.cpp" bodystart="121" bodyend="131"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___g_p_s___backend_1a9156c8c353af70a675e4972d98f757cb" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>void</type>
+        <definition>void AP_GPS_Backend::send_mavlink_gps_rtk</definition>
+        <argsstring>(mavlink_channel_t chan)</argsstring>
+        <name>send_mavlink_gps_rtk</name>
+        <qualifiedname>AP_GPS_Backend::send_mavlink_gps_rtk</qualifiedname>
+        <param>
+          <type>mavlink_channel_t</type>
+          <declname>chan</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" line="75" column="18" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.cpp" bodystart="176" bodyend="214"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___g_p_s___backend_1a9ca4b7816c40fc1003f4917f767c2edf" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>void</type>
+        <definition>virtual void AP_GPS_Backend::handle_msg</definition>
+        <argsstring>(const mavlink_message_t &amp;msg)</argsstring>
+        <name>handle_msg</name>
+        <qualifiedname>AP_GPS_Backend::handle_msg</qualifiedname>
+        <reimplementedby refid="class_a_p___g_p_s___m_a_v_1afa8fca086eefa80f03e2efd347ba255c">handle_msg</reimplementedby>
+        <param>
+          <type>const mavlink_message_t &amp;</type>
+          <declname>msg</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" line="77" column="18" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" bodystart="77" bodyend="77"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___g_p_s___backend_1a1bbca91e9e762d373c1a4b6c0d958ca1" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>void</type>
+        <definition>virtual void AP_GPS_Backend::broadcast_configuration_failure_reason</definition>
+        <argsstring>(void) const</argsstring>
+        <name>broadcast_configuration_failure_reason</name>
+        <qualifiedname>AP_GPS_Backend::broadcast_configuration_failure_reason</qualifiedname>
+        <reimplementedby refid="class_a_p___g_p_s___s_b_f_1a3afd5ceacd87462981cc290fd3dcc66d">broadcast_configuration_failure_reason</reimplementedby>
+        <reimplementedby refid="class_a_p___g_p_s___u_b_l_o_x_1a63fbd7a6bd3cac3ce3072a4713a0d1bc">broadcast_configuration_failure_reason</reimplementedby>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" line="80" column="18" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" bodystart="80" bodyend="80"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___g_p_s___backend_1a537b2420185215ce22358e93f8c73e62" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>virtual bool AP_GPS_Backend::get_lag</definition>
+        <argsstring>(float &amp;lag) const</argsstring>
+        <name>get_lag</name>
+        <qualifiedname>AP_GPS_Backend::get_lag</qualifiedname>
+        <reimplementedby refid="class_a_p___g_p_s___n_m_e_a_1a8baf2b28d37444bfd7f352d5b527d72e">get_lag</reimplementedby>
+        <reimplementedby refid="class_a_p___g_p_s___s_b_f_1ac390273f48b232915b30f6aeed7560f6">get_lag</reimplementedby>
+        <reimplementedby refid="class_a_p___g_p_s___u_b_l_o_x_1a1ca4e017b1199324993d806179f993ef">get_lag</reimplementedby>
+        <param>
+          <type>float &amp;</type>
+          <declname>lag</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" line="90" column="18" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" bodystart="90" bodyend="90"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___g_p_s___backend_1a7fe9c23afd9cb1b88b61ce33bf0dd37c" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>virtual bool AP_GPS_Backend::is_healthy</definition>
+        <argsstring>(void) const</argsstring>
+        <name>is_healthy</name>
+        <qualifiedname>AP_GPS_Backend::is_healthy</qualifiedname>
+        <reimplementedby refid="class_a_p___g_p_s___n_m_e_a_1af7900aa562e3d5034907cd706f70129f">is_healthy</reimplementedby>
+        <reimplementedby refid="class_a_p___g_p_s___s_b_f_1a0dab708453b7294113c00c9c1eb5a0c8">is_healthy</reimplementedby>
+        <reimplementedby refid="class_a_p___g_p_s___u_b_l_o_x_1a617a7092e426c615ce29beb670083c8d">is_healthy</reimplementedby>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" line="93" column="18" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" bodystart="93" bodyend="93"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___g_p_s___backend_1ab1e0b7a44d366d68b42d72f259dac908" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>virtual bool AP_GPS_Backend::logging_healthy</definition>
+        <argsstring>(void) const</argsstring>
+        <name>logging_healthy</name>
+        <qualifiedname>AP_GPS_Backend::logging_healthy</qualifiedname>
+        <reimplementedby refid="class_a_p___g_p_s___s_b_f_1a66af331c7c9403531362c61e8e476f91">logging_healthy</reimplementedby>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" line="95" column="18" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" bodystart="95" bodyend="95"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___g_p_s___backend_1a3b19a929f00d465fd3aca9c0ae1fcaa7" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_GPS_Backend::broadcast_gps_type</definition>
+        <argsstring>() const</argsstring>
+        <name>broadcast_gps_type</name>
+        <qualifiedname>AP_GPS_Backend::broadcast_gps_type</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" line="99" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.cpp" bodystart="153" bodyend="158"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___g_p_s___backend_1a42195424a7f5664b2240133ebc22b2cd" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>virtual bool AP_GPS_Backend::prepare_for_arming</definition>
+        <argsstring>(void)</argsstring>
+        <name>prepare_for_arming</name>
+        <qualifiedname>AP_GPS_Backend::prepare_for_arming</qualifiedname>
+        <reimplementedby refid="class_a_p___g_p_s___s_b_f_1ad138bcf41bafd09877d9aa43a0142022">prepare_for_arming</reimplementedby>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" line="104" column="18" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" bodystart="104" bodyend="104"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___g_p_s___backend_1ab005555424a4402c8fa70453250aeb94" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>virtual bool AP_GPS_Backend::get_RTCMV3</definition>
+        <argsstring>(const uint8_t *&amp;bytes, uint16_t &amp;len)</argsstring>
+        <name>get_RTCMV3</name>
+        <qualifiedname>AP_GPS_Backend::get_RTCMV3</qualifiedname>
+        <reimplementedby refid="class_a_p___g_p_s___u_b_l_o_x_1a21fe3b923ca405b1a3886006da0de7fd">get_RTCMV3</reimplementedby>
+        <param>
+          <type>const uint8_t *&amp;</type>
+          <declname>bytes</declname>
+        </param>
+        <param>
+          <type>uint16_t &amp;</type>
+          <declname>len</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" line="107" column="18" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" bodystart="107" bodyend="107"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___g_p_s___backend_1ad818b3808dd04d4135b5c1ee96194878" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>void</type>
+        <definition>virtual void AP_GPS_Backend::clear_RTCMV3</definition>
+        <argsstring>(void)</argsstring>
+        <name>clear_RTCMV3</name>
+        <qualifiedname>AP_GPS_Backend::clear_RTCMV3</qualifiedname>
+        <reimplementedby refid="class_a_p___g_p_s___u_b_l_o_x_1a2fb378bbac7929f4aeee0bb08e40df28">clear_RTCMV3</reimplementedby>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" line="108" column="18" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" bodystart="108" bodyend="108"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___g_p_s___backend_1a341aa57b0aab851500d5b3b61bc2ae33" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>virtual bool AP_GPS_Backend::get_error_codes</definition>
+        <argsstring>(uint32_t &amp;error_codes) const</argsstring>
+        <name>get_error_codes</name>
+        <qualifiedname>AP_GPS_Backend::get_error_codes</qualifiedname>
+        <reimplementedby refid="class_a_p___g_p_s___s_b_f_1a3366e6ff48a93ebd69593e6d6b8ef45d">get_error_codes</reimplementedby>
+        <reimplementedby refid="class_a_p___g_p_s___u_b_l_o_x_1a09505d5d015ae215c108a8de574c5d26">get_error_codes</reimplementedby>
+        <param>
+          <type>uint32_t &amp;</type>
+          <declname>error_codes</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" line="110" column="18" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" bodystart="110" bodyend="110"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___g_p_s___backend_1ab893b66bbadab6b590a0590e8a7cb878" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>uint32_t</type>
+        <definition>uint32_t AP_GPS_Backend::get_last_itow_ms</definition>
+        <argsstring>(void) const</argsstring>
+        <name>get_last_itow_ms</name>
+        <qualifiedname>AP_GPS_Backend::get_last_itow_ms</qualifiedname>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" line="113" column="14" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.cpp" bodystart="90" bodyend="96"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___g_p_s___backend_1a1eee9c832710b196ced8aae409b3b944" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_GPS_Backend::option_set</definition>
+        <argsstring>(const AP_GPS::DriverOptions option) const</argsstring>
+        <name>option_set</name>
+        <qualifiedname>AP_GPS_Backend::option_set</qualifiedname>
+        <param>
+          <type>const <ref refid="class_a_p___g_p_s_1a614930fee589e7a3d53b5adb17df0f3c" kindref="member">AP_GPS::DriverOptions</ref></type>
+          <declname>option</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" line="116" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" bodystart="116" bodyend="118"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_a_p___g_p_s___e_r_b_1a4ddd7b585ea06578c407d19d6d3964c5" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_GPS_ERB::_detect</definition>
+        <argsstring>(struct ERB_detect_state &amp;state, uint8_t data)</argsstring>
+        <name>_detect</name>
+        <qualifiedname>AP_GPS_ERB::_detect</qualifiedname>
+        <param>
+          <type>struct <ref refid="struct_e_r_b__detect__state" kindref="compound">ERB_detect_state</ref> &amp;</type>
+          <declname>state</declname>
+        </param>
+        <param>
+          <type>uint8_t</type>
+          <declname>data</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/AP_GPS_ERB.h" line="41" column="17" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/AP_GPS_ERB.cpp" bodystart="246" bodyend="296"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="class_a_p___g_p_s___e_r_b_1a5f2422b7fa7cfd94f6dfe7825b25a14a" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_GPS_ERB::_parse_gps</definition>
+        <argsstring>()</argsstring>
+        <name>_parse_gps</name>
+        <qualifiedname>AP_GPS_ERB::_parse_gps</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/AP_GPS_ERB.h" line="152" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/AP_GPS_ERB.cpp" bodystart="139" bodyend="239"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="protected-attrib">
+      <memberdef kind="variable" id="class_a_p___g_p_s___backend_1a77cbcd79ec4d5c1c142c972e91968033" prot="protected" static="no" mutable="no">
+        <type>AP_HAL::UARTDriver *</type>
+        <definition>AP_HAL::UARTDriver* AP_GPS_Backend::port</definition>
+        <argsstring></argsstring>
+        <name>port</name>
+        <qualifiedname>AP_GPS_Backend::port</qualifiedname>
+        <briefdescription>
+<para>UART we are attached to. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" line="121" column="24" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" bodystart="121" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_p___g_p_s___backend_1a6b7fe262437a68d09a457404b73e1bee" prot="protected" static="no" mutable="no">
+        <type><ref refid="class_a_p___g_p_s" kindref="compound">AP_GPS</ref> &amp;</type>
+        <definition>AP_GPS&amp; AP_GPS_Backend::gps</definition>
+        <argsstring></argsstring>
+        <name>gps</name>
+        <qualifiedname>AP_GPS_Backend::gps</qualifiedname>
+        <briefdescription>
+<para>access to frontend (for parameters) </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" line="122" column="12" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" bodystart="122" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_p___g_p_s___backend_1a1ce21c1512a3332a4d0c781871b9ea70" prot="protected" static="no" mutable="no">
+        <type><ref refid="struct_a_p___g_p_s_1_1_g_p_s___state" kindref="compound">AP_GPS::GPS_State</ref> &amp;</type>
+        <definition>AP_GPS::GPS_State&amp; AP_GPS_Backend::state</definition>
+        <argsstring></argsstring>
+        <name>state</name>
+        <qualifiedname>AP_GPS_Backend::state</qualifiedname>
+        <briefdescription>
+<para>public state for this instance </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" line="123" column="23" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" bodystart="123" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_p___g_p_s___backend_1a50ed28a5249fe22e9e9aae71843677fc" prot="protected" static="no" mutable="no">
+        <type><ref refid="class_a_p___g_p_s_1_1_params" kindref="compound">AP_GPS::Params</ref> &amp;</type>
+        <definition>AP_GPS::Params&amp; AP_GPS_Backend::params</definition>
+        <argsstring></argsstring>
+        <name>params</name>
+        <qualifiedname>AP_GPS_Backend::params</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" line="124" column="20" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" bodystart="124" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_p___g_p_s___backend_1a5717093dd3ce6dd5ae544198bd6e5f9e" prot="protected" static="no" mutable="no">
+        <type>uint64_t</type>
+        <definition>uint64_t AP_GPS_Backend::_last_pps_time_us</definition>
+        <argsstring></argsstring>
+        <name>_last_pps_time_us</name>
+        <qualifiedname>AP_GPS_Backend::_last_pps_time_us</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" line="126" column="14" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" bodystart="126" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_p___g_p_s___backend_1ac40aa37c9f87d2c0e03c62b2c3bcb9c1" prot="protected" static="no" mutable="no">
+        <type>JitterCorrection</type>
+        <definition>JitterCorrection AP_GPS_Backend::jitter_correction</definition>
+        <argsstring></argsstring>
+        <name>jitter_correction</name>
+        <qualifiedname>AP_GPS_Backend::jitter_correction</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" line="127" column="22" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" bodystart="127" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_p___g_p_s___backend_1a0a97f641b197b088dcba82f087bd719f" prot="protected" static="no" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t AP_GPS_Backend::_last_itow_ms</definition>
+        <argsstring></argsstring>
+        <name>_last_itow_ms</name>
+        <qualifiedname>AP_GPS_Backend::_last_itow_ms</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" line="128" column="14" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" bodystart="128" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_a_p___g_p_s___backend_1a3ab43931102746ef34aff8548ebb7681" prot="protected" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool AP_GPS_Backend::_have_itow</definition>
+        <argsstring></argsstring>
+        <name>_have_itow</name>
+        <qualifiedname>AP_GPS_Backend::_have_itow</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" line="129" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" bodystart="129" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="protected-func">
+      <memberdef kind="function" id="class_a_p___g_p_s___backend_1a349cb407ea3c09c424ed77bcf72a488b" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_GPS_Backend::fill_3d_velocity</definition>
+        <argsstring>(void)</argsstring>
+        <name>fill_3d_velocity</name>
+        <qualifiedname>AP_GPS_Backend::fill_3d_velocity</qualifiedname>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" line="134" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.cpp" bodystart="101" bodyend="109"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___g_p_s___backend_1a6d845d297ee46eac65fd4f9bdce85446" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_GPS_Backend::velocity_to_speed_course</definition>
+        <argsstring>(AP_GPS::GPS_State &amp;s)</argsstring>
+        <name>velocity_to_speed_course</name>
+        <qualifiedname>AP_GPS_Backend::velocity_to_speed_course</qualifiedname>
+        <param>
+          <type><ref refid="struct_a_p___g_p_s_1_1_g_p_s___state" kindref="compound">AP_GPS::GPS_State</ref> &amp;</type>
+          <declname>s</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" line="139" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.cpp" bodystart="114" bodyend="118"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___g_p_s___backend_1a61d3376fe67c0f2f8b0cb865dfc863b1" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_GPS_Backend::make_gps_time</definition>
+        <argsstring>(uint32_t bcd_date, uint32_t bcd_milliseconds)</argsstring>
+        <name>make_gps_time</name>
+        <qualifiedname>AP_GPS_Backend::make_gps_time</qualifiedname>
+        <param>
+          <type>uint32_t</type>
+          <declname>bcd_date</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>bcd_milliseconds</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>fill in time_week_ms and time_week from BCD date and time components assumes MTK19 millisecond form of bcd_time </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" line="145" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.cpp" bodystart="59" bodyend="85"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___g_p_s___backend_1a79551556313a6283c1a04498274f7a36" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_GPS_Backend::_detection_message</definition>
+        <argsstring>(char *buffer, uint8_t buflen) const</argsstring>
+        <name>_detection_message</name>
+        <qualifiedname>AP_GPS_Backend::_detection_message</qualifiedname>
+        <param>
+          <type>char *</type>
+          <declname>buffer</declname>
+        </param>
+        <param>
+          <type>uint8_t</type>
+          <declname>buflen</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" line="147" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.cpp" bodystart="133" bodyend="150"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___g_p_s___backend_1a87f1f694168c8d978cdf9d6076fa4679" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_GPS_Backend::should_log</definition>
+        <argsstring>() const</argsstring>
+        <name>should_log</name>
+        <qualifiedname>AP_GPS_Backend::should_log</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" line="149" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___g_p_s___backend_1a96c6ef3ac3944b0bce17924537cd19c8" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_GPS_Backend::set_uart_timestamp</definition>
+        <argsstring>(uint16_t nbytes)</argsstring>
+        <name>set_uart_timestamp</name>
+        <qualifiedname>AP_GPS_Backend::set_uart_timestamp</qualifiedname>
+        <param>
+          <type>uint16_t</type>
+          <declname>nbytes</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" line="155" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.cpp" bodystart="223" bodyend="229"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___g_p_s___backend_1a1489c7e65028a52d0fa60cbea4546714" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_GPS_Backend::check_new_itow</definition>
+        <argsstring>(uint32_t itow, uint32_t msg_length)</argsstring>
+        <name>check_new_itow</name>
+        <qualifiedname>AP_GPS_Backend::check_new_itow</qualifiedname>
+        <param>
+          <type>uint32_t</type>
+          <declname>itow</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>msg_length</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" line="157" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.cpp" bodystart="232" bodyend="321"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___g_p_s___backend_1a2d49305436b4f9264c2c218fceeaf8c2" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_GPS_Backend::calculate_moving_base_yaw</definition>
+        <argsstring>(const float reported_heading_deg, const float reported_distance, const float reported_D)</argsstring>
+        <name>calculate_moving_base_yaw</name>
+        <qualifiedname>AP_GPS_Backend::calculate_moving_base_yaw</qualifiedname>
+        <param>
+          <type>const float</type>
+          <declname>reported_heading_deg</declname>
+        </param>
+        <param>
+          <type>const float</type>
+          <declname>reported_distance</declname>
+        </param>
+        <param>
+          <type>const float</type>
+          <declname>reported_D</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" line="160" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.cpp" bodystart="324" bodyend="326"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___g_p_s___backend_1a228f3531c61ea93e3fb3ecc872863849" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_GPS_Backend::calculate_moving_base_yaw</definition>
+        <argsstring>(AP_GPS::GPS_State &amp;interim_state, const float reported_heading_deg, const float reported_distance, const float reported_D)</argsstring>
+        <name>calculate_moving_base_yaw</name>
+        <qualifiedname>AP_GPS_Backend::calculate_moving_base_yaw</qualifiedname>
+        <param>
+          <type><ref refid="struct_a_p___g_p_s_1_1_g_p_s___state" kindref="compound">AP_GPS::GPS_State</ref> &amp;</type>
+          <declname>interim_state</declname>
+        </param>
+        <param>
+          <type>const float</type>
+          <declname>reported_heading_deg</declname>
+        </param>
+        <param>
+          <type>const float</type>
+          <declname>reported_distance</declname>
+        </param>
+        <param>
+          <type>const float</type>
+          <declname>reported_D</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" line="161" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.cpp" bodystart="328" bodyend="451"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___g_p_s___backend_1aea315ebe400831067c5569c016580021" prot="protected" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="class_a_p___g_p_s_1ae4b5ac77aca03dd3d3f327f016c7e1e6" kindref="member">AP_GPS::GPS_Type</ref></type>
+        <definition>AP_GPS::GPS_Type AP_GPS_Backend::get_type</definition>
+        <argsstring>() const</argsstring>
+        <name>get_type</name>
+        <qualifiedname>AP_GPS_Backend::get_type</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" line="165" column="22" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" bodystart="165" bodyend="167"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___g_p_s___backend_1aa1010ca49ca9a739ae5c28edba09f865" prot="protected" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>void</type>
+        <definition>virtual void AP_GPS_Backend::set_pps_desired_freq</definition>
+        <argsstring>(uint8_t freq)</argsstring>
+        <name>set_pps_desired_freq</name>
+        <qualifiedname>AP_GPS_Backend::set_pps_desired_freq</qualifiedname>
+        <param>
+          <type>uint8_t</type>
+          <declname>freq</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" line="169" column="18" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" bodystart="169" bodyend="169"/>
+      </memberdef>
+      <memberdef kind="function" id="class_a_p___g_p_s___backend_1ae55a76182416c399777b114471184b1e" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_GPS_Backend::set_alt_amsl_cm</definition>
+        <argsstring>(AP_GPS::GPS_State &amp;_state, int32_t alt_amsl_cm)</argsstring>
+        <name>set_alt_amsl_cm</name>
+        <qualifiedname>AP_GPS_Backend::set_alt_amsl_cm</qualifiedname>
+        <param>
+          <type><ref refid="struct_a_p___g_p_s_1_1_g_p_s___state" kindref="compound">AP_GPS::GPS_State</ref> &amp;</type>
+          <declname>_state</declname>
+        </param>
+        <param>
+          <type>int32_t</type>
+          <declname>alt_amsl_cm</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.h" line="177" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/GPS_Backend.cpp" bodystart="458" bodyend="467"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="2">
+        <label>AP_GPS_Backend</label>
+        <link refid="class_a_p___g_p_s___backend"/>
+      </node>
+      <node id="1">
+        <label>AP_GPS_ERB</label>
+        <link refid="class_a_p___g_p_s___e_r_b"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="6">
+        <label>AP_Enum&lt; GPS_Type &gt;</label>
+        <link refid="class_a_p___enum"/>
+        <childnode refid="7" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="10">
+        <label>AP_Enum&lt; SBAS_Mode &gt;</label>
+        <link refid="class_a_p___enum"/>
+        <childnode refid="7" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>AP_Enum&lt; Type &gt;</label>
+        <link refid="class_a_p___enum"/>
+        <childnode refid="7" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>AP_GPS</label>
+        <link refid="class_a_p___g_p_s"/>
+        <childnode refid="4" relation="usage">
+          <edgelabel>var_info</edgelabel>
+        </childnode>
+        <childnode refid="5" relation="usage">
+          <edgelabel>params</edgelabel>
+        </childnode>
+        <childnode refid="10" relation="usage">
+          <edgelabel>_sbas_mode</edgelabel>
+        </childnode>
+        <childnode refid="3" relation="usage">
+          <edgelabel>_singleton</edgelabel>
+        </childnode>
+        <childnode refid="11" relation="usage">
+          <edgelabel>timing</edgelabel>
+        </childnode>
+        <childnode refid="12" relation="usage">
+          <edgelabel>state</edgelabel>
+        </childnode>
+        <childnode refid="2" relation="usage">
+          <edgelabel>drivers</edgelabel>
+        </childnode>
+        <childnode refid="13" relation="usage">
+          <edgelabel>detect_state</edgelabel>
+        </childnode>
+        <childnode refid="20" relation="usage">
+          <edgelabel>rtcm_buffer</edgelabel>
+        </childnode>
+      </node>
+      <node id="12">
+        <label>AP_GPS::GPS_State</label>
+        <link refid="struct_a_p___g_p_s_1_1_g_p_s___state"/>
+      </node>
+      <node id="11">
+        <label>AP_GPS::GPS_timing</label>
+        <link refid="struct_a_p___g_p_s_1_1_g_p_s__timing"/>
+      </node>
+      <node id="5">
+        <label>AP_GPS::Params</label>
+        <link refid="class_a_p___g_p_s_1_1_params"/>
+        <childnode refid="6" relation="usage">
+          <edgelabel>type</edgelabel>
+        </childnode>
+        <childnode refid="8" relation="usage">
+          <edgelabel>mb_params</edgelabel>
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>var_info</edgelabel>
+        </childnode>
+      </node>
+      <node id="13">
+        <label>AP_GPS::detect_state</label>
+        <link refid="struct_a_p___g_p_s_1_1detect__state"/>
+        <childnode refid="14" relation="usage">
+          <edgelabel>ublox_detect_state</edgelabel>
+        </childnode>
+        <childnode refid="15" relation="usage">
+          <edgelabel>sirf_detect_state</edgelabel>
+        </childnode>
+        <childnode refid="16" relation="usage">
+          <edgelabel>nmea_detect_state</edgelabel>
+        </childnode>
+        <childnode refid="17" relation="usage">
+          <edgelabel>sbp_detect_state</edgelabel>
+        </childnode>
+        <childnode refid="18" relation="usage">
+          <edgelabel>sbp2_detect_state</edgelabel>
+        </childnode>
+        <childnode refid="19" relation="usage">
+          <edgelabel>erb_detect_state</edgelabel>
+        </childnode>
+      </node>
+      <node id="20">
+        <label>AP_GPS::rtcm_buffer</label>
+        <link refid="struct_a_p___g_p_s_1_1rtcm__buffer"/>
+      </node>
+      <node id="2">
+        <label>AP_GPS_Backend</label>
+        <link refid="class_a_p___g_p_s___backend"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>gps</edgelabel>
+        </childnode>
+        <childnode refid="12" relation="usage">
+          <edgelabel>state</edgelabel>
+        </childnode>
+        <childnode refid="5" relation="usage">
+          <edgelabel>params</edgelabel>
+        </childnode>
+      </node>
+      <node id="1">
+        <label>AP_GPS_ERB</label>
+        <link refid="class_a_p___g_p_s___e_r_b"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+        <childnode refid="21" relation="usage">
+          <edgelabel>_buffer</edgelabel>
+        </childnode>
+      </node>
+      <node id="21">
+        <label>AP_GPS_ERB::PACKED</label>
+        <link refid="union_a_p___g_p_s___e_r_b_1_1_p_a_c_k_e_d"/>
+        <childnode refid="22" relation="usage">
+          <edgelabel>ver</edgelabel>
+        </childnode>
+        <childnode refid="23" relation="usage">
+          <edgelabel>pos</edgelabel>
+        </childnode>
+        <childnode refid="24" relation="usage">
+          <edgelabel>stat</edgelabel>
+        </childnode>
+        <childnode refid="25" relation="usage">
+          <edgelabel>dops</edgelabel>
+        </childnode>
+        <childnode refid="26" relation="usage">
+          <edgelabel>vel</edgelabel>
+        </childnode>
+        <childnode refid="27" relation="usage">
+          <edgelabel>rtk</edgelabel>
+        </childnode>
+      </node>
+      <node id="25">
+        <label>AP_GPS_ERB::erb_dops</label>
+        <link refid="struct_a_p___g_p_s___e_r_b_1_1erb__dops"/>
+      </node>
+      <node id="23">
+        <label>AP_GPS_ERB::erb_pos</label>
+        <link refid="struct_a_p___g_p_s___e_r_b_1_1erb__pos"/>
+      </node>
+      <node id="27">
+        <label>AP_GPS_ERB::erb_rtk</label>
+        <link refid="struct_a_p___g_p_s___e_r_b_1_1erb__rtk"/>
+      </node>
+      <node id="24">
+        <label>AP_GPS_ERB::erb_stat</label>
+        <link refid="struct_a_p___g_p_s___e_r_b_1_1erb__stat"/>
+      </node>
+      <node id="26">
+        <label>AP_GPS_ERB::erb_vel</label>
+        <link refid="struct_a_p___g_p_s___e_r_b_1_1erb__vel"/>
+      </node>
+      <node id="22">
+        <label>AP_GPS_ERB::erb_ver</label>
+        <link refid="struct_a_p___g_p_s___e_r_b_1_1erb__ver"/>
+      </node>
+      <node id="7">
+        <label>AP_Int8</label>
+      </node>
+      <node id="4">
+        <label>AP_Param::GroupInfo</label>
+        <link refid="struct_a_p___param_1_1_group_info"/>
+        <childnode refid="4" relation="usage">
+          <edgelabel>group_info</edgelabel>
+          <edgelabel>group_info_ptr</edgelabel>
+        </childnode>
+      </node>
+      <node id="19">
+        <label>ERB_detect_state</label>
+        <link refid="struct_e_r_b__detect__state"/>
+      </node>
+      <node id="8">
+        <label>MovingBase</label>
+        <link refid="class_moving_base"/>
+        <childnode refid="4" relation="usage">
+          <edgelabel>var_info</edgelabel>
+        </childnode>
+        <childnode refid="9" relation="usage">
+          <edgelabel>type</edgelabel>
+        </childnode>
+      </node>
+      <node id="16">
+        <label>NMEA_detect_state</label>
+        <link refid="struct_n_m_e_a__detect__state"/>
+      </node>
+      <node id="18">
+        <label>SBP2_detect_state</label>
+        <link refid="struct_s_b_p2__detect__state"/>
+      </node>
+      <node id="17">
+        <label>SBP_detect_state</label>
+        <link refid="struct_s_b_p__detect__state"/>
+      </node>
+      <node id="15">
+        <label>SIRF_detect_state</label>
+        <link refid="struct_s_i_r_f__detect__state"/>
+      </node>
+      <node id="14">
+        <label>UBLOX_detect_state</label>
+        <link refid="struct_u_b_l_o_x__detect__state"/>
+      </node>
+    </collaborationgraph>
+    <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/AP_GPS_ERB.h" line="26" column="1" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_GPS/AP_GPS_ERB.h" bodystart="27" bodyend="156"/>
+    <listofallmembers>
+      <member refid="class_a_p___g_p_s___e_r_b_1ac953c9557ee0488b5806c3bab2100f88" prot="private" virt="non-virtual"><scope>AP_GPS_ERB</scope><name>_buffer</name></member>
+      <member refid="class_a_p___g_p_s___e_r_b_1a6c1f6bcabe0ae8cef71068305b44f03c" prot="private" virt="non-virtual"><scope>AP_GPS_ERB</scope><name>_ck_a</name></member>
+      <member refid="class_a_p___g_p_s___e_r_b_1a53ac32ba88d7b501dedbafc3fa5c6c91" prot="private" virt="non-virtual"><scope>AP_GPS_ERB</scope><name>_ck_b</name></member>
+      <member refid="class_a_p___g_p_s___e_r_b_1a4ddd7b585ea06578c407d19d6d3964c5" prot="public" virt="non-virtual"><scope>AP_GPS_ERB</scope><name>_detect</name></member>
+      <member refid="class_a_p___g_p_s___backend_1a79551556313a6283c1a04498274f7a36" prot="protected" virt="non-virtual"><scope>AP_GPS_ERB</scope><name>_detection_message</name></member>
+      <member refid="class_a_p___g_p_s___e_r_b_1a7f746f6071badda1af41a6cad4795693" prot="private" virt="non-virtual"><scope>AP_GPS_ERB</scope><name>_fix_count</name></member>
+      <member refid="class_a_p___g_p_s___backend_1a3ab43931102746ef34aff8548ebb7681" prot="protected" virt="non-virtual"><scope>AP_GPS_ERB</scope><name>_have_itow</name></member>
+      <member refid="class_a_p___g_p_s___backend_1a0a97f641b197b088dcba82f087bd719f" prot="protected" virt="non-virtual"><scope>AP_GPS_ERB</scope><name>_last_itow_ms</name></member>
+      <member refid="class_a_p___g_p_s___backend_1a5340de0914d9ce1e1b074308092d89fc" prot="private" virt="non-virtual"><scope>AP_GPS_ERB</scope><name>_last_ms</name></member>
+      <member refid="class_a_p___g_p_s___e_r_b_1ab8aa1dc9ed5eaeff4228b32d4e5bbe74" prot="private" virt="non-virtual"><scope>AP_GPS_ERB</scope><name>_last_pos_time</name></member>
+      <member refid="class_a_p___g_p_s___backend_1a5717093dd3ce6dd5ae544198bd6e5f9e" prot="protected" virt="non-virtual"><scope>AP_GPS_ERB</scope><name>_last_pps_time_us</name></member>
+      <member refid="class_a_p___g_p_s___backend_1a2f2c674eac3767f1b27fa78418cfd1d9" prot="private" virt="non-virtual"><scope>AP_GPS_ERB</scope><name>_last_rate_ms</name></member>
+      <member refid="class_a_p___g_p_s___e_r_b_1acf0411f2690f40afc5d5f686ac0221cc" prot="private" virt="non-virtual"><scope>AP_GPS_ERB</scope><name>_last_vel_time</name></member>
+      <member refid="class_a_p___g_p_s___e_r_b_1abd977bb63cef08ccb2ac30a3bf7ded10" prot="private" virt="non-virtual"><scope>AP_GPS_ERB</scope><name>_msg_id</name></member>
+      <member refid="class_a_p___g_p_s___e_r_b_1a29f80826482be5ba51254f47027e9dbb" prot="private" virt="non-virtual"><scope>AP_GPS_ERB</scope><name>_new_position</name></member>
+      <member refid="class_a_p___g_p_s___e_r_b_1aa739a9c7bb49eaff23b690289f036532" prot="private" virt="non-virtual"><scope>AP_GPS_ERB</scope><name>_new_speed</name></member>
+      <member refid="class_a_p___g_p_s___e_r_b_1a5f2422b7fa7cfd94f6dfe7825b25a14a" prot="private" virt="non-virtual"><scope>AP_GPS_ERB</scope><name>_parse_gps</name></member>
+      <member refid="class_a_p___g_p_s___e_r_b_1a55daf19b66d39a664e057d001a4faf80" prot="private" virt="non-virtual"><scope>AP_GPS_ERB</scope><name>_payload_counter</name></member>
+      <member refid="class_a_p___g_p_s___e_r_b_1a429053895cecba8474b9be683fb0c8f9" prot="private" virt="non-virtual"><scope>AP_GPS_ERB</scope><name>_payload_length</name></member>
+      <member refid="class_a_p___g_p_s___backend_1aec2ed9b3edc5f79c74a7c53273483e7b" prot="private" virt="non-virtual"><scope>AP_GPS_ERB</scope><name>_pseudo_itow</name></member>
+      <member refid="class_a_p___g_p_s___backend_1ad50cc39415de790316f597b32ba855d9" prot="private" virt="non-virtual"><scope>AP_GPS_ERB</scope><name>_pseudo_itow_delta_ms</name></member>
+      <member refid="class_a_p___g_p_s___backend_1a1d16ca6a3afbf8052f5cae3eda7ae71c" prot="private" virt="non-virtual"><scope>AP_GPS_ERB</scope><name>_rate_counter</name></member>
+      <member refid="class_a_p___g_p_s___backend_1a893f10dedf475fcb30b1057079605d54" prot="private" virt="non-virtual"><scope>AP_GPS_ERB</scope><name>_rate_ms</name></member>
+      <member refid="class_a_p___g_p_s___e_r_b_1a4b09c1184642cf33785cfb9562354f41" prot="private" virt="non-virtual"><scope>AP_GPS_ERB</scope><name>_step</name></member>
+      <member refid="class_a_p___g_p_s___e_r_b_1a1f6b8c2739d6ff735c9e9610473cc726" prot="public" virt="non-virtual"><scope>AP_GPS_ERB</scope><name>AP_GPS_Backend</name></member>
+      <member refid="class_a_p___g_p_s___backend_1a1bbca91e9e762d373c1a4b6c0d958ca1" prot="public" virt="virtual"><scope>AP_GPS_ERB</scope><name>broadcast_configuration_failure_reason</name></member>
+      <member refid="class_a_p___g_p_s___backend_1a3b19a929f00d465fd3aca9c0ae1fcaa7" prot="public" virt="non-virtual"><scope>AP_GPS_ERB</scope><name>broadcast_gps_type</name></member>
+      <member refid="class_a_p___g_p_s___backend_1a2d49305436b4f9264c2c218fceeaf8c2" prot="protected" virt="non-virtual"><scope>AP_GPS_ERB</scope><name>calculate_moving_base_yaw</name></member>
+      <member refid="class_a_p___g_p_s___backend_1a228f3531c61ea93e3fb3ecc872863849" prot="protected" virt="non-virtual"><scope>AP_GPS_ERB</scope><name>calculate_moving_base_yaw</name></member>
+      <member refid="class_a_p___g_p_s___backend_1a1489c7e65028a52d0fa60cbea4546714" prot="protected" virt="non-virtual"><scope>AP_GPS_ERB</scope><name>check_new_itow</name></member>
+      <member refid="class_a_p___g_p_s___backend_1ad818b3808dd04d4135b5c1ee96194878" prot="public" virt="virtual"><scope>AP_GPS_ERB</scope><name>clear_RTCMV3</name></member>
+      <member refid="class_a_p___g_p_s___e_r_b_1a6cde06de3285332cd76539bfd5c3ae6a" prot="private" virt="non-virtual"><scope>AP_GPS_ERB</scope><name>erb_fix_type</name></member>
+      <member refid="class_a_p___g_p_s___e_r_b_1a786979553f260f45ffdd4183d4544697" prot="private" virt="non-virtual"><scope>AP_GPS_ERB</scope><name>erb_protocol_bytes</name></member>
+      <member refid="class_a_p___g_p_s___backend_1a349cb407ea3c09c424ed77bcf72a488b" prot="protected" virt="non-virtual"><scope>AP_GPS_ERB</scope><name>fill_3d_velocity</name></member>
+      <member refid="class_a_p___g_p_s___e_r_b_1a6cde06de3285332cd76539bfd5c3ae6aa1f028d01c4bcf7feb0e9e3712d1b27a1" prot="private" virt="non-virtual"><scope>AP_GPS_ERB</scope><name>FIX_FIX</name></member>
+      <member refid="class_a_p___g_p_s___e_r_b_1a6cde06de3285332cd76539bfd5c3ae6aa9d9d3373e5d65ba6ac6112746544771b" prot="private" virt="non-virtual"><scope>AP_GPS_ERB</scope><name>FIX_FLOAT</name></member>
+      <member refid="class_a_p___g_p_s___e_r_b_1a6cde06de3285332cd76539bfd5c3ae6aa1bc628788eb106e40f7b8f1c03b44ee7" prot="private" virt="non-virtual"><scope>AP_GPS_ERB</scope><name>FIX_NONE</name></member>
+      <member refid="class_a_p___g_p_s___e_r_b_1a6cde06de3285332cd76539bfd5c3ae6aaadf3c77b174f74a1ac912d5617b4316b" prot="private" virt="non-virtual"><scope>AP_GPS_ERB</scope><name>FIX_SINGLE</name></member>
+      <member refid="class_a_p___g_p_s___backend_1a341aa57b0aab851500d5b3b61bc2ae33" prot="public" virt="virtual"><scope>AP_GPS_ERB</scope><name>get_error_codes</name></member>
+      <member refid="class_a_p___g_p_s___backend_1a537b2420185215ce22358e93f8c73e62" prot="public" virt="virtual"><scope>AP_GPS_ERB</scope><name>get_lag</name></member>
+      <member refid="class_a_p___g_p_s___backend_1ab893b66bbadab6b590a0590e8a7cb878" prot="public" virt="non-virtual"><scope>AP_GPS_ERB</scope><name>get_last_itow_ms</name></member>
+      <member refid="class_a_p___g_p_s___backend_1ab005555424a4402c8fa70453250aeb94" prot="public" virt="virtual"><scope>AP_GPS_ERB</scope><name>get_RTCMV3</name></member>
+      <member refid="class_a_p___g_p_s___backend_1aea315ebe400831067c5569c016580021" prot="protected" virt="non-virtual"><scope>AP_GPS_ERB</scope><name>get_type</name></member>
+      <member refid="class_a_p___g_p_s___backend_1a6b7fe262437a68d09a457404b73e1bee" prot="protected" virt="non-virtual"><scope>AP_GPS_ERB</scope><name>gps</name></member>
+      <member refid="class_a_p___g_p_s___backend_1a9ca4b7816c40fc1003f4917f767c2edf" prot="public" virt="virtual"><scope>AP_GPS_ERB</scope><name>handle_msg</name></member>
+      <member refid="class_a_p___g_p_s___e_r_b_1a69dd78acc0b38e238c7a314ff8400c4a" prot="public" virt="virtual"><scope>AP_GPS_ERB</scope><name>highest_supported_status</name></member>
+      <member refid="class_a_p___g_p_s___backend_1a1d0f842ede7aff19b688f948d8d9231b" prot="public" virt="virtual"><scope>AP_GPS_ERB</scope><name>inject_data</name></member>
+      <member refid="class_a_p___g_p_s___backend_1a3f89b09bcfe0edc1fee0bd420bd9582b" prot="public" virt="virtual"><scope>AP_GPS_ERB</scope><name>is_configured</name></member>
+      <member refid="class_a_p___g_p_s___backend_1a7fe9c23afd9cb1b88b61ce33bf0dd37c" prot="public" virt="virtual"><scope>AP_GPS_ERB</scope><name>is_healthy</name></member>
+      <member refid="class_a_p___g_p_s___backend_1ac40aa37c9f87d2c0e03c62b2c3bcb9c1" prot="protected" virt="non-virtual"><scope>AP_GPS_ERB</scope><name>jitter_correction</name></member>
+      <member refid="class_a_p___g_p_s___backend_1ab1e0b7a44d366d68b42d72f259dac908" prot="public" virt="virtual"><scope>AP_GPS_ERB</scope><name>logging_healthy</name></member>
+      <member refid="class_a_p___g_p_s___backend_1a61d3376fe67c0f2f8b0cb865dfc863b1" prot="protected" virt="non-virtual"><scope>AP_GPS_ERB</scope><name>make_gps_time</name></member>
+      <member refid="class_a_p___g_p_s___e_r_b_1a786979553f260f45ffdd4183d4544697a0fc4c6a9687732b69583a30268d83fa8" prot="private" virt="non-virtual"><scope>AP_GPS_ERB</scope><name>MSG_DOPS</name></member>
+      <member refid="class_a_p___g_p_s___e_r_b_1a786979553f260f45ffdd4183d4544697a0ace3cc57ff762a96e7b1e44ca31b621" prot="private" virt="non-virtual"><scope>AP_GPS_ERB</scope><name>MSG_POS</name></member>
+      <member refid="class_a_p___g_p_s___e_r_b_1a786979553f260f45ffdd4183d4544697af8099bfc8c9e40f329e69f5a47c4be25" prot="private" virt="non-virtual"><scope>AP_GPS_ERB</scope><name>MSG_RTK</name></member>
+      <member refid="class_a_p___g_p_s___e_r_b_1a786979553f260f45ffdd4183d4544697a9fecaf0006cac6bf7e9843b847bee802" prot="private" virt="non-virtual"><scope>AP_GPS_ERB</scope><name>MSG_STAT</name></member>
+      <member refid="class_a_p___g_p_s___e_r_b_1a786979553f260f45ffdd4183d4544697a66aa888a8eca7cc931da9687c4dfb7f1" prot="private" virt="non-virtual"><scope>AP_GPS_ERB</scope><name>MSG_VEL</name></member>
+      <member refid="class_a_p___g_p_s___e_r_b_1a786979553f260f45ffdd4183d4544697afeda9e62922008f60f9e2986e01f4fa6" prot="private" virt="non-virtual"><scope>AP_GPS_ERB</scope><name>MSG_VER</name></member>
+      <member refid="class_a_p___g_p_s___e_r_b_1a3260f582b2c75ff60b0d590343b763e2" prot="public" virt="virtual"><scope>AP_GPS_ERB</scope><name>name</name></member>
+      <member refid="class_a_p___g_p_s___e_r_b_1a3aecab167fcabc8200fc996f5b663ed6" prot="private" virt="non-virtual"><scope>AP_GPS_ERB</scope><name>next_fix</name></member>
+      <member refid="class_a_p___g_p_s___backend_1a1eee9c832710b196ced8aae409b3b944" prot="public" virt="non-virtual"><scope>AP_GPS_ERB</scope><name>option_set</name></member>
+      <member refid="class_a_p___g_p_s___backend_1a50ed28a5249fe22e9e9aae71843677fc" prot="protected" virt="non-virtual"><scope>AP_GPS_ERB</scope><name>params</name></member>
+      <member refid="class_a_p___g_p_s___backend_1a77cbcd79ec4d5c1c142c972e91968033" prot="protected" virt="non-virtual"><scope>AP_GPS_ERB</scope><name>port</name></member>
+      <member refid="class_a_p___g_p_s___e_r_b_1a786979553f260f45ffdd4183d4544697a91ba0eb6bafc988b134bfd23dfe7022d" prot="private" virt="non-virtual"><scope>AP_GPS_ERB</scope><name>PREAMBLE1</name></member>
+      <member refid="class_a_p___g_p_s___e_r_b_1a786979553f260f45ffdd4183d4544697a0d7948e215532fa2f5d55f56ce29935d" prot="private" virt="non-virtual"><scope>AP_GPS_ERB</scope><name>PREAMBLE2</name></member>
+      <member refid="class_a_p___g_p_s___backend_1a42195424a7f5664b2240133ebc22b2cd" prot="public" virt="virtual"><scope>AP_GPS_ERB</scope><name>prepare_for_arming</name></member>
+      <member refid="class_a_p___g_p_s___e_r_b_1acb1854e2e1a5e42ad36e2c9a29df2e2d" prot="public" virt="virtual"><scope>AP_GPS_ERB</scope><name>read</name></member>
+      <member refid="class_a_p___g_p_s___backend_1a9156c8c353af70a675e4972d98f757cb" prot="public" virt="virtual"><scope>AP_GPS_ERB</scope><name>send_mavlink_gps_rtk</name></member>
+      <member refid="class_a_p___g_p_s___backend_1ae55a76182416c399777b114471184b1e" prot="protected" virt="non-virtual"><scope>AP_GPS_ERB</scope><name>set_alt_amsl_cm</name></member>
+      <member refid="class_a_p___g_p_s___backend_1aa1010ca49ca9a739ae5c28edba09f865" prot="protected" virt="virtual"><scope>AP_GPS_ERB</scope><name>set_pps_desired_freq</name></member>
+      <member refid="class_a_p___g_p_s___backend_1a96c6ef3ac3944b0bce17924537cd19c8" prot="protected" virt="non-virtual"><scope>AP_GPS_ERB</scope><name>set_uart_timestamp</name></member>
+      <member refid="class_a_p___g_p_s___backend_1a87f1f694168c8d978cdf9d6076fa4679" prot="protected" virt="non-virtual"><scope>AP_GPS_ERB</scope><name>should_log</name></member>
+      <member refid="class_a_p___g_p_s___backend_1a1ce21c1512a3332a4d0c781871b9ea70" prot="protected" virt="non-virtual"><scope>AP_GPS_ERB</scope><name>state</name></member>
+      <member refid="class_a_p___g_p_s___e_r_b_1a9e782c06cb39d4edd0a9aa6f7e7ab310" prot="public" virt="virtual"><scope>AP_GPS_ERB</scope><name>supports_mavlink_gps_rtk_message</name></member>
+      <member refid="class_a_p___g_p_s___backend_1a6d845d297ee46eac65fd4f9bdce85446" prot="protected" virt="non-virtual"><scope>AP_GPS_ERB</scope><name>velocity_to_speed_course</name></member>
+      <member refid="class_a_p___g_p_s___backend_1a478cd77a557e80f9eadf047f5f7b3a28" prot="public" virt="virtual"><scope>AP_GPS_ERB</scope><name>~AP_GPS_Backend</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

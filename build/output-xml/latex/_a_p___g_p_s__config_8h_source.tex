@@ -1,0 +1,133 @@
+\doxysection{AP\+\_\+\+GPS\+\_\+config.\+h}
+\hypertarget{_a_p___g_p_s__config_8h_source}{}\label{_a_p___g_p_s__config_8h_source}\index{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_GPS/AP\_GPS\_config.h@{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_GPS/AP\_GPS\_config.h}}
+\mbox{\hyperlink{_a_p___g_p_s__config_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ }
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ <AP\_HAL/AP\_HAL\_Boards.h>}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <\mbox{\hyperlink{_g_c_s__config_8h}{GCS\_MAVLink/GCS\_config.h}}>}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#ifndef\ AP\_GPS\_ENABLED}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#define\ AP\_GPS\_ENABLED\ 1}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#if\ AP\_GPS\_ENABLED}\textcolor{preprocessor}{}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#ifndef\ GPS\_MAX\_RECEIVERS}}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#define\ GPS\_MAX\_RECEIVERS\ 2\ }\textcolor{comment}{//\ maximum\ number\ of\ physical\ GPS\ sensors\ allowed\ -\/\ does\ not\ include\ virtual\ GPS\ created\ by\ blending\ receiver\ data}}
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#if\ !defined(GPS\_MAX\_INSTANCES)}}
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#if\ GPS\_MAX\_RECEIVERS\ >\ 1}}
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#define\ GPS\_MAX\_INSTANCES\ \ (GPS\_MAX\_RECEIVERS\ +\ 1)\ }\textcolor{comment}{//\ maximum\ number\ of\ GPS\ instances\ including\ the\ 'virtual'\ GPS\ created\ by\ blending\ receiver\ data}}
+\DoxyCodeLine{00022\ \textcolor{preprocessor}{\#else}}
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#define\ GPS\_MAX\_INSTANCES\ 1}}
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ GPS\_MAX\_RECEIVERS\ >\ 1}}
+\DoxyCodeLine{00025\ \textcolor{preprocessor}{\#endif\ }\textcolor{comment}{//\ GPS\_MAX\_INSTANCES}}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \textcolor{preprocessor}{\#if\ GPS\_MAX\_RECEIVERS\ <=\ 1\ \&\&\ GPS\_MAX\_INSTANCES\ >\ 1}}
+\DoxyCodeLine{00028\ \textcolor{preprocessor}{\#error\ "{}GPS\_MAX\_INSTANCES\ should\ be\ 1\ for\ GPS\_MAX\_RECEIVERS\ <=\ 1"{}}}
+\DoxyCodeLine{00029\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00030\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ \textcolor{preprocessor}{\#ifndef\ AP\_GPS\_BACKEND\_DEFAULT\_ENABLED}}
+\DoxyCodeLine{00033\ \textcolor{preprocessor}{\#define\ AP\_GPS\_BACKEND\_DEFAULT\_ENABLED\ AP\_GPS\_ENABLED}}
+\DoxyCodeLine{00034\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00036\ \textcolor{preprocessor}{\#if\ !defined(AP\_GPS\_BLENDED\_ENABLED)\ \&\&\ defined(GPS\_MAX\_INSTANCES)}}
+\DoxyCodeLine{00037\ \textcolor{preprocessor}{\#define\ AP\_GPS\_BLENDED\_ENABLED\ AP\_GPS\_BACKEND\_DEFAULT\_ENABLED\ \&\&\ GPS\_MAX\_INSTANCES\ >\ GPS\_MAX\_RECEIVERS}}
+\DoxyCodeLine{00038\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00040\ \textcolor{preprocessor}{\#ifndef\ AP\_GPS\_BLENDED\_ENABLED}}
+\DoxyCodeLine{00041\ \textcolor{preprocessor}{\#define\ AP\_GPS\_BLENDED\_ENABLED\ 0}}
+\DoxyCodeLine{00042\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00044\ \textcolor{preprocessor}{\#if\ AP\_GPS\_BLENDED\_ENABLED}}
+\DoxyCodeLine{00045\ \textcolor{preprocessor}{\#define\ GPS\_BLENDED\_INSTANCE\ GPS\_MAX\_RECEIVERS\ \ }\textcolor{comment}{//\ the\ virtual\ blended\ GPS\ is\ always\ the\ highest\ instance\ (2)}}
+\DoxyCodeLine{00046\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00048\ \textcolor{preprocessor}{\#ifndef\ AP\_GPS\_DRONECAN\_ENABLED}}
+\DoxyCodeLine{00049\ \textcolor{preprocessor}{\#define\ AP\_GPS\_DRONECAN\_ENABLED\ AP\_GPS\_BACKEND\_DEFAULT\_ENABLED\ \&\&\ HAL\_ENABLE\_DRONECAN\_DRIVERS}}
+\DoxyCodeLine{00050\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00052\ \textcolor{preprocessor}{\#ifndef\ AP\_GPS\_ERB\_ENABLED}}
+\DoxyCodeLine{00053\ \textcolor{preprocessor}{\ \ \#define\ AP\_GPS\_ERB\_ENABLED\ AP\_GPS\_BACKEND\_DEFAULT\_ENABLED}}
+\DoxyCodeLine{00054\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00055\ }
+\DoxyCodeLine{00056\ \textcolor{preprocessor}{\#ifndef\ AP\_GPS\_GSOF\_ENABLED}}
+\DoxyCodeLine{00057\ \textcolor{preprocessor}{\ \ \#define\ AP\_GPS\_GSOF\_ENABLED\ AP\_GPS\_BACKEND\_DEFAULT\_ENABLED}}
+\DoxyCodeLine{00058\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00059\ }
+\DoxyCodeLine{00060\ \textcolor{preprocessor}{\#ifndef\ AP\_GPS\_MAV\_ENABLED}}
+\DoxyCodeLine{00061\ \textcolor{preprocessor}{\ \ \#define\ AP\_GPS\_MAV\_ENABLED\ AP\_GPS\_BACKEND\_DEFAULT\_ENABLED\ \&\&\ HAL\_GCS\_ENABLED}}
+\DoxyCodeLine{00062\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00063\ }
+\DoxyCodeLine{00064\ \textcolor{preprocessor}{\#ifndef\ HAL\_MSP\_GPS\_ENABLED}}
+\DoxyCodeLine{00065\ \textcolor{preprocessor}{\#define\ HAL\_MSP\_GPS\_ENABLED\ AP\_GPS\_BACKEND\_DEFAULT\_ENABLED\ \&\&\ HAL\_MSP\_SENSORS\_ENABLED}}
+\DoxyCodeLine{00066\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00067\ }
+\DoxyCodeLine{00068\ \textcolor{preprocessor}{\#ifndef\ AP\_GPS\_NMEA\_ENABLED}}
+\DoxyCodeLine{00069\ \textcolor{preprocessor}{\ \ \#define\ AP\_GPS\_NMEA\_ENABLED\ AP\_GPS\_BACKEND\_DEFAULT\_ENABLED}}
+\DoxyCodeLine{00070\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00071\ }
+\DoxyCodeLine{00072\ \textcolor{preprocessor}{\#ifndef\ AP\_GPS\_NMEA\_UNICORE\_ENABLED}}
+\DoxyCodeLine{00073\ \textcolor{preprocessor}{\ \ \#define\ AP\_GPS\_NMEA\_UNICORE\_ENABLED\ AP\_GPS\_NMEA\_ENABLED}}
+\DoxyCodeLine{00074\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00075\ }
+\DoxyCodeLine{00076\ \textcolor{preprocessor}{\#ifndef\ AP\_GPS\_NOVA\_ENABLED}}
+\DoxyCodeLine{00077\ \textcolor{preprocessor}{\ \ \#define\ AP\_GPS\_NOVA\_ENABLED\ AP\_GPS\_BACKEND\_DEFAULT\_ENABLED}}
+\DoxyCodeLine{00078\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00079\ }
+\DoxyCodeLine{00080\ \textcolor{preprocessor}{\#ifndef\ AP\_GPS\_SBF\_ENABLED}}
+\DoxyCodeLine{00081\ \textcolor{preprocessor}{\ \ \#define\ AP\_GPS\_SBF\_ENABLED\ AP\_GPS\_BACKEND\_DEFAULT\_ENABLED}}
+\DoxyCodeLine{00082\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00083\ }
+\DoxyCodeLine{00084\ \textcolor{preprocessor}{\#ifndef\ AP\_GPS\_SBP\_ENABLED}}
+\DoxyCodeLine{00085\ \textcolor{preprocessor}{\ \ \#define\ AP\_GPS\_SBP\_ENABLED\ AP\_GPS\_BACKEND\_DEFAULT\_ENABLED}}
+\DoxyCodeLine{00086\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00087\ }
+\DoxyCodeLine{00088\ \textcolor{preprocessor}{\#ifndef\ AP\_GPS\_SBP2\_ENABLED}}
+\DoxyCodeLine{00089\ \textcolor{preprocessor}{\ \ \ \#define\ AP\_GPS\_SBP2\_ENABLED\ AP\_GPS\_BACKEND\_DEFAULT\_ENABLED}}
+\DoxyCodeLine{00090\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00091\ }
+\DoxyCodeLine{00092\ \textcolor{preprocessor}{\#ifndef\ AP\_GPS\_SIRF\_ENABLED}}
+\DoxyCodeLine{00093\ \textcolor{preprocessor}{\ \ \#define\ AP\_GPS\_SIRF\_ENABLED\ AP\_GPS\_BACKEND\_DEFAULT\_ENABLED}}
+\DoxyCodeLine{00094\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00095\ }
+\DoxyCodeLine{00096\ \textcolor{preprocessor}{\#ifndef\ AP\_GPS\_UBLOX\_ENABLED}}
+\DoxyCodeLine{00097\ \textcolor{preprocessor}{\ \ \#define\ AP\_GPS\_UBLOX\_ENABLED\ AP\_GPS\_BACKEND\_DEFAULT\_ENABLED}}
+\DoxyCodeLine{00098\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00099\ }
+\DoxyCodeLine{00100\ \textcolor{preprocessor}{\#ifndef\ AP\_GPS\_UBLOX\_CFGV2\_ENABLED}}
+\DoxyCodeLine{00101\ \textcolor{preprocessor}{\ \ \#define\ AP\_GPS\_UBLOX\_CFGV2\_ENABLED\ 0}}
+\DoxyCodeLine{00102\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00103\ }
+\DoxyCodeLine{00104\ \textcolor{preprocessor}{\#ifndef\ AP\_GPS\_RTCM\_DECODE\_ENABLED}}
+\DoxyCodeLine{00105\ \textcolor{preprocessor}{\ \ \#define\ AP\_GPS\_RTCM\_DECODE\_ENABLED\ HAL\_PROGRAM\_SIZE\_LIMIT\_KB\ >\ 1024}}
+\DoxyCodeLine{00106\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00107\ }
+\DoxyCodeLine{00108\ \textcolor{preprocessor}{\#ifndef\ HAL\_GPS\_COM\_PORT\_DEFAULT}}
+\DoxyCodeLine{00109\ \textcolor{preprocessor}{\#define\ HAL\_GPS\_COM\_PORT\_DEFAULT\ 1}}
+\DoxyCodeLine{00110\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00111\ }
+\DoxyCodeLine{00112\ }
+\DoxyCodeLine{00113\ \textcolor{preprocessor}{\#ifndef\ AP\_GPS\_GPS\_RAW\_INT\_SENDING\_ENABLED}}
+\DoxyCodeLine{00114\ \textcolor{preprocessor}{\#define\ AP\_GPS\_GPS\_RAW\_INT\_SENDING\_ENABLED\ HAL\_GCS\_ENABLED\ \&\&\ AP\_GPS\_ENABLED}}
+\DoxyCodeLine{00115\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00116\ }
+\DoxyCodeLine{00117\ \textcolor{preprocessor}{\#ifndef\ AP\_GPS\_GPS2\_RAW\_SENDING\_ENABLED}}
+\DoxyCodeLine{00118\ \textcolor{preprocessor}{\#define\ AP\_GPS\_GPS2\_RAW\_SENDING\_ENABLED\ HAL\_GCS\_ENABLED\ \&\&\ AP\_GPS\_ENABLED\ \&\&\ GPS\_MAX\_RECEIVERS\ >\ 1}}
+\DoxyCodeLine{00119\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00120\ }
+\DoxyCodeLine{00121\ \textcolor{preprocessor}{\#ifndef\ AP\_GPS\_GPS\_RTK\_SENDING\_ENABLED}}
+\DoxyCodeLine{00122\ \textcolor{preprocessor}{\#define\ AP\_GPS\_GPS\_RTK\_SENDING\_ENABLED\ HAL\_GCS\_ENABLED\ \&\&\ AP\_GPS\_ENABLED\ \&\&\ (AP\_GPS\_SBF\_ENABLED\ ||\ AP\_GPS\_ERB\_ENABLED)}}
+\DoxyCodeLine{00123\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00124\ }
+\DoxyCodeLine{00125\ \textcolor{preprocessor}{\#ifndef\ AP\_GPS\_GPS2\_RTK\_SENDING\_ENABLED}}
+\DoxyCodeLine{00126\ \textcolor{preprocessor}{\#define\ AP\_GPS\_GPS2\_RTK\_SENDING\_ENABLED\ HAL\_GCS\_ENABLED\ \&\&\ AP\_GPS\_ENABLED\ \&\&\ GPS\_MAX\_RECEIVERS\ >\ 1\ \&\&\ (AP\_GPS\_SBF\_ENABLED\ ||\ AP\_GPS\_ERB\_ENABLED)}}
+\DoxyCodeLine{00127\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00128\ }
+\DoxyCodeLine{00129\ \textcolor{preprocessor}{\#ifndef\ GPS\_MOVING\_BASELINE}}
+\DoxyCodeLine{00130\ \textcolor{preprocessor}{\#define\ GPS\_MOVING\_BASELINE\ GPS\_MAX\_RECEIVERS\ >\ 1}}
+\DoxyCodeLine{00131\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

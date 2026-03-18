@@ -1,0 +1,289 @@
+\doxysection{/\+Users/ywm/\+Desktop/\+Flight/ardupilot/libraries/\+AP\+\_\+\+Compass/\+AP\+\_\+\+Compass\+\_\+\+LSM9\+DS1.cpp File Reference}
+\hypertarget{_a_p___compass___l_s_m9_d_s1_8cpp}{}\label{_a_p___compass___l_s_m9_d_s1_8cpp}\index{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Compass/AP\_Compass\_LSM9DS1.cpp@{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Compass/AP\_Compass\_LSM9DS1.cpp}}
+{\ttfamily \#include "{}AP\+\_\+\+Compass\+\_\+\+LSM9\+DS1.\+h"{}}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Math/\+AP\+\_\+\+Math.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+HAL/\+AP\+\_\+\+HAL.\+h$>$}\newline
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{_a_p___compass___l_s_m9_d_s1_8cpp_aaee40a7ace173ea6153ac41f82a99247}{LSM9\+DS1\+M\+\_\+\+OFFSET\+\_\+\+X\+\_\+\+REG\+\_\+\+L\+\_\+M}}~0x05
+\item 
+\#define \mbox{\hyperlink{_a_p___compass___l_s_m9_d_s1_8cpp_a43a3b09c4ed8da0eb1fa8159c3d555f5}{LSM9\+DS1\+M\+\_\+\+OFFSET\+\_\+\+X\+\_\+\+REG\+\_\+\+H\+\_\+M}}~0x06
+\item 
+\#define \mbox{\hyperlink{_a_p___compass___l_s_m9_d_s1_8cpp_a63d1eab124737a798e3a126582ab3a94}{LSM9\+DS1\+M\+\_\+\+OFFSET\+\_\+\+Y\+\_\+\+REG\+\_\+\+L\+\_\+M}}~0x07
+\item 
+\#define \mbox{\hyperlink{_a_p___compass___l_s_m9_d_s1_8cpp_a7f96b5d4167d4a9ea2aaedfbe677d661}{LSM9\+DS1\+M\+\_\+\+OFFSET\+\_\+\+Y\+\_\+\+REG\+\_\+\+H\+\_\+M}}~0x08
+\item 
+\#define \mbox{\hyperlink{_a_p___compass___l_s_m9_d_s1_8cpp_a791f0a5ee315a647edf60047c6694240}{LSM9\+DS1\+M\+\_\+\+OFFSET\+\_\+\+Z\+\_\+\+REG\+\_\+\+L\+\_\+M}}~0x09
+\item 
+\#define \mbox{\hyperlink{_a_p___compass___l_s_m9_d_s1_8cpp_a1cf2e4a98172ff43cf187ae81cec9914}{LSM9\+DS1\+M\+\_\+\+OFFSET\+\_\+\+Z\+\_\+\+REG\+\_\+\+H\+\_\+M}}~0x0A
+\item 
+\#define \mbox{\hyperlink{_a_p___compass___l_s_m9_d_s1_8cpp_a79accf7f509f6e0eac53c3ede90450b8}{LSM9\+DS1\+M\+\_\+\+WHO\+\_\+\+AM\+\_\+I}}~0x0F
+\item 
+\#define \mbox{\hyperlink{_a_p___compass___l_s_m9_d_s1_8cpp_a9f47606dd5335c420a22959de21ddf9a}{WHO\+\_\+\+AM\+\_\+\+I\+\_\+\+MAG}}~0x3D
+\item 
+\#define \mbox{\hyperlink{_a_p___compass___l_s_m9_d_s1_8cpp_a3e4b4a3dccfaa553aa99dfc26ca03fe6}{LSM9\+DS1\+M\+\_\+\+CTRL\+\_\+\+REG1\+\_\+M}}~0x20
+\item 
+\#define \mbox{\hyperlink{_a_p___compass___l_s_m9_d_s1_8cpp_ac12bfb043a03907ef3446bf25a781ba1}{LSM9\+DS1\+M\+\_\+\+TEMP\+\_\+\+COMP}}~(0x1 $<$$<$ 7)
+\item 
+\#define \mbox{\hyperlink{_a_p___compass___l_s_m9_d_s1_8cpp_a8870f0ac6ed6169aa6bac2b777dad20c}{LSM9\+DS1\+M\+\_\+\+XY\+\_\+\+ULTRA\+\_\+\+HIGH}}~(0x3 $<$$<$ 5)
+\item 
+\#define \mbox{\hyperlink{_a_p___compass___l_s_m9_d_s1_8cpp_a25958b7301117170d7f7b4bb2059b0b9}{LSM9\+DS1\+M\+\_\+80\+HZ}}~(0x7 $<$$<$ 2)
+\item 
+\#define \mbox{\hyperlink{_a_p___compass___l_s_m9_d_s1_8cpp_a8d242b5d67591aaf20f2a8a0388709bd}{LSM9\+DS1\+M\+\_\+\+FAST\+\_\+\+ODR}}~(0x1 $<$$<$ 1)
+\item 
+\#define \mbox{\hyperlink{_a_p___compass___l_s_m9_d_s1_8cpp_ac9455bd9aa6ae6b28a186e56577294a4}{LSM9\+DS1\+M\+\_\+\+CTRL\+\_\+\+REG2\+\_\+M}}~0x21
+\item 
+\#define \mbox{\hyperlink{_a_p___compass___l_s_m9_d_s1_8cpp_ae74c0a40f0f13fc2d95e943d6c1cd3e7}{LSM9\+DS1\+M\+\_\+\+FS\+\_\+16G}}~(0x3 $<$$<$ 5)
+\item 
+\#define \mbox{\hyperlink{_a_p___compass___l_s_m9_d_s1_8cpp_a73c8338cb2c0cbd36d94559409fd0212}{LSM9\+DS1\+M\+\_\+\+CTRL\+\_\+\+REG3\+\_\+M}}~0x22
+\item 
+\#define \mbox{\hyperlink{_a_p___compass___l_s_m9_d_s1_8cpp_a8cd03e91e5871a64ffc36686e6dfed9a}{LSM9\+DS1\+M\+\_\+\+SPI\+\_\+\+ENABLE}}~(0x01 $<$$<$ 2)
+\item 
+\#define \mbox{\hyperlink{_a_p___compass___l_s_m9_d_s1_8cpp_a7e9aa87ca69bc1fa0eb4e74da5d71b71}{LSM9\+DS1\+M\+\_\+\+CONTINUOUS\+\_\+\+MODE}}~0x0
+\item 
+\#define \mbox{\hyperlink{_a_p___compass___l_s_m9_d_s1_8cpp_a9e5baccf85d2b919e386d4cfe3b5cd81}{LSM9\+DS1\+M\+\_\+\+CTRL\+\_\+\+REG4\+\_\+M}}~0x23
+\item 
+\#define \mbox{\hyperlink{_a_p___compass___l_s_m9_d_s1_8cpp_a4443917461aa117d0d69634e4407670b}{LSM9\+DS1\+M\+\_\+\+Z\+\_\+\+ULTRA\+\_\+\+HIGH}}~(0x3 $<$$<$ 2)
+\item 
+\#define \mbox{\hyperlink{_a_p___compass___l_s_m9_d_s1_8cpp_a4d99dbada4851d2b4f8e7cbbb9acd52a}{LSM9\+DS1\+M\+\_\+\+CTRL\+\_\+\+REG5\+\_\+M}}~0x24
+\item 
+\#define \mbox{\hyperlink{_a_p___compass___l_s_m9_d_s1_8cpp_a6a538ad0dcdef0aed1ff09955510e83c}{LSM9\+DS1\+M\+\_\+\+BDU}}~(0x0 $<$$<$ 6)
+\item 
+\#define \mbox{\hyperlink{_a_p___compass___l_s_m9_d_s1_8cpp_a3a428bb36a439ea21a3d13888c31357a}{LSM9\+DS1\+M\+\_\+\+STATUS\+\_\+\+REG\+\_\+M}}~0x27
+\item 
+\#define \mbox{\hyperlink{_a_p___compass___l_s_m9_d_s1_8cpp_a2b40a70d37a7eae93c32d24d8dff4b24}{LSM9\+DS1\+M\+\_\+\+OUT\+\_\+\+X\+\_\+\+L\+\_\+M}}~0x28
+\item 
+\#define \mbox{\hyperlink{_a_p___compass___l_s_m9_d_s1_8cpp_a381e4977842d84ce7d11742ea5cb7fa3}{LSM9\+DS1\+M\+\_\+\+OUT\+\_\+\+X\+\_\+\+H\+\_\+M}}~0x29
+\item 
+\#define \mbox{\hyperlink{_a_p___compass___l_s_m9_d_s1_8cpp_aec166c82b4ec2b7df336f2205ec24ac3}{LSM9\+DS1\+M\+\_\+\+OUT\+\_\+\+Y\+\_\+\+L\+\_\+M}}~0x2A
+\item 
+\#define \mbox{\hyperlink{_a_p___compass___l_s_m9_d_s1_8cpp_ad376ccf0b4e18969ee902414b5afa2b4}{LSM9\+DS1\+M\+\_\+\+OUT\+\_\+\+Y\+\_\+\+H\+\_\+M}}~0x2B
+\item 
+\#define \mbox{\hyperlink{_a_p___compass___l_s_m9_d_s1_8cpp_ac903d3c57a3a058d1f3ac23dc369d445}{LSM9\+DS1\+M\+\_\+\+OUT\+\_\+\+Z\+\_\+\+L\+\_\+M}}~0x2C
+\item 
+\#define \mbox{\hyperlink{_a_p___compass___l_s_m9_d_s1_8cpp_a3d671f4d4d925b024c83521780223ff2}{LSM9\+DS1\+M\+\_\+\+OUT\+\_\+\+Z\+\_\+\+H\+\_\+M}}~0x2D
+\item 
+\#define \mbox{\hyperlink{_a_p___compass___l_s_m9_d_s1_8cpp_ac531070965fe467d89485ae8fc8d6a38}{LSM9\+DS1\+M\+\_\+\+INT\+\_\+\+CFG\+\_\+M}}~0x30
+\item 
+\#define \mbox{\hyperlink{_a_p___compass___l_s_m9_d_s1_8cpp_a778c47deb466ce26ca9f05538b8d72f6}{LSM9\+DS1\+M\+\_\+\+INT\+\_\+\+SRC\+\_\+M}}~0x31
+\item 
+\#define \mbox{\hyperlink{_a_p___compass___l_s_m9_d_s1_8cpp_a47da71734312417f5bc2f38fa75fd6b4}{LSM9\+DS1\+M\+\_\+\+INT\+\_\+\+THS\+\_\+\+L\+\_\+M}}~0x32
+\item 
+\#define \mbox{\hyperlink{_a_p___compass___l_s_m9_d_s1_8cpp_a111b6f5cde0987cb7d40d83271ba3e7b}{LSM9\+DS1\+M\+\_\+\+INT\+\_\+\+THS\+\_\+\+H\+\_\+M}}~0x33
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+const AP\+\_\+\+HAL\+::\+HAL \& \mbox{\hyperlink{_a_p___compass___l_s_m9_d_s1_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785}{hal}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{_a_p___compass___l_s_m9_d_s1_8cpp_a25958b7301117170d7f7b4bb2059b0b9}\index{AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}!LSM9DS1M\_80HZ@{LSM9DS1M\_80HZ}}
+\index{LSM9DS1M\_80HZ@{LSM9DS1M\_80HZ}!AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}}
+\doxysubsubsection{\texorpdfstring{LSM9DS1M\_80HZ}{LSM9DS1M\_80HZ}}
+{\footnotesize\ttfamily \label{_a_p___compass___l_s_m9_d_s1_8cpp_a25958b7301117170d7f7b4bb2059b0b9} 
+\#define LSM9\+DS1\+M\+\_\+80\+HZ~(0x7 $<$$<$ 2)}
+
+\Hypertarget{_a_p___compass___l_s_m9_d_s1_8cpp_a6a538ad0dcdef0aed1ff09955510e83c}\index{AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}!LSM9DS1M\_BDU@{LSM9DS1M\_BDU}}
+\index{LSM9DS1M\_BDU@{LSM9DS1M\_BDU}!AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}}
+\doxysubsubsection{\texorpdfstring{LSM9DS1M\_BDU}{LSM9DS1M\_BDU}}
+{\footnotesize\ttfamily \label{_a_p___compass___l_s_m9_d_s1_8cpp_a6a538ad0dcdef0aed1ff09955510e83c} 
+\#define LSM9\+DS1\+M\+\_\+\+BDU~(0x0 $<$$<$ 6)}
+
+\Hypertarget{_a_p___compass___l_s_m9_d_s1_8cpp_a7e9aa87ca69bc1fa0eb4e74da5d71b71}\index{AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}!LSM9DS1M\_CONTINUOUS\_MODE@{LSM9DS1M\_CONTINUOUS\_MODE}}
+\index{LSM9DS1M\_CONTINUOUS\_MODE@{LSM9DS1M\_CONTINUOUS\_MODE}!AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}}
+\doxysubsubsection{\texorpdfstring{LSM9DS1M\_CONTINUOUS\_MODE}{LSM9DS1M\_CONTINUOUS\_MODE}}
+{\footnotesize\ttfamily \label{_a_p___compass___l_s_m9_d_s1_8cpp_a7e9aa87ca69bc1fa0eb4e74da5d71b71} 
+\#define LSM9\+DS1\+M\+\_\+\+CONTINUOUS\+\_\+\+MODE~0x0}
+
+\Hypertarget{_a_p___compass___l_s_m9_d_s1_8cpp_a3e4b4a3dccfaa553aa99dfc26ca03fe6}\index{AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}!LSM9DS1M\_CTRL\_REG1\_M@{LSM9DS1M\_CTRL\_REG1\_M}}
+\index{LSM9DS1M\_CTRL\_REG1\_M@{LSM9DS1M\_CTRL\_REG1\_M}!AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}}
+\doxysubsubsection{\texorpdfstring{LSM9DS1M\_CTRL\_REG1\_M}{LSM9DS1M\_CTRL\_REG1\_M}}
+{\footnotesize\ttfamily \label{_a_p___compass___l_s_m9_d_s1_8cpp_a3e4b4a3dccfaa553aa99dfc26ca03fe6} 
+\#define LSM9\+DS1\+M\+\_\+\+CTRL\+\_\+\+REG1\+\_\+M~0x20}
+
+\Hypertarget{_a_p___compass___l_s_m9_d_s1_8cpp_ac9455bd9aa6ae6b28a186e56577294a4}\index{AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}!LSM9DS1M\_CTRL\_REG2\_M@{LSM9DS1M\_CTRL\_REG2\_M}}
+\index{LSM9DS1M\_CTRL\_REG2\_M@{LSM9DS1M\_CTRL\_REG2\_M}!AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}}
+\doxysubsubsection{\texorpdfstring{LSM9DS1M\_CTRL\_REG2\_M}{LSM9DS1M\_CTRL\_REG2\_M}}
+{\footnotesize\ttfamily \label{_a_p___compass___l_s_m9_d_s1_8cpp_ac9455bd9aa6ae6b28a186e56577294a4} 
+\#define LSM9\+DS1\+M\+\_\+\+CTRL\+\_\+\+REG2\+\_\+M~0x21}
+
+\Hypertarget{_a_p___compass___l_s_m9_d_s1_8cpp_a73c8338cb2c0cbd36d94559409fd0212}\index{AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}!LSM9DS1M\_CTRL\_REG3\_M@{LSM9DS1M\_CTRL\_REG3\_M}}
+\index{LSM9DS1M\_CTRL\_REG3\_M@{LSM9DS1M\_CTRL\_REG3\_M}!AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}}
+\doxysubsubsection{\texorpdfstring{LSM9DS1M\_CTRL\_REG3\_M}{LSM9DS1M\_CTRL\_REG3\_M}}
+{\footnotesize\ttfamily \label{_a_p___compass___l_s_m9_d_s1_8cpp_a73c8338cb2c0cbd36d94559409fd0212} 
+\#define LSM9\+DS1\+M\+\_\+\+CTRL\+\_\+\+REG3\+\_\+M~0x22}
+
+\Hypertarget{_a_p___compass___l_s_m9_d_s1_8cpp_a9e5baccf85d2b919e386d4cfe3b5cd81}\index{AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}!LSM9DS1M\_CTRL\_REG4\_M@{LSM9DS1M\_CTRL\_REG4\_M}}
+\index{LSM9DS1M\_CTRL\_REG4\_M@{LSM9DS1M\_CTRL\_REG4\_M}!AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}}
+\doxysubsubsection{\texorpdfstring{LSM9DS1M\_CTRL\_REG4\_M}{LSM9DS1M\_CTRL\_REG4\_M}}
+{\footnotesize\ttfamily \label{_a_p___compass___l_s_m9_d_s1_8cpp_a9e5baccf85d2b919e386d4cfe3b5cd81} 
+\#define LSM9\+DS1\+M\+\_\+\+CTRL\+\_\+\+REG4\+\_\+M~0x23}
+
+\Hypertarget{_a_p___compass___l_s_m9_d_s1_8cpp_a4d99dbada4851d2b4f8e7cbbb9acd52a}\index{AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}!LSM9DS1M\_CTRL\_REG5\_M@{LSM9DS1M\_CTRL\_REG5\_M}}
+\index{LSM9DS1M\_CTRL\_REG5\_M@{LSM9DS1M\_CTRL\_REG5\_M}!AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}}
+\doxysubsubsection{\texorpdfstring{LSM9DS1M\_CTRL\_REG5\_M}{LSM9DS1M\_CTRL\_REG5\_M}}
+{\footnotesize\ttfamily \label{_a_p___compass___l_s_m9_d_s1_8cpp_a4d99dbada4851d2b4f8e7cbbb9acd52a} 
+\#define LSM9\+DS1\+M\+\_\+\+CTRL\+\_\+\+REG5\+\_\+M~0x24}
+
+\Hypertarget{_a_p___compass___l_s_m9_d_s1_8cpp_a8d242b5d67591aaf20f2a8a0388709bd}\index{AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}!LSM9DS1M\_FAST\_ODR@{LSM9DS1M\_FAST\_ODR}}
+\index{LSM9DS1M\_FAST\_ODR@{LSM9DS1M\_FAST\_ODR}!AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}}
+\doxysubsubsection{\texorpdfstring{LSM9DS1M\_FAST\_ODR}{LSM9DS1M\_FAST\_ODR}}
+{\footnotesize\ttfamily \label{_a_p___compass___l_s_m9_d_s1_8cpp_a8d242b5d67591aaf20f2a8a0388709bd} 
+\#define LSM9\+DS1\+M\+\_\+\+FAST\+\_\+\+ODR~(0x1 $<$$<$ 1)}
+
+\Hypertarget{_a_p___compass___l_s_m9_d_s1_8cpp_ae74c0a40f0f13fc2d95e943d6c1cd3e7}\index{AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}!LSM9DS1M\_FS\_16G@{LSM9DS1M\_FS\_16G}}
+\index{LSM9DS1M\_FS\_16G@{LSM9DS1M\_FS\_16G}!AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}}
+\doxysubsubsection{\texorpdfstring{LSM9DS1M\_FS\_16G}{LSM9DS1M\_FS\_16G}}
+{\footnotesize\ttfamily \label{_a_p___compass___l_s_m9_d_s1_8cpp_ae74c0a40f0f13fc2d95e943d6c1cd3e7} 
+\#define LSM9\+DS1\+M\+\_\+\+FS\+\_\+16G~(0x3 $<$$<$ 5)}
+
+\Hypertarget{_a_p___compass___l_s_m9_d_s1_8cpp_ac531070965fe467d89485ae8fc8d6a38}\index{AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}!LSM9DS1M\_INT\_CFG\_M@{LSM9DS1M\_INT\_CFG\_M}}
+\index{LSM9DS1M\_INT\_CFG\_M@{LSM9DS1M\_INT\_CFG\_M}!AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}}
+\doxysubsubsection{\texorpdfstring{LSM9DS1M\_INT\_CFG\_M}{LSM9DS1M\_INT\_CFG\_M}}
+{\footnotesize\ttfamily \label{_a_p___compass___l_s_m9_d_s1_8cpp_ac531070965fe467d89485ae8fc8d6a38} 
+\#define LSM9\+DS1\+M\+\_\+\+INT\+\_\+\+CFG\+\_\+M~0x30}
+
+\Hypertarget{_a_p___compass___l_s_m9_d_s1_8cpp_a778c47deb466ce26ca9f05538b8d72f6}\index{AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}!LSM9DS1M\_INT\_SRC\_M@{LSM9DS1M\_INT\_SRC\_M}}
+\index{LSM9DS1M\_INT\_SRC\_M@{LSM9DS1M\_INT\_SRC\_M}!AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}}
+\doxysubsubsection{\texorpdfstring{LSM9DS1M\_INT\_SRC\_M}{LSM9DS1M\_INT\_SRC\_M}}
+{\footnotesize\ttfamily \label{_a_p___compass___l_s_m9_d_s1_8cpp_a778c47deb466ce26ca9f05538b8d72f6} 
+\#define LSM9\+DS1\+M\+\_\+\+INT\+\_\+\+SRC\+\_\+M~0x31}
+
+\Hypertarget{_a_p___compass___l_s_m9_d_s1_8cpp_a111b6f5cde0987cb7d40d83271ba3e7b}\index{AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}!LSM9DS1M\_INT\_THS\_H\_M@{LSM9DS1M\_INT\_THS\_H\_M}}
+\index{LSM9DS1M\_INT\_THS\_H\_M@{LSM9DS1M\_INT\_THS\_H\_M}!AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}}
+\doxysubsubsection{\texorpdfstring{LSM9DS1M\_INT\_THS\_H\_M}{LSM9DS1M\_INT\_THS\_H\_M}}
+{\footnotesize\ttfamily \label{_a_p___compass___l_s_m9_d_s1_8cpp_a111b6f5cde0987cb7d40d83271ba3e7b} 
+\#define LSM9\+DS1\+M\+\_\+\+INT\+\_\+\+THS\+\_\+\+H\+\_\+M~0x33}
+
+\Hypertarget{_a_p___compass___l_s_m9_d_s1_8cpp_a47da71734312417f5bc2f38fa75fd6b4}\index{AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}!LSM9DS1M\_INT\_THS\_L\_M@{LSM9DS1M\_INT\_THS\_L\_M}}
+\index{LSM9DS1M\_INT\_THS\_L\_M@{LSM9DS1M\_INT\_THS\_L\_M}!AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}}
+\doxysubsubsection{\texorpdfstring{LSM9DS1M\_INT\_THS\_L\_M}{LSM9DS1M\_INT\_THS\_L\_M}}
+{\footnotesize\ttfamily \label{_a_p___compass___l_s_m9_d_s1_8cpp_a47da71734312417f5bc2f38fa75fd6b4} 
+\#define LSM9\+DS1\+M\+\_\+\+INT\+\_\+\+THS\+\_\+\+L\+\_\+M~0x32}
+
+\Hypertarget{_a_p___compass___l_s_m9_d_s1_8cpp_a43a3b09c4ed8da0eb1fa8159c3d555f5}\index{AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}!LSM9DS1M\_OFFSET\_X\_REG\_H\_M@{LSM9DS1M\_OFFSET\_X\_REG\_H\_M}}
+\index{LSM9DS1M\_OFFSET\_X\_REG\_H\_M@{LSM9DS1M\_OFFSET\_X\_REG\_H\_M}!AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}}
+\doxysubsubsection{\texorpdfstring{LSM9DS1M\_OFFSET\_X\_REG\_H\_M}{LSM9DS1M\_OFFSET\_X\_REG\_H\_M}}
+{\footnotesize\ttfamily \label{_a_p___compass___l_s_m9_d_s1_8cpp_a43a3b09c4ed8da0eb1fa8159c3d555f5} 
+\#define LSM9\+DS1\+M\+\_\+\+OFFSET\+\_\+\+X\+\_\+\+REG\+\_\+\+H\+\_\+M~0x06}
+
+\Hypertarget{_a_p___compass___l_s_m9_d_s1_8cpp_aaee40a7ace173ea6153ac41f82a99247}\index{AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}!LSM9DS1M\_OFFSET\_X\_REG\_L\_M@{LSM9DS1M\_OFFSET\_X\_REG\_L\_M}}
+\index{LSM9DS1M\_OFFSET\_X\_REG\_L\_M@{LSM9DS1M\_OFFSET\_X\_REG\_L\_M}!AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}}
+\doxysubsubsection{\texorpdfstring{LSM9DS1M\_OFFSET\_X\_REG\_L\_M}{LSM9DS1M\_OFFSET\_X\_REG\_L\_M}}
+{\footnotesize\ttfamily \label{_a_p___compass___l_s_m9_d_s1_8cpp_aaee40a7ace173ea6153ac41f82a99247} 
+\#define LSM9\+DS1\+M\+\_\+\+OFFSET\+\_\+\+X\+\_\+\+REG\+\_\+\+L\+\_\+M~0x05}
+
+\Hypertarget{_a_p___compass___l_s_m9_d_s1_8cpp_a7f96b5d4167d4a9ea2aaedfbe677d661}\index{AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}!LSM9DS1M\_OFFSET\_Y\_REG\_H\_M@{LSM9DS1M\_OFFSET\_Y\_REG\_H\_M}}
+\index{LSM9DS1M\_OFFSET\_Y\_REG\_H\_M@{LSM9DS1M\_OFFSET\_Y\_REG\_H\_M}!AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}}
+\doxysubsubsection{\texorpdfstring{LSM9DS1M\_OFFSET\_Y\_REG\_H\_M}{LSM9DS1M\_OFFSET\_Y\_REG\_H\_M}}
+{\footnotesize\ttfamily \label{_a_p___compass___l_s_m9_d_s1_8cpp_a7f96b5d4167d4a9ea2aaedfbe677d661} 
+\#define LSM9\+DS1\+M\+\_\+\+OFFSET\+\_\+\+Y\+\_\+\+REG\+\_\+\+H\+\_\+M~0x08}
+
+\Hypertarget{_a_p___compass___l_s_m9_d_s1_8cpp_a63d1eab124737a798e3a126582ab3a94}\index{AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}!LSM9DS1M\_OFFSET\_Y\_REG\_L\_M@{LSM9DS1M\_OFFSET\_Y\_REG\_L\_M}}
+\index{LSM9DS1M\_OFFSET\_Y\_REG\_L\_M@{LSM9DS1M\_OFFSET\_Y\_REG\_L\_M}!AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}}
+\doxysubsubsection{\texorpdfstring{LSM9DS1M\_OFFSET\_Y\_REG\_L\_M}{LSM9DS1M\_OFFSET\_Y\_REG\_L\_M}}
+{\footnotesize\ttfamily \label{_a_p___compass___l_s_m9_d_s1_8cpp_a63d1eab124737a798e3a126582ab3a94} 
+\#define LSM9\+DS1\+M\+\_\+\+OFFSET\+\_\+\+Y\+\_\+\+REG\+\_\+\+L\+\_\+M~0x07}
+
+\Hypertarget{_a_p___compass___l_s_m9_d_s1_8cpp_a1cf2e4a98172ff43cf187ae81cec9914}\index{AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}!LSM9DS1M\_OFFSET\_Z\_REG\_H\_M@{LSM9DS1M\_OFFSET\_Z\_REG\_H\_M}}
+\index{LSM9DS1M\_OFFSET\_Z\_REG\_H\_M@{LSM9DS1M\_OFFSET\_Z\_REG\_H\_M}!AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}}
+\doxysubsubsection{\texorpdfstring{LSM9DS1M\_OFFSET\_Z\_REG\_H\_M}{LSM9DS1M\_OFFSET\_Z\_REG\_H\_M}}
+{\footnotesize\ttfamily \label{_a_p___compass___l_s_m9_d_s1_8cpp_a1cf2e4a98172ff43cf187ae81cec9914} 
+\#define LSM9\+DS1\+M\+\_\+\+OFFSET\+\_\+\+Z\+\_\+\+REG\+\_\+\+H\+\_\+M~0x0A}
+
+\Hypertarget{_a_p___compass___l_s_m9_d_s1_8cpp_a791f0a5ee315a647edf60047c6694240}\index{AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}!LSM9DS1M\_OFFSET\_Z\_REG\_L\_M@{LSM9DS1M\_OFFSET\_Z\_REG\_L\_M}}
+\index{LSM9DS1M\_OFFSET\_Z\_REG\_L\_M@{LSM9DS1M\_OFFSET\_Z\_REG\_L\_M}!AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}}
+\doxysubsubsection{\texorpdfstring{LSM9DS1M\_OFFSET\_Z\_REG\_L\_M}{LSM9DS1M\_OFFSET\_Z\_REG\_L\_M}}
+{\footnotesize\ttfamily \label{_a_p___compass___l_s_m9_d_s1_8cpp_a791f0a5ee315a647edf60047c6694240} 
+\#define LSM9\+DS1\+M\+\_\+\+OFFSET\+\_\+\+Z\+\_\+\+REG\+\_\+\+L\+\_\+M~0x09}
+
+\Hypertarget{_a_p___compass___l_s_m9_d_s1_8cpp_a381e4977842d84ce7d11742ea5cb7fa3}\index{AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}!LSM9DS1M\_OUT\_X\_H\_M@{LSM9DS1M\_OUT\_X\_H\_M}}
+\index{LSM9DS1M\_OUT\_X\_H\_M@{LSM9DS1M\_OUT\_X\_H\_M}!AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}}
+\doxysubsubsection{\texorpdfstring{LSM9DS1M\_OUT\_X\_H\_M}{LSM9DS1M\_OUT\_X\_H\_M}}
+{\footnotesize\ttfamily \label{_a_p___compass___l_s_m9_d_s1_8cpp_a381e4977842d84ce7d11742ea5cb7fa3} 
+\#define LSM9\+DS1\+M\+\_\+\+OUT\+\_\+\+X\+\_\+\+H\+\_\+M~0x29}
+
+\Hypertarget{_a_p___compass___l_s_m9_d_s1_8cpp_a2b40a70d37a7eae93c32d24d8dff4b24}\index{AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}!LSM9DS1M\_OUT\_X\_L\_M@{LSM9DS1M\_OUT\_X\_L\_M}}
+\index{LSM9DS1M\_OUT\_X\_L\_M@{LSM9DS1M\_OUT\_X\_L\_M}!AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}}
+\doxysubsubsection{\texorpdfstring{LSM9DS1M\_OUT\_X\_L\_M}{LSM9DS1M\_OUT\_X\_L\_M}}
+{\footnotesize\ttfamily \label{_a_p___compass___l_s_m9_d_s1_8cpp_a2b40a70d37a7eae93c32d24d8dff4b24} 
+\#define LSM9\+DS1\+M\+\_\+\+OUT\+\_\+\+X\+\_\+\+L\+\_\+M~0x28}
+
+\Hypertarget{_a_p___compass___l_s_m9_d_s1_8cpp_ad376ccf0b4e18969ee902414b5afa2b4}\index{AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}!LSM9DS1M\_OUT\_Y\_H\_M@{LSM9DS1M\_OUT\_Y\_H\_M}}
+\index{LSM9DS1M\_OUT\_Y\_H\_M@{LSM9DS1M\_OUT\_Y\_H\_M}!AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}}
+\doxysubsubsection{\texorpdfstring{LSM9DS1M\_OUT\_Y\_H\_M}{LSM9DS1M\_OUT\_Y\_H\_M}}
+{\footnotesize\ttfamily \label{_a_p___compass___l_s_m9_d_s1_8cpp_ad376ccf0b4e18969ee902414b5afa2b4} 
+\#define LSM9\+DS1\+M\+\_\+\+OUT\+\_\+\+Y\+\_\+\+H\+\_\+M~0x2B}
+
+\Hypertarget{_a_p___compass___l_s_m9_d_s1_8cpp_aec166c82b4ec2b7df336f2205ec24ac3}\index{AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}!LSM9DS1M\_OUT\_Y\_L\_M@{LSM9DS1M\_OUT\_Y\_L\_M}}
+\index{LSM9DS1M\_OUT\_Y\_L\_M@{LSM9DS1M\_OUT\_Y\_L\_M}!AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}}
+\doxysubsubsection{\texorpdfstring{LSM9DS1M\_OUT\_Y\_L\_M}{LSM9DS1M\_OUT\_Y\_L\_M}}
+{\footnotesize\ttfamily \label{_a_p___compass___l_s_m9_d_s1_8cpp_aec166c82b4ec2b7df336f2205ec24ac3} 
+\#define LSM9\+DS1\+M\+\_\+\+OUT\+\_\+\+Y\+\_\+\+L\+\_\+M~0x2A}
+
+\Hypertarget{_a_p___compass___l_s_m9_d_s1_8cpp_a3d671f4d4d925b024c83521780223ff2}\index{AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}!LSM9DS1M\_OUT\_Z\_H\_M@{LSM9DS1M\_OUT\_Z\_H\_M}}
+\index{LSM9DS1M\_OUT\_Z\_H\_M@{LSM9DS1M\_OUT\_Z\_H\_M}!AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}}
+\doxysubsubsection{\texorpdfstring{LSM9DS1M\_OUT\_Z\_H\_M}{LSM9DS1M\_OUT\_Z\_H\_M}}
+{\footnotesize\ttfamily \label{_a_p___compass___l_s_m9_d_s1_8cpp_a3d671f4d4d925b024c83521780223ff2} 
+\#define LSM9\+DS1\+M\+\_\+\+OUT\+\_\+\+Z\+\_\+\+H\+\_\+M~0x2D}
+
+\Hypertarget{_a_p___compass___l_s_m9_d_s1_8cpp_ac903d3c57a3a058d1f3ac23dc369d445}\index{AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}!LSM9DS1M\_OUT\_Z\_L\_M@{LSM9DS1M\_OUT\_Z\_L\_M}}
+\index{LSM9DS1M\_OUT\_Z\_L\_M@{LSM9DS1M\_OUT\_Z\_L\_M}!AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}}
+\doxysubsubsection{\texorpdfstring{LSM9DS1M\_OUT\_Z\_L\_M}{LSM9DS1M\_OUT\_Z\_L\_M}}
+{\footnotesize\ttfamily \label{_a_p___compass___l_s_m9_d_s1_8cpp_ac903d3c57a3a058d1f3ac23dc369d445} 
+\#define LSM9\+DS1\+M\+\_\+\+OUT\+\_\+\+Z\+\_\+\+L\+\_\+M~0x2C}
+
+\Hypertarget{_a_p___compass___l_s_m9_d_s1_8cpp_a8cd03e91e5871a64ffc36686e6dfed9a}\index{AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}!LSM9DS1M\_SPI\_ENABLE@{LSM9DS1M\_SPI\_ENABLE}}
+\index{LSM9DS1M\_SPI\_ENABLE@{LSM9DS1M\_SPI\_ENABLE}!AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}}
+\doxysubsubsection{\texorpdfstring{LSM9DS1M\_SPI\_ENABLE}{LSM9DS1M\_SPI\_ENABLE}}
+{\footnotesize\ttfamily \label{_a_p___compass___l_s_m9_d_s1_8cpp_a8cd03e91e5871a64ffc36686e6dfed9a} 
+\#define LSM9\+DS1\+M\+\_\+\+SPI\+\_\+\+ENABLE~(0x01 $<$$<$ 2)}
+
+\Hypertarget{_a_p___compass___l_s_m9_d_s1_8cpp_a3a428bb36a439ea21a3d13888c31357a}\index{AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}!LSM9DS1M\_STATUS\_REG\_M@{LSM9DS1M\_STATUS\_REG\_M}}
+\index{LSM9DS1M\_STATUS\_REG\_M@{LSM9DS1M\_STATUS\_REG\_M}!AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}}
+\doxysubsubsection{\texorpdfstring{LSM9DS1M\_STATUS\_REG\_M}{LSM9DS1M\_STATUS\_REG\_M}}
+{\footnotesize\ttfamily \label{_a_p___compass___l_s_m9_d_s1_8cpp_a3a428bb36a439ea21a3d13888c31357a} 
+\#define LSM9\+DS1\+M\+\_\+\+STATUS\+\_\+\+REG\+\_\+M~0x27}
+
+\Hypertarget{_a_p___compass___l_s_m9_d_s1_8cpp_ac12bfb043a03907ef3446bf25a781ba1}\index{AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}!LSM9DS1M\_TEMP\_COMP@{LSM9DS1M\_TEMP\_COMP}}
+\index{LSM9DS1M\_TEMP\_COMP@{LSM9DS1M\_TEMP\_COMP}!AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}}
+\doxysubsubsection{\texorpdfstring{LSM9DS1M\_TEMP\_COMP}{LSM9DS1M\_TEMP\_COMP}}
+{\footnotesize\ttfamily \label{_a_p___compass___l_s_m9_d_s1_8cpp_ac12bfb043a03907ef3446bf25a781ba1} 
+\#define LSM9\+DS1\+M\+\_\+\+TEMP\+\_\+\+COMP~(0x1 $<$$<$ 7)}
+
+\Hypertarget{_a_p___compass___l_s_m9_d_s1_8cpp_a79accf7f509f6e0eac53c3ede90450b8}\index{AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}!LSM9DS1M\_WHO\_AM\_I@{LSM9DS1M\_WHO\_AM\_I}}
+\index{LSM9DS1M\_WHO\_AM\_I@{LSM9DS1M\_WHO\_AM\_I}!AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}}
+\doxysubsubsection{\texorpdfstring{LSM9DS1M\_WHO\_AM\_I}{LSM9DS1M\_WHO\_AM\_I}}
+{\footnotesize\ttfamily \label{_a_p___compass___l_s_m9_d_s1_8cpp_a79accf7f509f6e0eac53c3ede90450b8} 
+\#define LSM9\+DS1\+M\+\_\+\+WHO\+\_\+\+AM\+\_\+I~0x0F}
+
+\Hypertarget{_a_p___compass___l_s_m9_d_s1_8cpp_a8870f0ac6ed6169aa6bac2b777dad20c}\index{AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}!LSM9DS1M\_XY\_ULTRA\_HIGH@{LSM9DS1M\_XY\_ULTRA\_HIGH}}
+\index{LSM9DS1M\_XY\_ULTRA\_HIGH@{LSM9DS1M\_XY\_ULTRA\_HIGH}!AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}}
+\doxysubsubsection{\texorpdfstring{LSM9DS1M\_XY\_ULTRA\_HIGH}{LSM9DS1M\_XY\_ULTRA\_HIGH}}
+{\footnotesize\ttfamily \label{_a_p___compass___l_s_m9_d_s1_8cpp_a8870f0ac6ed6169aa6bac2b777dad20c} 
+\#define LSM9\+DS1\+M\+\_\+\+XY\+\_\+\+ULTRA\+\_\+\+HIGH~(0x3 $<$$<$ 5)}
+
+\Hypertarget{_a_p___compass___l_s_m9_d_s1_8cpp_a4443917461aa117d0d69634e4407670b}\index{AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}!LSM9DS1M\_Z\_ULTRA\_HIGH@{LSM9DS1M\_Z\_ULTRA\_HIGH}}
+\index{LSM9DS1M\_Z\_ULTRA\_HIGH@{LSM9DS1M\_Z\_ULTRA\_HIGH}!AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}}
+\doxysubsubsection{\texorpdfstring{LSM9DS1M\_Z\_ULTRA\_HIGH}{LSM9DS1M\_Z\_ULTRA\_HIGH}}
+{\footnotesize\ttfamily \label{_a_p___compass___l_s_m9_d_s1_8cpp_a4443917461aa117d0d69634e4407670b} 
+\#define LSM9\+DS1\+M\+\_\+\+Z\+\_\+\+ULTRA\+\_\+\+HIGH~(0x3 $<$$<$ 2)}
+
+\Hypertarget{_a_p___compass___l_s_m9_d_s1_8cpp_a9f47606dd5335c420a22959de21ddf9a}\index{AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}!WHO\_AM\_I\_MAG@{WHO\_AM\_I\_MAG}}
+\index{WHO\_AM\_I\_MAG@{WHO\_AM\_I\_MAG}!AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}}
+\doxysubsubsection{\texorpdfstring{WHO\_AM\_I\_MAG}{WHO\_AM\_I\_MAG}}
+{\footnotesize\ttfamily \label{_a_p___compass___l_s_m9_d_s1_8cpp_a9f47606dd5335c420a22959de21ddf9a} 
+\#define WHO\+\_\+\+AM\+\_\+\+I\+\_\+\+MAG~0x3D}
+
+
+
+\doxysubsection{Variable Documentation}
+\Hypertarget{_a_p___compass___l_s_m9_d_s1_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785}\index{AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}!hal@{hal}}
+\index{hal@{hal}!AP\_Compass\_LSM9DS1.cpp@{AP\_Compass\_LSM9DS1.cpp}}
+\doxysubsubsection{\texorpdfstring{hal}{hal}}
+{\footnotesize\ttfamily \label{_a_p___compass___l_s_m9_d_s1_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785} 
+const AP\+\_\+\+HAL\+::\+HAL\& hal\hspace{0.3cm}{\ttfamily [extern]}}
+

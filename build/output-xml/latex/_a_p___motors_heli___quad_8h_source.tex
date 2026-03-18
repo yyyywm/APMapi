@@ -1,0 +1,80 @@
+\doxysection{AP\+\_\+\+Motors\+Heli\+\_\+\+Quad.\+h}
+\hypertarget{_a_p___motors_heli___quad_8h_source}{}\label{_a_p___motors_heli___quad_8h_source}\index{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Motors/AP\_MotorsHeli\_Quad.h@{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Motors/AP\_MotorsHeli\_Quad.h}}
+\mbox{\hyperlink{_a_p___motors_heli___quad_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00003\ }
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <AP\_Common/AP\_Common.h>}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <AP\_Math/AP\_Math.h>}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ <RC\_Channel/RC\_Channel.h>}}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_a_p___motors_heli_8h}{AP\_MotorsHeli.h}}"{}}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_a_p___motors_heli___r_s_c_8h}{AP\_MotorsHeli\_RSC.h}}"{}}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{comment}{//\ default\ collective\ min,\ max\ and\ midpoints\ for\ the\ rear\ swashplate}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_HELI\_QUAD\_COLLECTIVE\_MIN\ 1100}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_HELI\_QUAD\_COLLECTIVE\_MAX\ 1900}}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_HELI\_QUAD\_NUM\_MOTORS\ 4}}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_a_p___motors_heli___quad_ab012c60710429aee09ef9606bd875b09}{AP\_MotorsHeli\_Quad}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{class_a_p___motors_heli_afeaede6492edd3bf0349fbaa3c538e83}{AP\_MotorsHeli}}\ \{}
+\DoxyCodeLine{00020\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{comment}{//\ constructor}}
+\DoxyCodeLine{00022\ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_heli___quad_ab012c60710429aee09ef9606bd875b09}{AP\_MotorsHeli\_Quad}}(uint16\_t\ speed\_hz\ =\ \mbox{\hyperlink{_a_p___motors_heli_8h_a9fd0b94c3736ebfaba3bfa32be32a7ff}{AP\_MOTORS\_HELI\_SPEED\_DEFAULT}})\ :}
+\DoxyCodeLine{00023\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_heli_afeaede6492edd3bf0349fbaa3c538e83}{AP\_MotorsHeli}}(speed\_hz)}
+\DoxyCodeLine{00024\ \ \ \ \ \{}
+\DoxyCodeLine{00025\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___param_a5f6dcfce1c0a79cf5bd81283e22f3201}{AP\_Param::setup\_object\_defaults}}(\textcolor{keyword}{this},\ \mbox{\hyperlink{class_a_p___motors_heli___quad_a0af5d2a03f7e3ceb0f25dad8d7995320}{var\_info}});}
+\DoxyCodeLine{00026\ \ \ \ \ \};}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ \ \ \ \ \textcolor{comment}{//\ set\_update\_rate\ -\/\ set\ update\ rate\ to\ motors}}
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___motors_heli___quad_a13a5d8ff0ad2b869711c8bbac440067d}{set\_update\_rate}}(\ uint16\_t\ speed\_hz\ )\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ \ \ \ \ \textcolor{comment}{//\ output\_to\_motors\ -\/\ sends\ values\ out\ to\ the\ motors}}
+\DoxyCodeLine{00032\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___motors_heli___quad_abbe404fba9d5d0d11bfe7e2b8b126341}{output\_to\_motors}}()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{comment}{//\ calculate\_scalars\ -\/\ recalculates\ various\ scalars\ used}}
+\DoxyCodeLine{00035\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___motors_heli___quad_a6256dc5e385efb3e9b9cc83e9d6f9235}{calculate\_scalars}}()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{comment}{//\ calculate\_armed\_scalars\ -\/\ recalculates\ scalars\ that\ can\ change\ while\ armed}}
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___motors_heli___quad_a7ac1966c777600f9cfc85ef3087e2f8a}{calculate\_armed\_scalars}}()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00040\ \ \ \ \ \textcolor{comment}{//\ servo\_test\ -\/\ move\ servos\ through\ full\ range\ of\ movement}}
+\DoxyCodeLine{00041\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___motors_heli___quad_a7ab988c183c50731c788c1d5cc52c5c0}{servo\_test}}()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00043\ \textcolor{preprocessor}{\#if\ HAL\_LOGGING\_ENABLED}}
+\DoxyCodeLine{00044\ \ \ \ \ \textcolor{comment}{//\ heli\ motors\ logging\ -\/\ called\ at\ 10\ Hz}}
+\DoxyCodeLine{00045\ \ \ \ \ \textcolor{keywordtype}{void}\ Log\_Write(\textcolor{keywordtype}{void})\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00046\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00048\ \ \ \ \ \textcolor{comment}{//\ var\_info\ for\ holding\ Parameter\ information}}
+\DoxyCodeLine{00049\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_a_p___param_1_1_group_info}{AP\_Param::GroupInfo}}\ \mbox{\hyperlink{class_a_p___motors_heli___quad_a0af5d2a03f7e3ceb0f25dad8d7995320}{var\_info}}[];}
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00051\ \textcolor{keyword}{protected}:}
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00053\ \ \ \ \ \textcolor{comment}{//\ init\_outputs}}
+\DoxyCodeLine{00054\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___motors_heli___quad_ac9b61f96a5a031c67bf7ff0d36ebb709}{init\_outputs}}\ ()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00055\ }
+\DoxyCodeLine{00056\ \ \ \ \ \textcolor{comment}{//\ update\_motor\_controls\ -\/\ sends\ commands\ to\ motor\ controllers}}
+\DoxyCodeLine{00057\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___motors_heli___quad_a8a28d2ccb951fff8676e201fe2ea7122}{update\_motor\_control}}(\mbox{\hyperlink{class_a_p___motors_heli___r_s_c_aedbcba02e003b6a77f71d6112723e28e}{AP\_MotorsHeli\_RSC::RotorControlState}}\ state)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00058\ }
+\DoxyCodeLine{00059\ \ \ \ \ \textcolor{comment}{//\ calculate\_roll\_pitch\_collective\_factors\ -\/\ setup\ rate\ factors}}
+\DoxyCodeLine{00060\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___motors_heli___quad_a911f7904aa4b4d872f71c8cc093d495b}{calculate\_roll\_pitch\_collective\_factors}}\ ();}
+\DoxyCodeLine{00061\ }
+\DoxyCodeLine{00062\ \ \ \ \ \textcolor{comment}{//\ move\_actuators\ -\/\ moves\ swash\ plate\ to\ attitude\ of\ parameters\ passed\ in}}
+\DoxyCodeLine{00063\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___motors_heli___quad_a90d035fb4bd58e1825b6263d7f9a9820}{move\_actuators}}(\textcolor{keywordtype}{float}\ roll\_out,\ \textcolor{keywordtype}{float}\ pitch\_out,\ \textcolor{keywordtype}{float}\ coll\_in,\ \textcolor{keywordtype}{float}\ yaw\_out)\ \ \textcolor{keyword}{override};}
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00065\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{class_a_p___motors_heli___quad_a6166cbae5d065f55b0be20c7337d1271}{\_get\_frame\_string}}()\textcolor{keyword}{\ const\ override\ }\{\ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}HELI\_QUAD"{}};\ \}}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00067\ \ \ \ \ \textcolor{comment}{//\ rate\ factors}}
+\DoxyCodeLine{00068\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_p___motors_heli___quad_a053951ed0beae48ce6e312a8573ea71c}{\_rollFactor}}[\mbox{\hyperlink{_a_p___motors_heli___quad_8h_a7a38bd309b10af6935c571a5b18db0f2}{AP\_MOTORS\_HELI\_QUAD\_NUM\_MOTORS}}];}
+\DoxyCodeLine{00069\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_p___motors_heli___quad_a6734b902609835d8570def751ed2c122}{\_pitchFactor}}[\mbox{\hyperlink{_a_p___motors_heli___quad_8h_a7a38bd309b10af6935c571a5b18db0f2}{AP\_MOTORS\_HELI\_QUAD\_NUM\_MOTORS}}];}
+\DoxyCodeLine{00070\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_p___motors_heli___quad_a5ec43182776e51a0eb512fbed2ed11f9}{\_collectiveFactor}}[\mbox{\hyperlink{_a_p___motors_heli___quad_8h_a7a38bd309b10af6935c571a5b18db0f2}{AP\_MOTORS\_HELI\_QUAD\_NUM\_MOTORS}}];}
+\DoxyCodeLine{00071\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_p___motors_heli___quad_aecc7d832e00e31f817154b387391770d}{\_yawFactor}}[\mbox{\hyperlink{_a_p___motors_heli___quad_8h_a7a38bd309b10af6935c571a5b18db0f2}{AP\_MOTORS\_HELI\_QUAD\_NUM\_MOTORS}}];}
+\DoxyCodeLine{00072\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_p___motors_heli___quad_a6716d2127826c09802ea0ef23cca3d20}{\_out}}[\mbox{\hyperlink{_a_p___motors_heli___quad_8h_a7a38bd309b10af6935c571a5b18db0f2}{AP\_MOTORS\_HELI\_QUAD\_NUM\_MOTORS}}];}
+\DoxyCodeLine{00073\ \};}
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00075\ }
+
+\end{DoxyCode}

@@ -1,0 +1,113 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.13.2" xml:lang="en-US">
+  <compounddef id="_a_p___mission_2_log_structure_8h" kind="file" language="C++">
+    <compoundname>LogStructure.h</compoundname>
+    <includes local="no">AP_Logger/LogStructure.h</includes>
+    <incdepgraph>
+      <node id="1">
+        <label>/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Mission/LogStructure.h</label>
+        <link refid="_a_p___mission_2_log_structure_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>AP_Logger/LogStructure.h</label>
+      </node>
+    </incdepgraph>
+    <innerclass refid="structlog___c_m_d" prot="public">log_CMD</innerclass>
+    <sectiondef kind="define">
+      <memberdef kind="define" id="_a_p___mission_2_log_structure_8h_1a674814da6bd870bef8b7638082e5bea0" prot="public" static="no">
+        <name>LOG_IDS_FROM_MISSION</name>
+        <initializer>    LOG_MISE_MSG,            \
+    LOG_CMD_MSG</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Mission/LogStructure.h" line="5" column="9" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Mission/LogStructure.h" bodystart="5" bodyend="7"/>
+      </memberdef>
+      <memberdef kind="define" id="_a_p___mission_2_log_structure_8h_1a758ff1a6f58aec2938efba4fbb23110c" prot="public" static="no">
+        <name>LOG_STRUCTURE_FROM_MISSION</name>
+        <initializer>        { LOG_CMD_MSG, sizeof(<ref refid="structlog___c_m_d" kindref="compound">log_CMD</ref>), \
+      &quot;CMD&quot;, &quot;QHHHffffLLfB&quot;,&quot;TimeUS,CTot,CNum,CId,Prm1,Prm2,Prm3,Prm4,Lat,Lng,Alt,Frame&quot;, &quot;s-------DUm-&quot;, &quot;F-------GG0-&quot; }, \
+        { LOG_MISE_MSG, sizeof(<ref refid="structlog___c_m_d" kindref="compound">log_CMD</ref>), \
+      &quot;MISE&quot;, &quot;QHHHffffLLfB&quot;,&quot;TimeUS,CTot,CNum,CId,Prm1,Prm2,Prm3,Prm4,Lat,Lng,Alt,Frame&quot;, &quot;s-------DUm-&quot;, &quot;F-------GG0-&quot; },</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Mission/LogStructure.h" line="55" column="9" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Mission/LogStructure.h" bodystart="55" bodyend="59"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;AP_Logger/LogStructure.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight></codeline>
+<codeline lineno="5" refid="_a_p___mission_2_log_structure_8h_1a674814da6bd870bef8b7638082e5bea0" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LOG_IDS_FROM_MISSION<sp/>\</highlight></codeline>
+<codeline lineno="6"><highlight class="preprocessor"><sp/><sp/><sp/><sp/>LOG_MISE_MSG,<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>\</highlight></codeline>
+<codeline lineno="7"><highlight class="preprocessor"><sp/><sp/><sp/><sp/>LOG_CMD_MSG</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@LoggerMessage:<sp/>CMD</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Description:<sp/>Uploaded<sp/>mission<sp/>command<sp/>information</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>TimeUS:<sp/>Time<sp/>since<sp/>system<sp/>startup</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>CTot:<sp/>Total<sp/>number<sp/>of<sp/>mission<sp/>commands</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>CNum:<sp/>This<sp/>command&apos;s<sp/>offset<sp/>in<sp/>mission</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>CId:<sp/>Command<sp/>type</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>Prm1:<sp/>Parameter<sp/>1</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>Prm2:<sp/>Parameter<sp/>2</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>Prm3:<sp/>Parameter<sp/>3</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="18"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>Prm4:<sp/>Parameter<sp/>4</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>Lat:<sp/>Command<sp/>latitude</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="20"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>Lng:<sp/>Command<sp/>longitude</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="21"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>Alt:<sp/>Command<sp/>altitude</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="22"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>Frame:<sp/>Frame<sp/>used<sp/>for<sp/>position</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="23" refid="structlog___c_m_d" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">PACKED<sp/><ref refid="structlog___c_m_d" kindref="compound">log_CMD</ref><sp/>{</highlight></codeline>
+<codeline lineno="24" refid="structlog___c_m_d_1a65aecc1e4aaa1dd35a56539f6c98a7a5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structlog___c_m_d_1a65aecc1e4aaa1dd35a56539f6c98a7a5" kindref="member">LOG_PACKET_HEADER</ref>;</highlight></codeline>
+<codeline lineno="25" refid="structlog___c_m_d_1aa5d5a40f0934e0b276e11b8b651384ea" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint64_t<sp/><ref refid="structlog___c_m_d_1aa5d5a40f0934e0b276e11b8b651384ea" kindref="member">time_us</ref>;</highlight></codeline>
+<codeline lineno="26" refid="structlog___c_m_d_1acf6b9d4cbfd35ff3b799a8744581141e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint16_t<sp/><ref refid="structlog___c_m_d_1acf6b9d4cbfd35ff3b799a8744581141e" kindref="member">command_total</ref>;</highlight></codeline>
+<codeline lineno="27" refid="structlog___c_m_d_1a01821e5f6617ee1d83e35be8eb06122a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint16_t<sp/><ref refid="structlog___c_m_d_1a01821e5f6617ee1d83e35be8eb06122a" kindref="member">sequence</ref>;</highlight></codeline>
+<codeline lineno="28" refid="structlog___c_m_d_1ab0cd7735fc2d6ab4d8f72a1ce01e0ce6" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint16_t<sp/><ref refid="structlog___c_m_d_1ab0cd7735fc2d6ab4d8f72a1ce01e0ce6" kindref="member">command</ref>;</highlight></codeline>
+<codeline lineno="29" refid="structlog___c_m_d_1a06331f2ace0662385b20d3ac9ab52e24" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="structlog___c_m_d_1a06331f2ace0662385b20d3ac9ab52e24" kindref="member">param1</ref>;</highlight></codeline>
+<codeline lineno="30" refid="structlog___c_m_d_1ab8d6dc55b94934ec52e36b67a841648c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="structlog___c_m_d_1ab8d6dc55b94934ec52e36b67a841648c" kindref="member">param2</ref>;</highlight></codeline>
+<codeline lineno="31" refid="structlog___c_m_d_1a9bbc95e4e05d5c5dbbf5b958a71804d4" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="structlog___c_m_d_1a9bbc95e4e05d5c5dbbf5b958a71804d4" kindref="member">param3</ref>;</highlight></codeline>
+<codeline lineno="32" refid="structlog___c_m_d_1ab83950309f01e7fbf8c9e7b9e34cc33f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="structlog___c_m_d_1ab83950309f01e7fbf8c9e7b9e34cc33f" kindref="member">param4</ref>;</highlight></codeline>
+<codeline lineno="33" refid="structlog___c_m_d_1a3fa54e49d3177b51fffc3b52f76b6517" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>int32_t<sp/><ref refid="structlog___c_m_d_1a3fa54e49d3177b51fffc3b52f76b6517" kindref="member">latitude</ref>;</highlight></codeline>
+<codeline lineno="34" refid="structlog___c_m_d_1a89ff1b0bbe7731e05ec8fedda989d1bc" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>int32_t<sp/><ref refid="structlog___c_m_d_1a89ff1b0bbe7731e05ec8fedda989d1bc" kindref="member">longitude</ref>;</highlight></codeline>
+<codeline lineno="35" refid="structlog___c_m_d_1abd9d75e3a80aec2b655ba1a17cbd591d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="structlog___c_m_d_1abd9d75e3a80aec2b655ba1a17cbd591d" kindref="member">altitude</ref>;</highlight></codeline>
+<codeline lineno="36" refid="structlog___c_m_d_1abb259bd04bd2bfa65bf4d712b3d3bd13" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/><ref refid="structlog___c_m_d_1abb259bd04bd2bfa65bf4d712b3d3bd13" kindref="member">frame</ref>;</highlight></codeline>
+<codeline lineno="37"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"></highlight></codeline>
+<codeline lineno="39"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@LoggerMessage:<sp/>MISE</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="40"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Description:<sp/>Executed<sp/>mission<sp/>command<sp/>information;<sp/>emitted<sp/>when<sp/>we<sp/>start<sp/>to<sp/>run<sp/>an<sp/>item</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="41"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>TimeUS:<sp/>Time<sp/>since<sp/>system<sp/>startup</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="42"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>CTot:<sp/>Total<sp/>number<sp/>of<sp/>mission<sp/>commands</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="43"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>CNum:<sp/>This<sp/>command&apos;s<sp/>offset<sp/>in<sp/>mission</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="44"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>CId:<sp/>Command<sp/>type</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="45"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>Prm1:<sp/>Parameter<sp/>1</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="46"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>Prm2:<sp/>Parameter<sp/>2</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="47"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>Prm3:<sp/>Parameter<sp/>3</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="48"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>Prm4:<sp/>Parameter<sp/>4</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="49"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>Lat:<sp/>Command<sp/>latitude</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="50"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>Lng:<sp/>Command<sp/>longitude</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="51"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>Alt:<sp/>Command<sp/>altitude</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="52"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>Frame:<sp/>Frame<sp/>used<sp/>for<sp/>position</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="53"><highlight class="normal"></highlight></codeline>
+<codeline lineno="54"><highlight class="normal"></highlight><highlight class="comment">//<sp/>note<sp/>we<sp/>currently<sp/>reuse<sp/>the<sp/>same<sp/>structure<sp/>for<sp/>CMD<sp/>and<sp/>MISE.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="55" refid="_a_p___mission_2_log_structure_8h_1a758ff1a6f58aec2938efba4fbb23110c" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LOG_STRUCTURE_FROM_MISSION<sp/><sp/><sp/><sp/><sp/><sp/>\</highlight></codeline>
+<codeline lineno="56"><highlight class="preprocessor"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{<sp/>LOG_CMD_MSG,<sp/>sizeof(log_CMD),<sp/>\</highlight></codeline>
+<codeline lineno="57"><highlight class="preprocessor"><sp/><sp/><sp/><sp/><sp/><sp/>&quot;CMD&quot;,<sp/>&quot;QHHHffffLLfB&quot;,&quot;TimeUS,CTot,CNum,CId,Prm1,Prm2,Prm3,Prm4,Lat,Lng,Alt,Frame&quot;,<sp/>&quot;s-------DUm-&quot;,<sp/>&quot;F-------GG0-&quot;<sp/>},<sp/>\</highlight></codeline>
+<codeline lineno="58"><highlight class="preprocessor"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>{<sp/>LOG_MISE_MSG,<sp/>sizeof(log_CMD),<sp/>\</highlight></codeline>
+<codeline lineno="59"><highlight class="preprocessor"><sp/><sp/><sp/><sp/><sp/><sp/>&quot;MISE&quot;,<sp/>&quot;QHHHffffLLfB&quot;,&quot;TimeUS,CTot,CNum,CId,Prm1,Prm2,Prm3,Prm4,Lat,Lng,Alt,Frame&quot;,<sp/>&quot;s-------DUm-&quot;,<sp/>&quot;F-------GG0-&quot;<sp/>},</highlight></codeline>
+    </programlisting>
+    <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Mission/LogStructure.h"/>
+  </compounddef>
+</doxygen>

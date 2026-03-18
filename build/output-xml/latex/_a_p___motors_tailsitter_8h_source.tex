@@ -1,0 +1,60 @@
+\doxysection{AP\+\_\+\+Motors\+Tailsitter.\+h}
+\hypertarget{_a_p___motors_tailsitter_8h_source}{}\label{_a_p___motors_tailsitter_8h_source}\index{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Motors/AP\_MotorsTailsitter.h@{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Motors/AP\_MotorsTailsitter.h}}
+\mbox{\hyperlink{_a_p___motors_tailsitter_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <AP\_Common/AP\_Common.h>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <AP\_Math/AP\_Math.h>}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_a_p___motors_multicopter_8h}{AP\_MotorsMulticopter.h}}"{}}}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00010\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_a_p___motors_tailsitter_a25f660fee6d91be6a2150534df9fda65}{AP\_MotorsTailsitter}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{class_a_p___motors_multicopter_aa4980b027f06fc77d1987a36caad1269}{AP\_MotorsMulticopter}}\ \{}
+\DoxyCodeLine{00011\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00014\ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_tailsitter_a25f660fee6d91be6a2150534df9fda65}{AP\_MotorsTailsitter}}(uint16\_t\ speed\_hz\ =\ \mbox{\hyperlink{_a_p___motors___class_8h_a519bb8a88917f3d7b8298c223e4509c3}{AP\_MOTORS\_SPEED\_DEFAULT}});}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \ \ \ \ \textcolor{comment}{//\ init}}
+\DoxyCodeLine{00017\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___motors_tailsitter_a347e0e7f661f712e299c52f1f60834b4}{init}}(\mbox{\hyperlink{class_a_p___motors_a67c3d8b0e216ff11e444992571fa10c3}{motor\_frame\_class}}\ frame\_class,\ \mbox{\hyperlink{class_a_p___motors_aafc151f2cc805a1b17e9ec2cbe36037c}{motor\_frame\_type}}\ frame\_type)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{comment}{//\ set\ frame\ class\ (i.e.\ quad,\ hexa,\ heli)\ and\ type\ (i.e.\ x,\ plus)}}
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___motors_tailsitter_a602992299ea093e7304477865d728f88}{set\_frame\_class\_and\_type}}(\mbox{\hyperlink{class_a_p___motors_a67c3d8b0e216ff11e444992571fa10c3}{motor\_frame\_class}}\ frame\_class,\ \mbox{\hyperlink{class_a_p___motors_aafc151f2cc805a1b17e9ec2cbe36037c}{motor\_frame\_type}}\ frame\_type)\textcolor{keyword}{\ override\ }\{\}}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{comment}{//\ set\ update\ rate\ to\ motors\ -\/\ a\ value\ in\ hertz}}
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___motors_tailsitter_a765e7a3e8418c35116d55303c8b33841}{set\_update\_rate}}(\ uint16\_t\ speed\_hz\ )\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{comment}{//\ output\_to\_motors\ -\/\ sends\ output\ to\ named\ servos}}
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___motors_tailsitter_ad8afd6b59eb811bdded6a17bbdec806d}{output\_to\_motors}}()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ \ \ \ \ \textcolor{comment}{//\ get\_motor\_mask\ -\/\ returns\ a\ bitmask\ of\ which\ outputs\ are\ being\ used\ for\ motors\ or\ servos\ (1\ means\ being\ used)}}
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{comment}{//\ \ this\ can\ be\ used\ to\ ensure\ other\ pwm\ outputs\ (i.e.\ for\ servos)\ do\ not\ conflict}}
+\DoxyCodeLine{00030\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{class_a_p___motors_tailsitter_a97af03af6714d85710c51df05e761d40}{get\_motor\_mask}}()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ \ \ \ \ \textcolor{comment}{//\ Set\ by\ tailsitters\ using\ diskloading\ minumum\ outflow\ velocity\ limit}}
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___motors_tailsitter_a6b2f8edc62a3a5b4f256769b8a99239c}{set\_min\_throttle}}(\textcolor{keywordtype}{float}\ val)\ \{\mbox{\hyperlink{class_a_p___motors_tailsitter_a07711aa334bcee36fa19314878461dae}{\_external\_min\_throttle}}\ =\ val;\}}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00035\ \textcolor{keyword}{protected}:}
+\DoxyCodeLine{00036\ \ \ \ \ \textcolor{comment}{//\ calculate\ motor\ outputs}}
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___motors_tailsitter_a77524bd10bf916c603d20f9baf871fc1}{output\_armed\_stabilizing}}()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00039\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ \mbox{\hyperlink{class_a_p___motors_tailsitter_addc9d3cb32abba3271924ffbf021b179}{\_get\_frame\_string}}()\textcolor{keyword}{\ const\ override\ }\{\ \textcolor{keywordflow}{return}\ \textcolor{stringliteral}{"{}TAILSITTER"{}};\ \}}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ \ \ \ \ \textcolor{comment}{//\ spin\ a\ motor\ at\ the\ pwm\ value\ specified}}
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___motors_tailsitter_a539139b3fb23cc6823c4f814d1ea4e3f}{\_output\_test\_seq}}(uint8\_t\ motor\_seq,\ int16\_t\ pwm)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00044\ \ \ \ \ \textcolor{comment}{//\ calculated\ outputs}}
+\DoxyCodeLine{00045\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_p___motors_tailsitter_a1faa79971a0feaa2a73a9ce141ca20a5}{\_throttle}};\ \textcolor{comment}{//\ 0..1}}
+\DoxyCodeLine{00046\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_p___motors_tailsitter_a9105b60e1e8429b66c14682e448e50d9}{\_tilt\_left}};\ \ \textcolor{comment}{//\ -\/1..1}}
+\DoxyCodeLine{00047\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_p___motors_tailsitter_a119c0421aa6246710f62ae2a66eca54d}{\_tilt\_right}};\ \ \textcolor{comment}{//\ -\/1..1}}
+\DoxyCodeLine{00048\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_p___motors_tailsitter_ad3a2e760cbdad728079dac7dd14d9e37}{\_thrust\_left}};\ \ \textcolor{comment}{//\ 0..1}}
+\DoxyCodeLine{00049\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_p___motors_tailsitter_a201f12aec20107289a555a1f19a36de1}{\_thrust\_right}};\ \ \textcolor{comment}{//\ 0..1}}
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00051\ \ \ \ \ \textcolor{comment}{//\ Set\ by\ tailsitters\ using\ diskloading\ minumum\ outflow\ velocity\ limit}}
+\DoxyCodeLine{00052\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_p___motors_tailsitter_a07711aa334bcee36fa19314878461dae}{\_external\_min\_throttle}};}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00054\ \ \ \ \ \textcolor{comment}{//\ true\ if\ differential\ thrust\ is\ available}}
+\DoxyCodeLine{00055\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___motors_tailsitter_ac52cc18739d1b0cbc3617301a327c023}{\_has\_diff\_thrust}};}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00057\ \};}
+
+\end{DoxyCode}

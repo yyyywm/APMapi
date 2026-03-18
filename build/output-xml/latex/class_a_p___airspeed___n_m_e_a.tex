@@ -1,0 +1,461 @@
+\doxysection{AP\+\_\+\+Airspeed\+\_\+\+NMEA Class Reference}
+\hypertarget{class_a_p___airspeed___n_m_e_a}{}\label{class_a_p___airspeed___n_m_e_a}\index{AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}}
+
+
+{\ttfamily \#include $<$AP\+\_\+\+Airspeed\+\_\+\+NMEA.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+bool \mbox{\hyperlink{class_a_p___airspeed___n_m_e_a_ae5f167771b7256f988981a3a3fa7eccf}{init}} (void) override
+\item 
+bool \mbox{\hyperlink{class_a_p___airspeed___n_m_e_a_a57508d9bf52e84cd94e7e7fb4fba128d}{has\+\_\+airspeed}} () override
+\item 
+bool \mbox{\hyperlink{class_a_p___airspeed___n_m_e_a_ab2339e074495100c44cc64b9d2a26576}{get\+\_\+airspeed}} (float \&\mbox{\hyperlink{_airspeed_8cpp_abfed87a61c42e885ee14d5222b47583f}{airspeed}}) override
+\item 
+bool \mbox{\hyperlink{class_a_p___airspeed___n_m_e_a_af973facf140acb991e19be446842fa74}{get\+\_\+temperature}} (float \&\mbox{\hyperlink{_airspeed_8cpp_afc1d28cfbce795d6ea954ebe725241f5}{temperature}}) override
+\item 
+\mbox{\hyperlink{class_a_p___airspeed___n_m_e_a_ae516abd17f17185ed9b84ac57f422fdd}{AP\+\_\+\+Airspeed\+\_\+\+Backend}} (\mbox{\hyperlink{class_a_p___airspeed}{AP\+\_\+\+Airspeed}} \&\mbox{\hyperlink{class_a_p___airspeed___backend_a74326a8980ccbad5c30c536338728e0f}{frontend}}, uint8\+\_\+t \mbox{\hyperlink{class_a_p___airspeed___backend_a8eb9626a8ae72ddd723e567bb948af30}{instance}})
+\item 
+virtual bool \mbox{\hyperlink{class_a_p___airspeed___backend_ab240679cb0ed94c70730cd4cb76382ec}{get\+\_\+differential\+\_\+pressure}} (float \&pressure)
+\item 
+virtual void \mbox{\hyperlink{class_a_p___airspeed___backend_a669905425db7a26691423a20b33efa80}{handle\+\_\+msp}} (const MSP\+::msp\+\_\+airspeed\+\_\+data\+\_\+message\+\_\+t \&pkt)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Protected Types}
+\begin{DoxyCompactItemize}
+\item 
+enum class \mbox{\hyperlink{class_a_p___airspeed___backend_af11600637ecb4acd86b2673f902a94ee}{Dev\+Type}} \{ \newline
+\mbox{\hyperlink{class_a_p___airspeed___backend_af11600637ecb4acd86b2673f902a94eea22fc21a8b548904810852732ff5d6723}{SITL}} = 0x01
+, \mbox{\hyperlink{class_a_p___airspeed___backend_af11600637ecb4acd86b2673f902a94eea9667538a4e67ae1aafa9615864118253}{MS4525}} = 0x02
+, \mbox{\hyperlink{class_a_p___airspeed___backend_af11600637ecb4acd86b2673f902a94eea2e0403645857d9a569b2f91453de258d}{MS5525}} = 0x03
+, \mbox{\hyperlink{class_a_p___airspeed___backend_af11600637ecb4acd86b2673f902a94eea7effb4e7fcdda8b1fd3bfd7e200e5011}{DLVR}} = 0x04
+, \newline
+\mbox{\hyperlink{class_a_p___airspeed___backend_af11600637ecb4acd86b2673f902a94eea4b6544406098f683478fca26b2589e6d}{MSP}} = 0x05
+, \mbox{\hyperlink{class_a_p___airspeed___backend_af11600637ecb4acd86b2673f902a94eea615ca81bec57e5525049213b08d085ba}{SDP3X}} = 0x06
+, \mbox{\hyperlink{class_a_p___airspeed___backend_af11600637ecb4acd86b2673f902a94eeab306cf555899afdb0f7c7f50be2a2bea}{UAVCAN}} = 0x07
+, \mbox{\hyperlink{class_a_p___airspeed___backend_af11600637ecb4acd86b2673f902a94eea8b7d08163aa92ed2a8aceb06b9488e60}{ANALOG}} = 0x08
+, \newline
+\mbox{\hyperlink{class_a_p___airspeed___backend_af11600637ecb4acd86b2673f902a94eea462b58b8c721708ca95d4ddf1b5bcfba}{NMEA}} = 0x09
+, \mbox{\hyperlink{class_a_p___airspeed___backend_af11600637ecb4acd86b2673f902a94eead3df56ff6c7318fe1403862a0c393333}{ASP5033}} = 0x0A
+, \mbox{\hyperlink{class_a_p___airspeed___backend_af11600637ecb4acd86b2673f902a94eeac3a265292d123d151f706b7c29cde48f}{AUAV}} = 0x0B
+ \}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Protected Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+int8\+\_\+t \mbox{\hyperlink{class_a_p___airspeed___backend_af78414057efaac395025d27872ab4a86}{get\+\_\+pin}} (void) const
+\item 
+float \mbox{\hyperlink{class_a_p___airspeed___backend_afcf4ff84af40538f4538afc2603636f2}{get\+\_\+psi\+\_\+range}} (void) const
+\item 
+uint8\+\_\+t \mbox{\hyperlink{class_a_p___airspeed___backend_a03d78e02f280fca3e5ca6f920396ff8d}{get\+\_\+bus}} (void) const
+\item 
+bool \mbox{\hyperlink{class_a_p___airspeed___backend_a99e23da1b58749fa8d4f9e88c09954af}{bus\+\_\+is\+\_\+configured}} (void) const
+\item 
+uint8\+\_\+t \mbox{\hyperlink{class_a_p___airspeed___backend_a2b32183f8cbbce8b7d2be686e18b6239}{get\+\_\+instance}} (void) const
+\item 
+bool \mbox{\hyperlink{class_a_p___airspeed___backend_a77ded2617d24188794cea15ca8d14a7e}{disable\+\_\+voltage\+\_\+correction}} (void) const
+\item 
+\mbox{\hyperlink{class_a_p___airspeed_a5fe60e527bcf3fc74c5e08b6d3f14e79}{AP\+\_\+\+Airspeed\+::pitot\+\_\+tube\+\_\+order}} \mbox{\hyperlink{class_a_p___airspeed___backend_a0994e5f3ebeece5007315c01bfba8093}{get\+\_\+tube\+\_\+order}} (void) const
+\item 
+float \mbox{\hyperlink{class_a_p___airspeed___backend_a3376c50d39c5a682bdb4c7e7ed4ad9d3}{get\+\_\+airspeed\+\_\+ratio}} (void) const
+\item 
+void \mbox{\hyperlink{class_a_p___airspeed___backend_a3122a78c7444c353c811a15e9c9c926a}{set\+\_\+use\+\_\+zero\+\_\+offset}} (void)
+\item 
+void \mbox{\hyperlink{class_a_p___airspeed___backend_a7d6e6175c737c226f0c1888b9c417005}{set\+\_\+use}} (int8\+\_\+t use)
+\item 
+void \mbox{\hyperlink{class_a_p___airspeed___backend_aa802950c7cb4241e7346b401ef14dced}{set\+\_\+bus\+\_\+id}} (uint32\+\_\+t id)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Protected Attributes}
+\begin{DoxyCompactItemize}
+\item 
+HAL\+\_\+\+Semaphore \mbox{\hyperlink{class_a_p___airspeed___backend_aa91c99a5cfb37eda9bcd49537b5afe25}{sem}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Types}
+\begin{DoxyCompactItemize}
+\item 
+enum \mbox{\hyperlink{class_a_p___airspeed___n_m_e_a_a5d7f7130e132ceb5d539f9b969324f9a}{sentence\+\_\+types}} \+: uint8\+\_\+t \{ \mbox{\hyperlink{class_a_p___airspeed___n_m_e_a_a5d7f7130e132ceb5d539f9b969324f9aaf350a9647cf05aeb37766c90b9219848}{TPYE\+\_\+\+MTW}} = 0
+, \mbox{\hyperlink{class_a_p___airspeed___n_m_e_a_a5d7f7130e132ceb5d539f9b969324f9aa456428bcf5b1033e3c6f04b25d4b14ea}{TYPE\+\_\+\+VHW}}
+ \}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+bool \mbox{\hyperlink{class_a_p___airspeed___n_m_e_a_a4cd14038ceedd48657afa4548117e69e}{decode}} (char c)
+\item 
+bool \mbox{\hyperlink{class_a_p___airspeed___n_m_e_a_a48467c9ae66f32269784ff4c490058a0}{decode\+\_\+latest\+\_\+term}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+AP\+\_\+\+HAL\+::\+UARTDriver \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_a_p___airspeed___n_m_e_a_a61b883ec638ba8173139d90efd0c3e5e}{\+\_\+uart}} = nullptr
+\item 
+char \mbox{\hyperlink{class_a_p___airspeed___n_m_e_a_aaa2412d79a4dd6add95b0abdd5a62c0a}{\+\_\+term}} \mbox{[}15\mbox{]}
+\item 
+uint8\+\_\+t \mbox{\hyperlink{class_a_p___airspeed___n_m_e_a_ac35f2375b6b0a2049fff293e3b9f763c}{\+\_\+term\+\_\+offset}}
+\item 
+uint8\+\_\+t \mbox{\hyperlink{class_a_p___airspeed___n_m_e_a_a790ea53bdbd0cd43880f323b230a7c19}{\+\_\+term\+\_\+number}}
+\item 
+float \mbox{\hyperlink{class_a_p___airspeed___n_m_e_a_a84758ac9ee6b82a511180325c77829d1}{\+\_\+speed}}
+\item 
+float \mbox{\hyperlink{class_a_p___airspeed___n_m_e_a_af0fe9329cb0aea94df89b3eca11af09f}{\+\_\+temp}}
+\item 
+uint8\+\_\+t \mbox{\hyperlink{class_a_p___airspeed___n_m_e_a_a97d9f6686546198167d0d9192ef191f5}{\+\_\+checksum}}
+\item 
+bool \mbox{\hyperlink{class_a_p___airspeed___n_m_e_a_a9817166e57b90429accd22207580d273}{\+\_\+term\+\_\+is\+\_\+checksum}}
+\item 
+bool \mbox{\hyperlink{class_a_p___airspeed___n_m_e_a_a2c4e3a709447924ff9995c64a8d04f86}{\+\_\+sentence\+\_\+done}}
+\item 
+bool \mbox{\hyperlink{class_a_p___airspeed___n_m_e_a_a31fcecf2d754dba54feea6e45c82de8f}{\+\_\+sentence\+\_\+valid}}
+\item 
+\mbox{\hyperlink{class_a_p___airspeed___n_m_e_a_a5d7f7130e132ceb5d539f9b969324f9a}{sentence\+\_\+types}} \mbox{\hyperlink{class_a_p___airspeed___n_m_e_a_a4ce2bb5b2fcbfcd8f56318b67be8fec2}{\+\_\+sentence\+\_\+type}}
+\item 
+float \mbox{\hyperlink{class_a_p___airspeed___n_m_e_a_a6b0d397d275bb1ed5eaa68fc9b94b682}{\+\_\+temp\+\_\+sum}}
+\item 
+uint16\+\_\+t \mbox{\hyperlink{class_a_p___airspeed___n_m_e_a_aa27c9fd1a09a483811dc4fa23a3ec522}{\+\_\+temp\+\_\+count}}
+\item 
+float \mbox{\hyperlink{class_a_p___airspeed___n_m_e_a_a812f87916d0b3603b2b708f34a05d79f}{\+\_\+last\+\_\+temp}}
+\item 
+float \mbox{\hyperlink{class_a_p___airspeed___n_m_e_a_ada2b76ce69d0ecaebf0b573869f46d47}{\+\_\+last\+\_\+speed}}
+\item 
+uint32\+\_\+t \mbox{\hyperlink{class_a_p___airspeed___n_m_e_a_ae85068a0636c5380cef53dbe96836ae7}{\+\_\+last\+\_\+update\+\_\+ms}}
+\item 
+\mbox{\hyperlink{class_a_p___airspeed}{AP\+\_\+\+Airspeed}} \& \mbox{\hyperlink{class_a_p___airspeed___backend_a74326a8980ccbad5c30c536338728e0f}{frontend}}
+\item 
+uint8\+\_\+t \mbox{\hyperlink{class_a_p___airspeed___backend_a8eb9626a8ae72ddd723e567bb948af30}{instance}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Member Enumeration Documentation}
+\Hypertarget{class_a_p___airspeed___backend_af11600637ecb4acd86b2673f902a94ee}\index{AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}!DevType@{DevType}}
+\index{DevType@{DevType}!AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}}
+\doxysubsubsection{\texorpdfstring{DevType}{DevType}}
+{\footnotesize\ttfamily \label{class_a_p___airspeed___backend_af11600637ecb4acd86b2673f902a94ee} 
+enum class \mbox{\hyperlink{class_a_p___airspeed___backend_af11600637ecb4acd86b2673f902a94ee}{AP\+\_\+\+Airspeed\+\_\+\+Backend\+::\+Dev\+Type}}\hspace{0.3cm}{\ttfamily [strong]}, {\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{SITL@{SITL}!AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}}\index{AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}!SITL@{SITL}}}\Hypertarget{class_a_p___airspeed___backend_af11600637ecb4acd86b2673f902a94eea22fc21a8b548904810852732ff5d6723}\label{class_a_p___airspeed___backend_af11600637ecb4acd86b2673f902a94eea22fc21a8b548904810852732ff5d6723} 
+SITL&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MS4525@{MS4525}!AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}}\index{AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}!MS4525@{MS4525}}}\Hypertarget{class_a_p___airspeed___backend_af11600637ecb4acd86b2673f902a94eea9667538a4e67ae1aafa9615864118253}\label{class_a_p___airspeed___backend_af11600637ecb4acd86b2673f902a94eea9667538a4e67ae1aafa9615864118253} 
+MS4525&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MS5525@{MS5525}!AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}}\index{AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}!MS5525@{MS5525}}}\Hypertarget{class_a_p___airspeed___backend_af11600637ecb4acd86b2673f902a94eea2e0403645857d9a569b2f91453de258d}\label{class_a_p___airspeed___backend_af11600637ecb4acd86b2673f902a94eea2e0403645857d9a569b2f91453de258d} 
+MS5525&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DLVR@{DLVR}!AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}}\index{AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}!DLVR@{DLVR}}}\Hypertarget{class_a_p___airspeed___backend_af11600637ecb4acd86b2673f902a94eea7effb4e7fcdda8b1fd3bfd7e200e5011}\label{class_a_p___airspeed___backend_af11600637ecb4acd86b2673f902a94eea7effb4e7fcdda8b1fd3bfd7e200e5011} 
+DLVR&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSP@{MSP}!AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}}\index{AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}!MSP@{MSP}}}\Hypertarget{class_a_p___airspeed___backend_af11600637ecb4acd86b2673f902a94eea4b6544406098f683478fca26b2589e6d}\label{class_a_p___airspeed___backend_af11600637ecb4acd86b2673f902a94eea4b6544406098f683478fca26b2589e6d} 
+MSP&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{SDP3X@{SDP3X}!AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}}\index{AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}!SDP3X@{SDP3X}}}\Hypertarget{class_a_p___airspeed___backend_af11600637ecb4acd86b2673f902a94eea615ca81bec57e5525049213b08d085ba}\label{class_a_p___airspeed___backend_af11600637ecb4acd86b2673f902a94eea615ca81bec57e5525049213b08d085ba} 
+SDP3X&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{UAVCAN@{UAVCAN}!AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}}\index{AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}!UAVCAN@{UAVCAN}}}\Hypertarget{class_a_p___airspeed___backend_af11600637ecb4acd86b2673f902a94eeab306cf555899afdb0f7c7f50be2a2bea}\label{class_a_p___airspeed___backend_af11600637ecb4acd86b2673f902a94eeab306cf555899afdb0f7c7f50be2a2bea} 
+UAVCAN&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{ANALOG@{ANALOG}!AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}}\index{AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}!ANALOG@{ANALOG}}}\Hypertarget{class_a_p___airspeed___backend_af11600637ecb4acd86b2673f902a94eea8b7d08163aa92ed2a8aceb06b9488e60}\label{class_a_p___airspeed___backend_af11600637ecb4acd86b2673f902a94eea8b7d08163aa92ed2a8aceb06b9488e60} 
+ANALOG&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{NMEA@{NMEA}!AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}}\index{AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}!NMEA@{NMEA}}}\Hypertarget{class_a_p___airspeed___backend_af11600637ecb4acd86b2673f902a94eea462b58b8c721708ca95d4ddf1b5bcfba}\label{class_a_p___airspeed___backend_af11600637ecb4acd86b2673f902a94eea462b58b8c721708ca95d4ddf1b5bcfba} 
+NMEA&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{ASP5033@{ASP5033}!AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}}\index{AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}!ASP5033@{ASP5033}}}\Hypertarget{class_a_p___airspeed___backend_af11600637ecb4acd86b2673f902a94eead3df56ff6c7318fe1403862a0c393333}\label{class_a_p___airspeed___backend_af11600637ecb4acd86b2673f902a94eead3df56ff6c7318fe1403862a0c393333} 
+ASP5033&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{AUAV@{AUAV}!AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}}\index{AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}!AUAV@{AUAV}}}\Hypertarget{class_a_p___airspeed___backend_af11600637ecb4acd86b2673f902a94eeac3a265292d123d151f706b7c29cde48f}\label{class_a_p___airspeed___backend_af11600637ecb4acd86b2673f902a94eeac3a265292d123d151f706b7c29cde48f} 
+AUAV&\\
+\hline
+
+\end{DoxyEnumFields}
+\Hypertarget{class_a_p___airspeed___n_m_e_a_a5d7f7130e132ceb5d539f9b969324f9a}\index{AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}!sentence\_types@{sentence\_types}}
+\index{sentence\_types@{sentence\_types}!AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}}
+\doxysubsubsection{\texorpdfstring{sentence\_types}{sentence\_types}}
+{\footnotesize\ttfamily \label{class_a_p___airspeed___n_m_e_a_a5d7f7130e132ceb5d539f9b969324f9a} 
+enum \mbox{\hyperlink{class_a_p___airspeed___n_m_e_a_a5d7f7130e132ceb5d539f9b969324f9a}{AP\+\_\+\+Airspeed\+\_\+\+NMEA\+::sentence\+\_\+types}} \+: uint8\+\_\+t\hspace{0.3cm}{\ttfamily [private]}}
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{TPYE\_MTW@{TPYE\_MTW}!AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}}\index{AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}!TPYE\_MTW@{TPYE\_MTW}}}\Hypertarget{class_a_p___airspeed___n_m_e_a_a5d7f7130e132ceb5d539f9b969324f9aaf350a9647cf05aeb37766c90b9219848}\label{class_a_p___airspeed___n_m_e_a_a5d7f7130e132ceb5d539f9b969324f9aaf350a9647cf05aeb37766c90b9219848} 
+TPYE\+\_\+\+MTW&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{TYPE\_VHW@{TYPE\_VHW}!AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}}\index{AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}!TYPE\_VHW@{TYPE\_VHW}}}\Hypertarget{class_a_p___airspeed___n_m_e_a_a5d7f7130e132ceb5d539f9b969324f9aa456428bcf5b1033e3c6f04b25d4b14ea}\label{class_a_p___airspeed___n_m_e_a_a5d7f7130e132ceb5d539f9b969324f9aa456428bcf5b1033e3c6f04b25d4b14ea} 
+TYPE\+\_\+\+VHW&\\
+\hline
+
+\end{DoxyEnumFields}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_a_p___airspeed___n_m_e_a_ae516abd17f17185ed9b84ac57f422fdd}\index{AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}!AP\_Airspeed\_Backend@{AP\_Airspeed\_Backend}}
+\index{AP\_Airspeed\_Backend@{AP\_Airspeed\_Backend}!AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}}
+\doxysubsubsection{\texorpdfstring{AP\_Airspeed\_Backend()}{AP\_Airspeed\_Backend()}}
+{\footnotesize\ttfamily \label{class_a_p___airspeed___n_m_e_a_ae516abd17f17185ed9b84ac57f422fdd} 
+AP\+\_\+\+Airspeed\+\_\+\+Backend\+::\+AP\+\_\+\+Airspeed\+\_\+\+Backend (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_a_p___airspeed}{AP\+\_\+\+Airspeed}} \&}]{frontend}{, }\item[{uint8\+\_\+t}]{instance}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_a_p___airspeed___backend_a99e23da1b58749fa8d4f9e88c09954af}\index{AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}!bus\_is\_configured@{bus\_is\_configured}}
+\index{bus\_is\_configured@{bus\_is\_configured}!AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}}
+\doxysubsubsection{\texorpdfstring{bus\_is\_configured()}{bus\_is\_configured()}}
+{\footnotesize\ttfamily \label{class_a_p___airspeed___backend_a99e23da1b58749fa8d4f9e88c09954af} 
+bool AP\+\_\+\+Airspeed\+\_\+\+Backend\+::bus\+\_\+is\+\_\+configured (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\Hypertarget{class_a_p___airspeed___n_m_e_a_a4cd14038ceedd48657afa4548117e69e}\index{AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}!decode@{decode}}
+\index{decode@{decode}!AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}}
+\doxysubsubsection{\texorpdfstring{decode()}{decode()}}
+{\footnotesize\ttfamily \label{class_a_p___airspeed___n_m_e_a_a4cd14038ceedd48657afa4548117e69e} 
+bool AP\+\_\+\+Airspeed\+\_\+\+NMEA\+::decode (\begin{DoxyParamCaption}\item[{char}]{c}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___airspeed___n_m_e_a_a48467c9ae66f32269784ff4c490058a0}\index{AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}!decode\_latest\_term@{decode\_latest\_term}}
+\index{decode\_latest\_term@{decode\_latest\_term}!AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}}
+\doxysubsubsection{\texorpdfstring{decode\_latest\_term()}{decode\_latest\_term()}}
+{\footnotesize\ttfamily \label{class_a_p___airspeed___n_m_e_a_a48467c9ae66f32269784ff4c490058a0} 
+bool AP\+\_\+\+Airspeed\+\_\+\+NMEA\+::decode\+\_\+latest\+\_\+term (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___airspeed___backend_a77ded2617d24188794cea15ca8d14a7e}\index{AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}!disable\_voltage\_correction@{disable\_voltage\_correction}}
+\index{disable\_voltage\_correction@{disable\_voltage\_correction}!AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}}
+\doxysubsubsection{\texorpdfstring{disable\_voltage\_correction()}{disable\_voltage\_correction()}}
+{\footnotesize\ttfamily \label{class_a_p___airspeed___backend_a77ded2617d24188794cea15ca8d14a7e} 
+bool AP\+\_\+\+Airspeed\+\_\+\+Backend\+::disable\+\_\+voltage\+\_\+correction (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\Hypertarget{class_a_p___airspeed___n_m_e_a_ab2339e074495100c44cc64b9d2a26576}\index{AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}!get\_airspeed@{get\_airspeed}}
+\index{get\_airspeed@{get\_airspeed}!AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}}
+\doxysubsubsection{\texorpdfstring{get\_airspeed()}{get\_airspeed()}}
+{\footnotesize\ttfamily \label{class_a_p___airspeed___n_m_e_a_ab2339e074495100c44cc64b9d2a26576} 
+bool AP\+\_\+\+Airspeed\+\_\+\+NMEA\+::get\+\_\+airspeed (\begin{DoxyParamCaption}\item[{float \&}]{airspeed}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Reimplemented from \mbox{\hyperlink{class_a_p___airspeed___backend_a80325707842252be140a6add3362e52f}{AP\+\_\+\+Airspeed\+\_\+\+Backend}}.
+
+\Hypertarget{class_a_p___airspeed___backend_a3376c50d39c5a682bdb4c7e7ed4ad9d3}\index{AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}!get\_airspeed\_ratio@{get\_airspeed\_ratio}}
+\index{get\_airspeed\_ratio@{get\_airspeed\_ratio}!AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}}
+\doxysubsubsection{\texorpdfstring{get\_airspeed\_ratio()}{get\_airspeed\_ratio()}}
+{\footnotesize\ttfamily \label{class_a_p___airspeed___backend_a3376c50d39c5a682bdb4c7e7ed4ad9d3} 
+float AP\+\_\+\+Airspeed\+\_\+\+Backend\+::get\+\_\+airspeed\+\_\+ratio (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\Hypertarget{class_a_p___airspeed___backend_a03d78e02f280fca3e5ca6f920396ff8d}\index{AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}!get\_bus@{get\_bus}}
+\index{get\_bus@{get\_bus}!AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}}
+\doxysubsubsection{\texorpdfstring{get\_bus()}{get\_bus()}}
+{\footnotesize\ttfamily \label{class_a_p___airspeed___backend_a03d78e02f280fca3e5ca6f920396ff8d} 
+uint8\+\_\+t AP\+\_\+\+Airspeed\+\_\+\+Backend\+::get\+\_\+bus (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\Hypertarget{class_a_p___airspeed___backend_ab240679cb0ed94c70730cd4cb76382ec}\index{AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}!get\_differential\_pressure@{get\_differential\_pressure}}
+\index{get\_differential\_pressure@{get\_differential\_pressure}!AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}}
+\doxysubsubsection{\texorpdfstring{get\_differential\_pressure()}{get\_differential\_pressure()}}
+{\footnotesize\ttfamily \label{class_a_p___airspeed___backend_ab240679cb0ed94c70730cd4cb76382ec} 
+virtual bool AP\+\_\+\+Airspeed\+\_\+\+Backend\+::get\+\_\+differential\+\_\+pressure (\begin{DoxyParamCaption}\item[{float \&}]{pressure}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}, {\ttfamily [inherited]}}
+
+
+
+Reimplemented in \mbox{\hyperlink{class_a_p___airspeed___analog_a6e7b989caea71bd6000bb3b0f0d80e0e}{AP\+\_\+\+Airspeed\+\_\+\+Analog}}, \mbox{\hyperlink{class_a_p___airspeed___a_s_p5033_a5b84c68d5d2fc870151aa33d8df645a6}{AP\+\_\+\+Airspeed\+\_\+\+ASP5033}}, \mbox{\hyperlink{class_a_p___airspeed___a_u_a_v_a09ad6849255897b3c58b1f3efc26444d}{AP\+\_\+\+Airspeed\+\_\+\+AUAV}}, \mbox{\hyperlink{class_a_p___airspeed___d_l_v_r_ab62a31de8ddc1dc96e26b00876f54a99}{AP\+\_\+\+Airspeed\+\_\+\+DLVR}}, \mbox{\hyperlink{class_a_p___airspeed___m_s4525_a3cf8acd4abd23d999ca7c657a681874f}{AP\+\_\+\+Airspeed\+\_\+\+MS4525}}, \mbox{\hyperlink{class_a_p___airspeed___m_s5525_abb425adafd4607f3bf2e1d0952e66357}{AP\+\_\+\+Airspeed\+\_\+\+MS5525}}, and \mbox{\hyperlink{class_a_p___airspeed___s_d_p3_x_a584fa1acceb59929a30400e709c9ffe8}{AP\+\_\+\+Airspeed\+\_\+\+SDP3X}}.
+
+\Hypertarget{class_a_p___airspeed___backend_a2b32183f8cbbce8b7d2be686e18b6239}\index{AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}!get\_instance@{get\_instance}}
+\index{get\_instance@{get\_instance}!AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}}
+\doxysubsubsection{\texorpdfstring{get\_instance()}{get\_instance()}}
+{\footnotesize\ttfamily \label{class_a_p___airspeed___backend_a2b32183f8cbbce8b7d2be686e18b6239} 
+uint8\+\_\+t AP\+\_\+\+Airspeed\+\_\+\+Backend\+::get\+\_\+instance (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\Hypertarget{class_a_p___airspeed___backend_af78414057efaac395025d27872ab4a86}\index{AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}!get\_pin@{get\_pin}}
+\index{get\_pin@{get\_pin}!AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}}
+\doxysubsubsection{\texorpdfstring{get\_pin()}{get\_pin()}}
+{\footnotesize\ttfamily \label{class_a_p___airspeed___backend_af78414057efaac395025d27872ab4a86} 
+int8\+\_\+t AP\+\_\+\+Airspeed\+\_\+\+Backend\+::get\+\_\+pin (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\Hypertarget{class_a_p___airspeed___backend_afcf4ff84af40538f4538afc2603636f2}\index{AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}!get\_psi\_range@{get\_psi\_range}}
+\index{get\_psi\_range@{get\_psi\_range}!AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}}
+\doxysubsubsection{\texorpdfstring{get\_psi\_range()}{get\_psi\_range()}}
+{\footnotesize\ttfamily \label{class_a_p___airspeed___backend_afcf4ff84af40538f4538afc2603636f2} 
+float AP\+\_\+\+Airspeed\+\_\+\+Backend\+::get\+\_\+psi\+\_\+range (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\Hypertarget{class_a_p___airspeed___n_m_e_a_af973facf140acb991e19be446842fa74}\index{AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}!get\_temperature@{get\_temperature}}
+\index{get\_temperature@{get\_temperature}!AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}}
+\doxysubsubsection{\texorpdfstring{get\_temperature()}{get\_temperature()}}
+{\footnotesize\ttfamily \label{class_a_p___airspeed___n_m_e_a_af973facf140acb991e19be446842fa74} 
+bool AP\+\_\+\+Airspeed\+\_\+\+NMEA\+::get\+\_\+temperature (\begin{DoxyParamCaption}\item[{float \&}]{temperature}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{class_a_p___airspeed___backend_ab0e4ed6819fefd4da1c7a8e30a595186}{AP\+\_\+\+Airspeed\+\_\+\+Backend}}.
+
+\Hypertarget{class_a_p___airspeed___backend_a0994e5f3ebeece5007315c01bfba8093}\index{AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}!get\_tube\_order@{get\_tube\_order}}
+\index{get\_tube\_order@{get\_tube\_order}!AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}}
+\doxysubsubsection{\texorpdfstring{get\_tube\_order()}{get\_tube\_order()}}
+{\footnotesize\ttfamily \label{class_a_p___airspeed___backend_a0994e5f3ebeece5007315c01bfba8093} 
+\mbox{\hyperlink{class_a_p___airspeed_a5fe60e527bcf3fc74c5e08b6d3f14e79}{AP\+\_\+\+Airspeed\+::pitot\+\_\+tube\+\_\+order}} AP\+\_\+\+Airspeed\+\_\+\+Backend\+::get\+\_\+tube\+\_\+order (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\Hypertarget{class_a_p___airspeed___backend_a669905425db7a26691423a20b33efa80}\index{AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}!handle\_msp@{handle\_msp}}
+\index{handle\_msp@{handle\_msp}!AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}}
+\doxysubsubsection{\texorpdfstring{handle\_msp()}{handle\_msp()}}
+{\footnotesize\ttfamily \label{class_a_p___airspeed___backend_a669905425db7a26691423a20b33efa80} 
+virtual void AP\+\_\+\+Airspeed\+\_\+\+Backend\+::handle\+\_\+msp (\begin{DoxyParamCaption}\item[{const MSP\+::msp\+\_\+airspeed\+\_\+data\+\_\+message\+\_\+t \&}]{pkt}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}, {\ttfamily [inherited]}}
+
+\Hypertarget{class_a_p___airspeed___n_m_e_a_a57508d9bf52e84cd94e7e7fb4fba128d}\index{AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}!has\_airspeed@{has\_airspeed}}
+\index{has\_airspeed@{has\_airspeed}!AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}}
+\doxysubsubsection{\texorpdfstring{has\_airspeed()}{has\_airspeed()}}
+{\footnotesize\ttfamily \label{class_a_p___airspeed___n_m_e_a_a57508d9bf52e84cd94e7e7fb4fba128d} 
+bool AP\+\_\+\+Airspeed\+\_\+\+NMEA\+::has\+\_\+airspeed (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Reimplemented from \mbox{\hyperlink{class_a_p___airspeed___backend_ab33e51a7fb245bc2ccb174ae72713afe}{AP\+\_\+\+Airspeed\+\_\+\+Backend}}.
+
+\Hypertarget{class_a_p___airspeed___n_m_e_a_ae5f167771b7256f988981a3a3fa7eccf}\index{AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}!init@{init}}
+\index{init@{init}!AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}}
+\doxysubsubsection{\texorpdfstring{init()}{init()}}
+{\footnotesize\ttfamily \label{class_a_p___airspeed___n_m_e_a_ae5f167771b7256f988981a3a3fa7eccf} 
+bool AP\+\_\+\+Airspeed\+\_\+\+NMEA\+::init (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{class_a_p___airspeed___backend_a7eb6ac6b2e7d860ad1e8a556c0b77701}{AP\+\_\+\+Airspeed\+\_\+\+Backend}}.
+
+\Hypertarget{class_a_p___airspeed___backend_aa802950c7cb4241e7346b401ef14dced}\index{AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}!set\_bus\_id@{set\_bus\_id}}
+\index{set\_bus\_id@{set\_bus\_id}!AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}}
+\doxysubsubsection{\texorpdfstring{set\_bus\_id()}{set\_bus\_id()}}
+{\footnotesize\ttfamily \label{class_a_p___airspeed___backend_aa802950c7cb4241e7346b401ef14dced} 
+void AP\+\_\+\+Airspeed\+\_\+\+Backend\+::set\+\_\+bus\+\_\+id (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{id}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\Hypertarget{class_a_p___airspeed___backend_a7d6e6175c737c226f0c1888b9c417005}\index{AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}!set\_use@{set\_use}}
+\index{set\_use@{set\_use}!AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}}
+\doxysubsubsection{\texorpdfstring{set\_use()}{set\_use()}}
+{\footnotesize\ttfamily \label{class_a_p___airspeed___backend_a7d6e6175c737c226f0c1888b9c417005} 
+void AP\+\_\+\+Airspeed\+\_\+\+Backend\+::set\+\_\+use (\begin{DoxyParamCaption}\item[{int8\+\_\+t}]{use}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\Hypertarget{class_a_p___airspeed___backend_a3122a78c7444c353c811a15e9c9c926a}\index{AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}!set\_use\_zero\_offset@{set\_use\_zero\_offset}}
+\index{set\_use\_zero\_offset@{set\_use\_zero\_offset}!AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}}
+\doxysubsubsection{\texorpdfstring{set\_use\_zero\_offset()}{set\_use\_zero\_offset()}}
+{\footnotesize\ttfamily \label{class_a_p___airspeed___backend_a3122a78c7444c353c811a15e9c9c926a} 
+void AP\+\_\+\+Airspeed\+\_\+\+Backend\+::set\+\_\+use\+\_\+zero\+\_\+offset (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{class_a_p___airspeed___n_m_e_a_a97d9f6686546198167d0d9192ef191f5}\index{AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}!\_checksum@{\_checksum}}
+\index{\_checksum@{\_checksum}!AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}}
+\doxysubsubsection{\texorpdfstring{\_checksum}{\_checksum}}
+{\footnotesize\ttfamily \label{class_a_p___airspeed___n_m_e_a_a97d9f6686546198167d0d9192ef191f5} 
+uint8\+\_\+t AP\+\_\+\+Airspeed\+\_\+\+NMEA\+::\+\_\+checksum\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___airspeed___n_m_e_a_ada2b76ce69d0ecaebf0b573869f46d47}\index{AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}!\_last\_speed@{\_last\_speed}}
+\index{\_last\_speed@{\_last\_speed}!AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}}
+\doxysubsubsection{\texorpdfstring{\_last\_speed}{\_last\_speed}}
+{\footnotesize\ttfamily \label{class_a_p___airspeed___n_m_e_a_ada2b76ce69d0ecaebf0b573869f46d47} 
+float AP\+\_\+\+Airspeed\+\_\+\+NMEA\+::\+\_\+last\+\_\+speed\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___airspeed___n_m_e_a_a812f87916d0b3603b2b708f34a05d79f}\index{AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}!\_last\_temp@{\_last\_temp}}
+\index{\_last\_temp@{\_last\_temp}!AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}}
+\doxysubsubsection{\texorpdfstring{\_last\_temp}{\_last\_temp}}
+{\footnotesize\ttfamily \label{class_a_p___airspeed___n_m_e_a_a812f87916d0b3603b2b708f34a05d79f} 
+float AP\+\_\+\+Airspeed\+\_\+\+NMEA\+::\+\_\+last\+\_\+temp\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___airspeed___n_m_e_a_ae85068a0636c5380cef53dbe96836ae7}\index{AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}!\_last\_update\_ms@{\_last\_update\_ms}}
+\index{\_last\_update\_ms@{\_last\_update\_ms}!AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}}
+\doxysubsubsection{\texorpdfstring{\_last\_update\_ms}{\_last\_update\_ms}}
+{\footnotesize\ttfamily \label{class_a_p___airspeed___n_m_e_a_ae85068a0636c5380cef53dbe96836ae7} 
+uint32\+\_\+t AP\+\_\+\+Airspeed\+\_\+\+NMEA\+::\+\_\+last\+\_\+update\+\_\+ms\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___airspeed___n_m_e_a_a2c4e3a709447924ff9995c64a8d04f86}\index{AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}!\_sentence\_done@{\_sentence\_done}}
+\index{\_sentence\_done@{\_sentence\_done}!AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}}
+\doxysubsubsection{\texorpdfstring{\_sentence\_done}{\_sentence\_done}}
+{\footnotesize\ttfamily \label{class_a_p___airspeed___n_m_e_a_a2c4e3a709447924ff9995c64a8d04f86} 
+bool AP\+\_\+\+Airspeed\+\_\+\+NMEA\+::\+\_\+sentence\+\_\+done\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___airspeed___n_m_e_a_a4ce2bb5b2fcbfcd8f56318b67be8fec2}\index{AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}!\_sentence\_type@{\_sentence\_type}}
+\index{\_sentence\_type@{\_sentence\_type}!AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}}
+\doxysubsubsection{\texorpdfstring{\_sentence\_type}{\_sentence\_type}}
+{\footnotesize\ttfamily \label{class_a_p___airspeed___n_m_e_a_a4ce2bb5b2fcbfcd8f56318b67be8fec2} 
+\mbox{\hyperlink{class_a_p___airspeed___n_m_e_a_a5d7f7130e132ceb5d539f9b969324f9a}{sentence\+\_\+types}} AP\+\_\+\+Airspeed\+\_\+\+NMEA\+::\+\_\+sentence\+\_\+type\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___airspeed___n_m_e_a_a31fcecf2d754dba54feea6e45c82de8f}\index{AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}!\_sentence\_valid@{\_sentence\_valid}}
+\index{\_sentence\_valid@{\_sentence\_valid}!AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}}
+\doxysubsubsection{\texorpdfstring{\_sentence\_valid}{\_sentence\_valid}}
+{\footnotesize\ttfamily \label{class_a_p___airspeed___n_m_e_a_a31fcecf2d754dba54feea6e45c82de8f} 
+bool AP\+\_\+\+Airspeed\+\_\+\+NMEA\+::\+\_\+sentence\+\_\+valid\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___airspeed___n_m_e_a_a84758ac9ee6b82a511180325c77829d1}\index{AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}!\_speed@{\_speed}}
+\index{\_speed@{\_speed}!AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}}
+\doxysubsubsection{\texorpdfstring{\_speed}{\_speed}}
+{\footnotesize\ttfamily \label{class_a_p___airspeed___n_m_e_a_a84758ac9ee6b82a511180325c77829d1} 
+float AP\+\_\+\+Airspeed\+\_\+\+NMEA\+::\+\_\+speed\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___airspeed___n_m_e_a_af0fe9329cb0aea94df89b3eca11af09f}\index{AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}!\_temp@{\_temp}}
+\index{\_temp@{\_temp}!AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}}
+\doxysubsubsection{\texorpdfstring{\_temp}{\_temp}}
+{\footnotesize\ttfamily \label{class_a_p___airspeed___n_m_e_a_af0fe9329cb0aea94df89b3eca11af09f} 
+float AP\+\_\+\+Airspeed\+\_\+\+NMEA\+::\+\_\+temp\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___airspeed___n_m_e_a_aa27c9fd1a09a483811dc4fa23a3ec522}\index{AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}!\_temp\_count@{\_temp\_count}}
+\index{\_temp\_count@{\_temp\_count}!AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}}
+\doxysubsubsection{\texorpdfstring{\_temp\_count}{\_temp\_count}}
+{\footnotesize\ttfamily \label{class_a_p___airspeed___n_m_e_a_aa27c9fd1a09a483811dc4fa23a3ec522} 
+uint16\+\_\+t AP\+\_\+\+Airspeed\+\_\+\+NMEA\+::\+\_\+temp\+\_\+count\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___airspeed___n_m_e_a_a6b0d397d275bb1ed5eaa68fc9b94b682}\index{AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}!\_temp\_sum@{\_temp\_sum}}
+\index{\_temp\_sum@{\_temp\_sum}!AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}}
+\doxysubsubsection{\texorpdfstring{\_temp\_sum}{\_temp\_sum}}
+{\footnotesize\ttfamily \label{class_a_p___airspeed___n_m_e_a_a6b0d397d275bb1ed5eaa68fc9b94b682} 
+float AP\+\_\+\+Airspeed\+\_\+\+NMEA\+::\+\_\+temp\+\_\+sum\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___airspeed___n_m_e_a_aaa2412d79a4dd6add95b0abdd5a62c0a}\index{AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}!\_term@{\_term}}
+\index{\_term@{\_term}!AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}}
+\doxysubsubsection{\texorpdfstring{\_term}{\_term}}
+{\footnotesize\ttfamily \label{class_a_p___airspeed___n_m_e_a_aaa2412d79a4dd6add95b0abdd5a62c0a} 
+char AP\+\_\+\+Airspeed\+\_\+\+NMEA\+::\+\_\+term\mbox{[}15\mbox{]}\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___airspeed___n_m_e_a_a9817166e57b90429accd22207580d273}\index{AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}!\_term\_is\_checksum@{\_term\_is\_checksum}}
+\index{\_term\_is\_checksum@{\_term\_is\_checksum}!AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}}
+\doxysubsubsection{\texorpdfstring{\_term\_is\_checksum}{\_term\_is\_checksum}}
+{\footnotesize\ttfamily \label{class_a_p___airspeed___n_m_e_a_a9817166e57b90429accd22207580d273} 
+bool AP\+\_\+\+Airspeed\+\_\+\+NMEA\+::\+\_\+term\+\_\+is\+\_\+checksum\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___airspeed___n_m_e_a_a790ea53bdbd0cd43880f323b230a7c19}\index{AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}!\_term\_number@{\_term\_number}}
+\index{\_term\_number@{\_term\_number}!AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}}
+\doxysubsubsection{\texorpdfstring{\_term\_number}{\_term\_number}}
+{\footnotesize\ttfamily \label{class_a_p___airspeed___n_m_e_a_a790ea53bdbd0cd43880f323b230a7c19} 
+uint8\+\_\+t AP\+\_\+\+Airspeed\+\_\+\+NMEA\+::\+\_\+term\+\_\+number\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___airspeed___n_m_e_a_ac35f2375b6b0a2049fff293e3b9f763c}\index{AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}!\_term\_offset@{\_term\_offset}}
+\index{\_term\_offset@{\_term\_offset}!AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}}
+\doxysubsubsection{\texorpdfstring{\_term\_offset}{\_term\_offset}}
+{\footnotesize\ttfamily \label{class_a_p___airspeed___n_m_e_a_ac35f2375b6b0a2049fff293e3b9f763c} 
+uint8\+\_\+t AP\+\_\+\+Airspeed\+\_\+\+NMEA\+::\+\_\+term\+\_\+offset\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___airspeed___n_m_e_a_a61b883ec638ba8173139d90efd0c3e5e}\index{AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}!\_uart@{\_uart}}
+\index{\_uart@{\_uart}!AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}}
+\doxysubsubsection{\texorpdfstring{\_uart}{\_uart}}
+{\footnotesize\ttfamily \label{class_a_p___airspeed___n_m_e_a_a61b883ec638ba8173139d90efd0c3e5e} 
+AP\+\_\+\+HAL\+::\+UARTDriver\texorpdfstring{$\ast$}{*} AP\+\_\+\+Airspeed\+\_\+\+NMEA\+::\+\_\+uart = nullptr\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___airspeed___backend_a74326a8980ccbad5c30c536338728e0f}\index{AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}!frontend@{frontend}}
+\index{frontend@{frontend}!AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}}
+\doxysubsubsection{\texorpdfstring{frontend}{frontend}}
+{\footnotesize\ttfamily \label{class_a_p___airspeed___backend_a74326a8980ccbad5c30c536338728e0f} 
+\mbox{\hyperlink{class_a_p___airspeed}{AP\+\_\+\+Airspeed}}\& AP\+\_\+\+Airspeed\+\_\+\+Backend\+::frontend\hspace{0.3cm}{\ttfamily [private]}, {\ttfamily [inherited]}}
+
+\Hypertarget{class_a_p___airspeed___backend_a8eb9626a8ae72ddd723e567bb948af30}\index{AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}!instance@{instance}}
+\index{instance@{instance}!AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}}
+\doxysubsubsection{\texorpdfstring{instance}{instance}}
+{\footnotesize\ttfamily \label{class_a_p___airspeed___backend_a8eb9626a8ae72ddd723e567bb948af30} 
+uint8\+\_\+t AP\+\_\+\+Airspeed\+\_\+\+Backend\+::instance\hspace{0.3cm}{\ttfamily [private]}, {\ttfamily [inherited]}}
+
+\Hypertarget{class_a_p___airspeed___backend_aa91c99a5cfb37eda9bcd49537b5afe25}\index{AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}!sem@{sem}}
+\index{sem@{sem}!AP\_Airspeed\_NMEA@{AP\_Airspeed\_NMEA}}
+\doxysubsubsection{\texorpdfstring{sem}{sem}}
+{\footnotesize\ttfamily \label{class_a_p___airspeed___backend_aa91c99a5cfb37eda9bcd49537b5afe25} 
+HAL\+\_\+\+Semaphore AP\+\_\+\+Airspeed\+\_\+\+Backend\+::sem\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+/\+Users/ywm/\+Desktop/\+Flight/ardupilot/libraries/\+AP\+\_\+\+Airspeed/\mbox{\hyperlink{_a_p___airspeed___n_m_e_a_8h}{AP\+\_\+\+Airspeed\+\_\+\+NMEA.\+h}}\end{DoxyCompactItemize}

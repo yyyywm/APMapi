@@ -1,0 +1,79 @@
+\doxysection{AP\+\_\+\+Compass\+\_\+\+BMM150.\+h}
+\hypertarget{_a_p___compass___b_m_m150_8h_source}{}\label{_a_p___compass___b_m_m150_8h_source}\index{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Compass/AP\_Compass\_BMM150.h@{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Compass/AP\_Compass\_BMM150.h}}
+\mbox{\hyperlink{_a_p___compass___b_m_m150_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ *\ Copyright\ (C)\ 2016\ \ Intel\ Corporation.\ All\ rights\ reserved.}}
+\DoxyCodeLine{00003\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ *\ This\ file\ is\ free\ software:\ you\ can\ redistribute\ it\ and/or\ modify\ it}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ *\ under\ the\ terms\ of\ the\ GNU\ General\ Public\ License\ as\ published\ by\ the}}
+\DoxyCodeLine{00006\ \textcolor{comment}{\ *\ Free\ Software\ Foundation,\ either\ version\ 3\ of\ the\ License,\ or}}
+\DoxyCodeLine{00007\ \textcolor{comment}{\ *\ (at\ your\ option)\ any\ later\ version.}}
+\DoxyCodeLine{00008\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00009\ \textcolor{comment}{\ *\ This\ file\ is\ distributed\ in\ the\ hope\ that\ it\ will\ be\ useful,\ but}}
+\DoxyCodeLine{00010\ \textcolor{comment}{\ *\ WITHOUT\ ANY\ WARRANTY;\ without\ even\ the\ implied\ warranty\ of}}
+\DoxyCodeLine{00011\ \textcolor{comment}{\ *\ MERCHANTABILITY\ or\ FITNESS\ FOR\ A\ PARTICULAR\ PURPOSE.}}
+\DoxyCodeLine{00012\ \textcolor{comment}{\ *\ See\ the\ GNU\ General\ Public\ License\ for\ more\ details.}}
+\DoxyCodeLine{00013\ \textcolor{comment}{\ *}}
+\DoxyCodeLine{00014\ \textcolor{comment}{\ *\ You\ should\ have\ received\ a\ copy\ of\ the\ GNU\ General\ Public\ License\ along}}
+\DoxyCodeLine{00015\ \textcolor{comment}{\ *\ with\ this\ program.\ \ If\ not,\ see\ <http://www.gnu.org/licenses/>.}}
+\DoxyCodeLine{00016\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_a_p___compass__config_8h}{AP\_Compass\_config.h}}"{}}}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#if\ AP\_COMPASS\_BMM150\_ENABLED}}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#include\ <AP\_Common/AP\_Common.h>}}
+\DoxyCodeLine{00024\ \textcolor{preprocessor}{\#include\ <AP\_HAL/AP\_HAL.h>}}
+\DoxyCodeLine{00025\ \textcolor{preprocessor}{\#include\ <AP\_HAL/Device.h>}}
+\DoxyCodeLine{00026\ \textcolor{preprocessor}{\#include\ <AP\_Math/AP\_Math.h>}}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00028\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_a_p___compass_8h}{AP\_Compass.h}}"{}}}
+\DoxyCodeLine{00029\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_a_p___compass___backend_8h}{AP\_Compass\_Backend.h}}"{}}}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ \textcolor{preprocessor}{\#define\ BMM150\_I2C\_ADDR\_MIN\ 0x10}}
+\DoxyCodeLine{00032\ \textcolor{preprocessor}{\#define\ BMM150\_I2C\_ADDR\_MAX\ 0x13}}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00034\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_a_p___compass___b_m_m150_a1f8fc013b21735de2eb0c74ddd4c7798}{AP\_Compass\_BMM150}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{class_a_p___compass___backend_aea87b2cf34b41d1bdafccc3d04ced53b}{AP\_Compass\_Backend}}}
+\DoxyCodeLine{00035\ \{}
+\DoxyCodeLine{00036\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{keyword}{static}\ \mbox{\hyperlink{class_a_p___compass___backend_aea87b2cf34b41d1bdafccc3d04ced53b}{AP\_Compass\_Backend}}\ *\mbox{\hyperlink{class_a_p___compass___b_m_m150_a092a9832f133170667ab82d8333bac67}{probe}}(AP\_HAL::OwnPtr<AP\_HAL::Device>\ dev,\ \textcolor{keywordtype}{bool}\ force\_external,\ \textcolor{keyword}{enum}\ Rotation\ rotation);}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00039\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___compass___b_m_m150_a3818f1d50b0d1095a33b6991f3a46a99}{read}}()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{constexpr}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *\mbox{\hyperlink{class_a_p___compass___b_m_m150_a5be41859b7397dcd1f441ace20cbc3f0}{name}}\ =\ \textcolor{stringliteral}{"{}BMM150"{}};}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00043\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00044\ \ \ \ \ \mbox{\hyperlink{class_a_p___compass___b_m_m150_a1f8fc013b21735de2eb0c74ddd4c7798}{AP\_Compass\_BMM150}}(AP\_HAL::OwnPtr<AP\_HAL::Device>\ dev,\ \textcolor{keywordtype}{bool}\ force\_external,\ \textcolor{keyword}{enum}\ Rotation\ rotation);}
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00049\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___compass___b_m_m150_abbf9a3c627c7226835bc4ec7a346f221}{init}}();}
+\DoxyCodeLine{00050\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___compass___b_m_m150_a96b1e2aac46938ae46e0f1b99a87b963}{\_update}}();}
+\DoxyCodeLine{00051\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___compass___b_m_m150_a4bb79c52946190d7e4c00e3f45106395}{\_load\_trim\_values}}();}
+\DoxyCodeLine{00052\ \ \ \ \ int16\_t\ \mbox{\hyperlink{class_a_p___compass___b_m_m150_af067bf1da3f4fae26b5e25680e67831c}{\_compensate\_xy}}(int16\_t\ xy,\ uint32\_t\ rhall,\ int32\_t\ txy1,\ int32\_t\ txy2)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00053\ \ \ \ \ int16\_t\ \mbox{\hyperlink{class_a_p___compass___b_m_m150_a3be7cdeec50640eb46b8e4d2c6c05699}{\_compensate\_z}}(int16\_t\ z,\ uint32\_t\ rhall)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00055\ \ \ \ \ AP\_HAL::OwnPtr<AP\_HAL::Device>\ \mbox{\hyperlink{class_a_p___compass___b_m_m150_a28552f35e5050e731783aaf4d2cac6bd}{\_dev}};}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00057\ \ \ \ \ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00058\ \ \ \ \ \ \ \ \ int8\_t\ \mbox{\hyperlink{class_a_p___compass___b_m_m150_a351f3410bd4767942b4b60786160e076}{x1}};}
+\DoxyCodeLine{00059\ \ \ \ \ \ \ \ \ int8\_t\ \mbox{\hyperlink{class_a_p___compass___b_m_m150_a299526442dd2d3ef62116f79c77d7d79}{y1}};}
+\DoxyCodeLine{00060\ \ \ \ \ \ \ \ \ int8\_t\ \mbox{\hyperlink{class_a_p___compass___b_m_m150_a42877e5355b5223fcef60e0711c7286c}{x2}};}
+\DoxyCodeLine{00061\ \ \ \ \ \ \ \ \ int8\_t\ \mbox{\hyperlink{class_a_p___compass___b_m_m150_affa0b8353ca71fe37e868fe944a112d8}{y2}};}
+\DoxyCodeLine{00062\ \ \ \ \ \ \ \ \ uint16\_t\ \mbox{\hyperlink{class_a_p___compass___b_m_m150_a0010dc362543aa6bd70e12405267bb37}{z1}};}
+\DoxyCodeLine{00063\ \ \ \ \ \ \ \ \ int16\_t\ \mbox{\hyperlink{class_a_p___compass___b_m_m150_aa1e62348ea45399215ad36989ef7f644}{z2}};}
+\DoxyCodeLine{00064\ \ \ \ \ \ \ \ \ int16\_t\ \mbox{\hyperlink{class_a_p___compass___b_m_m150_ab9896741c3ab42543641c8d2cf32f771}{z3}};}
+\DoxyCodeLine{00065\ \ \ \ \ \ \ \ \ int16\_t\ \mbox{\hyperlink{class_a_p___compass___b_m_m150_ae18c0c7e06fdec6cbcb39c49a381cf33}{z4}};}
+\DoxyCodeLine{00066\ \ \ \ \ \ \ \ \ uint8\_t\ \mbox{\hyperlink{class_a_p___compass___b_m_m150_a9090b005c7ec55dbcf879058ce667ed1}{xy1}};}
+\DoxyCodeLine{00067\ \ \ \ \ \ \ \ \ int8\_t\ \mbox{\hyperlink{class_a_p___compass___b_m_m150_a8ac0e1d3769344c7082b45d8725111f9}{xy2}};}
+\DoxyCodeLine{00068\ \ \ \ \ \ \ \ \ uint16\_t\ \mbox{\hyperlink{class_a_p___compass___b_m_m150_a6e63223ad2e45a35234a7a3b64648108}{xyz1}};}
+\DoxyCodeLine{00069\ \ \ \ \ \}\ \mbox{\hyperlink{class_a_p___compass___b_m_m150_adc0b2891436ca0b951a3f9ce308e9c54}{\_dig}};}
+\DoxyCodeLine{00070\ }
+\DoxyCodeLine{00071\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{class_a_p___compass___b_m_m150_a7914ad2239fdb12d4d0c3343bf80a493}{\_last\_read\_ms}};}
+\DoxyCodeLine{00072\ \ \ \ \ \textcolor{keyword}{enum}\ Rotation\ \mbox{\hyperlink{class_a_p___compass___b_m_m150_a4dfb8c66f6e913f683ef5b96c2b7e90e}{\_rotation}};}
+\DoxyCodeLine{00073\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___compass___b_m_m150_a781ee464990b4e5a1dd6f546d5295d7e}{\_force\_external}};}
+\DoxyCodeLine{00074\ \};}
+\DoxyCodeLine{00075\ }
+\DoxyCodeLine{00076\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ AP\_COMPASS\_BMM150\_ENABLED}}
+
+\end{DoxyCode}

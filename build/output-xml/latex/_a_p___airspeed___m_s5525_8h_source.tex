@@ -1,0 +1,90 @@
+\doxysection{AP\+\_\+\+Airspeed\+\_\+\+MS5525.\+h}
+\hypertarget{_a_p___airspeed___m_s5525_8h_source}{}\label{_a_p___airspeed___m_s5525_8h_source}\index{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Airspeed/AP\_Airspeed\_MS5525.h@{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Airspeed/AP\_Airspeed\_MS5525.h}}
+\mbox{\hyperlink{_a_p___airspeed___m_s5525_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ \ \ This\ program\ is\ free\ software:\ you\ can\ redistribute\ it\ and/or\ modify}}
+\DoxyCodeLine{00003\ \textcolor{comment}{\ \ \ it\ under\ the\ terms\ of\ the\ GNU\ General\ Public\ License\ as\ published\ by}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ \ \ the\ Free\ Software\ Foundation,\ either\ version\ 3\ of\ the\ License,\ or}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ \ \ (at\ your\ option)\ any\ later\ version.}}
+\DoxyCodeLine{00006\ \textcolor{comment}{}}
+\DoxyCodeLine{00007\ \textcolor{comment}{\ \ \ This\ program\ is\ distributed\ in\ the\ hope\ that\ it\ will\ be\ useful,}}
+\DoxyCodeLine{00008\ \textcolor{comment}{\ \ \ but\ WITHOUT\ ANY\ WARRANTY;\ without\ even\ the\ implied\ warranty\ of}}
+\DoxyCodeLine{00009\ \textcolor{comment}{\ \ \ MERCHANTABILITY\ or\ FITNESS\ FOR\ A\ PARTICULAR\ PURPOSE.\ \ See\ the}}
+\DoxyCodeLine{00010\ \textcolor{comment}{\ \ \ GNU\ General\ Public\ License\ for\ more\ details.}}
+\DoxyCodeLine{00011\ \textcolor{comment}{}}
+\DoxyCodeLine{00012\ \textcolor{comment}{\ \ \ You\ should\ have\ received\ a\ copy\ of\ the\ GNU\ General\ Public\ License}}
+\DoxyCodeLine{00013\ \textcolor{comment}{\ \ \ along\ with\ this\ program.\ \ If\ not,\ see\ <http://www.gnu.org/licenses/>.}}
+\DoxyCodeLine{00014\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00018\ \textcolor{comment}{\ \ backend\ driver\ for\ airspeed\ from\ I2C}}
+\DoxyCodeLine{00019\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_a_p___airspeed__config_8h}{AP\_Airspeed\_config.h}}"{}}}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#if\ AP\_AIRSPEED\_MS5525\_ENABLED}}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ \textcolor{preprocessor}{\#include\ <AP\_HAL/AP\_HAL.h>}}
+\DoxyCodeLine{00026\ \textcolor{preprocessor}{\#include\ <AP\_HAL/I2CDevice.h>}}
+\DoxyCodeLine{00027\ \textcolor{preprocessor}{\#include\ <utility>}}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00029\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_a_p___airspeed___backend_8h}{AP\_Airspeed\_Backend.h}}"{}}}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_a_p___airspeed___m_s5525_ad79164ab9b24eb8beeaa2f81565e913b}{AP\_Airspeed\_MS5525}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{class_a_p___airspeed___backend_ae516abd17f17185ed9b84ac57f422fdd}{AP\_Airspeed\_Backend}}}
+\DoxyCodeLine{00032\ \{}
+\DoxyCodeLine{00033\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{keyword}{enum}\ \mbox{\hyperlink{class_a_p___airspeed___m_s5525_aed5ee11db487795d796f8a6c940898e7}{MS5525\_ADDR}}\ \{}
+\DoxyCodeLine{00035\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___airspeed___m_s5525_aed5ee11db487795d796f8a6c940898e7a8a501e87a16c8e40f988f9b705b4b4af}{MS5525\_ADDR\_1}}\ \ \ \ =\ 0,}
+\DoxyCodeLine{00036\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___airspeed___m_s5525_aed5ee11db487795d796f8a6c940898e7a060d41a05143cf2a08cd2b6720784845}{MS5525\_ADDR\_2}}\ \ \ \ =\ 1,}
+\DoxyCodeLine{00037\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___airspeed___m_s5525_aed5ee11db487795d796f8a6c940898e7ad0fdadd4338e9bc54ca86eee4054275d}{MS5525\_ADDR\_AUTO}}\ =\ 255,\ \textcolor{comment}{//\ does\ not\ need\ to\ be\ 255,\ just\ needs\ to\ be\ out\ of\ the\ address\ array}}
+\DoxyCodeLine{00038\ \ \ \ \ \};}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00040\ \ \ \ \ \mbox{\hyperlink{class_a_p___airspeed___m_s5525_ad79164ab9b24eb8beeaa2f81565e913b}{AP\_Airspeed\_MS5525}}(\mbox{\hyperlink{class_a_p___airspeed}{AP\_Airspeed}}\ \&\mbox{\hyperlink{class_a_p___airspeed___backend_a74326a8980ccbad5c30c536338728e0f}{frontend}},\ uint8\_t\ \_instance,\ \mbox{\hyperlink{class_a_p___airspeed___m_s5525_aed5ee11db487795d796f8a6c940898e7}{MS5525\_ADDR}}\ address);}
+\DoxyCodeLine{00041\ \ \ \ \ \mbox{\hyperlink{class_a_p___airspeed___m_s5525_a912d32f3429f683271ab10f3768122ab}{\string~AP\_Airspeed\_MS5525}}(\textcolor{keywordtype}{void})\ \{}
+\DoxyCodeLine{00042\ \ \ \ \ \ \ \ \ \textcolor{keyword}{delete}\ \mbox{\hyperlink{class_a_p___airspeed___m_s5525_a0be2bc776162b906d01abad31a7b028e}{dev}};}
+\DoxyCodeLine{00043\ \ \ \ \ \}}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00045\ \ \ \ \ \textcolor{comment}{//\ probe\ and\ initialise\ the\ sensor}}
+\DoxyCodeLine{00046\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___airspeed___m_s5525_a9e5ee7103712f80d10c650076827870d}{init}}()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00048\ \ \ \ \ \textcolor{comment}{//\ return\ the\ current\ differential\_pressure\ in\ Pascal}}
+\DoxyCodeLine{00049\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___airspeed___m_s5525_abb425adafd4607f3bf2e1d0952e66357}{get\_differential\_pressure}}(\textcolor{keywordtype}{float}\ \&\mbox{\hyperlink{class_a_p___airspeed___m_s5525_aa1120beb6146cc4f4c29aa46b410afcb}{pressure}})\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00051\ \ \ \ \ \textcolor{comment}{//\ return\ the\ current\ temperature\ in\ degrees\ C,\ if\ available}}
+\DoxyCodeLine{00052\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___airspeed___m_s5525_a34f2808d7627e507b24e736a623dae47}{get\_temperature}}(\textcolor{keywordtype}{float}\ \&\mbox{\hyperlink{_airspeed_8cpp_afc1d28cfbce795d6ea954ebe725241f5}{temperature}})\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00053\ }
+\DoxyCodeLine{00054\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00055\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___airspeed___m_s5525_ab633b9ff8d2b11b4899201d12a6a987a}{measure}}();}
+\DoxyCodeLine{00056\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___airspeed___m_s5525_a15f26ac1d2227cf65bca60b98081e140}{collect}}();}
+\DoxyCodeLine{00057\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___airspeed___m_s5525_ab67f71bce266975b13e8324035700a1c}{timer}}();}
+\DoxyCodeLine{00058\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___airspeed___m_s5525_a3badcd3b44c11df697e83d7181f88f8a}{read\_prom}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00059\ \ \ \ \ uint16\_t\ \mbox{\hyperlink{class_a_p___airspeed___m_s5525_a7bbdcd67757d5577653f67c736ed4f01}{crc4\_prom}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00060\ \ \ \ \ int32\_t\ \mbox{\hyperlink{class_a_p___airspeed___m_s5525_a5a89614be1fb1678d12d01333d466b4a}{read\_adc}}();}
+\DoxyCodeLine{00061\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___airspeed___m_s5525_a9f3b8fc0b48b02836aa13f6ea76606c4}{calculate}}();}
+\DoxyCodeLine{00062\ }
+\DoxyCodeLine{00063\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_p___airspeed___m_s5525_aa1120beb6146cc4f4c29aa46b410afcb}{pressure}};}
+\DoxyCodeLine{00064\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_p___airspeed___m_s5525_abe500594ba933cae8504cc9c4d57d743}{temperature}};}
+\DoxyCodeLine{00065\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_p___airspeed___m_s5525_a1f909a15c93785d65bea980def0dc3aa}{temperature\_sum}};}
+\DoxyCodeLine{00066\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_p___airspeed___m_s5525_a5500172b8f560a75ba321d2a0661c85e}{pressure\_sum}};}
+\DoxyCodeLine{00067\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{class_a_p___airspeed___m_s5525_a9143797e343282701fec3c16af87e6a0}{temp\_count}};}
+\DoxyCodeLine{00068\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{class_a_p___airspeed___m_s5525_aff99886369aa631ce9abe79b28011e9e}{press\_count}};}
+\DoxyCodeLine{00069\ \ \ \ \ }
+\DoxyCodeLine{00070\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{class_a_p___airspeed___m_s5525_aa57078ffc828a5e409dfbbbf852bde21}{last\_sample\_time\_ms}};}
+\DoxyCodeLine{00071\ }
+\DoxyCodeLine{00072\ \ \ \ \ uint16\_t\ \mbox{\hyperlink{class_a_p___airspeed___m_s5525_a1c80c3e925c0c30fbcc1b04f839cecef}{prom}}[8];}
+\DoxyCodeLine{00073\ \ \ \ \ uint8\_t\ \mbox{\hyperlink{class_a_p___airspeed___m_s5525_a1f499aa12f2ed6a62b6f2178cde2a086}{state}};}
+\DoxyCodeLine{00074\ \ \ \ \ int32\_t\ \mbox{\hyperlink{class_a_p___airspeed___m_s5525_a03f1b743db4a43850760de92cf3f7114}{D1}};}
+\DoxyCodeLine{00075\ \ \ \ \ int32\_t\ \mbox{\hyperlink{class_a_p___airspeed___m_s5525_a0f40b159ac1da362913a55a0a2d53510}{D2}};}
+\DoxyCodeLine{00076\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{class_a_p___airspeed___m_s5525_a5a1dfcffa06f9e19adeb8b09367b3603}{command\_send\_us}};}
+\DoxyCodeLine{00077\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___airspeed___m_s5525_a56000fab397b1e8a5259a3c045faf324}{ignore\_next}};}
+\DoxyCodeLine{00078\ \ \ \ \ uint8\_t\ \mbox{\hyperlink{class_a_p___airspeed___m_s5525_a37a8dd479c80c45f3ed33662cf8e6b50}{cmd\_sent}};}
+\DoxyCodeLine{00079\ \ \ \ \ \mbox{\hyperlink{class_a_p___airspeed___m_s5525_aed5ee11db487795d796f8a6c940898e7}{MS5525\_ADDR}}\ \mbox{\hyperlink{class_a_p___airspeed___m_s5525_aa62f71059f2e8a4b05cff50a387cc156}{\_address}};}
+\DoxyCodeLine{00080\ }
+\DoxyCodeLine{00081\ \ \ \ \ AP\_HAL::I2CDevice\ *\mbox{\hyperlink{class_a_p___airspeed___m_s5525_a0be2bc776162b906d01abad31a7b028e}{dev}};}
+\DoxyCodeLine{00082\ \};}
+\DoxyCodeLine{00083\ }
+\DoxyCodeLine{00084\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ AP\_AIRSPEED\_MS5525\_ENABLED}}
+
+\end{DoxyCode}

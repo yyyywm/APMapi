@@ -1,0 +1,259 @@
+\doxysection{AP\+\_\+\+Rally Class Reference}
+\hypertarget{class_a_p___rally}{}\label{class_a_p___rally}\index{AP\_Rally@{AP\_Rally}}
+
+
+Object managing Rally Points.  
+
+
+
+
+{\ttfamily \#include $<$AP\+\_\+\+Rally.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_a_p___rally_a2b1d9a21a9c805031bafda8957a78c89}{AP\+\_\+\+Rally}} ()
+\item 
+\mbox{\hyperlink{class_a_p___rally_adc74a65ea57f40c9069609c8d35ae950}{CLASS\+\_\+\+NO\+\_\+\+COPY}} (\mbox{\hyperlink{class_a_p___rally}{AP\+\_\+\+Rally}})
+\item 
+bool \mbox{\hyperlink{class_a_p___rally_a728713781ee97d3d18aa3e6a798e21e6}{get\+\_\+rally\+\_\+point\+\_\+with\+\_\+index}} (uint8\+\_\+t i, \mbox{\hyperlink{struct_rally_location}{Rally\+Location}} \&ret) const
+\item 
+bool \mbox{\hyperlink{class_a_p___rally_ad6030cd2ffd0f3578f3529244b4eddfd}{get\+\_\+rally\+\_\+location\+\_\+with\+\_\+index}} (uint8\+\_\+t i, Location \&ret) const
+\item 
+bool \mbox{\hyperlink{class_a_p___rally_a7d931e38aad349dec7ef42965f8d6a60}{set\+\_\+rally\+\_\+point\+\_\+with\+\_\+index}} (uint8\+\_\+t i, const \mbox{\hyperlink{struct_rally_location}{Rally\+Location}} \&rally\+Loc)
+\item 
+uint8\+\_\+t \mbox{\hyperlink{class_a_p___rally_ae6419c289bb0f42d3db189f415d7d9d6}{get\+\_\+rally\+\_\+total}} () const
+\item 
+uint8\+\_\+t \mbox{\hyperlink{class_a_p___rally_aa75859b78d62d8bf981337ee7baadd3f}{get\+\_\+rally\+\_\+max}} (void) const
+\item 
+void \mbox{\hyperlink{class_a_p___rally_af9320c7dfb7d74a430cc6b00962981ed}{truncate}} (uint8\+\_\+t num)
+\item 
+bool \mbox{\hyperlink{class_a_p___rally_a4659da1b7d085328ace76c58135d4795}{append}} (const \mbox{\hyperlink{struct_rally_location}{Rally\+Location}} \&loc) WARN\+\_\+\+IF\+\_\+\+UNUSED
+\item 
+float \mbox{\hyperlink{class_a_p___rally_ab777920b2f47be38d03aa667318b1cd0}{get\+\_\+rally\+\_\+limit\+\_\+km}} () const
+\item 
+Location \mbox{\hyperlink{class_a_p___rally_ad0fa2bf50adadcd2c32aa2da3a08d2ef}{rally\+\_\+location\+\_\+to\+\_\+location}} (const \mbox{\hyperlink{struct_rally_location}{Rally\+Location}} \&ret) const
+\item 
+Location \mbox{\hyperlink{class_a_p___rally_a36ab65141aa3561122592001a3c51389}{calc\+\_\+best\+\_\+rally\+\_\+or\+\_\+home\+\_\+location}} (const Location \&current\+\_\+loc, float rtl\+\_\+home\+\_\+alt\+\_\+amsl\+\_\+cm) const
+\item 
+bool \mbox{\hyperlink{class_a_p___rally_a599a1cba7da15f1be6178ea19ee47541}{find\+\_\+nearest\+\_\+rally\+\_\+point}} (const Location \&myloc, \mbox{\hyperlink{struct_rally_location}{Rally\+Location}} \&ret) const
+\item 
+uint32\+\_\+t \mbox{\hyperlink{class_a_p___rally_a0c2b4547b47a1c4b1888f6cb65f3ae42}{last\+\_\+change\+\_\+time\+\_\+ms}} (void) const
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static \mbox{\hyperlink{class_a_p___rally}{AP\+\_\+\+Rally}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_a_p___rally_a7f455861d64f4610fa118323095f7fe1}{get\+\_\+singleton}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+static const struct \mbox{\hyperlink{struct_a_p___param_1_1_group_info}{AP\+\_\+\+Param\+::\+Group\+Info}} \mbox{\hyperlink{class_a_p___rally_a906e63c18a936240cb1f85563e9ee9df}{var\+\_\+info}} \mbox{[}$\,$\mbox{]}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+virtual bool \mbox{\hyperlink{class_a_p___rally_a1663d1947b69eb467541366951385ef9}{is\+\_\+valid}} (const Location \&rally\+\_\+point) const
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+AP\+\_\+\+Int8 \mbox{\hyperlink{class_a_p___rally_a7df46c782c4d221590d48b720b9f6457}{\+\_\+rally\+\_\+point\+\_\+total\+\_\+count}}
+\item 
+AP\+\_\+\+Float \mbox{\hyperlink{class_a_p___rally_a4c33c19632fe49df12ed4cfdf55e35e9}{\+\_\+rally\+\_\+limit\+\_\+km}}
+\item 
+AP\+\_\+\+Int8 \mbox{\hyperlink{class_a_p___rally_a254081bd2be797fea7ce7308503d9d88}{\+\_\+rally\+\_\+incl\+\_\+home}}
+\item 
+uint32\+\_\+t \mbox{\hyperlink{class_a_p___rally_a44f72c79ead390458f8dee9d0d4ca458}{\+\_\+last\+\_\+change\+\_\+time\+\_\+ms}} = 0x\+FFFFFFFF
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+static \mbox{\hyperlink{class_a_p___rally}{AP\+\_\+\+Rally}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_a_p___rally_a0cb8f360c5561331a0300dc01142a065}{\+\_\+singleton}}
+\item 
+static Storage\+Access \mbox{\hyperlink{class_a_p___rally_a1712d3afc63c3815dfc08543d07c24ad}{\+\_\+storage}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Object managing Rally Points. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_a_p___rally_a2b1d9a21a9c805031bafda8957a78c89}\index{AP\_Rally@{AP\_Rally}!AP\_Rally@{AP\_Rally}}
+\index{AP\_Rally@{AP\_Rally}!AP\_Rally@{AP\_Rally}}
+\doxysubsubsection{\texorpdfstring{AP\_Rally()}{AP\_Rally()}}
+{\footnotesize\ttfamily \label{class_a_p___rally_a2b1d9a21a9c805031bafda8957a78c89} 
+AP\+\_\+\+Rally\+::\+AP\+\_\+\+Rally (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})}
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_a_p___rally_a4659da1b7d085328ace76c58135d4795}\index{AP\_Rally@{AP\_Rally}!append@{append}}
+\index{append@{append}!AP\_Rally@{AP\_Rally}}
+\doxysubsubsection{\texorpdfstring{append()}{append()}}
+{\footnotesize\ttfamily \label{class_a_p___rally_a4659da1b7d085328ace76c58135d4795} 
+bool AP\+\_\+\+Rally\+::append (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{struct_rally_location}{Rally\+Location}} \&}]{loc}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_a_p___rally_a36ab65141aa3561122592001a3c51389}\index{AP\_Rally@{AP\_Rally}!calc\_best\_rally\_or\_home\_location@{calc\_best\_rally\_or\_home\_location}}
+\index{calc\_best\_rally\_or\_home\_location@{calc\_best\_rally\_or\_home\_location}!AP\_Rally@{AP\_Rally}}
+\doxysubsubsection{\texorpdfstring{calc\_best\_rally\_or\_home\_location()}{calc\_best\_rally\_or\_home\_location()}}
+{\footnotesize\ttfamily \label{class_a_p___rally_a36ab65141aa3561122592001a3c51389} 
+Location AP\+\_\+\+Rally\+::calc\+\_\+best\+\_\+rally\+\_\+or\+\_\+home\+\_\+location (\begin{DoxyParamCaption}\item[{const Location \&}]{current\+\_\+loc}{, }\item[{float}]{rtl\+\_\+home\+\_\+alt\+\_\+amsl\+\_\+cm}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{class_a_p___rally_adc74a65ea57f40c9069609c8d35ae950}\index{AP\_Rally@{AP\_Rally}!CLASS\_NO\_COPY@{CLASS\_NO\_COPY}}
+\index{CLASS\_NO\_COPY@{CLASS\_NO\_COPY}!AP\_Rally@{AP\_Rally}}
+\doxysubsubsection{\texorpdfstring{CLASS\_NO\_COPY()}{CLASS\_NO\_COPY()}}
+{\footnotesize\ttfamily \label{class_a_p___rally_adc74a65ea57f40c9069609c8d35ae950} 
+AP\+\_\+\+Rally\+::\+CLASS\+\_\+\+NO\+\_\+\+COPY (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_a_p___rally}{AP\+\_\+\+Rally}}}]{}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_a_p___rally_a599a1cba7da15f1be6178ea19ee47541}\index{AP\_Rally@{AP\_Rally}!find\_nearest\_rally\_point@{find\_nearest\_rally\_point}}
+\index{find\_nearest\_rally\_point@{find\_nearest\_rally\_point}!AP\_Rally@{AP\_Rally}}
+\doxysubsubsection{\texorpdfstring{find\_nearest\_rally\_point()}{find\_nearest\_rally\_point()}}
+{\footnotesize\ttfamily \label{class_a_p___rally_a599a1cba7da15f1be6178ea19ee47541} 
+bool AP\+\_\+\+Rally\+::find\+\_\+nearest\+\_\+rally\+\_\+point (\begin{DoxyParamCaption}\item[{const Location \&}]{myloc}{, }\item[{\mbox{\hyperlink{struct_rally_location}{Rally\+Location}} \&}]{ret}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{class_a_p___rally_ab777920b2f47be38d03aa667318b1cd0}\index{AP\_Rally@{AP\_Rally}!get\_rally\_limit\_km@{get\_rally\_limit\_km}}
+\index{get\_rally\_limit\_km@{get\_rally\_limit\_km}!AP\_Rally@{AP\_Rally}}
+\doxysubsubsection{\texorpdfstring{get\_rally\_limit\_km()}{get\_rally\_limit\_km()}}
+{\footnotesize\ttfamily \label{class_a_p___rally_ab777920b2f47be38d03aa667318b1cd0} 
+float AP\+\_\+\+Rally\+::get\+\_\+rally\+\_\+limit\+\_\+km (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_p___rally_ad6030cd2ffd0f3578f3529244b4eddfd}\index{AP\_Rally@{AP\_Rally}!get\_rally\_location\_with\_index@{get\_rally\_location\_with\_index}}
+\index{get\_rally\_location\_with\_index@{get\_rally\_location\_with\_index}!AP\_Rally@{AP\_Rally}}
+\doxysubsubsection{\texorpdfstring{get\_rally\_location\_with\_index()}{get\_rally\_location\_with\_index()}}
+{\footnotesize\ttfamily \label{class_a_p___rally_ad6030cd2ffd0f3578f3529244b4eddfd} 
+bool AP\+\_\+\+Rally\+::get\+\_\+rally\+\_\+location\+\_\+with\+\_\+index (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{i}{, }\item[{Location \&}]{ret}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{class_a_p___rally_aa75859b78d62d8bf981337ee7baadd3f}\index{AP\_Rally@{AP\_Rally}!get\_rally\_max@{get\_rally\_max}}
+\index{get\_rally\_max@{get\_rally\_max}!AP\_Rally@{AP\_Rally}}
+\doxysubsubsection{\texorpdfstring{get\_rally\_max()}{get\_rally\_max()}}
+{\footnotesize\ttfamily \label{class_a_p___rally_aa75859b78d62d8bf981337ee7baadd3f} 
+uint8\+\_\+t AP\+\_\+\+Rally\+::get\+\_\+rally\+\_\+max (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_p___rally_a728713781ee97d3d18aa3e6a798e21e6}\index{AP\_Rally@{AP\_Rally}!get\_rally\_point\_with\_index@{get\_rally\_point\_with\_index}}
+\index{get\_rally\_point\_with\_index@{get\_rally\_point\_with\_index}!AP\_Rally@{AP\_Rally}}
+\doxysubsubsection{\texorpdfstring{get\_rally\_point\_with\_index()}{get\_rally\_point\_with\_index()}}
+{\footnotesize\ttfamily \label{class_a_p___rally_a728713781ee97d3d18aa3e6a798e21e6} 
+bool AP\+\_\+\+Rally\+::get\+\_\+rally\+\_\+point\+\_\+with\+\_\+index (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{i}{, }\item[{\mbox{\hyperlink{struct_rally_location}{Rally\+Location}} \&}]{ret}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{class_a_p___rally_ae6419c289bb0f42d3db189f415d7d9d6}\index{AP\_Rally@{AP\_Rally}!get\_rally\_total@{get\_rally\_total}}
+\index{get\_rally\_total@{get\_rally\_total}!AP\_Rally@{AP\_Rally}}
+\doxysubsubsection{\texorpdfstring{get\_rally\_total()}{get\_rally\_total()}}
+{\footnotesize\ttfamily \label{class_a_p___rally_ae6419c289bb0f42d3db189f415d7d9d6} 
+uint8\+\_\+t AP\+\_\+\+Rally\+::get\+\_\+rally\+\_\+total (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_p___rally_a7f455861d64f4610fa118323095f7fe1}\index{AP\_Rally@{AP\_Rally}!get\_singleton@{get\_singleton}}
+\index{get\_singleton@{get\_singleton}!AP\_Rally@{AP\_Rally}}
+\doxysubsubsection{\texorpdfstring{get\_singleton()}{get\_singleton()}}
+{\footnotesize\ttfamily \label{class_a_p___rally_a7f455861d64f4610fa118323095f7fe1} 
+static \mbox{\hyperlink{class_a_p___rally}{AP\+\_\+\+Rally}} \texorpdfstring{$\ast$}{*} AP\+\_\+\+Rally\+::get\+\_\+singleton (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+\Hypertarget{class_a_p___rally_a1663d1947b69eb467541366951385ef9}\index{AP\_Rally@{AP\_Rally}!is\_valid@{is\_valid}}
+\index{is\_valid@{is\_valid}!AP\_Rally@{AP\_Rally}}
+\doxysubsubsection{\texorpdfstring{is\_valid()}{is\_valid()}}
+{\footnotesize\ttfamily \label{class_a_p___rally_a1663d1947b69eb467541366951385ef9} 
+virtual bool AP\+\_\+\+Rally\+::is\+\_\+valid (\begin{DoxyParamCaption}\item[{const Location \&}]{rally\+\_\+point}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [private]}, {\ttfamily [virtual]}}
+
+\Hypertarget{class_a_p___rally_a0c2b4547b47a1c4b1888f6cb65f3ae42}\index{AP\_Rally@{AP\_Rally}!last\_change\_time\_ms@{last\_change\_time\_ms}}
+\index{last\_change\_time\_ms@{last\_change\_time\_ms}!AP\_Rally@{AP\_Rally}}
+\doxysubsubsection{\texorpdfstring{last\_change\_time\_ms()}{last\_change\_time\_ms()}}
+{\footnotesize\ttfamily \label{class_a_p___rally_a0c2b4547b47a1c4b1888f6cb65f3ae42} 
+uint32\+\_\+t AP\+\_\+\+Rally\+::last\+\_\+change\+\_\+time\+\_\+ms (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\Hypertarget{class_a_p___rally_ad0fa2bf50adadcd2c32aa2da3a08d2ef}\index{AP\_Rally@{AP\_Rally}!rally\_location\_to\_location@{rally\_location\_to\_location}}
+\index{rally\_location\_to\_location@{rally\_location\_to\_location}!AP\_Rally@{AP\_Rally}}
+\doxysubsubsection{\texorpdfstring{rally\_location\_to\_location()}{rally\_location\_to\_location()}}
+{\footnotesize\ttfamily \label{class_a_p___rally_ad0fa2bf50adadcd2c32aa2da3a08d2ef} 
+Location AP\+\_\+\+Rally\+::rally\+\_\+location\+\_\+to\+\_\+location (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{struct_rally_location}{Rally\+Location}} \&}]{ret}{}\end{DoxyParamCaption}) const}
+
+\Hypertarget{class_a_p___rally_a7d931e38aad349dec7ef42965f8d6a60}\index{AP\_Rally@{AP\_Rally}!set\_rally\_point\_with\_index@{set\_rally\_point\_with\_index}}
+\index{set\_rally\_point\_with\_index@{set\_rally\_point\_with\_index}!AP\_Rally@{AP\_Rally}}
+\doxysubsubsection{\texorpdfstring{set\_rally\_point\_with\_index()}{set\_rally\_point\_with\_index()}}
+{\footnotesize\ttfamily \label{class_a_p___rally_a7d931e38aad349dec7ef42965f8d6a60} 
+bool AP\+\_\+\+Rally\+::set\+\_\+rally\+\_\+point\+\_\+with\+\_\+index (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{i}{, }\item[{const \mbox{\hyperlink{struct_rally_location}{Rally\+Location}} \&}]{rally\+Loc}{}\end{DoxyParamCaption})}
+
+\Hypertarget{class_a_p___rally_af9320c7dfb7d74a430cc6b00962981ed}\index{AP\_Rally@{AP\_Rally}!truncate@{truncate}}
+\index{truncate@{truncate}!AP\_Rally@{AP\_Rally}}
+\doxysubsubsection{\texorpdfstring{truncate()}{truncate()}}
+{\footnotesize\ttfamily \label{class_a_p___rally_af9320c7dfb7d74a430cc6b00962981ed} 
+void AP\+\_\+\+Rally\+::truncate (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{num}{}\end{DoxyParamCaption})}
+
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{class_a_p___rally_a44f72c79ead390458f8dee9d0d4ca458}\index{AP\_Rally@{AP\_Rally}!\_last\_change\_time\_ms@{\_last\_change\_time\_ms}}
+\index{\_last\_change\_time\_ms@{\_last\_change\_time\_ms}!AP\_Rally@{AP\_Rally}}
+\doxysubsubsection{\texorpdfstring{\_last\_change\_time\_ms}{\_last\_change\_time\_ms}}
+{\footnotesize\ttfamily \label{class_a_p___rally_a44f72c79ead390458f8dee9d0d4ca458} 
+uint32\+\_\+t AP\+\_\+\+Rally\+::\+\_\+last\+\_\+change\+\_\+time\+\_\+ms = 0x\+FFFFFFFF\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___rally_a254081bd2be797fea7ce7308503d9d88}\index{AP\_Rally@{AP\_Rally}!\_rally\_incl\_home@{\_rally\_incl\_home}}
+\index{\_rally\_incl\_home@{\_rally\_incl\_home}!AP\_Rally@{AP\_Rally}}
+\doxysubsubsection{\texorpdfstring{\_rally\_incl\_home}{\_rally\_incl\_home}}
+{\footnotesize\ttfamily \label{class_a_p___rally_a254081bd2be797fea7ce7308503d9d88} 
+AP\+\_\+\+Int8 AP\+\_\+\+Rally\+::\+\_\+rally\+\_\+incl\+\_\+home\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___rally_a4c33c19632fe49df12ed4cfdf55e35e9}\index{AP\_Rally@{AP\_Rally}!\_rally\_limit\_km@{\_rally\_limit\_km}}
+\index{\_rally\_limit\_km@{\_rally\_limit\_km}!AP\_Rally@{AP\_Rally}}
+\doxysubsubsection{\texorpdfstring{\_rally\_limit\_km}{\_rally\_limit\_km}}
+{\footnotesize\ttfamily \label{class_a_p___rally_a4c33c19632fe49df12ed4cfdf55e35e9} 
+AP\+\_\+\+Float AP\+\_\+\+Rally\+::\+\_\+rally\+\_\+limit\+\_\+km\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___rally_a7df46c782c4d221590d48b720b9f6457}\index{AP\_Rally@{AP\_Rally}!\_rally\_point\_total\_count@{\_rally\_point\_total\_count}}
+\index{\_rally\_point\_total\_count@{\_rally\_point\_total\_count}!AP\_Rally@{AP\_Rally}}
+\doxysubsubsection{\texorpdfstring{\_rally\_point\_total\_count}{\_rally\_point\_total\_count}}
+{\footnotesize\ttfamily \label{class_a_p___rally_a7df46c782c4d221590d48b720b9f6457} 
+AP\+\_\+\+Int8 AP\+\_\+\+Rally\+::\+\_\+rally\+\_\+point\+\_\+total\+\_\+count\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___rally_a0cb8f360c5561331a0300dc01142a065}\index{AP\_Rally@{AP\_Rally}!\_singleton@{\_singleton}}
+\index{\_singleton@{\_singleton}!AP\_Rally@{AP\_Rally}}
+\doxysubsubsection{\texorpdfstring{\_singleton}{\_singleton}}
+{\footnotesize\ttfamily \label{class_a_p___rally_a0cb8f360c5561331a0300dc01142a065} 
+\mbox{\hyperlink{class_a_p___rally}{AP\+\_\+\+Rally}} \texorpdfstring{$\ast$}{*} AP\+\_\+\+Rally\+::\+\_\+singleton\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{class_a_p___rally_a1712d3afc63c3815dfc08543d07c24ad}\index{AP\_Rally@{AP\_Rally}!\_storage@{\_storage}}
+\index{\_storage@{\_storage}!AP\_Rally@{AP\_Rally}}
+\doxysubsubsection{\texorpdfstring{\_storage}{\_storage}}
+{\footnotesize\ttfamily \label{class_a_p___rally_a1712d3afc63c3815dfc08543d07c24ad} 
+Storage\+Access AP\+\_\+\+Rally\+::\+\_\+storage\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\Hypertarget{class_a_p___rally_a906e63c18a936240cb1f85563e9ee9df}\index{AP\_Rally@{AP\_Rally}!var\_info@{var\_info}}
+\index{var\_info@{var\_info}!AP\_Rally@{AP\_Rally}}
+\doxysubsubsection{\texorpdfstring{var\_info}{var\_info}}
+{\footnotesize\ttfamily \label{class_a_p___rally_a906e63c18a936240cb1f85563e9ee9df} 
+const \mbox{\hyperlink{struct_a_p___param_1_1_group_info}{AP\+\_\+\+Param\+::\+Group\+Info}} AP\+\_\+\+Rally\+::var\+\_\+info\hspace{0.3cm}{\ttfamily [static]}}
+
+{\bfseries Initial value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{=\ \{}
+\DoxyCodeLine{\ \ \ \ }
+\DoxyCodeLine{\ \ \ \ }
+\DoxyCodeLine{\ \ \ \ }
+\DoxyCodeLine{\ \ \ \ }
+\DoxyCodeLine{\ \ \ \ \mbox{\hyperlink{_a_p___param_8h_a78a408c84f2a1bafde256ac650142e4d}{AP\_GROUPINFO}}(\textcolor{stringliteral}{"{}TOTAL"{}},\ 0,\ \mbox{\hyperlink{class_a_p___rally_a2b1d9a21a9c805031bafda8957a78c89}{AP\_Rally}},\ \mbox{\hyperlink{class_a_p___rally_a7df46c782c4d221590d48b720b9f6457}{\_rally\_point\_total\_count}},\ 0),}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ }
+\DoxyCodeLine{\ \ \ \ }
+\DoxyCodeLine{\ \ \ \ }
+\DoxyCodeLine{\ \ \ \ }
+\DoxyCodeLine{\ \ \ \ }
+\DoxyCodeLine{\ \ \ \ }
+\DoxyCodeLine{\ \ \ \ \mbox{\hyperlink{_a_p___param_8h_a78a408c84f2a1bafde256ac650142e4d}{AP\_GROUPINFO}}(\textcolor{stringliteral}{"{}LIMIT\_KM"{}},\ 1,\ \mbox{\hyperlink{class_a_p___rally_a2b1d9a21a9c805031bafda8957a78c89}{AP\_Rally}},\ \mbox{\hyperlink{class_a_p___rally_a4c33c19632fe49df12ed4cfdf55e35e9}{\_rally\_limit\_km}},\ \mbox{\hyperlink{_a_p___rally_8cpp_a9090efafdd1cacb7aa5646da3ef2bee0}{RALLY\_LIMIT\_KM\_DEFAULT}}),}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ }
+\DoxyCodeLine{\ \ \ \ }
+\DoxyCodeLine{\ \ \ \ }
+\DoxyCodeLine{\ \ \ \ }
+\DoxyCodeLine{\ \ \ \ }
+\DoxyCodeLine{\ \ \ \ \mbox{\hyperlink{_a_p___param_8h_a78a408c84f2a1bafde256ac650142e4d}{AP\_GROUPINFO}}(\textcolor{stringliteral}{"{}INCL\_HOME"{}},\ 2,\ \mbox{\hyperlink{class_a_p___rally_a2b1d9a21a9c805031bafda8957a78c89}{AP\_Rally}},\ \mbox{\hyperlink{class_a_p___rally_a254081bd2be797fea7ce7308503d9d88}{\_rally\_incl\_home}},\ \mbox{\hyperlink{_a_p___rally_8cpp_a6cf8535f6d897b3dadefb50cf2d61e8a}{RALLY\_INCLUDE\_HOME\_DEFAULT}}),}
+\DoxyCodeLine{}
+\DoxyCodeLine{\ \ \ \ \mbox{\hyperlink{_a_p___param_8h_a0f9acb038a5283b964b862aea8cc5051}{AP\_GROUPEND}}}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+/\+Users/ywm/\+Desktop/\+Flight/ardupilot/libraries/\+AP\+\_\+\+Rally/\mbox{\hyperlink{_a_p___rally_8h}{AP\+\_\+\+Rally.\+h}}\item 
+/\+Users/ywm/\+Desktop/\+Flight/ardupilot/libraries/\+AP\+\_\+\+Rally/\mbox{\hyperlink{_a_p___rally_8cpp}{AP\+\_\+\+Rally.\+cpp}}\end{DoxyCompactItemize}

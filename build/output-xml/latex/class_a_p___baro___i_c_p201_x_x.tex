@@ -1,0 +1,628 @@
+\doxysection{AP\+\_\+\+Baro\+\_\+\+ICP201\+XX Class Reference}
+\hypertarget{class_a_p___baro___i_c_p201_x_x}{}\label{class_a_p___baro___i_c_p201_x_x}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}
+
+
+{\ttfamily \#include $<$AP\+\_\+\+Baro\+\_\+\+ICP201\+XX.\+h$>$}
+
+\doxysubsubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+enum \mbox{\hyperlink{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cb}{Dev\+Types}} \{ \newline
+\mbox{\hyperlink{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cbadcb25c977d0a7a90e69cbc7f5041f828}{DEVTYPE\+\_\+\+BARO\+\_\+\+SITL}} = 0x01
+, \mbox{\hyperlink{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cba22c32f9673d128396657138c938d8c9c}{DEVTYPE\+\_\+\+BARO\+\_\+\+BMP085}} = 0x02
+, \mbox{\hyperlink{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cba264ce13fa71bb7b58bfdfb278bdef4cf}{DEVTYPE\+\_\+\+BARO\+\_\+\+BMP280}} = 0x03
+, \mbox{\hyperlink{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cbaa5d1a4247e64906206af442ac4052580}{DEVTYPE\+\_\+\+BARO\+\_\+\+BMP388}} = 0x04
+, \newline
+\mbox{\hyperlink{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cba668ccb35f9aa268bdf320c77fde9bc4a}{DEVTYPE\+\_\+\+BARO\+\_\+\+DPS280}} = 0x05
+, \mbox{\hyperlink{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cbaf02fc48eba6d5e055e32405f36157d6e}{DEVTYPE\+\_\+\+BARO\+\_\+\+DPS310}} = 0x06
+, \mbox{\hyperlink{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cbac748b40dd62359da70793b08f786ed01}{DEVTYPE\+\_\+\+BARO\+\_\+\+FBM320}} = 0x07
+, \mbox{\hyperlink{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cba5d6d26e5135ecc16f2d8d06d35fd6376}{DEVTYPE\+\_\+\+BARO\+\_\+\+ICM20789}} = 0x08
+, \newline
+\mbox{\hyperlink{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cbaa0a354963c53a56a6c998a95cf70d26a}{DEVTYPE\+\_\+\+BARO\+\_\+\+KELLERLD}} = 0x09
+, \mbox{\hyperlink{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cbac935af77d7322b0b307701132c72ca19}{DEVTYPE\+\_\+\+BARO\+\_\+\+LPS2\+XH}} = 0x0A
+, \mbox{\hyperlink{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cba79b47b699cf1e23a7b2c97448d91f8af}{DEVTYPE\+\_\+\+BARO\+\_\+\+MS5611}} = 0x0B
+, \mbox{\hyperlink{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cbaf9e2f4abcb4037c210ce29b0b6a7c496}{DEVTYPE\+\_\+\+BARO\+\_\+\+SPL06}} = 0x0C
+, \newline
+\mbox{\hyperlink{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cba2ce25bd5b8ce79cc7034bcb323accee8}{DEVTYPE\+\_\+\+BARO\+\_\+\+UAVCAN}} = 0x0D
+, \mbox{\hyperlink{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cba4bc58064423a2c8d25bf5ba7d4fe2d7f}{DEVTYPE\+\_\+\+BARO\+\_\+\+MSP}} = 0x0E
+, \mbox{\hyperlink{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cba36ef2352b8ac5d0fcc8a8e7080794ef1}{DEVTYPE\+\_\+\+BARO\+\_\+\+ICP101\+XX}} = 0x0F
+, \mbox{\hyperlink{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cba040d57204fe7feaaeda3985810096993}{DEVTYPE\+\_\+\+BARO\+\_\+\+ICP201\+XX}} = 0x10
+, \newline
+\mbox{\hyperlink{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cba3cc89da825d056c0666458a2ec31e576}{DEVTYPE\+\_\+\+BARO\+\_\+\+MS5607}} = 0x11
+, \mbox{\hyperlink{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cba26bb523083d6fb380d06baf15567ae0d}{DEVTYPE\+\_\+\+BARO\+\_\+\+MS5837\+\_\+30\+BA}} = 0x12
+, \mbox{\hyperlink{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cba068a783cf25ae02e2d039fd30178ceb8}{DEVTYPE\+\_\+\+BARO\+\_\+\+MS5637}} = 0x13
+, \mbox{\hyperlink{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cba6f7af857a8a85a93788bffa6a06f742b}{DEVTYPE\+\_\+\+BARO\+\_\+\+BMP390}} = 0x14
+, \newline
+\mbox{\hyperlink{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cba7bb128e108bf72ec781842a660fd83ca}{DEVTYPE\+\_\+\+BARO\+\_\+\+BMP581}} = 0x15
+, \mbox{\hyperlink{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cba9c4a412a5b84271940e4215ac3d0d892}{DEVTYPE\+\_\+\+BARO\+\_\+\+SPA06}} = 0x16
+, \mbox{\hyperlink{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cba9eae57eb76ab277ad776da0a5b5915ad}{DEVTYPE\+\_\+\+BARO\+\_\+\+AUAV}} = 0x17
+, \mbox{\hyperlink{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cba6c6bafe03ebaf029dc75ed45af1359fe}{DEVTYPE\+\_\+\+BARO\+\_\+\+MS5837\+\_\+02\+BA}} = 0x18
+ \}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_a944cef05983755e2611ee15ea6c7468b}{update}} () override
+\item 
+void \mbox{\hyperlink{class_a_p___baro___backend_afa358da6741812390e7e0009020944f6}{backend\+\_\+update}} (uint8\+\_\+t \mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_aee28dcf709b15d0d86ed8fdb7f980104}{instance}})
+\item 
+bool \mbox{\hyperlink{class_a_p___baro___backend_adf46bf795e1e13967264596cf4faadd7}{pressure\+\_\+ok}} (float press)
+\item 
+uint32\+\_\+t \mbox{\hyperlink{class_a_p___baro___backend_ac767be0ab0b7ddd7e97272ee56ce13f8}{get\+\_\+error\+\_\+count}} () const
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static \mbox{\hyperlink{class_a_p___baro___backend}{AP\+\_\+\+Baro\+\_\+\+Backend}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_aacddd5b1125e2e88b8cb39b1f8d29b39}{probe}} (\mbox{\hyperlink{class_a_p___baro}{AP\+\_\+\+Baro}} \&baro, AP\+\_\+\+HAL\+::\+Device \&\mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_a40f2cbf12311f127ef0c973f98cb3b98}{dev}})
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Protected Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{class_a_p___baro___backend_ad70c9cb450b4a7f5085d5b118ad90325}{\+\_\+copy\+\_\+to\+\_\+frontend}} (uint8\+\_\+t \mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_aee28dcf709b15d0d86ed8fdb7f980104}{instance}}, float pressure, float \mbox{\hyperlink{_airspeed_8cpp_afc1d28cfbce795d6ea954ebe725241f5}{temperature}})
+\item 
+virtual void \mbox{\hyperlink{class_a_p___baro___backend_a4fd279ed9d0d2e2c2087ef735bc2f074}{update\+\_\+healthy\+\_\+flag}} (uint8\+\_\+t \mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_aee28dcf709b15d0d86ed8fdb7f980104}{instance}})
+\item 
+void \mbox{\hyperlink{class_a_p___baro___backend_a403306e8c9b696437c13a2f0af427c9c}{set\+\_\+bus\+\_\+id}} (uint8\+\_\+t \mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_aee28dcf709b15d0d86ed8fdb7f980104}{instance}}, uint32\+\_\+t id)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Protected Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_a_p___baro}{AP\+\_\+\+Baro}} \& \mbox{\hyperlink{class_a_p___baro___backend_a091f7a92eadf74e5881cba45fe815adc}{\+\_\+frontend}}
+\item 
+HAL\+\_\+\+Semaphore \mbox{\hyperlink{class_a_p___baro___backend_a193045ac1ce4fb1e933a1e67690db77b}{\+\_\+sem}}
+\item 
+float \mbox{\hyperlink{class_a_p___baro___backend_a778011ff72cc9da29a703467735d9658}{\+\_\+mean\+\_\+pressure}}
+\item 
+uint32\+\_\+t \mbox{\hyperlink{class_a_p___baro___backend_a8ed600338553d3bf4e0abf10ae0a0df6}{\+\_\+error\+\_\+count}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Types}
+\begin{DoxyCompactItemize}
+\item 
+enum class \mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_a8d6dcc4d87123a7c44f3041784c618f8}{OP\+\_\+\+MODE}} \+: uint8\+\_\+t \{ \newline
+\mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_a8d6dcc4d87123a7c44f3041784c618f8a3d2a38f194e46c61d7a16848bdef9822}{OP\+\_\+\+MODE0}} = 0
+, \mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_a8d6dcc4d87123a7c44f3041784c618f8a7ed72e541ddc8fa65d9504589ccbc76a}{OP\+\_\+\+MODE1}}
+, \mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_a8d6dcc4d87123a7c44f3041784c618f8a01b1021af413391ca7a0e5a436b13dc3}{OP\+\_\+\+MODE2}}
+, \mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_a8d6dcc4d87123a7c44f3041784c618f8acf97df1d5f1ff6b7107343867f3afa73}{OP\+\_\+\+MODE3}}
+, \newline
+\mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_a8d6dcc4d87123a7c44f3041784c618f8aa7de64b767b2360ca32127c62b01c13e}{OP\+\_\+\+MODE4}}
+ \}
+\item 
+enum class \mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_a80a6515824419a85e9373b980b142310}{FIFO\+\_\+\+READOUT\+\_\+\+MODE}} \+: uint8\+\_\+t \{ \mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_a80a6515824419a85e9373b980b142310a0e4d5fef4f3570762e14ad6253e96648}{FIFO\+\_\+\+READOUT\+\_\+\+MODE\+\_\+\+PRES\+\_\+\+TEMP}} = 0
+, \mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_a80a6515824419a85e9373b980b142310aaa84458078870d589d8be535183b4947}{FIFO\+\_\+\+READOUT\+\_\+\+MODE\+\_\+\+TEMP\+\_\+\+ONLY}} = 1
+, \mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_a80a6515824419a85e9373b980b142310a2872251b2039641c68d16341eed5c9bc}{FIFO\+\_\+\+READOUT\+\_\+\+MODE\+\_\+\+TEMP\+\_\+\+PRES}} = 2
+, \mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_a80a6515824419a85e9373b980b142310aa4527d3f818418a6a41f594af87f2213}{FIFO\+\_\+\+READOUT\+\_\+\+MODE\+\_\+\+PRES\+\_\+\+ONLY}} = 3
+ \}
+\item 
+enum class \mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_a5b4e69f4c0484c4a57b5906d11b02c20}{POWER\+\_\+\+MODE}} \+: uint8\+\_\+t \{ \mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_a5b4e69f4c0484c4a57b5906d11b02c20a3081314ca5d594ab6da808748bb289ae}{POWER\+\_\+\+MODE\+\_\+\+NORMAL}} = 0
+, \mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_a5b4e69f4c0484c4a57b5906d11b02c20a7cc9b207f0fd1796f0e08e18ef25c4e2}{POWER\+\_\+\+MODE\+\_\+\+ACTIVE}} = 1
+ \}
+\item 
+enum \mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_aa0be567bc9f3f552840815f747c610a2}{MEAS\+\_\+\+MODE}} \+: uint8\+\_\+t \{ \mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_aa0be567bc9f3f552840815f747c610a2a34a7ec6db673fd05dda18003a573add0}{MEAS\+\_\+\+MODE\+\_\+\+FORCED\+\_\+\+TRIGGER}} = 0
+, \mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_aa0be567bc9f3f552840815f747c610a2aed5c9acd8454b8e3672ce221cdc9d690}{MEAS\+\_\+\+MODE\+\_\+\+CONTINUOUS}} = 1
+ \}
+\item 
+enum \mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_adc3476af8268b3437a4d6fc2a36436ce}{FORCED\+\_\+\+MEAS\+\_\+\+TRIGGER}} \+: uint8\+\_\+t \{ \mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_adc3476af8268b3437a4d6fc2a36436ceae4b196d52f34571daadc54a25a806f37}{FORCE\+\_\+\+MEAS\+\_\+\+STANDBY}} = 0
+, \mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_adc3476af8268b3437a4d6fc2a36436ceaca23f73a4839bc4ed4c8a69317c63d67}{FORCE\+\_\+\+MEAS\+\_\+\+TRIGGER\+\_\+\+FORCE\+\_\+\+MEAS}} = 1
+ \}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_aaae4ef54c623b839b7968e16a69c205d}{AP\+\_\+\+Baro\+\_\+\+ICP201\+XX}} (\mbox{\hyperlink{class_a_p___baro}{AP\+\_\+\+Baro}} \&baro, AP\+\_\+\+HAL\+::\+Device \&\mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_a40f2cbf12311f127ef0c973f98cb3b98}{dev}})
+\item 
+bool \mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_a58737440e6503a1ef322bfd8f757fe2d}{init}} ()
+\item 
+void \mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_ad5e335b1280c4903a3c10df7243c242f}{dummy\+\_\+reg}} ()
+\item 
+bool \mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_a871883ddd05b95258aa54d7826eb3651}{read\+\_\+reg}} (uint8\+\_\+t reg, uint8\+\_\+t \texorpdfstring{$\ast$}{*}buf, uint8\+\_\+t len)
+\item 
+bool \mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_a9f2f7bc7ea917fb27e1a07ac68801354}{read\+\_\+reg}} (uint8\+\_\+t reg, uint8\+\_\+t \texorpdfstring{$\ast$}{*}val)
+\item 
+bool \mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_a11d0e16f410979a2a29120fde06f5b6d}{write\+\_\+reg}} (uint8\+\_\+t reg, uint8\+\_\+t val)
+\item 
+bool \mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_abcc052da224fd48e2e6a14774f1ca1ba}{mode\+\_\+select}} (uint8\+\_\+t mode)
+\item 
+bool \mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_aaa8a6f070bed3caae5310cca873d498d}{read\+\_\+otp\+\_\+data}} (uint8\+\_\+t addr, uint8\+\_\+t cmd, uint8\+\_\+t \texorpdfstring{$\ast$}{*}val)
+\item 
+bool \mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_a86e0c2d63cc1a5b7c44f5817d9c68e3d}{get\+\_\+sensor\+\_\+data}} (float \texorpdfstring{$\ast$}{*}pressure, float \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{_airspeed_8cpp_afc1d28cfbce795d6ea954ebe725241f5}{temperature}})
+\item 
+void \mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_aba3341bdfb3e9ede40ed8800a77a7a85}{soft\+\_\+reset}} ()
+\item 
+bool \mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_a260ffbc10dd8a16034744926246b6b0c}{boot\+\_\+sequence}} ()
+\item 
+bool \mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_ad5070fbcad01bbee7efd2d143dbeca3b}{configure}} ()
+\item 
+void \mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_a2f699e93632133f5c013a39b68179738}{wait\+\_\+read}} ()
+\item 
+bool \mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_a1ba348d32702225312b1179e01e53958}{flush\+\_\+fifo}} ()
+\item 
+void \mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_abaed254a78754836b796acd9c732c721}{timer}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+uint8\+\_\+t \mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_aee28dcf709b15d0d86ed8fdb7f980104}{instance}}
+\item 
+AP\+\_\+\+HAL\+::\+Device \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_a40f2cbf12311f127ef0c973f98cb3b98}{dev}}
+\item 
+\begin{tabbing}
+xx\=xx\=xx\=xx\=xx\=xx\=xx\=xx\=xx\=\kill
+struct \{\\
+\>float \mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_a45e180611036c5ee72db56780c64ff7c}{tsum}}\\
+\>float \mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_ac5fa8e7b4d847b4e03052eabd4f224b9}{psum}}\\
+\>uint32\_t \mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_ae218b4cc8fd7c2849116f9da5ccda21b}{count}}\\
+\} \mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_a0ceb31d87433c9d64f3b3ef277cd07f7}{accum}}\\
+
+\end{tabbing}\item 
+uint32\+\_\+t \mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_a4caacc01c7c7640f1a87fafea14b7581}{last\+\_\+measure\+\_\+us}}
+\item 
+enum \mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_a8d6dcc4d87123a7c44f3041784c618f8}{AP\+\_\+\+Baro\+\_\+\+ICP201\+XX\+::\+OP\+\_\+\+MODE}} \mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_a5d3a84af834a9b3c35af1e40431ad607}{OP\+\_\+\+MODE2}}
+\item 
+enum \mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_a80a6515824419a85e9373b980b142310}{AP\+\_\+\+Baro\+\_\+\+ICP201\+XX\+::\+FIFO\+\_\+\+READOUT\+\_\+\+MODE}} \mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_a18f1c771838a9b0878bf4d50f1d37522}{FIFO\+\_\+\+READOUT\+\_\+\+MODE\+\_\+\+PRES\+\_\+\+TEMP}}
+\item 
+enum \mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_a5b4e69f4c0484c4a57b5906d11b02c20}{AP\+\_\+\+Baro\+\_\+\+ICP201\+XX\+::\+POWER\+\_\+\+MODE}} \mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_a65374fa8be93c7ba8b3068e14d80009d}{POWER\+\_\+\+MODE\+\_\+\+NORMAL}}
+\item 
+enum \mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_aa0be567bc9f3f552840815f747c610a2}{AP\+\_\+\+Baro\+\_\+\+ICP201\+XX\+::\+MEAS\+\_\+\+MODE}} \mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_ac3f0657317a6271f8ff0a7e8508473d3}{MEAS\+\_\+\+MODE\+\_\+\+CONTINUOUS}}
+\item 
+enum \mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_adc3476af8268b3437a4d6fc2a36436ce}{AP\+\_\+\+Baro\+\_\+\+ICP201\+XX\+::\+FORCED\+\_\+\+MEAS\+\_\+\+TRIGGER}} \mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_aced849194f0d1e6e9fd9ba837c596354}{FORCE\+\_\+\+MEAS\+\_\+\+STANDBY}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Member Enumeration Documentation}
+\Hypertarget{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cb}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!DevTypes@{DevTypes}}
+\index{DevTypes@{DevTypes}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}
+\doxysubsubsection{\texorpdfstring{DevTypes}{DevTypes}}
+{\footnotesize\ttfamily \label{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cb} 
+enum \mbox{\hyperlink{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cb}{AP\+\_\+\+Baro\+\_\+\+Backend\+::\+Dev\+Types}}\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DEVTYPE\_BARO\_SITL@{DEVTYPE\_BARO\_SITL}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!DEVTYPE\_BARO\_SITL@{DEVTYPE\_BARO\_SITL}}}\Hypertarget{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cbadcb25c977d0a7a90e69cbc7f5041f828}\label{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cbadcb25c977d0a7a90e69cbc7f5041f828} 
+DEVTYPE\+\_\+\+BARO\+\_\+\+SITL&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DEVTYPE\_BARO\_BMP085@{DEVTYPE\_BARO\_BMP085}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!DEVTYPE\_BARO\_BMP085@{DEVTYPE\_BARO\_BMP085}}}\Hypertarget{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cba22c32f9673d128396657138c938d8c9c}\label{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cba22c32f9673d128396657138c938d8c9c} 
+DEVTYPE\+\_\+\+BARO\+\_\+\+BMP085&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DEVTYPE\_BARO\_BMP280@{DEVTYPE\_BARO\_BMP280}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!DEVTYPE\_BARO\_BMP280@{DEVTYPE\_BARO\_BMP280}}}\Hypertarget{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cba264ce13fa71bb7b58bfdfb278bdef4cf}\label{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cba264ce13fa71bb7b58bfdfb278bdef4cf} 
+DEVTYPE\+\_\+\+BARO\+\_\+\+BMP280&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DEVTYPE\_BARO\_BMP388@{DEVTYPE\_BARO\_BMP388}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!DEVTYPE\_BARO\_BMP388@{DEVTYPE\_BARO\_BMP388}}}\Hypertarget{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cbaa5d1a4247e64906206af442ac4052580}\label{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cbaa5d1a4247e64906206af442ac4052580} 
+DEVTYPE\+\_\+\+BARO\+\_\+\+BMP388&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DEVTYPE\_BARO\_DPS280@{DEVTYPE\_BARO\_DPS280}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!DEVTYPE\_BARO\_DPS280@{DEVTYPE\_BARO\_DPS280}}}\Hypertarget{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cba668ccb35f9aa268bdf320c77fde9bc4a}\label{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cba668ccb35f9aa268bdf320c77fde9bc4a} 
+DEVTYPE\+\_\+\+BARO\+\_\+\+DPS280&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DEVTYPE\_BARO\_DPS310@{DEVTYPE\_BARO\_DPS310}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!DEVTYPE\_BARO\_DPS310@{DEVTYPE\_BARO\_DPS310}}}\Hypertarget{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cbaf02fc48eba6d5e055e32405f36157d6e}\label{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cbaf02fc48eba6d5e055e32405f36157d6e} 
+DEVTYPE\+\_\+\+BARO\+\_\+\+DPS310&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DEVTYPE\_BARO\_FBM320@{DEVTYPE\_BARO\_FBM320}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!DEVTYPE\_BARO\_FBM320@{DEVTYPE\_BARO\_FBM320}}}\Hypertarget{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cbac748b40dd62359da70793b08f786ed01}\label{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cbac748b40dd62359da70793b08f786ed01} 
+DEVTYPE\+\_\+\+BARO\+\_\+\+FBM320&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DEVTYPE\_BARO\_ICM20789@{DEVTYPE\_BARO\_ICM20789}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!DEVTYPE\_BARO\_ICM20789@{DEVTYPE\_BARO\_ICM20789}}}\Hypertarget{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cba5d6d26e5135ecc16f2d8d06d35fd6376}\label{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cba5d6d26e5135ecc16f2d8d06d35fd6376} 
+DEVTYPE\+\_\+\+BARO\+\_\+\+ICM20789&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DEVTYPE\_BARO\_KELLERLD@{DEVTYPE\_BARO\_KELLERLD}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!DEVTYPE\_BARO\_KELLERLD@{DEVTYPE\_BARO\_KELLERLD}}}\Hypertarget{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cbaa0a354963c53a56a6c998a95cf70d26a}\label{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cbaa0a354963c53a56a6c998a95cf70d26a} 
+DEVTYPE\+\_\+\+BARO\+\_\+\+KELLERLD&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DEVTYPE\_BARO\_LPS2XH@{DEVTYPE\_BARO\_LPS2XH}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!DEVTYPE\_BARO\_LPS2XH@{DEVTYPE\_BARO\_LPS2XH}}}\Hypertarget{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cbac935af77d7322b0b307701132c72ca19}\label{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cbac935af77d7322b0b307701132c72ca19} 
+DEVTYPE\+\_\+\+BARO\+\_\+\+LPS2\+XH&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DEVTYPE\_BARO\_MS5611@{DEVTYPE\_BARO\_MS5611}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!DEVTYPE\_BARO\_MS5611@{DEVTYPE\_BARO\_MS5611}}}\Hypertarget{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cba79b47b699cf1e23a7b2c97448d91f8af}\label{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cba79b47b699cf1e23a7b2c97448d91f8af} 
+DEVTYPE\+\_\+\+BARO\+\_\+\+MS5611&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DEVTYPE\_BARO\_SPL06@{DEVTYPE\_BARO\_SPL06}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!DEVTYPE\_BARO\_SPL06@{DEVTYPE\_BARO\_SPL06}}}\Hypertarget{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cbaf9e2f4abcb4037c210ce29b0b6a7c496}\label{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cbaf9e2f4abcb4037c210ce29b0b6a7c496} 
+DEVTYPE\+\_\+\+BARO\+\_\+\+SPL06&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DEVTYPE\_BARO\_UAVCAN@{DEVTYPE\_BARO\_UAVCAN}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!DEVTYPE\_BARO\_UAVCAN@{DEVTYPE\_BARO\_UAVCAN}}}\Hypertarget{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cba2ce25bd5b8ce79cc7034bcb323accee8}\label{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cba2ce25bd5b8ce79cc7034bcb323accee8} 
+DEVTYPE\+\_\+\+BARO\+\_\+\+UAVCAN&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DEVTYPE\_BARO\_MSP@{DEVTYPE\_BARO\_MSP}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!DEVTYPE\_BARO\_MSP@{DEVTYPE\_BARO\_MSP}}}\Hypertarget{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cba4bc58064423a2c8d25bf5ba7d4fe2d7f}\label{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cba4bc58064423a2c8d25bf5ba7d4fe2d7f} 
+DEVTYPE\+\_\+\+BARO\+\_\+\+MSP&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DEVTYPE\_BARO\_ICP101XX@{DEVTYPE\_BARO\_ICP101XX}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!DEVTYPE\_BARO\_ICP101XX@{DEVTYPE\_BARO\_ICP101XX}}}\Hypertarget{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cba36ef2352b8ac5d0fcc8a8e7080794ef1}\label{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cba36ef2352b8ac5d0fcc8a8e7080794ef1} 
+DEVTYPE\+\_\+\+BARO\+\_\+\+ICP101\+XX&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DEVTYPE\_BARO\_ICP201XX@{DEVTYPE\_BARO\_ICP201XX}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!DEVTYPE\_BARO\_ICP201XX@{DEVTYPE\_BARO\_ICP201XX}}}\Hypertarget{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cba040d57204fe7feaaeda3985810096993}\label{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cba040d57204fe7feaaeda3985810096993} 
+DEVTYPE\+\_\+\+BARO\+\_\+\+ICP201\+XX&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DEVTYPE\_BARO\_MS5607@{DEVTYPE\_BARO\_MS5607}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!DEVTYPE\_BARO\_MS5607@{DEVTYPE\_BARO\_MS5607}}}\Hypertarget{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cba3cc89da825d056c0666458a2ec31e576}\label{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cba3cc89da825d056c0666458a2ec31e576} 
+DEVTYPE\+\_\+\+BARO\+\_\+\+MS5607&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DEVTYPE\_BARO\_MS5837\_30BA@{DEVTYPE\_BARO\_MS5837\_30BA}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!DEVTYPE\_BARO\_MS5837\_30BA@{DEVTYPE\_BARO\_MS5837\_30BA}}}\Hypertarget{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cba26bb523083d6fb380d06baf15567ae0d}\label{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cba26bb523083d6fb380d06baf15567ae0d} 
+DEVTYPE\+\_\+\+BARO\+\_\+\+MS5837\+\_\+30\+BA&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DEVTYPE\_BARO\_MS5637@{DEVTYPE\_BARO\_MS5637}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!DEVTYPE\_BARO\_MS5637@{DEVTYPE\_BARO\_MS5637}}}\Hypertarget{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cba068a783cf25ae02e2d039fd30178ceb8}\label{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cba068a783cf25ae02e2d039fd30178ceb8} 
+DEVTYPE\+\_\+\+BARO\+\_\+\+MS5637&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DEVTYPE\_BARO\_BMP390@{DEVTYPE\_BARO\_BMP390}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!DEVTYPE\_BARO\_BMP390@{DEVTYPE\_BARO\_BMP390}}}\Hypertarget{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cba6f7af857a8a85a93788bffa6a06f742b}\label{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cba6f7af857a8a85a93788bffa6a06f742b} 
+DEVTYPE\+\_\+\+BARO\+\_\+\+BMP390&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DEVTYPE\_BARO\_BMP581@{DEVTYPE\_BARO\_BMP581}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!DEVTYPE\_BARO\_BMP581@{DEVTYPE\_BARO\_BMP581}}}\Hypertarget{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cba7bb128e108bf72ec781842a660fd83ca}\label{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cba7bb128e108bf72ec781842a660fd83ca} 
+DEVTYPE\+\_\+\+BARO\+\_\+\+BMP581&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DEVTYPE\_BARO\_SPA06@{DEVTYPE\_BARO\_SPA06}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!DEVTYPE\_BARO\_SPA06@{DEVTYPE\_BARO\_SPA06}}}\Hypertarget{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cba9c4a412a5b84271940e4215ac3d0d892}\label{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cba9c4a412a5b84271940e4215ac3d0d892} 
+DEVTYPE\+\_\+\+BARO\+\_\+\+SPA06&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DEVTYPE\_BARO\_AUAV@{DEVTYPE\_BARO\_AUAV}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!DEVTYPE\_BARO\_AUAV@{DEVTYPE\_BARO\_AUAV}}}\Hypertarget{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cba9eae57eb76ab277ad776da0a5b5915ad}\label{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cba9eae57eb76ab277ad776da0a5b5915ad} 
+DEVTYPE\+\_\+\+BARO\+\_\+\+AUAV&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DEVTYPE\_BARO\_MS5837\_02BA@{DEVTYPE\_BARO\_MS5837\_02BA}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!DEVTYPE\_BARO\_MS5837\_02BA@{DEVTYPE\_BARO\_MS5837\_02BA}}}\Hypertarget{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cba6c6bafe03ebaf029dc75ed45af1359fe}\label{class_a_p___baro___backend_a99630e6d46bdd78453179e1e844c35cba6c6bafe03ebaf029dc75ed45af1359fe} 
+DEVTYPE\+\_\+\+BARO\+\_\+\+MS5837\+\_\+02\+BA&\\
+\hline
+
+\end{DoxyEnumFields}
+\Hypertarget{class_a_p___baro___i_c_p201_x_x_a80a6515824419a85e9373b980b142310}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!FIFO\_READOUT\_MODE@{FIFO\_READOUT\_MODE}}
+\index{FIFO\_READOUT\_MODE@{FIFO\_READOUT\_MODE}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}
+\doxysubsubsection{\texorpdfstring{FIFO\_READOUT\_MODE}{FIFO\_READOUT\_MODE}}
+{\footnotesize\ttfamily \label{class_a_p___baro___i_c_p201_x_x_a80a6515824419a85e9373b980b142310} 
+enum class \mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_a80a6515824419a85e9373b980b142310}{AP\+\_\+\+Baro\+\_\+\+ICP201\+XX\+::\+FIFO\+\_\+\+READOUT\+\_\+\+MODE}} \+: uint8\+\_\+t\hspace{0.3cm}{\ttfamily [strong]}, {\ttfamily [private]}}
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{FIFO\_READOUT\_MODE\_PRES\_TEMP@{FIFO\_READOUT\_MODE\_PRES\_TEMP}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!FIFO\_READOUT\_MODE\_PRES\_TEMP@{FIFO\_READOUT\_MODE\_PRES\_TEMP}}}\Hypertarget{class_a_p___baro___i_c_p201_x_x_a80a6515824419a85e9373b980b142310a0e4d5fef4f3570762e14ad6253e96648}\label{class_a_p___baro___i_c_p201_x_x_a80a6515824419a85e9373b980b142310a0e4d5fef4f3570762e14ad6253e96648} 
+FIFO\+\_\+\+READOUT\+\_\+\+MODE\+\_\+\+PRES\+\_\+\+TEMP&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{FIFO\_READOUT\_MODE\_TEMP\_ONLY@{FIFO\_READOUT\_MODE\_TEMP\_ONLY}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!FIFO\_READOUT\_MODE\_TEMP\_ONLY@{FIFO\_READOUT\_MODE\_TEMP\_ONLY}}}\Hypertarget{class_a_p___baro___i_c_p201_x_x_a80a6515824419a85e9373b980b142310aaa84458078870d589d8be535183b4947}\label{class_a_p___baro___i_c_p201_x_x_a80a6515824419a85e9373b980b142310aaa84458078870d589d8be535183b4947} 
+FIFO\+\_\+\+READOUT\+\_\+\+MODE\+\_\+\+TEMP\+\_\+\+ONLY&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{FIFO\_READOUT\_MODE\_TEMP\_PRES@{FIFO\_READOUT\_MODE\_TEMP\_PRES}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!FIFO\_READOUT\_MODE\_TEMP\_PRES@{FIFO\_READOUT\_MODE\_TEMP\_PRES}}}\Hypertarget{class_a_p___baro___i_c_p201_x_x_a80a6515824419a85e9373b980b142310a2872251b2039641c68d16341eed5c9bc}\label{class_a_p___baro___i_c_p201_x_x_a80a6515824419a85e9373b980b142310a2872251b2039641c68d16341eed5c9bc} 
+FIFO\+\_\+\+READOUT\+\_\+\+MODE\+\_\+\+TEMP\+\_\+\+PRES&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{FIFO\_READOUT\_MODE\_PRES\_ONLY@{FIFO\_READOUT\_MODE\_PRES\_ONLY}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!FIFO\_READOUT\_MODE\_PRES\_ONLY@{FIFO\_READOUT\_MODE\_PRES\_ONLY}}}\Hypertarget{class_a_p___baro___i_c_p201_x_x_a80a6515824419a85e9373b980b142310aa4527d3f818418a6a41f594af87f2213}\label{class_a_p___baro___i_c_p201_x_x_a80a6515824419a85e9373b980b142310aa4527d3f818418a6a41f594af87f2213} 
+FIFO\+\_\+\+READOUT\+\_\+\+MODE\+\_\+\+PRES\+\_\+\+ONLY&\\
+\hline
+
+\end{DoxyEnumFields}
+\Hypertarget{class_a_p___baro___i_c_p201_x_x_adc3476af8268b3437a4d6fc2a36436ce}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!FORCED\_MEAS\_TRIGGER@{FORCED\_MEAS\_TRIGGER}}
+\index{FORCED\_MEAS\_TRIGGER@{FORCED\_MEAS\_TRIGGER}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}
+\doxysubsubsection{\texorpdfstring{FORCED\_MEAS\_TRIGGER}{FORCED\_MEAS\_TRIGGER}}
+{\footnotesize\ttfamily \label{class_a_p___baro___i_c_p201_x_x_adc3476af8268b3437a4d6fc2a36436ce} 
+enum \mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_adc3476af8268b3437a4d6fc2a36436ce}{AP\+\_\+\+Baro\+\_\+\+ICP201\+XX\+::\+FORCED\+\_\+\+MEAS\+\_\+\+TRIGGER}} \+: uint8\+\_\+t\hspace{0.3cm}{\ttfamily [private]}}
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{FORCE\_MEAS\_STANDBY@{FORCE\_MEAS\_STANDBY}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!FORCE\_MEAS\_STANDBY@{FORCE\_MEAS\_STANDBY}}}\Hypertarget{class_a_p___baro___i_c_p201_x_x_adc3476af8268b3437a4d6fc2a36436ceae4b196d52f34571daadc54a25a806f37}\label{class_a_p___baro___i_c_p201_x_x_adc3476af8268b3437a4d6fc2a36436ceae4b196d52f34571daadc54a25a806f37} 
+FORCE\+\_\+\+MEAS\+\_\+\+STANDBY&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{FORCE\_MEAS\_TRIGGER\_FORCE\_MEAS@{FORCE\_MEAS\_TRIGGER\_FORCE\_MEAS}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!FORCE\_MEAS\_TRIGGER\_FORCE\_MEAS@{FORCE\_MEAS\_TRIGGER\_FORCE\_MEAS}}}\Hypertarget{class_a_p___baro___i_c_p201_x_x_adc3476af8268b3437a4d6fc2a36436ceaca23f73a4839bc4ed4c8a69317c63d67}\label{class_a_p___baro___i_c_p201_x_x_adc3476af8268b3437a4d6fc2a36436ceaca23f73a4839bc4ed4c8a69317c63d67} 
+FORCE\+\_\+\+MEAS\+\_\+\+TRIGGER\+\_\+\+FORCE\+\_\+\+MEAS&\\
+\hline
+
+\end{DoxyEnumFields}
+\Hypertarget{class_a_p___baro___i_c_p201_x_x_aa0be567bc9f3f552840815f747c610a2}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!MEAS\_MODE@{MEAS\_MODE}}
+\index{MEAS\_MODE@{MEAS\_MODE}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}
+\doxysubsubsection{\texorpdfstring{MEAS\_MODE}{MEAS\_MODE}}
+{\footnotesize\ttfamily \label{class_a_p___baro___i_c_p201_x_x_aa0be567bc9f3f552840815f747c610a2} 
+enum \mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_aa0be567bc9f3f552840815f747c610a2}{AP\+\_\+\+Baro\+\_\+\+ICP201\+XX\+::\+MEAS\+\_\+\+MODE}} \+: uint8\+\_\+t\hspace{0.3cm}{\ttfamily [private]}}
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MEAS\_MODE\_FORCED\_TRIGGER@{MEAS\_MODE\_FORCED\_TRIGGER}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!MEAS\_MODE\_FORCED\_TRIGGER@{MEAS\_MODE\_FORCED\_TRIGGER}}}\Hypertarget{class_a_p___baro___i_c_p201_x_x_aa0be567bc9f3f552840815f747c610a2a34a7ec6db673fd05dda18003a573add0}\label{class_a_p___baro___i_c_p201_x_x_aa0be567bc9f3f552840815f747c610a2a34a7ec6db673fd05dda18003a573add0} 
+MEAS\+\_\+\+MODE\+\_\+\+FORCED\+\_\+\+TRIGGER&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MEAS\_MODE\_CONTINUOUS@{MEAS\_MODE\_CONTINUOUS}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!MEAS\_MODE\_CONTINUOUS@{MEAS\_MODE\_CONTINUOUS}}}\Hypertarget{class_a_p___baro___i_c_p201_x_x_aa0be567bc9f3f552840815f747c610a2aed5c9acd8454b8e3672ce221cdc9d690}\label{class_a_p___baro___i_c_p201_x_x_aa0be567bc9f3f552840815f747c610a2aed5c9acd8454b8e3672ce221cdc9d690} 
+MEAS\+\_\+\+MODE\+\_\+\+CONTINUOUS&\\
+\hline
+
+\end{DoxyEnumFields}
+\Hypertarget{class_a_p___baro___i_c_p201_x_x_a8d6dcc4d87123a7c44f3041784c618f8}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!OP\_MODE@{OP\_MODE}}
+\index{OP\_MODE@{OP\_MODE}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}
+\doxysubsubsection{\texorpdfstring{OP\_MODE}{OP\_MODE}}
+{\footnotesize\ttfamily \label{class_a_p___baro___i_c_p201_x_x_a8d6dcc4d87123a7c44f3041784c618f8} 
+enum class \mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_a8d6dcc4d87123a7c44f3041784c618f8}{AP\+\_\+\+Baro\+\_\+\+ICP201\+XX\+::\+OP\+\_\+\+MODE}} \+: uint8\+\_\+t\hspace{0.3cm}{\ttfamily [strong]}, {\ttfamily [private]}}
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{OP\_MODE0@{OP\_MODE0}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!OP\_MODE0@{OP\_MODE0}}}\Hypertarget{class_a_p___baro___i_c_p201_x_x_a8d6dcc4d87123a7c44f3041784c618f8a3d2a38f194e46c61d7a16848bdef9822}\label{class_a_p___baro___i_c_p201_x_x_a8d6dcc4d87123a7c44f3041784c618f8a3d2a38f194e46c61d7a16848bdef9822} 
+OP\+\_\+\+MODE0&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{OP\_MODE1@{OP\_MODE1}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!OP\_MODE1@{OP\_MODE1}}}\Hypertarget{class_a_p___baro___i_c_p201_x_x_a8d6dcc4d87123a7c44f3041784c618f8a7ed72e541ddc8fa65d9504589ccbc76a}\label{class_a_p___baro___i_c_p201_x_x_a8d6dcc4d87123a7c44f3041784c618f8a7ed72e541ddc8fa65d9504589ccbc76a} 
+OP\+\_\+\+MODE1&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{OP\_MODE2@{OP\_MODE2}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!OP\_MODE2@{OP\_MODE2}}}\Hypertarget{class_a_p___baro___i_c_p201_x_x_a8d6dcc4d87123a7c44f3041784c618f8a01b1021af413391ca7a0e5a436b13dc3}\label{class_a_p___baro___i_c_p201_x_x_a8d6dcc4d87123a7c44f3041784c618f8a01b1021af413391ca7a0e5a436b13dc3} 
+OP\+\_\+\+MODE2&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{OP\_MODE3@{OP\_MODE3}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!OP\_MODE3@{OP\_MODE3}}}\Hypertarget{class_a_p___baro___i_c_p201_x_x_a8d6dcc4d87123a7c44f3041784c618f8acf97df1d5f1ff6b7107343867f3afa73}\label{class_a_p___baro___i_c_p201_x_x_a8d6dcc4d87123a7c44f3041784c618f8acf97df1d5f1ff6b7107343867f3afa73} 
+OP\+\_\+\+MODE3&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{OP\_MODE4@{OP\_MODE4}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!OP\_MODE4@{OP\_MODE4}}}\Hypertarget{class_a_p___baro___i_c_p201_x_x_a8d6dcc4d87123a7c44f3041784c618f8aa7de64b767b2360ca32127c62b01c13e}\label{class_a_p___baro___i_c_p201_x_x_a8d6dcc4d87123a7c44f3041784c618f8aa7de64b767b2360ca32127c62b01c13e} 
+OP\+\_\+\+MODE4&\\
+\hline
+
+\end{DoxyEnumFields}
+\Hypertarget{class_a_p___baro___i_c_p201_x_x_a5b4e69f4c0484c4a57b5906d11b02c20}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!POWER\_MODE@{POWER\_MODE}}
+\index{POWER\_MODE@{POWER\_MODE}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}
+\doxysubsubsection{\texorpdfstring{POWER\_MODE}{POWER\_MODE}}
+{\footnotesize\ttfamily \label{class_a_p___baro___i_c_p201_x_x_a5b4e69f4c0484c4a57b5906d11b02c20} 
+enum class \mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_a5b4e69f4c0484c4a57b5906d11b02c20}{AP\+\_\+\+Baro\+\_\+\+ICP201\+XX\+::\+POWER\+\_\+\+MODE}} \+: uint8\+\_\+t\hspace{0.3cm}{\ttfamily [strong]}, {\ttfamily [private]}}
+
+\begin{DoxyEnumFields}[2]{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{POWER\_MODE\_NORMAL@{POWER\_MODE\_NORMAL}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!POWER\_MODE\_NORMAL@{POWER\_MODE\_NORMAL}}}\Hypertarget{class_a_p___baro___i_c_p201_x_x_a5b4e69f4c0484c4a57b5906d11b02c20a3081314ca5d594ab6da808748bb289ae}\label{class_a_p___baro___i_c_p201_x_x_a5b4e69f4c0484c4a57b5906d11b02c20a3081314ca5d594ab6da808748bb289ae} 
+POWER\+\_\+\+MODE\+\_\+\+NORMAL&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{POWER\_MODE\_ACTIVE@{POWER\_MODE\_ACTIVE}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!POWER\_MODE\_ACTIVE@{POWER\_MODE\_ACTIVE}}}\Hypertarget{class_a_p___baro___i_c_p201_x_x_a5b4e69f4c0484c4a57b5906d11b02c20a7cc9b207f0fd1796f0e08e18ef25c4e2}\label{class_a_p___baro___i_c_p201_x_x_a5b4e69f4c0484c4a57b5906d11b02c20a7cc9b207f0fd1796f0e08e18ef25c4e2} 
+POWER\+\_\+\+MODE\+\_\+\+ACTIVE&\\
+\hline
+
+\end{DoxyEnumFields}
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{class_a_p___baro___i_c_p201_x_x_aaae4ef54c623b839b7968e16a69c205d}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}
+\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}
+\doxysubsubsection{\texorpdfstring{AP\_Baro\_ICP201XX()}{AP\_Baro\_ICP201XX()}}
+{\footnotesize\ttfamily \label{class_a_p___baro___i_c_p201_x_x_aaae4ef54c623b839b7968e16a69c205d} 
+AP\+\_\+\+Baro\+\_\+\+ICP201\+XX\+::\+AP\+\_\+\+Baro\+\_\+\+ICP201\+XX (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_a_p___baro}{AP\+\_\+\+Baro}} \&}]{baro}{, }\item[{AP\+\_\+\+HAL\+::\+Device \&}]{dev}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_a_p___baro___backend_ad70c9cb450b4a7f5085d5b118ad90325}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!\_copy\_to\_frontend@{\_copy\_to\_frontend}}
+\index{\_copy\_to\_frontend@{\_copy\_to\_frontend}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}
+\doxysubsubsection{\texorpdfstring{\_copy\_to\_frontend()}{\_copy\_to\_frontend()}}
+{\footnotesize\ttfamily \label{class_a_p___baro___backend_ad70c9cb450b4a7f5085d5b118ad90325} 
+void AP\+\_\+\+Baro\+\_\+\+Backend\+::\+\_\+copy\+\_\+to\+\_\+frontend (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{instance}{, }\item[{float}]{pressure}{, }\item[{float}]{temperature}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\Hypertarget{class_a_p___baro___backend_afa358da6741812390e7e0009020944f6}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!backend\_update@{backend\_update}}
+\index{backend\_update@{backend\_update}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}
+\doxysubsubsection{\texorpdfstring{backend\_update()}{backend\_update()}}
+{\footnotesize\ttfamily \label{class_a_p___baro___backend_afa358da6741812390e7e0009020944f6} 
+void AP\+\_\+\+Baro\+\_\+\+Backend\+::backend\+\_\+update (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{instance}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\Hypertarget{class_a_p___baro___i_c_p201_x_x_a260ffbc10dd8a16034744926246b6b0c}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!boot\_sequence@{boot\_sequence}}
+\index{boot\_sequence@{boot\_sequence}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}
+\doxysubsubsection{\texorpdfstring{boot\_sequence()}{boot\_sequence()}}
+{\footnotesize\ttfamily \label{class_a_p___baro___i_c_p201_x_x_a260ffbc10dd8a16034744926246b6b0c} 
+bool AP\+\_\+\+Baro\+\_\+\+ICP201\+XX\+::boot\+\_\+sequence (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___baro___i_c_p201_x_x_ad5070fbcad01bbee7efd2d143dbeca3b}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!configure@{configure}}
+\index{configure@{configure}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}
+\doxysubsubsection{\texorpdfstring{configure()}{configure()}}
+{\footnotesize\ttfamily \label{class_a_p___baro___i_c_p201_x_x_ad5070fbcad01bbee7efd2d143dbeca3b} 
+bool AP\+\_\+\+Baro\+\_\+\+ICP201\+XX\+::configure (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___baro___i_c_p201_x_x_ad5e335b1280c4903a3c10df7243c242f}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!dummy\_reg@{dummy\_reg}}
+\index{dummy\_reg@{dummy\_reg}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}
+\doxysubsubsection{\texorpdfstring{dummy\_reg()}{dummy\_reg()}}
+{\footnotesize\ttfamily \label{class_a_p___baro___i_c_p201_x_x_ad5e335b1280c4903a3c10df7243c242f} 
+void AP\+\_\+\+Baro\+\_\+\+ICP201\+XX\+::dummy\+\_\+reg (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___baro___i_c_p201_x_x_a1ba348d32702225312b1179e01e53958}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!flush\_fifo@{flush\_fifo}}
+\index{flush\_fifo@{flush\_fifo}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}
+\doxysubsubsection{\texorpdfstring{flush\_fifo()}{flush\_fifo()}}
+{\footnotesize\ttfamily \label{class_a_p___baro___i_c_p201_x_x_a1ba348d32702225312b1179e01e53958} 
+bool AP\+\_\+\+Baro\+\_\+\+ICP201\+XX\+::flush\+\_\+fifo (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___baro___backend_ac767be0ab0b7ddd7e97272ee56ce13f8}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!get\_error\_count@{get\_error\_count}}
+\index{get\_error\_count@{get\_error\_count}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}
+\doxysubsubsection{\texorpdfstring{get\_error\_count()}{get\_error\_count()}}
+{\footnotesize\ttfamily \label{class_a_p___baro___backend_ac767be0ab0b7ddd7e97272ee56ce13f8} 
+uint32\+\_\+t AP\+\_\+\+Baro\+\_\+\+Backend\+::get\+\_\+error\+\_\+count (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\Hypertarget{class_a_p___baro___i_c_p201_x_x_a86e0c2d63cc1a5b7c44f5817d9c68e3d}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!get\_sensor\_data@{get\_sensor\_data}}
+\index{get\_sensor\_data@{get\_sensor\_data}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}
+\doxysubsubsection{\texorpdfstring{get\_sensor\_data()}{get\_sensor\_data()}}
+{\footnotesize\ttfamily \label{class_a_p___baro___i_c_p201_x_x_a86e0c2d63cc1a5b7c44f5817d9c68e3d} 
+bool AP\+\_\+\+Baro\+\_\+\+ICP201\+XX\+::get\+\_\+sensor\+\_\+data (\begin{DoxyParamCaption}\item[{float \texorpdfstring{$\ast$}{*}}]{pressure}{, }\item[{float \texorpdfstring{$\ast$}{*}}]{temperature}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___baro___i_c_p201_x_x_a58737440e6503a1ef322bfd8f757fe2d}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!init@{init}}
+\index{init@{init}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}
+\doxysubsubsection{\texorpdfstring{init()}{init()}}
+{\footnotesize\ttfamily \label{class_a_p___baro___i_c_p201_x_x_a58737440e6503a1ef322bfd8f757fe2d} 
+bool AP\+\_\+\+Baro\+\_\+\+ICP201\+XX\+::init (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___baro___i_c_p201_x_x_abcc052da224fd48e2e6a14774f1ca1ba}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!mode\_select@{mode\_select}}
+\index{mode\_select@{mode\_select}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}
+\doxysubsubsection{\texorpdfstring{mode\_select()}{mode\_select()}}
+{\footnotesize\ttfamily \label{class_a_p___baro___i_c_p201_x_x_abcc052da224fd48e2e6a14774f1ca1ba} 
+bool AP\+\_\+\+Baro\+\_\+\+ICP201\+XX\+::mode\+\_\+select (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{mode}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___baro___backend_adf46bf795e1e13967264596cf4faadd7}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!pressure\_ok@{pressure\_ok}}
+\index{pressure\_ok@{pressure\_ok}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}
+\doxysubsubsection{\texorpdfstring{pressure\_ok()}{pressure\_ok()}}
+{\footnotesize\ttfamily \label{class_a_p___baro___backend_adf46bf795e1e13967264596cf4faadd7} 
+bool AP\+\_\+\+Baro\+\_\+\+Backend\+::pressure\+\_\+ok (\begin{DoxyParamCaption}\item[{float}]{press}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\Hypertarget{class_a_p___baro___i_c_p201_x_x_aacddd5b1125e2e88b8cb39b1f8d29b39}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!probe@{probe}}
+\index{probe@{probe}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}
+\doxysubsubsection{\texorpdfstring{probe()}{probe()}}
+{\footnotesize\ttfamily \label{class_a_p___baro___i_c_p201_x_x_aacddd5b1125e2e88b8cb39b1f8d29b39} 
+\mbox{\hyperlink{class_a_p___baro___backend}{AP\+\_\+\+Baro\+\_\+\+Backend}} \texorpdfstring{$\ast$}{*} AP\+\_\+\+Baro\+\_\+\+ICP201\+XX\+::probe (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{class_a_p___baro}{AP\+\_\+\+Baro}} \&}]{baro}{, }\item[{AP\+\_\+\+HAL\+::\+Device \&}]{dev}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\Hypertarget{class_a_p___baro___i_c_p201_x_x_aaa8a6f070bed3caae5310cca873d498d}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!read\_otp\_data@{read\_otp\_data}}
+\index{read\_otp\_data@{read\_otp\_data}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}
+\doxysubsubsection{\texorpdfstring{read\_otp\_data()}{read\_otp\_data()}}
+{\footnotesize\ttfamily \label{class_a_p___baro___i_c_p201_x_x_aaa8a6f070bed3caae5310cca873d498d} 
+bool AP\+\_\+\+Baro\+\_\+\+ICP201\+XX\+::read\+\_\+otp\+\_\+data (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{addr}{, }\item[{uint8\+\_\+t}]{cmd}{, }\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{val}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___baro___i_c_p201_x_x_a871883ddd05b95258aa54d7826eb3651}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!read\_reg@{read\_reg}}
+\index{read\_reg@{read\_reg}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}
+\doxysubsubsection{\texorpdfstring{read\_reg()}{read\_reg()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \label{class_a_p___baro___i_c_p201_x_x_a871883ddd05b95258aa54d7826eb3651} 
+bool AP\+\_\+\+Baro\+\_\+\+ICP201\+XX\+::read\+\_\+reg (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{reg}{, }\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{buf}{, }\item[{uint8\+\_\+t}]{len}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___baro___i_c_p201_x_x_a9f2f7bc7ea917fb27e1a07ac68801354}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!read\_reg@{read\_reg}}
+\index{read\_reg@{read\_reg}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}
+\doxysubsubsection{\texorpdfstring{read\_reg()}{read\_reg()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \label{class_a_p___baro___i_c_p201_x_x_a9f2f7bc7ea917fb27e1a07ac68801354} 
+bool AP\+\_\+\+Baro\+\_\+\+ICP201\+XX\+::read\+\_\+reg (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{reg}{, }\item[{uint8\+\_\+t \texorpdfstring{$\ast$}{*}}]{val}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___baro___backend_a403306e8c9b696437c13a2f0af427c9c}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!set\_bus\_id@{set\_bus\_id}}
+\index{set\_bus\_id@{set\_bus\_id}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}
+\doxysubsubsection{\texorpdfstring{set\_bus\_id()}{set\_bus\_id()}}
+{\footnotesize\ttfamily \label{class_a_p___baro___backend_a403306e8c9b696437c13a2f0af427c9c} 
+void AP\+\_\+\+Baro\+\_\+\+Backend\+::set\+\_\+bus\+\_\+id (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{instance}{, }\item[{uint32\+\_\+t}]{id}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\Hypertarget{class_a_p___baro___i_c_p201_x_x_aba3341bdfb3e9ede40ed8800a77a7a85}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!soft\_reset@{soft\_reset}}
+\index{soft\_reset@{soft\_reset}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}
+\doxysubsubsection{\texorpdfstring{soft\_reset()}{soft\_reset()}}
+{\footnotesize\ttfamily \label{class_a_p___baro___i_c_p201_x_x_aba3341bdfb3e9ede40ed8800a77a7a85} 
+void AP\+\_\+\+Baro\+\_\+\+ICP201\+XX\+::soft\+\_\+reset (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___baro___i_c_p201_x_x_abaed254a78754836b796acd9c732c721}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!timer@{timer}}
+\index{timer@{timer}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}
+\doxysubsubsection{\texorpdfstring{timer()}{timer()}}
+{\footnotesize\ttfamily \label{class_a_p___baro___i_c_p201_x_x_abaed254a78754836b796acd9c732c721} 
+void AP\+\_\+\+Baro\+\_\+\+ICP201\+XX\+::timer (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___baro___i_c_p201_x_x_a944cef05983755e2611ee15ea6c7468b}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!update@{update}}
+\index{update@{update}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}
+\doxysubsubsection{\texorpdfstring{update()}{update()}}
+{\footnotesize\ttfamily \label{class_a_p___baro___i_c_p201_x_x_a944cef05983755e2611ee15ea6c7468b} 
+void AP\+\_\+\+Baro\+\_\+\+ICP201\+XX\+::update (\begin{DoxyParamCaption}\item[{void}]{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{class_a_p___baro___backend_a27149c1b07d599cf5a60baeb75e662d9}{AP\+\_\+\+Baro\+\_\+\+Backend}}.
+
+\Hypertarget{class_a_p___baro___backend_a4fd279ed9d0d2e2c2087ef735bc2f074}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!update\_healthy\_flag@{update\_healthy\_flag}}
+\index{update\_healthy\_flag@{update\_healthy\_flag}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}
+\doxysubsubsection{\texorpdfstring{update\_healthy\_flag()}{update\_healthy\_flag()}}
+{\footnotesize\ttfamily \label{class_a_p___baro___backend_a4fd279ed9d0d2e2c2087ef735bc2f074} 
+void AP\+\_\+\+Baro\+\_\+\+Backend\+::update\+\_\+healthy\+\_\+flag (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{instance}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [virtual]}, {\ttfamily [inherited]}}
+
+\Hypertarget{class_a_p___baro___i_c_p201_x_x_a2f699e93632133f5c013a39b68179738}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!wait\_read@{wait\_read}}
+\index{wait\_read@{wait\_read}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}
+\doxysubsubsection{\texorpdfstring{wait\_read()}{wait\_read()}}
+{\footnotesize\ttfamily \label{class_a_p___baro___i_c_p201_x_x_a2f699e93632133f5c013a39b68179738} 
+void AP\+\_\+\+Baro\+\_\+\+ICP201\+XX\+::wait\+\_\+read (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___baro___i_c_p201_x_x_a11d0e16f410979a2a29120fde06f5b6d}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!write\_reg@{write\_reg}}
+\index{write\_reg@{write\_reg}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}
+\doxysubsubsection{\texorpdfstring{write\_reg()}{write\_reg()}}
+{\footnotesize\ttfamily \label{class_a_p___baro___i_c_p201_x_x_a11d0e16f410979a2a29120fde06f5b6d} 
+bool AP\+\_\+\+Baro\+\_\+\+ICP201\+XX\+::write\+\_\+reg (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{reg}{, }\item[{uint8\+\_\+t}]{val}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+\doxysubsection{Member Data Documentation}
+\Hypertarget{class_a_p___baro___backend_a8ed600338553d3bf4e0abf10ae0a0df6}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!\_error\_count@{\_error\_count}}
+\index{\_error\_count@{\_error\_count}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}
+\doxysubsubsection{\texorpdfstring{\_error\_count}{\_error\_count}}
+{\footnotesize\ttfamily \label{class_a_p___baro___backend_a8ed600338553d3bf4e0abf10ae0a0df6} 
+uint32\+\_\+t AP\+\_\+\+Baro\+\_\+\+Backend\+::\+\_\+error\+\_\+count\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\Hypertarget{class_a_p___baro___backend_a091f7a92eadf74e5881cba45fe815adc}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!\_frontend@{\_frontend}}
+\index{\_frontend@{\_frontend}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}
+\doxysubsubsection{\texorpdfstring{\_frontend}{\_frontend}}
+{\footnotesize\ttfamily \label{class_a_p___baro___backend_a091f7a92eadf74e5881cba45fe815adc} 
+\mbox{\hyperlink{class_a_p___baro}{AP\+\_\+\+Baro}}\& AP\+\_\+\+Baro\+\_\+\+Backend\+::\+\_\+frontend\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\Hypertarget{class_a_p___baro___backend_a778011ff72cc9da29a703467735d9658}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!\_mean\_pressure@{\_mean\_pressure}}
+\index{\_mean\_pressure@{\_mean\_pressure}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}
+\doxysubsubsection{\texorpdfstring{\_mean\_pressure}{\_mean\_pressure}}
+{\footnotesize\ttfamily \label{class_a_p___baro___backend_a778011ff72cc9da29a703467735d9658} 
+float AP\+\_\+\+Baro\+\_\+\+Backend\+::\+\_\+mean\+\_\+pressure\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\Hypertarget{class_a_p___baro___backend_a193045ac1ce4fb1e933a1e67690db77b}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!\_sem@{\_sem}}
+\index{\_sem@{\_sem}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}
+\doxysubsubsection{\texorpdfstring{\_sem}{\_sem}}
+{\footnotesize\ttfamily \label{class_a_p___baro___backend_a193045ac1ce4fb1e933a1e67690db77b} 
+HAL\+\_\+\+Semaphore AP\+\_\+\+Baro\+\_\+\+Backend\+::\+\_\+sem\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\Hypertarget{class_a_p___baro___i_c_p201_x_x_a0ceb31d87433c9d64f3b3ef277cd07f7}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!accum@{accum}}
+\index{accum@{accum}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}
+\doxysubsubsection{\texorpdfstring{[struct]}{[struct]}}
+{\footnotesize\ttfamily \label{class_a_p___baro___i_c_p201_x_x_a0ceb31d87433c9d64f3b3ef277cd07f7} 
+struct  \{ ... \}  AP\+\_\+\+Baro\+\_\+\+ICP201\+XX\+::accum\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___baro___i_c_p201_x_x_ae218b4cc8fd7c2849116f9da5ccda21b}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!count@{count}}
+\index{count@{count}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}
+\doxysubsubsection{\texorpdfstring{count}{count}}
+{\footnotesize\ttfamily \label{class_a_p___baro___i_c_p201_x_x_ae218b4cc8fd7c2849116f9da5ccda21b} 
+uint32\+\_\+t AP\+\_\+\+Baro\+\_\+\+ICP201\+XX\+::count}
+
+\Hypertarget{class_a_p___baro___i_c_p201_x_x_a40f2cbf12311f127ef0c973f98cb3b98}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!dev@{dev}}
+\index{dev@{dev}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}
+\doxysubsubsection{\texorpdfstring{dev}{dev}}
+{\footnotesize\ttfamily \label{class_a_p___baro___i_c_p201_x_x_a40f2cbf12311f127ef0c973f98cb3b98} 
+AP\+\_\+\+HAL\+::\+Device\texorpdfstring{$\ast$}{*} AP\+\_\+\+Baro\+\_\+\+ICP201\+XX\+::dev\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___baro___i_c_p201_x_x_a18f1c771838a9b0878bf4d50f1d37522}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!FIFO\_READOUT\_MODE\_PRES\_TEMP@{FIFO\_READOUT\_MODE\_PRES\_TEMP}}
+\index{FIFO\_READOUT\_MODE\_PRES\_TEMP@{FIFO\_READOUT\_MODE\_PRES\_TEMP}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}
+\doxysubsubsection{\texorpdfstring{FIFO\_READOUT\_MODE\_PRES\_TEMP}{FIFO\_READOUT\_MODE\_PRES\_TEMP}}
+{\footnotesize\ttfamily \label{class_a_p___baro___i_c_p201_x_x_a18f1c771838a9b0878bf4d50f1d37522} 
+enum \mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_a80a6515824419a85e9373b980b142310}{AP\+\_\+\+Baro\+\_\+\+ICP201\+XX\+::\+FIFO\+\_\+\+READOUT\+\_\+\+MODE}} AP\+\_\+\+Baro\+\_\+\+ICP201\+XX\+::\+FIFO\+\_\+\+READOUT\+\_\+\+MODE\+\_\+\+PRES\+\_\+\+TEMP\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___baro___i_c_p201_x_x_aced849194f0d1e6e9fd9ba837c596354}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!FORCE\_MEAS\_STANDBY@{FORCE\_MEAS\_STANDBY}}
+\index{FORCE\_MEAS\_STANDBY@{FORCE\_MEAS\_STANDBY}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}
+\doxysubsubsection{\texorpdfstring{FORCE\_MEAS\_STANDBY}{FORCE\_MEAS\_STANDBY}}
+{\footnotesize\ttfamily \label{class_a_p___baro___i_c_p201_x_x_aced849194f0d1e6e9fd9ba837c596354} 
+enum \mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_adc3476af8268b3437a4d6fc2a36436ce}{AP\+\_\+\+Baro\+\_\+\+ICP201\+XX\+::\+FORCED\+\_\+\+MEAS\+\_\+\+TRIGGER}} AP\+\_\+\+Baro\+\_\+\+ICP201\+XX\+::\+FORCE\+\_\+\+MEAS\+\_\+\+STANDBY\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___baro___i_c_p201_x_x_aee28dcf709b15d0d86ed8fdb7f980104}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!instance@{instance}}
+\index{instance@{instance}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}
+\doxysubsubsection{\texorpdfstring{instance}{instance}}
+{\footnotesize\ttfamily \label{class_a_p___baro___i_c_p201_x_x_aee28dcf709b15d0d86ed8fdb7f980104} 
+uint8\+\_\+t AP\+\_\+\+Baro\+\_\+\+ICP201\+XX\+::instance\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___baro___i_c_p201_x_x_a4caacc01c7c7640f1a87fafea14b7581}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!last\_measure\_us@{last\_measure\_us}}
+\index{last\_measure\_us@{last\_measure\_us}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}
+\doxysubsubsection{\texorpdfstring{last\_measure\_us}{last\_measure\_us}}
+{\footnotesize\ttfamily \label{class_a_p___baro___i_c_p201_x_x_a4caacc01c7c7640f1a87fafea14b7581} 
+uint32\+\_\+t AP\+\_\+\+Baro\+\_\+\+ICP201\+XX\+::last\+\_\+measure\+\_\+us\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___baro___i_c_p201_x_x_ac3f0657317a6271f8ff0a7e8508473d3}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!MEAS\_MODE\_CONTINUOUS@{MEAS\_MODE\_CONTINUOUS}}
+\index{MEAS\_MODE\_CONTINUOUS@{MEAS\_MODE\_CONTINUOUS}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}
+\doxysubsubsection{\texorpdfstring{MEAS\_MODE\_CONTINUOUS}{MEAS\_MODE\_CONTINUOUS}}
+{\footnotesize\ttfamily \label{class_a_p___baro___i_c_p201_x_x_ac3f0657317a6271f8ff0a7e8508473d3} 
+enum \mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_aa0be567bc9f3f552840815f747c610a2}{AP\+\_\+\+Baro\+\_\+\+ICP201\+XX\+::\+MEAS\+\_\+\+MODE}} AP\+\_\+\+Baro\+\_\+\+ICP201\+XX\+::\+MEAS\+\_\+\+MODE\+\_\+\+CONTINUOUS\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___baro___i_c_p201_x_x_a5d3a84af834a9b3c35af1e40431ad607}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!OP\_MODE2@{OP\_MODE2}}
+\index{OP\_MODE2@{OP\_MODE2}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}
+\doxysubsubsection{\texorpdfstring{OP\_MODE2}{OP\_MODE2}}
+{\footnotesize\ttfamily \label{class_a_p___baro___i_c_p201_x_x_a5d3a84af834a9b3c35af1e40431ad607} 
+enum \mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_a8d6dcc4d87123a7c44f3041784c618f8}{AP\+\_\+\+Baro\+\_\+\+ICP201\+XX\+::\+OP\+\_\+\+MODE}} AP\+\_\+\+Baro\+\_\+\+ICP201\+XX\+::\+OP\+\_\+\+MODE2\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___baro___i_c_p201_x_x_a65374fa8be93c7ba8b3068e14d80009d}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!POWER\_MODE\_NORMAL@{POWER\_MODE\_NORMAL}}
+\index{POWER\_MODE\_NORMAL@{POWER\_MODE\_NORMAL}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}
+\doxysubsubsection{\texorpdfstring{POWER\_MODE\_NORMAL}{POWER\_MODE\_NORMAL}}
+{\footnotesize\ttfamily \label{class_a_p___baro___i_c_p201_x_x_a65374fa8be93c7ba8b3068e14d80009d} 
+enum \mbox{\hyperlink{class_a_p___baro___i_c_p201_x_x_a5b4e69f4c0484c4a57b5906d11b02c20}{AP\+\_\+\+Baro\+\_\+\+ICP201\+XX\+::\+POWER\+\_\+\+MODE}} AP\+\_\+\+Baro\+\_\+\+ICP201\+XX\+::\+POWER\+\_\+\+MODE\+\_\+\+NORMAL\hspace{0.3cm}{\ttfamily [private]}}
+
+\Hypertarget{class_a_p___baro___i_c_p201_x_x_ac5fa8e7b4d847b4e03052eabd4f224b9}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!psum@{psum}}
+\index{psum@{psum}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}
+\doxysubsubsection{\texorpdfstring{psum}{psum}}
+{\footnotesize\ttfamily \label{class_a_p___baro___i_c_p201_x_x_ac5fa8e7b4d847b4e03052eabd4f224b9} 
+float AP\+\_\+\+Baro\+\_\+\+ICP201\+XX\+::psum}
+
+\Hypertarget{class_a_p___baro___i_c_p201_x_x_a45e180611036c5ee72db56780c64ff7c}\index{AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}!tsum@{tsum}}
+\index{tsum@{tsum}!AP\_Baro\_ICP201XX@{AP\_Baro\_ICP201XX}}
+\doxysubsubsection{\texorpdfstring{tsum}{tsum}}
+{\footnotesize\ttfamily \label{class_a_p___baro___i_c_p201_x_x_a45e180611036c5ee72db56780c64ff7c} 
+float AP\+\_\+\+Baro\+\_\+\+ICP201\+XX\+::tsum}
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+/\+Users/ywm/\+Desktop/\+Flight/ardupilot/libraries/\+AP\+\_\+\+Baro/\mbox{\hyperlink{_a_p___baro___i_c_p201_x_x_8h}{AP\+\_\+\+Baro\+\_\+\+ICP201\+XX.\+h}}\item 
+/\+Users/ywm/\+Desktop/\+Flight/ardupilot/libraries/\+AP\+\_\+\+Baro/\mbox{\hyperlink{_a_p___baro___i_c_p201_x_x_8cpp}{AP\+\_\+\+Baro\+\_\+\+ICP201\+XX.\+cpp}}\end{DoxyCompactItemize}

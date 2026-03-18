@@ -1,0 +1,2868 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.13.2" xml:lang="en-US">
+  <compounddef id="class_compass" kind="class" language="C++" prot="public">
+    <compoundname>Compass</compoundname>
+    <includes refid="_a_p___compass_8h" local="no">AP_Compass.h</includes>
+    <innerclass refid="struct_compass_1_1mag__state" prot="private">Compass::mag_state</innerclass>
+    <sectiondef kind="public-type">
+      <memberdef kind="enum" id="class_compass_1a5ed931ce45b6449a63d57bb01fe5a0c9" prot="public" static="no" strong="yes">
+        <type></type>
+        <name>LearnType</name>
+        <qualifiedname>Compass::LearnType</qualifiedname>
+        <enumvalue id="class_compass_1a5ed931ce45b6449a63d57bb01fe5a0c9ab50339a10e1de285ac99d4c3990b8693" prot="public">
+          <name>NONE</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_compass_1a5ed931ce45b6449a63d57bb01fe5a0c9aa957718c8a1626734924932c44758003" prot="public">
+          <name>COPY_FROM_EKF</name>
+          <initializer>= 2</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_compass_1a5ed931ce45b6449a63d57bb01fe5a0c9ab1a9f7cca2c4ff34597715827d02af94" prot="public">
+          <name>INFLIGHT</name>
+          <initializer>= 3</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="314" column="5" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="314" bodyend="319"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-type">
+      <memberdef kind="enum" id="class_compass_1a8e98bdea111f293a50e21f15afca1e19" prot="private" static="no" strong="no">
+        <type></type>
+        <name>DriverType</name>
+        <qualifiedname>Compass::DriverType</qualifiedname>
+        <enumvalue id="class_compass_1a8e98bdea111f293a50e21f15afca1e19a217078085d95a700a86b76f0446e6909" prot="private">
+          <name>DRIVER_HMC5843</name>
+          <initializer>=0</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_compass_1a8e98bdea111f293a50e21f15afca1e19ad69cd8acf903e732a7c58992df756cd7" prot="private">
+          <name>DRIVER_LSM303D</name>
+          <initializer>=1</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_compass_1a8e98bdea111f293a50e21f15afca1e19a102db3d1e1b2b4fe5c8fffd7de522664" prot="private">
+          <name>DRIVER_AK8963</name>
+          <initializer>=2</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_compass_1a8e98bdea111f293a50e21f15afca1e19ad0a33febf127c0dccbe03f0709f94122" prot="private">
+          <name>DRIVER_BMM150</name>
+          <initializer>=3</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_compass_1a8e98bdea111f293a50e21f15afca1e19a03d5a05b7c001ea2ba800ec7c90ebc4b" prot="private">
+          <name>DRIVER_LSM9DS1</name>
+          <initializer>=4</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_compass_1a8e98bdea111f293a50e21f15afca1e19a03a77be7424a941a21861931eed0dded" prot="private">
+          <name>DRIVER_LIS3MDL</name>
+          <initializer>=5</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_compass_1a8e98bdea111f293a50e21f15afca1e19afd40b80be9d564b799206268c73199c4" prot="private">
+          <name>DRIVER_AK09916</name>
+          <initializer>=6</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_compass_1a8e98bdea111f293a50e21f15afca1e19acc5d43bb11e0e4733807bc8fbc37bd76" prot="private">
+          <name>DRIVER_IST8310</name>
+          <initializer>=7</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_compass_1a8e98bdea111f293a50e21f15afca1e19a92f9ce72391607b31b0bbcfae036f536" prot="private">
+          <name>DRIVER_MMC3416</name>
+          <initializer>=9</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_compass_1a8e98bdea111f293a50e21f15afca1e19ac271f3a78ee820edc8a9c95f64dac68e" prot="private">
+          <name>DRIVER_QMC5883L</name>
+          <initializer>=12</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_compass_1a8e98bdea111f293a50e21f15afca1e19abef69f23181c6c5a6b3357c4d25a3e66" prot="private">
+          <name>DRIVER_MAG3110</name>
+          <initializer>=14</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_compass_1a8e98bdea111f293a50e21f15afca1e19aefd4c56c784bb6ccfcaea5a6f8cbcda1" prot="private">
+          <name>DRIVER_IST8308</name>
+          <initializer>=15</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_compass_1a8e98bdea111f293a50e21f15afca1e19ac351a800221e67444411df60735a92ff" prot="private">
+          <name>DRIVER_RM3100</name>
+          <initializer>=16</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_compass_1a8e98bdea111f293a50e21f15afca1e19a041df2788f9625aaf4356340fb9f6eb8" prot="private">
+          <name>DRIVER_BMM350</name>
+          <initializer>=21</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="430" column="5" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="430" bodyend="501"/>
+      </memberdef>
+      <memberdef kind="enum" id="class_compass_1ab22c1f0bf0495f27855c24f7d3d58117" prot="private" static="no" strong="yes">
+        <type>uint16_t</type>
+        <name>Option</name>
+        <qualifiedname>Compass::Option</qualifiedname>
+        <enumvalue id="class_compass_1ab22c1f0bf0495f27855c24f7d3d58117a5591082697ad3a16fe5d278198d9aba7" prot="private">
+          <name>CAL_REQUIRE_GPS</name>
+          <initializer>= (1U&lt;&lt;0)</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="class_compass_1ab22c1f0bf0495f27855c24f7d3d58117ae3162512b851187b768bfb71354dad04" prot="private">
+          <name>ALLOW_DRONECAN_AUTO_REPLACEMENT</name>
+          <initializer>= (1U&lt;&lt;1)</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="642" column="5" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="642" bodyend="645"/>
+      </memberdef>
+      <memberdef kind="typedef" id="class_compass_1ab70119b3eaf91c57bea38c3e0daf8797" prot="private" static="no">
+        <type><ref refid="class_a_p___compass___backend" kindref="compound">AP_Compass_Backend</ref> *(*)(AP_HAL::OwnPtr&lt; AP_HAL::Device &gt;, bool, Rotation)</type>
+        <definition>using Compass::probe_i2c_dev_probefn_t =  AP_Compass_Backend* (*)(AP_HAL::OwnPtr&lt;AP_HAL::Device&gt;, bool, Rotation)</definition>
+        <argsstring></argsstring>
+        <name>probe_i2c_dev_probefn_t</name>
+        <qualifiedname>Compass::probe_i2c_dev_probefn_t</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="511" column="5" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="511" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="class_compass_1a9f645003f9e932a42d43035e0739918d" prot="private" static="no">
+        <type><ref refid="class_a_p___compass___backend" kindref="compound">AP_Compass_Backend</ref> *(*)(AP_HAL::OwnPtr&lt; AP_HAL::Device &gt;, bool, Rotation)</type>
+        <definition>using Compass::probe_spi_dev_probefn_t =  AP_Compass_Backend* (*)(AP_HAL::OwnPtr&lt;AP_HAL::Device&gt;, bool, Rotation)</definition>
+        <argsstring></argsstring>
+        <name>probe_spi_dev_probefn_t</name>
+        <qualifiedname>Compass::probe_spi_dev_probefn_t</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="514" column="5" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="514" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="typedef" id="class_compass_1a64e8787620bd94cd1eac0ba0a9702210" prot="private" static="no">
+        <type><ref refid="class_a_p___compass___backend" kindref="compound">AP_Compass_Backend</ref> *(*)(AP_HAL::OwnPtr&lt; AP_HAL::Device &gt;, Rotation)</type>
+        <definition>using Compass::probe_spi_dev_noexternal_probefn_t =  AP_Compass_Backend* (*)(AP_HAL::OwnPtr&lt;AP_HAL::Device&gt;, Rotation)</definition>
+        <argsstring></argsstring>
+        <name>probe_spi_dev_noexternal_probefn_t</name>
+        <qualifiedname>Compass::probe_spi_dev_noexternal_probefn_t</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="518" column="5" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="518" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="friend">
+      <memberdef kind="friend" id="class_compass_1a87e4a2c4ccbb3b8c126a75a1c8539e44" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>class</type>
+        <definition>friend class AP_Compass_Backend</definition>
+        <argsstring></argsstring>
+        <name>AP_Compass_Backend</name>
+        <qualifiedname>Compass::AP_Compass_Backend</qualifiedname>
+        <param>
+          <type><ref refid="class_a_p___compass___backend" kindref="compound">AP_Compass_Backend</ref></type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="74" column="14" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="74" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="friend" id="class_compass_1a74e27571ff2215b2a5034f0fb3a5fddd" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>class</type>
+        <definition>friend class AP_Compass_DroneCAN</definition>
+        <argsstring></argsstring>
+        <name>AP_Compass_DroneCAN</name>
+        <qualifiedname>Compass::AP_Compass_DroneCAN</qualifiedname>
+        <param>
+          <type>AP_Compass_DroneCAN</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="75" column="14" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="75" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="friend" id="class_compass_1a80e369bd0d6a5d30b78d933b219d327e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>class</type>
+        <definition>friend class CompassLearn</definition>
+        <argsstring></argsstring>
+        <name>CompassLearn</name>
+        <qualifiedname>Compass::CompassLearn</qualifiedname>
+        <param>
+          <type><ref refid="class_compass_learn" kindref="compound">CompassLearn</ref></type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="87" column="18" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="87" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="class_compass_1a93d4187acb991b33c5c25f9e16b3b0ce" prot="public" static="yes" mutable="no">
+        <type>const struct <ref refid="struct_a_p___param_1_1_group_info" kindref="compound">AP_Param::GroupInfo</ref></type>
+        <definition>const AP_Param::GroupInfo Compass::var_info</definition>
+        <argsstring>[]</argsstring>
+        <name>var_info</name>
+        <qualifiedname>Compass::var_info</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="312" column="43" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="76" bodyend="704"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="class_compass_1aa3e1ccaef661d5ff5d2e51cd7742c6ba" prot="private" static="yes" mutable="no">
+        <type><ref refid="class_compass" kindref="compound">Compass</ref> *</type>
+        <definition>Compass * Compass::_singleton</definition>
+        <argsstring></argsstring>
+        <name>_singleton</name>
+        <qualifiedname>Compass::_singleton</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="366" column="20" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="366" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="class_compass_1af46d67cb8eb4bc4c51bb12be6813cfdd" prot="private" static="no" mutable="no">
+        <type><ref refid="class_a_p___compass___backend" kindref="compound">AP_Compass_Backend</ref> *</type>
+        <definition>AP_Compass_Backend* Compass::_backends[COMPASS_MAX_BACKEND]</definition>
+        <argsstring>[COMPASS_MAX_BACKEND]</argsstring>
+        <name>_backends</name>
+        <qualifiedname>Compass::_backends</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="522" column="24" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="522" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_compass_1ac3bf8f6ab108927b2ea704b3dcba1355" prot="private" static="no" mutable="no">
+        <type>uint8_t</type>
+        <definition>uint8_t Compass::_backend_count</definition>
+        <argsstring></argsstring>
+        <name>_backend_count</name>
+        <qualifiedname>Compass::_backend_count</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="523" column="17" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="523" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_compass_1ab315b6dc2d05ea4649d5cf8f1a2b511a" prot="private" static="no" mutable="no">
+        <type>AP_Int8</type>
+        <definition>AP_Int8 Compass::_enabled</definition>
+        <argsstring></argsstring>
+        <name>_enabled</name>
+        <qualifiedname>Compass::_enabled</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="526" column="17" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="526" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_compass_1afd52e3b95b4813b56a79742c0d98e6e4" prot="private" static="no" mutable="no">
+        <type>uint8_t</type>
+        <definition>uint8_t Compass::_compass_count</definition>
+        <argsstring></argsstring>
+        <name>_compass_count</name>
+        <qualifiedname>Compass::_compass_count</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="529" column="17" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="529" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_compass_1a26f0faff382edb23410e1beb8e9a18e5" prot="private" static="no" mutable="no">
+        <type>uint8_t</type>
+        <definition>uint8_t Compass::_unreg_compass_count</definition>
+        <argsstring></argsstring>
+        <name>_unreg_compass_count</name>
+        <qualifiedname>Compass::_unreg_compass_count</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="532" column="17" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="532" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_compass_1a3e066b0ef0931c1f7650152371c5eee5" prot="private" static="no" mutable="no">
+        <type><ref refid="class_a_p___enum" kindref="compound">AP_Enum</ref>&lt; <ref refid="class_compass_1a5ed931ce45b6449a63d57bb01fe5a0c9" kindref="member">LearnType</ref> &gt;</type>
+        <definition>AP_Enum&lt;LearnType&gt; Compass::_learn</definition>
+        <argsstring></argsstring>
+        <name>_learn</name>
+        <qualifiedname>Compass::_learn</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="535" column="13" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="535" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_compass_1a1d376552464c5c5792326561d063ef7e" prot="private" static="no" mutable="no">
+        <type>enum Rotation</type>
+        <definition>enum Rotation Compass::_board_orientation</definition>
+        <argsstring></argsstring>
+        <name>_board_orientation</name>
+        <qualifiedname>Compass::_board_orientation</qualifiedname>
+        <initializer>= ROTATION_NONE</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="538" column="18" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="538" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_compass_1a424b78025887b128dd21833cb6e31d0b" prot="private" static="no" mutable="no">
+        <type>AP_Float</type>
+        <definition>AP_Float Compass::_declination</definition>
+        <argsstring></argsstring>
+        <name>_declination</name>
+        <qualifiedname>Compass::_declination</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="541" column="17" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="541" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_compass_1a92a1e23d7ff2ade9024f2145e4e8d0a2" prot="private" static="no" mutable="no">
+        <type>AP_Int8</type>
+        <definition>AP_Int8 Compass::_auto_declination</definition>
+        <argsstring></argsstring>
+        <name>_auto_declination</name>
+        <qualifiedname>Compass::_auto_declination</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="544" column="17" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="544" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_compass_1a068308f9242c606086b60416142e437b" prot="private" static="no" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t Compass::_log_bit</definition>
+        <argsstring></argsstring>
+        <name>_log_bit</name>
+        <qualifiedname>Compass::_log_bit</qualifiedname>
+        <initializer>= -1</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="547" column="14" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="547" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_compass_1a53de8105fdd000b28afe20ced1b85d5a" prot="private" static="no" mutable="no">
+        <type>AP_Int8</type>
+        <definition>AP_Int8 Compass::_motor_comp_type</definition>
+        <argsstring></argsstring>
+        <name>_motor_comp_type</name>
+        <qualifiedname>Compass::_motor_comp_type</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="551" column="17" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="551" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_compass_1a9b4d74cffc427260cce1b08513de0e03" prot="private" static="no" mutable="no">
+        <type>AP_Int8</type>
+        <definition>AP_Int8 Compass::_rotate_auto</definition>
+        <argsstring></argsstring>
+        <name>_rotate_auto</name>
+        <qualifiedname>Compass::_rotate_auto</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="554" column="17" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="554" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_compass_1a27440d8cc0751bd27d9dfd4ba9f17957" prot="private" static="no" mutable="no">
+        <type>float</type>
+        <definition>float Compass::_thr</definition>
+        <argsstring></argsstring>
+        <name>_thr</name>
+        <qualifiedname>Compass::_thr</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="557" column="17" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="557" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_compass_1a445d5074e9345fafeab0abee41bb367e" prot="private" static="no" mutable="no">
+        <type>RestrictIDTypeArray&lt; <ref refid="struct_compass_1_1mag__state" kindref="compound">mag_state</ref>, <ref refid="_a_p___compass_8h_1a0a6a0f28d3465747ea15e7d9091994de" kindref="member">COMPASS_MAX_INSTANCES</ref>+1, StateIndex &gt;</type>
+        <definition>RestrictIDTypeArray&lt;mag_state, COMPASS_MAX_INSTANCES+1, StateIndex&gt; Compass::_state</definition>
+        <argsstring></argsstring>
+        <name>_state</name>
+        <qualifiedname>Compass::_state</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="605" column="25" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="605" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_compass_1afa8ec003900ff5b9727aa5f3a8372935" prot="private" static="no" mutable="no">
+        <type>RestrictIDTypeArray&lt; AP_Int8, <ref refid="_a_p___compass_8h_1a0a6a0f28d3465747ea15e7d9091994de" kindref="member">COMPASS_MAX_INSTANCES</ref>, Priority &gt;</type>
+        <definition>RestrictIDTypeArray&lt;AP_Int8, COMPASS_MAX_INSTANCES, Priority&gt; Compass::_use_for_yaw</definition>
+        <argsstring></argsstring>
+        <name>_use_for_yaw</name>
+        <qualifiedname>Compass::_use_for_yaw</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="633" column="25" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="633" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_compass_1a8ebdf639bae4d6c56169a2bb746f02de" prot="private" static="no" mutable="no">
+        <type>RestrictIDTypeArray&lt; AP_Int32, <ref refid="_a_p___compass_8h_1a0a6a0f28d3465747ea15e7d9091994de" kindref="member">COMPASS_MAX_INSTANCES</ref>, Priority &gt;</type>
+        <definition>RestrictIDTypeArray&lt;AP_Int32, COMPASS_MAX_INSTANCES, Priority&gt; Compass::_priority_did_stored_list</definition>
+        <argsstring></argsstring>
+        <name>_priority_did_stored_list</name>
+        <qualifiedname>Compass::_priority_did_stored_list</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="635" column="25" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="635" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_compass_1ad84a5f766939ab72f377c218ad39800e" prot="private" static="no" mutable="no">
+        <type>RestrictIDTypeArray&lt; int32_t, <ref refid="_a_p___compass_8h_1a0a6a0f28d3465747ea15e7d9091994de" kindref="member">COMPASS_MAX_INSTANCES</ref>, Priority &gt;</type>
+        <definition>RestrictIDTypeArray&lt;int32_t, COMPASS_MAX_INSTANCES, Priority&gt; Compass::_priority_did_list</definition>
+        <argsstring></argsstring>
+        <name>_priority_did_list</name>
+        <qualifiedname>Compass::_priority_did_list</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="636" column="25" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="636" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_compass_1af932d7ff1fc2e49177e3f2dae6e55d64" prot="private" static="no" mutable="no">
+        <type>AP_Int16</type>
+        <definition>AP_Int16 Compass::_offset_max</definition>
+        <argsstring></argsstring>
+        <name>_offset_max</name>
+        <qualifiedname>Compass::_offset_max</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="639" column="14" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="639" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_compass_1a7b680fc79b9d7e9d1652120536be59f4" prot="private" static="no" mutable="no">
+        <type>AP_Int16</type>
+        <definition>AP_Int16 Compass::_options</definition>
+        <argsstring></argsstring>
+        <name>_options</name>
+        <qualifiedname>Compass::_options</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="647" column="14" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="647" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_compass_1ad98bb7f4d78fc4979dd2677d67ea09d0" prot="private" static="no" mutable="no">
+        <type><ref refid="class_compass___per_motor" kindref="compound">Compass_PerMotor</ref></type>
+        <definition>Compass_PerMotor Compass::_per_motor</definition>
+        <argsstring></argsstring>
+        <name>_per_motor</name>
+        <qualifiedname>Compass::_per_motor</qualifiedname>
+        <initializer>{*this}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="655" column="22" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="655" bodyend="655"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_compass_1aa539b29e5a1086364381c2b6fc37e37e" prot="private" static="no" mutable="no">
+        <type>AP_Float</type>
+        <definition>AP_Float Compass::_calibration_threshold</definition>
+        <argsstring></argsstring>
+        <name>_calibration_threshold</name>
+        <qualifiedname>Compass::_calibration_threshold</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="658" column="14" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="658" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_compass_1aa2db70e5e7eb6b25d70550322849b862" prot="private" static="no" mutable="no">
+        <type>AP_Int32</type>
+        <definition>AP_Int32 Compass::_driver_type_mask</definition>
+        <argsstring></argsstring>
+        <name>_driver_type_mask</name>
+        <qualifiedname>Compass::_driver_type_mask</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="661" column="14" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="661" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_compass_1a86a6d63e7b398dd8b0098371d53c0ea3" prot="private" static="no" mutable="no">
+        <type>AP_Int32</type>
+        <definition>AP_Int32 Compass::extra_dev_id[COMPASS_MAX_UNREG_DEV]</definition>
+        <argsstring>[COMPASS_MAX_UNREG_DEV]</argsstring>
+        <name>extra_dev_id</name>
+        <qualifiedname>Compass::extra_dev_id</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="665" column="14" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="665" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_compass_1ad15f118665655ffc5e9791abf7737c29" prot="private" static="no" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t Compass::_previously_unreg_mag[COMPASS_MAX_UNREG_DEV]</definition>
+        <argsstring>[COMPASS_MAX_UNREG_DEV]</argsstring>
+        <name>_previously_unreg_mag</name>
+        <qualifiedname>Compass::_previously_unreg_mag</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="666" column="14" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="666" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_compass_1a79f241b4e9ac113e74a2c2de9bbed7df" prot="private" static="no" mutable="no">
+        <type>AP_Int8</type>
+        <definition>AP_Int8 Compass::_filter_range</definition>
+        <argsstring></argsstring>
+        <name>_filter_range</name>
+        <qualifiedname>Compass::_filter_range</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="669" column="13" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="669" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_compass_1a5a838bd25f13f41d428c10a8c44e965a" prot="private" static="no" mutable="no">
+        <type><ref refid="class_compass_learn" kindref="compound">CompassLearn</ref> *</type>
+        <definition>CompassLearn* Compass::learn</definition>
+        <argsstring></argsstring>
+        <name>learn</name>
+        <qualifiedname>Compass::learn</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="671" column="18" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="671" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_compass_1a75aaff7b480627c038a0810862606bf9" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool Compass::learn_allocated</definition>
+        <argsstring></argsstring>
+        <name>learn_allocated</name>
+        <qualifiedname>Compass::learn_allocated</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="672" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="672" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_compass_1ac51b3cd4741176f62eb120617bd9f43b" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool Compass::_initial_location_set</definition>
+        <argsstring></argsstring>
+        <name>_initial_location_set</name>
+        <qualifiedname>Compass::_initial_location_set</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="680" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="680" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_compass_1ad4b96648c7f6dc438c3bf7cba01bd8bb" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool Compass::_cal_thread_started</definition>
+        <argsstring></argsstring>
+        <name>_cal_thread_started</name>
+        <qualifiedname>Compass::_cal_thread_started</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="682" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="682" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_compass_1a72dcc2b111d806635ebde2700e70a33c" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool Compass::init_done</definition>
+        <argsstring></argsstring>
+        <name>init_done</name>
+        <qualifiedname>Compass::init_done</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="687" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="687" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_compass_1a9921f864c9ba926d0b5ad318f3ba66f6" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool Compass::suppress_devid_save</definition>
+        <argsstring></argsstring>
+        <name>suppress_devid_save</name>
+        <qualifiedname>Compass::suppress_devid_save</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="689" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="689" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="class_compass_1a7cb1f23f85ae4861803c2bd6cacf678f" prot="private" static="no" mutable="no">
+        <type>uint8_t</type>
+        <definition>uint8_t Compass::_first_usable</definition>
+        <argsstring></argsstring>
+        <name>_first_usable</name>
+        <qualifiedname>Compass::_first_usable</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="691" column="13" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="691" bodyend="-1"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-func">
+      <memberdef kind="function" id="class_compass_1a68bd2a073cc0d461b2b46529aae04765" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>Compass::Compass</definition>
+        <argsstring>()</argsstring>
+        <name>Compass</name>
+        <qualifiedname>Compass::Compass</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="77" column="5" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.cpp" bodystart="710" bodyend="720"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1a2fab4df653ac9544df8fda51e6b07393" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>Compass::CLASS_NO_COPY</definition>
+        <argsstring>(Compass)</argsstring>
+        <name>CLASS_NO_COPY</name>
+        <qualifiedname>Compass::CLASS_NO_COPY</qualifiedname>
+        <param>
+          <type><ref refid="class_compass" kindref="compound">Compass</ref></type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="80" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1a79db6bfd3fe309c6258d783f126326c6" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>__INITFUNC__ void</type>
+        <definition>void Compass::init</definition>
+        <argsstring>()</argsstring>
+        <name>init</name>
+        <qualifiedname>Compass::init</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Initialize the compass device.</para>
+<para><simplesect kind="return"><para>True if the compass was initialized OK, false if it was not found or is not functioning. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="94" column="23" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.cpp" bodystart="724" bodyend="873"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1a2593e947a6c8a4937dccd2d367158b74" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool Compass::read</definition>
+        <argsstring>()</argsstring>
+        <name>read</name>
+        <qualifiedname>Compass::read</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Read the compass and update the mag_ variables. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="98" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.cpp" bodystart="1825" bodyend="1890"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1a90413f928c630414d9e3d06894cb30ad" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool Compass::available</definition>
+        <argsstring>() const</argsstring>
+        <name>available</name>
+        <qualifiedname>Compass::available</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="102" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="102" bodyend="102"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1a0005716f188963f3ac6494c2a5ce2e2c" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>float</type>
+        <definition>float Compass::calculate_heading</definition>
+        <argsstring>(const Matrix3f &amp;dcm_matrix) const</argsstring>
+        <name>calculate_heading</name>
+        <qualifiedname>Compass::calculate_heading</qualifiedname>
+        <param>
+          <type>const Matrix3f &amp;</type>
+          <declname>dcm_matrix</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Calculate the tilt-compensated heading_ variables.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>dcm_matrix</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The current orientation rotation matrix</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>heading in radians </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="110" column="11" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="110" bodyend="112"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1ad627397f365948397dd403ae14542b6f" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>float</type>
+        <definition>float Compass::calculate_heading</definition>
+        <argsstring>(const Matrix3f &amp;dcm_matrix, uint8_t i) const</argsstring>
+        <name>calculate_heading</name>
+        <qualifiedname>Compass::calculate_heading</qualifiedname>
+        <param>
+          <type>const Matrix3f &amp;</type>
+          <declname>dcm_matrix</declname>
+        </param>
+        <param>
+          <type>uint8_t</type>
+          <declname>i</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="113" column="11" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.cpp" bodystart="2087" bodyend="2138"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1a18ec405430e055e4a01912a8ca73cbc3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Compass::set_offsets</definition>
+        <argsstring>(uint8_t i, const Vector3f &amp;offsets)</argsstring>
+        <name>set_offsets</name>
+        <qualifiedname>Compass::set_offsets</qualifiedname>
+        <param>
+          <type>uint8_t</type>
+          <declname>i</declname>
+        </param>
+        <param>
+          <type>const Vector3f &amp;</type>
+          <declname>offsets</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Sets offset x/y/z values.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>i</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>compass instance </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>offsets</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Offsets to the raw mag_ values in milligauss. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="120" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.cpp" bodystart="1905" bodyend="1912"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1afeac6bcfad2650762cccda72dbce3e69" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Compass::set_and_save_offsets</definition>
+        <argsstring>(uint8_t i, const Vector3f &amp;offsets)</argsstring>
+        <name>set_and_save_offsets</name>
+        <qualifiedname>Compass::set_and_save_offsets</qualifiedname>
+        <param>
+          <type>uint8_t</type>
+          <declname>i</declname>
+        </param>
+        <param>
+          <type>const Vector3f &amp;</type>
+          <declname>offsets</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Sets and saves the compass offset x/y/z values.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>i</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>compass instance </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>offsets</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Offsets to the raw mag_ values in milligauss. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="127" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.cpp" bodystart="1915" bodyend="1923"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1ae581710aa79ddf7abce3b3893bb08ea5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Compass::set_and_save_diagonals</definition>
+        <argsstring>(uint8_t i, const Vector3f &amp;diagonals)</argsstring>
+        <name>set_and_save_diagonals</name>
+        <qualifiedname>Compass::set_and_save_diagonals</qualifiedname>
+        <param>
+          <type>uint8_t</type>
+          <declname>i</declname>
+        </param>
+        <param>
+          <type>const Vector3f &amp;</type>
+          <declname>diagonals</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="129" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.cpp" bodystart="1927" bodyend="1934"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1a6728a7129a64d973461b9d5eb95dc81a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Compass::set_and_save_offdiagonals</definition>
+        <argsstring>(uint8_t i, const Vector3f &amp;diagonals)</argsstring>
+        <name>set_and_save_offdiagonals</name>
+        <qualifiedname>Compass::set_and_save_offdiagonals</qualifiedname>
+        <param>
+          <type>uint8_t</type>
+          <declname>i</declname>
+        </param>
+        <param>
+          <type>const Vector3f &amp;</type>
+          <declname>diagonals</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="130" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.cpp" bodystart="1937" bodyend="1944"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1af6329b7b824c203c368278e6f2c4a6c4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Compass::set_and_save_scale_factor</definition>
+        <argsstring>(uint8_t i, float scale_factor)</argsstring>
+        <name>set_and_save_scale_factor</name>
+        <qualifiedname>Compass::set_and_save_scale_factor</qualifiedname>
+        <param>
+          <type>uint8_t</type>
+          <declname>i</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>scale_factor</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="132" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.cpp" bodystart="1948" bodyend="1954"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1a1976764e3dd9aa75441275f8d3a0a78e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Compass::set_and_save_orientation</definition>
+        <argsstring>(uint8_t i, Rotation orientation)</argsstring>
+        <name>set_and_save_orientation</name>
+        <qualifiedname>Compass::set_and_save_orientation</qualifiedname>
+        <param>
+          <type>uint8_t</type>
+          <declname>i</declname>
+        </param>
+        <param>
+          <type>Rotation</type>
+          <declname>orientation</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="133" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.cpp" bodystart="1967" bodyend="1973"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1a95f3b4686f214914703c321c9c8e9df2" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Compass::save_offsets</definition>
+        <argsstring>(uint8_t i)</argsstring>
+        <name>save_offsets</name>
+        <qualifiedname>Compass::save_offsets</qualifiedname>
+        <param>
+          <type>uint8_t</type>
+          <declname>i</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Saves the current offset x/y/z values for one or all compasses</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>i</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>compass instance</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+This should be invoked periodically to save the offset values maintained by ::learn_offsets. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="142" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.cpp" bodystart="1957" bodyend="1964"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1abfc394b43272d5a6e97001232e201b7f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Compass::save_offsets</definition>
+        <argsstring>(void)</argsstring>
+        <name>save_offsets</name>
+        <qualifiedname>Compass::save_offsets</qualifiedname>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="143" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.cpp" bodystart="1976" bodyend="1981"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1aab02220a8209d664f89f2be9050cf283" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>uint8_t</type>
+        <definition>uint8_t Compass::get_count</definition>
+        <argsstring>(void) const</argsstring>
+        <name>get_count</name>
+        <qualifiedname>Compass::get_count</qualifiedname>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="146" column="13" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="146" bodyend="146"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1af3deb20615b93859ff960f3a0cf90920" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>uint8_t</type>
+        <definition>uint8_t Compass::get_num_enabled</definition>
+        <argsstring>(void) const</argsstring>
+        <name>get_num_enabled</name>
+        <qualifiedname>Compass::get_num_enabled</qualifiedname>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="149" column="13" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.cpp" bodystart="2053" bodyend="2065"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1af8113e88f234554e060c435dba22bc70" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const Vector3f &amp;</type>
+        <definition>const Vector3f &amp; Compass::get_field</definition>
+        <argsstring>(uint8_t i) const</argsstring>
+        <name>get_field</name>
+        <qualifiedname>Compass::get_field</qualifiedname>
+        <param>
+          <type>uint8_t</type>
+          <declname>i</declname>
+        </param>
+        <briefdescription>
+<para>Return the current field as a Vector3f in milligauss. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="152" column="20" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="152" bodyend="152"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1a68c13ec59710efc99bfb7ea96211b426" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const Vector3f &amp;</type>
+        <definition>const Vector3f &amp; Compass::get_field</definition>
+        <argsstring>(void) const</argsstring>
+        <name>get_field</name>
+        <qualifiedname>Compass::get_field</qualifiedname>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="153" column="20" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="153" bodyend="153"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1a44f157950e6ee02dd8563050e2883ee7" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool Compass::have_scale_factor</definition>
+        <argsstring>(uint8_t i) const</argsstring>
+        <name>have_scale_factor</name>
+        <qualifiedname>Compass::have_scale_factor</qualifiedname>
+        <param>
+          <type>uint8_t</type>
+          <declname>i</declname>
+        </param>
+        <briefdescription>
+<para>Return true if we have set a scale factor for a compass. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="156" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.cpp" bodystart="2287" bodyend="2299"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1ad1434e97d46a715eaf57d78384d82553" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void Compass::per_motor_calibration_start</definition>
+        <argsstring>(void)</argsstring>
+        <name>per_motor_calibration_start</name>
+        <qualifiedname>Compass::per_motor_calibration_start</qualifiedname>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="160" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="160" bodyend="162"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1a7a26a8cb10929f218dc4fb40f1907731" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void Compass::per_motor_calibration_update</definition>
+        <argsstring>(void)</argsstring>
+        <name>per_motor_calibration_update</name>
+        <qualifiedname>Compass::per_motor_calibration_update</qualifiedname>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="163" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="163" bodyend="165"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1a310667ee4df734008a9e9de5ee083146" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void Compass::per_motor_calibration_end</definition>
+        <argsstring>(void)</argsstring>
+        <name>per_motor_calibration_end</name>
+        <qualifiedname>Compass::per_motor_calibration_end</qualifiedname>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="166" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="166" bodyend="168"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1a50541d2f7a3a3db165abeff1c3678233" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void Compass::set_log_bit</definition>
+        <argsstring>(uint32_t log_bit)</argsstring>
+        <name>set_log_bit</name>
+        <qualifiedname>Compass::set_log_bit</qualifiedname>
+        <param>
+          <type>uint32_t</type>
+          <declname>log_bit</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="196" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="196" bodyend="196"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1af8d0469972b7da6464a0d91e20715082" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool Compass::consistent</definition>
+        <argsstring>() const</argsstring>
+        <name>consistent</name>
+        <qualifiedname>Compass::consistent</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="199" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.cpp" bodystart="2240" bodyend="2277"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1a2e508ee3e4651ef9bb60591d2e2f1618" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool Compass::healthy</definition>
+        <argsstring>(uint8_t i) const</argsstring>
+        <name>healthy</name>
+        <qualifiedname>Compass::healthy</qualifiedname>
+        <param>
+          <type>uint8_t</type>
+          <declname>i</declname>
+        </param>
+        <briefdescription>
+<para>Return the health of a compass. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="202" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.cpp" bodystart="2279" bodyend="2282"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1a76b5ecbd5bd613d28b1172834d3a8db9" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool Compass::healthy</definition>
+        <argsstring>(void) const</argsstring>
+        <name>healthy</name>
+        <qualifiedname>Compass::healthy</qualifiedname>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="203" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="203" bodyend="203"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1a049567dd39f99577797beb087e41f13a" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>uint8_t</type>
+        <definition>uint8_t Compass::get_healthy_mask</definition>
+        <argsstring>() const</argsstring>
+        <name>get_healthy_mask</name>
+        <qualifiedname>Compass::get_healthy_mask</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="204" column="13" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.cpp" bodystart="1893" bodyend="1902"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1a1c69d53dbf577b959de0f6bbfac1c537" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const Vector3f &amp;</type>
+        <definition>const Vector3f &amp; Compass::get_offsets</definition>
+        <argsstring>(uint8_t i) const</argsstring>
+        <name>get_offsets</name>
+        <qualifiedname>Compass::get_offsets</qualifiedname>
+        <param>
+          <type>uint8_t</type>
+          <declname>i</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Returns the current offset values</para>
+<para><simplesect kind="return"><para>The current compass offsets in milligauss. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="210" column="20" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="210" bodyend="210"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1a885d8a0a74407b8c5c795ebee1b3635e" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const Vector3f &amp;</type>
+        <definition>const Vector3f &amp; Compass::get_offsets</definition>
+        <argsstring>(void) const</argsstring>
+        <name>get_offsets</name>
+        <qualifiedname>Compass::get_offsets</qualifiedname>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="211" column="20" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="211" bodyend="211"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1aead2a1f0be172d44f16c8454037162af" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const Vector3f &amp;</type>
+        <definition>const Vector3f &amp; Compass::get_diagonals</definition>
+        <argsstring>(uint8_t i) const</argsstring>
+        <name>get_diagonals</name>
+        <qualifiedname>Compass::get_diagonals</qualifiedname>
+        <param>
+          <type>uint8_t</type>
+          <declname>i</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="214" column="20" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="214" bodyend="214"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1a20edcec09df43b9df788d88b0663b4f2" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const Vector3f &amp;</type>
+        <definition>const Vector3f &amp; Compass::get_diagonals</definition>
+        <argsstring>(void) const</argsstring>
+        <name>get_diagonals</name>
+        <qualifiedname>Compass::get_diagonals</qualifiedname>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="215" column="20" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="215" bodyend="215"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1ad97d77274fa3844a924dd5fffe66c0c0" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const Vector3f &amp;</type>
+        <definition>const Vector3f &amp; Compass::get_offdiagonals</definition>
+        <argsstring>(uint8_t i) const</argsstring>
+        <name>get_offdiagonals</name>
+        <qualifiedname>Compass::get_offdiagonals</qualifiedname>
+        <param>
+          <type>uint8_t</type>
+          <declname>i</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="217" column="20" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="217" bodyend="217"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1a4e7a7a08f4f0cd4896575bf4a9413505" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const Vector3f &amp;</type>
+        <definition>const Vector3f &amp; Compass::get_offdiagonals</definition>
+        <argsstring>(void) const</argsstring>
+        <name>get_offdiagonals</name>
+        <qualifiedname>Compass::get_offdiagonals</qualifiedname>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="218" column="20" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="218" bodyend="218"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1ae91df8c89c0b482dbc61722ad7c09b24" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool Compass::learn_offsets_enabled</definition>
+        <argsstring>() const</argsstring>
+        <name>learn_offsets_enabled</name>
+        <qualifiedname>Compass::learn_offsets_enabled</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="222" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="222" bodyend="222"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1af5c3da7e49f681c1d7a0354b91eba7ba" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool Compass::use_for_yaw</definition>
+        <argsstring>(uint8_t i) const</argsstring>
+        <name>use_for_yaw</name>
+        <qualifiedname>Compass::use_for_yaw</qualifiedname>
+        <param>
+          <type>uint8_t</type>
+          <declname>i</declname>
+        </param>
+        <briefdescription>
+<para>return true if the compass should be used for yaw calculations </para>
+        </briefdescription>
+        <detaileddescription>
+<para>return true if the specified compass can be used for yaw calculations </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="225" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.cpp" bodystart="2038" bodyend="2047"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1a099bc37c6d1b03238c2efe39ea3b14d3" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool Compass::use_for_yaw</definition>
+        <argsstring>(void) const</argsstring>
+        <name>use_for_yaw</name>
+        <qualifiedname>Compass::use_for_yaw</qualifiedname>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+<para>return true if the compass should be used for yaw calculations </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="226" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.cpp" bodystart="2031" bodyend="2034"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1ac3584d30eca4e60567613c1b09785505" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Compass::set_declination</definition>
+        <argsstring>(float radians, bool save_to_eeprom=true)</argsstring>
+        <name>set_declination</name>
+        <qualifiedname>Compass::set_declination</qualifiedname>
+        <param>
+          <type>float</type>
+          <declname>radians</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>save_to_eeprom</declname>
+          <defval>true</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Sets the local magnetic field declination.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>radians</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Local field declination. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>save_to_eeprom</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>true to save to eeprom (false saves only to memory) </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="233" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.cpp" bodystart="2068" bodyend="2075"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1a4519009b6dc2e68c498903eb314c2a60" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>float</type>
+        <definition>float Compass::get_declination</definition>
+        <argsstring>() const</argsstring>
+        <name>get_declination</name>
+        <qualifiedname>Compass::get_declination</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="234" column="11" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.cpp" bodystart="2078" bodyend="2081"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1a743af49491155a0208b257aa2f3163fb" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool Compass::auto_declination_enabled</definition>
+        <argsstring>() const</argsstring>
+        <name>auto_declination_enabled</name>
+        <qualifiedname>Compass::auto_declination_enabled</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="236" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="236" bodyend="236"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1a9b827b915597e590ea05fab467e676b0" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void Compass::set_board_orientation</definition>
+        <argsstring>(enum Rotation orientation)</argsstring>
+        <name>set_board_orientation</name>
+        <qualifiedname>Compass::set_board_orientation</qualifiedname>
+        <param>
+          <type>enum Rotation</type>
+          <declname>orientation</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="239" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="239" bodyend="241"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1abf0dca43a6417de9dd9c11d9ab3eedc5" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>enum Rotation</type>
+        <definition>enum Rotation Compass::get_board_orientation</definition>
+        <argsstring>(void) const</argsstring>
+        <name>get_board_orientation</name>
+        <qualifiedname>Compass::get_board_orientation</qualifiedname>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="244" column="18" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="244" bodyend="246"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1ad897fd4be9dd67a65343465614629568" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Compass::motor_compensation_type</definition>
+        <argsstring>(const uint8_t comp_type)</argsstring>
+        <name>motor_compensation_type</name>
+        <qualifiedname>Compass::motor_compensation_type</qualifiedname>
+        <param>
+          <type>const uint8_t</type>
+          <declname>comp_type</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Set the motor compensation type</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>comp_type</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>0 = disabled, 1 = enabled use throttle, 2 = enabled use current </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="252" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.cpp" bodystart="2229" bodyend="2238"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1a938cd07398dd483f7968a176b2ffdfc8" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>uint8_t</type>
+        <definition>uint8_t Compass::get_motor_compensation_type</definition>
+        <argsstring>() const</argsstring>
+        <name>get_motor_compensation_type</name>
+        <qualifiedname>Compass::get_motor_compensation_type</qualifiedname>
+        <briefdescription>
+<para>get the motor compensation value. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="255" column="13" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="255" bodyend="257"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1a307ba851d14fd2ac3b655227812f6b4d" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Compass::set_motor_compensation</definition>
+        <argsstring>(uint8_t i, const Vector3f &amp;motor_comp_factor)</argsstring>
+        <name>set_motor_compensation</name>
+        <qualifiedname>Compass::set_motor_compensation</qualifiedname>
+        <param>
+          <type>uint8_t</type>
+          <declname>i</declname>
+        </param>
+        <param>
+          <type>const Vector3f &amp;</type>
+          <declname>motor_comp_factor</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Set the motor compensation factor x/y/z values.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>i</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>instance of compass </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>offsets</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Offsets multiplied by the throttle value and added to the raw mag_ values. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="264" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.cpp" bodystart="1984" bodyend="1990"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1a3a4a1bbdc18d16ac628bc139e3995d81" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const Vector3f &amp;</type>
+        <definition>const Vector3f &amp; Compass::get_motor_compensation</definition>
+        <argsstring>(uint8_t i) const</argsstring>
+        <name>get_motor_compensation</name>
+        <qualifiedname>Compass::get_motor_compensation</qualifiedname>
+        <param>
+          <type>uint8_t</type>
+          <declname>i</declname>
+        </param>
+        <briefdescription>
+<para>get motor compensation factors as a vector </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="267" column="20" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="267" bodyend="267"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1a7f392b190de8362376780456d6b390bf" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const Vector3f &amp;</type>
+        <definition>const Vector3f &amp; Compass::get_motor_compensation</definition>
+        <argsstring>(void) const</argsstring>
+        <name>get_motor_compensation</name>
+        <qualifiedname>Compass::get_motor_compensation</qualifiedname>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="268" column="20" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="268" bodyend="268"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1adeefda110ce0a02edfb3d344d632777a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Compass::save_motor_compensation</definition>
+        <argsstring>()</argsstring>
+        <name>save_motor_compensation</name>
+        <qualifiedname>Compass::save_motor_compensation</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Saves the current motor compensation x/y/z values.</para>
+<para>This should be invoked periodically to save the offset values calculated by the motor compensation auto learning </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="274" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.cpp" bodystart="1993" bodyend="2003"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1af229697ec3b411e9a5245ccc879b369b" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const Vector3f &amp;</type>
+        <definition>const Vector3f &amp; Compass::get_motor_offsets</definition>
+        <argsstring>(uint8_t i) const</argsstring>
+        <name>get_motor_offsets</name>
+        <qualifiedname>Compass::get_motor_offsets</qualifiedname>
+        <param>
+          <type>uint8_t</type>
+          <declname>i</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Returns the current motor compensation offset values</para>
+<para><simplesect kind="return"><para>The current compass offsets in milligauss. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="280" column="20" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="280" bodyend="280"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1a413394684ee8db55a3d45bbc727471a4" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const Vector3f &amp;</type>
+        <definition>const Vector3f &amp; Compass::get_motor_offsets</definition>
+        <argsstring>(void) const</argsstring>
+        <name>get_motor_offsets</name>
+        <qualifiedname>Compass::get_motor_offsets</qualifiedname>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="281" column="20" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="281" bodyend="281"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1a839923d1ee8f5b97644ff9d1fc034fed" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void Compass::set_throttle</definition>
+        <argsstring>(float thr_pct)</argsstring>
+        <name>set_throttle</name>
+        <qualifiedname>Compass::set_throttle</qualifiedname>
+        <param>
+          <type>float</type>
+          <declname>thr_pct</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Set the throttle as a percentage from 0.0 to 1.0 <parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>thr_pct</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>throttle expressed as a percentage from 0 to 1.0 </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="285" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="285" bodyend="289"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1a5a84222c37d850128f4573db4a7afae5" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void Compass::set_voltage</definition>
+        <argsstring>(float voltage)</argsstring>
+        <name>set_voltage</name>
+        <qualifiedname>Compass::set_voltage</qualifiedname>
+        <param>
+          <type>float</type>
+          <declname>voltage</declname>
+        </param>
+        <briefdescription>
+<para>Set the battery voltage for per-motor compensation. </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="293" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="293" bodyend="295"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1a59622e8195dc29485f24d7c27a9cf7f0" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool Compass::configured</definition>
+        <argsstring>(uint8_t i)</argsstring>
+        <name>configured</name>
+        <qualifiedname>Compass::configured</qualifiedname>
+        <param>
+          <type>uint8_t</type>
+          <declname>i</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Returns True if the compasses have been configured (i.e. offsets saved)</para>
+<para><simplesect kind="return"><para>True if compass has been configured </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="302" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.cpp" bodystart="2144" bodyend="2187"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1ad8a5991c6492a40f8a93efe28d9c4726" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool Compass::configured</definition>
+        <argsstring>(char *failure_msg, uint8_t failure_msg_len)</argsstring>
+        <name>configured</name>
+        <qualifiedname>Compass::configured</qualifiedname>
+        <param>
+          <type>char *</type>
+          <declname>failure_msg</declname>
+        </param>
+        <param>
+          <type>uint8_t</type>
+          <declname>failure_msg_len</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="303" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.cpp" bodystart="2189" bodyend="2224"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1abe4bafbf8a3c43e9db3a7c8406449fc2" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>uint32_t</type>
+        <definition>uint32_t Compass::last_update_usec</definition>
+        <argsstring>(void) const</argsstring>
+        <name>last_update_usec</name>
+        <qualifiedname>Compass::last_update_usec</qualifiedname>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="306" column="14" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="306" bodyend="306"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1a9036e1850a2f932ece184c18a2a1512c" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>uint32_t</type>
+        <definition>uint32_t Compass::last_update_usec</definition>
+        <argsstring>(uint8_t i) const</argsstring>
+        <name>last_update_usec</name>
+        <qualifiedname>Compass::last_update_usec</qualifiedname>
+        <param>
+          <type>uint8_t</type>
+          <declname>i</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="307" column="14" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="307" bodyend="307"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1aea9784dbdf2b6596c5f40419a04424b8" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>uint32_t</type>
+        <definition>uint32_t Compass::last_update_ms</definition>
+        <argsstring>(void) const</argsstring>
+        <name>last_update_ms</name>
+        <qualifiedname>Compass::last_update_ms</qualifiedname>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="309" column="14" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="309" bodyend="309"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1a67a389e1c282eb55165c9424b9cd21d2" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>uint32_t</type>
+        <definition>uint32_t Compass::last_update_ms</definition>
+        <argsstring>(uint8_t i) const</argsstring>
+        <name>last_update_ms</name>
+        <qualifiedname>Compass::last_update_ms</qualifiedname>
+        <param>
+          <type>uint8_t</type>
+          <declname>i</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="310" column="14" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="310" bodyend="310"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1a454dbe2102eca73716cc757c744dbe5e" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="class_compass_1a5ed931ce45b6449a63d57bb01fe5a0c9" kindref="member">LearnType</ref></type>
+        <definition>LearnType Compass::get_learn_type</definition>
+        <argsstring>(void) const</argsstring>
+        <name>get_learn_type</name>
+        <qualifiedname>Compass::get_learn_type</qualifiedname>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="322" column="15" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="322" bodyend="324"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1aa2d42b25734ade6ed4cf191519b84bc0" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void Compass::set_learn_type</definition>
+        <argsstring>(LearnType type, bool save)</argsstring>
+        <name>set_learn_type</name>
+        <qualifiedname>Compass::set_learn_type</qualifiedname>
+        <param>
+          <type><ref refid="class_compass_1a5ed931ce45b6449a63d57bb01fe5a0c9" kindref="member">LearnType</ref></type>
+          <declname>type</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>save</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="327" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="327" bodyend="333"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1aa64f4eeb78e614dfbcba94149ea532d8" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>uint16_t</type>
+        <definition>uint16_t Compass::get_offsets_max</definition>
+        <argsstring>(void) const</argsstring>
+        <name>get_offsets_max</name>
+        <qualifiedname>Compass::get_offsets_max</qualifiedname>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="336" column="14" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="336" bodyend="338"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1ae211003e813c1012aeaa0b4c3b76d936" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>uint8_t</type>
+        <definition>uint8_t Compass::get_filter_range</definition>
+        <argsstring>() const</argsstring>
+        <name>get_filter_range</name>
+        <qualifiedname>Compass::get_filter_range</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="340" column="13" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="340" bodyend="340"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1aea7f01834588d36bf856f378417bf7a7" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Compass::force_save_calibration</definition>
+        <argsstring>(void)</argsstring>
+        <name>force_save_calibration</name>
+        <qualifiedname>Compass::force_save_calibration</qualifiedname>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="360" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.cpp" bodystart="2332" bodyend="2339"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1afd6c3798b56265fcb2fc0a18d668b36b" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>uint8_t</type>
+        <definition>uint8_t Compass::get_first_usable</definition>
+        <argsstring>(void) const</argsstring>
+        <name>get_first_usable</name>
+        <qualifiedname>Compass::get_first_usable</qualifiedname>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="363" column="13" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="363" bodyend="363"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="class_compass_1aa478093c27cb5fc0e3652cd3cb98b2a5" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="class_compass" kindref="compound">Compass</ref> *</type>
+        <definition>static Compass * Compass::get_singleton</definition>
+        <argsstring>()</argsstring>
+        <name>get_singleton</name>
+        <qualifiedname>Compass::get_singleton</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="83" column="20" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="83" bodyend="85"/>
+      </memberdef>
+    </sectiondef>
+    <sectiondef kind="private-func">
+      <memberdef kind="function" id="class_compass_1a6ce5923be3712a03378538264b264b0e" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>Compass::DECLARE_TYPESAFE_INDEX</definition>
+        <argsstring>(Priority, uint8_t)</argsstring>
+        <name>DECLARE_TYPESAFE_INDEX</name>
+        <qualifiedname>Compass::DECLARE_TYPESAFE_INDEX</qualifiedname>
+        <param>
+          <type>Priority</type>
+        </param>
+        <param>
+          <type>uint8_t</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="372" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1a0a17731d9705ad8d3d3012d81aafd655" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>Compass::DECLARE_TYPESAFE_INDEX</definition>
+        <argsstring>(StateIndex, uint8_t)</argsstring>
+        <name>DECLARE_TYPESAFE_INDEX</name>
+        <qualifiedname>Compass::DECLARE_TYPESAFE_INDEX</qualifiedname>
+        <param>
+          <type>StateIndex</type>
+        </param>
+        <param>
+          <type>uint8_t</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="373" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1ab0a2e63ea821e806c53a2c781ce03763" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool Compass::register_compass</definition>
+        <argsstring>(int32_t dev_id, uint8_t &amp;instance) WARN_IF_UNUSED</argsstring>
+        <name>register_compass</name>
+        <qualifiedname>Compass::register_compass</qualifiedname>
+        <param>
+          <type>int32_t</type>
+          <declname>dev_id</declname>
+        </param>
+        <param>
+          <type>uint8_t &amp;</type>
+          <declname>instance</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Register a new compas driver, allocating an instance number</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>dev_id</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Dev ID of compass to register against</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>instance number saved against the dev id or first available empty instance number </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="380" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.cpp" bodystart="955" bodyend="1040"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1a766d77e1b78dc08be50ba76994c8b4ab" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>__INITFUNC__ void</type>
+        <definition>void Compass::_probe_external_i2c_compasses</definition>
+        <argsstring>(void)</argsstring>
+        <name>_probe_external_i2c_compasses</name>
+        <qualifiedname>Compass::_probe_external_i2c_compasses</qualifiedname>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="383" column="23" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.cpp" bodystart="1118" bodyend="1396"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1a1c48170d8c8966b22fb150b1634443ec" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>__INITFUNC__ void</type>
+        <definition>void Compass::_detect_backends</definition>
+        <argsstring>(void)</argsstring>
+        <name>_detect_backends</name>
+        <qualifiedname>Compass::_detect_backends</qualifiedname>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="384" column="23" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.cpp" bodystart="1401" bodyend="1462"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1a0f869a4e64bfe1c9b86265c71b73e0e8" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>__INITFUNC__ void</type>
+        <definition>void Compass::probe_i2c_spi_compasses</definition>
+        <argsstring>(void)</argsstring>
+        <name>probe_i2c_spi_compasses</name>
+        <qualifiedname>Compass::probe_i2c_spi_compasses</qualifiedname>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="385" column="23" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.cpp" bodystart="1467" bodyend="1556"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1ac107941abb0a38aab147b27b36aa3a91" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool Compass::_i2c_sensor_is_registered</definition>
+        <argsstring>(uint8_t bus_num, uint8_t address) const</argsstring>
+        <name>_i2c_sensor_is_registered</name>
+        <qualifiedname>Compass::_i2c_sensor_is_registered</qualifiedname>
+        <param>
+          <type>uint8_t</type>
+          <declname>bus_num</declname>
+        </param>
+        <param>
+          <type>uint8_t</type>
+          <declname>address</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="408" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.cpp" bodystart="1071" bodyend="1084"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1a678ad037acc44e46598012b7ad17b2a6" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool Compass::_driver_enabled</definition>
+        <argsstring>(enum DriverType driver_type)</argsstring>
+        <name>_driver_enabled</name>
+        <qualifiedname>Compass::_driver_enabled</qualifiedname>
+        <param>
+          <type>enum <ref refid="class_compass_1a8e98bdea111f293a50e21f15afca1e19" kindref="member">DriverType</ref></type>
+          <declname>driver_type</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="503" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.cpp" bodystart="1062" bodyend="1066"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1a61aca22bffcd16e9c47335de45ab7a0e" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Compass::add_backend</definition>
+        <argsstring>(DriverType driver_type, AP_Compass_Backend *backend)</argsstring>
+        <name>add_backend</name>
+        <qualifiedname>Compass::add_backend</qualifiedname>
+        <param>
+          <type><ref refid="class_compass_1a8e98bdea111f293a50e21f15afca1e19" kindref="member">DriverType</ref></type>
+          <declname>driver_type</declname>
+        </param>
+        <param>
+          <type><ref refid="class_a_p___compass___backend" kindref="compound">AP_Compass_Backend</ref> *</type>
+          <declname>backend</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="504" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.cpp" bodystart="1096" bodyend="1111"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1acd22d3722f64d18dab59f75d165903d0" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Compass::probe_ak09916_via_icm20948</definition>
+        <argsstring>(uint8_t i2c_bus, uint8_t ak09916_addr, uint8_t icm20948_addr, bool external, Rotation rotation)</argsstring>
+        <name>probe_ak09916_via_icm20948</name>
+        <qualifiedname>Compass::probe_ak09916_via_icm20948</qualifiedname>
+        <param>
+          <type>uint8_t</type>
+          <declname>i2c_bus</declname>
+        </param>
+        <param>
+          <type>uint8_t</type>
+          <declname>ak09916_addr</declname>
+        </param>
+        <param>
+          <type>uint8_t</type>
+          <declname>icm20948_addr</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>external</declname>
+        </param>
+        <param>
+          <type>Rotation</type>
+          <declname>rotation</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="507" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1ab02dc78afe04f93909474b2898db05c9" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Compass::probe_ak09916_via_icm20948</definition>
+        <argsstring>(uint8_t ins_instance, Rotation rotation)</argsstring>
+        <name>probe_ak09916_via_icm20948</name>
+        <qualifiedname>Compass::probe_ak09916_via_icm20948</qualifiedname>
+        <param>
+          <type>uint8_t</type>
+          <declname>ins_instance</declname>
+        </param>
+        <param>
+          <type>Rotation</type>
+          <declname>rotation</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="508" column="10"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1afa16412e2adde93c425046b29c07175b" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Compass::probe_ak8963_via_mpu9250</definition>
+        <argsstring>(uint8_t imu_instance, Rotation rotation)</argsstring>
+        <name>probe_ak8963_via_mpu9250</name>
+        <qualifiedname>Compass::probe_ak8963_via_mpu9250</qualifiedname>
+        <param>
+          <type>uint8_t</type>
+          <declname>imu_instance</declname>
+        </param>
+        <param>
+          <type>Rotation</type>
+          <declname>rotation</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="509" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.cpp" bodystart="1559" bodyend="1566"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1a7db8e80277c9440e88adf88ea1cb34df" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Compass::probe_i2c_dev</definition>
+        <argsstring>(DriverType driver_type, probe_i2c_dev_probefn_t probefn, uint8_t i2c_bus, uint8_t i2c_addr, bool external, Rotation rotation)</argsstring>
+        <name>probe_i2c_dev</name>
+        <qualifiedname>Compass::probe_i2c_dev</qualifiedname>
+        <param>
+          <type><ref refid="class_compass_1a8e98bdea111f293a50e21f15afca1e19" kindref="member">DriverType</ref></type>
+          <declname>driver_type</declname>
+        </param>
+        <param>
+          <type><ref refid="class_compass_1ab70119b3eaf91c57bea38c3e0daf8797" kindref="member">probe_i2c_dev_probefn_t</ref></type>
+          <declname>probefn</declname>
+        </param>
+        <param>
+          <type>uint8_t</type>
+          <declname>i2c_bus</declname>
+        </param>
+        <param>
+          <type>uint8_t</type>
+          <declname>i2c_addr</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>external</declname>
+        </param>
+        <param>
+          <type>Rotation</type>
+          <declname>rotation</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="512" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.cpp" bodystart="1598" bodyend="1610"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1a1f28db4f8e31fcabe21251d913393459" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Compass::probe_spi_dev</definition>
+        <argsstring>(DriverType driver_type, probe_spi_dev_probefn_t probefn, const char *name, bool external, Rotation rotation)</argsstring>
+        <name>probe_spi_dev</name>
+        <qualifiedname>Compass::probe_spi_dev</qualifiedname>
+        <param>
+          <type><ref refid="class_compass_1a8e98bdea111f293a50e21f15afca1e19" kindref="member">DriverType</ref></type>
+          <declname>driver_type</declname>
+        </param>
+        <param>
+          <type><ref refid="class_compass_1a9f645003f9e932a42d43035e0739918d" kindref="member">probe_spi_dev_probefn_t</ref></type>
+          <declname>probefn</declname>
+        </param>
+        <param>
+          <type>const char *</type>
+          <declname>name</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>external</declname>
+        </param>
+        <param>
+          <type>Rotation</type>
+          <declname>rotation</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="515" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.cpp" bodystart="1612" bodyend="1620"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1a0eecfca51559128c6e158db7b827c745" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Compass::probe_spi_dev</definition>
+        <argsstring>(DriverType driver_type, probe_spi_dev_noexternal_probefn_t probefn, const char *name, Rotation rotation)</argsstring>
+        <name>probe_spi_dev</name>
+        <qualifiedname>Compass::probe_spi_dev</qualifiedname>
+        <param>
+          <type><ref refid="class_compass_1a8e98bdea111f293a50e21f15afca1e19" kindref="member">DriverType</ref></type>
+          <declname>driver_type</declname>
+        </param>
+        <param>
+          <type><ref refid="class_compass_1a64e8787620bd94cd1eac0ba0a9702210" kindref="member">probe_spi_dev_noexternal_probefn_t</ref></type>
+          <declname>probefn</declname>
+        </param>
+        <param>
+          <type>const char *</type>
+          <declname>name</declname>
+        </param>
+        <param>
+          <type>Rotation</type>
+          <declname>rotation</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="519" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.cpp" bodystart="1624" bodyend="1632"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1a5b6bd29bfc993d353ed2f8b03b387de4" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>StateIndex</type>
+        <definition>Compass::StateIndex Compass::_get_state_id</definition>
+        <argsstring>(Priority priority) const</argsstring>
+        <name>_get_state_id</name>
+        <qualifiedname>Compass::_get_state_id</qualifiedname>
+        <param>
+          <type>Priority</type>
+          <declname>priority</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="608" column="16" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.cpp" bodystart="1042" bodyend="1057"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1acea3a6c15669b5b88b5b077179dd82ac" prot="private" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>const struct <ref refid="struct_compass_1_1mag__state" kindref="compound">mag_state</ref> &amp;</type>
+        <definition>const struct mag_state &amp; Compass::_get_state</definition>
+        <argsstring>(Priority priority) const</argsstring>
+        <name>_get_state</name>
+        <qualifiedname>Compass::_get_state</qualifiedname>
+        <param>
+          <type>Priority</type>
+          <declname>priority</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="610" column="27" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="610" bodyend="610"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1a99464115b1c78bd7a85bfe8ce66fa156" prot="private" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>Priority</type>
+        <definition>Priority Compass::_get_priority</definition>
+        <argsstring>(StateIndex state_id)</argsstring>
+        <name>_get_priority</name>
+        <qualifiedname>Compass::_get_priority</qualifiedname>
+        <param>
+          <type>StateIndex</type>
+          <declname>state_id</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="612" column="14" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="612" bodyend="612"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1acf324ab18d365c3ed1969fd888f314b2" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Compass::_detect_runtime</definition>
+        <argsstring>(void)</argsstring>
+        <name>_detect_runtime</name>
+        <qualifiedname>Compass::_detect_runtime</qualifiedname>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="614" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.cpp" bodystart="1795" bodyend="1822"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1a7af9628dd3e3b814a11241d91996562b" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Compass::_reorder_compass_params</definition>
+        <argsstring>()</argsstring>
+        <name>_reorder_compass_params</name>
+        <qualifiedname>Compass::_reorder_compass_params</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="618" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.cpp" bodystart="913" bodyend="935"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1a24c1845620411cd3e169d4a04ecc66dd" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>Priority</type>
+        <definition>Compass::Priority Compass::_update_priority_list</definition>
+        <argsstring>(int32_t dev_id)</argsstring>
+        <name>_update_priority_list</name>
+        <qualifiedname>Compass::_update_priority_list</qualifiedname>
+        <param>
+          <type>int32_t</type>
+          <declname>dev_id</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="622" column="14" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.cpp" bodystart="878" bodyend="906"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1a625a1c702621a199c1bc52f89e970038" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool Compass::is_replacement_mag</definition>
+        <argsstring>(uint32_t dev_id)</argsstring>
+        <name>is_replacement_mag</name>
+        <qualifiedname>Compass::is_replacement_mag</qualifiedname>
+        <param>
+          <type>uint32_t</type>
+          <declname>dev_id</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="626" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.cpp" bodystart="1721" bodyend="1745"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1aef26ec454da865f61012aa9033cf3358" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Compass::remove_unreg_dev_id</definition>
+        <argsstring>(uint32_t devid)</argsstring>
+        <name>remove_unreg_dev_id</name>
+        <qualifiedname>Compass::remove_unreg_dev_id</qualifiedname>
+        <param>
+          <type>uint32_t</type>
+          <declname>devid</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="629" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.cpp" bodystart="1747" bodyend="1764"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1a433e7a61c3b4f0432d12067bdd2c4045" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Compass::_reset_compass_id</definition>
+        <argsstring>()</argsstring>
+        <name>_reset_compass_id</name>
+        <qualifiedname>Compass::_reset_compass_id</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="631" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.cpp" bodystart="1766" bodyend="1791"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1a4e19069e5c7edee20fe8eb2c02aae3e2" prot="private" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool Compass::option_set</definition>
+        <argsstring>(Option opt) const</argsstring>
+        <name>option_set</name>
+        <qualifiedname>Compass::option_set</qualifiedname>
+        <param>
+          <type><ref refid="class_compass_1ab22c1f0bf0495f27855c24f7d3d58117" kindref="member">Option</ref></type>
+          <declname>opt</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="646" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="646" bodyend="646"/>
+      </memberdef>
+      <memberdef kind="function" id="class_compass_1a9fcdb386c14b2879dba2080374b2179f" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void Compass::try_set_initial_location</definition>
+        <argsstring>()</argsstring>
+        <name>try_set_initial_location</name>
+        <qualifiedname>Compass::try_set_initial_location</qualifiedname>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Sets the initial location used to get declination</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>latitude</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>GPS Latitude. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>longitude</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>GPS Longitude. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="679" column="10" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.cpp" bodystart="2005" bodyend="2027"/>
+      </memberdef>
+    </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="3">
+        <label>AP_Compass_Backend</label>
+        <link refid="class_a_p___compass___backend"/>
+        <childnode refid="1" relation="usage">
+          <edgelabel>_compass</edgelabel>
+        </childnode>
+      </node>
+      <node id="4">
+        <label>AP_Enum&lt; LearnType &gt;</label>
+        <link refid="class_a_p___enum"/>
+        <childnode refid="5" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>AP_Int8</label>
+      </node>
+      <node id="2">
+        <label>AP_Param::GroupInfo</label>
+        <link refid="struct_a_p___param_1_1_group_info"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>group_info</edgelabel>
+          <edgelabel>group_info_ptr</edgelabel>
+        </childnode>
+      </node>
+      <node id="1">
+        <label>Compass</label>
+        <link refid="class_compass"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>var_info</edgelabel>
+        </childnode>
+        <childnode refid="1" relation="usage">
+          <edgelabel>_singleton</edgelabel>
+        </childnode>
+        <childnode refid="3" relation="usage">
+          <edgelabel>_backends</edgelabel>
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>_learn</edgelabel>
+        </childnode>
+        <childnode refid="6" relation="usage">
+          <edgelabel>_per_motor</edgelabel>
+        </childnode>
+        <childnode refid="7" relation="usage">
+          <edgelabel>learn</edgelabel>
+        </childnode>
+      </node>
+      <node id="7">
+        <label>CompassLearn</label>
+        <link refid="class_compass_learn"/>
+        <childnode refid="1" relation="usage">
+          <edgelabel>compass</edgelabel>
+        </childnode>
+      </node>
+      <node id="6">
+        <label>Compass_PerMotor</label>
+        <link refid="class_compass___per_motor"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>var_info</edgelabel>
+        </childnode>
+        <childnode refid="1" relation="usage">
+          <edgelabel>compass</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" line="72" column="1" bodyfile="/Users/ywm/Desktop/Flight/ardupilot/libraries/AP_Compass/AP_Compass.h" bodystart="73" bodyend="692"/>
+    <listofallmembers>
+      <member refid="class_compass_1a92a1e23d7ff2ade9024f2145e4e8d0a2" prot="private" virt="non-virtual"><scope>Compass</scope><name>_auto_declination</name></member>
+      <member refid="class_compass_1ac3bf8f6ab108927b2ea704b3dcba1355" prot="private" virt="non-virtual"><scope>Compass</scope><name>_backend_count</name></member>
+      <member refid="class_compass_1af46d67cb8eb4bc4c51bb12be6813cfdd" prot="private" virt="non-virtual"><scope>Compass</scope><name>_backends</name></member>
+      <member refid="class_compass_1a1d376552464c5c5792326561d063ef7e" prot="private" virt="non-virtual"><scope>Compass</scope><name>_board_orientation</name></member>
+      <member refid="class_compass_1ad4b96648c7f6dc438c3bf7cba01bd8bb" prot="private" virt="non-virtual"><scope>Compass</scope><name>_cal_thread_started</name></member>
+      <member refid="class_compass_1aa539b29e5a1086364381c2b6fc37e37e" prot="private" virt="non-virtual"><scope>Compass</scope><name>_calibration_threshold</name></member>
+      <member refid="class_compass_1afd52e3b95b4813b56a79742c0d98e6e4" prot="private" virt="non-virtual"><scope>Compass</scope><name>_compass_count</name></member>
+      <member refid="class_compass_1a424b78025887b128dd21833cb6e31d0b" prot="private" virt="non-virtual"><scope>Compass</scope><name>_declination</name></member>
+      <member refid="class_compass_1a1c48170d8c8966b22fb150b1634443ec" prot="private" virt="non-virtual"><scope>Compass</scope><name>_detect_backends</name></member>
+      <member refid="class_compass_1acf324ab18d365c3ed1969fd888f314b2" prot="private" virt="non-virtual"><scope>Compass</scope><name>_detect_runtime</name></member>
+      <member refid="class_compass_1a678ad037acc44e46598012b7ad17b2a6" prot="private" virt="non-virtual"><scope>Compass</scope><name>_driver_enabled</name></member>
+      <member refid="class_compass_1aa2db70e5e7eb6b25d70550322849b862" prot="private" virt="non-virtual"><scope>Compass</scope><name>_driver_type_mask</name></member>
+      <member refid="class_compass_1ab315b6dc2d05ea4649d5cf8f1a2b511a" prot="private" virt="non-virtual"><scope>Compass</scope><name>_enabled</name></member>
+      <member refid="class_compass_1a79f241b4e9ac113e74a2c2de9bbed7df" prot="private" virt="non-virtual"><scope>Compass</scope><name>_filter_range</name></member>
+      <member refid="class_compass_1a7cb1f23f85ae4861803c2bd6cacf678f" prot="private" virt="non-virtual"><scope>Compass</scope><name>_first_usable</name></member>
+      <member refid="class_compass_1a99464115b1c78bd7a85bfe8ce66fa156" prot="private" virt="non-virtual"><scope>Compass</scope><name>_get_priority</name></member>
+      <member refid="class_compass_1acea3a6c15669b5b88b5b077179dd82ac" prot="private" virt="non-virtual"><scope>Compass</scope><name>_get_state</name></member>
+      <member refid="class_compass_1a5b6bd29bfc993d353ed2f8b03b387de4" prot="private" virt="non-virtual"><scope>Compass</scope><name>_get_state_id</name></member>
+      <member refid="class_compass_1ac107941abb0a38aab147b27b36aa3a91" prot="private" virt="non-virtual"><scope>Compass</scope><name>_i2c_sensor_is_registered</name></member>
+      <member refid="class_compass_1ac51b3cd4741176f62eb120617bd9f43b" prot="private" virt="non-virtual"><scope>Compass</scope><name>_initial_location_set</name></member>
+      <member refid="class_compass_1a3e066b0ef0931c1f7650152371c5eee5" prot="private" virt="non-virtual"><scope>Compass</scope><name>_learn</name></member>
+      <member refid="class_compass_1a068308f9242c606086b60416142e437b" prot="private" virt="non-virtual"><scope>Compass</scope><name>_log_bit</name></member>
+      <member refid="class_compass_1a53de8105fdd000b28afe20ced1b85d5a" prot="private" virt="non-virtual"><scope>Compass</scope><name>_motor_comp_type</name></member>
+      <member refid="class_compass_1af932d7ff1fc2e49177e3f2dae6e55d64" prot="private" virt="non-virtual"><scope>Compass</scope><name>_offset_max</name></member>
+      <member refid="class_compass_1a7b680fc79b9d7e9d1652120536be59f4" prot="private" virt="non-virtual"><scope>Compass</scope><name>_options</name></member>
+      <member refid="class_compass_1ad98bb7f4d78fc4979dd2677d67ea09d0" prot="private" virt="non-virtual"><scope>Compass</scope><name>_per_motor</name></member>
+      <member refid="class_compass_1ad15f118665655ffc5e9791abf7737c29" prot="private" virt="non-virtual"><scope>Compass</scope><name>_previously_unreg_mag</name></member>
+      <member refid="class_compass_1ad84a5f766939ab72f377c218ad39800e" prot="private" virt="non-virtual"><scope>Compass</scope><name>_priority_did_list</name></member>
+      <member refid="class_compass_1a8ebdf639bae4d6c56169a2bb746f02de" prot="private" virt="non-virtual"><scope>Compass</scope><name>_priority_did_stored_list</name></member>
+      <member refid="class_compass_1a766d77e1b78dc08be50ba76994c8b4ab" prot="private" virt="non-virtual"><scope>Compass</scope><name>_probe_external_i2c_compasses</name></member>
+      <member refid="class_compass_1a7af9628dd3e3b814a11241d91996562b" prot="private" virt="non-virtual"><scope>Compass</scope><name>_reorder_compass_params</name></member>
+      <member refid="class_compass_1a433e7a61c3b4f0432d12067bdd2c4045" prot="private" virt="non-virtual"><scope>Compass</scope><name>_reset_compass_id</name></member>
+      <member refid="class_compass_1a9b4d74cffc427260cce1b08513de0e03" prot="private" virt="non-virtual"><scope>Compass</scope><name>_rotate_auto</name></member>
+      <member refid="class_compass_1aa3e1ccaef661d5ff5d2e51cd7742c6ba" prot="private" virt="non-virtual"><scope>Compass</scope><name>_singleton</name></member>
+      <member refid="class_compass_1a445d5074e9345fafeab0abee41bb367e" prot="private" virt="non-virtual"><scope>Compass</scope><name>_state</name></member>
+      <member refid="class_compass_1a27440d8cc0751bd27d9dfd4ba9f17957" prot="private" virt="non-virtual"><scope>Compass</scope><name>_thr</name></member>
+      <member refid="class_compass_1a26f0faff382edb23410e1beb8e9a18e5" prot="private" virt="non-virtual"><scope>Compass</scope><name>_unreg_compass_count</name></member>
+      <member refid="class_compass_1a24c1845620411cd3e169d4a04ecc66dd" prot="private" virt="non-virtual"><scope>Compass</scope><name>_update_priority_list</name></member>
+      <member refid="class_compass_1afa8ec003900ff5b9727aa5f3a8372935" prot="private" virt="non-virtual"><scope>Compass</scope><name>_use_for_yaw</name></member>
+      <member refid="class_compass_1a61aca22bffcd16e9c47335de45ab7a0e" prot="private" virt="non-virtual"><scope>Compass</scope><name>add_backend</name></member>
+      <member refid="class_compass_1a87e4a2c4ccbb3b8c126a75a1c8539e44" prot="private" virt="non-virtual"><scope>Compass</scope><name>AP_Compass_Backend</name></member>
+      <member refid="class_compass_1a74e27571ff2215b2a5034f0fb3a5fddd" prot="private" virt="non-virtual"><scope>Compass</scope><name>AP_Compass_DroneCAN</name></member>
+      <member refid="class_compass_1a743af49491155a0208b257aa2f3163fb" prot="public" virt="non-virtual"><scope>Compass</scope><name>auto_declination_enabled</name></member>
+      <member refid="class_compass_1a90413f928c630414d9e3d06894cb30ad" prot="public" virt="non-virtual"><scope>Compass</scope><name>available</name></member>
+      <member refid="class_compass_1a0005716f188963f3ac6494c2a5ce2e2c" prot="public" virt="non-virtual"><scope>Compass</scope><name>calculate_heading</name></member>
+      <member refid="class_compass_1ad627397f365948397dd403ae14542b6f" prot="public" virt="non-virtual"><scope>Compass</scope><name>calculate_heading</name></member>
+      <member refid="class_compass_1a2fab4df653ac9544df8fda51e6b07393" prot="public" virt="non-virtual"><scope>Compass</scope><name>CLASS_NO_COPY</name></member>
+      <member refid="class_compass_1a68bd2a073cc0d461b2b46529aae04765" prot="public" virt="non-virtual"><scope>Compass</scope><name>Compass</name></member>
+      <member refid="class_compass_1a80e369bd0d6a5d30b78d933b219d327e" prot="public" virt="non-virtual"><scope>Compass</scope><name>CompassLearn</name></member>
+      <member refid="class_compass_1a59622e8195dc29485f24d7c27a9cf7f0" prot="public" virt="non-virtual"><scope>Compass</scope><name>configured</name></member>
+      <member refid="class_compass_1ad8a5991c6492a40f8a93efe28d9c4726" prot="public" virt="non-virtual"><scope>Compass</scope><name>configured</name></member>
+      <member refid="class_compass_1af8d0469972b7da6464a0d91e20715082" prot="public" virt="non-virtual"><scope>Compass</scope><name>consistent</name></member>
+      <member refid="class_compass_1a6ce5923be3712a03378538264b264b0e" prot="private" virt="non-virtual"><scope>Compass</scope><name>DECLARE_TYPESAFE_INDEX</name></member>
+      <member refid="class_compass_1a0a17731d9705ad8d3d3012d81aafd655" prot="private" virt="non-virtual"><scope>Compass</scope><name>DECLARE_TYPESAFE_INDEX</name></member>
+      <member refid="class_compass_1a8e98bdea111f293a50e21f15afca1e19afd40b80be9d564b799206268c73199c4" prot="private" virt="non-virtual"><scope>Compass</scope><name>DRIVER_AK09916</name></member>
+      <member refid="class_compass_1a8e98bdea111f293a50e21f15afca1e19a102db3d1e1b2b4fe5c8fffd7de522664" prot="private" virt="non-virtual"><scope>Compass</scope><name>DRIVER_AK8963</name></member>
+      <member refid="class_compass_1a8e98bdea111f293a50e21f15afca1e19ad0a33febf127c0dccbe03f0709f94122" prot="private" virt="non-virtual"><scope>Compass</scope><name>DRIVER_BMM150</name></member>
+      <member refid="class_compass_1a8e98bdea111f293a50e21f15afca1e19a041df2788f9625aaf4356340fb9f6eb8" prot="private" virt="non-virtual"><scope>Compass</scope><name>DRIVER_BMM350</name></member>
+      <member refid="class_compass_1a8e98bdea111f293a50e21f15afca1e19a217078085d95a700a86b76f0446e6909" prot="private" virt="non-virtual"><scope>Compass</scope><name>DRIVER_HMC5843</name></member>
+      <member refid="class_compass_1a8e98bdea111f293a50e21f15afca1e19aefd4c56c784bb6ccfcaea5a6f8cbcda1" prot="private" virt="non-virtual"><scope>Compass</scope><name>DRIVER_IST8308</name></member>
+      <member refid="class_compass_1a8e98bdea111f293a50e21f15afca1e19acc5d43bb11e0e4733807bc8fbc37bd76" prot="private" virt="non-virtual"><scope>Compass</scope><name>DRIVER_IST8310</name></member>
+      <member refid="class_compass_1a8e98bdea111f293a50e21f15afca1e19a03a77be7424a941a21861931eed0dded" prot="private" virt="non-virtual"><scope>Compass</scope><name>DRIVER_LIS3MDL</name></member>
+      <member refid="class_compass_1a8e98bdea111f293a50e21f15afca1e19ad69cd8acf903e732a7c58992df756cd7" prot="private" virt="non-virtual"><scope>Compass</scope><name>DRIVER_LSM303D</name></member>
+      <member refid="class_compass_1a8e98bdea111f293a50e21f15afca1e19a03d5a05b7c001ea2ba800ec7c90ebc4b" prot="private" virt="non-virtual"><scope>Compass</scope><name>DRIVER_LSM9DS1</name></member>
+      <member refid="class_compass_1a8e98bdea111f293a50e21f15afca1e19abef69f23181c6c5a6b3357c4d25a3e66" prot="private" virt="non-virtual"><scope>Compass</scope><name>DRIVER_MAG3110</name></member>
+      <member refid="class_compass_1a8e98bdea111f293a50e21f15afca1e19a92f9ce72391607b31b0bbcfae036f536" prot="private" virt="non-virtual"><scope>Compass</scope><name>DRIVER_MMC3416</name></member>
+      <member refid="class_compass_1a8e98bdea111f293a50e21f15afca1e19ac271f3a78ee820edc8a9c95f64dac68e" prot="private" virt="non-virtual"><scope>Compass</scope><name>DRIVER_QMC5883L</name></member>
+      <member refid="class_compass_1a8e98bdea111f293a50e21f15afca1e19ac351a800221e67444411df60735a92ff" prot="private" virt="non-virtual"><scope>Compass</scope><name>DRIVER_RM3100</name></member>
+      <member refid="class_compass_1a8e98bdea111f293a50e21f15afca1e19" prot="private" virt="non-virtual"><scope>Compass</scope><name>DriverType</name></member>
+      <member refid="class_compass_1a86a6d63e7b398dd8b0098371d53c0ea3" prot="private" virt="non-virtual"><scope>Compass</scope><name>extra_dev_id</name></member>
+      <member refid="class_compass_1aea7f01834588d36bf856f378417bf7a7" prot="public" virt="non-virtual"><scope>Compass</scope><name>force_save_calibration</name></member>
+      <member refid="class_compass_1abf0dca43a6417de9dd9c11d9ab3eedc5" prot="public" virt="non-virtual"><scope>Compass</scope><name>get_board_orientation</name></member>
+      <member refid="class_compass_1aab02220a8209d664f89f2be9050cf283" prot="public" virt="non-virtual"><scope>Compass</scope><name>get_count</name></member>
+      <member refid="class_compass_1a4519009b6dc2e68c498903eb314c2a60" prot="public" virt="non-virtual"><scope>Compass</scope><name>get_declination</name></member>
+      <member refid="class_compass_1aead2a1f0be172d44f16c8454037162af" prot="public" virt="non-virtual"><scope>Compass</scope><name>get_diagonals</name></member>
+      <member refid="class_compass_1a20edcec09df43b9df788d88b0663b4f2" prot="public" virt="non-virtual"><scope>Compass</scope><name>get_diagonals</name></member>
+      <member refid="class_compass_1af8113e88f234554e060c435dba22bc70" prot="public" virt="non-virtual"><scope>Compass</scope><name>get_field</name></member>
+      <member refid="class_compass_1a68c13ec59710efc99bfb7ea96211b426" prot="public" virt="non-virtual"><scope>Compass</scope><name>get_field</name></member>
+      <member refid="class_compass_1ae211003e813c1012aeaa0b4c3b76d936" prot="public" virt="non-virtual"><scope>Compass</scope><name>get_filter_range</name></member>
+      <member refid="class_compass_1afd6c3798b56265fcb2fc0a18d668b36b" prot="public" virt="non-virtual"><scope>Compass</scope><name>get_first_usable</name></member>
+      <member refid="class_compass_1a049567dd39f99577797beb087e41f13a" prot="public" virt="non-virtual"><scope>Compass</scope><name>get_healthy_mask</name></member>
+      <member refid="class_compass_1a454dbe2102eca73716cc757c744dbe5e" prot="public" virt="non-virtual"><scope>Compass</scope><name>get_learn_type</name></member>
+      <member refid="class_compass_1a3a4a1bbdc18d16ac628bc139e3995d81" prot="public" virt="non-virtual"><scope>Compass</scope><name>get_motor_compensation</name></member>
+      <member refid="class_compass_1a7f392b190de8362376780456d6b390bf" prot="public" virt="non-virtual"><scope>Compass</scope><name>get_motor_compensation</name></member>
+      <member refid="class_compass_1a938cd07398dd483f7968a176b2ffdfc8" prot="public" virt="non-virtual"><scope>Compass</scope><name>get_motor_compensation_type</name></member>
+      <member refid="class_compass_1af229697ec3b411e9a5245ccc879b369b" prot="public" virt="non-virtual"><scope>Compass</scope><name>get_motor_offsets</name></member>
+      <member refid="class_compass_1a413394684ee8db55a3d45bbc727471a4" prot="public" virt="non-virtual"><scope>Compass</scope><name>get_motor_offsets</name></member>
+      <member refid="class_compass_1af3deb20615b93859ff960f3a0cf90920" prot="public" virt="non-virtual"><scope>Compass</scope><name>get_num_enabled</name></member>
+      <member refid="class_compass_1ad97d77274fa3844a924dd5fffe66c0c0" prot="public" virt="non-virtual"><scope>Compass</scope><name>get_offdiagonals</name></member>
+      <member refid="class_compass_1a4e7a7a08f4f0cd4896575bf4a9413505" prot="public" virt="non-virtual"><scope>Compass</scope><name>get_offdiagonals</name></member>
+      <member refid="class_compass_1a1c69d53dbf577b959de0f6bbfac1c537" prot="public" virt="non-virtual"><scope>Compass</scope><name>get_offsets</name></member>
+      <member refid="class_compass_1a885d8a0a74407b8c5c795ebee1b3635e" prot="public" virt="non-virtual"><scope>Compass</scope><name>get_offsets</name></member>
+      <member refid="class_compass_1aa64f4eeb78e614dfbcba94149ea532d8" prot="public" virt="non-virtual"><scope>Compass</scope><name>get_offsets_max</name></member>
+      <member refid="class_compass_1aa478093c27cb5fc0e3652cd3cb98b2a5" prot="public" virt="non-virtual"><scope>Compass</scope><name>get_singleton</name></member>
+      <member refid="class_compass_1a44f157950e6ee02dd8563050e2883ee7" prot="public" virt="non-virtual"><scope>Compass</scope><name>have_scale_factor</name></member>
+      <member refid="class_compass_1a2e508ee3e4651ef9bb60591d2e2f1618" prot="public" virt="non-virtual"><scope>Compass</scope><name>healthy</name></member>
+      <member refid="class_compass_1a76b5ecbd5bd613d28b1172834d3a8db9" prot="public" virt="non-virtual"><scope>Compass</scope><name>healthy</name></member>
+      <member refid="class_compass_1a79db6bfd3fe309c6258d783f126326c6" prot="public" virt="non-virtual"><scope>Compass</scope><name>init</name></member>
+      <member refid="class_compass_1a72dcc2b111d806635ebde2700e70a33c" prot="private" virt="non-virtual"><scope>Compass</scope><name>init_done</name></member>
+      <member refid="class_compass_1a625a1c702621a199c1bc52f89e970038" prot="private" virt="non-virtual"><scope>Compass</scope><name>is_replacement_mag</name></member>
+      <member refid="class_compass_1aea9784dbdf2b6596c5f40419a04424b8" prot="public" virt="non-virtual"><scope>Compass</scope><name>last_update_ms</name></member>
+      <member refid="class_compass_1a67a389e1c282eb55165c9424b9cd21d2" prot="public" virt="non-virtual"><scope>Compass</scope><name>last_update_ms</name></member>
+      <member refid="class_compass_1abe4bafbf8a3c43e9db3a7c8406449fc2" prot="public" virt="non-virtual"><scope>Compass</scope><name>last_update_usec</name></member>
+      <member refid="class_compass_1a9036e1850a2f932ece184c18a2a1512c" prot="public" virt="non-virtual"><scope>Compass</scope><name>last_update_usec</name></member>
+      <member refid="class_compass_1a5a838bd25f13f41d428c10a8c44e965a" prot="private" virt="non-virtual"><scope>Compass</scope><name>learn</name></member>
+      <member refid="class_compass_1a75aaff7b480627c038a0810862606bf9" prot="private" virt="non-virtual"><scope>Compass</scope><name>learn_allocated</name></member>
+      <member refid="class_compass_1ae91df8c89c0b482dbc61722ad7c09b24" prot="public" virt="non-virtual"><scope>Compass</scope><name>learn_offsets_enabled</name></member>
+      <member refid="class_compass_1a5ed931ce45b6449a63d57bb01fe5a0c9" prot="public" virt="non-virtual"><scope>Compass</scope><name>LearnType</name></member>
+      <member refid="class_compass_1ad897fd4be9dd67a65343465614629568" prot="public" virt="non-virtual"><scope>Compass</scope><name>motor_compensation_type</name></member>
+      <member refid="class_compass_1ab22c1f0bf0495f27855c24f7d3d58117" prot="private" virt="non-virtual"><scope>Compass</scope><name>Option</name></member>
+      <member refid="class_compass_1a4e19069e5c7edee20fe8eb2c02aae3e2" prot="private" virt="non-virtual"><scope>Compass</scope><name>option_set</name></member>
+      <member refid="class_compass_1a310667ee4df734008a9e9de5ee083146" prot="public" virt="non-virtual"><scope>Compass</scope><name>per_motor_calibration_end</name></member>
+      <member refid="class_compass_1ad1434e97d46a715eaf57d78384d82553" prot="public" virt="non-virtual"><scope>Compass</scope><name>per_motor_calibration_start</name></member>
+      <member refid="class_compass_1a7a26a8cb10929f218dc4fb40f1907731" prot="public" virt="non-virtual"><scope>Compass</scope><name>per_motor_calibration_update</name></member>
+      <member refid="class_compass_1acd22d3722f64d18dab59f75d165903d0" prot="private" virt="non-virtual"><scope>Compass</scope><name>probe_ak09916_via_icm20948</name></member>
+      <member refid="class_compass_1ab02dc78afe04f93909474b2898db05c9" prot="private" virt="non-virtual"><scope>Compass</scope><name>probe_ak09916_via_icm20948</name></member>
+      <member refid="class_compass_1afa16412e2adde93c425046b29c07175b" prot="private" virt="non-virtual"><scope>Compass</scope><name>probe_ak8963_via_mpu9250</name></member>
+      <member refid="class_compass_1a7db8e80277c9440e88adf88ea1cb34df" prot="private" virt="non-virtual"><scope>Compass</scope><name>probe_i2c_dev</name></member>
+      <member refid="class_compass_1ab70119b3eaf91c57bea38c3e0daf8797" prot="private" virt="non-virtual"><scope>Compass</scope><name>probe_i2c_dev_probefn_t</name></member>
+      <member refid="class_compass_1a0f869a4e64bfe1c9b86265c71b73e0e8" prot="private" virt="non-virtual"><scope>Compass</scope><name>probe_i2c_spi_compasses</name></member>
+      <member refid="class_compass_1a1f28db4f8e31fcabe21251d913393459" prot="private" virt="non-virtual"><scope>Compass</scope><name>probe_spi_dev</name></member>
+      <member refid="class_compass_1a0eecfca51559128c6e158db7b827c745" prot="private" virt="non-virtual"><scope>Compass</scope><name>probe_spi_dev</name></member>
+      <member refid="class_compass_1a64e8787620bd94cd1eac0ba0a9702210" prot="private" virt="non-virtual"><scope>Compass</scope><name>probe_spi_dev_noexternal_probefn_t</name></member>
+      <member refid="class_compass_1a9f645003f9e932a42d43035e0739918d" prot="private" virt="non-virtual"><scope>Compass</scope><name>probe_spi_dev_probefn_t</name></member>
+      <member refid="class_compass_1a2593e947a6c8a4937dccd2d367158b74" prot="public" virt="non-virtual"><scope>Compass</scope><name>read</name></member>
+      <member refid="class_compass_1ab0a2e63ea821e806c53a2c781ce03763" prot="private" virt="non-virtual"><scope>Compass</scope><name>register_compass</name></member>
+      <member refid="class_compass_1aef26ec454da865f61012aa9033cf3358" prot="private" virt="non-virtual"><scope>Compass</scope><name>remove_unreg_dev_id</name></member>
+      <member refid="class_compass_1adeefda110ce0a02edfb3d344d632777a" prot="public" virt="non-virtual"><scope>Compass</scope><name>save_motor_compensation</name></member>
+      <member refid="class_compass_1a95f3b4686f214914703c321c9c8e9df2" prot="public" virt="non-virtual"><scope>Compass</scope><name>save_offsets</name></member>
+      <member refid="class_compass_1abfc394b43272d5a6e97001232e201b7f" prot="public" virt="non-virtual"><scope>Compass</scope><name>save_offsets</name></member>
+      <member refid="class_compass_1ae581710aa79ddf7abce3b3893bb08ea5" prot="public" virt="non-virtual"><scope>Compass</scope><name>set_and_save_diagonals</name></member>
+      <member refid="class_compass_1a6728a7129a64d973461b9d5eb95dc81a" prot="public" virt="non-virtual"><scope>Compass</scope><name>set_and_save_offdiagonals</name></member>
+      <member refid="class_compass_1afeac6bcfad2650762cccda72dbce3e69" prot="public" virt="non-virtual"><scope>Compass</scope><name>set_and_save_offsets</name></member>
+      <member refid="class_compass_1a1976764e3dd9aa75441275f8d3a0a78e" prot="public" virt="non-virtual"><scope>Compass</scope><name>set_and_save_orientation</name></member>
+      <member refid="class_compass_1af6329b7b824c203c368278e6f2c4a6c4" prot="public" virt="non-virtual"><scope>Compass</scope><name>set_and_save_scale_factor</name></member>
+      <member refid="class_compass_1a9b827b915597e590ea05fab467e676b0" prot="public" virt="non-virtual"><scope>Compass</scope><name>set_board_orientation</name></member>
+      <member refid="class_compass_1ac3584d30eca4e60567613c1b09785505" prot="public" virt="non-virtual"><scope>Compass</scope><name>set_declination</name></member>
+      <member refid="class_compass_1aa2d42b25734ade6ed4cf191519b84bc0" prot="public" virt="non-virtual"><scope>Compass</scope><name>set_learn_type</name></member>
+      <member refid="class_compass_1a50541d2f7a3a3db165abeff1c3678233" prot="public" virt="non-virtual"><scope>Compass</scope><name>set_log_bit</name></member>
+      <member refid="class_compass_1a307ba851d14fd2ac3b655227812f6b4d" prot="public" virt="non-virtual"><scope>Compass</scope><name>set_motor_compensation</name></member>
+      <member refid="class_compass_1a18ec405430e055e4a01912a8ca73cbc3" prot="public" virt="non-virtual"><scope>Compass</scope><name>set_offsets</name></member>
+      <member refid="class_compass_1a839923d1ee8f5b97644ff9d1fc034fed" prot="public" virt="non-virtual"><scope>Compass</scope><name>set_throttle</name></member>
+      <member refid="class_compass_1a5a84222c37d850128f4573db4a7afae5" prot="public" virt="non-virtual"><scope>Compass</scope><name>set_voltage</name></member>
+      <member refid="class_compass_1a9921f864c9ba926d0b5ad318f3ba66f6" prot="private" virt="non-virtual"><scope>Compass</scope><name>suppress_devid_save</name></member>
+      <member refid="class_compass_1a9fcdb386c14b2879dba2080374b2179f" prot="private" virt="non-virtual"><scope>Compass</scope><name>try_set_initial_location</name></member>
+      <member refid="class_compass_1af5c3da7e49f681c1d7a0354b91eba7ba" prot="public" virt="non-virtual"><scope>Compass</scope><name>use_for_yaw</name></member>
+      <member refid="class_compass_1a099bc37c6d1b03238c2efe39ea3b14d3" prot="public" virt="non-virtual"><scope>Compass</scope><name>use_for_yaw</name></member>
+      <member refid="class_compass_1a93d4187acb991b33c5c25f9e16b3b0ce" prot="public" virt="non-virtual"><scope>Compass</scope><name>var_info</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

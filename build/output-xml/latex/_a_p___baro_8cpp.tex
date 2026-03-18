@@ -1,0 +1,138 @@
+\doxysection{/\+Users/ywm/\+Desktop/\+Flight/ardupilot/libraries/\+AP\+\_\+\+Baro/\+AP\+\_\+\+Baro.cpp File Reference}
+\hypertarget{_a_p___baro_8cpp}{}\label{_a_p___baro_8cpp}\index{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Baro/AP\_Baro.cpp@{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Baro/AP\_Baro.cpp}}
+{\ttfamily \#include "{}AP\+\_\+\+Baro.\+h"{}}\newline
+{\ttfamily \#include $<$stdio.\+h$>$}\newline
+{\ttfamily \#include $<$GCS\+\_\+\+MAVLink/\+GCS.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Common/\+AP\+\_\+\+Common.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+HAL/\+AP\+\_\+\+HAL.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Math/\+AP\+\_\+\+Math.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Board\+Config/\+AP\+\_\+\+Board\+Config.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+CANManager/\+AP\+\_\+\+CANManager.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Vehicle/\+AP\+\_\+\+Vehicle\+\_\+\+Type.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+HAL/\+I2\+CDevice.\+h$>$}\newline
+{\ttfamily \#include "{}AP\+\_\+\+Baro\+\_\+\+SITL.\+h"{}}\newline
+{\ttfamily \#include "{}AP\+\_\+\+Baro\+\_\+\+BMP085.\+h"{}}\newline
+{\ttfamily \#include "{}AP\+\_\+\+Baro\+\_\+\+BMP280.\+h"{}}\newline
+{\ttfamily \#include "{}AP\+\_\+\+Baro\+\_\+\+BMP388.\+h"{}}\newline
+{\ttfamily \#include "{}AP\+\_\+\+Baro\+\_\+\+BMP581.\+h"{}}\newline
+{\ttfamily \#include "{}AP\+\_\+\+Baro\+\_\+\+SPL06.\+h"{}}\newline
+{\ttfamily \#include "{}AP\+\_\+\+Baro\+\_\+\+Keller\+LD.\+h"{}}\newline
+{\ttfamily \#include "{}AP\+\_\+\+Baro\+\_\+\+MS5611.\+h"{}}\newline
+{\ttfamily \#include "{}AP\+\_\+\+Baro\+\_\+\+ICM20789.\+h"{}}\newline
+{\ttfamily \#include "{}AP\+\_\+\+Baro\+\_\+\+LPS2\+XH.\+h"{}}\newline
+{\ttfamily \#include "{}AP\+\_\+\+Baro\+\_\+\+FBM320.\+h"{}}\newline
+{\ttfamily \#include "{}AP\+\_\+\+Baro\+\_\+\+DPS280.\+h"{}}\newline
+{\ttfamily \#include "{}AP\+\_\+\+Baro\+\_\+\+Dummy.\+h"{}}\newline
+{\ttfamily \#include "{}AP\+\_\+\+Baro\+\_\+\+Drone\+CAN.\+h"{}}\newline
+{\ttfamily \#include "{}AP\+\_\+\+Baro\+\_\+\+MSP.\+h"{}}\newline
+{\ttfamily \#include "{}AP\+\_\+\+Baro\+\_\+\+External\+AHRS.\+h"{}}\newline
+{\ttfamily \#include "{}AP\+\_\+\+Baro\+\_\+\+ICP101\+XX.\+h"{}}\newline
+{\ttfamily \#include "{}AP\+\_\+\+Baro\+\_\+\+ICP201\+XX.\+h"{}}\newline
+{\ttfamily \#include "{}AP\+\_\+\+Baro\+\_\+\+AUAV.\+h"{}}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Airspeed/\+AP\+\_\+\+Airspeed.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+AHRS/\+AP\+\_\+\+AHRS.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Arming/\+AP\+\_\+\+Arming.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Logger/\+AP\+\_\+\+Logger.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+GPS/\+AP\+\_\+\+GPS.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Vehicle/\+AP\+\_\+\+Vehicle.\+h$>$}\newline
+\doxysubsubsection*{Namespaces}
+\begin{DoxyCompactItemize}
+\item 
+namespace \mbox{\hyperlink{namespace_a_p}{AP}}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{_a_p___baro_8cpp_a909df6648c8286a4b6c4feb37fdb14f7}{INTERNAL\+\_\+\+TEMPERATURE\+\_\+\+CLAMP}}~35.\+0f
+\item 
+\#define \mbox{\hyperlink{_a_p___baro_8cpp_a7892bd201aba77083286e9064aa13bdb}{HAL\+\_\+\+BARO\+\_\+\+FILTER\+\_\+\+DEFAULT}}~0
+\item 
+\#define \mbox{\hyperlink{_a_p___baro_8cpp_a13a115f1a1d1480277e4ffff0577f7fa}{HAL\+\_\+\+BARO\+\_\+\+PROBE\+\_\+\+EXT\+\_\+\+DEFAULT}}~0
+\item 
+\#define \mbox{\hyperlink{_a_p___baro_8cpp_a9641541f3df4ca5ff6926db128dedc4b}{HAL\+\_\+\+BARO\+\_\+\+EXTERNAL\+\_\+\+BUS\+\_\+\+DEFAULT}}~-\/1
+\item 
+\#define \mbox{\hyperlink{_a_p___baro_8cpp_aaaab88cd193fef9d72e00d3f921c1100}{AP\+\_\+\+FIELD\+\_\+\+ELEVATION\+\_\+\+ENABLED}}~!defined(HAL\+\_\+\+BUILD\+\_\+\+AP\+\_\+\+PERIPH) \&\& !APM\+\_\+\+BUILD\+\_\+\+TYPE(APM\+\_\+\+BUILD\+\_\+\+Ardu\+Sub)
+\item 
+\#define \mbox{\hyperlink{_a_p___baro_8cpp_a957ccb15bb11d99921f81f1e8f44784b}{RETURN\+\_\+\+IF\+\_\+\+NO\+\_\+\+SPACE}}
+\item 
+\#define \mbox{\hyperlink{_a_p___baro_8cpp_a3c4bf16d111f74b3c61845255bee7ff5}{GET\+\_\+\+I2\+C\+\_\+\+DEVICE\+\_\+\+PTR}}(bus,  address)
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{class_a_p___baro}{AP\+\_\+\+Baro}} \& \mbox{\hyperlink{namespace_a_p_a8aec57eb0b7a79044cbc1f0ca4b75bcf}{AP\+::baro}} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+const AP\+\_\+\+HAL\+::\+HAL \& \mbox{\hyperlink{_a_p___baro_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785}{hal}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Macro Definition Documentation}
+\Hypertarget{_a_p___baro_8cpp_aaaab88cd193fef9d72e00d3f921c1100}\index{AP\_Baro.cpp@{AP\_Baro.cpp}!AP\_FIELD\_ELEVATION\_ENABLED@{AP\_FIELD\_ELEVATION\_ENABLED}}
+\index{AP\_FIELD\_ELEVATION\_ENABLED@{AP\_FIELD\_ELEVATION\_ENABLED}!AP\_Baro.cpp@{AP\_Baro.cpp}}
+\doxysubsubsection{\texorpdfstring{AP\_FIELD\_ELEVATION\_ENABLED}{AP\_FIELD\_ELEVATION\_ENABLED}}
+{\footnotesize\ttfamily \label{_a_p___baro_8cpp_aaaab88cd193fef9d72e00d3f921c1100} 
+\#define AP\+\_\+\+FIELD\+\_\+\+ELEVATION\+\_\+\+ENABLED~!defined(HAL\+\_\+\+BUILD\+\_\+\+AP\+\_\+\+PERIPH) \&\& !APM\+\_\+\+BUILD\+\_\+\+TYPE(APM\+\_\+\+BUILD\+\_\+\+Ardu\+Sub)}
+
+\Hypertarget{_a_p___baro_8cpp_a3c4bf16d111f74b3c61845255bee7ff5}\index{AP\_Baro.cpp@{AP\_Baro.cpp}!GET\_I2C\_DEVICE\_PTR@{GET\_I2C\_DEVICE\_PTR}}
+\index{GET\_I2C\_DEVICE\_PTR@{GET\_I2C\_DEVICE\_PTR}!AP\_Baro.cpp@{AP\_Baro.cpp}}
+\doxysubsubsection{\texorpdfstring{GET\_I2C\_DEVICE\_PTR}{GET\_I2C\_DEVICE\_PTR}}
+{\footnotesize\ttfamily \label{_a_p___baro_8cpp_a3c4bf16d111f74b3c61845255bee7ff5} 
+\#define GET\+\_\+\+I2\+C\+\_\+\+DEVICE\+\_\+\+PTR(\begin{DoxyParamCaption}\item[{}]{bus}{, }\item[{}]{address}{}\end{DoxyParamCaption})}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\_i2c\_sensor\_is\_registered(bus,\ address)?\textcolor{keyword}{nullptr}:\mbox{\hyperlink{_a_p___g_p_s_8cpp_a240c1a4ae2a70d1855f91e4a0b1ac938}{hal}}.i2c\_mgr-\/>get\_device\_ptr(bus,\ address)}
+
+\end{DoxyCode}
+\Hypertarget{_a_p___baro_8cpp_a9641541f3df4ca5ff6926db128dedc4b}\index{AP\_Baro.cpp@{AP\_Baro.cpp}!HAL\_BARO\_EXTERNAL\_BUS\_DEFAULT@{HAL\_BARO\_EXTERNAL\_BUS\_DEFAULT}}
+\index{HAL\_BARO\_EXTERNAL\_BUS\_DEFAULT@{HAL\_BARO\_EXTERNAL\_BUS\_DEFAULT}!AP\_Baro.cpp@{AP\_Baro.cpp}}
+\doxysubsubsection{\texorpdfstring{HAL\_BARO\_EXTERNAL\_BUS\_DEFAULT}{HAL\_BARO\_EXTERNAL\_BUS\_DEFAULT}}
+{\footnotesize\ttfamily \label{_a_p___baro_8cpp_a9641541f3df4ca5ff6926db128dedc4b} 
+\#define HAL\+\_\+\+BARO\+\_\+\+EXTERNAL\+\_\+\+BUS\+\_\+\+DEFAULT~-\/1}
+
+\Hypertarget{_a_p___baro_8cpp_a7892bd201aba77083286e9064aa13bdb}\index{AP\_Baro.cpp@{AP\_Baro.cpp}!HAL\_BARO\_FILTER\_DEFAULT@{HAL\_BARO\_FILTER\_DEFAULT}}
+\index{HAL\_BARO\_FILTER\_DEFAULT@{HAL\_BARO\_FILTER\_DEFAULT}!AP\_Baro.cpp@{AP\_Baro.cpp}}
+\doxysubsubsection{\texorpdfstring{HAL\_BARO\_FILTER\_DEFAULT}{HAL\_BARO\_FILTER\_DEFAULT}}
+{\footnotesize\ttfamily \label{_a_p___baro_8cpp_a7892bd201aba77083286e9064aa13bdb} 
+\#define HAL\+\_\+\+BARO\+\_\+\+FILTER\+\_\+\+DEFAULT~0}
+
+\Hypertarget{_a_p___baro_8cpp_a13a115f1a1d1480277e4ffff0577f7fa}\index{AP\_Baro.cpp@{AP\_Baro.cpp}!HAL\_BARO\_PROBE\_EXT\_DEFAULT@{HAL\_BARO\_PROBE\_EXT\_DEFAULT}}
+\index{HAL\_BARO\_PROBE\_EXT\_DEFAULT@{HAL\_BARO\_PROBE\_EXT\_DEFAULT}!AP\_Baro.cpp@{AP\_Baro.cpp}}
+\doxysubsubsection{\texorpdfstring{HAL\_BARO\_PROBE\_EXT\_DEFAULT}{HAL\_BARO\_PROBE\_EXT\_DEFAULT}}
+{\footnotesize\ttfamily \label{_a_p___baro_8cpp_a13a115f1a1d1480277e4ffff0577f7fa} 
+\#define HAL\+\_\+\+BARO\+\_\+\+PROBE\+\_\+\+EXT\+\_\+\+DEFAULT~0}
+
+\Hypertarget{_a_p___baro_8cpp_a909df6648c8286a4b6c4feb37fdb14f7}\index{AP\_Baro.cpp@{AP\_Baro.cpp}!INTERNAL\_TEMPERATURE\_CLAMP@{INTERNAL\_TEMPERATURE\_CLAMP}}
+\index{INTERNAL\_TEMPERATURE\_CLAMP@{INTERNAL\_TEMPERATURE\_CLAMP}!AP\_Baro.cpp@{AP\_Baro.cpp}}
+\doxysubsubsection{\texorpdfstring{INTERNAL\_TEMPERATURE\_CLAMP}{INTERNAL\_TEMPERATURE\_CLAMP}}
+{\footnotesize\ttfamily \label{_a_p___baro_8cpp_a909df6648c8286a4b6c4feb37fdb14f7} 
+\#define INTERNAL\+\_\+\+TEMPERATURE\+\_\+\+CLAMP~35.\+0f}
+
+\Hypertarget{_a_p___baro_8cpp_a957ccb15bb11d99921f81f1e8f44784b}\index{AP\_Baro.cpp@{AP\_Baro.cpp}!RETURN\_IF\_NO\_SPACE@{RETURN\_IF\_NO\_SPACE}}
+\index{RETURN\_IF\_NO\_SPACE@{RETURN\_IF\_NO\_SPACE}!AP\_Baro.cpp@{AP\_Baro.cpp}}
+\doxysubsubsection{\texorpdfstring{RETURN\_IF\_NO\_SPACE}{RETURN\_IF\_NO\_SPACE}}
+{\footnotesize\ttfamily \label{_a_p___baro_8cpp_a957ccb15bb11d99921f81f1e8f44784b} 
+\#define RETURN\+\_\+\+IF\+\_\+\+NO\+\_\+\+SPACE}
+
+{\bfseries Value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{\ \ \ \ \textcolor{keywordflow}{do}\ \{\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ if\ (\_num\_drivers\ ==\ \mbox{\hyperlink{_a_p___baro_8h_a491240a089a6a7ba869b45f3e6aaa571}{BARO\_MAX\_DRIVERS}}\ ||\ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \_num\_sensors\ ==\ \mbox{\hyperlink{_a_p___baro_8h_afc734c99d3a6ed4a3fd26b4dff1ae78f}{BARO\_MAX\_INSTANCES}})\ \{\ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \ \ \ \ \}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \(\backslash\)}
+\DoxyCodeLine{\ \ \ \ \}\ \textcolor{keywordflow}{while}\ (0)}
+
+\end{DoxyCode}
+
+
+\doxysubsection{Variable Documentation}
+\Hypertarget{_a_p___baro_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785}\index{AP\_Baro.cpp@{AP\_Baro.cpp}!hal@{hal}}
+\index{hal@{hal}!AP\_Baro.cpp@{AP\_Baro.cpp}}
+\doxysubsubsection{\texorpdfstring{hal}{hal}}
+{\footnotesize\ttfamily \label{_a_p___baro_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785} 
+const AP\+\_\+\+HAL\+::\+HAL\& hal\hspace{0.3cm}{\ttfamily [extern]}}
+

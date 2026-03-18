@@ -1,0 +1,237 @@
+\doxysection{AP\+\_\+\+Motors\+Multicopter.\+h}
+\hypertarget{_a_p___motors_multicopter_8h_source}{}\label{_a_p___motors_multicopter_8h_source}\index{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Motors/AP\_MotorsMulticopter.h@{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_Motors/AP\_MotorsMulticopter.h}}
+\mbox{\hyperlink{_a_p___motors_multicopter_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_a_p___motors___class_8h}{AP\_Motors\_Class.h}}"{}}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_a_p___motors___thrust___linearization_8h}{AP\_Motors\_Thrust\_Linearization.h}}"{}}}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_YAW\_HEADROOM\_DEFAULT\ \ 200}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_THST\_EXPO\_DEFAULT\ \ \ \ \ 0.65f\ \ \ }\textcolor{comment}{//\ set\ to\ 0\ for\ linear\ and\ 1\ for\ second\ order\ approximation}}
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_THST\_HOVER\_DEFAULT\ \ \ \ 0.35f\ \ \ }\textcolor{comment}{//\ the\ estimated\ hover\ throttle,\ 0\ \string~\ 1}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_THST\_HOVER\_TC\ \ \ \ \ \ \ \ \ 10.0f\ \ \ }\textcolor{comment}{//\ time\ constant\ used\ to\ update\ estimated\ hover\ throttle,\ 0\ \string~\ 1}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_THST\_HOVER\_MIN\ \ \ \ \ \ \ \ 0.125f\ \ }\textcolor{comment}{//\ minimum\ possible\ hover\ throttle}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_THST\_HOVER\_MAX\ \ \ \ \ \ \ \ 0.6875f\ }\textcolor{comment}{//\ maximum\ possible\ hover\ throttle}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_SPIN\_MIN\_DEFAULT\ \ \ \ \ \ 0.15f\ \ \ }\textcolor{comment}{//\ throttle\ out\ ratio\ which\ produces\ the\ minimum\ thrust.\ \ (i.e.\ 0\ \string~\ 1\ )\ of\ the\ full\ throttle\ range}}
+\DoxyCodeLine{00015\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_SPIN\_MAX\_DEFAULT\ \ \ \ \ \ 0.95f\ \ \ }\textcolor{comment}{//\ throttle\ out\ ratio\ which\ produces\ the\ maximum\ thrust.\ \ (i.e.\ 0\ \string~\ 1\ )\ of\ the\ full\ throttle\ range}}
+\DoxyCodeLine{00016\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_SPIN\_ARM\_DEFAULT\ \ \ \ \ \ 0.10f\ \ \ }\textcolor{comment}{//\ throttle\ out\ ratio\ which\ produces\ the\ armed\ spin\ rate.\ \ (i.e.\ 0\ \string~\ 1\ )\ of\ the\ full\ throttle\ range}}
+\DoxyCodeLine{00017\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_BAT\_VOLT\_MAX\_DEFAULT\ \ 0.0f\ \ \ \ }\textcolor{comment}{//\ voltage\ limiting\ max\ default}}
+\DoxyCodeLine{00018\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_BAT\_VOLT\_MIN\_DEFAULT\ \ 0.0f\ \ \ \ }\textcolor{comment}{//\ voltage\ limiting\ min\ default\ (voltage\ dropping\ below\ this\ level\ will\ have\ no\ effect)}}
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_BAT\_CURR\_MAX\_DEFAULT\ \ 0.0f\ \ \ \ }\textcolor{comment}{//\ current\ limiting\ max\ default}}
+\DoxyCodeLine{00020\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_BAT\_CURR\_TC\_DEFAULT\ \ \ 5.0f\ \ \ \ }\textcolor{comment}{//\ Time\ constant\ used\ to\ limit\ the\ maximum\ current}}
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_SLEW\_TIME\_DEFAULT\ \ \ \ \ 0.0f\ \ \ \ }\textcolor{comment}{//\ slew\ rate\ limit\ for\ thrust\ output}}
+\DoxyCodeLine{00022\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_SAFE\_TIME\_DEFAULT\ \ \ \ \ 1.0f\ \ \ \ }\textcolor{comment}{//\ Time\ for\ the\ esc\ when\ transitioning\ between\ zero\ pwm\ to\ minimum}}
+\DoxyCodeLine{00023\ }
+\DoxyCodeLine{00024\ \textcolor{comment}{//\ spool\ definition}}
+\DoxyCodeLine{00025\ \textcolor{preprocessor}{\#define\ AP\_MOTORS\_SPOOL\_UP\_TIME\_DEFAULT\ 0.5f\ \ \ \ }\textcolor{comment}{//\ time\ (in\ seconds)\ for\ throttle\ to\ increase\ from\ zero\ to\ min\ throttle,\ and\ min\ throttle\ to\ full\ throttle.}}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00028\ \textcolor{keyword}{class\ }\mbox{\hyperlink{class_a_p___motors_multicopter_aa4980b027f06fc77d1987a36caad1269}{AP\_MotorsMulticopter}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{class_a_p___motors_aa630e82170b1410de5ee1b590cc07713}{AP\_Motors}}\ \{}
+\DoxyCodeLine{00029\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ \ \ \ \ \textcolor{comment}{//\ Constructor}}
+\DoxyCodeLine{00032\ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_multicopter_aa4980b027f06fc77d1987a36caad1269}{AP\_MotorsMulticopter}}(uint16\_t\ speed\_hz\ =\ \mbox{\hyperlink{_a_p___motors___class_8h_a519bb8a88917f3d7b8298c223e4509c3}{AP\_MOTORS\_SPEED\_DEFAULT}});}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{comment}{//\ output\ -\/\ sends\ commands\ to\ the\ motors}}
+\DoxyCodeLine{00035\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_multicopter_ae711bfb73844f124fb762c39cd01e060}{output}}()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{comment}{//\ output\_min\ -\/\ sends\ minimum\ values\ out\ to\ the\ motors}}
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_multicopter_a5c1f9a311308cd7a28bb800b5ef071de}{output\_min}}()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00040\ \ \ \ \ \textcolor{comment}{//\ set\_desired\_spool\_state\ -\/\ set\ desired\ spool\ state\ with\ safety\ constraints}}
+\DoxyCodeLine{00041\ \ \ \ \ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_multicopter_ab0dae2af3bccd82c4fdd7afb71dd958c}{set\_desired\_spool\_state}}(\mbox{\hyperlink{class_a_p___motors_ab25bd74b948cf11cc459665619016b99}{DesiredSpoolState}}\ spool)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00043\ \ \ \ \ \textcolor{comment}{//\ set\_yaw\_headroom\ -\/\ set\ yaw\ headroom\ (yaw\ is\ given\ at\ least\ this\ amount\ of\ pwm)}}
+\DoxyCodeLine{00044\ \ \ \ \ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_multicopter_a535d1cbe6ae207e6649fc5f1007e7fbd}{set\_yaw\_headroom}}(int16\_t\ pwm)\ \{\ \mbox{\hyperlink{class_a_p___motors_multicopter_a6f5056fbb20e1288b2a26df4bddd3443}{\_yaw\_headroom}}.set(pwm);\ \}}
+\DoxyCodeLine{00045\ }
+\DoxyCodeLine{00046\ \ \ \ \ \textcolor{comment}{//\ update\_throttle\_range\ -\/\ update\ throttle\ endpoints}}
+\DoxyCodeLine{00047\ \ \ \ \ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_multicopter_a5cb667079e5ce9688f475a38bdf1909c}{update\_throttle\_range}}();}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00049\ \ \ \ \ \textcolor{comment}{//\ update\ estimated\ throttle\ required\ to\ hover}}
+\DoxyCodeLine{00050\ \ \ \ \ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_multicopter_a68d153ba3fa9271287856cf4aaa0fcac}{update\_throttle\_hover}}(\textcolor{keywordtype}{float}\ dt);}
+\DoxyCodeLine{00051\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_multicopter_ae4566b45318c5e48ff5f2855cab35919}{get\_throttle\_hover}}()\textcolor{keyword}{\ const\ override\ }\{\ \textcolor{keywordflow}{return}\ constrain\_float(\mbox{\hyperlink{class_a_p___motors_multicopter_ac309c6e88a889837d3536fd6166168e5}{\_throttle\_hover}},\ \mbox{\hyperlink{_a_p___motors_multicopter_8h_a57f33f1d3516349440705eee7c4e9cf2}{AP\_MOTORS\_THST\_HOVER\_MIN}},\ \mbox{\hyperlink{_a_p___motors_multicopter_8h_acd7f0d31a20a85c35659640772945782}{AP\_MOTORS\_THST\_HOVER\_MAX}});\ \}}
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00053\ \ \ \ \ \textcolor{comment}{//\ passes\ throttle\ directly\ to\ all\ motors\ for\ ESC\ calibration.}}
+\DoxyCodeLine{00054\ \ \ \ \ \textcolor{comment}{//\ throttle\_input\ is\ in\ the\ range\ of\ 0\ \string~\ 1\ where\ 0\ will\ send\ get\_pwm\_output\_min()\ and\ 1\ will\ send\ get\_pwm\_output\_max()}}
+\DoxyCodeLine{00055\ \ \ \ \ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_multicopter_acd98af713018a640928e74778a441cf7}{set\_throttle\_passthrough\_for\_esc\_calibration}}(\textcolor{keywordtype}{float}\ throttle\_input);}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00057\ \ \ \ \ \textcolor{comment}{//\ returns\ maximum\ thrust\ in\ the\ range\ 0\ to\ 1}}
+\DoxyCodeLine{00058\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_multicopter_a3a853393b94458a6969b129ba83b378e}{get\_throttle\_thrust\_max}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_p___motors_multicopter_acc5d0b12d2814fe89748a41b37d2a90c}{\_throttle\_thrust\_max}};\ \}}
+\DoxyCodeLine{00059\ }
+\DoxyCodeLine{00060\ \ \ \ \ \textcolor{comment}{//\ return\ true\ if\ spool\ up\ is\ complete}}
+\DoxyCodeLine{00061\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___motors_multicopter_a3b2f8c7177ed967f950993aca52f976b}{spool\_up\_complete}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_p___motors_aeb6348556f3e0f7ba016c8acaa0e4adc}{\_spool\_state}}\ ==\ \mbox{\hyperlink{class_a_p___motors_a100eeeda368fceb91a74f6ec4176bb11aa70e75e89c86a67aea72b59d4f6fcedb}{SpoolState::THROTTLE\_UNLIMITED}};\ \}}
+\DoxyCodeLine{00062\ }
+\DoxyCodeLine{00063\ \ \ \ \ \textcolor{comment}{//\ output\ a\ thrust\ to\ all\ motors\ that\ match\ a\ given\ motor}}
+\DoxyCodeLine{00064\ \ \ \ \ \textcolor{comment}{//\ mask.\ This\ is\ used\ to\ control\ tiltrotor\ motors\ in\ forward}}
+\DoxyCodeLine{00065\ \ \ \ \ \textcolor{comment}{//\ flight.\ Thrust\ is\ in\ the\ range\ 0\ to\ 1}}
+\DoxyCodeLine{00066\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_multicopter_a1990a027393105137e4c68621ccff7c1}{output\_motor\_mask}}(\textcolor{keywordtype}{float}\ thrust,\ uint32\_t\ \mbox{\hyperlink{class_a_p___motors_a5a71bdf75331d9af799b1ee0ef95834d}{mask}},\ \textcolor{keywordtype}{float}\ rudder\_dt);}
+\DoxyCodeLine{00067\ }
+\DoxyCodeLine{00068\ \ \ \ \ \textcolor{comment}{//\ get\_motor\_mask\ -\/\ returns\ a\ bitmask\ of\ which\ outputs\ are\ being\ used\ for\ motors\ (1\ means\ being\ used)}}
+\DoxyCodeLine{00069\ \ \ \ \ \textcolor{comment}{//\ this\ can\ be\ used\ to\ ensure\ other\ pwm\ outputs\ (i.e.\ for\ servos)\ do\ not\ conflict}}
+\DoxyCodeLine{00070\ \ \ \ \ \textcolor{keyword}{virtual}\ uint32\_t\ \ \ \ \mbox{\hyperlink{class_a_p___motors_multicopter_afe35b9ee6494ddb709d082d96f019051}{get\_motor\_mask}}()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00071\ }
+\DoxyCodeLine{00072\ \ \ \ \ \textcolor{comment}{//\ get\ minimum\ or\ maximum\ pwm\ value\ that\ can\ be\ output\ to\ motors}}
+\DoxyCodeLine{00073\ \ \ \ \ int16\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_multicopter_a7e7289ea665c236215c2fe1664fee64b}{get\_pwm\_output\_min}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_p___motors_multicopter_ae74ee41be64dac44815d29f54a054312}{\_pwm\_min}};\ \}}
+\DoxyCodeLine{00074\ \ \ \ \ int16\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_multicopter_a1ab80415887328ea2c714d10000d88aa}{get\_pwm\_output\_max}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_p___motors_multicopter_ad5e9b8c6be7ebded8f22c62e979c3b2e}{\_pwm\_max}};\ \}}
+\DoxyCodeLine{00075\ \ \ \ \ }
+\DoxyCodeLine{00076\ \ \ \ \ \textcolor{comment}{//\ parameter\ check\ for\ MOT\_PWM\_MIN/MAX,\ returns\ true\ if\ parameters\ are\ valid}}
+\DoxyCodeLine{00077\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___motors_multicopter_a60e3729df449328b132a6c4811eec375}{check\_mot\_pwm\_params}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00078\ }
+\DoxyCodeLine{00079\ \ \ \ \ \textcolor{comment}{//\ set\ thrust\ compensation\ callback}}
+\DoxyCodeLine{00080\ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_multicopter_a2bf70ef1119a753d8e8f16b3a66fd73e}{FUNCTOR\_TYPEDEF}}(thrust\_compensation\_fn\_t,\ \textcolor{keywordtype}{void},\ \textcolor{keywordtype}{float}\ *,\ uint8\_t);}
+\DoxyCodeLine{00081\ \ \ \ \ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_multicopter_afa56bce7949289b126109c8d07c21859}{set\_thrust\_compensation\_callback}}(thrust\_compensation\_fn\_t\ callback)\ \{}
+\DoxyCodeLine{00082\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_multicopter_a80e1ead437a1bd8e39c33de1e4136c1e}{\_thrust\_compensation\_callback}}\ =\ callback;}
+\DoxyCodeLine{00083\ \ \ \ \ \}}
+\DoxyCodeLine{00084\ \ \ \ \ }
+\DoxyCodeLine{00085\ \ \ \ \ \textcolor{comment}{//\ disable\ the\ use\ of\ motor\ torque\ to\ control\ yaw.\ Used\ when\ an\ external\ mechanism\ such}}
+\DoxyCodeLine{00086\ \ \ \ \ \textcolor{comment}{//\ as\ vectoring\ is\ used\ for\ yaw\ control}}
+\DoxyCodeLine{00087\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_multicopter_a8b22d81bcf4a4efe155b4f057c921111}{disable\_yaw\_torque}}(\textcolor{keywordtype}{void})\ \{\}}
+\DoxyCodeLine{00088\ }
+\DoxyCodeLine{00089\ \ \ \ \ \textcolor{comment}{//\ return\ whether\ a\ motor\ is\ enabled\ or\ not}}
+\DoxyCodeLine{00090\ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_multicopter_affa2594fbd591ae8d4e8392b5bced38c}{is\_motor\_enabled}}(uint8\_t\ i)\textcolor{keyword}{\ override\ }\{\ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_p___motors_multicopter_a8957d4e6fb4f810b49ba358df6b05be8}{motor\_enabled}}[i];\ \}}
+\DoxyCodeLine{00091\ }
+\DoxyCodeLine{00092\ \ \ \ \ \textcolor{comment}{//\ convert\ values\ to\ PWM\ min\ and\ max\ if\ not\ configured}}
+\DoxyCodeLine{00093\ \ \ \ \ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_multicopter_a9459a97a86566112da6c9f8e443e63b0}{convert\_pwm\_min\_max\_param}}(int16\_t\ radio\_min,\ int16\_t\ radio\_max);}
+\DoxyCodeLine{00094\ }
+\DoxyCodeLine{00095\ \ \ \ \ \textcolor{comment}{//\ return\ thrust\ for\ motor\ motor\_num,\ returns\ true\ if\ value\ is\ valid\ false\ otherwise}}
+\DoxyCodeLine{00096\ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_multicopter_ac742f64058d0cd513126a12a0b141213}{get\_thrust}}(uint8\_t\ motor\_num,\ \textcolor{keywordtype}{float}\&\ thr\_out)\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00097\ }
+\DoxyCodeLine{00098\ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_multicopter_aadb34c1a5a832a76a600d8c9705e71e1}{get\_raw\_motor\_throttle}}(uint8\_t\ motor\_num,\ \textcolor{keywordtype}{float}\&\ thr\_out)\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00099\ }
+\DoxyCodeLine{00100\ \textcolor{preprocessor}{\#if\ HAL\_LOGGING\_ENABLED}}
+\DoxyCodeLine{00101\ \ \ \ \ \textcolor{comment}{//\ 10hz\ logging\ of\ voltage\ scaling\ and\ max\ trust}}
+\DoxyCodeLine{00102\ \ \ \ \ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ Log\_Write()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00103\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00104\ }
+\DoxyCodeLine{00105\ \ \ \ \ \textcolor{comment}{//\ Run\ arming\ checks}}
+\DoxyCodeLine{00106\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___motors_multicopter_abf0ec4dd48a3a90158929805c81ddaf0}{arming\_checks}}(\textcolor{keywordtype}{size\_t}\ buflen,\ \textcolor{keywordtype}{char}\ *buffer)\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00107\ }
+\DoxyCodeLine{00108\ \ \ \ \ \textcolor{comment}{//\ Getters\ for\ AP\_Motors\ example,\ not\ used\ by\ vehicles}}
+\DoxyCodeLine{00109\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_p___motors_multicopter_a2308130f7d6d46a5d5fd04790412bc86}{get\_throttle\_avg\_max}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00110\ \ \ \ \ int16\_t\ \mbox{\hyperlink{class_a_p___motors_multicopter_a262ccf56adf86d15c22fded5f0c2ea28}{get\_yaw\_headroom}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00111\ }
+\DoxyCodeLine{00112\ \ \ \ \ \textcolor{comment}{//\ Thrust\ Linearization\ handling}}
+\DoxyCodeLine{00113\ \ \ \ \ \mbox{\hyperlink{class_thrust___linearization}{Thrust\_Linearization}}\ \mbox{\hyperlink{class_a_p___motors_multicopter_a43c050b60dd20c37292dbe9d7c0fb41f}{thr\_lin}}\ \{*\textcolor{keyword}{this}\};}
+\DoxyCodeLine{00114\ }
+\DoxyCodeLine{00115\ \ \ \ \ \textcolor{comment}{//\ var\_info\ for\ holding\ Parameter\ information}}
+\DoxyCodeLine{00116\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{struct_a_p___param_1_1_group_info}{AP\_Param::GroupInfo}}\ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_multicopter_a27091a3370d21951643607b922c9dcbf}{var\_info}}[];}
+\DoxyCodeLine{00117\ }
+\DoxyCodeLine{00118\ \textcolor{keyword}{protected}:}
+\DoxyCodeLine{00119\ }
+\DoxyCodeLine{00120\ \ \ \ \ \textcolor{comment}{//\ run\ spool\ logic}}
+\DoxyCodeLine{00121\ \ \ \ \ \textcolor{comment}{//\ advance\ the\ motor\ spool\ state\ machine\ once\ per\ cycle}}
+\DoxyCodeLine{00122\ \ \ \ \ \textcolor{comment}{//\ enforce\ arming/interlock\ and\ disarm-\/pwm\ safe-\/time\ guards}}
+\DoxyCodeLine{00123\ \ \ \ \ \textcolor{comment}{//\ shape\ two\ normalised\ scalars\ with\ monotonic\ ramps\ during\ normal\ operation}}
+\DoxyCodeLine{00124\ \ \ \ \ \textcolor{comment}{//\ \ -\/\ \_spin\_up\_ratio\ \ \ \ \ \ \ \ controls\ motor\ spin/idle\ shaping}}
+\DoxyCodeLine{00125\ \ \ \ \ \textcolor{comment}{//\ \ -\/\ \_throttle\_thrust\_max\ \ defines\ the\ moving\ throttle\ ceiling,\ limited\ by\ current\ draw}}
+\DoxyCodeLine{00126\ \ \ \ \ \textcolor{comment}{//\ both\ values\ are\ normalised\ between\ 0\ and\ 1}}
+\DoxyCodeLine{00127\ \ \ \ \ \textcolor{comment}{//\ zero\ thrust\ while\ !armed()\ or\ !get\_interlock()}}
+\DoxyCodeLine{00128\ \ \ \ \ \textcolor{comment}{//\ ramps\ are\ limited\ by\ the\ configured\ spool\ times\ (see\ minimum\_spool\_time)}}
+\DoxyCodeLine{00129\ \ \ \ \ \textcolor{comment}{//\ disarm\ or\ interlock\ drop\ immediately\ forces\ SHUT\_DOWN\ for\ safety}}
+\DoxyCodeLine{00130\ \ \ \ \ \textcolor{comment}{//\ pre-\/takeoff\ checks\ may\ hold\ in\ GROUND\_IDLE\ until\ cleared\ (get\_spoolup\_block())}}
+\DoxyCodeLine{00131\ \ \ \ \ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_multicopter_a5f8d52cbd1cd93c53f81767a3ad3d3bf}{output\_logic}}();}
+\DoxyCodeLine{00132\ }
+\DoxyCodeLine{00133\ \ \ \ \ \textcolor{comment}{//\ output\_to\_motors\ -\/\ sends\ commands\ to\ the\ motors}}
+\DoxyCodeLine{00134\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_multicopter_a6e3827ec17473d440fb74a551110c714}{output\_to\_motors}}()\ =\ 0;}
+\DoxyCodeLine{00135\ }
+\DoxyCodeLine{00136\ \ \ \ \ \textcolor{comment}{//\ update\ the\ throttle\ input\ filter}}
+\DoxyCodeLine{00137\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_multicopter_af61b42846811c6656d4695afd8896b1e}{update\_throttle\_filter}}()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00138\ }
+\DoxyCodeLine{00139\ \ \ \ \ \textcolor{comment}{//\ return\ current-\/limit\ as\ a\ normalised\ throttle\ [0..1]\ within\ the\ min..max\ range}}
+\DoxyCodeLine{00140\ \ \ \ \ \textcolor{comment}{//\ returns\ 1.0\ when\ current\ limiting\ is\ disabled,\ disarmed,\ or\ telemetry\ is\ unavailable}}
+\DoxyCodeLine{00141\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_multicopter_a19f40d1fe87f44055e2ee89b9470d11c}{get\_current\_limit\_max\_throttle}}();}
+\DoxyCodeLine{00142\ }
+\DoxyCodeLine{00143\ \ \ \ \ \textcolor{comment}{//\ convert\ normalised\ actuator\ output\ (0..1)\ to\ pwm}}
+\DoxyCodeLine{00144\ \ \ \ \ \textcolor{comment}{//\ in\ SHUT\_DOWN:\ output\ 0\ pwm\ when\ \_disarm\_disable\_pwm\ \&\&\ !armed(),\ else\ pwm\_min}}
+\DoxyCodeLine{00145\ \ \ \ \ \textcolor{comment}{//\ in\ all\ other\ states:\ map\ [0..1]\ linearly\ between\ pwm\_min\ and\ pwm\_max}}
+\DoxyCodeLine{00146\ \ \ \ \ int16\_t\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_multicopter_a4fc4ddc81933c588b23c0187d3e25b4f}{output\_to\_pwm}}(\textcolor{keywordtype}{float}\ \_actuator\_output);}
+\DoxyCodeLine{00147\ }
+\DoxyCodeLine{00148\ \ \ \ \ \textcolor{comment}{//\ slew\ limiting\ on\ motor\ outputs:}}
+\DoxyCodeLine{00149\ \ \ \ \ \textcolor{comment}{//\ -\/\ MOT\_SLEW\_UP\_TIME\ =\ time\ to\ go\ 0\ -\/>\ 1\ (s);\ 0\ disables\ up-\/slew\ limiting}}
+\DoxyCodeLine{00150\ \ \ \ \ \textcolor{comment}{//\ -\/\ MOT\_SLEW\_DN\_TIME\ =\ time\ to\ go\ 1\ -\/>\ 0\ (s);\ 0\ disables\ down-\/slew\ limiting}}
+\DoxyCodeLine{00151\ \ \ \ \ \textcolor{comment}{//\ -\/\ both\ times\ are\ constrained\ to\ 0..0.5\ s}}
+\DoxyCodeLine{00152\ \ \ \ \ \textcolor{comment}{//\ -\/\ no\ slew\ limiting\ while\ in\ SHUT\_DOWN\ to\ allow\ immediate\ motor\ de-\/energisation}}
+\DoxyCodeLine{00153\ \ \ \ \ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_multicopter_a84877635eab3b095207964c8ed011779}{set\_actuator\_with\_slew}}(\textcolor{keywordtype}{float}\&\ actuator\_output,\ \textcolor{keywordtype}{float}\ input);}
+\DoxyCodeLine{00154\ }
+\DoxyCodeLine{00155\ \ \ \ \ \textcolor{comment}{//\ gradually\ increase\ actuator\ output\ to\ spin\_min}}
+\DoxyCodeLine{00156\ \ \ \ \ \textcolor{comment}{//\ equals\ \_spin\_up\_ratio\ *\ spin\_min\ (constrained\ to\ [0..1])}}
+\DoxyCodeLine{00157\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_multicopter_a18fe1eb1e18d225e451033ec0c28d2d9}{actuator\_spin\_up\_to\_ground\_idle}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00158\ }
+\DoxyCodeLine{00159\ \ \ \ \ \textcolor{comment}{//\ apply\ any\ thrust\ compensation\ for\ the\ frame}}
+\DoxyCodeLine{00160\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_multicopter_abea2f7f648045f53f31eab0fc26a3ad8}{thrust\_compensation}}(\textcolor{keywordtype}{void})\ \{\}}
+\DoxyCodeLine{00161\ }
+\DoxyCodeLine{00162\ \ \ \ \ \textcolor{comment}{//\ output\ booster\ throttle,\ if\ any}}
+\DoxyCodeLine{00163\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_multicopter_aa257b38145c98531f69e438af3158489}{output\_boost\_throttle}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00164\ }
+\DoxyCodeLine{00165\ \ \ \ \ \textcolor{comment}{//\ output\ roll/pitch/yaw/thrust}}
+\DoxyCodeLine{00166\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_multicopter_aa21f1725665dc23764d00996cfac3f9c}{output\_rpyt}}(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00167\ }
+\DoxyCodeLine{00168\ \ \ \ \ \textcolor{comment}{//\ save\ parameters\ as\ part\ of\ disarming}}
+\DoxyCodeLine{00169\ \ \ \ \ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_multicopter_aa0bb8c5b9fc711148b209b20c95bb1a8}{save\_params\_on\_disarm}}()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00170\ }
+\DoxyCodeLine{00171\ \ \ \ \ \textcolor{comment}{//\ update\ external\ limits\ from\ scripting}}
+\DoxyCodeLine{00172\ \ \ \ \ \textcolor{keywordtype}{void}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_multicopter_af36215b7f9feb3fe51991ae88db36974}{update\_external\_limits}}();}
+\DoxyCodeLine{00173\ }
+\DoxyCodeLine{00174\ \ \ \ \ \textcolor{comment}{//\ enum\ values\ for\ HOVER\_LEARN\ parameter}}
+\DoxyCodeLine{00175\ \ \ \ \ \textcolor{keyword}{enum}\ \mbox{\hyperlink{class_a_p___motors_multicopter_aab631e7607a1142841eeff1df1d94313}{HoverLearn}}\ \{}
+\DoxyCodeLine{00176\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_multicopter_aab631e7607a1142841eeff1df1d94313a9b4ae7dde91a1d62fb1728836e2f239b}{HOVER\_LEARN\_DISABLED}}\ =\ 0,}
+\DoxyCodeLine{00177\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_multicopter_aab631e7607a1142841eeff1df1d94313af35aa9196ffee21c970d3823adbf55e0}{HOVER\_LEARN\_ONLY}}\ =\ 1,}
+\DoxyCodeLine{00178\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_multicopter_aab631e7607a1142841eeff1df1d94313aaea527391d1a442d3d520ac1814b37ab}{HOVER\_LEARN\_AND\_SAVE}}\ =\ 2}
+\DoxyCodeLine{00179\ \ \ \ \ \};}
+\DoxyCodeLine{00180\ }
+\DoxyCodeLine{00181\ \ \ \ \ \textcolor{comment}{//\ parameters}}
+\DoxyCodeLine{00182\ \ \ \ \ AP\_Int16\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_multicopter_a6f5056fbb20e1288b2a26df4bddd3443}{\_yaw\_headroom}};\ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ yaw\ control\ is\ given\ at\ least\ this\ pwm\ range}}
+\DoxyCodeLine{00183\ \ \ \ \ AP\_Float\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_multicopter_a403d0412732761ac158305fab338b87b}{\_slew\_up\_time}};\ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ throttle\ increase\ slew\ limiting}}
+\DoxyCodeLine{00184\ \ \ \ \ AP\_Float\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_multicopter_a8896bd0f362c46a8d98ea788722b3746}{\_slew\_dn\_time}};\ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ throttle\ decrease\ slew\ limiting}}
+\DoxyCodeLine{00185\ \ \ \ \ AP\_Float\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_multicopter_a057815da8efb29e7cd77a350f55c9816}{\_safe\_time}};\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ delay\ after\ arming\ when\ pwm\ has\ been\ re-\/enabled\ (esc/servo\ startup\ window)}}
+\DoxyCodeLine{00186\ \ \ \ \ AP\_Float\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_multicopter_a77c1ff331cafb2714b9300609cc504a6}{\_spin\_arm}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ throttle\ out\ ratio\ which\ produces\ the\ armed\ spin\ rate.\ \ (i.e.\ 0\ \string~\ 1\ )\ of\ the\ full\ throttle\ range}}
+\DoxyCodeLine{00187\ \ \ \ \ AP\_Float\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_multicopter_ad2f48ce71f2d8580c8ce1f71db709705}{\_batt\_current\_max}};\ \ \ \ \ \ \textcolor{comment}{//\ current\ over\ which\ maximum\ throttle\ is\ limited}}
+\DoxyCodeLine{00188\ \ \ \ \ AP\_Float\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_multicopter_a46a6ac68e9d4369cad9c739217140b33}{\_batt\_current\_time\_constant}};\ \ \ \ \textcolor{comment}{//\ Time\ constant\ used\ to\ limit\ the\ maximum\ current}}
+\DoxyCodeLine{00189\ \ \ \ \ AP\_Int16\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_multicopter_ae74ee41be64dac44815d29f54a054312}{\_pwm\_min}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ minimum\ PWM\ value\ that\ will\ ever\ be\ output\ to\ the\ motors\ (if\ 0,\ vehicle's\ throttle\ input\ channel's\ min\ pwm\ used)}}
+\DoxyCodeLine{00190\ \ \ \ \ AP\_Int16\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_multicopter_ad5e9b8c6be7ebded8f22c62e979c3b2e}{\_pwm\_max}};\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ maximum\ PWM\ value\ that\ will\ ever\ be\ output\ to\ the\ motors\ (if\ 0,\ vehicle's\ throttle\ input\ channel's\ max\ pwm\ used)}}
+\DoxyCodeLine{00191\ \ \ \ \ AP\_Float\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_multicopter_ac309c6e88a889837d3536fd6166168e5}{\_throttle\_hover}};\ \ \ \ \ \ \ \ \textcolor{comment}{//\ estimated\ throttle\ required\ to\ hover\ throttle\ in\ the\ range\ 0\ \string~\ 1}}
+\DoxyCodeLine{00192\ \ \ \ \ AP\_Int8\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_multicopter_a4e87cbecd09e1a7468f19313011c8ca6}{\_throttle\_hover\_learn}};\ \ \textcolor{comment}{//\ enable/disabled\ hover\ thrust\ learning}}
+\DoxyCodeLine{00193\ \ \ \ \ AP\_Int8\ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_multicopter_a126502cd7e4a7a8e347fdbac44266781}{\_disarm\_disable\_pwm}};\ \ \ \ \textcolor{comment}{//\ disable\ PWM\ output\ while\ disarmed}}
+\DoxyCodeLine{00194\ }
+\DoxyCodeLine{00195\ \ \ \ \ \textcolor{comment}{//\ Maximum\ lean\ angle\ of\ yaw\ servo\ in\ degrees.\ This\ is\ specific\ to\ tricopter}}
+\DoxyCodeLine{00196\ \ \ \ \ AP\_Float\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_multicopter_a3796554b5a61fec22fafb3e97369be68}{\_yaw\_servo\_angle\_max\_deg}};}
+\DoxyCodeLine{00197\ }
+\DoxyCodeLine{00198\ \ \ \ \ \textcolor{comment}{//\ time\ to\ spool\ motors\ to\ min\ throttle}}
+\DoxyCodeLine{00199\ \ \ \ \ AP\_Float\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_multicopter_af805d7e7db1f5be6adff0feb7a06498b}{\_spool\_up\_time}};}
+\DoxyCodeLine{00200\ \ \ \ \ AP\_Float\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_multicopter_a326b0a089d46e6977dfca188542b7626}{\_spool\_down\_time}};}
+\DoxyCodeLine{00201\ \ \ \ \ AP\_Float\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_multicopter_a1259c447b2c55514265bce077b0174df}{\_idle\_time\_delay\_s}};}
+\DoxyCodeLine{00202\ }
+\DoxyCodeLine{00203\ \ \ \ \ \textcolor{comment}{//\ scaling\ for\ booster\ motor\ throttle}}
+\DoxyCodeLine{00204\ \ \ \ \ AP\_Float\ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_multicopter_a32bd5411400bb54287833864bc4a187d}{\_boost\_scale}};}
+\DoxyCodeLine{00205\ }
+\DoxyCodeLine{00206\ \ \ \ \ \textcolor{comment}{//\ motor\ output\ variables}}
+\DoxyCodeLine{00207\ \ \ \ \ \textcolor{keywordtype}{bool}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_multicopter_a8957d4e6fb4f810b49ba358df6b05be8}{motor\_enabled}}[\mbox{\hyperlink{_a_p___motors__config_8h_ae0f0d1fa666b0d89a3f3f582d92f8739}{AP\_MOTORS\_MAX\_NUM\_MOTORS}}];\ \ \ \ \textcolor{comment}{//\ true\ if\ motor\ is\ enabled}}
+\DoxyCodeLine{00208\ }
+\DoxyCodeLine{00209\ \ \ \ \ \textcolor{comment}{//\ spool\ variables}}
+\DoxyCodeLine{00210\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_multicopter_aed95c49b122e132d0ee9e0fce40cdefd}{\_spin\_up\_ratio}};\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ normalized\ spin\ scalar\ [0..1]\ between\ 0\ and\ spin\_min\ (used\ for\ ground-\/idle\ ramp)}}
+\DoxyCodeLine{00211\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_multicopter_a8cd2b20bfe03e6101f9f52dcddb831ec}{\_idle\_time}};\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ idle\ delay\ elapsed\ time\ at/above\ ground-\/idle\ spin\ [s]}}
+\DoxyCodeLine{00212\ }
+\DoxyCodeLine{00213\ \ \ \ \ \textcolor{comment}{//\ battery\ voltage,\ current\ and\ air\ pressure\ compensation\ variables}}
+\DoxyCodeLine{00214\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_multicopter_a06a331dc3c19f0bb1cb6d809d03229f4}{\_throttle\_limit}};\ \ \ \ \ \ \ \ \textcolor{comment}{//\ ratio\ of\ throttle\ limit\ between\ hover\ and\ maximum}}
+\DoxyCodeLine{00215\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_multicopter_acc5d0b12d2814fe89748a41b37d2a90c}{\_throttle\_thrust\_max}};\ \ \ \textcolor{comment}{//\ moving\ throttle\ ceiling\ [0..1]\ (bounded\ by\ current-\/limit)}}
+\DoxyCodeLine{00216\ \ \ \ \ \textcolor{keywordtype}{float}\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \mbox{\hyperlink{class_a_p___motors_multicopter_a98cdb6033c9c05f692599be9ef6f6b47}{\_disarm\_safe\_timer}};\ \ \ \ \ \textcolor{comment}{//\ counts\ up\ to\ \_safe\_time\ after\ arming\ when\ pwm\ was\ disabled\ while\ disarmed}}
+\DoxyCodeLine{00217\ }
+\DoxyCodeLine{00218\ \ \ \ \ \textcolor{comment}{//\ vehicle\ supplied\ callback\ for\ thrust\ compensation.\ Used\ for\ tiltrotors\ and\ tiltwings}}
+\DoxyCodeLine{00219\ \ \ \ \ thrust\_compensation\_fn\_t\ \mbox{\hyperlink{class_a_p___motors_multicopter_a80e1ead437a1bd8e39c33de1e4136c1e}{\_thrust\_compensation\_callback}};}
+\DoxyCodeLine{00220\ }
+\DoxyCodeLine{00221\ \ \ \ \ \textcolor{comment}{//\ array\ of\ motor\ output\ values}}
+\DoxyCodeLine{00222\ \ \ \ \ \textcolor{keywordtype}{float}\ \mbox{\hyperlink{class_a_p___motors_multicopter_a0b0b12c581ef8440aa44e6edca7e43eb}{\_actuator}}[\mbox{\hyperlink{_a_p___motors__config_8h_ae0f0d1fa666b0d89a3f3f582d92f8739}{AP\_MOTORS\_MAX\_NUM\_MOTORS}}];}
+\DoxyCodeLine{00223\ }
+\DoxyCodeLine{00224\ \ \ \ \ \textcolor{comment}{/*\ motor\ enabled,\ checking\ the\ override\ mask}}
+\DoxyCodeLine{00225\ \textcolor{comment}{\ \ \ \ \ \ \ \_motor\_mask\_override\ is\ only\ set\ for\ tilt\ quadplanes}}
+\DoxyCodeLine{00226\ \textcolor{comment}{\ \ \ \ \ */}}
+\DoxyCodeLine{00227\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___motors_multicopter_a2c18e1833c25d5f9a85efacf2df3df6c}{motor\_enabled\_mask}}(uint8\_t\ i)\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00228\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{class_a_p___motors_multicopter_a8957d4e6fb4f810b49ba358df6b05be8}{motor\_enabled}}[i]\ \&\&\ (\mbox{\hyperlink{class_a_p___motors_multicopter_a350e0c8911ba8c15e9ac5981125986ba}{\_motor\_mask\_override}}\ \&\ (1U\ <<\ i))\ ==\ 0;}
+\DoxyCodeLine{00229\ \ \ \ \ \}}
+\DoxyCodeLine{00230\ }
+\DoxyCodeLine{00231\ \ \ \ \ \textcolor{comment}{//\ mask\ of\ overridden\ motors\ (used\ by\ quadplane\ tiltrotors)}}
+\DoxyCodeLine{00232\ \ \ \ \ uint32\_t\ \mbox{\hyperlink{class_a_p___motors_multicopter_a350e0c8911ba8c15e9ac5981125986ba}{\_motor\_mask\_override}};}
+\DoxyCodeLine{00233\ \};}
+
+\end{DoxyCode}

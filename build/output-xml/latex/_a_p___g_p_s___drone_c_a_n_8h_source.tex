@@ -1,0 +1,171 @@
+\doxysection{AP\+\_\+\+GPS\+\_\+\+Drone\+CAN.\+h}
+\hypertarget{_a_p___g_p_s___drone_c_a_n_8h_source}{}\label{_a_p___g_p_s___drone_c_a_n_8h_source}\index{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_GPS/AP\_GPS\_DroneCAN.h@{/Users/ywm/Desktop/Flight/ardupilot/libraries/AP\_GPS/AP\_GPS\_DroneCAN.h}}
+\mbox{\hyperlink{_a_p___g_p_s___drone_c_a_n_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{comment}{/*}}
+\DoxyCodeLine{00002\ \textcolor{comment}{\ \ \ This\ program\ is\ free\ software:\ you\ can\ redistribute\ it\ and/or\ modify}}
+\DoxyCodeLine{00003\ \textcolor{comment}{\ \ \ it\ under\ the\ terms\ of\ the\ GNU\ General\ Public\ License\ as\ published\ by}}
+\DoxyCodeLine{00004\ \textcolor{comment}{\ \ \ the\ Free\ Software\ Foundation,\ either\ version\ 3\ of\ the\ License,\ or}}
+\DoxyCodeLine{00005\ \textcolor{comment}{\ \ \ (at\ your\ option)\ any\ later\ version.}}
+\DoxyCodeLine{00006\ \textcolor{comment}{}}
+\DoxyCodeLine{00007\ \textcolor{comment}{\ \ \ This\ program\ is\ distributed\ in\ the\ hope\ that\ it\ will\ be\ useful,}}
+\DoxyCodeLine{00008\ \textcolor{comment}{\ \ \ but\ WITHOUT\ ANY\ WARRANTY;\ without\ even\ the\ implied\ warranty\ of}}
+\DoxyCodeLine{00009\ \textcolor{comment}{\ \ \ MERCHANTABILITY\ or\ FITNESS\ FOR\ A\ PARTICULAR\ PURPOSE.\ \ See\ the}}
+\DoxyCodeLine{00010\ \textcolor{comment}{\ \ \ GNU\ General\ Public\ License\ for\ more\ details.}}
+\DoxyCodeLine{00011\ \textcolor{comment}{}}
+\DoxyCodeLine{00012\ \textcolor{comment}{\ \ \ You\ should\ have\ received\ a\ copy\ of\ the\ GNU\ General\ Public\ License}}
+\DoxyCodeLine{00013\ \textcolor{comment}{\ \ \ along\ with\ this\ program.\ \ If\ not,\ see\ <http://www.gnu.org/licenses/>.}}
+\DoxyCodeLine{00014\ \textcolor{comment}{\ */}}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \textcolor{comment}{//}}
+\DoxyCodeLine{00017\ \textcolor{comment}{//\ \ DroneCAN\ GPS\ driver}}
+\DoxyCodeLine{00018\ \textcolor{comment}{//}}
+\DoxyCodeLine{00019\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00021\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_a_p___g_p_s__config_8h}{AP\_GPS\_config.h}}"{}}}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \textcolor{preprocessor}{\#if\ AP\_GPS\_DRONECAN\_ENABLED}}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ \textcolor{preprocessor}{\#include\ <AP\_Common/AP\_Common.h>}}
+\DoxyCodeLine{00026\ \textcolor{preprocessor}{\#include\ <AP\_HAL/AP\_HAL.h>}}
+\DoxyCodeLine{00027\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_a_p___g_p_s_8h}{AP\_GPS.h}}"{}}}
+\DoxyCodeLine{00028\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_g_p_s___backend_8h}{GPS\_Backend.h}}"{}}}
+\DoxyCodeLine{00029\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{_r_t_c_m3___parser_8h}{RTCM3\_Parser.h}}"{}}}
+\DoxyCodeLine{00030\ \textcolor{preprocessor}{\#include\ <AP\_DroneCAN/AP\_DroneCAN.h>}}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ \textcolor{keyword}{class\ }AP\_GPS\_DroneCAN\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{class_a_p___g_p_s___backend}{AP\_GPS\_Backend}}\ \{}
+\DoxyCodeLine{00033\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00034\ \ \ \ \ AP\_GPS\_DroneCAN(AP\_GPS\ \&\_gps,\ AP\_GPS::Params\ \&\_params,\ AP\_GPS::GPS\_State\ \&\_state,\ \mbox{\hyperlink{class_a_p___g_p_s_acc9bc07dad20bdf5614079acb8038872}{AP\_GPS::GPS\_Role}}\ role);}
+\DoxyCodeLine{00035\ \ \ \ \ \string~AP\_GPS\_DroneCAN();}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___g_p_s___backend_a4da5fd4a69edd3a0a393e74cc0ca391a}{read}}()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00039\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___g_p_s___backend_a7fe9c23afd9cb1b88b61ce33bf0dd37c}{is\_healthy}}(\textcolor{keywordtype}{void})\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00041\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___g_p_s___backend_ab1e0b7a44d366d68b42d72f259dac908}{logging\_healthy}}(\textcolor{keywordtype}{void})\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00043\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___g_p_s___backend_a3f89b09bcfe0edc1fee0bd420bd9582b}{is\_configured}}(\textcolor{keywordtype}{void})\ \textcolor{keyword}{const\ override};}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00045\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}\ *\mbox{\hyperlink{class_a_p___g_p_s___backend_a72d8044ad1facf211ad1d4c46605c0c2}{name}}()\textcolor{keyword}{\ const\ override\ }\{\ \textcolor{keywordflow}{return}\ \_name;\ \}}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00047\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ subscribe\_msgs(AP\_DroneCAN*\ ap\_dronecan);}
+\DoxyCodeLine{00048\ \ \ \ \ \textcolor{keyword}{static}\ AP\_GPS\_Backend*\ probe(AP\_GPS\ \&\_gps,\ AP\_GPS::GPS\_State\ \&\_state);}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00050\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ handle\_fix2\_msg\_trampoline(AP\_DroneCAN\ *ap\_dronecan,\ \textcolor{keyword}{const}\ CanardRxTransfer\&\ transfer,\ \textcolor{keyword}{const}\ uavcan\_equipment\_gnss\_Fix2\&\ msg);}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00052\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ handle\_aux\_msg\_trampoline(AP\_DroneCAN\ *ap\_dronecan,\ \textcolor{keyword}{const}\ CanardRxTransfer\&\ transfer,\ \textcolor{keyword}{const}\ uavcan\_equipment\_gnss\_Auxiliary\&\ msg);}
+\DoxyCodeLine{00053\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ handle\_heading\_msg\_trampoline(AP\_DroneCAN\ *ap\_dronecan,\ \textcolor{keyword}{const}\ CanardRxTransfer\&\ transfer,\ \textcolor{keyword}{const}\ ardupilot\_gnss\_Heading\&\ msg);}
+\DoxyCodeLine{00054\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ handle\_status\_msg\_trampoline(AP\_DroneCAN\ *ap\_dronecan,\ \textcolor{keyword}{const}\ CanardRxTransfer\&\ transfer,\ \textcolor{keyword}{const}\ ardupilot\_gnss\_Status\&\ msg);}
+\DoxyCodeLine{00055\ \textcolor{preprocessor}{\#if\ GPS\_MOVING\_BASELINE}}
+\DoxyCodeLine{00056\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ handle\_moving\_baseline\_msg\_trampoline(AP\_DroneCAN\ *ap\_dronecan,\ \textcolor{keyword}{const}\ CanardRxTransfer\&\ transfer,\ \textcolor{keyword}{const}\ ardupilot\_gnss\_MovingBaselineData\&\ msg);}
+\DoxyCodeLine{00057\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ handle\_relposheading\_msg\_trampoline(AP\_DroneCAN\ *ap\_dronecan,\ \textcolor{keyword}{const}\ CanardRxTransfer\&\ transfer,\ \textcolor{keyword}{const}\ ardupilot\_gnss\_RelPosHeading\&\ msg);}
+\DoxyCodeLine{00058\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00059\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ inter\_instance\_pre\_arm\_checks(\textcolor{keywordtype}{char}\ failure\_msg[],\ uint16\_t\ failure\_msg\_len);}
+\DoxyCodeLine{00060\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___g_p_s___backend_a1d0f842ede7aff19b688f948d8d9231b}{inject\_data}}(\textcolor{keyword}{const}\ uint8\_t\ *data,\ uint16\_t\ len)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00061\ }
+\DoxyCodeLine{00062\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___g_p_s___backend_a341aa57b0aab851500d5b3b61bc2ae33}{get\_error\_codes}}(uint32\_t\ \&error\_codes)\textcolor{keyword}{\ const\ override\ }\{\ error\_codes\ =\ error\_code;\ \textcolor{keywordflow}{return}\ seen\_status;\ \};}
+\DoxyCodeLine{00063\ }
+\DoxyCodeLine{00064\ \textcolor{preprocessor}{\#if\ GPS\_MOVING\_BASELINE}}
+\DoxyCodeLine{00065\ \ \ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{class_a_p___g_p_s___backend_ab005555424a4402c8fa70453250aeb94}{get\_RTCMV3}}(\textcolor{keyword}{const}\ uint8\_t\ *\&data,\ uint16\_t\ \&len)\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00066\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{class_a_p___g_p_s___backend_ad818b3808dd04d4135b5c1ee96194878}{clear\_RTCMV3}}()\ \textcolor{keyword}{override};}
+\DoxyCodeLine{00067\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00069\ \textcolor{preprocessor}{\#if\ AP\_DRONECAN\_SEND\_GPS}}
+\DoxyCodeLine{00070\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ instance\_exists(\textcolor{keyword}{const}\ AP\_DroneCAN*\ ap\_dronecan);}
+\DoxyCodeLine{00071\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00072\ }
+\DoxyCodeLine{00073\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00074\ }
+\DoxyCodeLine{00075\ \ \ \ \ \textcolor{keywordtype}{bool}\ param\_configured\ =\ \textcolor{keyword}{true};}
+\DoxyCodeLine{00076\ \ \ \ \ \textcolor{keyword}{enum}\ config\_step\ \{}
+\DoxyCodeLine{00077\ \ \ \ \ \ \ \ \ STEP\_SET\_TYPE\ =\ 0,}
+\DoxyCodeLine{00078\ \ \ \ \ \ \ \ \ STEP\_SET\_MB\_CAN\_TX,}
+\DoxyCodeLine{00079\ \ \ \ \ \ \ \ \ STEP\_SAVE\_AND\_REBOOT,}
+\DoxyCodeLine{00080\ \ \ \ \ \ \ \ \ STEP\_FINISHED}
+\DoxyCodeLine{00081\ \ \ \ \ \};}
+\DoxyCodeLine{00082\ \ \ \ \ uint8\_t\ cfg\_step;}
+\DoxyCodeLine{00083\ \ \ \ \ \textcolor{keywordtype}{bool}\ requires\_save\_and\_reboot;}
+\DoxyCodeLine{00084\ }
+\DoxyCodeLine{00085\ \ \ \ \ \textcolor{comment}{//\ returns\ true\ once\ configuration\ has\ finished}}
+\DoxyCodeLine{00086\ \ \ \ \ \textcolor{keywordtype}{bool}\ do\_config(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00087\ }
+\DoxyCodeLine{00088\ \ \ \ \ \textcolor{keywordtype}{void}\ handle\_fix2\_msg(\textcolor{keyword}{const}\ uavcan\_equipment\_gnss\_Fix2\&\ msg,\ uint64\_t\ timestamp\_usec);}
+\DoxyCodeLine{00089\ \ \ \ \ \textcolor{keywordtype}{void}\ handle\_aux\_msg(\textcolor{keyword}{const}\ uavcan\_equipment\_gnss\_Auxiliary\&\ msg);}
+\DoxyCodeLine{00090\ \ \ \ \ \textcolor{keywordtype}{void}\ handle\_heading\_msg(\textcolor{keyword}{const}\ ardupilot\_gnss\_Heading\&\ msg);}
+\DoxyCodeLine{00091\ \ \ \ \ \textcolor{keywordtype}{void}\ handle\_status\_msg(\textcolor{keyword}{const}\ ardupilot\_gnss\_Status\&\ msg);}
+\DoxyCodeLine{00092\ \ \ \ \ \textcolor{keywordtype}{void}\ handle\_velocity(\textcolor{keyword}{const}\ \textcolor{keywordtype}{float}\ vx,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{float}\ vy,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{float}\ vz);}
+\DoxyCodeLine{00093\ }
+\DoxyCodeLine{00094\ \textcolor{preprocessor}{\#if\ GPS\_MOVING\_BASELINE}}
+\DoxyCodeLine{00095\ \ \ \ \ \textcolor{keywordtype}{void}\ handle\_moving\_baseline\_msg(\textcolor{keyword}{const}\ ardupilot\_gnss\_MovingBaselineData\&\ msg,\ uint8\_t\ node\_id);}
+\DoxyCodeLine{00096\ \ \ \ \ \textcolor{keywordtype}{void}\ handle\_relposheading\_msg(\textcolor{keyword}{const}\ ardupilot\_gnss\_RelPosHeading\&\ msg,\ uint8\_t\ node\_id);}
+\DoxyCodeLine{00097\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00098\ }
+\DoxyCodeLine{00099\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ take\_registry();}
+\DoxyCodeLine{00100\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{void}\ give\_registry();}
+\DoxyCodeLine{00101\ \ \ \ \ \textcolor{keyword}{static}\ AP\_GPS\_DroneCAN*\ get\_dronecan\_backend(AP\_DroneCAN*\ ap\_dronecan,\ uint8\_t\ node\_id);}
+\DoxyCodeLine{00102\ }
+\DoxyCodeLine{00103\ \ \ \ \ \textcolor{keywordtype}{bool}\ \_new\_data;}
+\DoxyCodeLine{00104\ \ \ \ \ AP\_GPS::GPS\_State\ interim\_state;}
+\DoxyCodeLine{00105\ }
+\DoxyCodeLine{00106\ \ \ \ \ HAL\_Semaphore\ sem;}
+\DoxyCodeLine{00107\ }
+\DoxyCodeLine{00108\ \ \ \ \ uint8\_t\ \_detected\_module;}
+\DoxyCodeLine{00109\ \ \ \ \ \textcolor{keywordtype}{bool}\ seen\_message;}
+\DoxyCodeLine{00110\ \ \ \ \ \textcolor{keywordtype}{bool}\ seen\_fix2;}
+\DoxyCodeLine{00111\ \ \ \ \ \textcolor{keywordtype}{bool}\ seen\_aux;}
+\DoxyCodeLine{00112\ \ \ \ \ \textcolor{keywordtype}{bool}\ seen\_status;}
+\DoxyCodeLine{00113\ \ \ \ \ \textcolor{keywordtype}{bool}\ seen\_relposheading;}
+\DoxyCodeLine{00114\ \ \ \ \ \textcolor{keywordtype}{bool}\ seen\_valid\_height\_ellipsoid;}
+\DoxyCodeLine{00115\ }
+\DoxyCodeLine{00116\ \ \ \ \ \textcolor{keywordtype}{bool}\ healthy;}
+\DoxyCodeLine{00117\ \ \ \ \ uint32\_t\ status\_flags;}
+\DoxyCodeLine{00118\ \ \ \ \ uint32\_t\ error\_code;}
+\DoxyCodeLine{00119\ \ \ \ \ \textcolor{keywordtype}{char}\ \_name[16];}
+\DoxyCodeLine{00120\ }
+\DoxyCodeLine{00121\ \ \ \ \ \textcolor{comment}{//\ Module\ Detection\ Registry}}
+\DoxyCodeLine{00122\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{struct\ }DetectedModules\ \{}
+\DoxyCodeLine{00123\ \ \ \ \ \ \ \ \ AP\_DroneCAN*\ ap\_dronecan;}
+\DoxyCodeLine{00124\ \ \ \ \ \ \ \ \ uint8\_t\ node\_id;}
+\DoxyCodeLine{00125\ \ \ \ \ \ \ \ \ uint8\_t\ instance;}
+\DoxyCodeLine{00126\ \ \ \ \ \ \ \ \ uint32\_t\ last\_inject\_ms;}
+\DoxyCodeLine{00127\ \ \ \ \ \ \ \ \ AP\_GPS\_DroneCAN*\ driver;}
+\DoxyCodeLine{00128\ \ \ \ \ \}\ \_detected\_modules[\mbox{\hyperlink{_a_p___g_p_s__config_8h_a6012722790893e4ac6b414c0b2fcd2dd}{GPS\_MAX\_RECEIVERS}}];}
+\DoxyCodeLine{00129\ }
+\DoxyCodeLine{00130\ \ \ \ \ \textcolor{keyword}{static}\ HAL\_Semaphore\ \_sem\_registry;}
+\DoxyCodeLine{00131\ }
+\DoxyCodeLine{00132\ \textcolor{preprocessor}{\#if\ GPS\_MOVING\_BASELINE}}
+\DoxyCodeLine{00133\ \ \ \ \ \textcolor{comment}{//\ RTCM3\ parser\ for\ when\ in\ moving\ baseline\ base\ mode}}
+\DoxyCodeLine{00134\ \ \ \ \ RTCM3\_Parser\ *rtcm3\_parser;}
+\DoxyCodeLine{00135\ \ \ \ \ uint32\_t\ last\_base\_warning\_ms;}
+\DoxyCodeLine{00136\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00137\ \ \ \ \ \textcolor{comment}{//\ the\ role\ set\ from\ GPS\_TYPE}}
+\DoxyCodeLine{00138\ \ \ \ \ \mbox{\hyperlink{class_a_p___g_p_s_acc9bc07dad20bdf5614079acb8038872}{AP\_GPS::GPS\_Role}}\ role;}
+\DoxyCodeLine{00139\ }
+\DoxyCodeLine{00140\ \ \ \ \ FUNCTOR\_DECLARE(param\_int\_cb,\ \textcolor{keywordtype}{bool},\ AP\_DroneCAN*,\ \textcolor{keyword}{const}\ uint8\_t,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*,\ int32\_t\ \&);}
+\DoxyCodeLine{00141\ \ \ \ \ FUNCTOR\_DECLARE(param\_float\_cb,\ \textcolor{keywordtype}{bool},\ AP\_DroneCAN*,\ \textcolor{keyword}{const}\ uint8\_t,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*,\ \textcolor{keywordtype}{float}\ \&);}
+\DoxyCodeLine{00142\ \ \ \ \ FUNCTOR\_DECLARE(param\_save\_cb,\ \textcolor{keywordtype}{void},\ AP\_DroneCAN*,\ \textcolor{keyword}{const}\ uint8\_t,\ \textcolor{keywordtype}{bool});}
+\DoxyCodeLine{00143\ }
+\DoxyCodeLine{00144\ \ \ \ \ \textcolor{keywordtype}{bool}\ handle\_param\_get\_set\_response\_int(AP\_DroneCAN*\ ap\_dronecan,\ \textcolor{keyword}{const}\ uint8\_t\ node\_id,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ name,\ int32\_t\ \&value);}
+\DoxyCodeLine{00145\ \ \ \ \ \textcolor{keywordtype}{bool}\ handle\_param\_get\_set\_response\_float(AP\_DroneCAN*\ ap\_dronecan,\ \textcolor{keyword}{const}\ uint8\_t\ node\_id,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{char}*\ name,\ \textcolor{keywordtype}{float}\ \&value);}
+\DoxyCodeLine{00146\ \ \ \ \ \textcolor{keywordtype}{void}\ handle\_param\_save\_response(AP\_DroneCAN*\ ap\_dronecan,\ \textcolor{keyword}{const}\ uint8\_t\ node\_id,\ \textcolor{keywordtype}{bool}\ success);}
+\DoxyCodeLine{00147\ \ \ \ \ \textcolor{keywordtype}{void}\ send\_rtcm(\textcolor{keywordtype}{void});}
+\DoxyCodeLine{00148\ }
+\DoxyCodeLine{00149\ \ \ \ \ \textcolor{comment}{//\ GNSS\ RTCM\ injection}}
+\DoxyCodeLine{00150\ \ \ \ \ \textcolor{keyword}{struct\ }\{}
+\DoxyCodeLine{00151\ \ \ \ \ \ \ \ \ uint32\_t\ last\_send\_ms;}
+\DoxyCodeLine{00152\ \ \ \ \ \ \ \ \ ByteBuffer\ *buf;}
+\DoxyCodeLine{00153\ \ \ \ \ \}\ \_rtcm\_stream;}
+\DoxyCodeLine{00154\ }
+\DoxyCodeLine{00155\ \ \ \ \ \textcolor{comment}{//\ returns\ true\ if\ the\ supplied\ GPS\_Type\ is\ a\ DroneCAN\ GPS\ type}}
+\DoxyCodeLine{00156\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keywordtype}{bool}\ is\_dronecan\_gps\_type(\mbox{\hyperlink{class_a_p___g_p_s_ae4b5ac77aca03dd3d3f327f016c7e1e6}{AP\_GPS::GPS\_Type}}\ type)\ \{}
+\DoxyCodeLine{00157\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ (}
+\DoxyCodeLine{00158\ \ \ \ \ \ \ \ \ \ \ \ \ type\ ==\ \mbox{\hyperlink{class_a_p___g_p_s_ae4b5ac77aca03dd3d3f327f016c7e1e6aefdd545e85fc6611b1678e42cef8c0a1}{AP\_GPS::GPS\_TYPE\_UAVCAN}}\ ||}
+\DoxyCodeLine{00159\ \ \ \ \ \ \ \ \ \ \ \ \ type\ ==\ \mbox{\hyperlink{class_a_p___g_p_s_ae4b5ac77aca03dd3d3f327f016c7e1e6a41f46a7db0fc59a625550b9afb7ccbd8}{AP\_GPS::GPS\_TYPE\_UAVCAN\_RTK\_BASE}}\ ||}
+\DoxyCodeLine{00160\ \ \ \ \ \ \ \ \ \ \ \ \ type\ ==\ \mbox{\hyperlink{class_a_p___g_p_s_ae4b5ac77aca03dd3d3f327f016c7e1e6a6ce0728581a630cd12a7fb984dbf97a8}{AP\_GPS::GPS\_TYPE\_UAVCAN\_RTK\_ROVER}}}
+\DoxyCodeLine{00161\ \ \ \ \ \ \ \ );}
+\DoxyCodeLine{00162\ \ \ \ \ \}}
+\DoxyCodeLine{00163\ \};}
+\DoxyCodeLine{00164\ }
+\DoxyCodeLine{00165\ \textcolor{preprocessor}{\#endif\ \ }\textcolor{comment}{//\ AP\_GPS\_DRONECAN\_ENABLED}}
+
+\end{DoxyCode}
