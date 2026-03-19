@@ -1,0 +1,327 @@
+\hypertarget{classGCS__FTP}{}\doxysection{GCS\+\_\+\+FTP Class Reference}
+\label{classGCS__FTP}\index{GCS\_FTP@{GCS\_FTP}}
+
+
+{\ttfamily \#include $<$GCS\+\_\+\+FTP.\+h$>$}
+
+\doxysubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{classGCS__FTP_1_1Session}{Session}}
+\item 
+struct \mbox{\hyperlink{structGCS__FTP_1_1Transaction}{Transaction}}
+\end{DoxyCompactItemize}
+\doxysubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static void \mbox{\hyperlink{classGCS__FTP_a69980512234fb28442c5dbe1b96472d4}{handle\+\_\+file\+\_\+transfer\+\_\+protocol}} (const mavlink\+\_\+message\+\_\+t \&msg, mavlink\+\_\+channel\+\_\+t chan)
+\item 
+static uint32\+\_\+t \mbox{\hyperlink{classGCS__FTP_ab118919353abc435c0d3ac48e7535f9c}{get\+\_\+last\+\_\+send\+\_\+ms}} (mavlink\+\_\+channel\+\_\+t chan)
+\end{DoxyCompactItemize}
+\doxysubsection*{Private Types}
+\begin{DoxyCompactItemize}
+\item 
+enum class \mbox{\hyperlink{classGCS__FTP_a20f6109033e307c9abdac37440836028}{FTP\+\_\+\+OP}} \+: uint8\+\_\+t \{ \newline
+\mbox{\hyperlink{classGCS__FTP_a20f6109033e307c9abdac37440836028a6adf97f83acf6453d4a6a4b1070f3754}{None}} = MAV\+\_\+\+FTP\+\_\+\+OPCODE\+\_\+\+NONE
+, \mbox{\hyperlink{classGCS__FTP_a20f6109033e307c9abdac37440836028a935957a305ea262131d8557c01b86743}{Terminate\+Session}} = MAV\+\_\+\+FTP\+\_\+\+OPCODE\+\_\+\+TERMINATESESSION
+, \mbox{\hyperlink{classGCS__FTP_a20f6109033e307c9abdac37440836028a91f0dd313ac47a326bff8824efc4271b}{Reset\+Sessions}} = MAV\+\_\+\+FTP\+\_\+\+OPCODE\+\_\+\+RESETSESSION
+, \mbox{\hyperlink{classGCS__FTP_a20f6109033e307c9abdac37440836028ab7d3aa194943aa16f20889f042086069}{List\+Directory}} = MAV\+\_\+\+FTP\+\_\+\+OPCODE\+\_\+\+LISTDIRECTORY
+, \newline
+\mbox{\hyperlink{classGCS__FTP_a20f6109033e307c9abdac37440836028a6d4456168c368cf8ac46203f71904c41}{Open\+File\+RO}} = MAV\+\_\+\+FTP\+\_\+\+OPCODE\+\_\+\+OPENFILERO
+, \mbox{\hyperlink{classGCS__FTP_a20f6109033e307c9abdac37440836028a9793e97d7800c4d457a5ddacf2871fba}{Read\+File}} = MAV\+\_\+\+FTP\+\_\+\+OPCODE\+\_\+\+READFILE
+, \mbox{\hyperlink{classGCS__FTP_a20f6109033e307c9abdac37440836028af83dd7896428e470a486020feb820863}{Create\+File}} = MAV\+\_\+\+FTP\+\_\+\+OPCODE\+\_\+\+CREATEFILE
+, \mbox{\hyperlink{classGCS__FTP_a20f6109033e307c9abdac37440836028a0305fc2edef33839fdf17bba2f9d98fe}{Write\+File}} = MAV\+\_\+\+FTP\+\_\+\+OPCODE\+\_\+\+WRITEFILE
+, \newline
+\mbox{\hyperlink{classGCS__FTP_a20f6109033e307c9abdac37440836028a87f93bf54d00ef4fc27e6dbbdade3bcc}{Remove\+File}} = MAV\+\_\+\+FTP\+\_\+\+OPCODE\+\_\+\+REMOVEFILE
+, \mbox{\hyperlink{classGCS__FTP_a20f6109033e307c9abdac37440836028a9d6dd5a5d10f3ce4345deddd81dc164f}{Create\+Directory}} = MAV\+\_\+\+FTP\+\_\+\+OPCODE\+\_\+\+CREATEDIRECTORY
+, \mbox{\hyperlink{classGCS__FTP_a20f6109033e307c9abdac37440836028a745ec75b94e8bd9b34b1f89f46040bae}{Remove\+Directory}} = MAV\+\_\+\+FTP\+\_\+\+OPCODE\+\_\+\+REMOVEDIRECTORY
+, \mbox{\hyperlink{classGCS__FTP_a20f6109033e307c9abdac37440836028abd40c424dcdaca4525cfc3ef7c8aa680}{Open\+File\+WO}} = MAV\+\_\+\+FTP\+\_\+\+OPCODE\+\_\+\+OPENFILEWO
+, \newline
+\mbox{\hyperlink{classGCS__FTP_a20f6109033e307c9abdac37440836028ad5d54878a579c6582072c068c0c3be76}{Truncate\+File}} = MAV\+\_\+\+FTP\+\_\+\+OPCODE\+\_\+\+TRUNCATEFILE
+, \mbox{\hyperlink{classGCS__FTP_a20f6109033e307c9abdac37440836028a904a8304056d77e4547744781b7ceb50}{Rename}} = MAV\+\_\+\+FTP\+\_\+\+OPCODE\+\_\+\+RENAME
+, \mbox{\hyperlink{classGCS__FTP_a20f6109033e307c9abdac37440836028a11f6dd888c1abbd353f52bbcf1256b7f}{Calc\+File\+CRC32}} = MAV\+\_\+\+FTP\+\_\+\+OPCODE\+\_\+\+CALCFILECRC
+, \mbox{\hyperlink{classGCS__FTP_a20f6109033e307c9abdac37440836028ab0a0e8ffebbbc3eed43722f1751e7a7f}{Burst\+Read\+File}} = MAV\+\_\+\+FTP\+\_\+\+OPCODE\+\_\+\+BURSTREADFILE
+, \newline
+\mbox{\hyperlink{classGCS__FTP_a20f6109033e307c9abdac37440836028ab25d8b2099e52bb9300aca6661601b8b}{Ack}} = MAV\+\_\+\+FTP\+\_\+\+OPCODE\+\_\+\+ACK
+, \mbox{\hyperlink{classGCS__FTP_a20f6109033e307c9abdac37440836028ac16538fc669daf2632d00a74dab67dfa}{Nack}} = MAV\+\_\+\+FTP\+\_\+\+OPCODE\+\_\+\+NAK
+ \}
+\item 
+enum class \mbox{\hyperlink{classGCS__FTP_a7237caab31579baa69f794a7fdaad5be}{FTP\+\_\+\+ERROR}} \+: uint8\+\_\+t \{ \newline
+\mbox{\hyperlink{classGCS__FTP_a7237caab31579baa69f794a7fdaad5bea6adf97f83acf6453d4a6a4b1070f3754}{None}} = MAV\+\_\+\+FTP\+\_\+\+ERR\+\_\+\+NONE
+, \mbox{\hyperlink{classGCS__FTP_a7237caab31579baa69f794a7fdaad5beaceaa0734f0b3c738120c67344d8f3ec1}{Fail}} = MAV\+\_\+\+FTP\+\_\+\+ERR\+\_\+\+FAIL
+, \mbox{\hyperlink{classGCS__FTP_a7237caab31579baa69f794a7fdaad5bea7ae91b730d6ab91df1c2e6b656dfaecf}{Fail\+Errno}} = MAV\+\_\+\+FTP\+\_\+\+ERR\+\_\+\+FAILERRNO
+, \mbox{\hyperlink{classGCS__FTP_a7237caab31579baa69f794a7fdaad5bea0a86fcdcc2094e925e3166b9710f8d82}{Invalid\+Data\+Size}} = MAV\+\_\+\+FTP\+\_\+\+ERR\+\_\+\+INVALIDDATASIZE
+, \newline
+\mbox{\hyperlink{classGCS__FTP_a7237caab31579baa69f794a7fdaad5bea082b94968d127d17abb24a69da6cda56}{Invalid\+Session}} = MAV\+\_\+\+FTP\+\_\+\+ERR\+\_\+\+INVALIDSESSION
+, \mbox{\hyperlink{classGCS__FTP_a7237caab31579baa69f794a7fdaad5bea2d4bb70a9d29181fe0a29f02023d394b}{No\+Sessions\+Available}} = MAV\+\_\+\+FTP\+\_\+\+ERR\+\_\+\+NOSESSIONSAVAILABLE
+, \mbox{\hyperlink{classGCS__FTP_a7237caab31579baa69f794a7fdaad5bea9556e151da49cd4bcf0352857cb33509}{End\+Of\+File}} = MAV\+\_\+\+FTP\+\_\+\+ERR\+\_\+\+EOF
+, \mbox{\hyperlink{classGCS__FTP_a7237caab31579baa69f794a7fdaad5beae186ae062361df4aeb3f0c5420542d8e}{Unknown\+Command}} = MAV\+\_\+\+FTP\+\_\+\+ERR\+\_\+\+UNKNOWNCOMMAND
+, \newline
+\mbox{\hyperlink{classGCS__FTP_a7237caab31579baa69f794a7fdaad5beaea1776502570f06ddc0569c079cb9ee2}{File\+Exists}} = MAV\+\_\+\+FTP\+\_\+\+ERR\+\_\+\+FILEEXISTS
+, \mbox{\hyperlink{classGCS__FTP_a7237caab31579baa69f794a7fdaad5bea07b15a02a7ed4e09d46ea06d10d0e0cd}{File\+Protected}} = MAV\+\_\+\+FTP\+\_\+\+ERR\+\_\+\+FILEPROTECTED
+, \mbox{\hyperlink{classGCS__FTP_a7237caab31579baa69f794a7fdaad5bea2767828026039e8ba7b38973cbb701f2}{File\+Not\+Found}} = MAV\+\_\+\+FTP\+\_\+\+ERR\+\_\+\+FILENOTFOUND
+ \}
+\item 
+enum class \mbox{\hyperlink{classGCS__FTP_a897b45ea18f18f51a5b7cd65561663e8}{FTP\+\_\+\+FILE\+\_\+\+MODE}} \{ \mbox{\hyperlink{classGCS__FTP_a897b45ea18f18f51a5b7cd65561663e8a7a1a5f3e79fdc91edf2f5ead9d66abb4}{Read}}
+, \mbox{\hyperlink{classGCS__FTP_a897b45ea18f18f51a5b7cd65561663e8a1129c0e4d43f2d121652a7302712cff6}{Write}}
+ \}
+\end{DoxyCompactItemize}
+\doxysubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+bool \mbox{\hyperlink{classGCS__FTP_ae0f0fb4a66d459495284ab56532c499c}{init}} (void)
+\item 
+void \mbox{\hyperlink{classGCS__FTP_af4593c7079f946158c6ddee35e2e9563}{setup\+\_\+reply}} (const \mbox{\hyperlink{structGCS__FTP_1_1Transaction}{Transaction}} \&request, \mbox{\hyperlink{structGCS__FTP_1_1Transaction}{Transaction}} \&reply)
+\item 
+void \mbox{\hyperlink{classGCS__FTP_ad688c1f2d4d7ed58d587f525e52491ba}{worker}} (void)
+\end{DoxyCompactItemize}
+\doxysubsection*{Static Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static bool \mbox{\hyperlink{classGCS__FTP_ab1022f092a256b9be4b374810d806155}{send\+\_\+reply}} (const \mbox{\hyperlink{structGCS__FTP_1_1Transaction}{Transaction}} \&reply)
+\item 
+static void \mbox{\hyperlink{classGCS__FTP_a17f2360b81d0450354516687957d8350}{error}} (\mbox{\hyperlink{structGCS__FTP_1_1Transaction}{Transaction}} \&response, \mbox{\hyperlink{classGCS__FTP_a7237caab31579baa69f794a7fdaad5be}{FTP\+\_\+\+ERROR}} error)
+\end{DoxyCompactItemize}
+\doxysubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+Object\+Buffer$<$ \mbox{\hyperlink{structGCS__FTP_1_1Transaction}{Transaction}} $>$ \mbox{\hyperlink{classGCS__FTP_ac12b2bb7ee185a7f7319a0539a8fa4dd}{requests}} \{\mbox{\hyperlink{GCS__FTP_8h_ac508c3e2cc9e7ba2c917183a4d7251a2}{AP\+\_\+\+MAVLINK\+\_\+\+FTP\+\_\+\+MAX\+\_\+\+SESSIONS}}\}
+\item 
+bool \mbox{\hyperlink{classGCS__FTP_ab1ccd160336323d9c5c96b16698cd43c}{initialised}}
+\item 
+\mbox{\hyperlink{classGCS__FTP_1_1Session}{Session}} \mbox{\hyperlink{classGCS__FTP_a030a35222d127fb2251373e19e639b65}{sessions}} \mbox{[}\mbox{\hyperlink{GCS__FTP_8h_ac508c3e2cc9e7ba2c917183a4d7251a2}{AP\+\_\+\+MAVLINK\+\_\+\+FTP\+\_\+\+MAX\+\_\+\+SESSIONS}}\mbox{]}
+\end{DoxyCompactItemize}
+\doxysubsection*{Static Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+static \mbox{\hyperlink{classGCS__FTP}{GCS\+\_\+\+FTP}} $\ast$ \mbox{\hyperlink{classGCS__FTP_a0adf8c5591f72563d639fd84e24c901d}{ftp}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Member Enumeration Documentation}
+\mbox{\Hypertarget{classGCS__FTP_a7237caab31579baa69f794a7fdaad5be}\label{classGCS__FTP_a7237caab31579baa69f794a7fdaad5be}} 
+\index{GCS\_FTP@{GCS\_FTP}!FTP\_ERROR@{FTP\_ERROR}}
+\index{FTP\_ERROR@{FTP\_ERROR}!GCS\_FTP@{GCS\_FTP}}
+\doxysubsubsection{\texorpdfstring{FTP\_ERROR}{FTP\_ERROR}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{classGCS__FTP_a7237caab31579baa69f794a7fdaad5be}{GCS\+\_\+\+FTP\+::\+FTP\+\_\+\+ERROR}} \+: uint8\+\_\+t\hspace{0.3cm}{\ttfamily [strong]}, {\ttfamily [private]}}
+
+\begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{None@{None}!GCS\_FTP@{GCS\_FTP}}\index{GCS\_FTP@{GCS\_FTP}!None@{None}}}\mbox{\Hypertarget{classGCS__FTP_a7237caab31579baa69f794a7fdaad5bea6adf97f83acf6453d4a6a4b1070f3754}\label{classGCS__FTP_a7237caab31579baa69f794a7fdaad5bea6adf97f83acf6453d4a6a4b1070f3754}} 
+None&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{Fail@{Fail}!GCS\_FTP@{GCS\_FTP}}\index{GCS\_FTP@{GCS\_FTP}!Fail@{Fail}}}\mbox{\Hypertarget{classGCS__FTP_a7237caab31579baa69f794a7fdaad5beaceaa0734f0b3c738120c67344d8f3ec1}\label{classGCS__FTP_a7237caab31579baa69f794a7fdaad5beaceaa0734f0b3c738120c67344d8f3ec1}} 
+Fail&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{FailErrno@{FailErrno}!GCS\_FTP@{GCS\_FTP}}\index{GCS\_FTP@{GCS\_FTP}!FailErrno@{FailErrno}}}\mbox{\Hypertarget{classGCS__FTP_a7237caab31579baa69f794a7fdaad5bea7ae91b730d6ab91df1c2e6b656dfaecf}\label{classGCS__FTP_a7237caab31579baa69f794a7fdaad5bea7ae91b730d6ab91df1c2e6b656dfaecf}} 
+Fail\+Errno&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{InvalidDataSize@{InvalidDataSize}!GCS\_FTP@{GCS\_FTP}}\index{GCS\_FTP@{GCS\_FTP}!InvalidDataSize@{InvalidDataSize}}}\mbox{\Hypertarget{classGCS__FTP_a7237caab31579baa69f794a7fdaad5bea0a86fcdcc2094e925e3166b9710f8d82}\label{classGCS__FTP_a7237caab31579baa69f794a7fdaad5bea0a86fcdcc2094e925e3166b9710f8d82}} 
+Invalid\+Data\+Size&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{InvalidSession@{InvalidSession}!GCS\_FTP@{GCS\_FTP}}\index{GCS\_FTP@{GCS\_FTP}!InvalidSession@{InvalidSession}}}\mbox{\Hypertarget{classGCS__FTP_a7237caab31579baa69f794a7fdaad5bea082b94968d127d17abb24a69da6cda56}\label{classGCS__FTP_a7237caab31579baa69f794a7fdaad5bea082b94968d127d17abb24a69da6cda56}} 
+Invalid\+Session&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{NoSessionsAvailable@{NoSessionsAvailable}!GCS\_FTP@{GCS\_FTP}}\index{GCS\_FTP@{GCS\_FTP}!NoSessionsAvailable@{NoSessionsAvailable}}}\mbox{\Hypertarget{classGCS__FTP_a7237caab31579baa69f794a7fdaad5bea2d4bb70a9d29181fe0a29f02023d394b}\label{classGCS__FTP_a7237caab31579baa69f794a7fdaad5bea2d4bb70a9d29181fe0a29f02023d394b}} 
+No\+Sessions\+Available&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{EndOfFile@{EndOfFile}!GCS\_FTP@{GCS\_FTP}}\index{GCS\_FTP@{GCS\_FTP}!EndOfFile@{EndOfFile}}}\mbox{\Hypertarget{classGCS__FTP_a7237caab31579baa69f794a7fdaad5bea9556e151da49cd4bcf0352857cb33509}\label{classGCS__FTP_a7237caab31579baa69f794a7fdaad5bea9556e151da49cd4bcf0352857cb33509}} 
+End\+Of\+File&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{UnknownCommand@{UnknownCommand}!GCS\_FTP@{GCS\_FTP}}\index{GCS\_FTP@{GCS\_FTP}!UnknownCommand@{UnknownCommand}}}\mbox{\Hypertarget{classGCS__FTP_a7237caab31579baa69f794a7fdaad5beae186ae062361df4aeb3f0c5420542d8e}\label{classGCS__FTP_a7237caab31579baa69f794a7fdaad5beae186ae062361df4aeb3f0c5420542d8e}} 
+Unknown\+Command&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{FileExists@{FileExists}!GCS\_FTP@{GCS\_FTP}}\index{GCS\_FTP@{GCS\_FTP}!FileExists@{FileExists}}}\mbox{\Hypertarget{classGCS__FTP_a7237caab31579baa69f794a7fdaad5beaea1776502570f06ddc0569c079cb9ee2}\label{classGCS__FTP_a7237caab31579baa69f794a7fdaad5beaea1776502570f06ddc0569c079cb9ee2}} 
+File\+Exists&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{FileProtected@{FileProtected}!GCS\_FTP@{GCS\_FTP}}\index{GCS\_FTP@{GCS\_FTP}!FileProtected@{FileProtected}}}\mbox{\Hypertarget{classGCS__FTP_a7237caab31579baa69f794a7fdaad5bea07b15a02a7ed4e09d46ea06d10d0e0cd}\label{classGCS__FTP_a7237caab31579baa69f794a7fdaad5bea07b15a02a7ed4e09d46ea06d10d0e0cd}} 
+File\+Protected&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{FileNotFound@{FileNotFound}!GCS\_FTP@{GCS\_FTP}}\index{GCS\_FTP@{GCS\_FTP}!FileNotFound@{FileNotFound}}}\mbox{\Hypertarget{classGCS__FTP_a7237caab31579baa69f794a7fdaad5bea2767828026039e8ba7b38973cbb701f2}\label{classGCS__FTP_a7237caab31579baa69f794a7fdaad5bea2767828026039e8ba7b38973cbb701f2}} 
+File\+Not\+Found&\\
+\hline
+
+\end{DoxyEnumFields}
+\mbox{\Hypertarget{classGCS__FTP_a897b45ea18f18f51a5b7cd65561663e8}\label{classGCS__FTP_a897b45ea18f18f51a5b7cd65561663e8}} 
+\index{GCS\_FTP@{GCS\_FTP}!FTP\_FILE\_MODE@{FTP\_FILE\_MODE}}
+\index{FTP\_FILE\_MODE@{FTP\_FILE\_MODE}!GCS\_FTP@{GCS\_FTP}}
+\doxysubsubsection{\texorpdfstring{FTP\_FILE\_MODE}{FTP\_FILE\_MODE}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{classGCS__FTP_a897b45ea18f18f51a5b7cd65561663e8}{GCS\+\_\+\+FTP\+::\+FTP\+\_\+\+FILE\+\_\+\+MODE}}\hspace{0.3cm}{\ttfamily [strong]}, {\ttfamily [private]}}
+
+\begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{Read@{Read}!GCS\_FTP@{GCS\_FTP}}\index{GCS\_FTP@{GCS\_FTP}!Read@{Read}}}\mbox{\Hypertarget{classGCS__FTP_a897b45ea18f18f51a5b7cd65561663e8a7a1a5f3e79fdc91edf2f5ead9d66abb4}\label{classGCS__FTP_a897b45ea18f18f51a5b7cd65561663e8a7a1a5f3e79fdc91edf2f5ead9d66abb4}} 
+Read&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{Write@{Write}!GCS\_FTP@{GCS\_FTP}}\index{GCS\_FTP@{GCS\_FTP}!Write@{Write}}}\mbox{\Hypertarget{classGCS__FTP_a897b45ea18f18f51a5b7cd65561663e8a1129c0e4d43f2d121652a7302712cff6}\label{classGCS__FTP_a897b45ea18f18f51a5b7cd65561663e8a1129c0e4d43f2d121652a7302712cff6}} 
+Write&\\
+\hline
+
+\end{DoxyEnumFields}
+\mbox{\Hypertarget{classGCS__FTP_a20f6109033e307c9abdac37440836028}\label{classGCS__FTP_a20f6109033e307c9abdac37440836028}} 
+\index{GCS\_FTP@{GCS\_FTP}!FTP\_OP@{FTP\_OP}}
+\index{FTP\_OP@{FTP\_OP}!GCS\_FTP@{GCS\_FTP}}
+\doxysubsubsection{\texorpdfstring{FTP\_OP}{FTP\_OP}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{classGCS__FTP_a20f6109033e307c9abdac37440836028}{GCS\+\_\+\+FTP\+::\+FTP\+\_\+\+OP}} \+: uint8\+\_\+t\hspace{0.3cm}{\ttfamily [strong]}, {\ttfamily [private]}}
+
+\begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{None@{None}!GCS\_FTP@{GCS\_FTP}}\index{GCS\_FTP@{GCS\_FTP}!None@{None}}}\mbox{\Hypertarget{classGCS__FTP_a20f6109033e307c9abdac37440836028a6adf97f83acf6453d4a6a4b1070f3754}\label{classGCS__FTP_a20f6109033e307c9abdac37440836028a6adf97f83acf6453d4a6a4b1070f3754}} 
+None&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{TerminateSession@{TerminateSession}!GCS\_FTP@{GCS\_FTP}}\index{GCS\_FTP@{GCS\_FTP}!TerminateSession@{TerminateSession}}}\mbox{\Hypertarget{classGCS__FTP_a20f6109033e307c9abdac37440836028a935957a305ea262131d8557c01b86743}\label{classGCS__FTP_a20f6109033e307c9abdac37440836028a935957a305ea262131d8557c01b86743}} 
+Terminate\+Session&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{ResetSessions@{ResetSessions}!GCS\_FTP@{GCS\_FTP}}\index{GCS\_FTP@{GCS\_FTP}!ResetSessions@{ResetSessions}}}\mbox{\Hypertarget{classGCS__FTP_a20f6109033e307c9abdac37440836028a91f0dd313ac47a326bff8824efc4271b}\label{classGCS__FTP_a20f6109033e307c9abdac37440836028a91f0dd313ac47a326bff8824efc4271b}} 
+Reset\+Sessions&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{ListDirectory@{ListDirectory}!GCS\_FTP@{GCS\_FTP}}\index{GCS\_FTP@{GCS\_FTP}!ListDirectory@{ListDirectory}}}\mbox{\Hypertarget{classGCS__FTP_a20f6109033e307c9abdac37440836028ab7d3aa194943aa16f20889f042086069}\label{classGCS__FTP_a20f6109033e307c9abdac37440836028ab7d3aa194943aa16f20889f042086069}} 
+List\+Directory&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{OpenFileRO@{OpenFileRO}!GCS\_FTP@{GCS\_FTP}}\index{GCS\_FTP@{GCS\_FTP}!OpenFileRO@{OpenFileRO}}}\mbox{\Hypertarget{classGCS__FTP_a20f6109033e307c9abdac37440836028a6d4456168c368cf8ac46203f71904c41}\label{classGCS__FTP_a20f6109033e307c9abdac37440836028a6d4456168c368cf8ac46203f71904c41}} 
+Open\+File\+RO&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{ReadFile@{ReadFile}!GCS\_FTP@{GCS\_FTP}}\index{GCS\_FTP@{GCS\_FTP}!ReadFile@{ReadFile}}}\mbox{\Hypertarget{classGCS__FTP_a20f6109033e307c9abdac37440836028a9793e97d7800c4d457a5ddacf2871fba}\label{classGCS__FTP_a20f6109033e307c9abdac37440836028a9793e97d7800c4d457a5ddacf2871fba}} 
+Read\+File&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{CreateFile@{CreateFile}!GCS\_FTP@{GCS\_FTP}}\index{GCS\_FTP@{GCS\_FTP}!CreateFile@{CreateFile}}}\mbox{\Hypertarget{classGCS__FTP_a20f6109033e307c9abdac37440836028af83dd7896428e470a486020feb820863}\label{classGCS__FTP_a20f6109033e307c9abdac37440836028af83dd7896428e470a486020feb820863}} 
+Create\+File&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{WriteFile@{WriteFile}!GCS\_FTP@{GCS\_FTP}}\index{GCS\_FTP@{GCS\_FTP}!WriteFile@{WriteFile}}}\mbox{\Hypertarget{classGCS__FTP_a20f6109033e307c9abdac37440836028a0305fc2edef33839fdf17bba2f9d98fe}\label{classGCS__FTP_a20f6109033e307c9abdac37440836028a0305fc2edef33839fdf17bba2f9d98fe}} 
+Write\+File&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{RemoveFile@{RemoveFile}!GCS\_FTP@{GCS\_FTP}}\index{GCS\_FTP@{GCS\_FTP}!RemoveFile@{RemoveFile}}}\mbox{\Hypertarget{classGCS__FTP_a20f6109033e307c9abdac37440836028a87f93bf54d00ef4fc27e6dbbdade3bcc}\label{classGCS__FTP_a20f6109033e307c9abdac37440836028a87f93bf54d00ef4fc27e6dbbdade3bcc}} 
+Remove\+File&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{CreateDirectory@{CreateDirectory}!GCS\_FTP@{GCS\_FTP}}\index{GCS\_FTP@{GCS\_FTP}!CreateDirectory@{CreateDirectory}}}\mbox{\Hypertarget{classGCS__FTP_a20f6109033e307c9abdac37440836028a9d6dd5a5d10f3ce4345deddd81dc164f}\label{classGCS__FTP_a20f6109033e307c9abdac37440836028a9d6dd5a5d10f3ce4345deddd81dc164f}} 
+Create\+Directory&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{RemoveDirectory@{RemoveDirectory}!GCS\_FTP@{GCS\_FTP}}\index{GCS\_FTP@{GCS\_FTP}!RemoveDirectory@{RemoveDirectory}}}\mbox{\Hypertarget{classGCS__FTP_a20f6109033e307c9abdac37440836028a745ec75b94e8bd9b34b1f89f46040bae}\label{classGCS__FTP_a20f6109033e307c9abdac37440836028a745ec75b94e8bd9b34b1f89f46040bae}} 
+Remove\+Directory&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{OpenFileWO@{OpenFileWO}!GCS\_FTP@{GCS\_FTP}}\index{GCS\_FTP@{GCS\_FTP}!OpenFileWO@{OpenFileWO}}}\mbox{\Hypertarget{classGCS__FTP_a20f6109033e307c9abdac37440836028abd40c424dcdaca4525cfc3ef7c8aa680}\label{classGCS__FTP_a20f6109033e307c9abdac37440836028abd40c424dcdaca4525cfc3ef7c8aa680}} 
+Open\+File\+WO&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{TruncateFile@{TruncateFile}!GCS\_FTP@{GCS\_FTP}}\index{GCS\_FTP@{GCS\_FTP}!TruncateFile@{TruncateFile}}}\mbox{\Hypertarget{classGCS__FTP_a20f6109033e307c9abdac37440836028ad5d54878a579c6582072c068c0c3be76}\label{classGCS__FTP_a20f6109033e307c9abdac37440836028ad5d54878a579c6582072c068c0c3be76}} 
+Truncate\+File&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{Rename@{Rename}!GCS\_FTP@{GCS\_FTP}}\index{GCS\_FTP@{GCS\_FTP}!Rename@{Rename}}}\mbox{\Hypertarget{classGCS__FTP_a20f6109033e307c9abdac37440836028a904a8304056d77e4547744781b7ceb50}\label{classGCS__FTP_a20f6109033e307c9abdac37440836028a904a8304056d77e4547744781b7ceb50}} 
+Rename&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{CalcFileCRC32@{CalcFileCRC32}!GCS\_FTP@{GCS\_FTP}}\index{GCS\_FTP@{GCS\_FTP}!CalcFileCRC32@{CalcFileCRC32}}}\mbox{\Hypertarget{classGCS__FTP_a20f6109033e307c9abdac37440836028a11f6dd888c1abbd353f52bbcf1256b7f}\label{classGCS__FTP_a20f6109033e307c9abdac37440836028a11f6dd888c1abbd353f52bbcf1256b7f}} 
+Calc\+File\+CRC32&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{BurstReadFile@{BurstReadFile}!GCS\_FTP@{GCS\_FTP}}\index{GCS\_FTP@{GCS\_FTP}!BurstReadFile@{BurstReadFile}}}\mbox{\Hypertarget{classGCS__FTP_a20f6109033e307c9abdac37440836028ab0a0e8ffebbbc3eed43722f1751e7a7f}\label{classGCS__FTP_a20f6109033e307c9abdac37440836028ab0a0e8ffebbbc3eed43722f1751e7a7f}} 
+Burst\+Read\+File&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{Ack@{Ack}!GCS\_FTP@{GCS\_FTP}}\index{GCS\_FTP@{GCS\_FTP}!Ack@{Ack}}}\mbox{\Hypertarget{classGCS__FTP_a20f6109033e307c9abdac37440836028ab25d8b2099e52bb9300aca6661601b8b}\label{classGCS__FTP_a20f6109033e307c9abdac37440836028ab25d8b2099e52bb9300aca6661601b8b}} 
+Ack&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{Nack@{Nack}!GCS\_FTP@{GCS\_FTP}}\index{GCS\_FTP@{GCS\_FTP}!Nack@{Nack}}}\mbox{\Hypertarget{classGCS__FTP_a20f6109033e307c9abdac37440836028ac16538fc669daf2632d00a74dab67dfa}\label{classGCS__FTP_a20f6109033e307c9abdac37440836028ac16538fc669daf2632d00a74dab67dfa}} 
+Nack&\\
+\hline
+
+\end{DoxyEnumFields}
+
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classGCS__FTP_a17f2360b81d0450354516687957d8350}\label{classGCS__FTP_a17f2360b81d0450354516687957d8350}} 
+\index{GCS\_FTP@{GCS\_FTP}!error@{error}}
+\index{error@{error}!GCS\_FTP@{GCS\_FTP}}
+\doxysubsubsection{\texorpdfstring{error()}{error()}}
+{\footnotesize\ttfamily void GCS\+\_\+\+FTP\+::error (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{structGCS__FTP_1_1Transaction}{Transaction}} \&}]{response,  }\item[{\mbox{\hyperlink{classGCS__FTP_a7237caab31579baa69f794a7fdaad5be}{FTP\+\_\+\+ERROR}}}]{error }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\mbox{\Hypertarget{classGCS__FTP_ab118919353abc435c0d3ac48e7535f9c}\label{classGCS__FTP_ab118919353abc435c0d3ac48e7535f9c}} 
+\index{GCS\_FTP@{GCS\_FTP}!get\_last\_send\_ms@{get\_last\_send\_ms}}
+\index{get\_last\_send\_ms@{get\_last\_send\_ms}!GCS\_FTP@{GCS\_FTP}}
+\doxysubsubsection{\texorpdfstring{get\_last\_send\_ms()}{get\_last\_send\_ms()}}
+{\footnotesize\ttfamily uint32\+\_\+t GCS\+\_\+\+FTP\+::get\+\_\+last\+\_\+send\+\_\+ms (\begin{DoxyParamCaption}\item[{mavlink\+\_\+channel\+\_\+t}]{chan }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\mbox{\Hypertarget{classGCS__FTP_a69980512234fb28442c5dbe1b96472d4}\label{classGCS__FTP_a69980512234fb28442c5dbe1b96472d4}} 
+\index{GCS\_FTP@{GCS\_FTP}!handle\_file\_transfer\_protocol@{handle\_file\_transfer\_protocol}}
+\index{handle\_file\_transfer\_protocol@{handle\_file\_transfer\_protocol}!GCS\_FTP@{GCS\_FTP}}
+\doxysubsubsection{\texorpdfstring{handle\_file\_transfer\_protocol()}{handle\_file\_transfer\_protocol()}}
+{\footnotesize\ttfamily void GCS\+\_\+\+FTP\+::handle\+\_\+file\+\_\+transfer\+\_\+protocol (\begin{DoxyParamCaption}\item[{const mavlink\+\_\+message\+\_\+t \&}]{msg,  }\item[{mavlink\+\_\+channel\+\_\+t}]{chan }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\mbox{\Hypertarget{classGCS__FTP_ae0f0fb4a66d459495284ab56532c499c}\label{classGCS__FTP_ae0f0fb4a66d459495284ab56532c499c}} 
+\index{GCS\_FTP@{GCS\_FTP}!init@{init}}
+\index{init@{init}!GCS\_FTP@{GCS\_FTP}}
+\doxysubsubsection{\texorpdfstring{init()}{init()}}
+{\footnotesize\ttfamily bool GCS\+\_\+\+FTP\+::init (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classGCS__FTP_ab1022f092a256b9be4b374810d806155}\label{classGCS__FTP_ab1022f092a256b9be4b374810d806155}} 
+\index{GCS\_FTP@{GCS\_FTP}!send\_reply@{send\_reply}}
+\index{send\_reply@{send\_reply}!GCS\_FTP@{GCS\_FTP}}
+\doxysubsubsection{\texorpdfstring{send\_reply()}{send\_reply()}}
+{\footnotesize\ttfamily bool GCS\+\_\+\+FTP\+::send\+\_\+reply (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structGCS__FTP_1_1Transaction}{Transaction}} \&}]{reply }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\mbox{\Hypertarget{classGCS__FTP_af4593c7079f946158c6ddee35e2e9563}\label{classGCS__FTP_af4593c7079f946158c6ddee35e2e9563}} 
+\index{GCS\_FTP@{GCS\_FTP}!setup\_reply@{setup\_reply}}
+\index{setup\_reply@{setup\_reply}!GCS\_FTP@{GCS\_FTP}}
+\doxysubsubsection{\texorpdfstring{setup\_reply()}{setup\_reply()}}
+{\footnotesize\ttfamily void GCS\+\_\+\+FTP\+::setup\+\_\+reply (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structGCS__FTP_1_1Transaction}{Transaction}} \&}]{request,  }\item[{\mbox{\hyperlink{structGCS__FTP_1_1Transaction}{Transaction}} \&}]{reply }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classGCS__FTP_ad688c1f2d4d7ed58d587f525e52491ba}\label{classGCS__FTP_ad688c1f2d4d7ed58d587f525e52491ba}} 
+\index{GCS\_FTP@{GCS\_FTP}!worker@{worker}}
+\index{worker@{worker}!GCS\_FTP@{GCS\_FTP}}
+\doxysubsubsection{\texorpdfstring{worker()}{worker()}}
+{\footnotesize\ttfamily void GCS\+\_\+\+FTP\+::worker (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{classGCS__FTP_a0adf8c5591f72563d639fd84e24c901d}\label{classGCS__FTP_a0adf8c5591f72563d639fd84e24c901d}} 
+\index{GCS\_FTP@{GCS\_FTP}!ftp@{ftp}}
+\index{ftp@{ftp}!GCS\_FTP@{GCS\_FTP}}
+\doxysubsubsection{\texorpdfstring{ftp}{ftp}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classGCS__FTP}{GCS\+\_\+\+FTP}} $\ast$ GCS\+\_\+\+FTP\+::ftp\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\mbox{\Hypertarget{classGCS__FTP_ab1ccd160336323d9c5c96b16698cd43c}\label{classGCS__FTP_ab1ccd160336323d9c5c96b16698cd43c}} 
+\index{GCS\_FTP@{GCS\_FTP}!initialised@{initialised}}
+\index{initialised@{initialised}!GCS\_FTP@{GCS\_FTP}}
+\doxysubsubsection{\texorpdfstring{initialised}{initialised}}
+{\footnotesize\ttfamily bool GCS\+\_\+\+FTP\+::initialised\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classGCS__FTP_ac12b2bb7ee185a7f7319a0539a8fa4dd}\label{classGCS__FTP_ac12b2bb7ee185a7f7319a0539a8fa4dd}} 
+\index{GCS\_FTP@{GCS\_FTP}!requests@{requests}}
+\index{requests@{requests}!GCS\_FTP@{GCS\_FTP}}
+\doxysubsubsection{\texorpdfstring{requests}{requests}}
+{\footnotesize\ttfamily Object\+Buffer$<$\mbox{\hyperlink{structGCS__FTP_1_1Transaction}{Transaction}}$>$ GCS\+\_\+\+FTP\+::requests \{\mbox{\hyperlink{GCS__FTP_8h_ac508c3e2cc9e7ba2c917183a4d7251a2}{AP\+\_\+\+MAVLINK\+\_\+\+FTP\+\_\+\+MAX\+\_\+\+SESSIONS}}\}\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classGCS__FTP_a030a35222d127fb2251373e19e639b65}\label{classGCS__FTP_a030a35222d127fb2251373e19e639b65}} 
+\index{GCS\_FTP@{GCS\_FTP}!sessions@{sessions}}
+\index{sessions@{sessions}!GCS\_FTP@{GCS\_FTP}}
+\doxysubsubsection{\texorpdfstring{sessions}{sessions}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classGCS__FTP_1_1Session}{Session}} GCS\+\_\+\+FTP\+::sessions\mbox{[}\mbox{\hyperlink{GCS__FTP_8h_ac508c3e2cc9e7ba2c917183a4d7251a2}{AP\+\_\+\+MAVLINK\+\_\+\+FTP\+\_\+\+MAX\+\_\+\+SESSIONS}}\mbox{]}\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+/home/ywm/ardupilot/libraries/\+GCS\+\_\+\+MAVLink/\mbox{\hyperlink{GCS__FTP_8h}{GCS\+\_\+\+FTP.\+h}}\item 
+/home/ywm/ardupilot/libraries/\+GCS\+\_\+\+MAVLink/\mbox{\hyperlink{GCS__FTP_8cpp}{GCS\+\_\+\+FTP.\+cpp}}\end{DoxyCompactItemize}

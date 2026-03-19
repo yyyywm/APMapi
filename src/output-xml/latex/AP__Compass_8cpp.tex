@@ -1,0 +1,122 @@
+\hypertarget{AP__Compass_8cpp}{}\doxysection{/home/ywm/ardupilot/libraries/\+AP\+\_\+\+Compass/\+AP\+\_\+\+Compass.cpp File Reference}
+\label{AP__Compass_8cpp}\index{/home/ywm/ardupilot/libraries/AP\_Compass/AP\_Compass.cpp@{/home/ywm/ardupilot/libraries/AP\_Compass/AP\_Compass.cpp}}
+{\ttfamily \#include \char`\"{}AP\+\_\+\+Compass\+\_\+config.\+h\char`\"{}}\newline
+{\ttfamily \#include $<$AP\+\_\+\+HAL/\+AP\+\_\+\+HAL.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+HAL/\+I2\+CDevice.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+HAL\+\_\+\+Linux/\+I2\+CDevice.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Vehicle/\+AP\+\_\+\+Vehicle\+\_\+\+Type.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Board\+Config/\+AP\+\_\+\+Board\+Config.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Logger/\+AP\+\_\+\+Logger.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+External\+AHRS/\+AP\+\_\+\+External\+AHRS.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Custom\+Rotations/\+AP\+\_\+\+Custom\+Rotations.\+h$>$}\newline
+{\ttfamily \#include $<$GCS\+\_\+\+MAVLink/\+GCS.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+AHRS/\+AP\+\_\+\+AHRS.\+h$>$}\newline
+{\ttfamily \#include \char`\"{}AP\+\_\+\+Compass\+\_\+\+SITL.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}AP\+\_\+\+Compass\+\_\+\+AK8963.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}AP\+\_\+\+Compass\+\_\+\+Backend.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}AP\+\_\+\+Compass\+\_\+\+BMM150.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}AP\+\_\+\+Compass\+\_\+\+BMM350.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}AP\+\_\+\+Compass\+\_\+\+HMC5843.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}AP\+\_\+\+Compass\+\_\+\+IIS2\+MDC.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}AP\+\_\+\+Compass\+\_\+\+IST8308.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}AP\+\_\+\+Compass\+\_\+\+IST8310.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}AP\+\_\+\+Compass\+\_\+\+LSM303\+D.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}AP\+\_\+\+Compass\+\_\+\+LSM9\+DS1.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}AP\+\_\+\+Compass\+\_\+\+LIS3\+MDL.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}AP\+\_\+\+Compass\+\_\+\+LIS2\+MDL.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}AP\+\_\+\+Compass\+\_\+\+AK09916.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}AP\+\_\+\+Compass\+\_\+\+QMC5883\+L.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}AP\+\_\+\+Compass\+\_\+\+QMC5883\+P.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}AP\+\_\+\+Compass\+\_\+\+MMC3416.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}AP\+\_\+\+Compass\+\_\+\+MMC5xx3.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}AP\+\_\+\+Compass\+\_\+\+MAG3110.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}AP\+\_\+\+Compass\+\_\+\+RM3100.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}AP\+\_\+\+Compass.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}Compass\+\_\+learn.\+h\char`\"{}}\newline
+{\ttfamily \#include $<$stdio.\+h$>$}\newline
+\doxysubsection*{Namespaces}
+\begin{DoxyCompactItemize}
+\item 
+ \mbox{\hyperlink{namespaceAP}{AP}}
+\end{DoxyCompactItemize}
+\doxysubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{AP__Compass_8cpp_aee5d048c798959cb31261517f64bdfbb}{AP\+\_\+\+COMPASS\+\_\+\+ENABLE\+\_\+\+DEFAULT}}~1
+\item 
+\#define \mbox{\hyperlink{AP__Compass_8cpp_abbd00be969534e4587e3479da3759384}{COMPASS\+\_\+\+LEARN\+\_\+\+DEFAULT}}~\mbox{\hyperlink{classCompass_a5ed931ce45b6449a63d57bb01fe5a0c9ab50339a10e1de285ac99d4c3990b8693}{Compass\+::\+Learn\+Type\+::\+NONE}}
+\item 
+\#define \mbox{\hyperlink{AP__Compass_8cpp_a6db3df6d28073ae8f6bb62bd31c7ca54}{AP\+\_\+\+COMPASS\+\_\+\+OFFSETS\+\_\+\+MAX\+\_\+\+DEFAULT}}~1800
+\item 
+\#define \mbox{\hyperlink{AP__Compass_8cpp_aced1819bbf63ee14663aa60cca76fa80}{HAL\+\_\+\+COMPASS\+\_\+\+FILTER\+\_\+\+DEFAULT}}~0
+\item 
+\#define \mbox{\hyperlink{AP__Compass_8cpp_abd241224760f1a380278880c2908a112}{HAL\+\_\+\+COMPASS\+\_\+\+AUTO\+\_\+\+ROT\+\_\+\+DEFAULT}}~2
+\item 
+\#define \mbox{\hyperlink{AP__Compass_8cpp_a957ccb15bb11d99921f81f1e8f44784b}{RETURN\+\_\+\+IF\+\_\+\+NO\+\_\+\+SPACE}}~if (\+\_\+unreg\+\_\+compass\+\_\+count == \mbox{\hyperlink{AP__Compass_8h_ac01ecc2c9da354c12911bb0ecfa5b7e6}{COMPASS\+\_\+\+MAX\+\_\+\+UNREG\+\_\+\+DEV}}) return
+\item 
+\#define \mbox{\hyperlink{AP__Compass_8cpp_a1d1ca2e01f4d02fdb3e3e66c46739c02}{GET\+\_\+\+I2\+C\+\_\+\+DEVICE}}(bus,  address)~\+\_\+i2c\+\_\+sensor\+\_\+is\+\_\+registered(bus, address)?nullptr\+:hal.\+i2c\+\_\+mgr-\/$>$get\+\_\+device(bus, address)
+\end{DoxyCompactItemize}
+\doxysubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classCompass}{Compass}} \& \mbox{\hyperlink{namespaceAP_ab9d0bcbec954b6c20abd8e13e6de7356}{AP\+::compass}} ()
+\end{DoxyCompactItemize}
+\doxysubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+const AP\+\_\+\+HAL\+::\+HAL \& \mbox{\hyperlink{AP__Compass_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785}{hal}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Macro Definition Documentation}
+\mbox{\Hypertarget{AP__Compass_8cpp_aee5d048c798959cb31261517f64bdfbb}\label{AP__Compass_8cpp_aee5d048c798959cb31261517f64bdfbb}} 
+\index{AP\_Compass.cpp@{AP\_Compass.cpp}!AP\_COMPASS\_ENABLE\_DEFAULT@{AP\_COMPASS\_ENABLE\_DEFAULT}}
+\index{AP\_COMPASS\_ENABLE\_DEFAULT@{AP\_COMPASS\_ENABLE\_DEFAULT}!AP\_Compass.cpp@{AP\_Compass.cpp}}
+\doxysubsubsection{\texorpdfstring{AP\_COMPASS\_ENABLE\_DEFAULT}{AP\_COMPASS\_ENABLE\_DEFAULT}}
+{\footnotesize\ttfamily \#define AP\+\_\+\+COMPASS\+\_\+\+ENABLE\+\_\+\+DEFAULT~1}
+
+\mbox{\Hypertarget{AP__Compass_8cpp_a6db3df6d28073ae8f6bb62bd31c7ca54}\label{AP__Compass_8cpp_a6db3df6d28073ae8f6bb62bd31c7ca54}} 
+\index{AP\_Compass.cpp@{AP\_Compass.cpp}!AP\_COMPASS\_OFFSETS\_MAX\_DEFAULT@{AP\_COMPASS\_OFFSETS\_MAX\_DEFAULT}}
+\index{AP\_COMPASS\_OFFSETS\_MAX\_DEFAULT@{AP\_COMPASS\_OFFSETS\_MAX\_DEFAULT}!AP\_Compass.cpp@{AP\_Compass.cpp}}
+\doxysubsubsection{\texorpdfstring{AP\_COMPASS\_OFFSETS\_MAX\_DEFAULT}{AP\_COMPASS\_OFFSETS\_MAX\_DEFAULT}}
+{\footnotesize\ttfamily \#define AP\+\_\+\+COMPASS\+\_\+\+OFFSETS\+\_\+\+MAX\+\_\+\+DEFAULT~1800}
+
+\mbox{\Hypertarget{AP__Compass_8cpp_abbd00be969534e4587e3479da3759384}\label{AP__Compass_8cpp_abbd00be969534e4587e3479da3759384}} 
+\index{AP\_Compass.cpp@{AP\_Compass.cpp}!COMPASS\_LEARN\_DEFAULT@{COMPASS\_LEARN\_DEFAULT}}
+\index{COMPASS\_LEARN\_DEFAULT@{COMPASS\_LEARN\_DEFAULT}!AP\_Compass.cpp@{AP\_Compass.cpp}}
+\doxysubsubsection{\texorpdfstring{COMPASS\_LEARN\_DEFAULT}{COMPASS\_LEARN\_DEFAULT}}
+{\footnotesize\ttfamily \#define COMPASS\+\_\+\+LEARN\+\_\+\+DEFAULT~\mbox{\hyperlink{classCompass_a5ed931ce45b6449a63d57bb01fe5a0c9ab50339a10e1de285ac99d4c3990b8693}{Compass\+::\+Learn\+Type\+::\+NONE}}}
+
+\mbox{\Hypertarget{AP__Compass_8cpp_a1d1ca2e01f4d02fdb3e3e66c46739c02}\label{AP__Compass_8cpp_a1d1ca2e01f4d02fdb3e3e66c46739c02}} 
+\index{AP\_Compass.cpp@{AP\_Compass.cpp}!GET\_I2C\_DEVICE@{GET\_I2C\_DEVICE}}
+\index{GET\_I2C\_DEVICE@{GET\_I2C\_DEVICE}!AP\_Compass.cpp@{AP\_Compass.cpp}}
+\doxysubsubsection{\texorpdfstring{GET\_I2C\_DEVICE}{GET\_I2C\_DEVICE}}
+{\footnotesize\ttfamily \#define GET\+\_\+\+I2\+C\+\_\+\+DEVICE(\begin{DoxyParamCaption}\item[{}]{bus,  }\item[{}]{address }\end{DoxyParamCaption})~\+\_\+i2c\+\_\+sensor\+\_\+is\+\_\+registered(bus, address)?nullptr\+:hal.\+i2c\+\_\+mgr-\/$>$get\+\_\+device(bus, address)}
+
+\mbox{\Hypertarget{AP__Compass_8cpp_abd241224760f1a380278880c2908a112}\label{AP__Compass_8cpp_abd241224760f1a380278880c2908a112}} 
+\index{AP\_Compass.cpp@{AP\_Compass.cpp}!HAL\_COMPASS\_AUTO\_ROT\_DEFAULT@{HAL\_COMPASS\_AUTO\_ROT\_DEFAULT}}
+\index{HAL\_COMPASS\_AUTO\_ROT\_DEFAULT@{HAL\_COMPASS\_AUTO\_ROT\_DEFAULT}!AP\_Compass.cpp@{AP\_Compass.cpp}}
+\doxysubsubsection{\texorpdfstring{HAL\_COMPASS\_AUTO\_ROT\_DEFAULT}{HAL\_COMPASS\_AUTO\_ROT\_DEFAULT}}
+{\footnotesize\ttfamily \#define HAL\+\_\+\+COMPASS\+\_\+\+AUTO\+\_\+\+ROT\+\_\+\+DEFAULT~2}
+
+\mbox{\Hypertarget{AP__Compass_8cpp_aced1819bbf63ee14663aa60cca76fa80}\label{AP__Compass_8cpp_aced1819bbf63ee14663aa60cca76fa80}} 
+\index{AP\_Compass.cpp@{AP\_Compass.cpp}!HAL\_COMPASS\_FILTER\_DEFAULT@{HAL\_COMPASS\_FILTER\_DEFAULT}}
+\index{HAL\_COMPASS\_FILTER\_DEFAULT@{HAL\_COMPASS\_FILTER\_DEFAULT}!AP\_Compass.cpp@{AP\_Compass.cpp}}
+\doxysubsubsection{\texorpdfstring{HAL\_COMPASS\_FILTER\_DEFAULT}{HAL\_COMPASS\_FILTER\_DEFAULT}}
+{\footnotesize\ttfamily \#define HAL\+\_\+\+COMPASS\+\_\+\+FILTER\+\_\+\+DEFAULT~0}
+
+\mbox{\Hypertarget{AP__Compass_8cpp_a957ccb15bb11d99921f81f1e8f44784b}\label{AP__Compass_8cpp_a957ccb15bb11d99921f81f1e8f44784b}} 
+\index{AP\_Compass.cpp@{AP\_Compass.cpp}!RETURN\_IF\_NO\_SPACE@{RETURN\_IF\_NO\_SPACE}}
+\index{RETURN\_IF\_NO\_SPACE@{RETURN\_IF\_NO\_SPACE}!AP\_Compass.cpp@{AP\_Compass.cpp}}
+\doxysubsubsection{\texorpdfstring{RETURN\_IF\_NO\_SPACE}{RETURN\_IF\_NO\_SPACE}}
+{\footnotesize\ttfamily \#define RETURN\+\_\+\+IF\+\_\+\+NO\+\_\+\+SPACE~if (\+\_\+unreg\+\_\+compass\+\_\+count == \mbox{\hyperlink{AP__Compass_8h_ac01ecc2c9da354c12911bb0ecfa5b7e6}{COMPASS\+\_\+\+MAX\+\_\+\+UNREG\+\_\+\+DEV}}) return}
+
+
+
+\doxysubsection{Variable Documentation}
+\mbox{\Hypertarget{AP__Compass_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785}\label{AP__Compass_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785}} 
+\index{AP\_Compass.cpp@{AP\_Compass.cpp}!hal@{hal}}
+\index{hal@{hal}!AP\_Compass.cpp@{AP\_Compass.cpp}}
+\doxysubsubsection{\texorpdfstring{hal}{hal}}
+{\footnotesize\ttfamily const AP\+\_\+\+HAL\+::\+HAL\& hal\hspace{0.3cm}{\ttfamily [extern]}}
+

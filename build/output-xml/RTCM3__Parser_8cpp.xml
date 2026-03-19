@@ -1,0 +1,210 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.1" xml:lang="en-US">
+  <compounddef id="RTCM3__Parser_8cpp" kind="file" language="C++">
+    <compoundname>RTCM3_Parser.cpp</compoundname>
+    <includes local="no">string.h</includes>
+    <includes local="no">AP_Math/AP_Math.h</includes>
+    <includes refid="RTCM3__Parser_8h" local="yes">RTCM3_Parser.h</includes>
+    <incdepgraph>
+      <node id="5">
+        <label>stdint.h</label>
+      </node>
+      <node id="2">
+        <label>string.h</label>
+      </node>
+      <node id="1">
+        <label>/home/ywm/ardupilot/libraries/AP_GPS/RTCM3_Parser.cpp</label>
+        <link refid="RTCM3__Parser_8cpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>AP_Math/AP_Math.h</label>
+      </node>
+      <node id="4">
+        <label>RTCM3_Parser.h</label>
+        <link refid="RTCM3__Parser_8h"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+    </incdepgraph>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="comment">/*</highlight></codeline>
+<codeline lineno="2"><highlight class="comment"><sp/><sp/><sp/>This<sp/>program<sp/>is<sp/>free<sp/>software:<sp/>you<sp/>can<sp/>redistribute<sp/>it<sp/>and/or<sp/>modify</highlight></codeline>
+<codeline lineno="3"><highlight class="comment"><sp/><sp/><sp/>it<sp/>under<sp/>the<sp/>terms<sp/>of<sp/>the<sp/>GNU<sp/>General<sp/>Public<sp/>License<sp/>as<sp/>published<sp/>by</highlight></codeline>
+<codeline lineno="4"><highlight class="comment"><sp/><sp/><sp/>the<sp/>Free<sp/>Software<sp/>Foundation,<sp/>either<sp/>version<sp/>3<sp/>of<sp/>the<sp/>License,<sp/>or</highlight></codeline>
+<codeline lineno="5"><highlight class="comment"><sp/><sp/><sp/>(at<sp/>your<sp/>option)<sp/>any<sp/>later<sp/>version.</highlight></codeline>
+<codeline lineno="6"><highlight class="comment"></highlight></codeline>
+<codeline lineno="7"><highlight class="comment"><sp/><sp/><sp/>This<sp/>program<sp/>is<sp/>distributed<sp/>in<sp/>the<sp/>hope<sp/>that<sp/>it<sp/>will<sp/>be<sp/>useful,</highlight></codeline>
+<codeline lineno="8"><highlight class="comment"><sp/><sp/><sp/>but<sp/>WITHOUT<sp/>ANY<sp/>WARRANTY;<sp/>without<sp/>even<sp/>the<sp/>implied<sp/>warranty<sp/>of</highlight></codeline>
+<codeline lineno="9"><highlight class="comment"><sp/><sp/><sp/>MERCHANTABILITY<sp/>or<sp/>FITNESS<sp/>FOR<sp/>A<sp/>PARTICULAR<sp/>PURPOSE.<sp/><sp/>See<sp/>the</highlight></codeline>
+<codeline lineno="10"><highlight class="comment"><sp/><sp/><sp/>GNU<sp/>General<sp/>Public<sp/>License<sp/>for<sp/>more<sp/>details.</highlight></codeline>
+<codeline lineno="11"><highlight class="comment"></highlight></codeline>
+<codeline lineno="12"><highlight class="comment"><sp/><sp/><sp/>You<sp/>should<sp/>have<sp/>received<sp/>a<sp/>copy<sp/>of<sp/>the<sp/>GNU<sp/>General<sp/>Public<sp/>License</highlight></codeline>
+<codeline lineno="13"><highlight class="comment"><sp/><sp/><sp/>along<sp/>with<sp/>this<sp/>program.<sp/><sp/>If<sp/>not,<sp/>see<sp/>&lt;http://www.gnu.org/licenses/&gt;.</highlight></codeline>
+<codeline lineno="14"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight><highlight class="comment">/*</highlight></codeline>
+<codeline lineno="16"><highlight class="comment"><sp/><sp/>RTCMv3<sp/>parser,<sp/>used<sp/>to<sp/>support<sp/>moving<sp/>baseline<sp/>RTK<sp/>mode<sp/>between<sp/>two</highlight></codeline>
+<codeline lineno="17"><highlight class="comment"><sp/><sp/>GPS<sp/>modules</highlight></codeline>
+<codeline lineno="18"><highlight class="comment">*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight></codeline>
+<codeline lineno="20"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;string.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="21"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;AP_Math/AP_Math.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="22"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="RTCM3__Parser_8h" kindref="compound">RTCM3_Parser.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="23"><highlight class="normal"></highlight></codeline>
+<codeline lineno="24"><highlight class="normal"></highlight><highlight class="comment">//<sp/>reset<sp/>state</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="25"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classRTCM3__Parser_1a77e2f3473b2fa0f3442ff608fa14febf" kindref="member">RTCM3_Parser::reset</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="26"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classRTCM3__Parser_1ae60c22b55d14b7eb6e5dab3275e4c817" kindref="member">pkt_len</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="28"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classRTCM3__Parser_1a324a5748c94ce0416db227bd14c51509" kindref="member">pkt_bytes</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="29"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classRTCM3__Parser_1a48b1603216dcf4e07f6f662431424422" kindref="member">found_len</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="30"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"></highlight></codeline>
+<codeline lineno="32"><highlight class="normal"></highlight><highlight class="comment">//<sp/>clear<sp/>previous<sp/>packet</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="33"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classRTCM3__Parser_1a73f17e77c788eabd0d91f07522602822" kindref="member">RTCM3_Parser::clear_packet</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="34"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="classRTCM3__Parser_1a48b1603216dcf4e07f6f662431424422" kindref="member">found_len</ref><sp/>==<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="36"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="37"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>clear<sp/>previous<sp/>packet</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="39"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="classRTCM3__Parser_1a324a5748c94ce0416db227bd14c51509" kindref="member">pkt_bytes</ref><sp/>&gt;<sp/><ref refid="classRTCM3__Parser_1a48b1603216dcf4e07f6f662431424422" kindref="member">found_len</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="40"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>memmove(&amp;<ref refid="classRTCM3__Parser_1a16d0f8b07aa96be12c205d9f23bbbd14" kindref="member">pkt</ref>[0],<sp/>&amp;<ref refid="classRTCM3__Parser_1a16d0f8b07aa96be12c205d9f23bbbd14" kindref="member">pkt</ref>[<ref refid="classRTCM3__Parser_1a48b1603216dcf4e07f6f662431424422" kindref="member">found_len</ref>],<sp/><ref refid="classRTCM3__Parser_1a324a5748c94ce0416db227bd14c51509" kindref="member">pkt_bytes</ref>-<ref refid="classRTCM3__Parser_1a48b1603216dcf4e07f6f662431424422" kindref="member">found_len</ref>);</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classRTCM3__Parser_1a324a5748c94ce0416db227bd14c51509" kindref="member">pkt_bytes</ref><sp/>-=<sp/><ref refid="classRTCM3__Parser_1a48b1603216dcf4e07f6f662431424422" kindref="member">found_len</ref>;</highlight></codeline>
+<codeline lineno="42"><highlight class="normal"><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="43"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classRTCM3__Parser_1a324a5748c94ce0416db227bd14c51509" kindref="member">pkt_bytes</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="45"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classRTCM3__Parser_1a48b1603216dcf4e07f6f662431424422" kindref="member">found_len</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="46"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classRTCM3__Parser_1ae60c22b55d14b7eb6e5dab3275e4c817" kindref="member">pkt_len</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="47"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="48"><highlight class="normal"></highlight></codeline>
+<codeline lineno="49"><highlight class="normal"></highlight><highlight class="comment">//<sp/>return<sp/>length<sp/>of<sp/>found<sp/>packet</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="50"><highlight class="normal">uint16_t<sp/><ref refid="classRTCM3__Parser_1aa355ea3e6ef50fe0f91972fda269f645" kindref="member">RTCM3_Parser::get_len</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint8_t<sp/>*&amp;bytes)</highlight><highlight class="keyword"><sp/>const</highlight></codeline>
+<codeline lineno="51"><highlight class="keyword"></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="52"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="classRTCM3__Parser_1a48b1603216dcf4e07f6f662431424422" kindref="member">found_len</ref><sp/>&gt;<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="53"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>bytes<sp/>=<sp/>&amp;<ref refid="classRTCM3__Parser_1a16d0f8b07aa96be12c205d9f23bbbd14" kindref="member">pkt</ref>[0];</highlight></codeline>
+<codeline lineno="54"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="55"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classRTCM3__Parser_1a48b1603216dcf4e07f6f662431424422" kindref="member">found_len</ref>;</highlight></codeline>
+<codeline lineno="56"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="57"><highlight class="normal"></highlight></codeline>
+<codeline lineno="58"><highlight class="normal"></highlight><highlight class="comment">//<sp/>return<sp/>ID<sp/>of<sp/>found<sp/>packet</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="59"><highlight class="normal">uint16_t<sp/><ref refid="classRTCM3__Parser_1ac6bd3bf2d29915e9c75b593f4d74448f" kindref="member">RTCM3_Parser::get_id</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)</highlight><highlight class="keyword"><sp/>const</highlight></codeline>
+<codeline lineno="60"><highlight class="keyword"></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="classRTCM3__Parser_1a48b1603216dcf4e07f6f662431424422" kindref="member">found_len</ref><sp/>==<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>(<ref refid="classRTCM3__Parser_1a16d0f8b07aa96be12c205d9f23bbbd14" kindref="member">pkt</ref>[3]&lt;&lt;8<sp/>|<sp/><ref refid="classRTCM3__Parser_1a16d0f8b07aa96be12c205d9f23bbbd14" kindref="member">pkt</ref>[4])<sp/>&gt;&gt;<sp/>4;</highlight></codeline>
+<codeline lineno="65"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"></highlight></codeline>
+<codeline lineno="67"><highlight class="normal"></highlight><highlight class="comment">//<sp/>look<sp/>for<sp/>preamble<sp/>to<sp/>try<sp/>to<sp/>resync</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="68"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classRTCM3__Parser_1a6750a1759bf77d5e7f761095c0bfba93" kindref="member">RTCM3_Parser::resync</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="69"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="70"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint8_t<sp/>*p<sp/>=<sp/>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint8_t<sp/>*)memchr(&amp;<ref refid="classRTCM3__Parser_1a16d0f8b07aa96be12c205d9f23bbbd14" kindref="member">pkt</ref>[1],<sp/><ref refid="classRTCM3__Parser_1a00bc8df0a920a227fcc814054b961f7f" kindref="member">RTCMv3_PREAMBLE</ref>,<sp/><ref refid="classRTCM3__Parser_1a324a5748c94ce0416db227bd14c51509" kindref="member">pkt_bytes</ref>-1);</highlight></codeline>
+<codeline lineno="71"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(p<sp/>!=<sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">)<sp/>{</highlight></codeline>
+<codeline lineno="72"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint16_t<sp/>idx<sp/>=<sp/>p<sp/>-<sp/>&amp;<ref refid="classRTCM3__Parser_1a16d0f8b07aa96be12c205d9f23bbbd14" kindref="member">pkt</ref>[0];</highlight></codeline>
+<codeline lineno="73"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>memmove(&amp;<ref refid="classRTCM3__Parser_1a16d0f8b07aa96be12c205d9f23bbbd14" kindref="member">pkt</ref>[0],<sp/>p,<sp/><ref refid="classRTCM3__Parser_1a324a5748c94ce0416db227bd14c51509" kindref="member">pkt_bytes</ref><sp/>-<sp/>idx);</highlight></codeline>
+<codeline lineno="74"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classRTCM3__Parser_1a324a5748c94ce0416db227bd14c51509" kindref="member">pkt_bytes</ref><sp/>-=<sp/>idx;</highlight></codeline>
+<codeline lineno="75"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="classRTCM3__Parser_1a324a5748c94ce0416db227bd14c51509" kindref="member">pkt_bytes</ref><sp/>&gt;=<sp/>3)<sp/>{</highlight></codeline>
+<codeline lineno="76"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classRTCM3__Parser_1ae60c22b55d14b7eb6e5dab3275e4c817" kindref="member">pkt_len</ref><sp/>=<sp/>(<ref refid="classRTCM3__Parser_1a16d0f8b07aa96be12c205d9f23bbbd14" kindref="member">pkt</ref>[1]&lt;&lt;8<sp/>|<sp/><ref refid="classRTCM3__Parser_1a16d0f8b07aa96be12c205d9f23bbbd14" kindref="member">pkt</ref>[2])<sp/>&amp;<sp/>0x3ff;</highlight></codeline>
+<codeline lineno="77"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="78"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classRTCM3__Parser_1ae60c22b55d14b7eb6e5dab3275e4c817" kindref="member">pkt_len</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="79"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="80"><highlight class="normal"><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="81"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classRTCM3__Parser_1a77e2f3473b2fa0f3442ff608fa14febf" kindref="member">reset</ref>();</highlight></codeline>
+<codeline lineno="82"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="83"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="84"><highlight class="normal"></highlight></codeline>
+<codeline lineno="85"><highlight class="normal"></highlight><highlight class="comment">//<sp/>parse<sp/>packet</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="86"><highlight class="normal"></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classRTCM3__Parser_1ad75059cd3243bd58cb3135d5bce3fde1" kindref="member">RTCM3_Parser::parse</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="87"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="88"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint8_t<sp/>*parity<sp/>=<sp/>&amp;<ref refid="classRTCM3__Parser_1a16d0f8b07aa96be12c205d9f23bbbd14" kindref="member">pkt</ref>[<ref refid="classRTCM3__Parser_1ae60c22b55d14b7eb6e5dab3275e4c817" kindref="member">pkt_len</ref>+3];</highlight></codeline>
+<codeline lineno="89"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32_t<sp/>crc1<sp/>=<sp/>(parity[0]<sp/>&lt;&lt;<sp/>16)<sp/>|<sp/>(parity[1]<sp/>&lt;&lt;<sp/>8)<sp/>|<sp/>parity[2];</highlight></codeline>
+<codeline lineno="90"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32_t<sp/>crc2<sp/>=<sp/>crc_crc24(<ref refid="classRTCM3__Parser_1a16d0f8b07aa96be12c205d9f23bbbd14" kindref="member">pkt</ref>,<sp/><ref refid="classRTCM3__Parser_1ae60c22b55d14b7eb6e5dab3275e4c817" kindref="member">pkt_len</ref>+3);</highlight></codeline>
+<codeline lineno="91"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(crc1<sp/>!=<sp/>crc2)<sp/>{</highlight></codeline>
+<codeline lineno="92"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classRTCM3__Parser_1a6750a1759bf77d5e7f761095c0bfba93" kindref="member">resync</ref>();</highlight></codeline>
+<codeline lineno="93"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="94"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="95"><highlight class="normal"></highlight></codeline>
+<codeline lineno="96"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>we<sp/>got<sp/>a<sp/>good<sp/>packet</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="97"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classRTCM3__Parser_1a48b1603216dcf4e07f6f662431424422" kindref="member">found_len</ref><sp/>=<sp/><ref refid="classRTCM3__Parser_1ae60c22b55d14b7eb6e5dab3275e4c817" kindref="member">pkt_len</ref>+6;</highlight></codeline>
+<codeline lineno="98"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="99"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="100"><highlight class="normal"></highlight></codeline>
+<codeline lineno="101"><highlight class="normal"></highlight><highlight class="comment">//<sp/>read<sp/>in<sp/>one<sp/>byte,<sp/>return<sp/>true<sp/>if<sp/>a<sp/>full<sp/>packet<sp/>is<sp/>available</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="102"><highlight class="normal"></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classRTCM3__Parser_1a0229bd3fada25d123d26de73c2678773" kindref="member">RTCM3_Parser::read</ref>(uint8_t<sp/></highlight><highlight class="keywordtype">byte</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="103"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="104"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classRTCM3__Parser_1a73f17e77c788eabd0d91f07522602822" kindref="member">clear_packet</ref>();</highlight></codeline>
+<codeline lineno="105"><highlight class="normal"></highlight></codeline>
+<codeline lineno="106"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="classRTCM3__Parser_1a324a5748c94ce0416db227bd14c51509" kindref="member">pkt_bytes</ref><sp/>&gt;<sp/>0<sp/>&amp;&amp;<sp/><ref refid="classRTCM3__Parser_1a16d0f8b07aa96be12c205d9f23bbbd14" kindref="member">pkt</ref>[0]<sp/>!=<sp/><ref refid="classRTCM3__Parser_1a00bc8df0a920a227fcc814054b961f7f" kindref="member">RTCMv3_PREAMBLE</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="107"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classRTCM3__Parser_1a6750a1759bf77d5e7f761095c0bfba93" kindref="member">resync</ref>();</highlight></codeline>
+<codeline lineno="108"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="109"><highlight class="normal"></highlight></codeline>
+<codeline lineno="110"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="classRTCM3__Parser_1a324a5748c94ce0416db227bd14c51509" kindref="member">pkt_bytes</ref><sp/>==<sp/>0<sp/>&amp;&amp;<sp/></highlight><highlight class="keywordtype">byte</highlight><highlight class="normal"><sp/>!=<sp/><ref refid="classRTCM3__Parser_1a00bc8df0a920a227fcc814054b961f7f" kindref="member">RTCMv3_PREAMBLE</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="111"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>discard</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="112"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="113"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="114"><highlight class="normal"></highlight></codeline>
+<codeline lineno="115"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="classRTCM3__Parser_1a324a5748c94ce0416db227bd14c51509" kindref="member">pkt_bytes</ref><sp/>&gt;=<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(<ref refid="classRTCM3__Parser_1a16d0f8b07aa96be12c205d9f23bbbd14" kindref="member">pkt</ref>))<sp/>{</highlight></codeline>
+<codeline lineno="116"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>too<sp/>long,<sp/>resync</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="117"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classRTCM3__Parser_1a6750a1759bf77d5e7f761095c0bfba93" kindref="member">resync</ref>();</highlight></codeline>
+<codeline lineno="118"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="119"><highlight class="normal"></highlight></codeline>
+<codeline lineno="120"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classRTCM3__Parser_1a16d0f8b07aa96be12c205d9f23bbbd14" kindref="member">pkt</ref>[<ref refid="classRTCM3__Parser_1a324a5748c94ce0416db227bd14c51509" kindref="member">pkt_bytes</ref>++]<sp/>=<sp/>byte;</highlight></codeline>
+<codeline lineno="121"><highlight class="normal"></highlight></codeline>
+<codeline lineno="122"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="classRTCM3__Parser_1ae60c22b55d14b7eb6e5dab3275e4c817" kindref="member">pkt_len</ref><sp/>==<sp/>0<sp/>&amp;&amp;<sp/><ref refid="classRTCM3__Parser_1a324a5748c94ce0416db227bd14c51509" kindref="member">pkt_bytes</ref><sp/>&gt;=<sp/>3)<sp/>{</highlight></codeline>
+<codeline lineno="123"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classRTCM3__Parser_1ae60c22b55d14b7eb6e5dab3275e4c817" kindref="member">pkt_len</ref><sp/>=<sp/>(<ref refid="classRTCM3__Parser_1a16d0f8b07aa96be12c205d9f23bbbd14" kindref="member">pkt</ref>[1]&lt;&lt;8<sp/>|<sp/><ref refid="classRTCM3__Parser_1a16d0f8b07aa96be12c205d9f23bbbd14" kindref="member">pkt</ref>[2])<sp/>&amp;<sp/>0x3ff;</highlight></codeline>
+<codeline lineno="124"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="classRTCM3__Parser_1ae60c22b55d14b7eb6e5dab3275e4c817" kindref="member">pkt_len</ref><sp/>==<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="125"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classRTCM3__Parser_1a6750a1759bf77d5e7f761095c0bfba93" kindref="member">resync</ref>();</highlight></codeline>
+<codeline lineno="126"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="127"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="128"><highlight class="normal"></highlight></codeline>
+<codeline lineno="129"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="classRTCM3__Parser_1ae60c22b55d14b7eb6e5dab3275e4c817" kindref="member">pkt_len</ref><sp/>!=<sp/>0<sp/>&amp;&amp;<sp/><ref refid="classRTCM3__Parser_1a324a5748c94ce0416db227bd14c51509" kindref="member">pkt_bytes</ref><sp/>&gt;=<sp/><ref refid="classRTCM3__Parser_1ae60c22b55d14b7eb6e5dab3275e4c817" kindref="member">pkt_len</ref><sp/>+<sp/>6)<sp/>{</highlight></codeline>
+<codeline lineno="130"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>got<sp/>header,<sp/>packet<sp/>body<sp/>and<sp/>parity</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="131"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classRTCM3__Parser_1ad75059cd3243bd58cb3135d5bce3fde1" kindref="member">parse</ref>();</highlight></codeline>
+<codeline lineno="132"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="133"><highlight class="normal"></highlight></codeline>
+<codeline lineno="134"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>need<sp/>more<sp/>bytes</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="135"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="136"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="137"><highlight class="normal"></highlight></codeline>
+<codeline lineno="138"><highlight class="normal"></highlight><highlight class="preprocessor">#ifdef<sp/>RTCM_MAIN_TEST</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="139"><highlight class="normal"></highlight><highlight class="comment">/*</highlight></codeline>
+<codeline lineno="140"><highlight class="comment"><sp/><sp/>parsing<sp/>test,<sp/>taking<sp/>a<sp/>raw<sp/>file<sp/>captured<sp/>from<sp/>UART<sp/>to<sp/>u-blox<sp/>F9</highlight></codeline>
+<codeline lineno="141"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="142"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;sys/types.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="143"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;sys/stat.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="144"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;fcntl.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="145"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdlib.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="146"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;unistd.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="147"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdio.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="148"><highlight class="normal"></highlight></codeline>
+<codeline lineno="149"><highlight class="normal"></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>main(</highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>argc,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*argv[])</highlight></codeline>
+<codeline lineno="150"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="151"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">char</highlight><highlight class="normal"><sp/>*fname<sp/>=<sp/>argv[1];</highlight></codeline>
+<codeline lineno="152"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">int</highlight><highlight class="normal"><sp/>fd<sp/>=<sp/>::open(fname,<sp/>O_RDONLY);</highlight></codeline>
+<codeline lineno="153"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(fd<sp/>==<sp/>-1)<sp/>{</highlight></codeline>
+<codeline lineno="154"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>perror(fname);</highlight></codeline>
+<codeline lineno="155"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>::exit(1);</highlight></codeline>
+<codeline lineno="156"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="157"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classRTCM3__Parser" kindref="compound">RTCM3_Parser</ref><sp/>parser<sp/>{};</highlight></codeline>
+<codeline lineno="158"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/>b;</highlight></codeline>
+<codeline lineno="159"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">while</highlight><highlight class="normal"><sp/>(::read(fd,<sp/>&amp;b,<sp/>1)<sp/>==<sp/>1)<sp/>{</highlight></codeline>
+<codeline lineno="160"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(parser.read(b))<sp/>{</highlight></codeline>
+<codeline lineno="161"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint8_t<sp/>*bytes;</highlight></codeline>
+<codeline lineno="162"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>printf(</highlight><highlight class="stringliteral">&quot;packet<sp/>len<sp/>%u<sp/>ID<sp/>%u\n&quot;</highlight><highlight class="normal">,<sp/>parser.get_len(bytes),<sp/>parser.get_id());</highlight></codeline>
+<codeline lineno="163"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="164"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="165"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>0;</highlight></codeline>
+<codeline lineno="166"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="167"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight></codeline>
+    </programlisting>
+    <location file="/home/ywm/ardupilot/libraries/AP_GPS/RTCM3_Parser.cpp"/>
+  </compounddef>
+</doxygen>

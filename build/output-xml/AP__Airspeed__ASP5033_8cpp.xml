@@ -1,0 +1,483 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.1" xml:lang="en-US">
+  <compounddef id="AP__Airspeed__ASP5033_8cpp" kind="file" language="C++">
+    <compoundname>AP_Airspeed_ASP5033.cpp</compoundname>
+    <includes refid="AP__Airspeed__ASP5033_8h" local="yes">AP_Airspeed_ASP5033.h</includes>
+    <includes local="no">AP_HAL/I2CDevice.h</includes>
+    <incdepgraph>
+      <node id="23">
+        <label>float.h</label>
+      </node>
+      <node id="19">
+        <label>StorageManager/StorageManager.h</label>
+      </node>
+      <node id="14">
+        <label>stdint.h</label>
+      </node>
+      <node id="15">
+        <label>cmath</label>
+      </node>
+      <node id="22">
+        <label>AP_Filesystem/AP_Filesystem_config.h</label>
+      </node>
+      <node id="21">
+        <label>AP_Param_config.h</label>
+        <link refid="AP__Param__config_8h"/>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+      </node>
+      <node id="25">
+        <label>AP_MSP/msp_sensors.h</label>
+      </node>
+      <node id="12">
+        <label>stddef.h</label>
+      </node>
+      <node id="1">
+        <label>/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_ASP5033.cpp</label>
+        <link refid="AP__Airspeed__ASP5033_8cpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="26" relation="include">
+        </childnode>
+      </node>
+      <node id="10">
+        <label>AP_Airspeed.h</label>
+        <link refid="AP__Airspeed_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="24" relation="include">
+        </childnode>
+      </node>
+      <node id="8">
+        <label>AP_Airspeed_Backend.h</label>
+        <link refid="AP__Airspeed__Backend_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="25" relation="include">
+        </childnode>
+      </node>
+      <node id="13">
+        <label>string.h</label>
+      </node>
+      <node id="11">
+        <label>AP_Param/AP_Param.h</label>
+        <link refid="AP__Param_8h"/>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="23" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>AP_Airspeed_config.h</label>
+        <link refid="AP__Airspeed__config_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>AP_ExternalAHRS/AP_ExternalAHRS_config.h</label>
+      </node>
+      <node id="24">
+        <label>AP_Math/AP_Math.h</label>
+      </node>
+      <node id="2">
+        <label>AP_Airspeed_ASP5033.h</label>
+        <link refid="AP__Airspeed__ASP5033_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="26" relation="include">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>AP_MSP/AP_MSP_config.h</label>
+      </node>
+      <node id="4">
+        <label>AP_Common/AP_Common.h</label>
+      </node>
+      <node id="20">
+        <label>AP_Scripting/AP_Scripting_config.h</label>
+      </node>
+      <node id="17">
+        <label>AP_HAL/AP_HAL.h</label>
+      </node>
+      <node id="16">
+        <label>type_traits</label>
+      </node>
+      <node id="18">
+        <label>AP_HAL/utility/RingBuffer.h</label>
+      </node>
+      <node id="26">
+        <label>AP_HAL/I2CDevice.h</label>
+      </node>
+      <node id="9">
+        <label>AP_HAL/Semaphores.h</label>
+      </node>
+      <node id="5">
+        <label>AP_HAL/AP_HAL_Boards.h</label>
+      </node>
+    </incdepgraph>
+      <sectiondef kind="define">
+      <memberdef kind="define" id="AP__Airspeed__ASP5033_8cpp_1ab121ebe34ad0b5d36aebc359df2435a1" prot="public" static="no">
+        <name>ASP5033_I2C_ADDR_1</name>
+        <initializer>0x6C</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_ASP5033.cpp" line="29" column="9" bodyfile="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_ASP5033.cpp" bodystart="29" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="AP__Airspeed__ASP5033_8cpp_1aa7ad90f4b4fa2ba13280b4b66a5ea9a4" prot="public" static="no">
+        <name>ASP5033_I2C_ADDR_2</name>
+        <initializer>0x6D</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_ASP5033.cpp" line="30" column="9" bodyfile="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_ASP5033.cpp" bodystart="30" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="AP__Airspeed__ASP5033_8cpp_1ad6a0997e6265194d31ac5bcccf77e1b3" prot="public" static="no">
+        <name>REG_CMD</name>
+        <initializer>0x30</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_ASP5033.cpp" line="31" column="9" bodyfile="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_ASP5033.cpp" bodystart="31" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="AP__Airspeed__ASP5033_8cpp_1ad7bb13793694658f4749e848de5ffce8" prot="public" static="no">
+        <name>REG_PRESS_DATA</name>
+        <initializer>0x06</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_ASP5033.cpp" line="32" column="9" bodyfile="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_ASP5033.cpp" bodystart="32" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="AP__Airspeed__ASP5033_8cpp_1a8011f083fd3c6df094da0c3310ed6d7d" prot="public" static="no">
+        <name>REG_TEMP_DATA</name>
+        <initializer>0x09</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_ASP5033.cpp" line="33" column="9" bodyfile="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_ASP5033.cpp" bodystart="33" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="AP__Airspeed__ASP5033_8cpp_1a46083d1b6d3e1d5f89b0f1598dc6d163" prot="public" static="no">
+        <name>REG_PART_ID</name>
+        <initializer>0x01</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_ASP5033.cpp" line="34" column="9" bodyfile="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_ASP5033.cpp" bodystart="34" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="AP__Airspeed__ASP5033_8cpp_1a25e8d51578529ae2608486420f2e885e" prot="public" static="no">
+        <name>REG_PART_ID_SET</name>
+        <initializer>0xa4</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_ASP5033.cpp" line="35" column="9" bodyfile="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_ASP5033.cpp" bodystart="35" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="AP__Airspeed__ASP5033_8cpp_1acebdfbeab172612cd3548a2a0db565f7" prot="public" static="no">
+        <name>REG_SENSOR_READY</name>
+        <initializer>0x08</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_ASP5033.cpp" line="36" column="9" bodyfile="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_ASP5033.cpp" bodystart="36" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="AP__Airspeed__ASP5033_8cpp_1ab0b3d35d3b0d6831841f147f065c19f5" prot="public" static="no">
+        <name>REG_WHOAMI_DEFAULT_ID</name>
+        <initializer>0X00</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_ASP5033.cpp" line="37" column="9" bodyfile="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_ASP5033.cpp" bodystart="37" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="AP__Airspeed__ASP5033_8cpp_1a7bb00912e10e64e4ffeeb58aa20a6c89" prot="public" static="no">
+        <name>REG_WHOAMI_RECHECK_ID</name>
+        <initializer>0X66</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_ASP5033.cpp" line="38" column="9" bodyfile="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_ASP5033.cpp" bodystart="38" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="AP__Airspeed__ASP5033_8cpp_1adc3198cfcf1c965ddb79b4db51497626" prot="public" static="no">
+        <name>CMD_MEASURE</name>
+        <initializer>0x0A</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_ASP5033.cpp" line="39" column="9" bodyfile="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_ASP5033.cpp" bodystart="39" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="var">
+      <memberdef kind="variable" id="AP__Airspeed__ASP5033_8cpp_1ae08c3ca4ba26b63cda0bb3e3c6c02785" prot="public" static="no" mutable="no">
+        <type>const AP_HAL::HAL &amp;</type>
+        <definition>const AP_HAL::HAL&amp; hal</definition>
+        <argsstring></argsstring>
+        <name>hal</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_ASP5033.cpp" line="27" column="26" bodyfile="/home/ywm/ardupilot/libraries/AP_GPS/examples/GPS_AUTO_test/GPS_AUTO_test.cpp" bodystart="34" bodyend="-1" declfile="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_ASP5033.cpp" declline="27" declcolumn="26"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="comment">/*</highlight></codeline>
+<codeline lineno="2"><highlight class="comment"><sp/><sp/><sp/>This<sp/>program<sp/>is<sp/>free<sp/>software:<sp/>you<sp/>can<sp/>redistribute<sp/>it<sp/>and/or<sp/>modify</highlight></codeline>
+<codeline lineno="3"><highlight class="comment"><sp/><sp/><sp/>it<sp/>under<sp/>the<sp/>terms<sp/>of<sp/>the<sp/>GNU<sp/>General<sp/>Public<sp/>License<sp/>as<sp/>published<sp/>by</highlight></codeline>
+<codeline lineno="4"><highlight class="comment"><sp/><sp/><sp/>the<sp/>Free<sp/>Software<sp/>Foundation,<sp/>either<sp/>version<sp/>3<sp/>of<sp/>the<sp/>License,<sp/>or</highlight></codeline>
+<codeline lineno="5"><highlight class="comment"><sp/><sp/><sp/>(at<sp/>your<sp/>option)<sp/>any<sp/>later<sp/>version.</highlight></codeline>
+<codeline lineno="6"><highlight class="comment"></highlight></codeline>
+<codeline lineno="7"><highlight class="comment"><sp/><sp/><sp/>This<sp/>program<sp/>is<sp/>distributed<sp/>in<sp/>the<sp/>hope<sp/>that<sp/>it<sp/>will<sp/>be<sp/>useful,</highlight></codeline>
+<codeline lineno="8"><highlight class="comment"><sp/><sp/><sp/>but<sp/>WITHOUT<sp/>ANY<sp/>WARRANTY;<sp/>without<sp/>even<sp/>the<sp/>implied<sp/>warranty<sp/>of</highlight></codeline>
+<codeline lineno="9"><highlight class="comment"><sp/><sp/><sp/>MERCHANTABILITY<sp/>or<sp/>FITNESS<sp/>FOR<sp/>A<sp/>PARTICULAR<sp/>PURPOSE.<sp/><sp/>See<sp/>the</highlight></codeline>
+<codeline lineno="10"><highlight class="comment"><sp/><sp/><sp/>GNU<sp/>General<sp/>Public<sp/>License<sp/>for<sp/>more<sp/>details.</highlight></codeline>
+<codeline lineno="11"><highlight class="comment"></highlight></codeline>
+<codeline lineno="12"><highlight class="comment"><sp/><sp/><sp/>You<sp/>should<sp/>have<sp/>received<sp/>a<sp/>copy<sp/>of<sp/>the<sp/>GNU<sp/>General<sp/>Public<sp/>License</highlight></codeline>
+<codeline lineno="13"><highlight class="comment"><sp/><sp/><sp/>along<sp/>with<sp/>this<sp/>program.<sp/><sp/>If<sp/>not,<sp/>see<sp/>&lt;http://www.gnu.org/licenses/&gt;.</highlight></codeline>
+<codeline lineno="14"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight><highlight class="comment">/*</highlight></codeline>
+<codeline lineno="17"><highlight class="comment"><sp/><sp/>backend<sp/>driver<sp/>for<sp/>airspeed<sp/>sensor<sp/>from<sp/>www.qio-tek.com</highlight></codeline>
+<codeline lineno="18"><highlight class="comment"><sp/><sp/>I2C<sp/>ASP5033<sp/>sensor</highlight></codeline>
+<codeline lineno="19"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="20"><highlight class="normal"></highlight></codeline>
+<codeline lineno="21"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="AP__Airspeed__ASP5033_8h" kindref="compound">AP_Airspeed_ASP5033.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="22"><highlight class="normal"></highlight></codeline>
+<codeline lineno="23"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>AP_AIRSPEED_ASP5033_ENABLED</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="24"><highlight class="normal"></highlight></codeline>
+<codeline lineno="25"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;AP_HAL/I2CDevice.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="26"><highlight class="normal"></highlight></codeline>
+<codeline lineno="27"><highlight class="normal"></highlight><highlight class="keyword">extern</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>AP_HAL::HAL<sp/>&amp;<ref refid="AP__Airspeed__ASP5033_8cpp_1ae08c3ca4ba26b63cda0bb3e3c6c02785" kindref="member">hal</ref>;</highlight></codeline>
+<codeline lineno="28"><highlight class="normal"></highlight></codeline>
+<codeline lineno="29"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ASP5033_I2C_ADDR_1<sp/><sp/><sp/><sp/><sp/>0x6C</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="30"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>ASP5033_I2C_ADDR_2<sp/><sp/><sp/><sp/><sp/>0x6D</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="31"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>REG_CMD<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>0x30</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="32"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>REG_PRESS_DATA<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>0x06</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="33"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>REG_TEMP_DATA<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>0x09</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="34"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>REG_PART_ID<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>0x01</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="35"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>REG_PART_ID_SET<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>0xa4</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="36"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>REG_SENSOR_READY<sp/><sp/><sp/><sp/><sp/><sp/><sp/>0x08</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="37"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>REG_WHOAMI_DEFAULT_ID<sp/><sp/>0X00</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="38"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>REG_WHOAMI_RECHECK_ID<sp/><sp/>0X66</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="39"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>CMD_MEASURE<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>0x0A</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="40"><highlight class="normal"></highlight></codeline>
+<codeline lineno="41"><highlight class="normal"></highlight></codeline>
+<codeline lineno="42"><highlight class="normal"></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classAP__Airspeed__ASP5033_1aadd941cf606690d480d7e0248fc47df3" kindref="member">AP_Airspeed_ASP5033::init</ref>()</highlight></codeline>
+<codeline lineno="43"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>probe<sp/>the<sp/>sensor,<sp/>supporting<sp/>multiple<sp/>possible<sp/>I2C<sp/>addresses</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="45"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint8_t<sp/>addresses[]<sp/>=<sp/>{<sp/><ref refid="AP__Airspeed__ASP5033_8cpp_1ab121ebe34ad0b5d36aebc359df2435a1" kindref="member">ASP5033_I2C_ADDR_1</ref>,<sp/><ref refid="AP__Airspeed__ASP5033_8cpp_1aa7ad90f4b4fa2ba13280b4b66a5ea9a4" kindref="member">ASP5033_I2C_ADDR_2</ref><sp/>};</highlight></codeline>
+<codeline lineno="46"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(uint8_t<sp/>address<sp/>:<sp/>addresses)<sp/>{</highlight></codeline>
+<codeline lineno="47"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classAP__Airspeed__ASP5033_1a3ee9e90a6c535dd115ab25a681f32c90" kindref="member">dev</ref><sp/>=<sp/><ref refid="AP__Airspeed__ASP5033_8cpp_1ae08c3ca4ba26b63cda0bb3e3c6c02785" kindref="member">hal</ref>.i2c_mgr-&gt;get_device_ptr(<ref refid="classAP__Airspeed__Backend_1a03d78e02f280fca3e5ca6f920396ff8d" kindref="member">get_bus</ref>(),<sp/>address);</highlight></codeline>
+<codeline lineno="48"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!<ref refid="classAP__Airspeed__ASP5033_1a3ee9e90a6c535dd115ab25a681f32c90" kindref="member">dev</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="49"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">continue</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="50"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="51"><highlight class="normal"></highlight></codeline>
+<codeline lineno="52"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>WITH_SEMAPHORE(<ref refid="classAP__Airspeed__ASP5033_1a3ee9e90a6c535dd115ab25a681f32c90" kindref="member">dev</ref>-&gt;get_semaphore());</highlight></codeline>
+<codeline lineno="53"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classAP__Airspeed__ASP5033_1a3ee9e90a6c535dd115ab25a681f32c90" kindref="member">dev</ref>-&gt;set_speed(AP_HAL::Device::SPEED_HIGH);</highlight></codeline>
+<codeline lineno="54"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classAP__Airspeed__ASP5033_1a3ee9e90a6c535dd115ab25a681f32c90" kindref="member">dev</ref>-&gt;set_retries(2);</highlight></codeline>
+<codeline lineno="55"><highlight class="normal"></highlight></codeline>
+<codeline lineno="56"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!<ref refid="classAP__Airspeed__ASP5033_1aeab42ad4ec337189e7b5b6f2e3ddf6cc" kindref="member">confirm_sensor_id</ref>())<sp/>{</highlight></codeline>
+<codeline lineno="57"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">continue</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="58"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="59"><highlight class="normal"></highlight></codeline>
+<codeline lineno="60"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classAP__Airspeed__ASP5033_1a3ee9e90a6c535dd115ab25a681f32c90" kindref="member">dev</ref>-&gt;set_device_type(uint8_t(<ref refid="classAP__Airspeed__Backend_1af11600637ecb4acd86b2673f902a94eead3df56ff6c7318fe1403862a0c393333" kindref="member">DevType::ASP5033</ref>));</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classAP__Airspeed__Backend_1aa802950c7cb4241e7346b401ef14dced" kindref="member">set_bus_id</ref>(<ref refid="classAP__Airspeed__ASP5033_1a3ee9e90a6c535dd115ab25a681f32c90" kindref="member">dev</ref>-&gt;get_bus_id());</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"></highlight></codeline>
+<codeline lineno="63"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classAP__Airspeed__ASP5033_1a3ee9e90a6c535dd115ab25a681f32c90" kindref="member">dev</ref>-&gt;register_periodic_callback(1000000UL/80U,</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>FUNCTOR_BIND_MEMBER(&amp;<ref refid="classAP__Airspeed__ASP5033_1aecd7af50299a50aa17c4525ea5ac667b" kindref="member">AP_Airspeed_ASP5033::timer</ref>,<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal">));</highlight></codeline>
+<codeline lineno="65"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="67"><highlight class="normal"></highlight></codeline>
+<codeline lineno="68"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>not<sp/>found</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="69"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="70"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="71"><highlight class="normal"></highlight></codeline>
+<codeline lineno="72"><highlight class="normal"></highlight><highlight class="comment">/*</highlight></codeline>
+<codeline lineno="73"><highlight class="comment"><sp/><sp/>this<sp/>sensor<sp/>has<sp/>an<sp/>unusual<sp/>whoami<sp/>scheme.<sp/>The<sp/>part_id<sp/>is<sp/>changeable</highlight></codeline>
+<codeline lineno="74"><highlight class="comment"><sp/><sp/>via<sp/>another<sp/>register.<sp/>We<sp/>check<sp/>the<sp/>sensor<sp/>by<sp/>looking<sp/>for<sp/>the</highlight></codeline>
+<codeline lineno="75"><highlight class="comment"><sp/><sp/>expected<sp/>behaviour</highlight></codeline>
+<codeline lineno="76"><highlight class="comment">*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="77"><highlight class="normal"></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classAP__Airspeed__ASP5033_1aeab42ad4ec337189e7b5b6f2e3ddf6cc" kindref="member">AP_Airspeed_ASP5033::confirm_sensor_id</ref>(</highlight><highlight class="keywordtype">void</highlight><highlight class="normal">)</highlight></codeline>
+<codeline lineno="78"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="79"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/>part_id;</highlight></codeline>
+<codeline lineno="80"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!<ref refid="classAP__Airspeed__ASP5033_1a3ee9e90a6c535dd115ab25a681f32c90" kindref="member">dev</ref>-&gt;read_registers(<ref refid="AP__Airspeed__ASP5033_8cpp_1a25e8d51578529ae2608486420f2e885e" kindref="member">REG_PART_ID_SET</ref>,<sp/>&amp;part_id,<sp/>1)<sp/>||</highlight></codeline>
+<codeline lineno="81"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(<sp/>(part_id<sp/>!=<sp/><ref refid="AP__Airspeed__ASP5033_8cpp_1ab0b3d35d3b0d6831841f147f065c19f5" kindref="member">REG_WHOAMI_DEFAULT_ID</ref>)<sp/>&amp;&amp;<sp/>(part_id<sp/>!=<sp/><ref refid="AP__Airspeed__ASP5033_8cpp_1a7bb00912e10e64e4ffeeb58aa20a6c89" kindref="member">REG_WHOAMI_RECHECK_ID</ref>)<sp/>)<sp/>)<sp/>{</highlight></codeline>
+<codeline lineno="82"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="83"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="84"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!<ref refid="classAP__Airspeed__ASP5033_1a3ee9e90a6c535dd115ab25a681f32c90" kindref="member">dev</ref>-&gt;write_register(<ref refid="AP__Airspeed__ASP5033_8cpp_1a25e8d51578529ae2608486420f2e885e" kindref="member">REG_PART_ID_SET</ref>,<sp/><ref refid="AP__Airspeed__ASP5033_8cpp_1a7bb00912e10e64e4ffeeb58aa20a6c89" kindref="member">REG_WHOAMI_RECHECK_ID</ref>))<sp/>{</highlight></codeline>
+<codeline lineno="85"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="86"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="87"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!<ref refid="classAP__Airspeed__ASP5033_1a3ee9e90a6c535dd115ab25a681f32c90" kindref="member">dev</ref>-&gt;read_registers(<ref refid="AP__Airspeed__ASP5033_8cpp_1a46083d1b6d3e1d5f89b0f1598dc6d163" kindref="member">REG_PART_ID</ref>,<sp/>&amp;part_id,<sp/>1)<sp/>||</highlight></codeline>
+<codeline lineno="88"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>part_id<sp/>!=<sp/><ref refid="AP__Airspeed__ASP5033_8cpp_1a7bb00912e10e64e4ffeeb58aa20a6c89" kindref="member">REG_WHOAMI_RECHECK_ID</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="89"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="90"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="91"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="92"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="93"><highlight class="normal"></highlight></codeline>
+<codeline lineno="94"><highlight class="normal"></highlight></codeline>
+<codeline lineno="95"><highlight class="normal"></highlight><highlight class="comment">//<sp/>read<sp/>the<sp/>data<sp/>from<sp/>the<sp/>sensor</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="96"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classAP__Airspeed__ASP5033_1aecd7af50299a50aa17c4525ea5ac667b" kindref="member">AP_Airspeed_ASP5033::timer</ref>()</highlight></codeline>
+<codeline lineno="97"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="98"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>request<sp/>a<sp/>new<sp/>measurement<sp/>cycle<sp/>begin</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="99"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAP__Airspeed__ASP5033_1a3ee9e90a6c535dd115ab25a681f32c90" kindref="member">dev</ref>-&gt;write_register(<ref refid="AP__Airspeed__ASP5033_8cpp_1ad6a0997e6265194d31ac5bcccf77e1b3" kindref="member">REG_CMD</ref>,<sp/><ref refid="AP__Airspeed__ASP5033_8cpp_1adc3198cfcf1c965ddb79b4db51497626" kindref="member">CMD_MEASURE</ref>);</highlight></codeline>
+<codeline lineno="100"><highlight class="normal"></highlight></codeline>
+<codeline lineno="101"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/><ref refid="routing_8cpp_1acdef7b92239f1e607ef6caa33a16d2ed" kindref="member">status</ref>;</highlight></codeline>
+<codeline lineno="102"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!<ref refid="classAP__Airspeed__ASP5033_1a3ee9e90a6c535dd115ab25a681f32c90" kindref="member">dev</ref>-&gt;read_registers(<ref refid="AP__Airspeed__ASP5033_8cpp_1ad6a0997e6265194d31ac5bcccf77e1b3" kindref="member">REG_CMD</ref>,<sp/>&amp;<ref refid="routing_8cpp_1acdef7b92239f1e607ef6caa33a16d2ed" kindref="member">status</ref>,<sp/>1)<sp/>||</highlight></codeline>
+<codeline lineno="103"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(<ref refid="routing_8cpp_1acdef7b92239f1e607ef6caa33a16d2ed" kindref="member">status</ref><sp/>&amp;<sp/><ref refid="AP__Airspeed__ASP5033_8cpp_1acebdfbeab172612cd3548a2a0db565f7" kindref="member">REG_SENSOR_READY</ref>)<sp/>==<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="104"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>no<sp/>data<sp/>ready</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="105"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="106"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="107"><highlight class="normal"></highlight></codeline>
+<codeline lineno="108"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>read<sp/>pressure<sp/>and<sp/>temperature<sp/>as<sp/>one<sp/>block</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="109"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/>data[5];</highlight></codeline>
+<codeline lineno="110"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!<ref refid="classAP__Airspeed__ASP5033_1a3ee9e90a6c535dd115ab25a681f32c90" kindref="member">dev</ref>-&gt;read_registers(<ref refid="AP__Airspeed__ASP5033_8cpp_1ad7bb13793694658f4749e848de5ffce8" kindref="member">REG_PRESS_DATA</ref>,<sp/>data,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(data)))<sp/>{</highlight></codeline>
+<codeline lineno="111"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="112"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="113"><highlight class="normal"></highlight></codeline>
+<codeline lineno="114"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>ADC<sp/>pressure<sp/>is<sp/>signed<sp/>24<sp/>bit</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="115"><highlight class="normal"><sp/><sp/><sp/><sp/>int32_t<sp/>press<sp/>=<sp/>(data[0]&lt;&lt;24)<sp/>|<sp/>(data[1]&lt;&lt;16)<sp/>|<sp/>(data[2]&lt;&lt;8);</highlight></codeline>
+<codeline lineno="116"><highlight class="normal"></highlight></codeline>
+<codeline lineno="117"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>convert<sp/>back<sp/>to<sp/>24<sp/>bit</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="118"><highlight class="normal"><sp/><sp/><sp/><sp/>press<sp/>&gt;&gt;=<sp/>8;</highlight></codeline>
+<codeline lineno="119"><highlight class="normal"></highlight></codeline>
+<codeline lineno="120"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>k<sp/>is<sp/>a<sp/>shift<sp/>based<sp/>on<sp/>the<sp/>pressure<sp/>range<sp/>of<sp/>the<sp/>device.<sp/>See</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="121"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>table<sp/>in<sp/>the<sp/>datasheet</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="122"><highlight class="normal"><sp/><sp/><sp/><sp/>constexpr<sp/>uint8_t<sp/>k<sp/>=<sp/>7;</highlight></codeline>
+<codeline lineno="123"><highlight class="normal"><sp/><sp/><sp/><sp/>constexpr<sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/>press_scale<sp/>=<sp/>1.0<sp/>/<sp/>(1U&lt;&lt;k);</highlight></codeline>
+<codeline lineno="124"><highlight class="normal"></highlight></codeline>
+<codeline lineno="125"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>temperature<sp/>is<sp/>16<sp/>bit<sp/>signed<sp/>in<sp/>units<sp/>of<sp/>1/256<sp/>C</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="126"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>int16_t<sp/>temp<sp/>=<sp/>(data[3]&lt;&lt;8)<sp/>|<sp/>data[4];</highlight></codeline>
+<codeline lineno="127"><highlight class="normal"><sp/><sp/><sp/><sp/>constexpr<sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/>temp_scale<sp/>=<sp/>1.0<sp/>/<sp/>256;</highlight></codeline>
+<codeline lineno="128"><highlight class="normal"></highlight></codeline>
+<codeline lineno="129"><highlight class="normal"><sp/><sp/><sp/><sp/>WITH_SEMAPHORE(<ref refid="classAP__Airspeed__Backend_1aa91c99a5cfb37eda9bcd49537b5afe25" kindref="member">sem</ref>);</highlight></codeline>
+<codeline lineno="130"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAP__Airspeed__ASP5033_1ae6dbf224665d33758069d690b4c460ab" kindref="member">press_sum</ref><sp/>+=<sp/>press<sp/>*<sp/>press_scale;</highlight></codeline>
+<codeline lineno="131"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAP__Airspeed__ASP5033_1a4aa0b5b00ccc4214fb367e7fe1e5e13e" kindref="member">temp_sum</ref><sp/>+=<sp/>temp<sp/>*<sp/>temp_scale;</highlight></codeline>
+<codeline lineno="132"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAP__Airspeed__ASP5033_1aefbe0f9c89e7a123243154daf703ffdf" kindref="member">press_count</ref>++;</highlight></codeline>
+<codeline lineno="133"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAP__Airspeed__ASP5033_1ab8752650e6422abd3874234a6a2f3058" kindref="member">temp_count</ref>++;</highlight></codeline>
+<codeline lineno="134"><highlight class="normal"></highlight></codeline>
+<codeline lineno="135"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAP__Airspeed__ASP5033_1a95c9bf4cbb8bcdff51e3c0f7f04b6d6d" kindref="member">last_sample_ms</ref><sp/>=<sp/>AP_HAL::millis();</highlight></codeline>
+<codeline lineno="136"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="137"><highlight class="normal"></highlight></codeline>
+<codeline lineno="138"><highlight class="normal"></highlight></codeline>
+<codeline lineno="139"><highlight class="normal"></highlight><highlight class="comment">//<sp/>return<sp/>the<sp/>current<sp/>differential_pressure<sp/>in<sp/>Pascal</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="140"><highlight class="normal"></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classAP__Airspeed__ASP5033_1a5b84c68d5d2fc870151aa33d8df645a6" kindref="member">AP_Airspeed_ASP5033::get_differential_pressure</ref>(</highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/>&amp;pressure)</highlight></codeline>
+<codeline lineno="141"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="142"><highlight class="normal"><sp/><sp/><sp/><sp/>WITH_SEMAPHORE(<ref refid="classAP__Airspeed__Backend_1aa91c99a5cfb37eda9bcd49537b5afe25" kindref="member">sem</ref>);</highlight></codeline>
+<codeline lineno="143"><highlight class="normal"></highlight></codeline>
+<codeline lineno="144"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(AP_HAL::millis()<sp/>-<sp/><ref refid="classAP__Airspeed__ASP5033_1a95c9bf4cbb8bcdff51e3c0f7f04b6d6d" kindref="member">last_sample_ms</ref><sp/>&gt;<sp/>100)<sp/>{</highlight></codeline>
+<codeline lineno="145"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="146"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="147"><highlight class="normal"></highlight></codeline>
+<codeline lineno="148"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="classAP__Airspeed__ASP5033_1aefbe0f9c89e7a123243154daf703ffdf" kindref="member">press_count</ref><sp/>==<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="149"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>pressure<sp/>=<sp/><ref refid="classAP__Airspeed__ASP5033_1a8aab4d5133633567a85e35ba6b9d62cc" kindref="member">last_pressure</ref>;</highlight></codeline>
+<codeline lineno="150"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="151"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="152"><highlight class="normal"></highlight></codeline>
+<codeline lineno="153"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAP__Airspeed__ASP5033_1a8aab4d5133633567a85e35ba6b9d62cc" kindref="member">last_pressure</ref><sp/>=<sp/>pressure<sp/>=<sp/><ref refid="classAP__Airspeed__ASP5033_1ae6dbf224665d33758069d690b4c460ab" kindref="member">press_sum</ref><sp/>/<sp/><ref refid="classAP__Airspeed__ASP5033_1aefbe0f9c89e7a123243154daf703ffdf" kindref="member">press_count</ref>;</highlight></codeline>
+<codeline lineno="154"><highlight class="normal"></highlight></codeline>
+<codeline lineno="155"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAP__Airspeed__ASP5033_1aefbe0f9c89e7a123243154daf703ffdf" kindref="member">press_count</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="156"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAP__Airspeed__ASP5033_1ae6dbf224665d33758069d690b4c460ab" kindref="member">press_sum</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="157"><highlight class="normal"></highlight></codeline>
+<codeline lineno="158"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="159"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="160"><highlight class="normal"></highlight></codeline>
+<codeline lineno="161"><highlight class="normal"></highlight><highlight class="comment">//<sp/>return<sp/>the<sp/>current<sp/>temperature<sp/>in<sp/>degrees<sp/>C,<sp/>if<sp/>available</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="162"><highlight class="normal"></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classAP__Airspeed__ASP5033_1a702f64958f299a5cb839e02b77e7acae" kindref="member">AP_Airspeed_ASP5033::get_temperature</ref>(</highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/>&amp;<ref refid="Airspeed_8cpp_1afc1d28cfbce795d6ea954ebe725241f5" kindref="member">temperature</ref>)</highlight></codeline>
+<codeline lineno="163"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="164"><highlight class="normal"><sp/><sp/><sp/><sp/>WITH_SEMAPHORE(<ref refid="classAP__Airspeed__Backend_1aa91c99a5cfb37eda9bcd49537b5afe25" kindref="member">sem</ref>);</highlight></codeline>
+<codeline lineno="165"><highlight class="normal"></highlight></codeline>
+<codeline lineno="166"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(AP_HAL::millis()<sp/>-<sp/><ref refid="classAP__Airspeed__ASP5033_1a95c9bf4cbb8bcdff51e3c0f7f04b6d6d" kindref="member">last_sample_ms</ref><sp/>&gt;<sp/>100)<sp/>{</highlight></codeline>
+<codeline lineno="167"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="168"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="169"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="classAP__Airspeed__ASP5033_1ab8752650e6422abd3874234a6a2f3058" kindref="member">temp_count</ref><sp/>==<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="170"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="Airspeed_8cpp_1afc1d28cfbce795d6ea954ebe725241f5" kindref="member">temperature</ref><sp/>=<sp/><ref refid="classAP__Airspeed__ASP5033_1a98136a5337307f956249c7eef21914b4" kindref="member">last_temperature</ref>;</highlight></codeline>
+<codeline lineno="171"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="172"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="173"><highlight class="normal"></highlight></codeline>
+<codeline lineno="174"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAP__Airspeed__ASP5033_1a98136a5337307f956249c7eef21914b4" kindref="member">last_temperature</ref><sp/>=<sp/><ref refid="Airspeed_8cpp_1afc1d28cfbce795d6ea954ebe725241f5" kindref="member">temperature</ref><sp/>=<sp/><ref refid="classAP__Airspeed__ASP5033_1a4aa0b5b00ccc4214fb367e7fe1e5e13e" kindref="member">temp_sum</ref><sp/>/<sp/><ref refid="classAP__Airspeed__ASP5033_1ab8752650e6422abd3874234a6a2f3058" kindref="member">temp_count</ref>;</highlight></codeline>
+<codeline lineno="175"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAP__Airspeed__ASP5033_1ab8752650e6422abd3874234a6a2f3058" kindref="member">temp_count</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="176"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAP__Airspeed__ASP5033_1a4aa0b5b00ccc4214fb367e7fe1e5e13e" kindref="member">temp_sum</ref><sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="177"><highlight class="normal"></highlight></codeline>
+<codeline lineno="178"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="179"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="180"><highlight class="normal"></highlight></codeline>
+<codeline lineno="181"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight></codeline>
+    </programlisting>
+    <location file="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_ASP5033.cpp"/>
+  </compounddef>
+</doxygen>

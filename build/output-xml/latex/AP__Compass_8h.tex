@@ -1,0 +1,167 @@
+\hypertarget{AP__Compass_8h}{}\doxysection{/home/ywm/ardupilot/libraries/\+AP\+\_\+\+Compass/\+AP\+\_\+\+Compass.h File Reference}
+\label{AP__Compass_8h}\index{/home/ywm/ardupilot/libraries/AP\_Compass/AP\_Compass.h@{/home/ywm/ardupilot/libraries/AP\_Compass/AP\_Compass.h}}
+{\ttfamily \#include \char`\"{}AP\+\_\+\+Compass\+\_\+config.\+h\char`\"{}}\newline
+{\ttfamily \#include $<$inttypes.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Common/\+AP\+\_\+\+Common.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Declination/\+AP\+\_\+\+Declination.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+HAL/\+AP\+\_\+\+HAL.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Math/\+AP\+\_\+\+Math.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Param/\+AP\+\_\+\+Param.\+h$>$}\newline
+{\ttfamily \#include $<$GCS\+\_\+\+MAVLink/\+GCS\+\_\+\+MAVLink.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+MSP/msp.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+External\+AHRS/\+AP\+\_\+\+External\+AHRS.\+h$>$}\newline
+{\ttfamily \#include \char`\"{}AP\+\_\+\+Compass\+\_\+\+Backend.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}Compass\+\_\+\+Per\+Motor.\+h\char`\"{}}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Common/\+TSIndex.\+h$>$}\newline
+{\ttfamily \#include \char`\"{}Compass\+Calibrator.\+h\char`\"{}}\newline
+\doxysubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{classCompass}{Compass}}
+\item 
+struct \mbox{\hyperlink{structCompass_1_1mag__state}{Compass\+::mag\+\_\+state}}
+\end{DoxyCompactItemize}
+\doxysubsection*{Namespaces}
+\begin{DoxyCompactItemize}
+\item 
+ \mbox{\hyperlink{namespaceAP}{AP}}
+\end{DoxyCompactItemize}
+\doxysubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{AP__Compass_8h_aea476312c9a32f19ab3a0d62f4027869}{AP\+\_\+\+COMPASS\+\_\+\+MOT\+\_\+\+COMP\+\_\+\+DISABLED}}~0x00
+\item 
+\#define \mbox{\hyperlink{AP__Compass_8h_abcc8f45d824956d37bc5dad4710611b4}{AP\+\_\+\+COMPASS\+\_\+\+MOT\+\_\+\+COMP\+\_\+\+THROTTLE}}~0x01
+\item 
+\#define \mbox{\hyperlink{AP__Compass_8h_aa22be79a45fb28cb3160eacdf5ad4432}{AP\+\_\+\+COMPASS\+\_\+\+MOT\+\_\+\+COMP\+\_\+\+CURRENT}}~0x02
+\item 
+\#define \mbox{\hyperlink{AP__Compass_8h_ad480f75aef977de48c5a0ec00213e63b}{AP\+\_\+\+COMPASS\+\_\+\+MOT\+\_\+\+COMP\+\_\+\+PER\+\_\+\+MOTOR}}~0x03
+\item 
+\#define \mbox{\hyperlink{AP__Compass_8h_aa61c5cc48785eef1f5b2143fa77a50e7}{MAG\+\_\+\+BOARD\+\_\+\+ORIENTATION}}~ROTATION\+\_\+\+NONE
+\item 
+\#define \mbox{\hyperlink{AP__Compass_8h_a01a97c7cc6051e46c39a640452d5bbca}{COMPASS\+\_\+\+MOT\+\_\+\+ENABLED}}~1
+\item 
+\#define \mbox{\hyperlink{AP__Compass_8h_a2262b512a0b1654980cdfdfb9d4e56a8}{COMPASS\+\_\+\+LEARN\+\_\+\+ENABLED}}~\mbox{\hyperlink{AP__Compass__config_8h_a610bcba0d37590dcc751e9d5d9e0ad7e}{AP\+\_\+\+COMPASS\+\_\+\+CALIBRATION\+\_\+\+FIXED\+\_\+\+YAW\+\_\+\+ENABLED}}
+\item 
+\#define \mbox{\hyperlink{AP__Compass_8h_af4b14d20a1ad32e0d381181e1d92a7ca}{AP\+\_\+\+COMPASS\+\_\+\+CALIBRATION\+\_\+\+FITNESS\+\_\+\+DEFAULT}}~16.\+0f
+\item 
+\#define \mbox{\hyperlink{AP__Compass_8h_a55cc3f7c59fe257f8926d02f8462aa20}{AP\+\_\+\+COMPASS\+\_\+\+MAX\+\_\+\+XYZ\+\_\+\+ANG\+\_\+\+DIFF}}~radians(90.\+0f)
+\item 
+\#define \mbox{\hyperlink{AP__Compass_8h_a8bc3b9dad383e949bb7a78683f027132}{AP\+\_\+\+COMPASS\+\_\+\+MAX\+\_\+\+XY\+\_\+\+ANG\+\_\+\+DIFF}}~radians(60.\+0f)
+\item 
+\#define \mbox{\hyperlink{AP__Compass_8h_a062f390a5503097ca313e53f277d1f64}{AP\+\_\+\+COMPASS\+\_\+\+MAX\+\_\+\+XY\+\_\+\+LENGTH\+\_\+\+DIFF}}~200.\+0f
+\item 
+\#define \mbox{\hyperlink{AP__Compass_8h_a03e8b1e1c49e191cc7d3b568bd54acca}{HAL\+\_\+\+COMPASS\+\_\+\+MAX\+\_\+\+SENSORS}}~3
+\item 
+\#define \mbox{\hyperlink{AP__Compass_8h_ac01ecc2c9da354c12911bb0ecfa5b7e6}{COMPASS\+\_\+\+MAX\+\_\+\+UNREG\+\_\+\+DEV}}~5
+\item 
+\#define \mbox{\hyperlink{AP__Compass_8h_a0a6a0f28d3465747ea15e7d9091994de}{COMPASS\+\_\+\+MAX\+\_\+\+INSTANCES}}~\mbox{\hyperlink{AP__Compass_8h_a03e8b1e1c49e191cc7d3b568bd54acca}{HAL\+\_\+\+COMPASS\+\_\+\+MAX\+\_\+\+SENSORS}}
+\item 
+\#define \mbox{\hyperlink{AP__Compass_8h_a5ae256887a80a65f39d06f1cb2cbfacb}{COMPASS\+\_\+\+MAX\+\_\+\+BACKEND}}~\mbox{\hyperlink{AP__Compass_8h_a03e8b1e1c49e191cc7d3b568bd54acca}{HAL\+\_\+\+COMPASS\+\_\+\+MAX\+\_\+\+SENSORS}}
+\item 
+\#define \mbox{\hyperlink{AP__Compass_8h_ac7d508d710c75a3814c23c4e91464cdd}{MAX\+\_\+\+CONNECTED\+\_\+\+MAGS}}~(\mbox{\hyperlink{AP__Compass_8h_ac01ecc2c9da354c12911bb0ecfa5b7e6}{COMPASS\+\_\+\+MAX\+\_\+\+UNREG\+\_\+\+DEV}}+\mbox{\hyperlink{AP__Compass_8h_a0a6a0f28d3465747ea15e7d9091994de}{COMPASS\+\_\+\+MAX\+\_\+\+INSTANCES}})
+\end{DoxyCompactItemize}
+\doxysubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classCompass}{Compass}} \& \mbox{\hyperlink{namespaceAP_ab9d0bcbec954b6c20abd8e13e6de7356}{AP\+::compass}} ()
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Macro Definition Documentation}
+\mbox{\Hypertarget{AP__Compass_8h_af4b14d20a1ad32e0d381181e1d92a7ca}\label{AP__Compass_8h_af4b14d20a1ad32e0d381181e1d92a7ca}} 
+\index{AP\_Compass.h@{AP\_Compass.h}!AP\_COMPASS\_CALIBRATION\_FITNESS\_DEFAULT@{AP\_COMPASS\_CALIBRATION\_FITNESS\_DEFAULT}}
+\index{AP\_COMPASS\_CALIBRATION\_FITNESS\_DEFAULT@{AP\_COMPASS\_CALIBRATION\_FITNESS\_DEFAULT}!AP\_Compass.h@{AP\_Compass.h}}
+\doxysubsubsection{\texorpdfstring{AP\_COMPASS\_CALIBRATION\_FITNESS\_DEFAULT}{AP\_COMPASS\_CALIBRATION\_FITNESS\_DEFAULT}}
+{\footnotesize\ttfamily \#define AP\+\_\+\+COMPASS\+\_\+\+CALIBRATION\+\_\+\+FITNESS\+\_\+\+DEFAULT~16.\+0f}
+
+\mbox{\Hypertarget{AP__Compass_8h_a8bc3b9dad383e949bb7a78683f027132}\label{AP__Compass_8h_a8bc3b9dad383e949bb7a78683f027132}} 
+\index{AP\_Compass.h@{AP\_Compass.h}!AP\_COMPASS\_MAX\_XY\_ANG\_DIFF@{AP\_COMPASS\_MAX\_XY\_ANG\_DIFF}}
+\index{AP\_COMPASS\_MAX\_XY\_ANG\_DIFF@{AP\_COMPASS\_MAX\_XY\_ANG\_DIFF}!AP\_Compass.h@{AP\_Compass.h}}
+\doxysubsubsection{\texorpdfstring{AP\_COMPASS\_MAX\_XY\_ANG\_DIFF}{AP\_COMPASS\_MAX\_XY\_ANG\_DIFF}}
+{\footnotesize\ttfamily \#define AP\+\_\+\+COMPASS\+\_\+\+MAX\+\_\+\+XY\+\_\+\+ANG\+\_\+\+DIFF~radians(60.\+0f)}
+
+\mbox{\Hypertarget{AP__Compass_8h_a062f390a5503097ca313e53f277d1f64}\label{AP__Compass_8h_a062f390a5503097ca313e53f277d1f64}} 
+\index{AP\_Compass.h@{AP\_Compass.h}!AP\_COMPASS\_MAX\_XY\_LENGTH\_DIFF@{AP\_COMPASS\_MAX\_XY\_LENGTH\_DIFF}}
+\index{AP\_COMPASS\_MAX\_XY\_LENGTH\_DIFF@{AP\_COMPASS\_MAX\_XY\_LENGTH\_DIFF}!AP\_Compass.h@{AP\_Compass.h}}
+\doxysubsubsection{\texorpdfstring{AP\_COMPASS\_MAX\_XY\_LENGTH\_DIFF}{AP\_COMPASS\_MAX\_XY\_LENGTH\_DIFF}}
+{\footnotesize\ttfamily \#define AP\+\_\+\+COMPASS\+\_\+\+MAX\+\_\+\+XY\+\_\+\+LENGTH\+\_\+\+DIFF~200.\+0f}
+
+\mbox{\Hypertarget{AP__Compass_8h_a55cc3f7c59fe257f8926d02f8462aa20}\label{AP__Compass_8h_a55cc3f7c59fe257f8926d02f8462aa20}} 
+\index{AP\_Compass.h@{AP\_Compass.h}!AP\_COMPASS\_MAX\_XYZ\_ANG\_DIFF@{AP\_COMPASS\_MAX\_XYZ\_ANG\_DIFF}}
+\index{AP\_COMPASS\_MAX\_XYZ\_ANG\_DIFF@{AP\_COMPASS\_MAX\_XYZ\_ANG\_DIFF}!AP\_Compass.h@{AP\_Compass.h}}
+\doxysubsubsection{\texorpdfstring{AP\_COMPASS\_MAX\_XYZ\_ANG\_DIFF}{AP\_COMPASS\_MAX\_XYZ\_ANG\_DIFF}}
+{\footnotesize\ttfamily \#define AP\+\_\+\+COMPASS\+\_\+\+MAX\+\_\+\+XYZ\+\_\+\+ANG\+\_\+\+DIFF~radians(90.\+0f)}
+
+\mbox{\Hypertarget{AP__Compass_8h_aa22be79a45fb28cb3160eacdf5ad4432}\label{AP__Compass_8h_aa22be79a45fb28cb3160eacdf5ad4432}} 
+\index{AP\_Compass.h@{AP\_Compass.h}!AP\_COMPASS\_MOT\_COMP\_CURRENT@{AP\_COMPASS\_MOT\_COMP\_CURRENT}}
+\index{AP\_COMPASS\_MOT\_COMP\_CURRENT@{AP\_COMPASS\_MOT\_COMP\_CURRENT}!AP\_Compass.h@{AP\_Compass.h}}
+\doxysubsubsection{\texorpdfstring{AP\_COMPASS\_MOT\_COMP\_CURRENT}{AP\_COMPASS\_MOT\_COMP\_CURRENT}}
+{\footnotesize\ttfamily \#define AP\+\_\+\+COMPASS\+\_\+\+MOT\+\_\+\+COMP\+\_\+\+CURRENT~0x02}
+
+\mbox{\Hypertarget{AP__Compass_8h_aea476312c9a32f19ab3a0d62f4027869}\label{AP__Compass_8h_aea476312c9a32f19ab3a0d62f4027869}} 
+\index{AP\_Compass.h@{AP\_Compass.h}!AP\_COMPASS\_MOT\_COMP\_DISABLED@{AP\_COMPASS\_MOT\_COMP\_DISABLED}}
+\index{AP\_COMPASS\_MOT\_COMP\_DISABLED@{AP\_COMPASS\_MOT\_COMP\_DISABLED}!AP\_Compass.h@{AP\_Compass.h}}
+\doxysubsubsection{\texorpdfstring{AP\_COMPASS\_MOT\_COMP\_DISABLED}{AP\_COMPASS\_MOT\_COMP\_DISABLED}}
+{\footnotesize\ttfamily \#define AP\+\_\+\+COMPASS\+\_\+\+MOT\+\_\+\+COMP\+\_\+\+DISABLED~0x00}
+
+\mbox{\Hypertarget{AP__Compass_8h_ad480f75aef977de48c5a0ec00213e63b}\label{AP__Compass_8h_ad480f75aef977de48c5a0ec00213e63b}} 
+\index{AP\_Compass.h@{AP\_Compass.h}!AP\_COMPASS\_MOT\_COMP\_PER\_MOTOR@{AP\_COMPASS\_MOT\_COMP\_PER\_MOTOR}}
+\index{AP\_COMPASS\_MOT\_COMP\_PER\_MOTOR@{AP\_COMPASS\_MOT\_COMP\_PER\_MOTOR}!AP\_Compass.h@{AP\_Compass.h}}
+\doxysubsubsection{\texorpdfstring{AP\_COMPASS\_MOT\_COMP\_PER\_MOTOR}{AP\_COMPASS\_MOT\_COMP\_PER\_MOTOR}}
+{\footnotesize\ttfamily \#define AP\+\_\+\+COMPASS\+\_\+\+MOT\+\_\+\+COMP\+\_\+\+PER\+\_\+\+MOTOR~0x03}
+
+\mbox{\Hypertarget{AP__Compass_8h_abcc8f45d824956d37bc5dad4710611b4}\label{AP__Compass_8h_abcc8f45d824956d37bc5dad4710611b4}} 
+\index{AP\_Compass.h@{AP\_Compass.h}!AP\_COMPASS\_MOT\_COMP\_THROTTLE@{AP\_COMPASS\_MOT\_COMP\_THROTTLE}}
+\index{AP\_COMPASS\_MOT\_COMP\_THROTTLE@{AP\_COMPASS\_MOT\_COMP\_THROTTLE}!AP\_Compass.h@{AP\_Compass.h}}
+\doxysubsubsection{\texorpdfstring{AP\_COMPASS\_MOT\_COMP\_THROTTLE}{AP\_COMPASS\_MOT\_COMP\_THROTTLE}}
+{\footnotesize\ttfamily \#define AP\+\_\+\+COMPASS\+\_\+\+MOT\+\_\+\+COMP\+\_\+\+THROTTLE~0x01}
+
+\mbox{\Hypertarget{AP__Compass_8h_a2262b512a0b1654980cdfdfb9d4e56a8}\label{AP__Compass_8h_a2262b512a0b1654980cdfdfb9d4e56a8}} 
+\index{AP\_Compass.h@{AP\_Compass.h}!COMPASS\_LEARN\_ENABLED@{COMPASS\_LEARN\_ENABLED}}
+\index{COMPASS\_LEARN\_ENABLED@{COMPASS\_LEARN\_ENABLED}!AP\_Compass.h@{AP\_Compass.h}}
+\doxysubsubsection{\texorpdfstring{COMPASS\_LEARN\_ENABLED}{COMPASS\_LEARN\_ENABLED}}
+{\footnotesize\ttfamily \#define COMPASS\+\_\+\+LEARN\+\_\+\+ENABLED~\mbox{\hyperlink{AP__Compass__config_8h_a610bcba0d37590dcc751e9d5d9e0ad7e}{AP\+\_\+\+COMPASS\+\_\+\+CALIBRATION\+\_\+\+FIXED\+\_\+\+YAW\+\_\+\+ENABLED}}}
+
+\mbox{\Hypertarget{AP__Compass_8h_a5ae256887a80a65f39d06f1cb2cbfacb}\label{AP__Compass_8h_a5ae256887a80a65f39d06f1cb2cbfacb}} 
+\index{AP\_Compass.h@{AP\_Compass.h}!COMPASS\_MAX\_BACKEND@{COMPASS\_MAX\_BACKEND}}
+\index{COMPASS\_MAX\_BACKEND@{COMPASS\_MAX\_BACKEND}!AP\_Compass.h@{AP\_Compass.h}}
+\doxysubsubsection{\texorpdfstring{COMPASS\_MAX\_BACKEND}{COMPASS\_MAX\_BACKEND}}
+{\footnotesize\ttfamily \#define COMPASS\+\_\+\+MAX\+\_\+\+BACKEND~\mbox{\hyperlink{AP__Compass_8h_a03e8b1e1c49e191cc7d3b568bd54acca}{HAL\+\_\+\+COMPASS\+\_\+\+MAX\+\_\+\+SENSORS}}}
+
+\mbox{\Hypertarget{AP__Compass_8h_a0a6a0f28d3465747ea15e7d9091994de}\label{AP__Compass_8h_a0a6a0f28d3465747ea15e7d9091994de}} 
+\index{AP\_Compass.h@{AP\_Compass.h}!COMPASS\_MAX\_INSTANCES@{COMPASS\_MAX\_INSTANCES}}
+\index{COMPASS\_MAX\_INSTANCES@{COMPASS\_MAX\_INSTANCES}!AP\_Compass.h@{AP\_Compass.h}}
+\doxysubsubsection{\texorpdfstring{COMPASS\_MAX\_INSTANCES}{COMPASS\_MAX\_INSTANCES}}
+{\footnotesize\ttfamily \#define COMPASS\+\_\+\+MAX\+\_\+\+INSTANCES~\mbox{\hyperlink{AP__Compass_8h_a03e8b1e1c49e191cc7d3b568bd54acca}{HAL\+\_\+\+COMPASS\+\_\+\+MAX\+\_\+\+SENSORS}}}
+
+\mbox{\Hypertarget{AP__Compass_8h_ac01ecc2c9da354c12911bb0ecfa5b7e6}\label{AP__Compass_8h_ac01ecc2c9da354c12911bb0ecfa5b7e6}} 
+\index{AP\_Compass.h@{AP\_Compass.h}!COMPASS\_MAX\_UNREG\_DEV@{COMPASS\_MAX\_UNREG\_DEV}}
+\index{COMPASS\_MAX\_UNREG\_DEV@{COMPASS\_MAX\_UNREG\_DEV}!AP\_Compass.h@{AP\_Compass.h}}
+\doxysubsubsection{\texorpdfstring{COMPASS\_MAX\_UNREG\_DEV}{COMPASS\_MAX\_UNREG\_DEV}}
+{\footnotesize\ttfamily \#define COMPASS\+\_\+\+MAX\+\_\+\+UNREG\+\_\+\+DEV~5}
+
+\mbox{\Hypertarget{AP__Compass_8h_a01a97c7cc6051e46c39a640452d5bbca}\label{AP__Compass_8h_a01a97c7cc6051e46c39a640452d5bbca}} 
+\index{AP\_Compass.h@{AP\_Compass.h}!COMPASS\_MOT\_ENABLED@{COMPASS\_MOT\_ENABLED}}
+\index{COMPASS\_MOT\_ENABLED@{COMPASS\_MOT\_ENABLED}!AP\_Compass.h@{AP\_Compass.h}}
+\doxysubsubsection{\texorpdfstring{COMPASS\_MOT\_ENABLED}{COMPASS\_MOT\_ENABLED}}
+{\footnotesize\ttfamily \#define COMPASS\+\_\+\+MOT\+\_\+\+ENABLED~1}
+
+\mbox{\Hypertarget{AP__Compass_8h_a03e8b1e1c49e191cc7d3b568bd54acca}\label{AP__Compass_8h_a03e8b1e1c49e191cc7d3b568bd54acca}} 
+\index{AP\_Compass.h@{AP\_Compass.h}!HAL\_COMPASS\_MAX\_SENSORS@{HAL\_COMPASS\_MAX\_SENSORS}}
+\index{HAL\_COMPASS\_MAX\_SENSORS@{HAL\_COMPASS\_MAX\_SENSORS}!AP\_Compass.h@{AP\_Compass.h}}
+\doxysubsubsection{\texorpdfstring{HAL\_COMPASS\_MAX\_SENSORS}{HAL\_COMPASS\_MAX\_SENSORS}}
+{\footnotesize\ttfamily \#define HAL\+\_\+\+COMPASS\+\_\+\+MAX\+\_\+\+SENSORS~3}
+
+maximum number of compass instances available on this platform. If more than 1 then redundant sensors may be available \mbox{\Hypertarget{AP__Compass_8h_aa61c5cc48785eef1f5b2143fa77a50e7}\label{AP__Compass_8h_aa61c5cc48785eef1f5b2143fa77a50e7}} 
+\index{AP\_Compass.h@{AP\_Compass.h}!MAG\_BOARD\_ORIENTATION@{MAG\_BOARD\_ORIENTATION}}
+\index{MAG\_BOARD\_ORIENTATION@{MAG\_BOARD\_ORIENTATION}!AP\_Compass.h@{AP\_Compass.h}}
+\doxysubsubsection{\texorpdfstring{MAG\_BOARD\_ORIENTATION}{MAG\_BOARD\_ORIENTATION}}
+{\footnotesize\ttfamily \#define MAG\+\_\+\+BOARD\+\_\+\+ORIENTATION~ROTATION\+\_\+\+NONE}
+
+\mbox{\Hypertarget{AP__Compass_8h_ac7d508d710c75a3814c23c4e91464cdd}\label{AP__Compass_8h_ac7d508d710c75a3814c23c4e91464cdd}} 
+\index{AP\_Compass.h@{AP\_Compass.h}!MAX\_CONNECTED\_MAGS@{MAX\_CONNECTED\_MAGS}}
+\index{MAX\_CONNECTED\_MAGS@{MAX\_CONNECTED\_MAGS}!AP\_Compass.h@{AP\_Compass.h}}
+\doxysubsubsection{\texorpdfstring{MAX\_CONNECTED\_MAGS}{MAX\_CONNECTED\_MAGS}}
+{\footnotesize\ttfamily \#define MAX\+\_\+\+CONNECTED\+\_\+\+MAGS~(\mbox{\hyperlink{AP__Compass_8h_ac01ecc2c9da354c12911bb0ecfa5b7e6}{COMPASS\+\_\+\+MAX\+\_\+\+UNREG\+\_\+\+DEV}}+\mbox{\hyperlink{AP__Compass_8h_a0a6a0f28d3465747ea15e7d9091994de}{COMPASS\+\_\+\+MAX\+\_\+\+INSTANCES}})}
+

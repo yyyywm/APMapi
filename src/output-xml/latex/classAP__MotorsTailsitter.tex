@@ -1,0 +1,2004 @@
+\hypertarget{classAP__MotorsTailsitter}{}\doxysection{AP\+\_\+\+Motors\+Tailsitter Class Reference}
+\label{classAP__MotorsTailsitter}\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+
+
+{\ttfamily \#include $<$AP\+\_\+\+Motors\+Tailsitter.\+h$>$}
+
+\doxysubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+enum \mbox{\hyperlink{classAP__Motors_a67c3d8b0e216ff11e444992571fa10c3}{motor\+\_\+frame\+\_\+class}} \{ \newline
+\mbox{\hyperlink{classAP__Motors_a67c3d8b0e216ff11e444992571fa10c3a9b6d7c778a455a2c0b38e65282d4eadb}{MOTOR\+\_\+\+FRAME\+\_\+\+UNDEFINED}} = 0
+, \mbox{\hyperlink{classAP__Motors_a67c3d8b0e216ff11e444992571fa10c3aff8539961fe2c5ca7a64d5e75654e26a}{MOTOR\+\_\+\+FRAME\+\_\+\+QUAD}} = 1
+, \mbox{\hyperlink{classAP__Motors_a67c3d8b0e216ff11e444992571fa10c3ac21375cba0061a48e76100f85787100b}{MOTOR\+\_\+\+FRAME\+\_\+\+HEXA}} = 2
+, \mbox{\hyperlink{classAP__Motors_a67c3d8b0e216ff11e444992571fa10c3a286d13bb7729681289b089a4134af039}{MOTOR\+\_\+\+FRAME\+\_\+\+OCTA}} = 3
+, \newline
+\mbox{\hyperlink{classAP__Motors_a67c3d8b0e216ff11e444992571fa10c3acd963f0d29884b5d1745bcda50377c93}{MOTOR\+\_\+\+FRAME\+\_\+\+OCTAQUAD}} = 4
+, \mbox{\hyperlink{classAP__Motors_a67c3d8b0e216ff11e444992571fa10c3a19eef9ab0b67b1e5f63cd52ef578b6e3}{MOTOR\+\_\+\+FRAME\+\_\+\+Y6}} = 5
+, \mbox{\hyperlink{classAP__Motors_a67c3d8b0e216ff11e444992571fa10c3a7191c8771005a12bbda261b3aecc51e5}{MOTOR\+\_\+\+FRAME\+\_\+\+HELI}} = 6
+, \mbox{\hyperlink{classAP__Motors_a67c3d8b0e216ff11e444992571fa10c3aa4fb2007beb9498480de3b8ab22877b1}{MOTOR\+\_\+\+FRAME\+\_\+\+TRI}} = 7
+, \newline
+\mbox{\hyperlink{classAP__Motors_a67c3d8b0e216ff11e444992571fa10c3ae41f026ee61c9bec251b7914982e0442}{MOTOR\+\_\+\+FRAME\+\_\+\+SINGLE}} = 8
+, \mbox{\hyperlink{classAP__Motors_a67c3d8b0e216ff11e444992571fa10c3a805c4799bcfeecd8715a38dbc2d3968a}{MOTOR\+\_\+\+FRAME\+\_\+\+COAX}} = 9
+, \mbox{\hyperlink{classAP__Motors_a67c3d8b0e216ff11e444992571fa10c3ae4de4c40d9e07899a7bb2118adab82be}{MOTOR\+\_\+\+FRAME\+\_\+\+TAILSITTER}} = 10
+, \mbox{\hyperlink{classAP__Motors_a67c3d8b0e216ff11e444992571fa10c3ae4bf0ecfd518fe98c48174e63784d2dc}{MOTOR\+\_\+\+FRAME\+\_\+\+HELI\+\_\+\+DUAL}} = 11
+, \newline
+\mbox{\hyperlink{classAP__Motors_a67c3d8b0e216ff11e444992571fa10c3a3d0d6ee873e20ce30ce5c3bac0bff1f6}{MOTOR\+\_\+\+FRAME\+\_\+\+DODECAHEXA}} = 12
+, \mbox{\hyperlink{classAP__Motors_a67c3d8b0e216ff11e444992571fa10c3a041c4279b5f92b03b44eba7403768b25}{MOTOR\+\_\+\+FRAME\+\_\+\+HELI\+\_\+\+QUAD}} = 13
+, \mbox{\hyperlink{classAP__Motors_a67c3d8b0e216ff11e444992571fa10c3a63f41946155e834ae1e618f06cb809aa}{MOTOR\+\_\+\+FRAME\+\_\+\+DECA}} = 14
+, \mbox{\hyperlink{classAP__Motors_a67c3d8b0e216ff11e444992571fa10c3ab63be75e285701309bfbb72284001fef}{MOTOR\+\_\+\+FRAME\+\_\+\+SCRIPTING\+\_\+\+MATRIX}} = 15
+, \newline
+\mbox{\hyperlink{classAP__Motors_a67c3d8b0e216ff11e444992571fa10c3aeb054d34cfd22bf9f6cb872e8ed1b103}{MOTOR\+\_\+\+FRAME\+\_\+6\+DOF\+\_\+\+SCRIPTING}} = 16
+, \mbox{\hyperlink{classAP__Motors_a67c3d8b0e216ff11e444992571fa10c3a31cc94ad3a4042acb8c25b50767397a8}{MOTOR\+\_\+\+FRAME\+\_\+\+DYNAMIC\+\_\+\+SCRIPTING\+\_\+\+MATRIX}} = 17
+ \}
+\item 
+enum \mbox{\hyperlink{classAP__Motors_aafc151f2cc805a1b17e9ec2cbe36037c}{motor\+\_\+frame\+\_\+type}} \{ \newline
+\mbox{\hyperlink{classAP__Motors_aafc151f2cc805a1b17e9ec2cbe36037ca6e03ed854a4113c51d040eb92ff22e8a}{MOTOR\+\_\+\+FRAME\+\_\+\+TYPE\+\_\+\+PLUS}} = 0
+, \mbox{\hyperlink{classAP__Motors_aafc151f2cc805a1b17e9ec2cbe36037ca2c15ec26fa56887f3b5dfbe54ad0e774}{MOTOR\+\_\+\+FRAME\+\_\+\+TYPE\+\_\+X}} = 1
+, \mbox{\hyperlink{classAP__Motors_aafc151f2cc805a1b17e9ec2cbe36037ca208990c6e407d055616eb4a35482d952}{MOTOR\+\_\+\+FRAME\+\_\+\+TYPE\+\_\+V}} = 2
+, \mbox{\hyperlink{classAP__Motors_aafc151f2cc805a1b17e9ec2cbe36037caec5badd48c6be27f3502104f582f574b}{MOTOR\+\_\+\+FRAME\+\_\+\+TYPE\+\_\+H}} = 3
+, \newline
+\mbox{\hyperlink{classAP__Motors_aafc151f2cc805a1b17e9ec2cbe36037cacbd3dd41b785b5dcdcc81d7be3a1e273}{MOTOR\+\_\+\+FRAME\+\_\+\+TYPE\+\_\+\+VTAIL}} = 4
+, \mbox{\hyperlink{classAP__Motors_aafc151f2cc805a1b17e9ec2cbe36037ca320db4f0c8bf73ceeb43d12424e9862b}{MOTOR\+\_\+\+FRAME\+\_\+\+TYPE\+\_\+\+ATAIL}} = 5
+, \mbox{\hyperlink{classAP__Motors_aafc151f2cc805a1b17e9ec2cbe36037caec36bd7fdd39f90d1f3d2862b0812665}{MOTOR\+\_\+\+FRAME\+\_\+\+TYPE\+\_\+\+PLUSREV}} = 6
+, \mbox{\hyperlink{classAP__Motors_aafc151f2cc805a1b17e9ec2cbe36037ca40effb2ffe4dd56616346d6164156355}{MOTOR\+\_\+\+FRAME\+\_\+\+TYPE\+\_\+\+Y6B}} = 10
+, \newline
+\mbox{\hyperlink{classAP__Motors_aafc151f2cc805a1b17e9ec2cbe36037ca7d55a3a11e3c3edda4abd63f794a23a4}{MOTOR\+\_\+\+FRAME\+\_\+\+TYPE\+\_\+\+Y6F}} = 11
+, \mbox{\hyperlink{classAP__Motors_aafc151f2cc805a1b17e9ec2cbe36037caab3c8b01108f58f62d8c736e01a3f400}{MOTOR\+\_\+\+FRAME\+\_\+\+TYPE\+\_\+\+BF\+\_\+X}} = 12
+, \mbox{\hyperlink{classAP__Motors_aafc151f2cc805a1b17e9ec2cbe36037ca67ac9980d271961975d5bd901a7b7b6e}{MOTOR\+\_\+\+FRAME\+\_\+\+TYPE\+\_\+\+DJI\+\_\+X}} = 13
+, \mbox{\hyperlink{classAP__Motors_aafc151f2cc805a1b17e9ec2cbe36037caab83eaee42c5fc22772ad0163bc69677}{MOTOR\+\_\+\+FRAME\+\_\+\+TYPE\+\_\+\+CW\+\_\+X}} = 14
+, \newline
+\mbox{\hyperlink{classAP__Motors_aafc151f2cc805a1b17e9ec2cbe36037caf874fff201f3811d5fc68bbda6ffb3bd}{MOTOR\+\_\+\+FRAME\+\_\+\+TYPE\+\_\+I}} = 15
+, \mbox{\hyperlink{classAP__Motors_aafc151f2cc805a1b17e9ec2cbe36037ca4b17c6bc52c2e90788cab7141f584f22}{MOTOR\+\_\+\+FRAME\+\_\+\+TYPE\+\_\+\+NYT\+\_\+\+PLUS}} = 16
+, \mbox{\hyperlink{classAP__Motors_aafc151f2cc805a1b17e9ec2cbe36037ca0d8f783a0087d2cfabdeedb92fe7e87a}{MOTOR\+\_\+\+FRAME\+\_\+\+TYPE\+\_\+\+NYT\+\_\+X}} = 17
+, \mbox{\hyperlink{classAP__Motors_aafc151f2cc805a1b17e9ec2cbe36037ca23fce72bd9ffd7eb776bfab599fc5c4c}{MOTOR\+\_\+\+FRAME\+\_\+\+TYPE\+\_\+\+BF\+\_\+\+X\+\_\+\+REV}} = 18
+, \newline
+\mbox{\hyperlink{classAP__Motors_aafc151f2cc805a1b17e9ec2cbe36037cafe7043051ac3fba733c2b70eaf8ce2fc}{MOTOR\+\_\+\+FRAME\+\_\+\+TYPE\+\_\+\+Y4}} = 19
+, \mbox{\hyperlink{classAP__Motors_aafc151f2cc805a1b17e9ec2cbe36037ca8ffa762f28f47dba6983edf2fbbe83d9}{MOTOR\+\_\+\+FRAME\+\_\+\+TYPE\+\_\+\+X\+\_\+\+COR}} = 20
+, \mbox{\hyperlink{classAP__Motors_aafc151f2cc805a1b17e9ec2cbe36037ca7be6473d1bf5bb76af2f42cb80989dae}{MOTOR\+\_\+\+FRAME\+\_\+\+TYPE\+\_\+\+CW\+\_\+\+X\+\_\+\+COR}} = 21
+ \}
+\item 
+enum class \mbox{\hyperlink{classAP__Motors_ab25bd74b948cf11cc459665619016b99}{Desired\+Spool\+State}} \+: uint8\+\_\+t \{ \mbox{\hyperlink{classAP__Motors_ab25bd74b948cf11cc459665619016b99a7e129e38b98ca1e41fa3861938d6c0e2}{SHUT\+\_\+\+DOWN}} = 0
+, \mbox{\hyperlink{classAP__Motors_ab25bd74b948cf11cc459665619016b99adcf419d8df609385bfcde58697857178}{GROUND\+\_\+\+IDLE}} = 1
+, \mbox{\hyperlink{classAP__Motors_ab25bd74b948cf11cc459665619016b99aa70e75e89c86a67aea72b59d4f6fcedb}{THROTTLE\+\_\+\+UNLIMITED}} = 2
+ \}
+\item 
+enum class \mbox{\hyperlink{classAP__Motors_a100eeeda368fceb91a74f6ec4176bb11}{Spool\+State}} \+: uint8\+\_\+t \{ \newline
+\mbox{\hyperlink{classAP__Motors_a100eeeda368fceb91a74f6ec4176bb11a7e129e38b98ca1e41fa3861938d6c0e2}{SHUT\+\_\+\+DOWN}} = 0
+, \mbox{\hyperlink{classAP__Motors_a100eeeda368fceb91a74f6ec4176bb11adcf419d8df609385bfcde58697857178}{GROUND\+\_\+\+IDLE}} = 1
+, \mbox{\hyperlink{classAP__Motors_a100eeeda368fceb91a74f6ec4176bb11a6113eb55b67576efc0e9d9d323778a9c}{SPOOLING\+\_\+\+UP}} = 2
+, \mbox{\hyperlink{classAP__Motors_a100eeeda368fceb91a74f6ec4176bb11aa70e75e89c86a67aea72b59d4f6fcedb}{THROTTLE\+\_\+\+UNLIMITED}} = 3
+, \newline
+\mbox{\hyperlink{classAP__Motors_a100eeeda368fceb91a74f6ec4176bb11a40badbb2bca8336d5c737768cc0db265}{SPOOLING\+\_\+\+DOWN}} = 4
+ \}
+\item 
+enum \mbox{\hyperlink{classAP__Motors_a49e58c7c2c9d95662f8dfcca7c307d8b}{Motor\+Options}} \+: uint8\+\_\+t \{ \mbox{\hyperlink{classAP__Motors_a49e58c7c2c9d95662f8dfcca7c307d8ba2adcf5a942d3372eb0037aaefdcc004a}{BATT\+\_\+\+RAW\+\_\+\+VOLTAGE}} = (1 $<$$<$ 0U)
+ \}
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classAP__MotorsTailsitter_a25f660fee6d91be6a2150534df9fda65}{AP\+\_\+\+Motors\+Tailsitter}} (uint16\+\_\+t speed\+\_\+hz=\mbox{\hyperlink{AP__Motors__Class_8h_a519bb8a88917f3d7b8298c223e4509c3}{AP\+\_\+\+MOTORS\+\_\+\+SPEED\+\_\+\+DEFAULT}})
+\begin{DoxyCompactList}\small\item\em Constructor. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classAP__MotorsTailsitter_a347e0e7f661f712e299c52f1f60834b4}{init}} (\mbox{\hyperlink{classAP__Motors_a67c3d8b0e216ff11e444992571fa10c3}{motor\+\_\+frame\+\_\+class}} frame\+\_\+class, \mbox{\hyperlink{classAP__Motors_aafc151f2cc805a1b17e9ec2cbe36037c}{motor\+\_\+frame\+\_\+type}} frame\+\_\+type) override
+\item 
+void \mbox{\hyperlink{classAP__MotorsTailsitter_a602992299ea093e7304477865d728f88}{set\+\_\+frame\+\_\+class\+\_\+and\+\_\+type}} (\mbox{\hyperlink{classAP__Motors_a67c3d8b0e216ff11e444992571fa10c3}{motor\+\_\+frame\+\_\+class}} frame\+\_\+class, \mbox{\hyperlink{classAP__Motors_aafc151f2cc805a1b17e9ec2cbe36037c}{motor\+\_\+frame\+\_\+type}} frame\+\_\+type) override
+\item 
+void \mbox{\hyperlink{classAP__MotorsTailsitter_a765e7a3e8418c35116d55303c8b33841}{set\+\_\+update\+\_\+rate}} (uint16\+\_\+t speed\+\_\+hz) override
+\item 
+void \mbox{\hyperlink{classAP__MotorsTailsitter_ad8afd6b59eb811bdded6a17bbdec806d}{output\+\_\+to\+\_\+motors}} () override
+\item 
+uint32\+\_\+t \mbox{\hyperlink{classAP__MotorsTailsitter_a97af03af6714d85710c51df05e761d40}{get\+\_\+motor\+\_\+mask}} () override
+\item 
+void \mbox{\hyperlink{classAP__MotorsTailsitter_a6b2f8edc62a3a5b4f256769b8a99239c}{set\+\_\+min\+\_\+throttle}} (float val)
+\item 
+virtual void \mbox{\hyperlink{classAP__MotorsMulticopter_ae711bfb73844f124fb762c39cd01e060}{output}} () override
+\item 
+void \mbox{\hyperlink{classAP__MotorsMulticopter_a5c1f9a311308cd7a28bb800b5ef071de}{output\+\_\+min}} () override
+\item 
+void \mbox{\hyperlink{classAP__MotorsMulticopter_ab0dae2af3bccd82c4fdd7afb71dd958c}{set\+\_\+desired\+\_\+spool\+\_\+state}} (\mbox{\hyperlink{classAP__Motors_ab25bd74b948cf11cc459665619016b99}{Desired\+Spool\+State}} spool) override
+\item 
+void \mbox{\hyperlink{classAP__MotorsMulticopter_a535d1cbe6ae207e6649fc5f1007e7fbd}{set\+\_\+yaw\+\_\+headroom}} (int16\+\_\+t pwm)
+\item 
+void \mbox{\hyperlink{classAP__MotorsMulticopter_a5cb667079e5ce9688f475a38bdf1909c}{update\+\_\+throttle\+\_\+range}} ()
+\item 
+void \mbox{\hyperlink{classAP__MotorsMulticopter_a68d153ba3fa9271287856cf4aaa0fcac}{update\+\_\+throttle\+\_\+hover}} (float dt)
+\item 
+virtual float \mbox{\hyperlink{classAP__MotorsMulticopter_ae4566b45318c5e48ff5f2855cab35919}{get\+\_\+throttle\+\_\+hover}} () const override
+\item 
+void \mbox{\hyperlink{classAP__MotorsMulticopter_acd98af713018a640928e74778a441cf7}{set\+\_\+throttle\+\_\+passthrough\+\_\+for\+\_\+esc\+\_\+calibration}} (float throttle\+\_\+input)
+\item 
+float \mbox{\hyperlink{classAP__MotorsMulticopter_a3a853393b94458a6969b129ba83b378e}{get\+\_\+throttle\+\_\+thrust\+\_\+max}} () const
+\item 
+bool \mbox{\hyperlink{classAP__MotorsMulticopter_a3b2f8c7177ed967f950993aca52f976b}{spool\+\_\+up\+\_\+complete}} () const
+\item 
+virtual void \mbox{\hyperlink{classAP__MotorsMulticopter_a1990a027393105137e4c68621ccff7c1}{output\+\_\+motor\+\_\+mask}} (float thrust, uint32\+\_\+t \mbox{\hyperlink{classAP__Motors_a5a71bdf75331d9af799b1ee0ef95834d}{mask}}, float rudder\+\_\+dt)
+\item 
+int16\+\_\+t \mbox{\hyperlink{classAP__MotorsMulticopter_a7e7289ea665c236215c2fe1664fee64b}{get\+\_\+pwm\+\_\+output\+\_\+min}} () const
+\item 
+int16\+\_\+t \mbox{\hyperlink{classAP__MotorsMulticopter_a1ab80415887328ea2c714d10000d88aa}{get\+\_\+pwm\+\_\+output\+\_\+max}} () const
+\item 
+bool \mbox{\hyperlink{classAP__MotorsMulticopter_a60e3729df449328b132a6c4811eec375}{check\+\_\+mot\+\_\+pwm\+\_\+params}} () const
+\item 
+\mbox{\hyperlink{classAP__MotorsMulticopter_a2bf70ef1119a753d8e8f16b3a66fd73e}{FUNCTOR\+\_\+\+TYPEDEF}} (thrust\+\_\+compensation\+\_\+fn\+\_\+t, void, float $\ast$, uint8\+\_\+t)
+\item 
+void \mbox{\hyperlink{classAP__MotorsMulticopter_afa56bce7949289b126109c8d07c21859}{set\+\_\+thrust\+\_\+compensation\+\_\+callback}} (thrust\+\_\+compensation\+\_\+fn\+\_\+t callback)
+\item 
+virtual void \mbox{\hyperlink{classAP__MotorsMulticopter_a8b22d81bcf4a4efe155b4f057c921111}{disable\+\_\+yaw\+\_\+torque}} (void)
+\item 
+bool \mbox{\hyperlink{classAP__MotorsMulticopter_affa2594fbd591ae8d4e8392b5bced38c}{is\+\_\+motor\+\_\+enabled}} (uint8\+\_\+t i) override
+\item 
+void \mbox{\hyperlink{classAP__MotorsMulticopter_a9459a97a86566112da6c9f8e443e63b0}{convert\+\_\+pwm\+\_\+min\+\_\+max\+\_\+param}} (int16\+\_\+t radio\+\_\+min, int16\+\_\+t radio\+\_\+max)
+\item 
+bool \mbox{\hyperlink{classAP__MotorsMulticopter_ac742f64058d0cd513126a12a0b141213}{get\+\_\+thrust}} (uint8\+\_\+t motor\+\_\+num, float \&thr\+\_\+out) const override
+\item 
+bool \mbox{\hyperlink{classAP__MotorsMulticopter_aadb34c1a5a832a76a600d8c9705e71e1}{get\+\_\+raw\+\_\+motor\+\_\+throttle}} (uint8\+\_\+t motor\+\_\+num, float \&thr\+\_\+out) const override
+\item 
+bool \mbox{\hyperlink{classAP__MotorsMulticopter_abf0ec4dd48a3a90158929805c81ddaf0}{arming\+\_\+checks}} (size\+\_\+t buflen, char $\ast$buffer) const override
+\item 
+float \mbox{\hyperlink{classAP__MotorsMulticopter_a2308130f7d6d46a5d5fd04790412bc86}{get\+\_\+throttle\+\_\+avg\+\_\+max}} () const
+\item 
+int16\+\_\+t \mbox{\hyperlink{classAP__MotorsMulticopter_a262ccf56adf86d15c22fded5f0c2ea28}{get\+\_\+yaw\+\_\+headroom}} () const
+\item 
+const char $\ast$ \mbox{\hyperlink{classAP__Motors_a48cb81c5d5eca7fb0bdd935b009c5afc}{get\+\_\+frame\+\_\+string}} () const
+\item 
+void \mbox{\hyperlink{classAP__Motors_ac2edc1f45e9b0eaabd2a8631ed766b7e}{get\+\_\+frame\+\_\+and\+\_\+type\+\_\+string}} (char $\ast$buffer, uint8\+\_\+t buflen) const
+\item 
+virtual bool \mbox{\hyperlink{classAP__Motors_aee846eb9a4b2262ab91f5701a550c846}{motor\+\_\+test\+\_\+checks}} (size\+\_\+t buflen, char $\ast$buffer) const
+\item 
+bool \mbox{\hyperlink{classAP__Motors_a1d624c6828c0843a8475a122d47afaac}{initialised\+\_\+ok}} () const
+\item 
+void \mbox{\hyperlink{classAP__Motors_aa6dd949317fd0d3e44e10b00a4cdece5}{set\+\_\+initialised\+\_\+ok}} (bool val)
+\item 
+bool \mbox{\hyperlink{classAP__Motors_a67a133570ae075a874c6522b23c5261b}{armed}} () const
+\item 
+void \mbox{\hyperlink{classAP__Motors_a1b5528994f61d6cc7c03fc640bbc376c}{armed}} (bool arm)
+\item 
+void \mbox{\hyperlink{classAP__Motors_a45f727989d07e54b640ad76d908a6941}{set\+\_\+interlock}} (bool set)
+\item 
+bool \mbox{\hyperlink{classAP__Motors_a5b54fc2816fd4760fd3047cb8e9684aa}{get\+\_\+interlock}} () const
+\item 
+bool \mbox{\hyperlink{classAP__Motors_a747a7b04acca696286b6b05a57d31ace}{get\+\_\+spoolup\+\_\+block}} () const
+\item 
+void \mbox{\hyperlink{classAP__Motors_a15e19bf469deda5aca7527240979761f}{set\+\_\+spoolup\+\_\+block}} (bool set)
+\item 
+void \mbox{\hyperlink{classAP__Motors_a6d8205956720e8f6afb1d2c403f66b64}{set\+\_\+roll}} (float roll\+\_\+in)
+\item 
+void \mbox{\hyperlink{classAP__Motors_a05d0f562b9d7e7ddcea011b45805e676}{set\+\_\+roll\+\_\+ff}} (float roll\+\_\+in)
+\item 
+void \mbox{\hyperlink{classAP__Motors_a81b4dce8b2b85b5e7042f7ccb6744afc}{set\+\_\+pitch}} (float pitch\+\_\+in)
+\item 
+void \mbox{\hyperlink{classAP__Motors_a36fa31eb5ca272ccfe99005ab03501df}{set\+\_\+pitch\+\_\+ff}} (float pitch\+\_\+in)
+\item 
+void \mbox{\hyperlink{classAP__Motors_aeffa3aa472e13049df93f68ea7c2994b}{set\+\_\+yaw}} (float yaw\+\_\+in)
+\item 
+void \mbox{\hyperlink{classAP__Motors_a19192a7f3fd6eb60b67164186d65905f}{set\+\_\+yaw\+\_\+ff}} (float yaw\+\_\+in)
+\item 
+void \mbox{\hyperlink{classAP__Motors_a56d079ad89f5a4d2cacf014c8958a527}{set\+\_\+throttle}} (float throttle\+\_\+in)
+\item 
+void \mbox{\hyperlink{classAP__Motors_a8f1c08d3e3ec39c1ce43a30f8045770c}{set\+\_\+throttle\+\_\+avg\+\_\+max}} (float throttle\+\_\+avg\+\_\+max)
+\item 
+void \mbox{\hyperlink{classAP__Motors_a663672b4ada40c46d343e3f62b51b820}{set\+\_\+throttle\+\_\+filter\+\_\+cutoff}} (float filt\+\_\+hz)
+\item 
+void \mbox{\hyperlink{classAP__Motors_a54a2e8bbdea2ee954a3c777acf29c69d}{set\+\_\+slew\+\_\+filter\+\_\+cutoff}} (float filt\+\_\+hz)
+\item 
+void \mbox{\hyperlink{classAP__Motors_a2f066dd3e3af8b0c8a0a36ec426fb7ab}{set\+\_\+forward}} (float forward\+\_\+in)
+\item 
+void \mbox{\hyperlink{classAP__Motors_ad7f3a42d59c13a46b08255d81da8d305}{set\+\_\+lateral}} (float lateral\+\_\+in)
+\item 
+virtual void \mbox{\hyperlink{classAP__Motors_a3e41a383080023ed2009ff57ecc25313}{set\+\_\+roll\+\_\+pitch}} (float roll\+\_\+deg, float pitch\+\_\+deg)
+\item 
+float \mbox{\hyperlink{classAP__Motors_a9d6fff42778f7a4337b549c76cedfd75}{get\+\_\+roll}} () const
+\item 
+float \mbox{\hyperlink{classAP__Motors_aa7fc381a9ffc6718dcd098684b61d4d2}{get\+\_\+roll\+\_\+ff}} () const
+\item 
+float \mbox{\hyperlink{classAP__Motors_a761e52f1a7a67a6d22cb581d6c08de08}{get\+\_\+pitch}} () const
+\item 
+float \mbox{\hyperlink{classAP__Motors_a5c85be15af1cfac4790561869a1ad553}{get\+\_\+pitch\+\_\+ff}} () const
+\item 
+float \mbox{\hyperlink{classAP__Motors_a9386115b33c9fdb54505d66439963ab4}{get\+\_\+yaw}} () const
+\item 
+float \mbox{\hyperlink{classAP__Motors_ad23fb25e730de293bb96b0856d469dac}{get\+\_\+yaw\+\_\+ff}} () const
+\item 
+float \mbox{\hyperlink{classAP__Motors_a18a5b7f16341a421c9059b071da8cdf0}{get\+\_\+throttle\+\_\+out}} () const
+\item 
+float \mbox{\hyperlink{classAP__Motors_aca41dad63592a9ac1fd8b8e8ae10cec2}{get\+\_\+throttle\+\_\+in}} () const
+\item 
+float \mbox{\hyperlink{classAP__Motors_a7ba8503cfea374e85ff327dbe892f786}{get\+\_\+throttle}} () const
+\item 
+float \mbox{\hyperlink{classAP__Motors_a4a98cf442d7435c6f5a77e4092b290e1}{get\+\_\+throttle\+\_\+bidirectional}} () const
+\item 
+float \mbox{\hyperlink{classAP__Motors_a1e77d5799cf84a2c84fb98d17d35cebc}{get\+\_\+throttle\+\_\+slew\+\_\+rate}} () const
+\item 
+float \mbox{\hyperlink{classAP__Motors_a7d469c6517b6204f03150119821b135e}{get\+\_\+forward}} () const
+\item 
+float \mbox{\hyperlink{classAP__Motors_a68e5a1a72af1d181a69d3f1a69da5a90}{get\+\_\+lateral}} () const
+\item 
+void \mbox{\hyperlink{classAP__Motors_ade19d94afbbe1ac777c1dd023994ee86}{set\+\_\+thrust\+\_\+boost}} (bool enable)
+\item 
+bool \mbox{\hyperlink{classAP__Motors_a7639f3eff8a90f0fb3f4c49284161722}{get\+\_\+thrust\+\_\+boost}} () const
+\item 
+virtual uint8\+\_\+t \mbox{\hyperlink{classAP__Motors_aff7446a6ede4872c7785fb8bbb7e9ee8}{get\+\_\+lost\+\_\+motor}} () const
+\item 
+enum \mbox{\hyperlink{classAP__Motors_ab25bd74b948cf11cc459665619016b99}{Desired\+Spool\+State}} \mbox{\hyperlink{classAP__Motors_ab72dcf1a3eadf23de889b667fa746cb7}{get\+\_\+desired\+\_\+spool\+\_\+state}} (void) const
+\item 
+enum \mbox{\hyperlink{classAP__Motors_a100eeeda368fceb91a74f6ec4176bb11}{Spool\+State}} \mbox{\hyperlink{classAP__Motors_aed461b51c1823babe3ffcf64e298f6be}{get\+\_\+spool\+\_\+state}} (void) const
+\item 
+void \mbox{\hyperlink{classAP__Motors_a7c19a07152055653c195bcf103749a4d}{set\+\_\+dt\+\_\+s}} (float dt\+\_\+s)
+\item 
+float \mbox{\hyperlink{classAP__Motors_ad58b2e8258d9c54a82c88d5e5e68d494}{get\+\_\+dt\+\_\+s}} () const
+\item 
+bool \mbox{\hyperlink{classAP__Motors_a6772eab1f4840ef305a5fece0c581b5d}{output\+\_\+test\+\_\+seq}} (uint8\+\_\+t motor\+\_\+seq, int16\+\_\+t pwm)
+\item 
+void \mbox{\hyperlink{classAP__Motors_ab08651387c5db24d745bb23f16270ad1}{set\+\_\+radio\+\_\+passthrough}} (float roll\+\_\+input, float pitch\+\_\+input, float throttle\+\_\+input, float yaw\+\_\+input)
+\item 
+virtual float \mbox{\hyperlink{classAP__Motors_a003f082ee6445c39cb896ce551eddc02}{get\+\_\+roll\+\_\+factor}} (uint8\+\_\+t i)
+\item 
+virtual float \mbox{\hyperlink{classAP__Motors_ade5b0fa257dec62fab61a22b9d6de617}{get\+\_\+pitch\+\_\+factor}} (uint8\+\_\+t i)
+\item 
+virtual bool \mbox{\hyperlink{classAP__Motors_af0074799cdb5f87b2db00e01a4556e1b}{init\+\_\+targets\+\_\+on\+\_\+arming}} () const
+\item 
+bool \mbox{\hyperlink{classAP__Motors_a94c072ec64aaa56e6a4eb5e8b73322b1}{is\+\_\+digital\+\_\+pwm\+\_\+type}} () const
+\item 
+bool \mbox{\hyperlink{classAP__Motors_a4a29d17ab23563e5ce8906651ef5d136}{is\+\_\+brushed\+\_\+pwm\+\_\+type}} () const
+\item 
+bool \mbox{\hyperlink{classAP__Motors_affa88f330bf7f40eaf2ffa354ec4ebc3}{is\+\_\+normal\+\_\+pwm\+\_\+type}} () const
+\item 
+MAV\+\_\+\+TYPE \mbox{\hyperlink{classAP__Motors_a8c3f56f34080090dcda751a4cdf9cd50}{get\+\_\+frame\+\_\+mav\+\_\+type}} () const
+\item 
+virtual void \mbox{\hyperlink{classAP__Motors_aaa7607c19a1ce444330aee972dd925ef}{rc\+\_\+write}} (uint8\+\_\+t chan, uint16\+\_\+t pwm)
+\item 
+bool \mbox{\hyperlink{classAP__Motors_a53a8b77d0ba8591df910514d10aa12a1}{has\+\_\+option}} (\mbox{\hyperlink{classAP__Motors_a49e58c7c2c9d95662f8dfcca7c307d8b}{Motor\+Options}} option)
+\end{DoxyCompactItemize}
+\doxysubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static \mbox{\hyperlink{classAP__Motors}{AP\+\_\+\+Motors}} $\ast$ \mbox{\hyperlink{classAP__Motors_a2b138e26b0f09ccfa71563de44e61898}{get\+\_\+singleton}} (void)
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classThrust__Linearization}{Thrust\+\_\+\+Linearization}} \mbox{\hyperlink{classAP__MotorsMulticopter_a43c050b60dd20c37292dbe9d7c0fb41f}{thr\+\_\+lin}} \{$\ast$this\}
+\item 
+struct \mbox{\hyperlink{structAP__Motors_1_1AP__Motors__limit}{AP\+\_\+\+Motors\+::\+AP\+\_\+\+Motors\+\_\+limit}} \mbox{\hyperlink{classAP__Motors_aafeb2d0a52ac147cb7a06d82cbd9ec2a}{limit}}
+\end{DoxyCompactItemize}
+\doxysubsection*{Static Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+static const struct \mbox{\hyperlink{structAP__Param_1_1GroupInfo}{AP\+\_\+\+Param\+::\+Group\+Info}} \mbox{\hyperlink{classAP__MotorsMulticopter_a27091a3370d21951643607b922c9dcbf}{var\+\_\+info}} \mbox{[}$\,$\mbox{]}
+\end{DoxyCompactItemize}
+\doxysubsection*{Protected Types}
+\begin{DoxyCompactItemize}
+\item 
+enum \mbox{\hyperlink{classAP__MotorsMulticopter_aab631e7607a1142841eeff1df1d94313}{Hover\+Learn}} \{ \mbox{\hyperlink{classAP__MotorsMulticopter_aab631e7607a1142841eeff1df1d94313a9b4ae7dde91a1d62fb1728836e2f239b}{HOVER\+\_\+\+LEARN\+\_\+\+DISABLED}} = 0
+, \mbox{\hyperlink{classAP__MotorsMulticopter_aab631e7607a1142841eeff1df1d94313af35aa9196ffee21c970d3823adbf55e0}{HOVER\+\_\+\+LEARN\+\_\+\+ONLY}} = 1
+, \mbox{\hyperlink{classAP__MotorsMulticopter_aab631e7607a1142841eeff1df1d94313aaea527391d1a442d3d520ac1814b37ab}{HOVER\+\_\+\+LEARN\+\_\+\+AND\+\_\+\+SAVE}} = 2
+ \}
+\item 
+enum class \mbox{\hyperlink{classAP__Motors_a78d9073e04558be4c34a011e20eb8d90}{PWMType}} \+: uint8\+\_\+t \{ \newline
+\mbox{\hyperlink{classAP__Motors_a78d9073e04558be4c34a011e20eb8d90a1e23852820b9154316c7c06e2b7ba051}{NORMAL}} = 0
+, \mbox{\hyperlink{classAP__Motors_a78d9073e04558be4c34a011e20eb8d90ae875b67b322212bf81da51e697bc4450}{ONESHOT}} = 1
+, \mbox{\hyperlink{classAP__Motors_a78d9073e04558be4c34a011e20eb8d90ae56100e1a79de34c84c9b98897d30055}{ONESHOT125}} = 2
+, \mbox{\hyperlink{classAP__Motors_a78d9073e04558be4c34a011e20eb8d90a09f84fa1a2116a4dda0b802eb5e5ed69}{BRUSHED}} = 3
+, \newline
+\mbox{\hyperlink{classAP__Motors_a78d9073e04558be4c34a011e20eb8d90a3129cdbef0863d4350354ce6828a2881}{DSHOT150}} = 4
+, \mbox{\hyperlink{classAP__Motors_a78d9073e04558be4c34a011e20eb8d90adc4d152b16faad2ae67825fedb78d76f}{DSHOT300}} = 5
+, \mbox{\hyperlink{classAP__Motors_a78d9073e04558be4c34a011e20eb8d90af871df4bf8478469da9d858d986e0f9e}{DSHOT600}} = 6
+, \mbox{\hyperlink{classAP__Motors_a78d9073e04558be4c34a011e20eb8d90ac921517686276364cd8ee23530cb3ae8}{DSHOT1200}} = 7
+, \newline
+\mbox{\hyperlink{classAP__Motors_a78d9073e04558be4c34a011e20eb8d90a5393cb0583e763ac818ce035d419bbf2}{PWM\+\_\+\+RANGE}} = 8
+, \mbox{\hyperlink{classAP__Motors_a78d9073e04558be4c34a011e20eb8d90aab63075c5247bb8018d6ea839b7e607e}{PWM\+\_\+\+ANGLE}} = 9
+ \}
+\end{DoxyCompactItemize}
+\doxysubsection*{Protected Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classAP__MotorsTailsitter_a77524bd10bf916c603d20f9baf871fc1}{output\+\_\+armed\+\_\+stabilizing}} () override
+\item 
+const char $\ast$ \mbox{\hyperlink{classAP__MotorsTailsitter_abe16b1619416a32cae27aa465f853c45}{\+\_\+get\+\_\+frame\+\_\+string}} () const override
+\item 
+void \mbox{\hyperlink{classAP__MotorsTailsitter_a539139b3fb23cc6823c4f814d1ea4e3f}{\+\_\+output\+\_\+test\+\_\+seq}} (uint8\+\_\+t motor\+\_\+seq, int16\+\_\+t pwm) override
+\item 
+void \mbox{\hyperlink{classAP__MotorsMulticopter_a5f8d52cbd1cd93c53f81767a3ad3d3bf}{output\+\_\+logic}} ()
+\item 
+virtual void \mbox{\hyperlink{classAP__MotorsMulticopter_af61b42846811c6656d4695afd8896b1e}{update\+\_\+throttle\+\_\+filter}} () override
+\item 
+virtual float \mbox{\hyperlink{classAP__MotorsMulticopter_a19f40d1fe87f44055e2ee89b9470d11c}{get\+\_\+current\+\_\+limit\+\_\+max\+\_\+throttle}} ()
+\item 
+int16\+\_\+t \mbox{\hyperlink{classAP__MotorsMulticopter_a4fc4ddc81933c588b23c0187d3e25b4f}{output\+\_\+to\+\_\+pwm}} (float \+\_\+actuator\+\_\+output)
+\item 
+void \mbox{\hyperlink{classAP__MotorsMulticopter_a84877635eab3b095207964c8ed011779}{set\+\_\+actuator\+\_\+with\+\_\+slew}} (float \&actuator\+\_\+output, float input)
+\item 
+float \mbox{\hyperlink{classAP__MotorsMulticopter_a18fe1eb1e18d225e451033ec0c28d2d9}{actuator\+\_\+spin\+\_\+up\+\_\+to\+\_\+ground\+\_\+idle}} () const
+\item 
+virtual void \mbox{\hyperlink{classAP__MotorsMulticopter_abea2f7f648045f53f31eab0fc26a3ad8}{thrust\+\_\+compensation}} (void)
+\item 
+virtual void \mbox{\hyperlink{classAP__MotorsMulticopter_aa257b38145c98531f69e438af3158489}{output\+\_\+boost\+\_\+throttle}} (void)
+\item 
+virtual void \mbox{\hyperlink{classAP__MotorsMulticopter_aa21f1725665dc23764d00996cfac3f9c}{output\+\_\+rpyt}} (void)
+\item 
+void \mbox{\hyperlink{classAP__MotorsMulticopter_aa0bb8c5b9fc711148b209b20c95bb1a8}{save\+\_\+params\+\_\+on\+\_\+disarm}} () override
+\item 
+void \mbox{\hyperlink{classAP__MotorsMulticopter_af36215b7f9feb3fe51991ae88db36974}{update\+\_\+external\+\_\+limits}} ()
+\item 
+bool \mbox{\hyperlink{classAP__MotorsMulticopter_a2c18e1833c25d5f9a85efacf2df3df6c}{motor\+\_\+enabled\+\_\+mask}} (uint8\+\_\+t i) const
+\item 
+virtual void \mbox{\hyperlink{classAP__Motors_a51384f220b671edba943b329dfa1bc7b}{rc\+\_\+write\+\_\+angle}} (uint8\+\_\+t chan, int16\+\_\+t angle\+\_\+cd)
+\item 
+virtual void \mbox{\hyperlink{classAP__Motors_a3d84a895c644d34e7fe78d7301ccf534}{rc\+\_\+set\+\_\+freq}} (uint32\+\_\+t \mbox{\hyperlink{classAP__Motors_a5a71bdf75331d9af799b1ee0ef95834d}{mask}}, uint16\+\_\+t freq\+\_\+hz)
+\item 
+uint32\+\_\+t \mbox{\hyperlink{classAP__Motors_aa280993d255dc9ec475c6ffbb9f3a7a8}{motor\+\_\+mask\+\_\+to\+\_\+srv\+\_\+channel\+\_\+mask}} (uint32\+\_\+t \mbox{\hyperlink{classAP__Motors_a5a71bdf75331d9af799b1ee0ef95834d}{mask}}) const
+\item 
+void \mbox{\hyperlink{classAP__Motors_ad0a73edfaa0d7b5c4f325a823c7781f4}{add\+\_\+motor\+\_\+num}} (int8\+\_\+t motor\+\_\+num)
+\item 
+virtual const char $\ast$ \mbox{\hyperlink{classAP__Motors_aadec98eadaaffdb55ba35fb06d688088}{get\+\_\+type\+\_\+string}} () const
+\end{DoxyCompactItemize}
+\doxysubsection*{Protected Attributes}
+\begin{DoxyCompactItemize}
+\item 
+float \mbox{\hyperlink{classAP__MotorsTailsitter_a1faa79971a0feaa2a73a9ce141ca20a5}{\+\_\+throttle}}
+\item 
+float \mbox{\hyperlink{classAP__MotorsTailsitter_a9105b60e1e8429b66c14682e448e50d9}{\+\_\+tilt\+\_\+left}}
+\item 
+float \mbox{\hyperlink{classAP__MotorsTailsitter_a119c0421aa6246710f62ae2a66eca54d}{\+\_\+tilt\+\_\+right}}
+\item 
+float \mbox{\hyperlink{classAP__MotorsTailsitter_ad3a2e760cbdad728079dac7dd14d9e37}{\+\_\+thrust\+\_\+left}}
+\item 
+float \mbox{\hyperlink{classAP__MotorsTailsitter_a201f12aec20107289a555a1f19a36de1}{\+\_\+thrust\+\_\+right}}
+\item 
+float \mbox{\hyperlink{classAP__MotorsTailsitter_a07711aa334bcee36fa19314878461dae}{\+\_\+external\+\_\+min\+\_\+throttle}}
+\item 
+bool \mbox{\hyperlink{classAP__MotorsTailsitter_ac52cc18739d1b0cbc3617301a327c023}{\+\_\+has\+\_\+diff\+\_\+thrust}}
+\item 
+AP\+\_\+\+Int16 \mbox{\hyperlink{classAP__MotorsMulticopter_a6f5056fbb20e1288b2a26df4bddd3443}{\+\_\+yaw\+\_\+headroom}}
+\item 
+AP\+\_\+\+Float \mbox{\hyperlink{classAP__MotorsMulticopter_a403d0412732761ac158305fab338b87b}{\+\_\+slew\+\_\+up\+\_\+time}}
+\item 
+AP\+\_\+\+Float \mbox{\hyperlink{classAP__MotorsMulticopter_a8896bd0f362c46a8d98ea788722b3746}{\+\_\+slew\+\_\+dn\+\_\+time}}
+\item 
+AP\+\_\+\+Float \mbox{\hyperlink{classAP__MotorsMulticopter_a057815da8efb29e7cd77a350f55c9816}{\+\_\+safe\+\_\+time}}
+\item 
+AP\+\_\+\+Float \mbox{\hyperlink{classAP__MotorsMulticopter_a77c1ff331cafb2714b9300609cc504a6}{\+\_\+spin\+\_\+arm}}
+\item 
+AP\+\_\+\+Float \mbox{\hyperlink{classAP__MotorsMulticopter_ad2f48ce71f2d8580c8ce1f71db709705}{\+\_\+batt\+\_\+current\+\_\+max}}
+\item 
+AP\+\_\+\+Float \mbox{\hyperlink{classAP__MotorsMulticopter_a46a6ac68e9d4369cad9c739217140b33}{\+\_\+batt\+\_\+current\+\_\+time\+\_\+constant}}
+\item 
+AP\+\_\+\+Int16 \mbox{\hyperlink{classAP__MotorsMulticopter_ae74ee41be64dac44815d29f54a054312}{\+\_\+pwm\+\_\+min}}
+\item 
+AP\+\_\+\+Int16 \mbox{\hyperlink{classAP__MotorsMulticopter_ad5e9b8c6be7ebded8f22c62e979c3b2e}{\+\_\+pwm\+\_\+max}}
+\item 
+AP\+\_\+\+Float \mbox{\hyperlink{classAP__MotorsMulticopter_ac309c6e88a889837d3536fd6166168e5}{\+\_\+throttle\+\_\+hover}}
+\item 
+AP\+\_\+\+Int8 \mbox{\hyperlink{classAP__MotorsMulticopter_a4e87cbecd09e1a7468f19313011c8ca6}{\+\_\+throttle\+\_\+hover\+\_\+learn}}
+\item 
+AP\+\_\+\+Int8 \mbox{\hyperlink{classAP__MotorsMulticopter_a126502cd7e4a7a8e347fdbac44266781}{\+\_\+disarm\+\_\+disable\+\_\+pwm}}
+\item 
+AP\+\_\+\+Float \mbox{\hyperlink{classAP__MotorsMulticopter_a3796554b5a61fec22fafb3e97369be68}{\+\_\+yaw\+\_\+servo\+\_\+angle\+\_\+max\+\_\+deg}}
+\item 
+AP\+\_\+\+Float \mbox{\hyperlink{classAP__MotorsMulticopter_af805d7e7db1f5be6adff0feb7a06498b}{\+\_\+spool\+\_\+up\+\_\+time}}
+\item 
+AP\+\_\+\+Float \mbox{\hyperlink{classAP__MotorsMulticopter_a326b0a089d46e6977dfca188542b7626}{\+\_\+spool\+\_\+down\+\_\+time}}
+\item 
+AP\+\_\+\+Float \mbox{\hyperlink{classAP__MotorsMulticopter_a1259c447b2c55514265bce077b0174df}{\+\_\+idle\+\_\+time\+\_\+delay\+\_\+s}}
+\item 
+AP\+\_\+\+Float \mbox{\hyperlink{classAP__MotorsMulticopter_a32bd5411400bb54287833864bc4a187d}{\+\_\+boost\+\_\+scale}}
+\item 
+bool \mbox{\hyperlink{classAP__MotorsMulticopter_a8957d4e6fb4f810b49ba358df6b05be8}{motor\+\_\+enabled}} \mbox{[}\mbox{\hyperlink{AP__Motors__config_8h_ae0f0d1fa666b0d89a3f3f582d92f8739}{AP\+\_\+\+MOTORS\+\_\+\+MAX\+\_\+\+NUM\+\_\+\+MOTORS}}\mbox{]}
+\item 
+float \mbox{\hyperlink{classAP__MotorsMulticopter_aed95c49b122e132d0ee9e0fce40cdefd}{\+\_\+spin\+\_\+up\+\_\+ratio}}
+\item 
+float \mbox{\hyperlink{classAP__MotorsMulticopter_a8cd2b20bfe03e6101f9f52dcddb831ec}{\+\_\+idle\+\_\+time}}
+\item 
+float \mbox{\hyperlink{classAP__MotorsMulticopter_a06a331dc3c19f0bb1cb6d809d03229f4}{\+\_\+throttle\+\_\+limit}}
+\item 
+float \mbox{\hyperlink{classAP__MotorsMulticopter_acc5d0b12d2814fe89748a41b37d2a90c}{\+\_\+throttle\+\_\+thrust\+\_\+max}}
+\item 
+float \mbox{\hyperlink{classAP__MotorsMulticopter_a98cdb6033c9c05f692599be9ef6f6b47}{\+\_\+disarm\+\_\+safe\+\_\+timer}}
+\item 
+thrust\+\_\+compensation\+\_\+fn\+\_\+t \mbox{\hyperlink{classAP__MotorsMulticopter_a80e1ead437a1bd8e39c33de1e4136c1e}{\+\_\+thrust\+\_\+compensation\+\_\+callback}}
+\item 
+float \mbox{\hyperlink{classAP__MotorsMulticopter_a0b0b12c581ef8440aa44e6edca7e43eb}{\+\_\+actuator}} \mbox{[}\mbox{\hyperlink{AP__Motors__config_8h_ae0f0d1fa666b0d89a3f3f582d92f8739}{AP\+\_\+\+MOTORS\+\_\+\+MAX\+\_\+\+NUM\+\_\+\+MOTORS}}\mbox{]}
+\item 
+uint32\+\_\+t \mbox{\hyperlink{classAP__MotorsMulticopter_a350e0c8911ba8c15e9ac5981125986ba}{\+\_\+motor\+\_\+mask\+\_\+override}}
+\item 
+float \mbox{\hyperlink{classAP__Motors_ad343274f8ea59c52fa9a80f3e5444ecd}{\+\_\+dt\+\_\+s}}
+\item 
+uint16\+\_\+t \mbox{\hyperlink{classAP__Motors_a54a436586a970d55788b909fc69d7a0c}{\+\_\+speed\+\_\+hz}}
+\item 
+float \mbox{\hyperlink{classAP__Motors_a191acbe0acedd563d2740eb25d150a17}{\+\_\+roll\+\_\+in}}
+\item 
+float \mbox{\hyperlink{classAP__Motors_a31932da372a0d7127d04df7f73d89799}{\+\_\+roll\+\_\+in\+\_\+ff}}
+\item 
+float \mbox{\hyperlink{classAP__Motors_a1f4b25d114f7a8612364bb020e77cc67}{\+\_\+pitch\+\_\+in}}
+\item 
+float \mbox{\hyperlink{classAP__Motors_a7b6a010a68f9018df5c2fa9d94de06cd}{\+\_\+pitch\+\_\+in\+\_\+ff}}
+\item 
+float \mbox{\hyperlink{classAP__Motors_ad4cc725aa3bc4553ed41ce186b5e520a}{\+\_\+yaw\+\_\+in}}
+\item 
+float \mbox{\hyperlink{classAP__Motors_af6e971d54639748f3eaf83808335ef03}{\+\_\+yaw\+\_\+in\+\_\+ff}}
+\item 
+float \mbox{\hyperlink{classAP__Motors_a9a7557ad22f599c217ae7fe237f0ddae}{\+\_\+throttle\+\_\+in}}
+\item 
+float \mbox{\hyperlink{classAP__Motors_a3be8d1c96de3c2060f37ab363c416543}{\+\_\+throttle\+\_\+out}}
+\item 
+float \mbox{\hyperlink{classAP__Motors_a314f4efcd75115e07c6689e770ae79a2}{\+\_\+throttle\+\_\+slew\+\_\+rate}}
+\item 
+float \mbox{\hyperlink{classAP__Motors_a08fc2aea427bb0ca9482cd9d6f306316}{\+\_\+forward\+\_\+in}}
+\item 
+float \mbox{\hyperlink{classAP__Motors_a2cccdf469c7e4013bffe86043b25599c}{\+\_\+lateral\+\_\+in}}
+\item 
+float \mbox{\hyperlink{classAP__Motors_af371ace0ef5ccc581b3a8a8712ea2111}{\+\_\+throttle\+\_\+avg\+\_\+max}}
+\item 
+Low\+Pass\+Filter\+Float \mbox{\hyperlink{classAP__Motors_ab3685c6a458e9d7d763f5b24054484d0}{\+\_\+throttle\+\_\+filter}}
+\item 
+Derivative\+Filter\+Float\+\_\+\+Size7 \mbox{\hyperlink{classAP__Motors_a91dbf8eb9c6e09bf002ce538495baca5}{\+\_\+throttle\+\_\+slew}}
+\item 
+Low\+Pass\+Filter\+Float \mbox{\hyperlink{classAP__Motors_aabc4cb7fc33edb9636d3774a74a6a0c2}{\+\_\+throttle\+\_\+slew\+\_\+filter}}
+\item 
+\mbox{\hyperlink{classAP__Motors_ab25bd74b948cf11cc459665619016b99}{Desired\+Spool\+State}} \mbox{\hyperlink{classAP__Motors_aef72fccfe10aa917d1d0b8a456ec4022}{\+\_\+spool\+\_\+desired}}
+\item 
+\mbox{\hyperlink{classAP__Motors_a100eeeda368fceb91a74f6ec4176bb11}{Spool\+State}} \mbox{\hyperlink{classAP__Motors_aeb6348556f3e0f7ba016c8acaa0e4adc}{\+\_\+spool\+\_\+state}}
+\item 
+uint32\+\_\+t \mbox{\hyperlink{classAP__Motors_a6a6d47498ce453dd8d505e8842cadcf1}{\+\_\+motor\+\_\+fast\+\_\+mask}}
+\item 
+\begin{tabbing}
+xx\=xx\=xx\=xx\=xx\=xx\=xx\=xx\=xx\=\kill
+struct \{\\
+\>uint32\_t \mbox{\hyperlink{classAP__Motors_a5a71bdf75331d9af799b1ee0ef95834d}{mask}}\\
+\>float \mbox{\hyperlink{classAP__Motors_a7f9c4330b282b7ecc886da7beed959ae}{offset}}\\
+\} \mbox{\hyperlink{classAP__Motors_a2eb7c6c361a1c855bf2267d8383e927e}{\_motor\_pwm\_scaled}}\\
+
+\end{tabbing}\item 
+float \mbox{\hyperlink{classAP__Motors_a6627b714d7c1240521ae88004462cb11}{\+\_\+roll\+\_\+radio\+\_\+passthrough}}
+\item 
+float \mbox{\hyperlink{classAP__Motors_ac34130aec7fac1efb41c8faa00b8fa83}{\+\_\+pitch\+\_\+radio\+\_\+passthrough}}
+\item 
+float \mbox{\hyperlink{classAP__Motors_a6712c59a48d46d6af2c7dd6b11a57abb}{\+\_\+throttle\+\_\+radio\+\_\+passthrough}}
+\item 
+float \mbox{\hyperlink{classAP__Motors_aa4803e71998315a2c7fbcdf6321fbe32}{\+\_\+yaw\+\_\+radio\+\_\+passthrough}}
+\item 
+\mbox{\hyperlink{classAP__Enum}{AP\+\_\+\+Enum}}$<$ \mbox{\hyperlink{classAP__Motors_a78d9073e04558be4c34a011e20eb8d90}{PWMType}} $>$ \mbox{\hyperlink{classAP__Motors_aacaddacbc76c70ae7f8251510e0e6ac4}{\+\_\+pwm\+\_\+type}}
+\item 
+bool \mbox{\hyperlink{classAP__Motors_a084258e98d50121d121b19e31e31bee5}{\+\_\+thrust\+\_\+boost}}
+\item 
+bool \mbox{\hyperlink{classAP__Motors_a9ae24aa26e537a047b5c152ff47abc99}{\+\_\+thrust\+\_\+balanced}}
+\item 
+float \mbox{\hyperlink{classAP__Motors_ae63aaa92af8ec2ac407a0e6593bdae2c}{\+\_\+thrust\+\_\+boost\+\_\+ratio}}
+\item 
+AP\+\_\+\+Int16 \mbox{\hyperlink{classAP__Motors_adcfeece8ae2b450fb710b88cab34033e}{\+\_\+options}}
+\item 
+MAV\+\_\+\+TYPE \mbox{\hyperlink{classAP__Motors_ae0d87b2d97a5847884e4925b1a52a872}{\+\_\+mav\+\_\+type}}
+\end{DoxyCompactItemize}
+\doxysubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+bool \mbox{\hyperlink{classAP__Motors_af6c8b956895054c6333b69760c44ddf5}{\+\_\+armed}}
+\item 
+bool \mbox{\hyperlink{classAP__Motors_a3c804cd2c455cb37ded2149c43d66a27}{\+\_\+interlock}}
+\item 
+bool \mbox{\hyperlink{classAP__Motors_ab63632852bb1232dacee76eb04057f00}{\+\_\+initialised\+\_\+ok}}
+\item 
+bool \mbox{\hyperlink{classAP__Motors_a3992f71bba5a538759ca991f00d4e98a}{\+\_\+spoolup\+\_\+block}}
+\end{DoxyCompactItemize}
+\doxysubsection*{Static Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+static \mbox{\hyperlink{classAP__Motors}{AP\+\_\+\+Motors}} $\ast$ \mbox{\hyperlink{classAP__Motors_a1b5bcbc16ef3ab3aa7c6cd4a8c354e8c}{\+\_\+singleton}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Member Enumeration Documentation}
+\mbox{\Hypertarget{classAP__Motors_ab25bd74b948cf11cc459665619016b99}\label{classAP__Motors_ab25bd74b948cf11cc459665619016b99}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!DesiredSpoolState@{DesiredSpoolState}}
+\index{DesiredSpoolState@{DesiredSpoolState}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{DesiredSpoolState}{DesiredSpoolState}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{classAP__Motors_ab25bd74b948cf11cc459665619016b99}{AP\+\_\+\+Motors\+::\+Desired\+Spool\+State}} \+: uint8\+\_\+t\hspace{0.3cm}{\ttfamily [strong]}, {\ttfamily [inherited]}}
+
+\begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{SHUT\_DOWN@{SHUT\_DOWN}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!SHUT\_DOWN@{SHUT\_DOWN}}}\mbox{\Hypertarget{classAP__Motors_ab25bd74b948cf11cc459665619016b99a7e129e38b98ca1e41fa3861938d6c0e2}\label{classAP__Motors_ab25bd74b948cf11cc459665619016b99a7e129e38b98ca1e41fa3861938d6c0e2}} 
+SHUT\+\_\+\+DOWN&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GROUND\_IDLE@{GROUND\_IDLE}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!GROUND\_IDLE@{GROUND\_IDLE}}}\mbox{\Hypertarget{classAP__Motors_ab25bd74b948cf11cc459665619016b99adcf419d8df609385bfcde58697857178}\label{classAP__Motors_ab25bd74b948cf11cc459665619016b99adcf419d8df609385bfcde58697857178}} 
+GROUND\+\_\+\+IDLE&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{THROTTLE\_UNLIMITED@{THROTTLE\_UNLIMITED}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!THROTTLE\_UNLIMITED@{THROTTLE\_UNLIMITED}}}\mbox{\Hypertarget{classAP__Motors_ab25bd74b948cf11cc459665619016b99aa70e75e89c86a67aea72b59d4f6fcedb}\label{classAP__Motors_ab25bd74b948cf11cc459665619016b99aa70e75e89c86a67aea72b59d4f6fcedb}} 
+THROTTLE\+\_\+\+UNLIMITED&\\
+\hline
+
+\end{DoxyEnumFields}
+\mbox{\Hypertarget{classAP__MotorsMulticopter_aab631e7607a1142841eeff1df1d94313}\label{classAP__MotorsMulticopter_aab631e7607a1142841eeff1df1d94313}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!HoverLearn@{HoverLearn}}
+\index{HoverLearn@{HoverLearn}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{HoverLearn}{HoverLearn}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{classAP__MotorsMulticopter_aab631e7607a1142841eeff1df1d94313}{AP\+\_\+\+Motors\+Multicopter\+::\+Hover\+Learn}}\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{HOVER\_LEARN\_DISABLED@{HOVER\_LEARN\_DISABLED}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!HOVER\_LEARN\_DISABLED@{HOVER\_LEARN\_DISABLED}}}\mbox{\Hypertarget{classAP__MotorsMulticopter_aab631e7607a1142841eeff1df1d94313a9b4ae7dde91a1d62fb1728836e2f239b}\label{classAP__MotorsMulticopter_aab631e7607a1142841eeff1df1d94313a9b4ae7dde91a1d62fb1728836e2f239b}} 
+HOVER\+\_\+\+LEARN\+\_\+\+DISABLED&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{HOVER\_LEARN\_ONLY@{HOVER\_LEARN\_ONLY}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!HOVER\_LEARN\_ONLY@{HOVER\_LEARN\_ONLY}}}\mbox{\Hypertarget{classAP__MotorsMulticopter_aab631e7607a1142841eeff1df1d94313af35aa9196ffee21c970d3823adbf55e0}\label{classAP__MotorsMulticopter_aab631e7607a1142841eeff1df1d94313af35aa9196ffee21c970d3823adbf55e0}} 
+HOVER\+\_\+\+LEARN\+\_\+\+ONLY&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{HOVER\_LEARN\_AND\_SAVE@{HOVER\_LEARN\_AND\_SAVE}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!HOVER\_LEARN\_AND\_SAVE@{HOVER\_LEARN\_AND\_SAVE}}}\mbox{\Hypertarget{classAP__MotorsMulticopter_aab631e7607a1142841eeff1df1d94313aaea527391d1a442d3d520ac1814b37ab}\label{classAP__MotorsMulticopter_aab631e7607a1142841eeff1df1d94313aaea527391d1a442d3d520ac1814b37ab}} 
+HOVER\+\_\+\+LEARN\+\_\+\+AND\+\_\+\+SAVE&\\
+\hline
+
+\end{DoxyEnumFields}
+\mbox{\Hypertarget{classAP__Motors_a67c3d8b0e216ff11e444992571fa10c3}\label{classAP__Motors_a67c3d8b0e216ff11e444992571fa10c3}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!motor\_frame\_class@{motor\_frame\_class}}
+\index{motor\_frame\_class@{motor\_frame\_class}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{motor\_frame\_class}{motor\_frame\_class}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{classAP__Motors_a67c3d8b0e216ff11e444992571fa10c3}{AP\+\_\+\+Motors\+::motor\+\_\+frame\+\_\+class}}\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MOTOR\_FRAME\_UNDEFINED@{MOTOR\_FRAME\_UNDEFINED}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!MOTOR\_FRAME\_UNDEFINED@{MOTOR\_FRAME\_UNDEFINED}}}\mbox{\Hypertarget{classAP__Motors_a67c3d8b0e216ff11e444992571fa10c3a9b6d7c778a455a2c0b38e65282d4eadb}\label{classAP__Motors_a67c3d8b0e216ff11e444992571fa10c3a9b6d7c778a455a2c0b38e65282d4eadb}} 
+MOTOR\+\_\+\+FRAME\+\_\+\+UNDEFINED&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MOTOR\_FRAME\_QUAD@{MOTOR\_FRAME\_QUAD}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!MOTOR\_FRAME\_QUAD@{MOTOR\_FRAME\_QUAD}}}\mbox{\Hypertarget{classAP__Motors_a67c3d8b0e216ff11e444992571fa10c3aff8539961fe2c5ca7a64d5e75654e26a}\label{classAP__Motors_a67c3d8b0e216ff11e444992571fa10c3aff8539961fe2c5ca7a64d5e75654e26a}} 
+MOTOR\+\_\+\+FRAME\+\_\+\+QUAD&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MOTOR\_FRAME\_HEXA@{MOTOR\_FRAME\_HEXA}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!MOTOR\_FRAME\_HEXA@{MOTOR\_FRAME\_HEXA}}}\mbox{\Hypertarget{classAP__Motors_a67c3d8b0e216ff11e444992571fa10c3ac21375cba0061a48e76100f85787100b}\label{classAP__Motors_a67c3d8b0e216ff11e444992571fa10c3ac21375cba0061a48e76100f85787100b}} 
+MOTOR\+\_\+\+FRAME\+\_\+\+HEXA&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MOTOR\_FRAME\_OCTA@{MOTOR\_FRAME\_OCTA}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!MOTOR\_FRAME\_OCTA@{MOTOR\_FRAME\_OCTA}}}\mbox{\Hypertarget{classAP__Motors_a67c3d8b0e216ff11e444992571fa10c3a286d13bb7729681289b089a4134af039}\label{classAP__Motors_a67c3d8b0e216ff11e444992571fa10c3a286d13bb7729681289b089a4134af039}} 
+MOTOR\+\_\+\+FRAME\+\_\+\+OCTA&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MOTOR\_FRAME\_OCTAQUAD@{MOTOR\_FRAME\_OCTAQUAD}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!MOTOR\_FRAME\_OCTAQUAD@{MOTOR\_FRAME\_OCTAQUAD}}}\mbox{\Hypertarget{classAP__Motors_a67c3d8b0e216ff11e444992571fa10c3acd963f0d29884b5d1745bcda50377c93}\label{classAP__Motors_a67c3d8b0e216ff11e444992571fa10c3acd963f0d29884b5d1745bcda50377c93}} 
+MOTOR\+\_\+\+FRAME\+\_\+\+OCTAQUAD&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MOTOR\_FRAME\_Y6@{MOTOR\_FRAME\_Y6}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!MOTOR\_FRAME\_Y6@{MOTOR\_FRAME\_Y6}}}\mbox{\Hypertarget{classAP__Motors_a67c3d8b0e216ff11e444992571fa10c3a19eef9ab0b67b1e5f63cd52ef578b6e3}\label{classAP__Motors_a67c3d8b0e216ff11e444992571fa10c3a19eef9ab0b67b1e5f63cd52ef578b6e3}} 
+MOTOR\+\_\+\+FRAME\+\_\+\+Y6&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MOTOR\_FRAME\_HELI@{MOTOR\_FRAME\_HELI}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!MOTOR\_FRAME\_HELI@{MOTOR\_FRAME\_HELI}}}\mbox{\Hypertarget{classAP__Motors_a67c3d8b0e216ff11e444992571fa10c3a7191c8771005a12bbda261b3aecc51e5}\label{classAP__Motors_a67c3d8b0e216ff11e444992571fa10c3a7191c8771005a12bbda261b3aecc51e5}} 
+MOTOR\+\_\+\+FRAME\+\_\+\+HELI&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MOTOR\_FRAME\_TRI@{MOTOR\_FRAME\_TRI}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!MOTOR\_FRAME\_TRI@{MOTOR\_FRAME\_TRI}}}\mbox{\Hypertarget{classAP__Motors_a67c3d8b0e216ff11e444992571fa10c3aa4fb2007beb9498480de3b8ab22877b1}\label{classAP__Motors_a67c3d8b0e216ff11e444992571fa10c3aa4fb2007beb9498480de3b8ab22877b1}} 
+MOTOR\+\_\+\+FRAME\+\_\+\+TRI&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MOTOR\_FRAME\_SINGLE@{MOTOR\_FRAME\_SINGLE}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!MOTOR\_FRAME\_SINGLE@{MOTOR\_FRAME\_SINGLE}}}\mbox{\Hypertarget{classAP__Motors_a67c3d8b0e216ff11e444992571fa10c3ae41f026ee61c9bec251b7914982e0442}\label{classAP__Motors_a67c3d8b0e216ff11e444992571fa10c3ae41f026ee61c9bec251b7914982e0442}} 
+MOTOR\+\_\+\+FRAME\+\_\+\+SINGLE&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MOTOR\_FRAME\_COAX@{MOTOR\_FRAME\_COAX}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!MOTOR\_FRAME\_COAX@{MOTOR\_FRAME\_COAX}}}\mbox{\Hypertarget{classAP__Motors_a67c3d8b0e216ff11e444992571fa10c3a805c4799bcfeecd8715a38dbc2d3968a}\label{classAP__Motors_a67c3d8b0e216ff11e444992571fa10c3a805c4799bcfeecd8715a38dbc2d3968a}} 
+MOTOR\+\_\+\+FRAME\+\_\+\+COAX&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MOTOR\_FRAME\_TAILSITTER@{MOTOR\_FRAME\_TAILSITTER}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!MOTOR\_FRAME\_TAILSITTER@{MOTOR\_FRAME\_TAILSITTER}}}\mbox{\Hypertarget{classAP__Motors_a67c3d8b0e216ff11e444992571fa10c3ae4de4c40d9e07899a7bb2118adab82be}\label{classAP__Motors_a67c3d8b0e216ff11e444992571fa10c3ae4de4c40d9e07899a7bb2118adab82be}} 
+MOTOR\+\_\+\+FRAME\+\_\+\+TAILSITTER&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MOTOR\_FRAME\_HELI\_DUAL@{MOTOR\_FRAME\_HELI\_DUAL}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!MOTOR\_FRAME\_HELI\_DUAL@{MOTOR\_FRAME\_HELI\_DUAL}}}\mbox{\Hypertarget{classAP__Motors_a67c3d8b0e216ff11e444992571fa10c3ae4bf0ecfd518fe98c48174e63784d2dc}\label{classAP__Motors_a67c3d8b0e216ff11e444992571fa10c3ae4bf0ecfd518fe98c48174e63784d2dc}} 
+MOTOR\+\_\+\+FRAME\+\_\+\+HELI\+\_\+\+DUAL&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MOTOR\_FRAME\_DODECAHEXA@{MOTOR\_FRAME\_DODECAHEXA}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!MOTOR\_FRAME\_DODECAHEXA@{MOTOR\_FRAME\_DODECAHEXA}}}\mbox{\Hypertarget{classAP__Motors_a67c3d8b0e216ff11e444992571fa10c3a3d0d6ee873e20ce30ce5c3bac0bff1f6}\label{classAP__Motors_a67c3d8b0e216ff11e444992571fa10c3a3d0d6ee873e20ce30ce5c3bac0bff1f6}} 
+MOTOR\+\_\+\+FRAME\+\_\+\+DODECAHEXA&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MOTOR\_FRAME\_HELI\_QUAD@{MOTOR\_FRAME\_HELI\_QUAD}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!MOTOR\_FRAME\_HELI\_QUAD@{MOTOR\_FRAME\_HELI\_QUAD}}}\mbox{\Hypertarget{classAP__Motors_a67c3d8b0e216ff11e444992571fa10c3a041c4279b5f92b03b44eba7403768b25}\label{classAP__Motors_a67c3d8b0e216ff11e444992571fa10c3a041c4279b5f92b03b44eba7403768b25}} 
+MOTOR\+\_\+\+FRAME\+\_\+\+HELI\+\_\+\+QUAD&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MOTOR\_FRAME\_DECA@{MOTOR\_FRAME\_DECA}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!MOTOR\_FRAME\_DECA@{MOTOR\_FRAME\_DECA}}}\mbox{\Hypertarget{classAP__Motors_a67c3d8b0e216ff11e444992571fa10c3a63f41946155e834ae1e618f06cb809aa}\label{classAP__Motors_a67c3d8b0e216ff11e444992571fa10c3a63f41946155e834ae1e618f06cb809aa}} 
+MOTOR\+\_\+\+FRAME\+\_\+\+DECA&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MOTOR\_FRAME\_SCRIPTING\_MATRIX@{MOTOR\_FRAME\_SCRIPTING\_MATRIX}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!MOTOR\_FRAME\_SCRIPTING\_MATRIX@{MOTOR\_FRAME\_SCRIPTING\_MATRIX}}}\mbox{\Hypertarget{classAP__Motors_a67c3d8b0e216ff11e444992571fa10c3ab63be75e285701309bfbb72284001fef}\label{classAP__Motors_a67c3d8b0e216ff11e444992571fa10c3ab63be75e285701309bfbb72284001fef}} 
+MOTOR\+\_\+\+FRAME\+\_\+\+SCRIPTING\+\_\+\+MATRIX&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MOTOR\_FRAME\_6DOF\_SCRIPTING@{MOTOR\_FRAME\_6DOF\_SCRIPTING}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!MOTOR\_FRAME\_6DOF\_SCRIPTING@{MOTOR\_FRAME\_6DOF\_SCRIPTING}}}\mbox{\Hypertarget{classAP__Motors_a67c3d8b0e216ff11e444992571fa10c3aeb054d34cfd22bf9f6cb872e8ed1b103}\label{classAP__Motors_a67c3d8b0e216ff11e444992571fa10c3aeb054d34cfd22bf9f6cb872e8ed1b103}} 
+MOTOR\+\_\+\+FRAME\+\_\+6\+DOF\+\_\+\+SCRIPTING&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MOTOR\_FRAME\_DYNAMIC\_SCRIPTING\_MATRIX@{MOTOR\_FRAME\_DYNAMIC\_SCRIPTING\_MATRIX}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!MOTOR\_FRAME\_DYNAMIC\_SCRIPTING\_MATRIX@{MOTOR\_FRAME\_DYNAMIC\_SCRIPTING\_MATRIX}}}\mbox{\Hypertarget{classAP__Motors_a67c3d8b0e216ff11e444992571fa10c3a31cc94ad3a4042acb8c25b50767397a8}\label{classAP__Motors_a67c3d8b0e216ff11e444992571fa10c3a31cc94ad3a4042acb8c25b50767397a8}} 
+MOTOR\+\_\+\+FRAME\+\_\+\+DYNAMIC\+\_\+\+SCRIPTING\+\_\+\+MATRIX&\\
+\hline
+
+\end{DoxyEnumFields}
+\mbox{\Hypertarget{classAP__Motors_aafc151f2cc805a1b17e9ec2cbe36037c}\label{classAP__Motors_aafc151f2cc805a1b17e9ec2cbe36037c}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!motor\_frame\_type@{motor\_frame\_type}}
+\index{motor\_frame\_type@{motor\_frame\_type}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{motor\_frame\_type}{motor\_frame\_type}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{classAP__Motors_aafc151f2cc805a1b17e9ec2cbe36037c}{AP\+\_\+\+Motors\+::motor\+\_\+frame\+\_\+type}}\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MOTOR\_FRAME\_TYPE\_PLUS@{MOTOR\_FRAME\_TYPE\_PLUS}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!MOTOR\_FRAME\_TYPE\_PLUS@{MOTOR\_FRAME\_TYPE\_PLUS}}}\mbox{\Hypertarget{classAP__Motors_aafc151f2cc805a1b17e9ec2cbe36037ca6e03ed854a4113c51d040eb92ff22e8a}\label{classAP__Motors_aafc151f2cc805a1b17e9ec2cbe36037ca6e03ed854a4113c51d040eb92ff22e8a}} 
+MOTOR\+\_\+\+FRAME\+\_\+\+TYPE\+\_\+\+PLUS&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MOTOR\_FRAME\_TYPE\_X@{MOTOR\_FRAME\_TYPE\_X}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!MOTOR\_FRAME\_TYPE\_X@{MOTOR\_FRAME\_TYPE\_X}}}\mbox{\Hypertarget{classAP__Motors_aafc151f2cc805a1b17e9ec2cbe36037ca2c15ec26fa56887f3b5dfbe54ad0e774}\label{classAP__Motors_aafc151f2cc805a1b17e9ec2cbe36037ca2c15ec26fa56887f3b5dfbe54ad0e774}} 
+MOTOR\+\_\+\+FRAME\+\_\+\+TYPE\+\_\+X&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MOTOR\_FRAME\_TYPE\_V@{MOTOR\_FRAME\_TYPE\_V}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!MOTOR\_FRAME\_TYPE\_V@{MOTOR\_FRAME\_TYPE\_V}}}\mbox{\Hypertarget{classAP__Motors_aafc151f2cc805a1b17e9ec2cbe36037ca208990c6e407d055616eb4a35482d952}\label{classAP__Motors_aafc151f2cc805a1b17e9ec2cbe36037ca208990c6e407d055616eb4a35482d952}} 
+MOTOR\+\_\+\+FRAME\+\_\+\+TYPE\+\_\+V&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MOTOR\_FRAME\_TYPE\_H@{MOTOR\_FRAME\_TYPE\_H}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!MOTOR\_FRAME\_TYPE\_H@{MOTOR\_FRAME\_TYPE\_H}}}\mbox{\Hypertarget{classAP__Motors_aafc151f2cc805a1b17e9ec2cbe36037caec5badd48c6be27f3502104f582f574b}\label{classAP__Motors_aafc151f2cc805a1b17e9ec2cbe36037caec5badd48c6be27f3502104f582f574b}} 
+MOTOR\+\_\+\+FRAME\+\_\+\+TYPE\+\_\+H&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MOTOR\_FRAME\_TYPE\_VTAIL@{MOTOR\_FRAME\_TYPE\_VTAIL}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!MOTOR\_FRAME\_TYPE\_VTAIL@{MOTOR\_FRAME\_TYPE\_VTAIL}}}\mbox{\Hypertarget{classAP__Motors_aafc151f2cc805a1b17e9ec2cbe36037cacbd3dd41b785b5dcdcc81d7be3a1e273}\label{classAP__Motors_aafc151f2cc805a1b17e9ec2cbe36037cacbd3dd41b785b5dcdcc81d7be3a1e273}} 
+MOTOR\+\_\+\+FRAME\+\_\+\+TYPE\+\_\+\+VTAIL&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MOTOR\_FRAME\_TYPE\_ATAIL@{MOTOR\_FRAME\_TYPE\_ATAIL}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!MOTOR\_FRAME\_TYPE\_ATAIL@{MOTOR\_FRAME\_TYPE\_ATAIL}}}\mbox{\Hypertarget{classAP__Motors_aafc151f2cc805a1b17e9ec2cbe36037ca320db4f0c8bf73ceeb43d12424e9862b}\label{classAP__Motors_aafc151f2cc805a1b17e9ec2cbe36037ca320db4f0c8bf73ceeb43d12424e9862b}} 
+MOTOR\+\_\+\+FRAME\+\_\+\+TYPE\+\_\+\+ATAIL&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MOTOR\_FRAME\_TYPE\_PLUSREV@{MOTOR\_FRAME\_TYPE\_PLUSREV}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!MOTOR\_FRAME\_TYPE\_PLUSREV@{MOTOR\_FRAME\_TYPE\_PLUSREV}}}\mbox{\Hypertarget{classAP__Motors_aafc151f2cc805a1b17e9ec2cbe36037caec36bd7fdd39f90d1f3d2862b0812665}\label{classAP__Motors_aafc151f2cc805a1b17e9ec2cbe36037caec36bd7fdd39f90d1f3d2862b0812665}} 
+MOTOR\+\_\+\+FRAME\+\_\+\+TYPE\+\_\+\+PLUSREV&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MOTOR\_FRAME\_TYPE\_Y6B@{MOTOR\_FRAME\_TYPE\_Y6B}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!MOTOR\_FRAME\_TYPE\_Y6B@{MOTOR\_FRAME\_TYPE\_Y6B}}}\mbox{\Hypertarget{classAP__Motors_aafc151f2cc805a1b17e9ec2cbe36037ca40effb2ffe4dd56616346d6164156355}\label{classAP__Motors_aafc151f2cc805a1b17e9ec2cbe36037ca40effb2ffe4dd56616346d6164156355}} 
+MOTOR\+\_\+\+FRAME\+\_\+\+TYPE\+\_\+\+Y6B&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MOTOR\_FRAME\_TYPE\_Y6F@{MOTOR\_FRAME\_TYPE\_Y6F}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!MOTOR\_FRAME\_TYPE\_Y6F@{MOTOR\_FRAME\_TYPE\_Y6F}}}\mbox{\Hypertarget{classAP__Motors_aafc151f2cc805a1b17e9ec2cbe36037ca7d55a3a11e3c3edda4abd63f794a23a4}\label{classAP__Motors_aafc151f2cc805a1b17e9ec2cbe36037ca7d55a3a11e3c3edda4abd63f794a23a4}} 
+MOTOR\+\_\+\+FRAME\+\_\+\+TYPE\+\_\+\+Y6F&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MOTOR\_FRAME\_TYPE\_BF\_X@{MOTOR\_FRAME\_TYPE\_BF\_X}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!MOTOR\_FRAME\_TYPE\_BF\_X@{MOTOR\_FRAME\_TYPE\_BF\_X}}}\mbox{\Hypertarget{classAP__Motors_aafc151f2cc805a1b17e9ec2cbe36037caab3c8b01108f58f62d8c736e01a3f400}\label{classAP__Motors_aafc151f2cc805a1b17e9ec2cbe36037caab3c8b01108f58f62d8c736e01a3f400}} 
+MOTOR\+\_\+\+FRAME\+\_\+\+TYPE\+\_\+\+BF\+\_\+X&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MOTOR\_FRAME\_TYPE\_DJI\_X@{MOTOR\_FRAME\_TYPE\_DJI\_X}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!MOTOR\_FRAME\_TYPE\_DJI\_X@{MOTOR\_FRAME\_TYPE\_DJI\_X}}}\mbox{\Hypertarget{classAP__Motors_aafc151f2cc805a1b17e9ec2cbe36037ca67ac9980d271961975d5bd901a7b7b6e}\label{classAP__Motors_aafc151f2cc805a1b17e9ec2cbe36037ca67ac9980d271961975d5bd901a7b7b6e}} 
+MOTOR\+\_\+\+FRAME\+\_\+\+TYPE\+\_\+\+DJI\+\_\+X&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MOTOR\_FRAME\_TYPE\_CW\_X@{MOTOR\_FRAME\_TYPE\_CW\_X}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!MOTOR\_FRAME\_TYPE\_CW\_X@{MOTOR\_FRAME\_TYPE\_CW\_X}}}\mbox{\Hypertarget{classAP__Motors_aafc151f2cc805a1b17e9ec2cbe36037caab83eaee42c5fc22772ad0163bc69677}\label{classAP__Motors_aafc151f2cc805a1b17e9ec2cbe36037caab83eaee42c5fc22772ad0163bc69677}} 
+MOTOR\+\_\+\+FRAME\+\_\+\+TYPE\+\_\+\+CW\+\_\+X&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MOTOR\_FRAME\_TYPE\_I@{MOTOR\_FRAME\_TYPE\_I}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!MOTOR\_FRAME\_TYPE\_I@{MOTOR\_FRAME\_TYPE\_I}}}\mbox{\Hypertarget{classAP__Motors_aafc151f2cc805a1b17e9ec2cbe36037caf874fff201f3811d5fc68bbda6ffb3bd}\label{classAP__Motors_aafc151f2cc805a1b17e9ec2cbe36037caf874fff201f3811d5fc68bbda6ffb3bd}} 
+MOTOR\+\_\+\+FRAME\+\_\+\+TYPE\+\_\+I&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MOTOR\_FRAME\_TYPE\_NYT\_PLUS@{MOTOR\_FRAME\_TYPE\_NYT\_PLUS}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!MOTOR\_FRAME\_TYPE\_NYT\_PLUS@{MOTOR\_FRAME\_TYPE\_NYT\_PLUS}}}\mbox{\Hypertarget{classAP__Motors_aafc151f2cc805a1b17e9ec2cbe36037ca4b17c6bc52c2e90788cab7141f584f22}\label{classAP__Motors_aafc151f2cc805a1b17e9ec2cbe36037ca4b17c6bc52c2e90788cab7141f584f22}} 
+MOTOR\+\_\+\+FRAME\+\_\+\+TYPE\+\_\+\+NYT\+\_\+\+PLUS&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MOTOR\_FRAME\_TYPE\_NYT\_X@{MOTOR\_FRAME\_TYPE\_NYT\_X}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!MOTOR\_FRAME\_TYPE\_NYT\_X@{MOTOR\_FRAME\_TYPE\_NYT\_X}}}\mbox{\Hypertarget{classAP__Motors_aafc151f2cc805a1b17e9ec2cbe36037ca0d8f783a0087d2cfabdeedb92fe7e87a}\label{classAP__Motors_aafc151f2cc805a1b17e9ec2cbe36037ca0d8f783a0087d2cfabdeedb92fe7e87a}} 
+MOTOR\+\_\+\+FRAME\+\_\+\+TYPE\+\_\+\+NYT\+\_\+X&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MOTOR\_FRAME\_TYPE\_BF\_X\_REV@{MOTOR\_FRAME\_TYPE\_BF\_X\_REV}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!MOTOR\_FRAME\_TYPE\_BF\_X\_REV@{MOTOR\_FRAME\_TYPE\_BF\_X\_REV}}}\mbox{\Hypertarget{classAP__Motors_aafc151f2cc805a1b17e9ec2cbe36037ca23fce72bd9ffd7eb776bfab599fc5c4c}\label{classAP__Motors_aafc151f2cc805a1b17e9ec2cbe36037ca23fce72bd9ffd7eb776bfab599fc5c4c}} 
+MOTOR\+\_\+\+FRAME\+\_\+\+TYPE\+\_\+\+BF\+\_\+\+X\+\_\+\+REV&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MOTOR\_FRAME\_TYPE\_Y4@{MOTOR\_FRAME\_TYPE\_Y4}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!MOTOR\_FRAME\_TYPE\_Y4@{MOTOR\_FRAME\_TYPE\_Y4}}}\mbox{\Hypertarget{classAP__Motors_aafc151f2cc805a1b17e9ec2cbe36037cafe7043051ac3fba733c2b70eaf8ce2fc}\label{classAP__Motors_aafc151f2cc805a1b17e9ec2cbe36037cafe7043051ac3fba733c2b70eaf8ce2fc}} 
+MOTOR\+\_\+\+FRAME\+\_\+\+TYPE\+\_\+\+Y4&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MOTOR\_FRAME\_TYPE\_X\_COR@{MOTOR\_FRAME\_TYPE\_X\_COR}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!MOTOR\_FRAME\_TYPE\_X\_COR@{MOTOR\_FRAME\_TYPE\_X\_COR}}}\mbox{\Hypertarget{classAP__Motors_aafc151f2cc805a1b17e9ec2cbe36037ca8ffa762f28f47dba6983edf2fbbe83d9}\label{classAP__Motors_aafc151f2cc805a1b17e9ec2cbe36037ca8ffa762f28f47dba6983edf2fbbe83d9}} 
+MOTOR\+\_\+\+FRAME\+\_\+\+TYPE\+\_\+\+X\+\_\+\+COR&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MOTOR\_FRAME\_TYPE\_CW\_X\_COR@{MOTOR\_FRAME\_TYPE\_CW\_X\_COR}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!MOTOR\_FRAME\_TYPE\_CW\_X\_COR@{MOTOR\_FRAME\_TYPE\_CW\_X\_COR}}}\mbox{\Hypertarget{classAP__Motors_aafc151f2cc805a1b17e9ec2cbe36037ca7be6473d1bf5bb76af2f42cb80989dae}\label{classAP__Motors_aafc151f2cc805a1b17e9ec2cbe36037ca7be6473d1bf5bb76af2f42cb80989dae}} 
+MOTOR\+\_\+\+FRAME\+\_\+\+TYPE\+\_\+\+CW\+\_\+\+X\+\_\+\+COR&\\
+\hline
+
+\end{DoxyEnumFields}
+\mbox{\Hypertarget{classAP__Motors_a49e58c7c2c9d95662f8dfcca7c307d8b}\label{classAP__Motors_a49e58c7c2c9d95662f8dfcca7c307d8b}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!MotorOptions@{MotorOptions}}
+\index{MotorOptions@{MotorOptions}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{MotorOptions}{MotorOptions}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{classAP__Motors_a49e58c7c2c9d95662f8dfcca7c307d8b}{AP\+\_\+\+Motors\+::\+Motor\+Options}} \+: uint8\+\_\+t\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{BATT\_RAW\_VOLTAGE@{BATT\_RAW\_VOLTAGE}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!BATT\_RAW\_VOLTAGE@{BATT\_RAW\_VOLTAGE}}}\mbox{\Hypertarget{classAP__Motors_a49e58c7c2c9d95662f8dfcca7c307d8ba2adcf5a942d3372eb0037aaefdcc004a}\label{classAP__Motors_a49e58c7c2c9d95662f8dfcca7c307d8ba2adcf5a942d3372eb0037aaefdcc004a}} 
+BATT\+\_\+\+RAW\+\_\+\+VOLTAGE&\\
+\hline
+
+\end{DoxyEnumFields}
+\mbox{\Hypertarget{classAP__Motors_a78d9073e04558be4c34a011e20eb8d90}\label{classAP__Motors_a78d9073e04558be4c34a011e20eb8d90}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!PWMType@{PWMType}}
+\index{PWMType@{PWMType}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{PWMType}{PWMType}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{classAP__Motors_a78d9073e04558be4c34a011e20eb8d90}{AP\+\_\+\+Motors\+::\+PWMType}} \+: uint8\+\_\+t\hspace{0.3cm}{\ttfamily [strong]}, {\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{NORMAL@{NORMAL}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!NORMAL@{NORMAL}}}\mbox{\Hypertarget{classAP__Motors_a78d9073e04558be4c34a011e20eb8d90a1e23852820b9154316c7c06e2b7ba051}\label{classAP__Motors_a78d9073e04558be4c34a011e20eb8d90a1e23852820b9154316c7c06e2b7ba051}} 
+NORMAL&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{ONESHOT@{ONESHOT}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!ONESHOT@{ONESHOT}}}\mbox{\Hypertarget{classAP__Motors_a78d9073e04558be4c34a011e20eb8d90ae875b67b322212bf81da51e697bc4450}\label{classAP__Motors_a78d9073e04558be4c34a011e20eb8d90ae875b67b322212bf81da51e697bc4450}} 
+ONESHOT&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{ONESHOT125@{ONESHOT125}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!ONESHOT125@{ONESHOT125}}}\mbox{\Hypertarget{classAP__Motors_a78d9073e04558be4c34a011e20eb8d90ae56100e1a79de34c84c9b98897d30055}\label{classAP__Motors_a78d9073e04558be4c34a011e20eb8d90ae56100e1a79de34c84c9b98897d30055}} 
+ONESHOT125&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{BRUSHED@{BRUSHED}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!BRUSHED@{BRUSHED}}}\mbox{\Hypertarget{classAP__Motors_a78d9073e04558be4c34a011e20eb8d90a09f84fa1a2116a4dda0b802eb5e5ed69}\label{classAP__Motors_a78d9073e04558be4c34a011e20eb8d90a09f84fa1a2116a4dda0b802eb5e5ed69}} 
+BRUSHED&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DSHOT150@{DSHOT150}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!DSHOT150@{DSHOT150}}}\mbox{\Hypertarget{classAP__Motors_a78d9073e04558be4c34a011e20eb8d90a3129cdbef0863d4350354ce6828a2881}\label{classAP__Motors_a78d9073e04558be4c34a011e20eb8d90a3129cdbef0863d4350354ce6828a2881}} 
+DSHOT150&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DSHOT300@{DSHOT300}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!DSHOT300@{DSHOT300}}}\mbox{\Hypertarget{classAP__Motors_a78d9073e04558be4c34a011e20eb8d90adc4d152b16faad2ae67825fedb78d76f}\label{classAP__Motors_a78d9073e04558be4c34a011e20eb8d90adc4d152b16faad2ae67825fedb78d76f}} 
+DSHOT300&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DSHOT600@{DSHOT600}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!DSHOT600@{DSHOT600}}}\mbox{\Hypertarget{classAP__Motors_a78d9073e04558be4c34a011e20eb8d90af871df4bf8478469da9d858d986e0f9e}\label{classAP__Motors_a78d9073e04558be4c34a011e20eb8d90af871df4bf8478469da9d858d986e0f9e}} 
+DSHOT600&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DSHOT1200@{DSHOT1200}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!DSHOT1200@{DSHOT1200}}}\mbox{\Hypertarget{classAP__Motors_a78d9073e04558be4c34a011e20eb8d90ac921517686276364cd8ee23530cb3ae8}\label{classAP__Motors_a78d9073e04558be4c34a011e20eb8d90ac921517686276364cd8ee23530cb3ae8}} 
+DSHOT1200&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{PWM\_RANGE@{PWM\_RANGE}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!PWM\_RANGE@{PWM\_RANGE}}}\mbox{\Hypertarget{classAP__Motors_a78d9073e04558be4c34a011e20eb8d90a5393cb0583e763ac818ce035d419bbf2}\label{classAP__Motors_a78d9073e04558be4c34a011e20eb8d90a5393cb0583e763ac818ce035d419bbf2}} 
+PWM\+\_\+\+RANGE&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{PWM\_ANGLE@{PWM\_ANGLE}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!PWM\_ANGLE@{PWM\_ANGLE}}}\mbox{\Hypertarget{classAP__Motors_a78d9073e04558be4c34a011e20eb8d90aab63075c5247bb8018d6ea839b7e607e}\label{classAP__Motors_a78d9073e04558be4c34a011e20eb8d90aab63075c5247bb8018d6ea839b7e607e}} 
+PWM\+\_\+\+ANGLE&\\
+\hline
+
+\end{DoxyEnumFields}
+\mbox{\Hypertarget{classAP__Motors_a100eeeda368fceb91a74f6ec4176bb11}\label{classAP__Motors_a100eeeda368fceb91a74f6ec4176bb11}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!SpoolState@{SpoolState}}
+\index{SpoolState@{SpoolState}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{SpoolState}{SpoolState}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{classAP__Motors_a100eeeda368fceb91a74f6ec4176bb11}{AP\+\_\+\+Motors\+::\+Spool\+State}} \+: uint8\+\_\+t\hspace{0.3cm}{\ttfamily [strong]}, {\ttfamily [inherited]}}
+
+\begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{SHUT\_DOWN@{SHUT\_DOWN}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!SHUT\_DOWN@{SHUT\_DOWN}}}\mbox{\Hypertarget{classAP__Motors_a100eeeda368fceb91a74f6ec4176bb11a7e129e38b98ca1e41fa3861938d6c0e2}\label{classAP__Motors_a100eeeda368fceb91a74f6ec4176bb11a7e129e38b98ca1e41fa3861938d6c0e2}} 
+SHUT\+\_\+\+DOWN&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GROUND\_IDLE@{GROUND\_IDLE}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!GROUND\_IDLE@{GROUND\_IDLE}}}\mbox{\Hypertarget{classAP__Motors_a100eeeda368fceb91a74f6ec4176bb11adcf419d8df609385bfcde58697857178}\label{classAP__Motors_a100eeeda368fceb91a74f6ec4176bb11adcf419d8df609385bfcde58697857178}} 
+GROUND\+\_\+\+IDLE&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{SPOOLING\_UP@{SPOOLING\_UP}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!SPOOLING\_UP@{SPOOLING\_UP}}}\mbox{\Hypertarget{classAP__Motors_a100eeeda368fceb91a74f6ec4176bb11a6113eb55b67576efc0e9d9d323778a9c}\label{classAP__Motors_a100eeeda368fceb91a74f6ec4176bb11a6113eb55b67576efc0e9d9d323778a9c}} 
+SPOOLING\+\_\+\+UP&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{THROTTLE\_UNLIMITED@{THROTTLE\_UNLIMITED}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!THROTTLE\_UNLIMITED@{THROTTLE\_UNLIMITED}}}\mbox{\Hypertarget{classAP__Motors_a100eeeda368fceb91a74f6ec4176bb11aa70e75e89c86a67aea72b59d4f6fcedb}\label{classAP__Motors_a100eeeda368fceb91a74f6ec4176bb11aa70e75e89c86a67aea72b59d4f6fcedb}} 
+THROTTLE\+\_\+\+UNLIMITED&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{SPOOLING\_DOWN@{SPOOLING\_DOWN}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!SPOOLING\_DOWN@{SPOOLING\_DOWN}}}\mbox{\Hypertarget{classAP__Motors_a100eeeda368fceb91a74f6ec4176bb11a40badbb2bca8336d5c737768cc0db265}\label{classAP__Motors_a100eeeda368fceb91a74f6ec4176bb11a40badbb2bca8336d5c737768cc0db265}} 
+SPOOLING\+\_\+\+DOWN&\\
+\hline
+
+\end{DoxyEnumFields}
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classAP__MotorsTailsitter_a25f660fee6d91be6a2150534df9fda65}\label{classAP__MotorsTailsitter_a25f660fee6d91be6a2150534df9fda65}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{AP\_MotorsTailsitter()}{AP\_MotorsTailsitter()}}
+{\footnotesize\ttfamily AP\+\_\+\+Motors\+Tailsitter\+::\+AP\+\_\+\+Motors\+Tailsitter (\begin{DoxyParamCaption}\item[{uint16\+\_\+t}]{speed\+\_\+hz = {\ttfamily \mbox{\hyperlink{AP__Motors__Class_8h_a519bb8a88917f3d7b8298c223e4509c3}{AP\+\_\+\+MOTORS\+\_\+\+SPEED\+\_\+\+DEFAULT}}} }\end{DoxyParamCaption})}
+
+
+
+Constructor. 
+
+
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classAP__MotorsTailsitter_abe16b1619416a32cae27aa465f853c45}\label{classAP__MotorsTailsitter_abe16b1619416a32cae27aa465f853c45}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_get\_frame\_string@{\_get\_frame\_string}}
+\index{\_get\_frame\_string@{\_get\_frame\_string}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_get\_frame\_string()}{\_get\_frame\_string()}}
+{\footnotesize\ttfamily const char$\ast$ AP\+\_\+\+Motors\+Tailsitter\+::\+\_\+get\+\_\+frame\+\_\+string (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [protected]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classAP__Motors_aa27ad945798a7fdc0e4217eaf86996d7}{AP\+\_\+\+Motors}}.
+
+\mbox{\Hypertarget{classAP__MotorsTailsitter_a539139b3fb23cc6823c4f814d1ea4e3f}\label{classAP__MotorsTailsitter_a539139b3fb23cc6823c4f814d1ea4e3f}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_output\_test\_seq@{\_output\_test\_seq}}
+\index{\_output\_test\_seq@{\_output\_test\_seq}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_output\_test\_seq()}{\_output\_test\_seq()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+Tailsitter\+::\+\_\+output\+\_\+test\+\_\+seq (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{motor\+\_\+seq,  }\item[{int16\+\_\+t}]{pwm }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [protected]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classAP__Motors_ad1b9cc6e3a08dfcd191d1d706aa61ca0}{AP\+\_\+\+Motors}}.
+
+\mbox{\Hypertarget{classAP__MotorsMulticopter_a18fe1eb1e18d225e451033ec0c28d2d9}\label{classAP__MotorsMulticopter_a18fe1eb1e18d225e451033ec0c28d2d9}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!actuator\_spin\_up\_to\_ground\_idle@{actuator\_spin\_up\_to\_ground\_idle}}
+\index{actuator\_spin\_up\_to\_ground\_idle@{actuator\_spin\_up\_to\_ground\_idle}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{actuator\_spin\_up\_to\_ground\_idle()}{actuator\_spin\_up\_to\_ground\_idle()}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+Multicopter\+::actuator\+\_\+spin\+\_\+up\+\_\+to\+\_\+ground\+\_\+idle (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_ad0a73edfaa0d7b5c4f325a823c7781f4}\label{classAP__Motors_ad0a73edfaa0d7b5c4f325a823c7781f4}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!add\_motor\_num@{add\_motor\_num}}
+\index{add\_motor\_num@{add\_motor\_num}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{add\_motor\_num()}{add\_motor\_num()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+::add\+\_\+motor\+\_\+num (\begin{DoxyParamCaption}\item[{int8\+\_\+t}]{motor\+\_\+num }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_a67a133570ae075a874c6522b23c5261b}\label{classAP__Motors_a67a133570ae075a874c6522b23c5261b}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!armed@{armed}}
+\index{armed@{armed}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{armed()}{armed()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily bool AP\+\_\+\+Motors\+::armed (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_a1b5528994f61d6cc7c03fc640bbc376c}\label{classAP__Motors_a1b5528994f61d6cc7c03fc640bbc376c}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!armed@{armed}}
+\index{armed@{armed}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{armed()}{armed()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+::armed (\begin{DoxyParamCaption}\item[{bool}]{arm }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__MotorsMulticopter_abf0ec4dd48a3a90158929805c81ddaf0}\label{classAP__MotorsMulticopter_abf0ec4dd48a3a90158929805c81ddaf0}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!arming\_checks@{arming\_checks}}
+\index{arming\_checks@{arming\_checks}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{arming\_checks()}{arming\_checks()}}
+{\footnotesize\ttfamily bool AP\+\_\+\+Motors\+Multicopter\+::arming\+\_\+checks (\begin{DoxyParamCaption}\item[{size\+\_\+t}]{buflen,  }\item[{char $\ast$}]{buffer }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}, {\ttfamily [inherited]}}
+
+
+
+Reimplemented from \mbox{\hyperlink{classAP__Motors_a6d97fa8cc44d3c460ad4e5d1f065e74a}{AP\+\_\+\+Motors}}.
+
+
+
+Reimplemented in \mbox{\hyperlink{classAP__MotorsTri_ab24be39a9cb5540bec0fcd9424a43277}{AP\+\_\+\+Motors\+Tri}}, and \mbox{\hyperlink{classAP__MotorsSingle_a10b941c0bac8e5c4def90cc82286b339}{AP\+\_\+\+Motors\+Single}}.
+
+\mbox{\Hypertarget{classAP__MotorsMulticopter_a60e3729df449328b132a6c4811eec375}\label{classAP__MotorsMulticopter_a60e3729df449328b132a6c4811eec375}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!check\_mot\_pwm\_params@{check\_mot\_pwm\_params}}
+\index{check\_mot\_pwm\_params@{check\_mot\_pwm\_params}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{check\_mot\_pwm\_params()}{check\_mot\_pwm\_params()}}
+{\footnotesize\ttfamily bool AP\+\_\+\+Motors\+Multicopter\+::check\+\_\+mot\+\_\+pwm\+\_\+params (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__MotorsMulticopter_a9459a97a86566112da6c9f8e443e63b0}\label{classAP__MotorsMulticopter_a9459a97a86566112da6c9f8e443e63b0}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!convert\_pwm\_min\_max\_param@{convert\_pwm\_min\_max\_param}}
+\index{convert\_pwm\_min\_max\_param@{convert\_pwm\_min\_max\_param}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{convert\_pwm\_min\_max\_param()}{convert\_pwm\_min\_max\_param()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+Multicopter\+::convert\+\_\+pwm\+\_\+min\+\_\+max\+\_\+param (\begin{DoxyParamCaption}\item[{int16\+\_\+t}]{radio\+\_\+min,  }\item[{int16\+\_\+t}]{radio\+\_\+max }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__MotorsMulticopter_a8b22d81bcf4a4efe155b4f057c921111}\label{classAP__MotorsMulticopter_a8b22d81bcf4a4efe155b4f057c921111}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!disable\_yaw\_torque@{disable\_yaw\_torque}}
+\index{disable\_yaw\_torque@{disable\_yaw\_torque}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{disable\_yaw\_torque()}{disable\_yaw\_torque()}}
+{\footnotesize\ttfamily virtual void AP\+\_\+\+Motors\+Multicopter\+::disable\+\_\+yaw\+\_\+torque (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}, {\ttfamily [inherited]}}
+
+
+
+Reimplemented in \mbox{\hyperlink{classAP__MotorsMatrix_ae7236be190cbad6e638b9d529546b4b7}{AP\+\_\+\+Motors\+Matrix}}.
+
+\mbox{\Hypertarget{classAP__MotorsMulticopter_a2bf70ef1119a753d8e8f16b3a66fd73e}\label{classAP__MotorsMulticopter_a2bf70ef1119a753d8e8f16b3a66fd73e}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!FUNCTOR\_TYPEDEF@{FUNCTOR\_TYPEDEF}}
+\index{FUNCTOR\_TYPEDEF@{FUNCTOR\_TYPEDEF}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{FUNCTOR\_TYPEDEF()}{FUNCTOR\_TYPEDEF()}}
+{\footnotesize\ttfamily AP\+\_\+\+Motors\+Multicopter\+::\+FUNCTOR\+\_\+\+TYPEDEF (\begin{DoxyParamCaption}\item[{thrust\+\_\+compensation\+\_\+fn\+\_\+t}]{,  }\item[{void}]{,  }\item[{float $\ast$}]{,  }\item[{uint8\+\_\+t}]{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__MotorsMulticopter_a19f40d1fe87f44055e2ee89b9470d11c}\label{classAP__MotorsMulticopter_a19f40d1fe87f44055e2ee89b9470d11c}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!get\_current\_limit\_max\_throttle@{get\_current\_limit\_max\_throttle}}
+\index{get\_current\_limit\_max\_throttle@{get\_current\_limit\_max\_throttle}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{get\_current\_limit\_max\_throttle()}{get\_current\_limit\_max\_throttle()}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+Multicopter\+::get\+\_\+current\+\_\+limit\+\_\+max\+\_\+throttle (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [virtual]}, {\ttfamily [inherited]}}
+
+
+
+Reimplemented in \mbox{\hyperlink{classAP__Motors6DOF_a4233bd8c153f5bcdae0b38e6d1711c34}{AP\+\_\+\+Motors6\+DOF}}.
+
+\mbox{\Hypertarget{classAP__Motors_ab72dcf1a3eadf23de889b667fa746cb7}\label{classAP__Motors_ab72dcf1a3eadf23de889b667fa746cb7}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!get\_desired\_spool\_state@{get\_desired\_spool\_state}}
+\index{get\_desired\_spool\_state@{get\_desired\_spool\_state}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{get\_desired\_spool\_state()}{get\_desired\_spool\_state()}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{classAP__Motors_ab25bd74b948cf11cc459665619016b99}{Desired\+Spool\+State}} AP\+\_\+\+Motors\+::get\+\_\+desired\+\_\+spool\+\_\+state (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_ad58b2e8258d9c54a82c88d5e5e68d494}\label{classAP__Motors_ad58b2e8258d9c54a82c88d5e5e68d494}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!get\_dt\_s@{get\_dt\_s}}
+\index{get\_dt\_s@{get\_dt\_s}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{get\_dt\_s()}{get\_dt\_s()}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+::get\+\_\+dt\+\_\+s (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_a7d469c6517b6204f03150119821b135e}\label{classAP__Motors_a7d469c6517b6204f03150119821b135e}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!get\_forward@{get\_forward}}
+\index{get\_forward@{get\_forward}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{get\_forward()}{get\_forward()}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+::get\+\_\+forward (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_ac2edc1f45e9b0eaabd2a8631ed766b7e}\label{classAP__Motors_ac2edc1f45e9b0eaabd2a8631ed766b7e}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!get\_frame\_and\_type\_string@{get\_frame\_and\_type\_string}}
+\index{get\_frame\_and\_type\_string@{get\_frame\_and\_type\_string}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{get\_frame\_and\_type\_string()}{get\_frame\_and\_type\_string()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+::get\+\_\+frame\+\_\+and\+\_\+type\+\_\+string (\begin{DoxyParamCaption}\item[{char $\ast$}]{buffer,  }\item[{uint8\+\_\+t}]{buflen }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_a8c3f56f34080090dcda751a4cdf9cd50}\label{classAP__Motors_a8c3f56f34080090dcda751a4cdf9cd50}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!get\_frame\_mav\_type@{get\_frame\_mav\_type}}
+\index{get\_frame\_mav\_type@{get\_frame\_mav\_type}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{get\_frame\_mav\_type()}{get\_frame\_mav\_type()}}
+{\footnotesize\ttfamily MAV\+\_\+\+TYPE AP\+\_\+\+Motors\+::get\+\_\+frame\+\_\+mav\+\_\+type (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_a48cb81c5d5eca7fb0bdd935b009c5afc}\label{classAP__Motors_a48cb81c5d5eca7fb0bdd935b009c5afc}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!get\_frame\_string@{get\_frame\_string}}
+\index{get\_frame\_string@{get\_frame\_string}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{get\_frame\_string()}{get\_frame\_string()}}
+{\footnotesize\ttfamily const char $\ast$ AP\+\_\+\+Motors\+::get\+\_\+frame\+\_\+string (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_a5b54fc2816fd4760fd3047cb8e9684aa}\label{classAP__Motors_a5b54fc2816fd4760fd3047cb8e9684aa}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!get\_interlock@{get\_interlock}}
+\index{get\_interlock@{get\_interlock}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{get\_interlock()}{get\_interlock()}}
+{\footnotesize\ttfamily bool AP\+\_\+\+Motors\+::get\+\_\+interlock (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_a68e5a1a72af1d181a69d3f1a69da5a90}\label{classAP__Motors_a68e5a1a72af1d181a69d3f1a69da5a90}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!get\_lateral@{get\_lateral}}
+\index{get\_lateral@{get\_lateral}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{get\_lateral()}{get\_lateral()}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+::get\+\_\+lateral (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_aff7446a6ede4872c7785fb8bbb7e9ee8}\label{classAP__Motors_aff7446a6ede4872c7785fb8bbb7e9ee8}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!get\_lost\_motor@{get\_lost\_motor}}
+\index{get\_lost\_motor@{get\_lost\_motor}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{get\_lost\_motor()}{get\_lost\_motor()}}
+{\footnotesize\ttfamily virtual uint8\+\_\+t AP\+\_\+\+Motors\+::get\+\_\+lost\+\_\+motor (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}, {\ttfamily [inherited]}}
+
+
+
+Reimplemented in \mbox{\hyperlink{classAP__MotorsMatrix_ac271f0db1da668173d85c31ac70ba3e4}{AP\+\_\+\+Motors\+Matrix}}.
+
+\mbox{\Hypertarget{classAP__MotorsTailsitter_a97af03af6714d85710c51df05e761d40}\label{classAP__MotorsTailsitter_a97af03af6714d85710c51df05e761d40}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!get\_motor\_mask@{get\_motor\_mask}}
+\index{get\_motor\_mask@{get\_motor\_mask}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{get\_motor\_mask()}{get\_motor\_mask()}}
+{\footnotesize\ttfamily uint32\+\_\+t AP\+\_\+\+Motors\+Tailsitter\+::get\+\_\+motor\+\_\+mask (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Reimplemented from \mbox{\hyperlink{classAP__MotorsMulticopter_afe35b9ee6494ddb709d082d96f019051}{AP\+\_\+\+Motors\+Multicopter}}.
+
+\mbox{\Hypertarget{classAP__Motors_a761e52f1a7a67a6d22cb581d6c08de08}\label{classAP__Motors_a761e52f1a7a67a6d22cb581d6c08de08}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!get\_pitch@{get\_pitch}}
+\index{get\_pitch@{get\_pitch}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{get\_pitch()}{get\_pitch()}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+::get\+\_\+pitch (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_ade5b0fa257dec62fab61a22b9d6de617}\label{classAP__Motors_ade5b0fa257dec62fab61a22b9d6de617}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!get\_pitch\_factor@{get\_pitch\_factor}}
+\index{get\_pitch\_factor@{get\_pitch\_factor}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{get\_pitch\_factor()}{get\_pitch\_factor()}}
+{\footnotesize\ttfamily virtual float AP\+\_\+\+Motors\+::get\+\_\+pitch\+\_\+factor (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{i }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}, {\ttfamily [inherited]}}
+
+
+
+Reimplemented in \mbox{\hyperlink{classAP__MotorsMatrix_ae0c314a00eaea6599ec6af8e2b8a13ce}{AP\+\_\+\+Motors\+Matrix}}.
+
+\mbox{\Hypertarget{classAP__Motors_a5c85be15af1cfac4790561869a1ad553}\label{classAP__Motors_a5c85be15af1cfac4790561869a1ad553}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!get\_pitch\_ff@{get\_pitch\_ff}}
+\index{get\_pitch\_ff@{get\_pitch\_ff}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{get\_pitch\_ff()}{get\_pitch\_ff()}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+::get\+\_\+pitch\+\_\+ff (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__MotorsMulticopter_a1ab80415887328ea2c714d10000d88aa}\label{classAP__MotorsMulticopter_a1ab80415887328ea2c714d10000d88aa}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!get\_pwm\_output\_max@{get\_pwm\_output\_max}}
+\index{get\_pwm\_output\_max@{get\_pwm\_output\_max}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{get\_pwm\_output\_max()}{get\_pwm\_output\_max()}}
+{\footnotesize\ttfamily int16\+\_\+t AP\+\_\+\+Motors\+Multicopter\+::get\+\_\+pwm\+\_\+output\+\_\+max (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__MotorsMulticopter_a7e7289ea665c236215c2fe1664fee64b}\label{classAP__MotorsMulticopter_a7e7289ea665c236215c2fe1664fee64b}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!get\_pwm\_output\_min@{get\_pwm\_output\_min}}
+\index{get\_pwm\_output\_min@{get\_pwm\_output\_min}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{get\_pwm\_output\_min()}{get\_pwm\_output\_min()}}
+{\footnotesize\ttfamily int16\+\_\+t AP\+\_\+\+Motors\+Multicopter\+::get\+\_\+pwm\+\_\+output\+\_\+min (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__MotorsMulticopter_aadb34c1a5a832a76a600d8c9705e71e1}\label{classAP__MotorsMulticopter_aadb34c1a5a832a76a600d8c9705e71e1}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!get\_raw\_motor\_throttle@{get\_raw\_motor\_throttle}}
+\index{get\_raw\_motor\_throttle@{get\_raw\_motor\_throttle}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{get\_raw\_motor\_throttle()}{get\_raw\_motor\_throttle()}}
+{\footnotesize\ttfamily bool AP\+\_\+\+Motors\+Multicopter\+::get\+\_\+raw\+\_\+motor\+\_\+throttle (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{motor\+\_\+num,  }\item[{float \&}]{thr\+\_\+out }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}, {\ttfamily [inherited]}}
+
+
+
+Reimplemented from \mbox{\hyperlink{classAP__Motors_ace7da3aa75603744bcf7167a5915f966}{AP\+\_\+\+Motors}}.
+
+\mbox{\Hypertarget{classAP__Motors_a9d6fff42778f7a4337b549c76cedfd75}\label{classAP__Motors_a9d6fff42778f7a4337b549c76cedfd75}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!get\_roll@{get\_roll}}
+\index{get\_roll@{get\_roll}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{get\_roll()}{get\_roll()}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+::get\+\_\+roll (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_a003f082ee6445c39cb896ce551eddc02}\label{classAP__Motors_a003f082ee6445c39cb896ce551eddc02}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!get\_roll\_factor@{get\_roll\_factor}}
+\index{get\_roll\_factor@{get\_roll\_factor}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{get\_roll\_factor()}{get\_roll\_factor()}}
+{\footnotesize\ttfamily virtual float AP\+\_\+\+Motors\+::get\+\_\+roll\+\_\+factor (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{i }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}, {\ttfamily [inherited]}}
+
+
+
+Reimplemented in \mbox{\hyperlink{classAP__MotorsTri_aa05777884f29ce30f4ae62bfabd08677}{AP\+\_\+\+Motors\+Tri}}, and \mbox{\hyperlink{classAP__MotorsMatrix_a0f4054a2aa249f97edc3811f7c28247d}{AP\+\_\+\+Motors\+Matrix}}.
+
+\mbox{\Hypertarget{classAP__Motors_aa7fc381a9ffc6718dcd098684b61d4d2}\label{classAP__Motors_aa7fc381a9ffc6718dcd098684b61d4d2}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!get\_roll\_ff@{get\_roll\_ff}}
+\index{get\_roll\_ff@{get\_roll\_ff}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{get\_roll\_ff()}{get\_roll\_ff()}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+::get\+\_\+roll\+\_\+ff (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_a2b138e26b0f09ccfa71563de44e61898}\label{classAP__Motors_a2b138e26b0f09ccfa71563de44e61898}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!get\_singleton@{get\_singleton}}
+\index{get\_singleton@{get\_singleton}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{get\_singleton()}{get\_singleton()}}
+{\footnotesize\ttfamily static \mbox{\hyperlink{classAP__Motors}{AP\+\_\+\+Motors}}$\ast$ AP\+\_\+\+Motors\+::get\+\_\+singleton (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_aed461b51c1823babe3ffcf64e298f6be}\label{classAP__Motors_aed461b51c1823babe3ffcf64e298f6be}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!get\_spool\_state@{get\_spool\_state}}
+\index{get\_spool\_state@{get\_spool\_state}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{get\_spool\_state()}{get\_spool\_state()}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{classAP__Motors_a100eeeda368fceb91a74f6ec4176bb11}{Spool\+State}} AP\+\_\+\+Motors\+::get\+\_\+spool\+\_\+state (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_a747a7b04acca696286b6b05a57d31ace}\label{classAP__Motors_a747a7b04acca696286b6b05a57d31ace}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!get\_spoolup\_block@{get\_spoolup\_block}}
+\index{get\_spoolup\_block@{get\_spoolup\_block}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{get\_spoolup\_block()}{get\_spoolup\_block()}}
+{\footnotesize\ttfamily bool AP\+\_\+\+Motors\+::get\+\_\+spoolup\+\_\+block (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_a7ba8503cfea374e85ff327dbe892f786}\label{classAP__Motors_a7ba8503cfea374e85ff327dbe892f786}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!get\_throttle@{get\_throttle}}
+\index{get\_throttle@{get\_throttle}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{get\_throttle()}{get\_throttle()}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+::get\+\_\+throttle (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__MotorsMulticopter_a2308130f7d6d46a5d5fd04790412bc86}\label{classAP__MotorsMulticopter_a2308130f7d6d46a5d5fd04790412bc86}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!get\_throttle\_avg\_max@{get\_throttle\_avg\_max}}
+\index{get\_throttle\_avg\_max@{get\_throttle\_avg\_max}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{get\_throttle\_avg\_max()}{get\_throttle\_avg\_max()}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+Multicopter\+::get\+\_\+throttle\+\_\+avg\+\_\+max (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_a4a98cf442d7435c6f5a77e4092b290e1}\label{classAP__Motors_a4a98cf442d7435c6f5a77e4092b290e1}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!get\_throttle\_bidirectional@{get\_throttle\_bidirectional}}
+\index{get\_throttle\_bidirectional@{get\_throttle\_bidirectional}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{get\_throttle\_bidirectional()}{get\_throttle\_bidirectional()}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+::get\+\_\+throttle\+\_\+bidirectional (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__MotorsMulticopter_ae4566b45318c5e48ff5f2855cab35919}\label{classAP__MotorsMulticopter_ae4566b45318c5e48ff5f2855cab35919}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!get\_throttle\_hover@{get\_throttle\_hover}}
+\index{get\_throttle\_hover@{get\_throttle\_hover}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{get\_throttle\_hover()}{get\_throttle\_hover()}}
+{\footnotesize\ttfamily virtual float AP\+\_\+\+Motors\+Multicopter\+::get\+\_\+throttle\+\_\+hover (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}, {\ttfamily [inherited]}}
+
+
+
+Implements \mbox{\hyperlink{classAP__Motors_a6641c5398dea1388547dff3db5d95a86}{AP\+\_\+\+Motors}}.
+
+\mbox{\Hypertarget{classAP__Motors_aca41dad63592a9ac1fd8b8e8ae10cec2}\label{classAP__Motors_aca41dad63592a9ac1fd8b8e8ae10cec2}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!get\_throttle\_in@{get\_throttle\_in}}
+\index{get\_throttle\_in@{get\_throttle\_in}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{get\_throttle\_in()}{get\_throttle\_in()}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+::get\+\_\+throttle\+\_\+in (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_a18a5b7f16341a421c9059b071da8cdf0}\label{classAP__Motors_a18a5b7f16341a421c9059b071da8cdf0}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!get\_throttle\_out@{get\_throttle\_out}}
+\index{get\_throttle\_out@{get\_throttle\_out}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{get\_throttle\_out()}{get\_throttle\_out()}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+::get\+\_\+throttle\+\_\+out (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_a1e77d5799cf84a2c84fb98d17d35cebc}\label{classAP__Motors_a1e77d5799cf84a2c84fb98d17d35cebc}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!get\_throttle\_slew\_rate@{get\_throttle\_slew\_rate}}
+\index{get\_throttle\_slew\_rate@{get\_throttle\_slew\_rate}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{get\_throttle\_slew\_rate()}{get\_throttle\_slew\_rate()}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+::get\+\_\+throttle\+\_\+slew\+\_\+rate (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__MotorsMulticopter_a3a853393b94458a6969b129ba83b378e}\label{classAP__MotorsMulticopter_a3a853393b94458a6969b129ba83b378e}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!get\_throttle\_thrust\_max@{get\_throttle\_thrust\_max}}
+\index{get\_throttle\_thrust\_max@{get\_throttle\_thrust\_max}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{get\_throttle\_thrust\_max()}{get\_throttle\_thrust\_max()}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+Multicopter\+::get\+\_\+throttle\+\_\+thrust\+\_\+max (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__MotorsMulticopter_ac742f64058d0cd513126a12a0b141213}\label{classAP__MotorsMulticopter_ac742f64058d0cd513126a12a0b141213}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!get\_thrust@{get\_thrust}}
+\index{get\_thrust@{get\_thrust}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{get\_thrust()}{get\_thrust()}}
+{\footnotesize\ttfamily bool AP\+\_\+\+Motors\+Multicopter\+::get\+\_\+thrust (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{motor\+\_\+num,  }\item[{float \&}]{thr\+\_\+out }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}, {\ttfamily [inherited]}}
+
+
+
+Reimplemented from \mbox{\hyperlink{classAP__Motors_aa5200288d0f7a247821609e03337aa69}{AP\+\_\+\+Motors}}.
+
+\mbox{\Hypertarget{classAP__Motors_a7639f3eff8a90f0fb3f4c49284161722}\label{classAP__Motors_a7639f3eff8a90f0fb3f4c49284161722}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!get\_thrust\_boost@{get\_thrust\_boost}}
+\index{get\_thrust\_boost@{get\_thrust\_boost}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{get\_thrust\_boost()}{get\_thrust\_boost()}}
+{\footnotesize\ttfamily bool AP\+\_\+\+Motors\+::get\+\_\+thrust\+\_\+boost (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_aadec98eadaaffdb55ba35fb06d688088}\label{classAP__Motors_aadec98eadaaffdb55ba35fb06d688088}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!get\_type\_string@{get\_type\_string}}
+\index{get\_type\_string@{get\_type\_string}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{get\_type\_string()}{get\_type\_string()}}
+{\footnotesize\ttfamily virtual const char$\ast$ AP\+\_\+\+Motors\+::get\+\_\+type\+\_\+string (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [protected]}, {\ttfamily [virtual]}, {\ttfamily [inherited]}}
+
+
+
+Reimplemented in \mbox{\hyperlink{classAP__MotorsTri_a60986892fd731d09fdb07880f2d142a9}{AP\+\_\+\+Motors\+Tri}}, and \mbox{\hyperlink{classAP__MotorsMatrix_ac7ff6d47271462dd97db1d0c197bfaba}{AP\+\_\+\+Motors\+Matrix}}.
+
+\mbox{\Hypertarget{classAP__Motors_a9386115b33c9fdb54505d66439963ab4}\label{classAP__Motors_a9386115b33c9fdb54505d66439963ab4}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!get\_yaw@{get\_yaw}}
+\index{get\_yaw@{get\_yaw}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{get\_yaw()}{get\_yaw()}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+::get\+\_\+yaw (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_ad23fb25e730de293bb96b0856d469dac}\label{classAP__Motors_ad23fb25e730de293bb96b0856d469dac}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!get\_yaw\_ff@{get\_yaw\_ff}}
+\index{get\_yaw\_ff@{get\_yaw\_ff}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{get\_yaw\_ff()}{get\_yaw\_ff()}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+::get\+\_\+yaw\+\_\+ff (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__MotorsMulticopter_a262ccf56adf86d15c22fded5f0c2ea28}\label{classAP__MotorsMulticopter_a262ccf56adf86d15c22fded5f0c2ea28}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!get\_yaw\_headroom@{get\_yaw\_headroom}}
+\index{get\_yaw\_headroom@{get\_yaw\_headroom}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{get\_yaw\_headroom()}{get\_yaw\_headroom()}}
+{\footnotesize\ttfamily int16\+\_\+t AP\+\_\+\+Motors\+Multicopter\+::get\+\_\+yaw\+\_\+headroom (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_a53a8b77d0ba8591df910514d10aa12a1}\label{classAP__Motors_a53a8b77d0ba8591df910514d10aa12a1}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!has\_option@{has\_option}}
+\index{has\_option@{has\_option}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{has\_option()}{has\_option()}}
+{\footnotesize\ttfamily bool AP\+\_\+\+Motors\+::has\+\_\+option (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classAP__Motors_a49e58c7c2c9d95662f8dfcca7c307d8b}{Motor\+Options}}}]{option }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__MotorsTailsitter_a347e0e7f661f712e299c52f1f60834b4}\label{classAP__MotorsTailsitter_a347e0e7f661f712e299c52f1f60834b4}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!init@{init}}
+\index{init@{init}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{init()}{init()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+Tailsitter\+::init (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classAP__Motors_a67c3d8b0e216ff11e444992571fa10c3}{motor\+\_\+frame\+\_\+class}}}]{frame\+\_\+class,  }\item[{\mbox{\hyperlink{classAP__Motors_aafc151f2cc805a1b17e9ec2cbe36037c}{motor\+\_\+frame\+\_\+type}}}]{frame\+\_\+type }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classAP__Motors_a9eaa9fa1422a29a54fbf11181cff8f53}{AP\+\_\+\+Motors}}.
+
+\mbox{\Hypertarget{classAP__Motors_af0074799cdb5f87b2db00e01a4556e1b}\label{classAP__Motors_af0074799cdb5f87b2db00e01a4556e1b}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!init\_targets\_on\_arming@{init\_targets\_on\_arming}}
+\index{init\_targets\_on\_arming@{init\_targets\_on\_arming}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{init\_targets\_on\_arming()}{init\_targets\_on\_arming()}}
+{\footnotesize\ttfamily virtual bool AP\+\_\+\+Motors\+::init\+\_\+targets\+\_\+on\+\_\+arming (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}, {\ttfamily [inherited]}}
+
+
+
+Reimplemented in \mbox{\hyperlink{classAP__MotorsHeli_a248286c26f915739cb3044f31fadc6f0}{AP\+\_\+\+Motors\+Heli}}.
+
+\mbox{\Hypertarget{classAP__Motors_a1d624c6828c0843a8475a122d47afaac}\label{classAP__Motors_a1d624c6828c0843a8475a122d47afaac}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!initialised\_ok@{initialised\_ok}}
+\index{initialised\_ok@{initialised\_ok}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{initialised\_ok()}{initialised\_ok()}}
+{\footnotesize\ttfamily bool AP\+\_\+\+Motors\+::initialised\+\_\+ok (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_a4a29d17ab23563e5ce8906651ef5d136}\label{classAP__Motors_a4a29d17ab23563e5ce8906651ef5d136}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!is\_brushed\_pwm\_type@{is\_brushed\_pwm\_type}}
+\index{is\_brushed\_pwm\_type@{is\_brushed\_pwm\_type}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{is\_brushed\_pwm\_type()}{is\_brushed\_pwm\_type()}}
+{\footnotesize\ttfamily bool AP\+\_\+\+Motors\+::is\+\_\+brushed\+\_\+pwm\+\_\+type (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_a94c072ec64aaa56e6a4eb5e8b73322b1}\label{classAP__Motors_a94c072ec64aaa56e6a4eb5e8b73322b1}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!is\_digital\_pwm\_type@{is\_digital\_pwm\_type}}
+\index{is\_digital\_pwm\_type@{is\_digital\_pwm\_type}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{is\_digital\_pwm\_type()}{is\_digital\_pwm\_type()}}
+{\footnotesize\ttfamily bool AP\+\_\+\+Motors\+::is\+\_\+digital\+\_\+pwm\+\_\+type (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__MotorsMulticopter_affa2594fbd591ae8d4e8392b5bced38c}\label{classAP__MotorsMulticopter_affa2594fbd591ae8d4e8392b5bced38c}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!is\_motor\_enabled@{is\_motor\_enabled}}
+\index{is\_motor\_enabled@{is\_motor\_enabled}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{is\_motor\_enabled()}{is\_motor\_enabled()}}
+{\footnotesize\ttfamily bool AP\+\_\+\+Motors\+Multicopter\+::is\+\_\+motor\+\_\+enabled (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{i }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}, {\ttfamily [inherited]}}
+
+
+
+Reimplemented from \mbox{\hyperlink{classAP__Motors_ad4a93199ee490632f7b63d6f6f63fc54}{AP\+\_\+\+Motors}}.
+
+\mbox{\Hypertarget{classAP__Motors_affa88f330bf7f40eaf2ffa354ec4ebc3}\label{classAP__Motors_affa88f330bf7f40eaf2ffa354ec4ebc3}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!is\_normal\_pwm\_type@{is\_normal\_pwm\_type}}
+\index{is\_normal\_pwm\_type@{is\_normal\_pwm\_type}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{is\_normal\_pwm\_type()}{is\_normal\_pwm\_type()}}
+{\footnotesize\ttfamily bool AP\+\_\+\+Motors\+::is\+\_\+normal\+\_\+pwm\+\_\+type (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__MotorsMulticopter_a2c18e1833c25d5f9a85efacf2df3df6c}\label{classAP__MotorsMulticopter_a2c18e1833c25d5f9a85efacf2df3df6c}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!motor\_enabled\_mask@{motor\_enabled\_mask}}
+\index{motor\_enabled\_mask@{motor\_enabled\_mask}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{motor\_enabled\_mask()}{motor\_enabled\_mask()}}
+{\footnotesize\ttfamily bool AP\+\_\+\+Motors\+Multicopter\+::motor\+\_\+enabled\+\_\+mask (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{i }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_aa280993d255dc9ec475c6ffbb9f3a7a8}\label{classAP__Motors_aa280993d255dc9ec475c6ffbb9f3a7a8}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!motor\_mask\_to\_srv\_channel\_mask@{motor\_mask\_to\_srv\_channel\_mask}}
+\index{motor\_mask\_to\_srv\_channel\_mask@{motor\_mask\_to\_srv\_channel\_mask}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{motor\_mask\_to\_srv\_channel\_mask()}{motor\_mask\_to\_srv\_channel\_mask()}}
+{\footnotesize\ttfamily uint32\+\_\+t AP\+\_\+\+Motors\+::motor\+\_\+mask\+\_\+to\+\_\+srv\+\_\+channel\+\_\+mask (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{mask }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_aee846eb9a4b2262ab91f5701a550c846}\label{classAP__Motors_aee846eb9a4b2262ab91f5701a550c846}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!motor\_test\_checks@{motor\_test\_checks}}
+\index{motor\_test\_checks@{motor\_test\_checks}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{motor\_test\_checks()}{motor\_test\_checks()}}
+{\footnotesize\ttfamily bool AP\+\_\+\+Motors\+::motor\+\_\+test\+\_\+checks (\begin{DoxyParamCaption}\item[{size\+\_\+t}]{buflen,  }\item[{char $\ast$}]{buffer }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [virtual]}, {\ttfamily [inherited]}}
+
+
+
+Reimplemented in \mbox{\hyperlink{classAP__MotorsHeli_a358ef48d68a29951e7b708eb8c3c4693}{AP\+\_\+\+Motors\+Heli}}.
+
+\mbox{\Hypertarget{classAP__MotorsMulticopter_ae711bfb73844f124fb762c39cd01e060}\label{classAP__MotorsMulticopter_ae711bfb73844f124fb762c39cd01e060}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!output@{output}}
+\index{output@{output}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{output()}{output()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+Multicopter\+::output (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}, {\ttfamily [inherited]}}
+
+
+
+Implements \mbox{\hyperlink{classAP__Motors_aef6e3e2e3dc838fb5321b1db06ec2b1e}{AP\+\_\+\+Motors}}.
+
+\mbox{\Hypertarget{classAP__MotorsTailsitter_a77524bd10bf916c603d20f9baf871fc1}\label{classAP__MotorsTailsitter_a77524bd10bf916c603d20f9baf871fc1}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!output\_armed\_stabilizing@{output\_armed\_stabilizing}}
+\index{output\_armed\_stabilizing@{output\_armed\_stabilizing}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{output\_armed\_stabilizing()}{output\_armed\_stabilizing()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+Tailsitter\+::output\+\_\+armed\+\_\+stabilizing (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [protected]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classAP__Motors_a617a5bb4ec5549a934f0ece9200872a7}{AP\+\_\+\+Motors}}.
+
+\mbox{\Hypertarget{classAP__MotorsMulticopter_aa257b38145c98531f69e438af3158489}\label{classAP__MotorsMulticopter_aa257b38145c98531f69e438af3158489}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!output\_boost\_throttle@{output\_boost\_throttle}}
+\index{output\_boost\_throttle@{output\_boost\_throttle}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{output\_boost\_throttle()}{output\_boost\_throttle()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+Multicopter\+::output\+\_\+boost\+\_\+throttle (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [virtual]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__MotorsMulticopter_a5f8d52cbd1cd93c53f81767a3ad3d3bf}\label{classAP__MotorsMulticopter_a5f8d52cbd1cd93c53f81767a3ad3d3bf}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!output\_logic@{output\_logic}}
+\index{output\_logic@{output\_logic}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{output\_logic()}{output\_logic()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+Multicopter\+::output\+\_\+logic (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__MotorsMulticopter_a5c1f9a311308cd7a28bb800b5ef071de}\label{classAP__MotorsMulticopter_a5c1f9a311308cd7a28bb800b5ef071de}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!output\_min@{output\_min}}
+\index{output\_min@{output\_min}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{output\_min()}{output\_min()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+Multicopter\+::output\+\_\+min (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}, {\ttfamily [inherited]}}
+
+
+
+Implements \mbox{\hyperlink{classAP__Motors_a1723c951c204124f0dda760afc2f9a14}{AP\+\_\+\+Motors}}.
+
+\mbox{\Hypertarget{classAP__MotorsMulticopter_a1990a027393105137e4c68621ccff7c1}\label{classAP__MotorsMulticopter_a1990a027393105137e4c68621ccff7c1}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!output\_motor\_mask@{output\_motor\_mask}}
+\index{output\_motor\_mask@{output\_motor\_mask}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{output\_motor\_mask()}{output\_motor\_mask()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+Multicopter\+::output\+\_\+motor\+\_\+mask (\begin{DoxyParamCaption}\item[{float}]{thrust,  }\item[{uint32\+\_\+t}]{mask,  }\item[{float}]{rudder\+\_\+dt }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}, {\ttfamily [inherited]}}
+
+
+
+Reimplemented in \mbox{\hyperlink{classAP__MotorsTri_a0558824fe98543931951871416f9b003}{AP\+\_\+\+Motors\+Tri}}.
+
+\mbox{\Hypertarget{classAP__MotorsMulticopter_aa21f1725665dc23764d00996cfac3f9c}\label{classAP__MotorsMulticopter_aa21f1725665dc23764d00996cfac3f9c}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!output\_rpyt@{output\_rpyt}}
+\index{output\_rpyt@{output\_rpyt}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{output\_rpyt()}{output\_rpyt()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+Multicopter\+::output\+\_\+rpyt (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [virtual]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_a6772eab1f4840ef305a5fece0c581b5d}\label{classAP__Motors_a6772eab1f4840ef305a5fece0c581b5d}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!output\_test\_seq@{output\_test\_seq}}
+\index{output\_test\_seq@{output\_test\_seq}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{output\_test\_seq()}{output\_test\_seq()}}
+{\footnotesize\ttfamily bool AP\+\_\+\+Motors\+::output\+\_\+test\+\_\+seq (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{motor\+\_\+seq,  }\item[{int16\+\_\+t}]{pwm }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__MotorsTailsitter_ad8afd6b59eb811bdded6a17bbdec806d}\label{classAP__MotorsTailsitter_ad8afd6b59eb811bdded6a17bbdec806d}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!output\_to\_motors@{output\_to\_motors}}
+\index{output\_to\_motors@{output\_to\_motors}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{output\_to\_motors()}{output\_to\_motors()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+Tailsitter\+::output\+\_\+to\+\_\+motors (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classAP__MotorsMulticopter_a6e3827ec17473d440fb74a551110c714}{AP\+\_\+\+Motors\+Multicopter}}.
+
+\mbox{\Hypertarget{classAP__MotorsMulticopter_a4fc4ddc81933c588b23c0187d3e25b4f}\label{classAP__MotorsMulticopter_a4fc4ddc81933c588b23c0187d3e25b4f}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!output\_to\_pwm@{output\_to\_pwm}}
+\index{output\_to\_pwm@{output\_to\_pwm}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{output\_to\_pwm()}{output\_to\_pwm()}}
+{\footnotesize\ttfamily int16\+\_\+t AP\+\_\+\+Motors\+Multicopter\+::output\+\_\+to\+\_\+pwm (\begin{DoxyParamCaption}\item[{float}]{\+\_\+actuator\+\_\+output }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_a3d84a895c644d34e7fe78d7301ccf534}\label{classAP__Motors_a3d84a895c644d34e7fe78d7301ccf534}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!rc\_set\_freq@{rc\_set\_freq}}
+\index{rc\_set\_freq@{rc\_set\_freq}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{rc\_set\_freq()}{rc\_set\_freq()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+::rc\+\_\+set\+\_\+freq (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{mask,  }\item[{uint16\+\_\+t}]{freq\+\_\+hz }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [virtual]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_aaa7607c19a1ce444330aee972dd925ef}\label{classAP__Motors_aaa7607c19a1ce444330aee972dd925ef}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!rc\_write@{rc\_write}}
+\index{rc\_write@{rc\_write}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{rc\_write()}{rc\_write()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+::rc\+\_\+write (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{chan,  }\item[{uint16\+\_\+t}]{pwm }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_a51384f220b671edba943b329dfa1bc7b}\label{classAP__Motors_a51384f220b671edba943b329dfa1bc7b}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!rc\_write\_angle@{rc\_write\_angle}}
+\index{rc\_write\_angle@{rc\_write\_angle}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{rc\_write\_angle()}{rc\_write\_angle()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+::rc\+\_\+write\+\_\+angle (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{chan,  }\item[{int16\+\_\+t}]{angle\+\_\+cd }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [virtual]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__MotorsMulticopter_aa0bb8c5b9fc711148b209b20c95bb1a8}\label{classAP__MotorsMulticopter_aa0bb8c5b9fc711148b209b20c95bb1a8}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!save\_params\_on\_disarm@{save\_params\_on\_disarm}}
+\index{save\_params\_on\_disarm@{save\_params\_on\_disarm}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{save\_params\_on\_disarm()}{save\_params\_on\_disarm()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+Multicopter\+::save\+\_\+params\+\_\+on\+\_\+disarm (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [protected]}, {\ttfamily [virtual]}, {\ttfamily [inherited]}}
+
+
+
+Reimplemented from \mbox{\hyperlink{classAP__Motors_a56d032390df0e7934ccf838a0694a2b1}{AP\+\_\+\+Motors}}.
+
+\mbox{\Hypertarget{classAP__MotorsMulticopter_a84877635eab3b095207964c8ed011779}\label{classAP__MotorsMulticopter_a84877635eab3b095207964c8ed011779}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!set\_actuator\_with\_slew@{set\_actuator\_with\_slew}}
+\index{set\_actuator\_with\_slew@{set\_actuator\_with\_slew}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{set\_actuator\_with\_slew()}{set\_actuator\_with\_slew()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+Multicopter\+::set\+\_\+actuator\+\_\+with\+\_\+slew (\begin{DoxyParamCaption}\item[{float \&}]{actuator\+\_\+output,  }\item[{float}]{input }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__MotorsMulticopter_ab0dae2af3bccd82c4fdd7afb71dd958c}\label{classAP__MotorsMulticopter_ab0dae2af3bccd82c4fdd7afb71dd958c}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!set\_desired\_spool\_state@{set\_desired\_spool\_state}}
+\index{set\_desired\_spool\_state@{set\_desired\_spool\_state}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{set\_desired\_spool\_state()}{set\_desired\_spool\_state()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+Multicopter\+::set\+\_\+desired\+\_\+spool\+\_\+state (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classAP__Motors_ab25bd74b948cf11cc459665619016b99}{Desired\+Spool\+State}}}]{spool }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}, {\ttfamily [inherited]}}
+
+
+
+Implements \mbox{\hyperlink{classAP__Motors_af31a0cfaf7d47f1159f634253d4ff9a0}{AP\+\_\+\+Motors}}.
+
+\mbox{\Hypertarget{classAP__Motors_a7c19a07152055653c195bcf103749a4d}\label{classAP__Motors_a7c19a07152055653c195bcf103749a4d}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!set\_dt\_s@{set\_dt\_s}}
+\index{set\_dt\_s@{set\_dt\_s}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{set\_dt\_s()}{set\_dt\_s()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+::set\+\_\+dt\+\_\+s (\begin{DoxyParamCaption}\item[{float}]{dt\+\_\+s }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_a2f066dd3e3af8b0c8a0a36ec426fb7ab}\label{classAP__Motors_a2f066dd3e3af8b0c8a0a36ec426fb7ab}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!set\_forward@{set\_forward}}
+\index{set\_forward@{set\_forward}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{set\_forward()}{set\_forward()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+::set\+\_\+forward (\begin{DoxyParamCaption}\item[{float}]{forward\+\_\+in }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__MotorsTailsitter_a602992299ea093e7304477865d728f88}\label{classAP__MotorsTailsitter_a602992299ea093e7304477865d728f88}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!set\_frame\_class\_and\_type@{set\_frame\_class\_and\_type}}
+\index{set\_frame\_class\_and\_type@{set\_frame\_class\_and\_type}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{set\_frame\_class\_and\_type()}{set\_frame\_class\_and\_type()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+Tailsitter\+::set\+\_\+frame\+\_\+class\+\_\+and\+\_\+type (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classAP__Motors_a67c3d8b0e216ff11e444992571fa10c3}{motor\+\_\+frame\+\_\+class}}}]{frame\+\_\+class,  }\item[{\mbox{\hyperlink{classAP__Motors_aafc151f2cc805a1b17e9ec2cbe36037c}{motor\+\_\+frame\+\_\+type}}}]{frame\+\_\+type }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classAP__Motors_aa23d72bdc6027a836f9dff4b5e01890c}{AP\+\_\+\+Motors}}.
+
+\mbox{\Hypertarget{classAP__Motors_aa6dd949317fd0d3e44e10b00a4cdece5}\label{classAP__Motors_aa6dd949317fd0d3e44e10b00a4cdece5}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!set\_initialised\_ok@{set\_initialised\_ok}}
+\index{set\_initialised\_ok@{set\_initialised\_ok}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{set\_initialised\_ok()}{set\_initialised\_ok()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+::set\+\_\+initialised\+\_\+ok (\begin{DoxyParamCaption}\item[{bool}]{val }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_a45f727989d07e54b640ad76d908a6941}\label{classAP__Motors_a45f727989d07e54b640ad76d908a6941}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!set\_interlock@{set\_interlock}}
+\index{set\_interlock@{set\_interlock}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{set\_interlock()}{set\_interlock()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+::set\+\_\+interlock (\begin{DoxyParamCaption}\item[{bool}]{set }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_ad7f3a42d59c13a46b08255d81da8d305}\label{classAP__Motors_ad7f3a42d59c13a46b08255d81da8d305}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!set\_lateral@{set\_lateral}}
+\index{set\_lateral@{set\_lateral}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{set\_lateral()}{set\_lateral()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+::set\+\_\+lateral (\begin{DoxyParamCaption}\item[{float}]{lateral\+\_\+in }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__MotorsTailsitter_a6b2f8edc62a3a5b4f256769b8a99239c}\label{classAP__MotorsTailsitter_a6b2f8edc62a3a5b4f256769b8a99239c}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!set\_min\_throttle@{set\_min\_throttle}}
+\index{set\_min\_throttle@{set\_min\_throttle}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{set\_min\_throttle()}{set\_min\_throttle()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+Tailsitter\+::set\+\_\+min\+\_\+throttle (\begin{DoxyParamCaption}\item[{float}]{val }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__Motors_a81b4dce8b2b85b5e7042f7ccb6744afc}\label{classAP__Motors_a81b4dce8b2b85b5e7042f7ccb6744afc}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!set\_pitch@{set\_pitch}}
+\index{set\_pitch@{set\_pitch}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{set\_pitch()}{set\_pitch()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+::set\+\_\+pitch (\begin{DoxyParamCaption}\item[{float}]{pitch\+\_\+in }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_a36fa31eb5ca272ccfe99005ab03501df}\label{classAP__Motors_a36fa31eb5ca272ccfe99005ab03501df}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!set\_pitch\_ff@{set\_pitch\_ff}}
+\index{set\_pitch\_ff@{set\_pitch\_ff}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{set\_pitch\_ff()}{set\_pitch\_ff()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+::set\+\_\+pitch\+\_\+ff (\begin{DoxyParamCaption}\item[{float}]{pitch\+\_\+in }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_ab08651387c5db24d745bb23f16270ad1}\label{classAP__Motors_ab08651387c5db24d745bb23f16270ad1}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!set\_radio\_passthrough@{set\_radio\_passthrough}}
+\index{set\_radio\_passthrough@{set\_radio\_passthrough}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{set\_radio\_passthrough()}{set\_radio\_passthrough()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+::set\+\_\+radio\+\_\+passthrough (\begin{DoxyParamCaption}\item[{float}]{roll\+\_\+input,  }\item[{float}]{pitch\+\_\+input,  }\item[{float}]{throttle\+\_\+input,  }\item[{float}]{yaw\+\_\+input }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_a6d8205956720e8f6afb1d2c403f66b64}\label{classAP__Motors_a6d8205956720e8f6afb1d2c403f66b64}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!set\_roll@{set\_roll}}
+\index{set\_roll@{set\_roll}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{set\_roll()}{set\_roll()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+::set\+\_\+roll (\begin{DoxyParamCaption}\item[{float}]{roll\+\_\+in }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_a05d0f562b9d7e7ddcea011b45805e676}\label{classAP__Motors_a05d0f562b9d7e7ddcea011b45805e676}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!set\_roll\_ff@{set\_roll\_ff}}
+\index{set\_roll\_ff@{set\_roll\_ff}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{set\_roll\_ff()}{set\_roll\_ff()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+::set\+\_\+roll\+\_\+ff (\begin{DoxyParamCaption}\item[{float}]{roll\+\_\+in }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_a3e41a383080023ed2009ff57ecc25313}\label{classAP__Motors_a3e41a383080023ed2009ff57ecc25313}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!set\_roll\_pitch@{set\_roll\_pitch}}
+\index{set\_roll\_pitch@{set\_roll\_pitch}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{set\_roll\_pitch()}{set\_roll\_pitch()}}
+{\footnotesize\ttfamily virtual void AP\+\_\+\+Motors\+::set\+\_\+roll\+\_\+pitch (\begin{DoxyParamCaption}\item[{float}]{roll\+\_\+deg,  }\item[{float}]{pitch\+\_\+deg }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_a54a2e8bbdea2ee954a3c777acf29c69d}\label{classAP__Motors_a54a2e8bbdea2ee954a3c777acf29c69d}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!set\_slew\_filter\_cutoff@{set\_slew\_filter\_cutoff}}
+\index{set\_slew\_filter\_cutoff@{set\_slew\_filter\_cutoff}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{set\_slew\_filter\_cutoff()}{set\_slew\_filter\_cutoff()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+::set\+\_\+slew\+\_\+filter\+\_\+cutoff (\begin{DoxyParamCaption}\item[{float}]{filt\+\_\+hz }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_a15e19bf469deda5aca7527240979761f}\label{classAP__Motors_a15e19bf469deda5aca7527240979761f}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!set\_spoolup\_block@{set\_spoolup\_block}}
+\index{set\_spoolup\_block@{set\_spoolup\_block}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{set\_spoolup\_block()}{set\_spoolup\_block()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+::set\+\_\+spoolup\+\_\+block (\begin{DoxyParamCaption}\item[{bool}]{set }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_a56d079ad89f5a4d2cacf014c8958a527}\label{classAP__Motors_a56d079ad89f5a4d2cacf014c8958a527}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!set\_throttle@{set\_throttle}}
+\index{set\_throttle@{set\_throttle}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{set\_throttle()}{set\_throttle()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+::set\+\_\+throttle (\begin{DoxyParamCaption}\item[{float}]{throttle\+\_\+in }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_a8f1c08d3e3ec39c1ce43a30f8045770c}\label{classAP__Motors_a8f1c08d3e3ec39c1ce43a30f8045770c}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!set\_throttle\_avg\_max@{set\_throttle\_avg\_max}}
+\index{set\_throttle\_avg\_max@{set\_throttle\_avg\_max}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{set\_throttle\_avg\_max()}{set\_throttle\_avg\_max()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+::set\+\_\+throttle\+\_\+avg\+\_\+max (\begin{DoxyParamCaption}\item[{float}]{throttle\+\_\+avg\+\_\+max }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_a663672b4ada40c46d343e3f62b51b820}\label{classAP__Motors_a663672b4ada40c46d343e3f62b51b820}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!set\_throttle\_filter\_cutoff@{set\_throttle\_filter\_cutoff}}
+\index{set\_throttle\_filter\_cutoff@{set\_throttle\_filter\_cutoff}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{set\_throttle\_filter\_cutoff()}{set\_throttle\_filter\_cutoff()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+::set\+\_\+throttle\+\_\+filter\+\_\+cutoff (\begin{DoxyParamCaption}\item[{float}]{filt\+\_\+hz }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__MotorsMulticopter_acd98af713018a640928e74778a441cf7}\label{classAP__MotorsMulticopter_acd98af713018a640928e74778a441cf7}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!set\_throttle\_passthrough\_for\_esc\_calibration@{set\_throttle\_passthrough\_for\_esc\_calibration}}
+\index{set\_throttle\_passthrough\_for\_esc\_calibration@{set\_throttle\_passthrough\_for\_esc\_calibration}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{set\_throttle\_passthrough\_for\_esc\_calibration()}{set\_throttle\_passthrough\_for\_esc\_calibration()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+Multicopter\+::set\+\_\+throttle\+\_\+passthrough\+\_\+for\+\_\+esc\+\_\+calibration (\begin{DoxyParamCaption}\item[{float}]{throttle\+\_\+input }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_ade19d94afbbe1ac777c1dd023994ee86}\label{classAP__Motors_ade19d94afbbe1ac777c1dd023994ee86}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!set\_thrust\_boost@{set\_thrust\_boost}}
+\index{set\_thrust\_boost@{set\_thrust\_boost}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{set\_thrust\_boost()}{set\_thrust\_boost()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+::set\+\_\+thrust\+\_\+boost (\begin{DoxyParamCaption}\item[{bool}]{enable }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__MotorsMulticopter_afa56bce7949289b126109c8d07c21859}\label{classAP__MotorsMulticopter_afa56bce7949289b126109c8d07c21859}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!set\_thrust\_compensation\_callback@{set\_thrust\_compensation\_callback}}
+\index{set\_thrust\_compensation\_callback@{set\_thrust\_compensation\_callback}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{set\_thrust\_compensation\_callback()}{set\_thrust\_compensation\_callback()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+Multicopter\+::set\+\_\+thrust\+\_\+compensation\+\_\+callback (\begin{DoxyParamCaption}\item[{thrust\+\_\+compensation\+\_\+fn\+\_\+t}]{callback }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__MotorsTailsitter_a765e7a3e8418c35116d55303c8b33841}\label{classAP__MotorsTailsitter_a765e7a3e8418c35116d55303c8b33841}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!set\_update\_rate@{set\_update\_rate}}
+\index{set\_update\_rate@{set\_update\_rate}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{set\_update\_rate()}{set\_update\_rate()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+Tailsitter\+::set\+\_\+update\+\_\+rate (\begin{DoxyParamCaption}\item[{uint16\+\_\+t}]{speed\+\_\+hz }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Reimplemented from \mbox{\hyperlink{classAP__Motors_abfb9df67b34a07be13a9738a490d5d25}{AP\+\_\+\+Motors}}.
+
+\mbox{\Hypertarget{classAP__Motors_aeffa3aa472e13049df93f68ea7c2994b}\label{classAP__Motors_aeffa3aa472e13049df93f68ea7c2994b}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!set\_yaw@{set\_yaw}}
+\index{set\_yaw@{set\_yaw}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{set\_yaw()}{set\_yaw()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+::set\+\_\+yaw (\begin{DoxyParamCaption}\item[{float}]{yaw\+\_\+in }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_a19192a7f3fd6eb60b67164186d65905f}\label{classAP__Motors_a19192a7f3fd6eb60b67164186d65905f}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!set\_yaw\_ff@{set\_yaw\_ff}}
+\index{set\_yaw\_ff@{set\_yaw\_ff}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{set\_yaw\_ff()}{set\_yaw\_ff()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+::set\+\_\+yaw\+\_\+ff (\begin{DoxyParamCaption}\item[{float}]{yaw\+\_\+in }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__MotorsMulticopter_a535d1cbe6ae207e6649fc5f1007e7fbd}\label{classAP__MotorsMulticopter_a535d1cbe6ae207e6649fc5f1007e7fbd}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!set\_yaw\_headroom@{set\_yaw\_headroom}}
+\index{set\_yaw\_headroom@{set\_yaw\_headroom}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{set\_yaw\_headroom()}{set\_yaw\_headroom()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+Multicopter\+::set\+\_\+yaw\+\_\+headroom (\begin{DoxyParamCaption}\item[{int16\+\_\+t}]{pwm }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__MotorsMulticopter_a3b2f8c7177ed967f950993aca52f976b}\label{classAP__MotorsMulticopter_a3b2f8c7177ed967f950993aca52f976b}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!spool\_up\_complete@{spool\_up\_complete}}
+\index{spool\_up\_complete@{spool\_up\_complete}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{spool\_up\_complete()}{spool\_up\_complete()}}
+{\footnotesize\ttfamily bool AP\+\_\+\+Motors\+Multicopter\+::spool\+\_\+up\+\_\+complete (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__MotorsMulticopter_abea2f7f648045f53f31eab0fc26a3ad8}\label{classAP__MotorsMulticopter_abea2f7f648045f53f31eab0fc26a3ad8}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!thrust\_compensation@{thrust\_compensation}}
+\index{thrust\_compensation@{thrust\_compensation}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{thrust\_compensation()}{thrust\_compensation()}}
+{\footnotesize\ttfamily virtual void AP\+\_\+\+Motors\+Multicopter\+::thrust\+\_\+compensation (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [protected]}, {\ttfamily [virtual]}, {\ttfamily [inherited]}}
+
+
+
+Reimplemented in \mbox{\hyperlink{classAP__MotorsTri_ab790a3cad58066ba3f81b3edca5b2281}{AP\+\_\+\+Motors\+Tri}}, and \mbox{\hyperlink{classAP__MotorsMatrix_a2e48ad98a9621d68f53adfe6e6dfaec6}{AP\+\_\+\+Motors\+Matrix}}.
+
+\mbox{\Hypertarget{classAP__MotorsMulticopter_af36215b7f9feb3fe51991ae88db36974}\label{classAP__MotorsMulticopter_af36215b7f9feb3fe51991ae88db36974}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!update\_external\_limits@{update\_external\_limits}}
+\index{update\_external\_limits@{update\_external\_limits}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{update\_external\_limits()}{update\_external\_limits()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+Multicopter\+::update\+\_\+external\+\_\+limits (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__MotorsMulticopter_af61b42846811c6656d4695afd8896b1e}\label{classAP__MotorsMulticopter_af61b42846811c6656d4695afd8896b1e}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!update\_throttle\_filter@{update\_throttle\_filter}}
+\index{update\_throttle\_filter@{update\_throttle\_filter}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{update\_throttle\_filter()}{update\_throttle\_filter()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+Multicopter\+::update\+\_\+throttle\+\_\+filter (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [protected]}, {\ttfamily [virtual]}, {\ttfamily [inherited]}}
+
+
+
+Implements \mbox{\hyperlink{classAP__Motors_a0b3a909f1dc8dbf4326f8663c3ff4725}{AP\+\_\+\+Motors}}.
+
+\mbox{\Hypertarget{classAP__MotorsMulticopter_a68d153ba3fa9271287856cf4aaa0fcac}\label{classAP__MotorsMulticopter_a68d153ba3fa9271287856cf4aaa0fcac}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!update\_throttle\_hover@{update\_throttle\_hover}}
+\index{update\_throttle\_hover@{update\_throttle\_hover}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{update\_throttle\_hover()}{update\_throttle\_hover()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+Multicopter\+::update\+\_\+throttle\+\_\+hover (\begin{DoxyParamCaption}\item[{float}]{dt }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__MotorsMulticopter_a5cb667079e5ce9688f475a38bdf1909c}\label{classAP__MotorsMulticopter_a5cb667079e5ce9688f475a38bdf1909c}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!update\_throttle\_range@{update\_throttle\_range}}
+\index{update\_throttle\_range@{update\_throttle\_range}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{update\_throttle\_range()}{update\_throttle\_range()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+Multicopter\+::update\+\_\+throttle\+\_\+range (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inherited]}}
+
+
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{classAP__MotorsMulticopter_a0b0b12c581ef8440aa44e6edca7e43eb}\label{classAP__MotorsMulticopter_a0b0b12c581ef8440aa44e6edca7e43eb}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_actuator@{\_actuator}}
+\index{\_actuator@{\_actuator}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_actuator}{\_actuator}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+Multicopter\+::\+\_\+actuator\mbox{[}\mbox{\hyperlink{AP__Motors__config_8h_ae0f0d1fa666b0d89a3f3f582d92f8739}{AP\+\_\+\+MOTORS\+\_\+\+MAX\+\_\+\+NUM\+\_\+\+MOTORS}}\mbox{]}\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_af6c8b956895054c6333b69760c44ddf5}\label{classAP__Motors_af6c8b956895054c6333b69760c44ddf5}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_armed@{\_armed}}
+\index{\_armed@{\_armed}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_armed}{\_armed}}
+{\footnotesize\ttfamily bool AP\+\_\+\+Motors\+::\+\_\+armed\hspace{0.3cm}{\ttfamily [private]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__MotorsMulticopter_ad2f48ce71f2d8580c8ce1f71db709705}\label{classAP__MotorsMulticopter_ad2f48ce71f2d8580c8ce1f71db709705}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_batt\_current\_max@{\_batt\_current\_max}}
+\index{\_batt\_current\_max@{\_batt\_current\_max}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_batt\_current\_max}{\_batt\_current\_max}}
+{\footnotesize\ttfamily AP\+\_\+\+Float AP\+\_\+\+Motors\+Multicopter\+::\+\_\+batt\+\_\+current\+\_\+max\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__MotorsMulticopter_a46a6ac68e9d4369cad9c739217140b33}\label{classAP__MotorsMulticopter_a46a6ac68e9d4369cad9c739217140b33}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_batt\_current\_time\_constant@{\_batt\_current\_time\_constant}}
+\index{\_batt\_current\_time\_constant@{\_batt\_current\_time\_constant}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_batt\_current\_time\_constant}{\_batt\_current\_time\_constant}}
+{\footnotesize\ttfamily AP\+\_\+\+Float AP\+\_\+\+Motors\+Multicopter\+::\+\_\+batt\+\_\+current\+\_\+time\+\_\+constant\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__MotorsMulticopter_a32bd5411400bb54287833864bc4a187d}\label{classAP__MotorsMulticopter_a32bd5411400bb54287833864bc4a187d}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_boost\_scale@{\_boost\_scale}}
+\index{\_boost\_scale@{\_boost\_scale}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_boost\_scale}{\_boost\_scale}}
+{\footnotesize\ttfamily AP\+\_\+\+Float AP\+\_\+\+Motors\+Multicopter\+::\+\_\+boost\+\_\+scale\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__MotorsMulticopter_a126502cd7e4a7a8e347fdbac44266781}\label{classAP__MotorsMulticopter_a126502cd7e4a7a8e347fdbac44266781}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_disarm\_disable\_pwm@{\_disarm\_disable\_pwm}}
+\index{\_disarm\_disable\_pwm@{\_disarm\_disable\_pwm}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_disarm\_disable\_pwm}{\_disarm\_disable\_pwm}}
+{\footnotesize\ttfamily AP\+\_\+\+Int8 AP\+\_\+\+Motors\+Multicopter\+::\+\_\+disarm\+\_\+disable\+\_\+pwm\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__MotorsMulticopter_a98cdb6033c9c05f692599be9ef6f6b47}\label{classAP__MotorsMulticopter_a98cdb6033c9c05f692599be9ef6f6b47}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_disarm\_safe\_timer@{\_disarm\_safe\_timer}}
+\index{\_disarm\_safe\_timer@{\_disarm\_safe\_timer}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_disarm\_safe\_timer}{\_disarm\_safe\_timer}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+Multicopter\+::\+\_\+disarm\+\_\+safe\+\_\+timer\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_ad343274f8ea59c52fa9a80f3e5444ecd}\label{classAP__Motors_ad343274f8ea59c52fa9a80f3e5444ecd}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_dt\_s@{\_dt\_s}}
+\index{\_dt\_s@{\_dt\_s}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_dt\_s}{\_dt\_s}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+::\+\_\+dt\+\_\+s\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__MotorsTailsitter_a07711aa334bcee36fa19314878461dae}\label{classAP__MotorsTailsitter_a07711aa334bcee36fa19314878461dae}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_external\_min\_throttle@{\_external\_min\_throttle}}
+\index{\_external\_min\_throttle@{\_external\_min\_throttle}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_external\_min\_throttle}{\_external\_min\_throttle}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+Tailsitter\+::\+\_\+external\+\_\+min\+\_\+throttle\hspace{0.3cm}{\ttfamily [protected]}}
+
+\mbox{\Hypertarget{classAP__Motors_a08fc2aea427bb0ca9482cd9d6f306316}\label{classAP__Motors_a08fc2aea427bb0ca9482cd9d6f306316}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_forward\_in@{\_forward\_in}}
+\index{\_forward\_in@{\_forward\_in}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_forward\_in}{\_forward\_in}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+::\+\_\+forward\+\_\+in\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__MotorsTailsitter_ac52cc18739d1b0cbc3617301a327c023}\label{classAP__MotorsTailsitter_ac52cc18739d1b0cbc3617301a327c023}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_has\_diff\_thrust@{\_has\_diff\_thrust}}
+\index{\_has\_diff\_thrust@{\_has\_diff\_thrust}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_has\_diff\_thrust}{\_has\_diff\_thrust}}
+{\footnotesize\ttfamily bool AP\+\_\+\+Motors\+Tailsitter\+::\+\_\+has\+\_\+diff\+\_\+thrust\hspace{0.3cm}{\ttfamily [protected]}}
+
+\mbox{\Hypertarget{classAP__MotorsMulticopter_a8cd2b20bfe03e6101f9f52dcddb831ec}\label{classAP__MotorsMulticopter_a8cd2b20bfe03e6101f9f52dcddb831ec}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_idle\_time@{\_idle\_time}}
+\index{\_idle\_time@{\_idle\_time}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_idle\_time}{\_idle\_time}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+Multicopter\+::\+\_\+idle\+\_\+time\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__MotorsMulticopter_a1259c447b2c55514265bce077b0174df}\label{classAP__MotorsMulticopter_a1259c447b2c55514265bce077b0174df}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_idle\_time\_delay\_s@{\_idle\_time\_delay\_s}}
+\index{\_idle\_time\_delay\_s@{\_idle\_time\_delay\_s}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_idle\_time\_delay\_s}{\_idle\_time\_delay\_s}}
+{\footnotesize\ttfamily AP\+\_\+\+Float AP\+\_\+\+Motors\+Multicopter\+::\+\_\+idle\+\_\+time\+\_\+delay\+\_\+s\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_ab63632852bb1232dacee76eb04057f00}\label{classAP__Motors_ab63632852bb1232dacee76eb04057f00}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_initialised\_ok@{\_initialised\_ok}}
+\index{\_initialised\_ok@{\_initialised\_ok}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_initialised\_ok}{\_initialised\_ok}}
+{\footnotesize\ttfamily bool AP\+\_\+\+Motors\+::\+\_\+initialised\+\_\+ok\hspace{0.3cm}{\ttfamily [private]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_a3c804cd2c455cb37ded2149c43d66a27}\label{classAP__Motors_a3c804cd2c455cb37ded2149c43d66a27}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_interlock@{\_interlock}}
+\index{\_interlock@{\_interlock}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_interlock}{\_interlock}}
+{\footnotesize\ttfamily bool AP\+\_\+\+Motors\+::\+\_\+interlock\hspace{0.3cm}{\ttfamily [private]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_a2cccdf469c7e4013bffe86043b25599c}\label{classAP__Motors_a2cccdf469c7e4013bffe86043b25599c}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_lateral\_in@{\_lateral\_in}}
+\index{\_lateral\_in@{\_lateral\_in}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_lateral\_in}{\_lateral\_in}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+::\+\_\+lateral\+\_\+in\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_ae0d87b2d97a5847884e4925b1a52a872}\label{classAP__Motors_ae0d87b2d97a5847884e4925b1a52a872}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_mav\_type@{\_mav\_type}}
+\index{\_mav\_type@{\_mav\_type}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_mav\_type}{\_mav\_type}}
+{\footnotesize\ttfamily MAV\+\_\+\+TYPE AP\+\_\+\+Motors\+::\+\_\+mav\+\_\+type\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_a6a6d47498ce453dd8d505e8842cadcf1}\label{classAP__Motors_a6a6d47498ce453dd8d505e8842cadcf1}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_motor\_fast\_mask@{\_motor\_fast\_mask}}
+\index{\_motor\_fast\_mask@{\_motor\_fast\_mask}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_motor\_fast\_mask}{\_motor\_fast\_mask}}
+{\footnotesize\ttfamily uint32\+\_\+t AP\+\_\+\+Motors\+::\+\_\+motor\+\_\+fast\+\_\+mask\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__MotorsMulticopter_a350e0c8911ba8c15e9ac5981125986ba}\label{classAP__MotorsMulticopter_a350e0c8911ba8c15e9ac5981125986ba}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_motor\_mask\_override@{\_motor\_mask\_override}}
+\index{\_motor\_mask\_override@{\_motor\_mask\_override}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_motor\_mask\_override}{\_motor\_mask\_override}}
+{\footnotesize\ttfamily uint32\+\_\+t AP\+\_\+\+Motors\+Multicopter\+::\+\_\+motor\+\_\+mask\+\_\+override\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_a2eb7c6c361a1c855bf2267d8383e927e}\label{classAP__Motors_a2eb7c6c361a1c855bf2267d8383e927e}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_motor\_pwm\_scaled@{\_motor\_pwm\_scaled}}
+\index{\_motor\_pwm\_scaled@{\_motor\_pwm\_scaled}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{}{}}
+{\footnotesize\ttfamily struct \{ ... \}  AP\+\_\+\+Motors\+::\+\_\+motor\+\_\+pwm\+\_\+scaled\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_adcfeece8ae2b450fb710b88cab34033e}\label{classAP__Motors_adcfeece8ae2b450fb710b88cab34033e}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_options@{\_options}}
+\index{\_options@{\_options}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_options}{\_options}}
+{\footnotesize\ttfamily AP\+\_\+\+Int16 AP\+\_\+\+Motors\+::\+\_\+options\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_a1f4b25d114f7a8612364bb020e77cc67}\label{classAP__Motors_a1f4b25d114f7a8612364bb020e77cc67}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_pitch\_in@{\_pitch\_in}}
+\index{\_pitch\_in@{\_pitch\_in}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_pitch\_in}{\_pitch\_in}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+::\+\_\+pitch\+\_\+in\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_a7b6a010a68f9018df5c2fa9d94de06cd}\label{classAP__Motors_a7b6a010a68f9018df5c2fa9d94de06cd}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_pitch\_in\_ff@{\_pitch\_in\_ff}}
+\index{\_pitch\_in\_ff@{\_pitch\_in\_ff}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_pitch\_in\_ff}{\_pitch\_in\_ff}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+::\+\_\+pitch\+\_\+in\+\_\+ff\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_ac34130aec7fac1efb41c8faa00b8fa83}\label{classAP__Motors_ac34130aec7fac1efb41c8faa00b8fa83}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_pitch\_radio\_passthrough@{\_pitch\_radio\_passthrough}}
+\index{\_pitch\_radio\_passthrough@{\_pitch\_radio\_passthrough}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_pitch\_radio\_passthrough}{\_pitch\_radio\_passthrough}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+::\+\_\+pitch\+\_\+radio\+\_\+passthrough\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__MotorsMulticopter_ad5e9b8c6be7ebded8f22c62e979c3b2e}\label{classAP__MotorsMulticopter_ad5e9b8c6be7ebded8f22c62e979c3b2e}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_pwm\_max@{\_pwm\_max}}
+\index{\_pwm\_max@{\_pwm\_max}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_pwm\_max}{\_pwm\_max}}
+{\footnotesize\ttfamily AP\+\_\+\+Int16 AP\+\_\+\+Motors\+Multicopter\+::\+\_\+pwm\+\_\+max\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__MotorsMulticopter_ae74ee41be64dac44815d29f54a054312}\label{classAP__MotorsMulticopter_ae74ee41be64dac44815d29f54a054312}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_pwm\_min@{\_pwm\_min}}
+\index{\_pwm\_min@{\_pwm\_min}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_pwm\_min}{\_pwm\_min}}
+{\footnotesize\ttfamily AP\+\_\+\+Int16 AP\+\_\+\+Motors\+Multicopter\+::\+\_\+pwm\+\_\+min\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_aacaddacbc76c70ae7f8251510e0e6ac4}\label{classAP__Motors_aacaddacbc76c70ae7f8251510e0e6ac4}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_pwm\_type@{\_pwm\_type}}
+\index{\_pwm\_type@{\_pwm\_type}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_pwm\_type}{\_pwm\_type}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classAP__Enum}{AP\+\_\+\+Enum}}$<$\mbox{\hyperlink{classAP__Motors_a78d9073e04558be4c34a011e20eb8d90}{PWMType}}$>$ AP\+\_\+\+Motors\+::\+\_\+pwm\+\_\+type\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_a191acbe0acedd563d2740eb25d150a17}\label{classAP__Motors_a191acbe0acedd563d2740eb25d150a17}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_roll\_in@{\_roll\_in}}
+\index{\_roll\_in@{\_roll\_in}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_roll\_in}{\_roll\_in}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+::\+\_\+roll\+\_\+in\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_a31932da372a0d7127d04df7f73d89799}\label{classAP__Motors_a31932da372a0d7127d04df7f73d89799}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_roll\_in\_ff@{\_roll\_in\_ff}}
+\index{\_roll\_in\_ff@{\_roll\_in\_ff}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_roll\_in\_ff}{\_roll\_in\_ff}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+::\+\_\+roll\+\_\+in\+\_\+ff\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_a6627b714d7c1240521ae88004462cb11}\label{classAP__Motors_a6627b714d7c1240521ae88004462cb11}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_roll\_radio\_passthrough@{\_roll\_radio\_passthrough}}
+\index{\_roll\_radio\_passthrough@{\_roll\_radio\_passthrough}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_roll\_radio\_passthrough}{\_roll\_radio\_passthrough}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+::\+\_\+roll\+\_\+radio\+\_\+passthrough\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__MotorsMulticopter_a057815da8efb29e7cd77a350f55c9816}\label{classAP__MotorsMulticopter_a057815da8efb29e7cd77a350f55c9816}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_safe\_time@{\_safe\_time}}
+\index{\_safe\_time@{\_safe\_time}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_safe\_time}{\_safe\_time}}
+{\footnotesize\ttfamily AP\+\_\+\+Float AP\+\_\+\+Motors\+Multicopter\+::\+\_\+safe\+\_\+time\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_a1b5bcbc16ef3ab3aa7c6cd4a8c354e8c}\label{classAP__Motors_a1b5bcbc16ef3ab3aa7c6cd4a8c354e8c}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_singleton@{\_singleton}}
+\index{\_singleton@{\_singleton}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_singleton}{\_singleton}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classAP__Motors}{AP\+\_\+\+Motors}} $\ast$ AP\+\_\+\+Motors\+::\+\_\+singleton\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__MotorsMulticopter_a8896bd0f362c46a8d98ea788722b3746}\label{classAP__MotorsMulticopter_a8896bd0f362c46a8d98ea788722b3746}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_slew\_dn\_time@{\_slew\_dn\_time}}
+\index{\_slew\_dn\_time@{\_slew\_dn\_time}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_slew\_dn\_time}{\_slew\_dn\_time}}
+{\footnotesize\ttfamily AP\+\_\+\+Float AP\+\_\+\+Motors\+Multicopter\+::\+\_\+slew\+\_\+dn\+\_\+time\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__MotorsMulticopter_a403d0412732761ac158305fab338b87b}\label{classAP__MotorsMulticopter_a403d0412732761ac158305fab338b87b}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_slew\_up\_time@{\_slew\_up\_time}}
+\index{\_slew\_up\_time@{\_slew\_up\_time}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_slew\_up\_time}{\_slew\_up\_time}}
+{\footnotesize\ttfamily AP\+\_\+\+Float AP\+\_\+\+Motors\+Multicopter\+::\+\_\+slew\+\_\+up\+\_\+time\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_a54a436586a970d55788b909fc69d7a0c}\label{classAP__Motors_a54a436586a970d55788b909fc69d7a0c}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_speed\_hz@{\_speed\_hz}}
+\index{\_speed\_hz@{\_speed\_hz}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_speed\_hz}{\_speed\_hz}}
+{\footnotesize\ttfamily uint16\+\_\+t AP\+\_\+\+Motors\+::\+\_\+speed\+\_\+hz\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__MotorsMulticopter_a77c1ff331cafb2714b9300609cc504a6}\label{classAP__MotorsMulticopter_a77c1ff331cafb2714b9300609cc504a6}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_spin\_arm@{\_spin\_arm}}
+\index{\_spin\_arm@{\_spin\_arm}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_spin\_arm}{\_spin\_arm}}
+{\footnotesize\ttfamily AP\+\_\+\+Float AP\+\_\+\+Motors\+Multicopter\+::\+\_\+spin\+\_\+arm\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__MotorsMulticopter_aed95c49b122e132d0ee9e0fce40cdefd}\label{classAP__MotorsMulticopter_aed95c49b122e132d0ee9e0fce40cdefd}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_spin\_up\_ratio@{\_spin\_up\_ratio}}
+\index{\_spin\_up\_ratio@{\_spin\_up\_ratio}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_spin\_up\_ratio}{\_spin\_up\_ratio}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+Multicopter\+::\+\_\+spin\+\_\+up\+\_\+ratio\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_aef72fccfe10aa917d1d0b8a456ec4022}\label{classAP__Motors_aef72fccfe10aa917d1d0b8a456ec4022}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_spool\_desired@{\_spool\_desired}}
+\index{\_spool\_desired@{\_spool\_desired}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_spool\_desired}{\_spool\_desired}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classAP__Motors_ab25bd74b948cf11cc459665619016b99}{Desired\+Spool\+State}} AP\+\_\+\+Motors\+::\+\_\+spool\+\_\+desired\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__MotorsMulticopter_a326b0a089d46e6977dfca188542b7626}\label{classAP__MotorsMulticopter_a326b0a089d46e6977dfca188542b7626}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_spool\_down\_time@{\_spool\_down\_time}}
+\index{\_spool\_down\_time@{\_spool\_down\_time}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_spool\_down\_time}{\_spool\_down\_time}}
+{\footnotesize\ttfamily AP\+\_\+\+Float AP\+\_\+\+Motors\+Multicopter\+::\+\_\+spool\+\_\+down\+\_\+time\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_aeb6348556f3e0f7ba016c8acaa0e4adc}\label{classAP__Motors_aeb6348556f3e0f7ba016c8acaa0e4adc}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_spool\_state@{\_spool\_state}}
+\index{\_spool\_state@{\_spool\_state}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_spool\_state}{\_spool\_state}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classAP__Motors_a100eeeda368fceb91a74f6ec4176bb11}{Spool\+State}} AP\+\_\+\+Motors\+::\+\_\+spool\+\_\+state\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__MotorsMulticopter_af805d7e7db1f5be6adff0feb7a06498b}\label{classAP__MotorsMulticopter_af805d7e7db1f5be6adff0feb7a06498b}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_spool\_up\_time@{\_spool\_up\_time}}
+\index{\_spool\_up\_time@{\_spool\_up\_time}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_spool\_up\_time}{\_spool\_up\_time}}
+{\footnotesize\ttfamily AP\+\_\+\+Float AP\+\_\+\+Motors\+Multicopter\+::\+\_\+spool\+\_\+up\+\_\+time\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_a3992f71bba5a538759ca991f00d4e98a}\label{classAP__Motors_a3992f71bba5a538759ca991f00d4e98a}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_spoolup\_block@{\_spoolup\_block}}
+\index{\_spoolup\_block@{\_spoolup\_block}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_spoolup\_block}{\_spoolup\_block}}
+{\footnotesize\ttfamily bool AP\+\_\+\+Motors\+::\+\_\+spoolup\+\_\+block\hspace{0.3cm}{\ttfamily [private]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__MotorsTailsitter_a1faa79971a0feaa2a73a9ce141ca20a5}\label{classAP__MotorsTailsitter_a1faa79971a0feaa2a73a9ce141ca20a5}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_throttle@{\_throttle}}
+\index{\_throttle@{\_throttle}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_throttle}{\_throttle}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+Tailsitter\+::\+\_\+throttle\hspace{0.3cm}{\ttfamily [protected]}}
+
+\mbox{\Hypertarget{classAP__Motors_af371ace0ef5ccc581b3a8a8712ea2111}\label{classAP__Motors_af371ace0ef5ccc581b3a8a8712ea2111}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_throttle\_avg\_max@{\_throttle\_avg\_max}}
+\index{\_throttle\_avg\_max@{\_throttle\_avg\_max}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_throttle\_avg\_max}{\_throttle\_avg\_max}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+::\+\_\+throttle\+\_\+avg\+\_\+max\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_ab3685c6a458e9d7d763f5b24054484d0}\label{classAP__Motors_ab3685c6a458e9d7d763f5b24054484d0}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_throttle\_filter@{\_throttle\_filter}}
+\index{\_throttle\_filter@{\_throttle\_filter}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_throttle\_filter}{\_throttle\_filter}}
+{\footnotesize\ttfamily Low\+Pass\+Filter\+Float AP\+\_\+\+Motors\+::\+\_\+throttle\+\_\+filter\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__MotorsMulticopter_ac309c6e88a889837d3536fd6166168e5}\label{classAP__MotorsMulticopter_ac309c6e88a889837d3536fd6166168e5}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_throttle\_hover@{\_throttle\_hover}}
+\index{\_throttle\_hover@{\_throttle\_hover}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_throttle\_hover}{\_throttle\_hover}}
+{\footnotesize\ttfamily AP\+\_\+\+Float AP\+\_\+\+Motors\+Multicopter\+::\+\_\+throttle\+\_\+hover\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__MotorsMulticopter_a4e87cbecd09e1a7468f19313011c8ca6}\label{classAP__MotorsMulticopter_a4e87cbecd09e1a7468f19313011c8ca6}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_throttle\_hover\_learn@{\_throttle\_hover\_learn}}
+\index{\_throttle\_hover\_learn@{\_throttle\_hover\_learn}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_throttle\_hover\_learn}{\_throttle\_hover\_learn}}
+{\footnotesize\ttfamily AP\+\_\+\+Int8 AP\+\_\+\+Motors\+Multicopter\+::\+\_\+throttle\+\_\+hover\+\_\+learn\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_a9a7557ad22f599c217ae7fe237f0ddae}\label{classAP__Motors_a9a7557ad22f599c217ae7fe237f0ddae}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_throttle\_in@{\_throttle\_in}}
+\index{\_throttle\_in@{\_throttle\_in}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_throttle\_in}{\_throttle\_in}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+::\+\_\+throttle\+\_\+in\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__MotorsMulticopter_a06a331dc3c19f0bb1cb6d809d03229f4}\label{classAP__MotorsMulticopter_a06a331dc3c19f0bb1cb6d809d03229f4}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_throttle\_limit@{\_throttle\_limit}}
+\index{\_throttle\_limit@{\_throttle\_limit}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_throttle\_limit}{\_throttle\_limit}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+Multicopter\+::\+\_\+throttle\+\_\+limit\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_a3be8d1c96de3c2060f37ab363c416543}\label{classAP__Motors_a3be8d1c96de3c2060f37ab363c416543}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_throttle\_out@{\_throttle\_out}}
+\index{\_throttle\_out@{\_throttle\_out}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_throttle\_out}{\_throttle\_out}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+::\+\_\+throttle\+\_\+out\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_a6712c59a48d46d6af2c7dd6b11a57abb}\label{classAP__Motors_a6712c59a48d46d6af2c7dd6b11a57abb}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_throttle\_radio\_passthrough@{\_throttle\_radio\_passthrough}}
+\index{\_throttle\_radio\_passthrough@{\_throttle\_radio\_passthrough}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_throttle\_radio\_passthrough}{\_throttle\_radio\_passthrough}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+::\+\_\+throttle\+\_\+radio\+\_\+passthrough\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_a91dbf8eb9c6e09bf002ce538495baca5}\label{classAP__Motors_a91dbf8eb9c6e09bf002ce538495baca5}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_throttle\_slew@{\_throttle\_slew}}
+\index{\_throttle\_slew@{\_throttle\_slew}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_throttle\_slew}{\_throttle\_slew}}
+{\footnotesize\ttfamily Derivative\+Filter\+Float\+\_\+\+Size7 AP\+\_\+\+Motors\+::\+\_\+throttle\+\_\+slew\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_aabc4cb7fc33edb9636d3774a74a6a0c2}\label{classAP__Motors_aabc4cb7fc33edb9636d3774a74a6a0c2}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_throttle\_slew\_filter@{\_throttle\_slew\_filter}}
+\index{\_throttle\_slew\_filter@{\_throttle\_slew\_filter}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_throttle\_slew\_filter}{\_throttle\_slew\_filter}}
+{\footnotesize\ttfamily Low\+Pass\+Filter\+Float AP\+\_\+\+Motors\+::\+\_\+throttle\+\_\+slew\+\_\+filter\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_a314f4efcd75115e07c6689e770ae79a2}\label{classAP__Motors_a314f4efcd75115e07c6689e770ae79a2}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_throttle\_slew\_rate@{\_throttle\_slew\_rate}}
+\index{\_throttle\_slew\_rate@{\_throttle\_slew\_rate}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_throttle\_slew\_rate}{\_throttle\_slew\_rate}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+::\+\_\+throttle\+\_\+slew\+\_\+rate\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__MotorsMulticopter_acc5d0b12d2814fe89748a41b37d2a90c}\label{classAP__MotorsMulticopter_acc5d0b12d2814fe89748a41b37d2a90c}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_throttle\_thrust\_max@{\_throttle\_thrust\_max}}
+\index{\_throttle\_thrust\_max@{\_throttle\_thrust\_max}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_throttle\_thrust\_max}{\_throttle\_thrust\_max}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+Multicopter\+::\+\_\+throttle\+\_\+thrust\+\_\+max\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_a9ae24aa26e537a047b5c152ff47abc99}\label{classAP__Motors_a9ae24aa26e537a047b5c152ff47abc99}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_thrust\_balanced@{\_thrust\_balanced}}
+\index{\_thrust\_balanced@{\_thrust\_balanced}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_thrust\_balanced}{\_thrust\_balanced}}
+{\footnotesize\ttfamily bool AP\+\_\+\+Motors\+::\+\_\+thrust\+\_\+balanced\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_a084258e98d50121d121b19e31e31bee5}\label{classAP__Motors_a084258e98d50121d121b19e31e31bee5}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_thrust\_boost@{\_thrust\_boost}}
+\index{\_thrust\_boost@{\_thrust\_boost}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_thrust\_boost}{\_thrust\_boost}}
+{\footnotesize\ttfamily bool AP\+\_\+\+Motors\+::\+\_\+thrust\+\_\+boost\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_ae63aaa92af8ec2ac407a0e6593bdae2c}\label{classAP__Motors_ae63aaa92af8ec2ac407a0e6593bdae2c}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_thrust\_boost\_ratio@{\_thrust\_boost\_ratio}}
+\index{\_thrust\_boost\_ratio@{\_thrust\_boost\_ratio}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_thrust\_boost\_ratio}{\_thrust\_boost\_ratio}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+::\+\_\+thrust\+\_\+boost\+\_\+ratio\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__MotorsMulticopter_a80e1ead437a1bd8e39c33de1e4136c1e}\label{classAP__MotorsMulticopter_a80e1ead437a1bd8e39c33de1e4136c1e}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_thrust\_compensation\_callback@{\_thrust\_compensation\_callback}}
+\index{\_thrust\_compensation\_callback@{\_thrust\_compensation\_callback}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_thrust\_compensation\_callback}{\_thrust\_compensation\_callback}}
+{\footnotesize\ttfamily thrust\+\_\+compensation\+\_\+fn\+\_\+t AP\+\_\+\+Motors\+Multicopter\+::\+\_\+thrust\+\_\+compensation\+\_\+callback\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__MotorsTailsitter_ad3a2e760cbdad728079dac7dd14d9e37}\label{classAP__MotorsTailsitter_ad3a2e760cbdad728079dac7dd14d9e37}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_thrust\_left@{\_thrust\_left}}
+\index{\_thrust\_left@{\_thrust\_left}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_thrust\_left}{\_thrust\_left}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+Tailsitter\+::\+\_\+thrust\+\_\+left\hspace{0.3cm}{\ttfamily [protected]}}
+
+\mbox{\Hypertarget{classAP__MotorsTailsitter_a201f12aec20107289a555a1f19a36de1}\label{classAP__MotorsTailsitter_a201f12aec20107289a555a1f19a36de1}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_thrust\_right@{\_thrust\_right}}
+\index{\_thrust\_right@{\_thrust\_right}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_thrust\_right}{\_thrust\_right}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+Tailsitter\+::\+\_\+thrust\+\_\+right\hspace{0.3cm}{\ttfamily [protected]}}
+
+\mbox{\Hypertarget{classAP__MotorsTailsitter_a9105b60e1e8429b66c14682e448e50d9}\label{classAP__MotorsTailsitter_a9105b60e1e8429b66c14682e448e50d9}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_tilt\_left@{\_tilt\_left}}
+\index{\_tilt\_left@{\_tilt\_left}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_tilt\_left}{\_tilt\_left}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+Tailsitter\+::\+\_\+tilt\+\_\+left\hspace{0.3cm}{\ttfamily [protected]}}
+
+\mbox{\Hypertarget{classAP__MotorsTailsitter_a119c0421aa6246710f62ae2a66eca54d}\label{classAP__MotorsTailsitter_a119c0421aa6246710f62ae2a66eca54d}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_tilt\_right@{\_tilt\_right}}
+\index{\_tilt\_right@{\_tilt\_right}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_tilt\_right}{\_tilt\_right}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+Tailsitter\+::\+\_\+tilt\+\_\+right\hspace{0.3cm}{\ttfamily [protected]}}
+
+\mbox{\Hypertarget{classAP__MotorsMulticopter_a6f5056fbb20e1288b2a26df4bddd3443}\label{classAP__MotorsMulticopter_a6f5056fbb20e1288b2a26df4bddd3443}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_yaw\_headroom@{\_yaw\_headroom}}
+\index{\_yaw\_headroom@{\_yaw\_headroom}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_yaw\_headroom}{\_yaw\_headroom}}
+{\footnotesize\ttfamily AP\+\_\+\+Int16 AP\+\_\+\+Motors\+Multicopter\+::\+\_\+yaw\+\_\+headroom\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_ad4cc725aa3bc4553ed41ce186b5e520a}\label{classAP__Motors_ad4cc725aa3bc4553ed41ce186b5e520a}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_yaw\_in@{\_yaw\_in}}
+\index{\_yaw\_in@{\_yaw\_in}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_yaw\_in}{\_yaw\_in}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+::\+\_\+yaw\+\_\+in\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_af6e971d54639748f3eaf83808335ef03}\label{classAP__Motors_af6e971d54639748f3eaf83808335ef03}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_yaw\_in\_ff@{\_yaw\_in\_ff}}
+\index{\_yaw\_in\_ff@{\_yaw\_in\_ff}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_yaw\_in\_ff}{\_yaw\_in\_ff}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+::\+\_\+yaw\+\_\+in\+\_\+ff\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_aa4803e71998315a2c7fbcdf6321fbe32}\label{classAP__Motors_aa4803e71998315a2c7fbcdf6321fbe32}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_yaw\_radio\_passthrough@{\_yaw\_radio\_passthrough}}
+\index{\_yaw\_radio\_passthrough@{\_yaw\_radio\_passthrough}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_yaw\_radio\_passthrough}{\_yaw\_radio\_passthrough}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+::\+\_\+yaw\+\_\+radio\+\_\+passthrough\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__MotorsMulticopter_a3796554b5a61fec22fafb3e97369be68}\label{classAP__MotorsMulticopter_a3796554b5a61fec22fafb3e97369be68}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!\_yaw\_servo\_angle\_max\_deg@{\_yaw\_servo\_angle\_max\_deg}}
+\index{\_yaw\_servo\_angle\_max\_deg@{\_yaw\_servo\_angle\_max\_deg}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{\_yaw\_servo\_angle\_max\_deg}{\_yaw\_servo\_angle\_max\_deg}}
+{\footnotesize\ttfamily AP\+\_\+\+Float AP\+\_\+\+Motors\+Multicopter\+::\+\_\+yaw\+\_\+servo\+\_\+angle\+\_\+max\+\_\+deg\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_aafeb2d0a52ac147cb7a06d82cbd9ec2a}\label{classAP__Motors_aafeb2d0a52ac147cb7a06d82cbd9ec2a}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!limit@{limit}}
+\index{limit@{limit}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{limit}{limit}}
+{\footnotesize\ttfamily struct \mbox{\hyperlink{structAP__Motors_1_1AP__Motors__limit}{AP\+\_\+\+Motors\+::\+AP\+\_\+\+Motors\+\_\+limit}} AP\+\_\+\+Motors\+::limit\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_a5a71bdf75331d9af799b1ee0ef95834d}\label{classAP__Motors_a5a71bdf75331d9af799b1ee0ef95834d}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!mask@{mask}}
+\index{mask@{mask}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{mask}{mask}}
+{\footnotesize\ttfamily uint32\+\_\+t AP\+\_\+\+Motors\+::mask\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__MotorsMulticopter_a8957d4e6fb4f810b49ba358df6b05be8}\label{classAP__MotorsMulticopter_a8957d4e6fb4f810b49ba358df6b05be8}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!motor\_enabled@{motor\_enabled}}
+\index{motor\_enabled@{motor\_enabled}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{motor\_enabled}{motor\_enabled}}
+{\footnotesize\ttfamily bool AP\+\_\+\+Motors\+Multicopter\+::motor\+\_\+enabled\mbox{[}\mbox{\hyperlink{AP__Motors__config_8h_ae0f0d1fa666b0d89a3f3f582d92f8739}{AP\+\_\+\+MOTORS\+\_\+\+MAX\+\_\+\+NUM\+\_\+\+MOTORS}}\mbox{]}\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Motors_a7f9c4330b282b7ecc886da7beed959ae}\label{classAP__Motors_a7f9c4330b282b7ecc886da7beed959ae}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!offset@{offset}}
+\index{offset@{offset}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{offset}{offset}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+::offset\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__MotorsMulticopter_a43c050b60dd20c37292dbe9d7c0fb41f}\label{classAP__MotorsMulticopter_a43c050b60dd20c37292dbe9d7c0fb41f}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!thr\_lin@{thr\_lin}}
+\index{thr\_lin@{thr\_lin}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{thr\_lin}{thr\_lin}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classThrust__Linearization}{Thrust\+\_\+\+Linearization}} AP\+\_\+\+Motors\+Multicopter\+::thr\+\_\+lin \{$\ast$this\}\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__MotorsMulticopter_a27091a3370d21951643607b922c9dcbf}\label{classAP__MotorsMulticopter_a27091a3370d21951643607b922c9dcbf}} 
+\index{AP\_MotorsTailsitter@{AP\_MotorsTailsitter}!var\_info@{var\_info}}
+\index{var\_info@{var\_info}!AP\_MotorsTailsitter@{AP\_MotorsTailsitter}}
+\doxysubsubsection{\texorpdfstring{var\_info}{var\_info}}
+{\footnotesize\ttfamily const \mbox{\hyperlink{structAP__Param_1_1GroupInfo}{AP\+\_\+\+Param\+::\+Group\+Info}} AP\+\_\+\+Motors\+Multicopter\+::var\+\_\+info\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [inherited]}}
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+/home/ywm/ardupilot/libraries/\+AP\+\_\+\+Motors/\mbox{\hyperlink{AP__MotorsTailsitter_8h}{AP\+\_\+\+Motors\+Tailsitter.\+h}}\item 
+/home/ywm/ardupilot/libraries/\+AP\+\_\+\+Motors/\mbox{\hyperlink{AP__MotorsTailsitter_8cpp}{AP\+\_\+\+Motors\+Tailsitter.\+cpp}}\end{DoxyCompactItemize}

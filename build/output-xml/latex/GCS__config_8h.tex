@@ -1,0 +1,230 @@
+\hypertarget{GCS__config_8h}{}\doxysection{/home/ywm/ardupilot/libraries/\+GCS\+\_\+\+MAVLink/\+GCS\+\_\+config.h File Reference}
+\label{GCS__config_8h}\index{/home/ywm/ardupilot/libraries/GCS\_MAVLink/GCS\_config.h@{/home/ywm/ardupilot/libraries/GCS\_MAVLink/GCS\_config.h}}
+{\ttfamily \#include $<$AP\+\_\+\+HAL/\+AP\+\_\+\+HAL\+\_\+\+Boards.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Relay/\+AP\+\_\+\+Relay\+\_\+config.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Mission/\+AP\+\_\+\+Mission\+\_\+config.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Inertial\+Sensor/\+AP\+\_\+\+Inertial\+Sensor\+\_\+config.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Arming/\+AP\+\_\+\+Arming\+\_\+config.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Range\+Finder/\+AP\+\_\+\+Range\+Finder\+\_\+config.\+h$>$}\newline
+\doxysubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{GCS__config_8h_a815973611eff723ba94ba3d5a495e84b}{HAL\+\_\+\+GCS\+\_\+\+ENABLED}}~1
+\item 
+\#define \mbox{\hyperlink{GCS__config_8h_a94adbeb68571803abfa5e4f38eeef574}{HAL\+\_\+\+MAVLINK\+\_\+\+BINDINGS\+\_\+\+ENABLED}}~\mbox{\hyperlink{GCS__config_8h_a815973611eff723ba94ba3d5a495e84b}{HAL\+\_\+\+GCS\+\_\+\+ENABLED}}
+\item 
+\#define \mbox{\hyperlink{GCS__config_8h_a0922237595805f511d694c1241cb1fbf}{AP\+\_\+\+MAVLINK\+\_\+\+SIGNING\+\_\+\+ENABLED}}~\mbox{\hyperlink{GCS__config_8h_a815973611eff723ba94ba3d5a495e84b}{HAL\+\_\+\+GCS\+\_\+\+ENABLED}}
+\item 
+\#define \mbox{\hyperlink{GCS__config_8h_a348625f9984d2ba407f854853565d7fc}{HAL\+\_\+\+HIGH\+\_\+\+LATENCY2\+\_\+\+ENABLED}}~1
+\item 
+\#define \mbox{\hyperlink{GCS__config_8h_a97d9b812406022df571add3dd749508d}{AP\+\_\+\+MAVLINK\+\_\+\+MISSION\+\_\+\+SET\+\_\+\+CURRENT\+\_\+\+ENABLED}}~AP\+\_\+\+MISSION\+\_\+\+ENABLED
+\item 
+\#define \mbox{\hyperlink{GCS__config_8h_ab2e18a8341c854554bf0d132fe7bd1ea}{AP\+\_\+\+MAVLINK\+\_\+\+AUTOPILOT\+\_\+\+VERSION\+\_\+\+REQUEST\+\_\+\+ENABLED}}~1
+\item 
+\#define \mbox{\hyperlink{GCS__config_8h_ae7953da53f3fbc55b8560104792c90e2}{AP\+\_\+\+MAVLINK\+\_\+\+MSG\+\_\+\+RC\+\_\+\+CHANNELS\+\_\+\+RAW\+\_\+\+ENABLED}}~1
+\item 
+\#define \mbox{\hyperlink{GCS__config_8h_aeaa6d303bfc149a506a4129e00124b4d}{AP\+\_\+\+MAVLINK\+\_\+\+MAV\+\_\+\+CMD\+\_\+\+REQUEST\+\_\+\+AUTOPILOT\+\_\+\+CAPABILITIES\+\_\+\+ENABLED}}~1
+\item 
+\#define \mbox{\hyperlink{GCS__config_8h_a92ccb2fe1d0f03a963f431d0aa5df0bb}{HAL\+\_\+\+MAVLINK\+\_\+\+INTERVALS\+\_\+\+FROM\+\_\+\+FILES\+\_\+\+ENABLED}}~((AP\+\_\+\+FILESYSTEM\+\_\+\+FATFS\+\_\+\+ENABLED $\vert$$\vert$ AP\+\_\+\+FILESYSTEM\+\_\+\+LITTLEFS\+\_\+\+ENABLED $\vert$$\vert$ AP\+\_\+\+FILESYSTEM\+\_\+\+POSIX\+\_\+\+ENABLED) \&\& HAL\+\_\+\+PROGRAM\+\_\+\+SIZE\+\_\+\+LIMIT\+\_\+\+KB $>$ 1024)
+\item 
+\#define \mbox{\hyperlink{GCS__config_8h_a0bc6e50d4e35511fc60c4a23be89813a}{AP\+\_\+\+MAVLINK\+\_\+\+MSG\+\_\+\+RELAY\+\_\+\+STATUS\+\_\+\+ENABLED}}~\mbox{\hyperlink{GCS__config_8h_a815973611eff723ba94ba3d5a495e84b}{HAL\+\_\+\+GCS\+\_\+\+ENABLED}} \&\& AP\+\_\+\+RELAY\+\_\+\+ENABLED
+\item 
+\#define \mbox{\hyperlink{GCS__config_8h_abbf2660138c06964159963d260b37ac7}{AP\+\_\+\+MAVLINK\+\_\+\+MSG\+\_\+\+WIND\+\_\+\+ENABLED}}~\mbox{\hyperlink{AP__AHRS__config_8h_a518d74b00002dde4305a3172545d9378}{AP\+\_\+\+AHRS\+\_\+\+ENABLED}}
+\item 
+\#define \mbox{\hyperlink{GCS__config_8h_ab7e78f8efa5e635deb303b722dcde4de}{AP\+\_\+\+MAVLINK\+\_\+\+FAILURE\+\_\+\+CREATION\+\_\+\+ENABLED}}~1
+\item 
+\#define \mbox{\hyperlink{GCS__config_8h_ad4c23ddb69e68cd90e369cc3f772d1f1}{AP\+\_\+\+MAVLINK\+\_\+\+RALLY\+\_\+\+POINT\+\_\+\+PROTOCOL\+\_\+\+ENABLED}}~0
+\item 
+\#define \mbox{\hyperlink{GCS__config_8h_a8bd970dbfee8e279c7028f683fc32a59}{AP\+\_\+\+MAVLINK\+\_\+\+MSG\+\_\+\+DEVICE\+\_\+\+OP\+\_\+\+ENABLED}}~\mbox{\hyperlink{GCS__config_8h_a815973611eff723ba94ba3d5a495e84b}{HAL\+\_\+\+GCS\+\_\+\+ENABLED}}
+\item 
+\#define \mbox{\hyperlink{GCS__config_8h_a8d123117b36a4128912ffad9cd9c705a}{AP\+\_\+\+MAVLINK\+\_\+\+SERVO\+\_\+\+RELAY\+\_\+\+ENABLED}}~\mbox{\hyperlink{GCS__config_8h_a815973611eff723ba94ba3d5a495e84b}{HAL\+\_\+\+GCS\+\_\+\+ENABLED}} \&\& AP\+\_\+\+SERVORELAYEVENTS\+\_\+\+ENABLED
+\item 
+\#define \mbox{\hyperlink{GCS__config_8h_aa68b65faf2482170f1ea84228dd52594}{AP\+\_\+\+MAVLINK\+\_\+\+MSG\+\_\+\+SERIAL\+\_\+\+CONTROL\+\_\+\+ENABLED}}~\mbox{\hyperlink{GCS__config_8h_a815973611eff723ba94ba3d5a495e84b}{HAL\+\_\+\+GCS\+\_\+\+ENABLED}}
+\item 
+\#define \mbox{\hyperlink{GCS__config_8h_ab91436cd969de536947a1758070da1ad}{AP\+\_\+\+MAVLINK\+\_\+\+MSG\+\_\+\+UAVIONIX\+\_\+\+ADSB\+\_\+\+OUT\+\_\+\+STATUS\+\_\+\+ENABLED}}~HAL\+\_\+\+ADSB\+\_\+\+ENABLED
+\item 
+\#define \mbox{\hyperlink{GCS__config_8h_a627906ca782f5c4ac7322772aa108309}{AP\+\_\+\+MAVLINK\+\_\+\+FTP\+\_\+\+ENABLED}}~\mbox{\hyperlink{GCS__config_8h_a815973611eff723ba94ba3d5a495e84b}{HAL\+\_\+\+GCS\+\_\+\+ENABLED}}
+\item 
+\#define \mbox{\hyperlink{GCS__config_8h_a65ac49db20539d6331fcd1c83584742b}{AP\+\_\+\+MAVLINK\+\_\+\+MSG\+\_\+\+MISSION\+\_\+\+REQUEST\+\_\+\+ENABLED}}~AP\+\_\+\+MISSION\+\_\+\+ENABLED
+\item 
+\#define \mbox{\hyperlink{GCS__config_8h_a2d7688d7e53a36901c4048ecfc8cf354}{AP\+\_\+\+MAVLINK\+\_\+\+MSG\+\_\+\+RANGEFINDER\+\_\+\+SENDING\+\_\+\+ENABLED}}~AP\+\_\+\+RANGEFINDER\+\_\+\+ENABLED
+\item 
+\#define \mbox{\hyperlink{GCS__config_8h_a91ad1c964b0bb28ab6731e3c50f07772}{AP\+\_\+\+MAVLINK\+\_\+\+COMMAND\+\_\+\+LONG\+\_\+\+ENABLED}}~1
+\item 
+\#define \mbox{\hyperlink{GCS__config_8h_a100f760e9d084999c8d23e28e4fdbc99}{AP\+\_\+\+MAVLINK\+\_\+\+MSG\+\_\+\+HIGHRES\+\_\+\+IMU\+\_\+\+ENABLED}}~(HAL\+\_\+\+PROGRAM\+\_\+\+SIZE\+\_\+\+LIMIT\+\_\+\+KB $>$ 1024) \&\& AP\+\_\+\+INERTIALSENSOR\+\_\+\+ENABLED
+\item 
+\#define \mbox{\hyperlink{GCS__config_8h_a8e217341228c266db5406c17048359f4}{AP\+\_\+\+MAVLINK\+\_\+\+MSG\+\_\+\+HWSTATUS\+\_\+\+ENABLED}}~0
+\item 
+\#define \mbox{\hyperlink{GCS__config_8h_a96d7694e000802d04fac8f1ad84ed943}{AP\+\_\+\+MAVLINK\+\_\+\+MAV\+\_\+\+CMD\+\_\+\+SET\+\_\+\+HAGL\+\_\+\+ENABLED}}~(HAL\+\_\+\+PROGRAM\+\_\+\+SIZE\+\_\+\+LIMIT\+\_\+\+KB $>$ 1024)
+\item 
+\#define \mbox{\hyperlink{GCS__config_8h_a52c9cc26ccf567a6bc70b7c7933edbd5}{AP\+\_\+\+MAVLINK\+\_\+\+MSG\+\_\+\+VIDEO\+\_\+\+STREAM\+\_\+\+INFORMATION\+\_\+\+ENABLED}}~\mbox{\hyperlink{GCS__config_8h_a815973611eff723ba94ba3d5a495e84b}{HAL\+\_\+\+GCS\+\_\+\+ENABLED}}
+\item 
+\#define \mbox{\hyperlink{GCS__config_8h_ae6d80f4961ce5973973ad9ab9504e1c7}{AP\+\_\+\+MAVLINK\+\_\+\+MSG\+\_\+\+FLIGHT\+\_\+\+INFORMATION\+\_\+\+ENABLED}}~\mbox{\hyperlink{GCS__config_8h_a815973611eff723ba94ba3d5a495e84b}{HAL\+\_\+\+GCS\+\_\+\+ENABLED}} \&\& AP\+\_\+\+ARMING\+\_\+\+ENABLED
+\item 
+\#define \mbox{\hyperlink{GCS__config_8h_a2a73abe70a0cdbc5a8d61327e4dedf33}{AP\+\_\+\+MAVLINK\+\_\+\+SET\+\_\+\+GPS\+\_\+\+GLOBAL\+\_\+\+ORIGIN\+\_\+\+MESSAGE\+\_\+\+ENABLED}}~(\mbox{\hyperlink{GCS__config_8h_a815973611eff723ba94ba3d5a495e84b}{HAL\+\_\+\+GCS\+\_\+\+ENABLED}} \&\& \mbox{\hyperlink{AP__AHRS__config_8h_a518d74b00002dde4305a3172545d9378}{AP\+\_\+\+AHRS\+\_\+\+ENABLED}})
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Macro Definition Documentation}
+\mbox{\Hypertarget{GCS__config_8h_ab2e18a8341c854554bf0d132fe7bd1ea}\label{GCS__config_8h_ab2e18a8341c854554bf0d132fe7bd1ea}} 
+\index{GCS\_config.h@{GCS\_config.h}!AP\_MAVLINK\_AUTOPILOT\_VERSION\_REQUEST\_ENABLED@{AP\_MAVLINK\_AUTOPILOT\_VERSION\_REQUEST\_ENABLED}}
+\index{AP\_MAVLINK\_AUTOPILOT\_VERSION\_REQUEST\_ENABLED@{AP\_MAVLINK\_AUTOPILOT\_VERSION\_REQUEST\_ENABLED}!GCS\_config.h@{GCS\_config.h}}
+\doxysubsubsection{\texorpdfstring{AP\_MAVLINK\_AUTOPILOT\_VERSION\_REQUEST\_ENABLED}{AP\_MAVLINK\_AUTOPILOT\_VERSION\_REQUEST\_ENABLED}}
+{\footnotesize\ttfamily \#define AP\+\_\+\+MAVLINK\+\_\+\+AUTOPILOT\+\_\+\+VERSION\+\_\+\+REQUEST\+\_\+\+ENABLED~1}
+
+\mbox{\Hypertarget{GCS__config_8h_a91ad1c964b0bb28ab6731e3c50f07772}\label{GCS__config_8h_a91ad1c964b0bb28ab6731e3c50f07772}} 
+\index{GCS\_config.h@{GCS\_config.h}!AP\_MAVLINK\_COMMAND\_LONG\_ENABLED@{AP\_MAVLINK\_COMMAND\_LONG\_ENABLED}}
+\index{AP\_MAVLINK\_COMMAND\_LONG\_ENABLED@{AP\_MAVLINK\_COMMAND\_LONG\_ENABLED}!GCS\_config.h@{GCS\_config.h}}
+\doxysubsubsection{\texorpdfstring{AP\_MAVLINK\_COMMAND\_LONG\_ENABLED}{AP\_MAVLINK\_COMMAND\_LONG\_ENABLED}}
+{\footnotesize\ttfamily \#define AP\+\_\+\+MAVLINK\+\_\+\+COMMAND\+\_\+\+LONG\+\_\+\+ENABLED~1}
+
+\mbox{\Hypertarget{GCS__config_8h_ab7e78f8efa5e635deb303b722dcde4de}\label{GCS__config_8h_ab7e78f8efa5e635deb303b722dcde4de}} 
+\index{GCS\_config.h@{GCS\_config.h}!AP\_MAVLINK\_FAILURE\_CREATION\_ENABLED@{AP\_MAVLINK\_FAILURE\_CREATION\_ENABLED}}
+\index{AP\_MAVLINK\_FAILURE\_CREATION\_ENABLED@{AP\_MAVLINK\_FAILURE\_CREATION\_ENABLED}!GCS\_config.h@{GCS\_config.h}}
+\doxysubsubsection{\texorpdfstring{AP\_MAVLINK\_FAILURE\_CREATION\_ENABLED}{AP\_MAVLINK\_FAILURE\_CREATION\_ENABLED}}
+{\footnotesize\ttfamily \#define AP\+\_\+\+MAVLINK\+\_\+\+FAILURE\+\_\+\+CREATION\+\_\+\+ENABLED~1}
+
+\mbox{\Hypertarget{GCS__config_8h_a627906ca782f5c4ac7322772aa108309}\label{GCS__config_8h_a627906ca782f5c4ac7322772aa108309}} 
+\index{GCS\_config.h@{GCS\_config.h}!AP\_MAVLINK\_FTP\_ENABLED@{AP\_MAVLINK\_FTP\_ENABLED}}
+\index{AP\_MAVLINK\_FTP\_ENABLED@{AP\_MAVLINK\_FTP\_ENABLED}!GCS\_config.h@{GCS\_config.h}}
+\doxysubsubsection{\texorpdfstring{AP\_MAVLINK\_FTP\_ENABLED}{AP\_MAVLINK\_FTP\_ENABLED}}
+{\footnotesize\ttfamily \#define AP\+\_\+\+MAVLINK\+\_\+\+FTP\+\_\+\+ENABLED~\mbox{\hyperlink{GCS__config_8h_a815973611eff723ba94ba3d5a495e84b}{HAL\+\_\+\+GCS\+\_\+\+ENABLED}}}
+
+\mbox{\Hypertarget{GCS__config_8h_aeaa6d303bfc149a506a4129e00124b4d}\label{GCS__config_8h_aeaa6d303bfc149a506a4129e00124b4d}} 
+\index{GCS\_config.h@{GCS\_config.h}!AP\_MAVLINK\_MAV\_CMD\_REQUEST\_AUTOPILOT\_CAPABILITIES\_ENABLED@{AP\_MAVLINK\_MAV\_CMD\_REQUEST\_AUTOPILOT\_CAPABILITIES\_ENABLED}}
+\index{AP\_MAVLINK\_MAV\_CMD\_REQUEST\_AUTOPILOT\_CAPABILITIES\_ENABLED@{AP\_MAVLINK\_MAV\_CMD\_REQUEST\_AUTOPILOT\_CAPABILITIES\_ENABLED}!GCS\_config.h@{GCS\_config.h}}
+\doxysubsubsection{\texorpdfstring{AP\_MAVLINK\_MAV\_CMD\_REQUEST\_AUTOPILOT\_CAPABILITIES\_ENABLED}{AP\_MAVLINK\_MAV\_CMD\_REQUEST\_AUTOPILOT\_CAPABILITIES\_ENABLED}}
+{\footnotesize\ttfamily \#define AP\+\_\+\+MAVLINK\+\_\+\+MAV\+\_\+\+CMD\+\_\+\+REQUEST\+\_\+\+AUTOPILOT\+\_\+\+CAPABILITIES\+\_\+\+ENABLED~1}
+
+\mbox{\Hypertarget{GCS__config_8h_a96d7694e000802d04fac8f1ad84ed943}\label{GCS__config_8h_a96d7694e000802d04fac8f1ad84ed943}} 
+\index{GCS\_config.h@{GCS\_config.h}!AP\_MAVLINK\_MAV\_CMD\_SET\_HAGL\_ENABLED@{AP\_MAVLINK\_MAV\_CMD\_SET\_HAGL\_ENABLED}}
+\index{AP\_MAVLINK\_MAV\_CMD\_SET\_HAGL\_ENABLED@{AP\_MAVLINK\_MAV\_CMD\_SET\_HAGL\_ENABLED}!GCS\_config.h@{GCS\_config.h}}
+\doxysubsubsection{\texorpdfstring{AP\_MAVLINK\_MAV\_CMD\_SET\_HAGL\_ENABLED}{AP\_MAVLINK\_MAV\_CMD\_SET\_HAGL\_ENABLED}}
+{\footnotesize\ttfamily \#define AP\+\_\+\+MAVLINK\+\_\+\+MAV\+\_\+\+CMD\+\_\+\+SET\+\_\+\+HAGL\+\_\+\+ENABLED~(HAL\+\_\+\+PROGRAM\+\_\+\+SIZE\+\_\+\+LIMIT\+\_\+\+KB $>$ 1024)}
+
+\mbox{\Hypertarget{GCS__config_8h_a97d9b812406022df571add3dd749508d}\label{GCS__config_8h_a97d9b812406022df571add3dd749508d}} 
+\index{GCS\_config.h@{GCS\_config.h}!AP\_MAVLINK\_MISSION\_SET\_CURRENT\_ENABLED@{AP\_MAVLINK\_MISSION\_SET\_CURRENT\_ENABLED}}
+\index{AP\_MAVLINK\_MISSION\_SET\_CURRENT\_ENABLED@{AP\_MAVLINK\_MISSION\_SET\_CURRENT\_ENABLED}!GCS\_config.h@{GCS\_config.h}}
+\doxysubsubsection{\texorpdfstring{AP\_MAVLINK\_MISSION\_SET\_CURRENT\_ENABLED}{AP\_MAVLINK\_MISSION\_SET\_CURRENT\_ENABLED}}
+{\footnotesize\ttfamily \#define AP\+\_\+\+MAVLINK\+\_\+\+MISSION\+\_\+\+SET\+\_\+\+CURRENT\+\_\+\+ENABLED~AP\+\_\+\+MISSION\+\_\+\+ENABLED}
+
+\mbox{\Hypertarget{GCS__config_8h_a8bd970dbfee8e279c7028f683fc32a59}\label{GCS__config_8h_a8bd970dbfee8e279c7028f683fc32a59}} 
+\index{GCS\_config.h@{GCS\_config.h}!AP\_MAVLINK\_MSG\_DEVICE\_OP\_ENABLED@{AP\_MAVLINK\_MSG\_DEVICE\_OP\_ENABLED}}
+\index{AP\_MAVLINK\_MSG\_DEVICE\_OP\_ENABLED@{AP\_MAVLINK\_MSG\_DEVICE\_OP\_ENABLED}!GCS\_config.h@{GCS\_config.h}}
+\doxysubsubsection{\texorpdfstring{AP\_MAVLINK\_MSG\_DEVICE\_OP\_ENABLED}{AP\_MAVLINK\_MSG\_DEVICE\_OP\_ENABLED}}
+{\footnotesize\ttfamily \#define AP\+\_\+\+MAVLINK\+\_\+\+MSG\+\_\+\+DEVICE\+\_\+\+OP\+\_\+\+ENABLED~\mbox{\hyperlink{GCS__config_8h_a815973611eff723ba94ba3d5a495e84b}{HAL\+\_\+\+GCS\+\_\+\+ENABLED}}}
+
+\mbox{\Hypertarget{GCS__config_8h_ae6d80f4961ce5973973ad9ab9504e1c7}\label{GCS__config_8h_ae6d80f4961ce5973973ad9ab9504e1c7}} 
+\index{GCS\_config.h@{GCS\_config.h}!AP\_MAVLINK\_MSG\_FLIGHT\_INFORMATION\_ENABLED@{AP\_MAVLINK\_MSG\_FLIGHT\_INFORMATION\_ENABLED}}
+\index{AP\_MAVLINK\_MSG\_FLIGHT\_INFORMATION\_ENABLED@{AP\_MAVLINK\_MSG\_FLIGHT\_INFORMATION\_ENABLED}!GCS\_config.h@{GCS\_config.h}}
+\doxysubsubsection{\texorpdfstring{AP\_MAVLINK\_MSG\_FLIGHT\_INFORMATION\_ENABLED}{AP\_MAVLINK\_MSG\_FLIGHT\_INFORMATION\_ENABLED}}
+{\footnotesize\ttfamily \#define AP\+\_\+\+MAVLINK\+\_\+\+MSG\+\_\+\+FLIGHT\+\_\+\+INFORMATION\+\_\+\+ENABLED~\mbox{\hyperlink{GCS__config_8h_a815973611eff723ba94ba3d5a495e84b}{HAL\+\_\+\+GCS\+\_\+\+ENABLED}} \&\& AP\+\_\+\+ARMING\+\_\+\+ENABLED}
+
+\mbox{\Hypertarget{GCS__config_8h_a100f760e9d084999c8d23e28e4fdbc99}\label{GCS__config_8h_a100f760e9d084999c8d23e28e4fdbc99}} 
+\index{GCS\_config.h@{GCS\_config.h}!AP\_MAVLINK\_MSG\_HIGHRES\_IMU\_ENABLED@{AP\_MAVLINK\_MSG\_HIGHRES\_IMU\_ENABLED}}
+\index{AP\_MAVLINK\_MSG\_HIGHRES\_IMU\_ENABLED@{AP\_MAVLINK\_MSG\_HIGHRES\_IMU\_ENABLED}!GCS\_config.h@{GCS\_config.h}}
+\doxysubsubsection{\texorpdfstring{AP\_MAVLINK\_MSG\_HIGHRES\_IMU\_ENABLED}{AP\_MAVLINK\_MSG\_HIGHRES\_IMU\_ENABLED}}
+{\footnotesize\ttfamily \#define AP\+\_\+\+MAVLINK\+\_\+\+MSG\+\_\+\+HIGHRES\+\_\+\+IMU\+\_\+\+ENABLED~(HAL\+\_\+\+PROGRAM\+\_\+\+SIZE\+\_\+\+LIMIT\+\_\+\+KB $>$ 1024) \&\& AP\+\_\+\+INERTIALSENSOR\+\_\+\+ENABLED}
+
+\mbox{\Hypertarget{GCS__config_8h_a8e217341228c266db5406c17048359f4}\label{GCS__config_8h_a8e217341228c266db5406c17048359f4}} 
+\index{GCS\_config.h@{GCS\_config.h}!AP\_MAVLINK\_MSG\_HWSTATUS\_ENABLED@{AP\_MAVLINK\_MSG\_HWSTATUS\_ENABLED}}
+\index{AP\_MAVLINK\_MSG\_HWSTATUS\_ENABLED@{AP\_MAVLINK\_MSG\_HWSTATUS\_ENABLED}!GCS\_config.h@{GCS\_config.h}}
+\doxysubsubsection{\texorpdfstring{AP\_MAVLINK\_MSG\_HWSTATUS\_ENABLED}{AP\_MAVLINK\_MSG\_HWSTATUS\_ENABLED}}
+{\footnotesize\ttfamily \#define AP\+\_\+\+MAVLINK\+\_\+\+MSG\+\_\+\+HWSTATUS\+\_\+\+ENABLED~0}
+
+\mbox{\Hypertarget{GCS__config_8h_a65ac49db20539d6331fcd1c83584742b}\label{GCS__config_8h_a65ac49db20539d6331fcd1c83584742b}} 
+\index{GCS\_config.h@{GCS\_config.h}!AP\_MAVLINK\_MSG\_MISSION\_REQUEST\_ENABLED@{AP\_MAVLINK\_MSG\_MISSION\_REQUEST\_ENABLED}}
+\index{AP\_MAVLINK\_MSG\_MISSION\_REQUEST\_ENABLED@{AP\_MAVLINK\_MSG\_MISSION\_REQUEST\_ENABLED}!GCS\_config.h@{GCS\_config.h}}
+\doxysubsubsection{\texorpdfstring{AP\_MAVLINK\_MSG\_MISSION\_REQUEST\_ENABLED}{AP\_MAVLINK\_MSG\_MISSION\_REQUEST\_ENABLED}}
+{\footnotesize\ttfamily \#define AP\+\_\+\+MAVLINK\+\_\+\+MSG\+\_\+\+MISSION\+\_\+\+REQUEST\+\_\+\+ENABLED~AP\+\_\+\+MISSION\+\_\+\+ENABLED}
+
+\mbox{\Hypertarget{GCS__config_8h_a2d7688d7e53a36901c4048ecfc8cf354}\label{GCS__config_8h_a2d7688d7e53a36901c4048ecfc8cf354}} 
+\index{GCS\_config.h@{GCS\_config.h}!AP\_MAVLINK\_MSG\_RANGEFINDER\_SENDING\_ENABLED@{AP\_MAVLINK\_MSG\_RANGEFINDER\_SENDING\_ENABLED}}
+\index{AP\_MAVLINK\_MSG\_RANGEFINDER\_SENDING\_ENABLED@{AP\_MAVLINK\_MSG\_RANGEFINDER\_SENDING\_ENABLED}!GCS\_config.h@{GCS\_config.h}}
+\doxysubsubsection{\texorpdfstring{AP\_MAVLINK\_MSG\_RANGEFINDER\_SENDING\_ENABLED}{AP\_MAVLINK\_MSG\_RANGEFINDER\_SENDING\_ENABLED}}
+{\footnotesize\ttfamily \#define AP\+\_\+\+MAVLINK\+\_\+\+MSG\+\_\+\+RANGEFINDER\+\_\+\+SENDING\+\_\+\+ENABLED~AP\+\_\+\+RANGEFINDER\+\_\+\+ENABLED}
+
+\mbox{\Hypertarget{GCS__config_8h_ae7953da53f3fbc55b8560104792c90e2}\label{GCS__config_8h_ae7953da53f3fbc55b8560104792c90e2}} 
+\index{GCS\_config.h@{GCS\_config.h}!AP\_MAVLINK\_MSG\_RC\_CHANNELS\_RAW\_ENABLED@{AP\_MAVLINK\_MSG\_RC\_CHANNELS\_RAW\_ENABLED}}
+\index{AP\_MAVLINK\_MSG\_RC\_CHANNELS\_RAW\_ENABLED@{AP\_MAVLINK\_MSG\_RC\_CHANNELS\_RAW\_ENABLED}!GCS\_config.h@{GCS\_config.h}}
+\doxysubsubsection{\texorpdfstring{AP\_MAVLINK\_MSG\_RC\_CHANNELS\_RAW\_ENABLED}{AP\_MAVLINK\_MSG\_RC\_CHANNELS\_RAW\_ENABLED}}
+{\footnotesize\ttfamily \#define AP\+\_\+\+MAVLINK\+\_\+\+MSG\+\_\+\+RC\+\_\+\+CHANNELS\+\_\+\+RAW\+\_\+\+ENABLED~1}
+
+\mbox{\Hypertarget{GCS__config_8h_a0bc6e50d4e35511fc60c4a23be89813a}\label{GCS__config_8h_a0bc6e50d4e35511fc60c4a23be89813a}} 
+\index{GCS\_config.h@{GCS\_config.h}!AP\_MAVLINK\_MSG\_RELAY\_STATUS\_ENABLED@{AP\_MAVLINK\_MSG\_RELAY\_STATUS\_ENABLED}}
+\index{AP\_MAVLINK\_MSG\_RELAY\_STATUS\_ENABLED@{AP\_MAVLINK\_MSG\_RELAY\_STATUS\_ENABLED}!GCS\_config.h@{GCS\_config.h}}
+\doxysubsubsection{\texorpdfstring{AP\_MAVLINK\_MSG\_RELAY\_STATUS\_ENABLED}{AP\_MAVLINK\_MSG\_RELAY\_STATUS\_ENABLED}}
+{\footnotesize\ttfamily \#define AP\+\_\+\+MAVLINK\+\_\+\+MSG\+\_\+\+RELAY\+\_\+\+STATUS\+\_\+\+ENABLED~\mbox{\hyperlink{GCS__config_8h_a815973611eff723ba94ba3d5a495e84b}{HAL\+\_\+\+GCS\+\_\+\+ENABLED}} \&\& AP\+\_\+\+RELAY\+\_\+\+ENABLED}
+
+\mbox{\Hypertarget{GCS__config_8h_aa68b65faf2482170f1ea84228dd52594}\label{GCS__config_8h_aa68b65faf2482170f1ea84228dd52594}} 
+\index{GCS\_config.h@{GCS\_config.h}!AP\_MAVLINK\_MSG\_SERIAL\_CONTROL\_ENABLED@{AP\_MAVLINK\_MSG\_SERIAL\_CONTROL\_ENABLED}}
+\index{AP\_MAVLINK\_MSG\_SERIAL\_CONTROL\_ENABLED@{AP\_MAVLINK\_MSG\_SERIAL\_CONTROL\_ENABLED}!GCS\_config.h@{GCS\_config.h}}
+\doxysubsubsection{\texorpdfstring{AP\_MAVLINK\_MSG\_SERIAL\_CONTROL\_ENABLED}{AP\_MAVLINK\_MSG\_SERIAL\_CONTROL\_ENABLED}}
+{\footnotesize\ttfamily \#define AP\+\_\+\+MAVLINK\+\_\+\+MSG\+\_\+\+SERIAL\+\_\+\+CONTROL\+\_\+\+ENABLED~\mbox{\hyperlink{GCS__config_8h_a815973611eff723ba94ba3d5a495e84b}{HAL\+\_\+\+GCS\+\_\+\+ENABLED}}}
+
+\mbox{\Hypertarget{GCS__config_8h_ab91436cd969de536947a1758070da1ad}\label{GCS__config_8h_ab91436cd969de536947a1758070da1ad}} 
+\index{GCS\_config.h@{GCS\_config.h}!AP\_MAVLINK\_MSG\_UAVIONIX\_ADSB\_OUT\_STATUS\_ENABLED@{AP\_MAVLINK\_MSG\_UAVIONIX\_ADSB\_OUT\_STATUS\_ENABLED}}
+\index{AP\_MAVLINK\_MSG\_UAVIONIX\_ADSB\_OUT\_STATUS\_ENABLED@{AP\_MAVLINK\_MSG\_UAVIONIX\_ADSB\_OUT\_STATUS\_ENABLED}!GCS\_config.h@{GCS\_config.h}}
+\doxysubsubsection{\texorpdfstring{AP\_MAVLINK\_MSG\_UAVIONIX\_ADSB\_OUT\_STATUS\_ENABLED}{AP\_MAVLINK\_MSG\_UAVIONIX\_ADSB\_OUT\_STATUS\_ENABLED}}
+{\footnotesize\ttfamily \#define AP\+\_\+\+MAVLINK\+\_\+\+MSG\+\_\+\+UAVIONIX\+\_\+\+ADSB\+\_\+\+OUT\+\_\+\+STATUS\+\_\+\+ENABLED~HAL\+\_\+\+ADSB\+\_\+\+ENABLED}
+
+\mbox{\Hypertarget{GCS__config_8h_a52c9cc26ccf567a6bc70b7c7933edbd5}\label{GCS__config_8h_a52c9cc26ccf567a6bc70b7c7933edbd5}} 
+\index{GCS\_config.h@{GCS\_config.h}!AP\_MAVLINK\_MSG\_VIDEO\_STREAM\_INFORMATION\_ENABLED@{AP\_MAVLINK\_MSG\_VIDEO\_STREAM\_INFORMATION\_ENABLED}}
+\index{AP\_MAVLINK\_MSG\_VIDEO\_STREAM\_INFORMATION\_ENABLED@{AP\_MAVLINK\_MSG\_VIDEO\_STREAM\_INFORMATION\_ENABLED}!GCS\_config.h@{GCS\_config.h}}
+\doxysubsubsection{\texorpdfstring{AP\_MAVLINK\_MSG\_VIDEO\_STREAM\_INFORMATION\_ENABLED}{AP\_MAVLINK\_MSG\_VIDEO\_STREAM\_INFORMATION\_ENABLED}}
+{\footnotesize\ttfamily \#define AP\+\_\+\+MAVLINK\+\_\+\+MSG\+\_\+\+VIDEO\+\_\+\+STREAM\+\_\+\+INFORMATION\+\_\+\+ENABLED~\mbox{\hyperlink{GCS__config_8h_a815973611eff723ba94ba3d5a495e84b}{HAL\+\_\+\+GCS\+\_\+\+ENABLED}}}
+
+\mbox{\Hypertarget{GCS__config_8h_abbf2660138c06964159963d260b37ac7}\label{GCS__config_8h_abbf2660138c06964159963d260b37ac7}} 
+\index{GCS\_config.h@{GCS\_config.h}!AP\_MAVLINK\_MSG\_WIND\_ENABLED@{AP\_MAVLINK\_MSG\_WIND\_ENABLED}}
+\index{AP\_MAVLINK\_MSG\_WIND\_ENABLED@{AP\_MAVLINK\_MSG\_WIND\_ENABLED}!GCS\_config.h@{GCS\_config.h}}
+\doxysubsubsection{\texorpdfstring{AP\_MAVLINK\_MSG\_WIND\_ENABLED}{AP\_MAVLINK\_MSG\_WIND\_ENABLED}}
+{\footnotesize\ttfamily \#define AP\+\_\+\+MAVLINK\+\_\+\+MSG\+\_\+\+WIND\+\_\+\+ENABLED~\mbox{\hyperlink{AP__AHRS__config_8h_a518d74b00002dde4305a3172545d9378}{AP\+\_\+\+AHRS\+\_\+\+ENABLED}}}
+
+\mbox{\Hypertarget{GCS__config_8h_ad4c23ddb69e68cd90e369cc3f772d1f1}\label{GCS__config_8h_ad4c23ddb69e68cd90e369cc3f772d1f1}} 
+\index{GCS\_config.h@{GCS\_config.h}!AP\_MAVLINK\_RALLY\_POINT\_PROTOCOL\_ENABLED@{AP\_MAVLINK\_RALLY\_POINT\_PROTOCOL\_ENABLED}}
+\index{AP\_MAVLINK\_RALLY\_POINT\_PROTOCOL\_ENABLED@{AP\_MAVLINK\_RALLY\_POINT\_PROTOCOL\_ENABLED}!GCS\_config.h@{GCS\_config.h}}
+\doxysubsubsection{\texorpdfstring{AP\_MAVLINK\_RALLY\_POINT\_PROTOCOL\_ENABLED}{AP\_MAVLINK\_RALLY\_POINT\_PROTOCOL\_ENABLED}}
+{\footnotesize\ttfamily \#define AP\+\_\+\+MAVLINK\+\_\+\+RALLY\+\_\+\+POINT\+\_\+\+PROTOCOL\+\_\+\+ENABLED~0}
+
+\mbox{\Hypertarget{GCS__config_8h_a8d123117b36a4128912ffad9cd9c705a}\label{GCS__config_8h_a8d123117b36a4128912ffad9cd9c705a}} 
+\index{GCS\_config.h@{GCS\_config.h}!AP\_MAVLINK\_SERVO\_RELAY\_ENABLED@{AP\_MAVLINK\_SERVO\_RELAY\_ENABLED}}
+\index{AP\_MAVLINK\_SERVO\_RELAY\_ENABLED@{AP\_MAVLINK\_SERVO\_RELAY\_ENABLED}!GCS\_config.h@{GCS\_config.h}}
+\doxysubsubsection{\texorpdfstring{AP\_MAVLINK\_SERVO\_RELAY\_ENABLED}{AP\_MAVLINK\_SERVO\_RELAY\_ENABLED}}
+{\footnotesize\ttfamily \#define AP\+\_\+\+MAVLINK\+\_\+\+SERVO\+\_\+\+RELAY\+\_\+\+ENABLED~\mbox{\hyperlink{GCS__config_8h_a815973611eff723ba94ba3d5a495e84b}{HAL\+\_\+\+GCS\+\_\+\+ENABLED}} \&\& AP\+\_\+\+SERVORELAYEVENTS\+\_\+\+ENABLED}
+
+\mbox{\Hypertarget{GCS__config_8h_a2a73abe70a0cdbc5a8d61327e4dedf33}\label{GCS__config_8h_a2a73abe70a0cdbc5a8d61327e4dedf33}} 
+\index{GCS\_config.h@{GCS\_config.h}!AP\_MAVLINK\_SET\_GPS\_GLOBAL\_ORIGIN\_MESSAGE\_ENABLED@{AP\_MAVLINK\_SET\_GPS\_GLOBAL\_ORIGIN\_MESSAGE\_ENABLED}}
+\index{AP\_MAVLINK\_SET\_GPS\_GLOBAL\_ORIGIN\_MESSAGE\_ENABLED@{AP\_MAVLINK\_SET\_GPS\_GLOBAL\_ORIGIN\_MESSAGE\_ENABLED}!GCS\_config.h@{GCS\_config.h}}
+\doxysubsubsection{\texorpdfstring{AP\_MAVLINK\_SET\_GPS\_GLOBAL\_ORIGIN\_MESSAGE\_ENABLED}{AP\_MAVLINK\_SET\_GPS\_GLOBAL\_ORIGIN\_MESSAGE\_ENABLED}}
+{\footnotesize\ttfamily \#define AP\+\_\+\+MAVLINK\+\_\+\+SET\+\_\+\+GPS\+\_\+\+GLOBAL\+\_\+\+ORIGIN\+\_\+\+MESSAGE\+\_\+\+ENABLED~(\mbox{\hyperlink{GCS__config_8h_a815973611eff723ba94ba3d5a495e84b}{HAL\+\_\+\+GCS\+\_\+\+ENABLED}} \&\& \mbox{\hyperlink{AP__AHRS__config_8h_a518d74b00002dde4305a3172545d9378}{AP\+\_\+\+AHRS\+\_\+\+ENABLED}})}
+
+\mbox{\Hypertarget{GCS__config_8h_a0922237595805f511d694c1241cb1fbf}\label{GCS__config_8h_a0922237595805f511d694c1241cb1fbf}} 
+\index{GCS\_config.h@{GCS\_config.h}!AP\_MAVLINK\_SIGNING\_ENABLED@{AP\_MAVLINK\_SIGNING\_ENABLED}}
+\index{AP\_MAVLINK\_SIGNING\_ENABLED@{AP\_MAVLINK\_SIGNING\_ENABLED}!GCS\_config.h@{GCS\_config.h}}
+\doxysubsubsection{\texorpdfstring{AP\_MAVLINK\_SIGNING\_ENABLED}{AP\_MAVLINK\_SIGNING\_ENABLED}}
+{\footnotesize\ttfamily \#define AP\+\_\+\+MAVLINK\+\_\+\+SIGNING\+\_\+\+ENABLED~\mbox{\hyperlink{GCS__config_8h_a815973611eff723ba94ba3d5a495e84b}{HAL\+\_\+\+GCS\+\_\+\+ENABLED}}}
+
+\mbox{\Hypertarget{GCS__config_8h_a815973611eff723ba94ba3d5a495e84b}\label{GCS__config_8h_a815973611eff723ba94ba3d5a495e84b}} 
+\index{GCS\_config.h@{GCS\_config.h}!HAL\_GCS\_ENABLED@{HAL\_GCS\_ENABLED}}
+\index{HAL\_GCS\_ENABLED@{HAL\_GCS\_ENABLED}!GCS\_config.h@{GCS\_config.h}}
+\doxysubsubsection{\texorpdfstring{HAL\_GCS\_ENABLED}{HAL\_GCS\_ENABLED}}
+{\footnotesize\ttfamily \#define HAL\+\_\+\+GCS\+\_\+\+ENABLED~1}
+
+\mbox{\Hypertarget{GCS__config_8h_a348625f9984d2ba407f854853565d7fc}\label{GCS__config_8h_a348625f9984d2ba407f854853565d7fc}} 
+\index{GCS\_config.h@{GCS\_config.h}!HAL\_HIGH\_LATENCY2\_ENABLED@{HAL\_HIGH\_LATENCY2\_ENABLED}}
+\index{HAL\_HIGH\_LATENCY2\_ENABLED@{HAL\_HIGH\_LATENCY2\_ENABLED}!GCS\_config.h@{GCS\_config.h}}
+\doxysubsubsection{\texorpdfstring{HAL\_HIGH\_LATENCY2\_ENABLED}{HAL\_HIGH\_LATENCY2\_ENABLED}}
+{\footnotesize\ttfamily \#define HAL\+\_\+\+HIGH\+\_\+\+LATENCY2\+\_\+\+ENABLED~1}
+
+\mbox{\Hypertarget{GCS__config_8h_a94adbeb68571803abfa5e4f38eeef574}\label{GCS__config_8h_a94adbeb68571803abfa5e4f38eeef574}} 
+\index{GCS\_config.h@{GCS\_config.h}!HAL\_MAVLINK\_BINDINGS\_ENABLED@{HAL\_MAVLINK\_BINDINGS\_ENABLED}}
+\index{HAL\_MAVLINK\_BINDINGS\_ENABLED@{HAL\_MAVLINK\_BINDINGS\_ENABLED}!GCS\_config.h@{GCS\_config.h}}
+\doxysubsubsection{\texorpdfstring{HAL\_MAVLINK\_BINDINGS\_ENABLED}{HAL\_MAVLINK\_BINDINGS\_ENABLED}}
+{\footnotesize\ttfamily \#define HAL\+\_\+\+MAVLINK\+\_\+\+BINDINGS\+\_\+\+ENABLED~\mbox{\hyperlink{GCS__config_8h_a815973611eff723ba94ba3d5a495e84b}{HAL\+\_\+\+GCS\+\_\+\+ENABLED}}}
+
+\mbox{\Hypertarget{GCS__config_8h_a92ccb2fe1d0f03a963f431d0aa5df0bb}\label{GCS__config_8h_a92ccb2fe1d0f03a963f431d0aa5df0bb}} 
+\index{GCS\_config.h@{GCS\_config.h}!HAL\_MAVLINK\_INTERVALS\_FROM\_FILES\_ENABLED@{HAL\_MAVLINK\_INTERVALS\_FROM\_FILES\_ENABLED}}
+\index{HAL\_MAVLINK\_INTERVALS\_FROM\_FILES\_ENABLED@{HAL\_MAVLINK\_INTERVALS\_FROM\_FILES\_ENABLED}!GCS\_config.h@{GCS\_config.h}}
+\doxysubsubsection{\texorpdfstring{HAL\_MAVLINK\_INTERVALS\_FROM\_FILES\_ENABLED}{HAL\_MAVLINK\_INTERVALS\_FROM\_FILES\_ENABLED}}
+{\footnotesize\ttfamily \#define HAL\+\_\+\+MAVLINK\+\_\+\+INTERVALS\+\_\+\+FROM\+\_\+\+FILES\+\_\+\+ENABLED~((AP\+\_\+\+FILESYSTEM\+\_\+\+FATFS\+\_\+\+ENABLED $\vert$$\vert$ AP\+\_\+\+FILESYSTEM\+\_\+\+LITTLEFS\+\_\+\+ENABLED $\vert$$\vert$ AP\+\_\+\+FILESYSTEM\+\_\+\+POSIX\+\_\+\+ENABLED) \&\& HAL\+\_\+\+PROGRAM\+\_\+\+SIZE\+\_\+\+LIMIT\+\_\+\+KB $>$ 1024)}
+

@@ -1,0 +1,84 @@
+\hypertarget{AP__AHRS_8cpp}{}\doxysection{/home/ywm/ardupilot/libraries/\+AP\+\_\+\+AHRS/\+AP\+\_\+\+AHRS.cpp File Reference}
+\label{AP__AHRS_8cpp}\index{/home/ywm/ardupilot/libraries/AP\_AHRS/AP\_AHRS.cpp@{/home/ywm/ardupilot/libraries/AP\_AHRS/AP\_AHRS.cpp}}
+{\ttfamily \#include \char`\"{}AP\+\_\+\+AHRS\+\_\+config.\+h\char`\"{}}\newline
+{\ttfamily \#include $<$AP\+\_\+\+HAL/\+AP\+\_\+\+HAL.\+h$>$}\newline
+{\ttfamily \#include \char`\"{}AP\+\_\+\+AHRS.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}AP\+\_\+\+AHRS\+\_\+\+View.\+h\char`\"{}}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Board\+Config/\+AP\+\_\+\+Board\+Config.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+External\+AHRS/\+AP\+\_\+\+External\+AHRS.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Module/\+AP\+\_\+\+Module.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+GPS/\+AP\+\_\+\+GPS.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Baro/\+AP\+\_\+\+Baro.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Compass/\+AP\+\_\+\+Compass.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Internal\+Error/\+AP\+\_\+\+Internal\+Error.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Logger/\+AP\+\_\+\+Logger.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Notify/\+AP\+\_\+\+Notify.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Vehicle/\+AP\+\_\+\+Vehicle\+\_\+\+Type.\+h$>$}\newline
+{\ttfamily \#include $<$GCS\+\_\+\+MAVLink/\+GCS.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Inertial\+Sensor/\+AP\+\_\+\+Inertial\+Sensor.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Custom\+Rotations/\+AP\+\_\+\+Custom\+Rotations.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Mission/\+AP\+\_\+\+Mission\+\_\+config.\+h$>$}\newline
+{\ttfamily \#include $<$SITL/\+SITL.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Nav\+EKF3/\+AP\+\_\+\+Nav\+EKF3\+\_\+feature.\+h$>$}\newline
+\doxysubsection*{Namespaces}
+\begin{DoxyCompactItemize}
+\item 
+ \mbox{\hyperlink{namespaceAP}{AP}}
+\end{DoxyCompactItemize}
+\doxysubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{AP__AHRS_8cpp_aa001f83eac61ed153d8ecf8252ce23cd}{ATTITUDE\+\_\+\+CHECK\+\_\+\+THRESH\+\_\+\+ROLL\+\_\+\+PITCH\+\_\+\+RAD}}~radians(10)
+\item 
+\#define \mbox{\hyperlink{AP__AHRS_8cpp_add3f02562dfbb7df7d4bd29444d9897e}{ATTITUDE\+\_\+\+CHECK\+\_\+\+THRESH\+\_\+\+YAW\+\_\+\+RAD}}~radians(20)
+\item 
+\#define \mbox{\hyperlink{AP__AHRS_8cpp_a965816a73b6f15fda602e6436414e9ff}{HAL\+\_\+\+AHRS\+\_\+\+EKF\+\_\+\+TYPE\+\_\+\+DEFAULT}}~3
+\item 
+\#define \mbox{\hyperlink{AP__AHRS_8cpp_ad3eb52041e0fe25cc21bee68d8e6295c}{HAL\+\_\+\+AHRS\+\_\+\+OPTIONS\+\_\+\+DEFAULT}}~0
+\end{DoxyCompactItemize}
+\doxysubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classAP__AHRS}{AP\+\_\+\+AHRS}} \& \mbox{\hyperlink{namespaceAP_a99432cfdb696952c9b7146f155a815aa}{AP\+::ahrs}} ()
+\end{DoxyCompactItemize}
+\doxysubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+const AP\+\_\+\+HAL\+::\+HAL \& \mbox{\hyperlink{AP__AHRS_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785}{hal}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Macro Definition Documentation}
+\mbox{\Hypertarget{AP__AHRS_8cpp_aa001f83eac61ed153d8ecf8252ce23cd}\label{AP__AHRS_8cpp_aa001f83eac61ed153d8ecf8252ce23cd}} 
+\index{AP\_AHRS.cpp@{AP\_AHRS.cpp}!ATTITUDE\_CHECK\_THRESH\_ROLL\_PITCH\_RAD@{ATTITUDE\_CHECK\_THRESH\_ROLL\_PITCH\_RAD}}
+\index{ATTITUDE\_CHECK\_THRESH\_ROLL\_PITCH\_RAD@{ATTITUDE\_CHECK\_THRESH\_ROLL\_PITCH\_RAD}!AP\_AHRS.cpp@{AP\_AHRS.cpp}}
+\doxysubsubsection{\texorpdfstring{ATTITUDE\_CHECK\_THRESH\_ROLL\_PITCH\_RAD}{ATTITUDE\_CHECK\_THRESH\_ROLL\_PITCH\_RAD}}
+{\footnotesize\ttfamily \#define ATTITUDE\+\_\+\+CHECK\+\_\+\+THRESH\+\_\+\+ROLL\+\_\+\+PITCH\+\_\+\+RAD~radians(10)}
+
+\mbox{\Hypertarget{AP__AHRS_8cpp_add3f02562dfbb7df7d4bd29444d9897e}\label{AP__AHRS_8cpp_add3f02562dfbb7df7d4bd29444d9897e}} 
+\index{AP\_AHRS.cpp@{AP\_AHRS.cpp}!ATTITUDE\_CHECK\_THRESH\_YAW\_RAD@{ATTITUDE\_CHECK\_THRESH\_YAW\_RAD}}
+\index{ATTITUDE\_CHECK\_THRESH\_YAW\_RAD@{ATTITUDE\_CHECK\_THRESH\_YAW\_RAD}!AP\_AHRS.cpp@{AP\_AHRS.cpp}}
+\doxysubsubsection{\texorpdfstring{ATTITUDE\_CHECK\_THRESH\_YAW\_RAD}{ATTITUDE\_CHECK\_THRESH\_YAW\_RAD}}
+{\footnotesize\ttfamily \#define ATTITUDE\+\_\+\+CHECK\+\_\+\+THRESH\+\_\+\+YAW\+\_\+\+RAD~radians(20)}
+
+\mbox{\Hypertarget{AP__AHRS_8cpp_a965816a73b6f15fda602e6436414e9ff}\label{AP__AHRS_8cpp_a965816a73b6f15fda602e6436414e9ff}} 
+\index{AP\_AHRS.cpp@{AP\_AHRS.cpp}!HAL\_AHRS\_EKF\_TYPE\_DEFAULT@{HAL\_AHRS\_EKF\_TYPE\_DEFAULT}}
+\index{HAL\_AHRS\_EKF\_TYPE\_DEFAULT@{HAL\_AHRS\_EKF\_TYPE\_DEFAULT}!AP\_AHRS.cpp@{AP\_AHRS.cpp}}
+\doxysubsubsection{\texorpdfstring{HAL\_AHRS\_EKF\_TYPE\_DEFAULT}{HAL\_AHRS\_EKF\_TYPE\_DEFAULT}}
+{\footnotesize\ttfamily \#define HAL\+\_\+\+AHRS\+\_\+\+EKF\+\_\+\+TYPE\+\_\+\+DEFAULT~3}
+
+\mbox{\Hypertarget{AP__AHRS_8cpp_ad3eb52041e0fe25cc21bee68d8e6295c}\label{AP__AHRS_8cpp_ad3eb52041e0fe25cc21bee68d8e6295c}} 
+\index{AP\_AHRS.cpp@{AP\_AHRS.cpp}!HAL\_AHRS\_OPTIONS\_DEFAULT@{HAL\_AHRS\_OPTIONS\_DEFAULT}}
+\index{HAL\_AHRS\_OPTIONS\_DEFAULT@{HAL\_AHRS\_OPTIONS\_DEFAULT}!AP\_AHRS.cpp@{AP\_AHRS.cpp}}
+\doxysubsubsection{\texorpdfstring{HAL\_AHRS\_OPTIONS\_DEFAULT}{HAL\_AHRS\_OPTIONS\_DEFAULT}}
+{\footnotesize\ttfamily \#define HAL\+\_\+\+AHRS\+\_\+\+OPTIONS\+\_\+\+DEFAULT~0}
+
+
+
+\doxysubsection{Variable Documentation}
+\mbox{\Hypertarget{AP__AHRS_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785}\label{AP__AHRS_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785}} 
+\index{AP\_AHRS.cpp@{AP\_AHRS.cpp}!hal@{hal}}
+\index{hal@{hal}!AP\_AHRS.cpp@{AP\_AHRS.cpp}}
+\doxysubsubsection{\texorpdfstring{hal}{hal}}
+{\footnotesize\ttfamily const AP\+\_\+\+HAL\+::\+HAL\& hal\hspace{0.3cm}{\ttfamily [extern]}}
+

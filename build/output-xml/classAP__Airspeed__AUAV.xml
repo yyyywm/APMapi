@@ -1,0 +1,734 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.1" xml:lang="en-US">
+  <compounddef id="classAP__Airspeed__AUAV" kind="class" language="C++" prot="public">
+    <compoundname>AP_Airspeed_AUAV</compoundname>
+    <basecompoundref refid="classAP__Airspeed__Backend" prot="public" virt="non-virtual">AP_Airspeed_Backend</basecompoundref>
+    <includes refid="AP__Airspeed__AUAV_8h" local="no">AP_Airspeed_AUAV.h</includes>
+      <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classAP__Airspeed__AUAV_1a693659b42637851fa37992bf89c87217" prot="private" static="no" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t AP_Airspeed_AUAV::last_sample_time_ms</definition>
+        <argsstring></argsstring>
+        <name>last_sample_time_ms</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_AUAV.h" line="122" column="14" bodyfile="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_AUAV.h" bodystart="122" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__Airspeed__AUAV_1a526f3ea15128a9bde126355cd4be69dc" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool AP_Airspeed_AUAV::measurement_requested</definition>
+        <argsstring></argsstring>
+        <name>measurement_requested</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_AUAV.h" line="123" column="10" bodyfile="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_AUAV.h" bodystart="123" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__Airspeed__AUAV_1ae9d45f05eab348a9408315b5bc91c368" prot="private" static="no" mutable="no">
+        <type>AP_HAL::Device *</type>
+        <definition>AP_HAL::Device* AP_Airspeed_AUAV::_dev</definition>
+        <argsstring></argsstring>
+        <name>_dev</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_AUAV.h" line="124" column="20" bodyfile="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_AUAV.h" bodystart="124" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__Airspeed__AUAV_1ae3c339254d1e65930d9484de4b8ce0e9" prot="private" static="no" mutable="no">
+        <type><ref refid="classAUAV__Pressure__sensor" kindref="compound">AUAV_Pressure_sensor</ref></type>
+        <definition>AUAV_Pressure_sensor AP_Airspeed_AUAV::sensor</definition>
+        <argsstring></argsstring>
+        <name>sensor</name>
+        <initializer>{ <ref refid="classAP__Airspeed__AUAV_1ae9d45f05eab348a9408315b5bc91c368" kindref="member">_dev</ref>, <ref refid="classAUAV__Pressure__sensor_1a3119a5c37b80d4973308dcef00aab10ba1c2eaa5d56340808f2a94368501e5496" kindref="member">AUAV_Pressure_sensor::Type::Differential</ref> }</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_AUAV.h" line="126" column="26" bodyfile="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_AUAV.h" bodystart="126" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__Airspeed__AUAV_1a65b5762cfc11273f0141d35392904a2d" prot="private" static="no" mutable="no">
+        <type>float</type>
+        <definition>float AP_Airspeed_AUAV::pressure</definition>
+        <argsstring></argsstring>
+        <name>pressure</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_AUAV.h" line="128" column="11" bodyfile="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_AUAV.h" bodystart="128" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__Airspeed__AUAV_1aaead2d052a0a34fde9ac6aa069613dd6" prot="private" static="no" mutable="no">
+        <type>float</type>
+        <definition>float AP_Airspeed_AUAV::temp_C</definition>
+        <argsstring></argsstring>
+        <name>temp_C</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_AUAV.h" line="129" column="11" bodyfile="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_AUAV.h" bodystart="129" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__Airspeed__AUAV_1a95390b61f8c19d05e2916d76d57d371a" prot="private" static="no" mutable="no">
+        <type>const float</type>
+        <definition>const float AP_Airspeed_AUAV::range_inH2O</definition>
+        <argsstring></argsstring>
+        <name>range_inH2O</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_AUAV.h" line="130" column="17" bodyfile="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_AUAV.h" bodystart="130" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__Airspeed__Backend_1a74326a8980ccbad5c30c536338728e0f" prot="private" static="no" mutable="no">
+        <type><ref refid="classAP__Airspeed" kindref="compound">AP_Airspeed</ref> &amp;</type>
+        <definition>AP_Airspeed&amp; AP_Airspeed_Backend::frontend</definition>
+        <argsstring></argsstring>
+        <name>frontend</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_Backend.h" line="123" column="17" bodyfile="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_Backend.h" bodystart="123" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__Airspeed__Backend_1a8eb9626a8ae72ddd723e567bb948af30" prot="private" static="no" mutable="no">
+        <type>uint8_t</type>
+        <definition>uint8_t AP_Airspeed_Backend::instance</definition>
+        <argsstring></argsstring>
+        <name>instance</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_Backend.h" line="124" column="13" bodyfile="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_Backend.h" bodystart="124" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="classAP__Airspeed__AUAV_1a7a97fe85b7cf8ebf326f7e49ab1bbd49" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AP_Airspeed_AUAV::AP_Airspeed_AUAV</definition>
+        <argsstring>(AP_Airspeed &amp;frontend, uint8_t _instance, const float _range_inH2O)</argsstring>
+        <name>AP_Airspeed_AUAV</name>
+        <param>
+          <type><ref refid="classAP__Airspeed" kindref="compound">AP_Airspeed</ref> &amp;</type>
+          <declname>frontend</declname>
+        </param>
+        <param>
+          <type>uint8_t</type>
+          <declname>_instance</declname>
+        </param>
+        <param>
+          <type>const float</type>
+          <declname>_range_inH2O</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_AUAV.h" line="104" column="5" bodyfile="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_AUAV.cpp" bodystart="40" bodyend="44"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Airspeed__AUAV_1aac1afe965d21ae4e1276bea9f9689f78" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>AP_Airspeed_AUAV::~AP_Airspeed_AUAV</definition>
+        <argsstring>(void)</argsstring>
+        <name>~AP_Airspeed_AUAV</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_AUAV.h" line="105" column="5" bodyfile="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_AUAV.h" bodystart="105" bodyend="107"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Airspeed__AUAV_1a3963ffcf3c920c569eec2c475ae97c44" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>bool</type>
+        <definition>bool AP_Airspeed_AUAV::init</definition>
+        <argsstring>() override</argsstring>
+        <name>init</name>
+        <reimplements refid="classAP__Airspeed__Backend_1a7eb6ac6b2e7d860ad1e8a556c0b77701">init</reimplements>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_AUAV.h" line="110" column="10" bodyfile="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_AUAV.cpp" bodystart="68" bodyend="85"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Airspeed__AUAV_1a09ad6849255897b3c58b1f3efc26444d" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>bool</type>
+        <definition>bool AP_Airspeed_AUAV::get_differential_pressure</definition>
+        <argsstring>(float &amp;pressure) override</argsstring>
+        <name>get_differential_pressure</name>
+        <reimplements refid="classAP__Airspeed__Backend_1ab240679cb0ed94c70730cd4cb76382ec">get_differential_pressure</reimplements>
+        <param>
+          <type>float &amp;</type>
+          <declname>pressure</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_AUAV.h" line="113" column="10" bodyfile="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_AUAV.cpp" bodystart="347" bodyend="352"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Airspeed__AUAV_1a0a22c1ab44667715c2af600122a56044" prot="public" static="no" const="no" explicit="no" inline="no" virt="virtual">
+        <type>bool</type>
+        <definition>bool AP_Airspeed_AUAV::get_temperature</definition>
+        <argsstring>(float &amp;temperature) override</argsstring>
+        <name>get_temperature</name>
+        <reimplements refid="classAP__Airspeed__Backend_1ab0e4ed6819fefd4da1c7a8e30a595186">get_temperature</reimplements>
+        <param>
+          <type>float &amp;</type>
+          <declname>temperature</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_AUAV.h" line="116" column="10" bodyfile="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_AUAV.cpp" bodystart="355" bodyend="360"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Airspeed__Backend_1ab33e51a7fb245bc2ccb174ae72713afe" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>virtual bool AP_Airspeed_Backend::has_airspeed</definition>
+        <argsstring>()</argsstring>
+        <name>has_airspeed</name>
+        <reimplementedby refid="classAP__Airspeed__NMEA_1a57508d9bf52e84cd94e7e7fb4fba128d">has_airspeed</reimplementedby>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_Backend.h" line="46" column="18" bodyfile="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_Backend.h" bodystart="46" bodyend="46"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Airspeed__Backend_1a80325707842252be140a6add3362e52f" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>bool</type>
+        <definition>virtual bool AP_Airspeed_Backend::get_airspeed</definition>
+        <argsstring>(float &amp;airspeed)</argsstring>
+        <name>get_airspeed</name>
+        <reimplementedby refid="classAP__Airspeed__NMEA_1ab2339e074495100c44cc64b9d2a26576">get_airspeed</reimplementedby>
+        <param>
+          <type>float &amp;</type>
+          <declname>airspeed</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_Backend.h" line="49" column="18" bodyfile="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_Backend.h" bodystart="49" bodyend="49"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Airspeed__Backend_1a669905425db7a26691423a20b33efa80" prot="public" static="no" const="no" explicit="no" inline="yes" virt="virtual">
+        <type>void</type>
+        <definition>virtual void AP_Airspeed_Backend::handle_msp</definition>
+        <argsstring>(const MSP::msp_airspeed_data_message_t &amp;pkt)</argsstring>
+        <name>handle_msp</name>
+        <param>
+          <type>const MSP::msp_airspeed_data_message_t &amp;</type>
+          <declname>pkt</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_Backend.h" line="51" column="18" bodyfile="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_Backend.h" bodystart="51" bodyend="51"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="private-func">
+      <memberdef kind="function" id="classAP__Airspeed__AUAV_1a4b8fb6c1ab03f7cf5267ae220b0ad8d8" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_Airspeed_AUAV::probe</definition>
+        <argsstring>(uint8_t bus, uint8_t address)</argsstring>
+        <name>probe</name>
+        <param>
+          <type>uint8_t</type>
+          <declname>bus</declname>
+        </param>
+        <param>
+          <type>uint8_t</type>
+          <declname>address</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_AUAV.h" line="119" column="10" bodyfile="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_AUAV.cpp" bodystart="47" bodyend="65"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Airspeed__AUAV_1a43ae2b2dd272d5f2e63dcd3765f01e0d" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_Airspeed_AUAV::_timer</definition>
+        <argsstring>()</argsstring>
+        <name>_timer</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_AUAV.h" line="120" column="10" bodyfile="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_AUAV.cpp" bodystart="314" bodyend="344"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="protected-type">
+      <memberdef kind="enum" id="classAP__Airspeed__Backend_1af11600637ecb4acd86b2673f902a94ee" prot="protected" static="no" strong="yes">
+        <type></type>
+        <name>DevType</name>
+        <enumvalue id="classAP__Airspeed__Backend_1af11600637ecb4acd86b2673f902a94eea22fc21a8b548904810852732ff5d6723" prot="protected">
+          <name>SITL</name>
+          <initializer>= 0x01</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAP__Airspeed__Backend_1af11600637ecb4acd86b2673f902a94eea9667538a4e67ae1aafa9615864118253" prot="protected">
+          <name>MS4525</name>
+          <initializer>= 0x02</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAP__Airspeed__Backend_1af11600637ecb4acd86b2673f902a94eea2e0403645857d9a569b2f91453de258d" prot="protected">
+          <name>MS5525</name>
+          <initializer>= 0x03</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAP__Airspeed__Backend_1af11600637ecb4acd86b2673f902a94eea7effb4e7fcdda8b1fd3bfd7e200e5011" prot="protected">
+          <name>DLVR</name>
+          <initializer>= 0x04</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAP__Airspeed__Backend_1af11600637ecb4acd86b2673f902a94eea4b6544406098f683478fca26b2589e6d" prot="protected">
+          <name>MSP</name>
+          <initializer>= 0x05</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAP__Airspeed__Backend_1af11600637ecb4acd86b2673f902a94eea615ca81bec57e5525049213b08d085ba" prot="protected">
+          <name>SDP3X</name>
+          <initializer>= 0x06</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAP__Airspeed__Backend_1af11600637ecb4acd86b2673f902a94eeab306cf555899afdb0f7c7f50be2a2bea" prot="protected">
+          <name>UAVCAN</name>
+          <initializer>= 0x07</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAP__Airspeed__Backend_1af11600637ecb4acd86b2673f902a94eea8b7d08163aa92ed2a8aceb06b9488e60" prot="protected">
+          <name>ANALOG</name>
+          <initializer>= 0x08</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAP__Airspeed__Backend_1af11600637ecb4acd86b2673f902a94eea462b58b8c721708ca95d4ddf1b5bcfba" prot="protected">
+          <name>NMEA</name>
+          <initializer>= 0x09</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAP__Airspeed__Backend_1af11600637ecb4acd86b2673f902a94eead3df56ff6c7318fe1403862a0c393333" prot="protected">
+          <name>ASP5033</name>
+          <initializer>= 0x0A</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAP__Airspeed__Backend_1af11600637ecb4acd86b2673f902a94eeac3a265292d123d151f706b7c29cde48f" prot="protected">
+          <name>AUAV</name>
+          <initializer>= 0x0B</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_Backend.h" line="108" column="5" bodyfile="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_Backend.h" bodystart="108" bodyend="120"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="protected-attrib">
+      <memberdef kind="variable" id="classAP__Airspeed__Backend_1aa91c99a5cfb37eda9bcd49537b5afe25" prot="protected" static="no" mutable="no">
+        <type>HAL_Semaphore</type>
+        <definition>HAL_Semaphore AP_Airspeed_Backend::sem</definition>
+        <argsstring></argsstring>
+        <name>sem</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_Backend.h" line="84" column="19" bodyfile="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_Backend.h" bodystart="84" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="protected-func">
+      <memberdef kind="function" id="classAP__Airspeed__Backend_1af78414057efaac395025d27872ab4a86" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>int8_t</type>
+        <definition>int8_t AP_Airspeed_Backend::get_pin</definition>
+        <argsstring>(void) const</argsstring>
+        <name>get_pin</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_Backend.h" line="62" column="12" bodyfile="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_Backend.cpp" bodystart="37" bodyend="44"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Airspeed__Backend_1afcf4ff84af40538f4538afc2603636f2" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>float</type>
+        <definition>float AP_Airspeed_Backend::get_psi_range</definition>
+        <argsstring>(void) const</argsstring>
+        <name>get_psi_range</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_Backend.h" line="63" column="11" bodyfile="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_Backend.cpp" bodystart="46" bodyend="49"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Airspeed__Backend_1a03d78e02f280fca3e5ca6f920396ff8d" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>uint8_t</type>
+        <definition>uint8_t AP_Airspeed_Backend::get_bus</definition>
+        <argsstring>(void) const</argsstring>
+        <name>get_bus</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_Backend.h" line="64" column="13" bodyfile="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_Backend.cpp" bodystart="51" bodyend="54"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Airspeed__Backend_1a99e23da1b58749fa8d4f9e88c09954af" prot="protected" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_Airspeed_Backend::bus_is_configured</definition>
+        <argsstring>(void) const</argsstring>
+        <name>bus_is_configured</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_Backend.h" line="65" column="10" bodyfile="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_Backend.cpp" bodystart="56" bodyend="59"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Airspeed__Backend_1a2b32183f8cbbce8b7d2be686e18b6239" prot="protected" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>uint8_t</type>
+        <definition>uint8_t AP_Airspeed_Backend::get_instance</definition>
+        <argsstring>(void) const</argsstring>
+        <name>get_instance</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_Backend.h" line="66" column="13" bodyfile="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_Backend.h" bodystart="66" bodyend="68"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Airspeed__Backend_1a77ded2617d24188794cea15ca8d14a7e" prot="protected" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_Airspeed_Backend::disable_voltage_correction</definition>
+        <argsstring>(void) const</argsstring>
+        <name>disable_voltage_correction</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_Backend.h" line="71" column="10" bodyfile="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_Backend.h" bodystart="71" bodyend="73"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Airspeed__Backend_1a0994e5f3ebeece5007315c01bfba8093" prot="protected" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classAP__Airspeed_1a5fe60e527bcf3fc74c5e08b6d3f14e79" kindref="member">AP_Airspeed::pitot_tube_order</ref></type>
+        <definition>AP_Airspeed::pitot_tube_order AP_Airspeed_Backend::get_tube_order</definition>
+        <argsstring>(void) const</argsstring>
+        <name>get_tube_order</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_Backend.h" line="75" column="35" bodyfile="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_Backend.h" bodystart="75" bodyend="81"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Airspeed__Backend_1a3376c50d39c5a682bdb4c7e7ed4ad9d3" prot="protected" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>float</type>
+        <definition>float AP_Airspeed_Backend::get_airspeed_ratio</definition>
+        <argsstring>(void) const</argsstring>
+        <name>get_airspeed_ratio</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_Backend.h" line="86" column="11" bodyfile="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_Backend.h" bodystart="86" bodyend="88"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Airspeed__Backend_1a3122a78c7444c353c811a15e9c9c926a" prot="protected" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_Airspeed_Backend::set_use_zero_offset</definition>
+        <argsstring>(void)</argsstring>
+        <name>set_use_zero_offset</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_Backend.h" line="91" column="10" bodyfile="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_Backend.h" bodystart="91" bodyend="96"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Airspeed__Backend_1a7d6e6175c737c226f0c1888b9c417005" prot="protected" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_Airspeed_Backend::set_use</definition>
+        <argsstring>(int8_t use)</argsstring>
+        <name>set_use</name>
+        <param>
+          <type>int8_t</type>
+          <declname>use</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_Backend.h" line="99" column="10" bodyfile="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_Backend.h" bodystart="99" bodyend="103"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Airspeed__Backend_1aa802950c7cb4241e7346b401ef14dced" prot="protected" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_Airspeed_Backend::set_bus_id</definition>
+        <argsstring>(uint32_t id)</argsstring>
+        <name>set_bus_id</name>
+        <param>
+          <type>uint32_t</type>
+          <declname>id</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_Backend.h" line="106" column="10" bodyfile="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_Backend.cpp" bodystart="61" bodyend="64"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="1">
+        <label>AP_Airspeed_AUAV</label>
+        <link refid="classAP__Airspeed__AUAV"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>AP_Airspeed_Backend</label>
+        <link refid="classAP__Airspeed__Backend"/>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="9">
+        <label>Airspeed_Calibration</label>
+        <link refid="classAirspeed__Calibration"/>
+      </node>
+      <node id="7">
+        <label>AP_Param::GroupInfo</label>
+        <link refid="structAP__Param_1_1GroupInfo"/>
+        <childnode refid="7" relation="usage">
+          <edgelabel>group_info</edgelabel>
+          <edgelabel>group_info_ptr</edgelabel>
+        </childnode>
+      </node>
+      <node id="8">
+        <label>AP_Airspeed::airspeed_state</label>
+        <link refid="structAP__Airspeed_1_1airspeed__state"/>
+        <childnode refid="9" relation="usage">
+          <edgelabel>calibration</edgelabel>
+        </childnode>
+      </node>
+      <node id="1">
+        <label>AP_Airspeed_AUAV</label>
+        <link refid="classAP__Airspeed__AUAV"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+        <childnode refid="10" relation="usage">
+          <edgelabel>sensor</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>AP_Airspeed</label>
+        <link refid="classAP__Airspeed"/>
+        <childnode refid="4" relation="usage">
+          <edgelabel>param</edgelabel>
+        </childnode>
+        <childnode refid="7" relation="usage">
+          <edgelabel>var_info</edgelabel>
+        </childnode>
+        <childnode refid="3" relation="usage">
+          <edgelabel>_singleton</edgelabel>
+        </childnode>
+        <childnode refid="2" relation="usage">
+          <edgelabel>sensor</edgelabel>
+        </childnode>
+        <childnode refid="8" relation="usage">
+          <edgelabel>state</edgelabel>
+        </childnode>
+      </node>
+      <node id="4">
+        <label>AP_Airspeed_Params</label>
+        <link refid="classAP__Airspeed__Params"/>
+        <childnode refid="5" relation="usage">
+          <edgelabel>skip_cal</edgelabel>
+        </childnode>
+        <childnode refid="7" relation="usage">
+          <edgelabel>var_info</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>AP_Airspeed_Backend</label>
+        <link refid="classAP__Airspeed__Backend"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>frontend</edgelabel>
+        </childnode>
+      </node>
+      <node id="5">
+        <label>AP_Enum&lt; SkipCalType &gt;</label>
+        <link refid="classAP__Enum"/>
+        <childnode refid="6" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="10">
+        <label>AUAV_Pressure_sensor</label>
+        <link refid="classAUAV__Pressure__sensor"/>
+      </node>
+      <node id="6">
+        <label>AP_Int8</label>
+      </node>
+    </collaborationgraph>
+    <location file="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_AUAV.h" line="101" column="1" bodyfile="/home/ywm/ardupilot/libraries/AP_Airspeed/AP_Airspeed_AUAV.h" bodystart="102" bodyend="131"/>
+    <listofallmembers>
+      <member refid="classAP__Airspeed__AUAV_1ae9d45f05eab348a9408315b5bc91c368" prot="private" virt="non-virtual"><scope>AP_Airspeed_AUAV</scope><name>_dev</name></member>
+      <member refid="classAP__Airspeed__AUAV_1a43ae2b2dd272d5f2e63dcd3765f01e0d" prot="private" virt="non-virtual"><scope>AP_Airspeed_AUAV</scope><name>_timer</name></member>
+      <member refid="classAP__Airspeed__AUAV_1a7a97fe85b7cf8ebf326f7e49ab1bbd49" prot="public" virt="non-virtual"><scope>AP_Airspeed_AUAV</scope><name>AP_Airspeed_AUAV</name></member>
+      <member refid="classAP__Airspeed__Backend_1ae516abd17f17185ed9b84ac57f422fdd" prot="public" virt="non-virtual"><scope>AP_Airspeed_AUAV</scope><name>AP_Airspeed_Backend</name></member>
+      <member refid="classAP__Airspeed__Backend_1a99e23da1b58749fa8d4f9e88c09954af" prot="protected" virt="non-virtual"><scope>AP_Airspeed_AUAV</scope><name>bus_is_configured</name></member>
+      <member refid="classAP__Airspeed__Backend_1af11600637ecb4acd86b2673f902a94ee" prot="protected" virt="non-virtual"><scope>AP_Airspeed_AUAV</scope><name>DevType</name></member>
+      <member refid="classAP__Airspeed__Backend_1a77ded2617d24188794cea15ca8d14a7e" prot="protected" virt="non-virtual"><scope>AP_Airspeed_AUAV</scope><name>disable_voltage_correction</name></member>
+      <member refid="classAP__Airspeed__Backend_1a74326a8980ccbad5c30c536338728e0f" prot="private" virt="non-virtual"><scope>AP_Airspeed_AUAV</scope><name>frontend</name></member>
+      <member refid="classAP__Airspeed__Backend_1a80325707842252be140a6add3362e52f" prot="public" virt="virtual"><scope>AP_Airspeed_AUAV</scope><name>get_airspeed</name></member>
+      <member refid="classAP__Airspeed__Backend_1a3376c50d39c5a682bdb4c7e7ed4ad9d3" prot="protected" virt="non-virtual"><scope>AP_Airspeed_AUAV</scope><name>get_airspeed_ratio</name></member>
+      <member refid="classAP__Airspeed__Backend_1a03d78e02f280fca3e5ca6f920396ff8d" prot="protected" virt="non-virtual"><scope>AP_Airspeed_AUAV</scope><name>get_bus</name></member>
+      <member refid="classAP__Airspeed__AUAV_1a09ad6849255897b3c58b1f3efc26444d" prot="public" virt="virtual"><scope>AP_Airspeed_AUAV</scope><name>get_differential_pressure</name></member>
+      <member refid="classAP__Airspeed__Backend_1a2b32183f8cbbce8b7d2be686e18b6239" prot="protected" virt="non-virtual"><scope>AP_Airspeed_AUAV</scope><name>get_instance</name></member>
+      <member refid="classAP__Airspeed__Backend_1af78414057efaac395025d27872ab4a86" prot="protected" virt="non-virtual"><scope>AP_Airspeed_AUAV</scope><name>get_pin</name></member>
+      <member refid="classAP__Airspeed__Backend_1afcf4ff84af40538f4538afc2603636f2" prot="protected" virt="non-virtual"><scope>AP_Airspeed_AUAV</scope><name>get_psi_range</name></member>
+      <member refid="classAP__Airspeed__AUAV_1a0a22c1ab44667715c2af600122a56044" prot="public" virt="virtual"><scope>AP_Airspeed_AUAV</scope><name>get_temperature</name></member>
+      <member refid="classAP__Airspeed__Backend_1a0994e5f3ebeece5007315c01bfba8093" prot="protected" virt="non-virtual"><scope>AP_Airspeed_AUAV</scope><name>get_tube_order</name></member>
+      <member refid="classAP__Airspeed__Backend_1a669905425db7a26691423a20b33efa80" prot="public" virt="virtual"><scope>AP_Airspeed_AUAV</scope><name>handle_msp</name></member>
+      <member refid="classAP__Airspeed__Backend_1ab33e51a7fb245bc2ccb174ae72713afe" prot="public" virt="virtual"><scope>AP_Airspeed_AUAV</scope><name>has_airspeed</name></member>
+      <member refid="classAP__Airspeed__AUAV_1a3963ffcf3c920c569eec2c475ae97c44" prot="public" virt="virtual"><scope>AP_Airspeed_AUAV</scope><name>init</name></member>
+      <member refid="classAP__Airspeed__Backend_1a8eb9626a8ae72ddd723e567bb948af30" prot="private" virt="non-virtual"><scope>AP_Airspeed_AUAV</scope><name>instance</name></member>
+      <member refid="classAP__Airspeed__AUAV_1a693659b42637851fa37992bf89c87217" prot="private" virt="non-virtual"><scope>AP_Airspeed_AUAV</scope><name>last_sample_time_ms</name></member>
+      <member refid="classAP__Airspeed__AUAV_1a526f3ea15128a9bde126355cd4be69dc" prot="private" virt="non-virtual"><scope>AP_Airspeed_AUAV</scope><name>measurement_requested</name></member>
+      <member refid="classAP__Airspeed__AUAV_1a65b5762cfc11273f0141d35392904a2d" prot="private" virt="non-virtual"><scope>AP_Airspeed_AUAV</scope><name>pressure</name></member>
+      <member refid="classAP__Airspeed__AUAV_1a4b8fb6c1ab03f7cf5267ae220b0ad8d8" prot="private" virt="non-virtual"><scope>AP_Airspeed_AUAV</scope><name>probe</name></member>
+      <member refid="classAP__Airspeed__AUAV_1a95390b61f8c19d05e2916d76d57d371a" prot="private" virt="non-virtual"><scope>AP_Airspeed_AUAV</scope><name>range_inH2O</name></member>
+      <member refid="classAP__Airspeed__Backend_1aa91c99a5cfb37eda9bcd49537b5afe25" prot="protected" virt="non-virtual"><scope>AP_Airspeed_AUAV</scope><name>sem</name></member>
+      <member refid="classAP__Airspeed__AUAV_1ae3c339254d1e65930d9484de4b8ce0e9" prot="private" virt="non-virtual"><scope>AP_Airspeed_AUAV</scope><name>sensor</name></member>
+      <member refid="classAP__Airspeed__Backend_1aa802950c7cb4241e7346b401ef14dced" prot="protected" virt="non-virtual"><scope>AP_Airspeed_AUAV</scope><name>set_bus_id</name></member>
+      <member refid="classAP__Airspeed__Backend_1a7d6e6175c737c226f0c1888b9c417005" prot="protected" virt="non-virtual"><scope>AP_Airspeed_AUAV</scope><name>set_use</name></member>
+      <member refid="classAP__Airspeed__Backend_1a3122a78c7444c353c811a15e9c9c926a" prot="protected" virt="non-virtual"><scope>AP_Airspeed_AUAV</scope><name>set_use_zero_offset</name></member>
+      <member refid="classAP__Airspeed__AUAV_1aaead2d052a0a34fde9ac6aa069613dd6" prot="private" virt="non-virtual"><scope>AP_Airspeed_AUAV</scope><name>temp_C</name></member>
+      <member refid="classAP__Airspeed__AUAV_1aac1afe965d21ae4e1276bea9f9689f78" prot="public" virt="non-virtual"><scope>AP_Airspeed_AUAV</scope><name>~AP_Airspeed_AUAV</name></member>
+      <member refid="classAP__Airspeed__Backend_1affb7c797161ee2da4bc5dadd122db567" prot="public" virt="virtual"><scope>AP_Airspeed_AUAV</scope><name>~AP_Airspeed_Backend</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

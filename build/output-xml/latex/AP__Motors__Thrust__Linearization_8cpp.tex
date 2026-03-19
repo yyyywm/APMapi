@@ -1,0 +1,84 @@
+\hypertarget{AP__Motors__Thrust__Linearization_8cpp}{}\doxysection{/home/ywm/ardupilot/libraries/\+AP\+\_\+\+Motors/\+AP\+\_\+\+Motors\+\_\+\+Thrust\+\_\+\+Linearization.cpp File Reference}
+\label{AP__Motors__Thrust__Linearization_8cpp}\index{/home/ywm/ardupilot/libraries/AP\_Motors/AP\_Motors\_Thrust\_Linearization.cpp@{/home/ywm/ardupilot/libraries/AP\_Motors/AP\_Motors\_Thrust\_Linearization.cpp}}
+{\ttfamily \#include \char`\"{}AP\+\_\+\+Motors\+\_\+\+Thrust\+\_\+\+Linearization.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}AP\+\_\+\+Motors\+\_\+\+Class.\+h\char`\"{}}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Batt\+Monitor/\+AP\+\_\+\+Batt\+Monitor.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Baro/\+AP\+\_\+\+Baro.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+AHRS/\+AP\+\_\+\+AHRS.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Vehicle/\+AP\+\_\+\+Vehicle\+\_\+\+Type.\+h$>$}\newline
+\doxysubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{AP__Motors__Thrust__Linearization_8cpp_a56b68826ced943fe81fefe47edd0ef38}{AP\+\_\+\+MOTORS\+\_\+\+BATT\+\_\+\+VOLT\+\_\+\+FILT\+\_\+\+HZ}}~0.\+5
+\item 
+\#define \mbox{\hyperlink{AP__Motors__Thrust__Linearization_8cpp_a55b43e0602fe33601c835b1f3a35730e}{AP\+\_\+\+MOTORS\+\_\+\+DENSITY\+\_\+\+COMP}}~1
+\item 
+\#define \mbox{\hyperlink{AP__Motors__Thrust__Linearization_8cpp_a0b3d908f599024790bbe53827a48a66a}{THRST\+\_\+\+LIN\+\_\+\+THST\+\_\+\+EXPO\+\_\+\+DEFAULT}}~0.\+65f
+\item 
+\#define \mbox{\hyperlink{AP__Motors__Thrust__Linearization_8cpp_a01f6a33bab9ca71d960aeef2692d891f}{THRST\+\_\+\+LIN\+\_\+\+SPIN\+\_\+\+MIN\+\_\+\+DEFAULT}}~0.\+15f
+\item 
+\#define \mbox{\hyperlink{AP__Motors__Thrust__Linearization_8cpp_a0c81eec9948f14d8e8a441f08aa88bb4}{THRST\+\_\+\+LIN\+\_\+\+SPIN\+\_\+\+MAX\+\_\+\+DEFAULT}}~0.\+95f
+\item 
+\#define \mbox{\hyperlink{AP__Motors__Thrust__Linearization_8cpp_a043177316f94e223e06ad6b28dec6d63}{THRST\+\_\+\+LIN\+\_\+\+BAT\+\_\+\+VOLT\+\_\+\+MAX\+\_\+\+DEFAULT}}~0.\+0f
+\item 
+\#define \mbox{\hyperlink{AP__Motors__Thrust__Linearization_8cpp_a9ed89aa067a137bb30ef9349a389fd95}{THRST\+\_\+\+LIN\+\_\+\+BAT\+\_\+\+VOLT\+\_\+\+MIN\+\_\+\+DEFAULT}}~0.\+0f
+\end{DoxyCompactItemize}
+\doxysubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+const AP\+\_\+\+HAL\+::\+HAL \& \mbox{\hyperlink{AP__Motors__Thrust__Linearization_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785}{hal}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Macro Definition Documentation}
+\mbox{\Hypertarget{AP__Motors__Thrust__Linearization_8cpp_a56b68826ced943fe81fefe47edd0ef38}\label{AP__Motors__Thrust__Linearization_8cpp_a56b68826ced943fe81fefe47edd0ef38}} 
+\index{AP\_Motors\_Thrust\_Linearization.cpp@{AP\_Motors\_Thrust\_Linearization.cpp}!AP\_MOTORS\_BATT\_VOLT\_FILT\_HZ@{AP\_MOTORS\_BATT\_VOLT\_FILT\_HZ}}
+\index{AP\_MOTORS\_BATT\_VOLT\_FILT\_HZ@{AP\_MOTORS\_BATT\_VOLT\_FILT\_HZ}!AP\_Motors\_Thrust\_Linearization.cpp@{AP\_Motors\_Thrust\_Linearization.cpp}}
+\doxysubsubsection{\texorpdfstring{AP\_MOTORS\_BATT\_VOLT\_FILT\_HZ}{AP\_MOTORS\_BATT\_VOLT\_FILT\_HZ}}
+{\footnotesize\ttfamily \#define AP\+\_\+\+MOTORS\+\_\+\+BATT\+\_\+\+VOLT\+\_\+\+FILT\+\_\+\+HZ~0.\+5}
+
+\mbox{\Hypertarget{AP__Motors__Thrust__Linearization_8cpp_a55b43e0602fe33601c835b1f3a35730e}\label{AP__Motors__Thrust__Linearization_8cpp_a55b43e0602fe33601c835b1f3a35730e}} 
+\index{AP\_Motors\_Thrust\_Linearization.cpp@{AP\_Motors\_Thrust\_Linearization.cpp}!AP\_MOTORS\_DENSITY\_COMP@{AP\_MOTORS\_DENSITY\_COMP}}
+\index{AP\_MOTORS\_DENSITY\_COMP@{AP\_MOTORS\_DENSITY\_COMP}!AP\_Motors\_Thrust\_Linearization.cpp@{AP\_Motors\_Thrust\_Linearization.cpp}}
+\doxysubsubsection{\texorpdfstring{AP\_MOTORS\_DENSITY\_COMP}{AP\_MOTORS\_DENSITY\_COMP}}
+{\footnotesize\ttfamily \#define AP\+\_\+\+MOTORS\+\_\+\+DENSITY\+\_\+\+COMP~1}
+
+\mbox{\Hypertarget{AP__Motors__Thrust__Linearization_8cpp_a043177316f94e223e06ad6b28dec6d63}\label{AP__Motors__Thrust__Linearization_8cpp_a043177316f94e223e06ad6b28dec6d63}} 
+\index{AP\_Motors\_Thrust\_Linearization.cpp@{AP\_Motors\_Thrust\_Linearization.cpp}!THRST\_LIN\_BAT\_VOLT\_MAX\_DEFAULT@{THRST\_LIN\_BAT\_VOLT\_MAX\_DEFAULT}}
+\index{THRST\_LIN\_BAT\_VOLT\_MAX\_DEFAULT@{THRST\_LIN\_BAT\_VOLT\_MAX\_DEFAULT}!AP\_Motors\_Thrust\_Linearization.cpp@{AP\_Motors\_Thrust\_Linearization.cpp}}
+\doxysubsubsection{\texorpdfstring{THRST\_LIN\_BAT\_VOLT\_MAX\_DEFAULT}{THRST\_LIN\_BAT\_VOLT\_MAX\_DEFAULT}}
+{\footnotesize\ttfamily \#define THRST\+\_\+\+LIN\+\_\+\+BAT\+\_\+\+VOLT\+\_\+\+MAX\+\_\+\+DEFAULT~0.\+0f}
+
+\mbox{\Hypertarget{AP__Motors__Thrust__Linearization_8cpp_a9ed89aa067a137bb30ef9349a389fd95}\label{AP__Motors__Thrust__Linearization_8cpp_a9ed89aa067a137bb30ef9349a389fd95}} 
+\index{AP\_Motors\_Thrust\_Linearization.cpp@{AP\_Motors\_Thrust\_Linearization.cpp}!THRST\_LIN\_BAT\_VOLT\_MIN\_DEFAULT@{THRST\_LIN\_BAT\_VOLT\_MIN\_DEFAULT}}
+\index{THRST\_LIN\_BAT\_VOLT\_MIN\_DEFAULT@{THRST\_LIN\_BAT\_VOLT\_MIN\_DEFAULT}!AP\_Motors\_Thrust\_Linearization.cpp@{AP\_Motors\_Thrust\_Linearization.cpp}}
+\doxysubsubsection{\texorpdfstring{THRST\_LIN\_BAT\_VOLT\_MIN\_DEFAULT}{THRST\_LIN\_BAT\_VOLT\_MIN\_DEFAULT}}
+{\footnotesize\ttfamily \#define THRST\+\_\+\+LIN\+\_\+\+BAT\+\_\+\+VOLT\+\_\+\+MIN\+\_\+\+DEFAULT~0.\+0f}
+
+\mbox{\Hypertarget{AP__Motors__Thrust__Linearization_8cpp_a0c81eec9948f14d8e8a441f08aa88bb4}\label{AP__Motors__Thrust__Linearization_8cpp_a0c81eec9948f14d8e8a441f08aa88bb4}} 
+\index{AP\_Motors\_Thrust\_Linearization.cpp@{AP\_Motors\_Thrust\_Linearization.cpp}!THRST\_LIN\_SPIN\_MAX\_DEFAULT@{THRST\_LIN\_SPIN\_MAX\_DEFAULT}}
+\index{THRST\_LIN\_SPIN\_MAX\_DEFAULT@{THRST\_LIN\_SPIN\_MAX\_DEFAULT}!AP\_Motors\_Thrust\_Linearization.cpp@{AP\_Motors\_Thrust\_Linearization.cpp}}
+\doxysubsubsection{\texorpdfstring{THRST\_LIN\_SPIN\_MAX\_DEFAULT}{THRST\_LIN\_SPIN\_MAX\_DEFAULT}}
+{\footnotesize\ttfamily \#define THRST\+\_\+\+LIN\+\_\+\+SPIN\+\_\+\+MAX\+\_\+\+DEFAULT~0.\+95f}
+
+\mbox{\Hypertarget{AP__Motors__Thrust__Linearization_8cpp_a01f6a33bab9ca71d960aeef2692d891f}\label{AP__Motors__Thrust__Linearization_8cpp_a01f6a33bab9ca71d960aeef2692d891f}} 
+\index{AP\_Motors\_Thrust\_Linearization.cpp@{AP\_Motors\_Thrust\_Linearization.cpp}!THRST\_LIN\_SPIN\_MIN\_DEFAULT@{THRST\_LIN\_SPIN\_MIN\_DEFAULT}}
+\index{THRST\_LIN\_SPIN\_MIN\_DEFAULT@{THRST\_LIN\_SPIN\_MIN\_DEFAULT}!AP\_Motors\_Thrust\_Linearization.cpp@{AP\_Motors\_Thrust\_Linearization.cpp}}
+\doxysubsubsection{\texorpdfstring{THRST\_LIN\_SPIN\_MIN\_DEFAULT}{THRST\_LIN\_SPIN\_MIN\_DEFAULT}}
+{\footnotesize\ttfamily \#define THRST\+\_\+\+LIN\+\_\+\+SPIN\+\_\+\+MIN\+\_\+\+DEFAULT~0.\+15f}
+
+\mbox{\Hypertarget{AP__Motors__Thrust__Linearization_8cpp_a0b3d908f599024790bbe53827a48a66a}\label{AP__Motors__Thrust__Linearization_8cpp_a0b3d908f599024790bbe53827a48a66a}} 
+\index{AP\_Motors\_Thrust\_Linearization.cpp@{AP\_Motors\_Thrust\_Linearization.cpp}!THRST\_LIN\_THST\_EXPO\_DEFAULT@{THRST\_LIN\_THST\_EXPO\_DEFAULT}}
+\index{THRST\_LIN\_THST\_EXPO\_DEFAULT@{THRST\_LIN\_THST\_EXPO\_DEFAULT}!AP\_Motors\_Thrust\_Linearization.cpp@{AP\_Motors\_Thrust\_Linearization.cpp}}
+\doxysubsubsection{\texorpdfstring{THRST\_LIN\_THST\_EXPO\_DEFAULT}{THRST\_LIN\_THST\_EXPO\_DEFAULT}}
+{\footnotesize\ttfamily \#define THRST\+\_\+\+LIN\+\_\+\+THST\+\_\+\+EXPO\+\_\+\+DEFAULT~0.\+65f}
+
+
+
+\doxysubsection{Variable Documentation}
+\mbox{\Hypertarget{AP__Motors__Thrust__Linearization_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785}\label{AP__Motors__Thrust__Linearization_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785}} 
+\index{AP\_Motors\_Thrust\_Linearization.cpp@{AP\_Motors\_Thrust\_Linearization.cpp}!hal@{hal}}
+\index{hal@{hal}!AP\_Motors\_Thrust\_Linearization.cpp@{AP\_Motors\_Thrust\_Linearization.cpp}}
+\doxysubsubsection{\texorpdfstring{hal}{hal}}
+{\footnotesize\ttfamily const AP\+\_\+\+HAL\+::\+HAL\& hal\hspace{0.3cm}{\ttfamily [extern]}}
+

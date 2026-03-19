@@ -1,0 +1,923 @@
+\hypertarget{classAP__MotorsUGV}{}\doxysection{AP\+\_\+\+Motors\+UGV Class Reference}
+\label{classAP__MotorsUGV}\index{AP\_MotorsUGV@{AP\_MotorsUGV}}
+
+
+{\ttfamily \#include $<$AP\+\_\+\+Motors\+UGV.\+h$>$}
+
+\doxysubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structAP__MotorsUGV_1_1AP__MotorsUGV__limit}{AP\+\_\+\+Motors\+UGV\+\_\+limit}}
+\item 
+struct \mbox{\hyperlink{structAP__MotorsUGV_1_1ReverseThrottle}{Reverse\+Throttle}}
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+enum \mbox{\hyperlink{classAP__MotorsUGV_a3f57c8a316743b33c1a513fd5ffc2c4a}{motor\+\_\+test\+\_\+order}} \{ \newline
+\mbox{\hyperlink{classAP__MotorsUGV_a3f57c8a316743b33c1a513fd5ffc2c4aa0cae54d5256db765ee1d95ceb638638e}{MOTOR\+\_\+\+TEST\+\_\+\+THROTTLE}} = 1
+, \mbox{\hyperlink{classAP__MotorsUGV_a3f57c8a316743b33c1a513fd5ffc2c4aa34d5c0fe61f953eef03d85aa35ffc498}{MOTOR\+\_\+\+TEST\+\_\+\+STEERING}} = 2
+, \mbox{\hyperlink{classAP__MotorsUGV_a3f57c8a316743b33c1a513fd5ffc2c4aab369237f35aa9df97e162cdda12d80bc}{MOTOR\+\_\+\+TEST\+\_\+\+THROTTLE\+\_\+\+LEFT}} = 3
+, \mbox{\hyperlink{classAP__MotorsUGV_a3f57c8a316743b33c1a513fd5ffc2c4aaf990a43d195b02b25a2347b211345b2e}{MOTOR\+\_\+\+TEST\+\_\+\+THROTTLE\+\_\+\+RIGHT}} = 4
+, \newline
+\mbox{\hyperlink{classAP__MotorsUGV_a3f57c8a316743b33c1a513fd5ffc2c4aa7b8a18b0f88a468b5df77a1c9f2011ac}{MOTOR\+\_\+\+TEST\+\_\+\+MAINSAIL}} = 5
+, \mbox{\hyperlink{classAP__MotorsUGV_a3f57c8a316743b33c1a513fd5ffc2c4aa0fd805669e357a44afda70af63002352}{MOTOR\+\_\+\+TEST\+\_\+\+LAST}}
+ \}
+\item 
+enum \mbox{\hyperlink{classAP__MotorsUGV_a39112be7cfaa9679ae45c5014aeb63bc}{frame\+\_\+type}} \{ \newline
+\mbox{\hyperlink{classAP__MotorsUGV_a39112be7cfaa9679ae45c5014aeb63bca32848fe6cc0e74cad4866a95e214cc48}{FRAME\+\_\+\+TYPE\+\_\+\+UNDEFINED}} = 0
+, \mbox{\hyperlink{classAP__MotorsUGV_a39112be7cfaa9679ae45c5014aeb63bca26288a6a28b4c213cd669493d7d45292}{FRAME\+\_\+\+TYPE\+\_\+\+OMNI3}} = 1
+, \mbox{\hyperlink{classAP__MotorsUGV_a39112be7cfaa9679ae45c5014aeb63bcad5af86b1581f6215d2306f3604c91af0}{FRAME\+\_\+\+TYPE\+\_\+\+OMNIX}} = 2
+, \mbox{\hyperlink{classAP__MotorsUGV_a39112be7cfaa9679ae45c5014aeb63bca927f6f4ade5de8c4f5f126b0790fe2b9}{FRAME\+\_\+\+TYPE\+\_\+\+OMNIPLUS}} = 3
+, \newline
+\mbox{\hyperlink{classAP__MotorsUGV_a39112be7cfaa9679ae45c5014aeb63bcab9776a743ce36a30437df6e2fd4643af}{FRAME\+\_\+\+TYPE\+\_\+\+OMNI3\+MECANUM}} = 4
+ \}
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classAP__MotorsUGV_a99fd777fbb4bd462c5446991b96f68f9}{AP\+\_\+\+Motors\+UGV}} (AP\+\_\+\+Wheel\+Rate\+Control \&rate\+\_\+controller)
+\item 
+void \mbox{\hyperlink{classAP__MotorsUGV_a1c5e16c084e3a1b2255bdfea8a7efb71}{init}} (uint8\+\_\+t ftype)
+\item 
+bool \mbox{\hyperlink{classAP__MotorsUGV_ab02978771c0241b8823dc616a2121f19}{active}} () const
+\item 
+void \mbox{\hyperlink{classAP__MotorsUGV_ab9980d91aa26e0e8c4ccac7f666e2fe3}{setup\+\_\+safety\+\_\+output}} ()
+\item 
+void \mbox{\hyperlink{classAP__MotorsUGV_a702499ded67a098a022e3457279c30db}{setup\+\_\+servo\+\_\+output}} ()
+\item 
+float \mbox{\hyperlink{classAP__MotorsUGV_ab4374f3262930fa94b7e3209dced5001}{get\+\_\+steering}} () const
+\item 
+void \mbox{\hyperlink{classAP__MotorsUGV_ad962f64af80f94519b7e5de9f2973046}{set\+\_\+steering}} (float steering, bool apply\+\_\+scaling=true)
+\item 
+float \mbox{\hyperlink{classAP__MotorsUGV_a54d9d572b65b97f03c1db8484b896118}{get\+\_\+throttle}} () const
+\item 
+void \mbox{\hyperlink{classAP__MotorsUGV_ad51931763e093262c254c2338e92f813}{set\+\_\+throttle}} (float throttle)
+\item 
+float \mbox{\hyperlink{classAP__MotorsUGV_ae73d9237dce10fab6fc78531dd29ee52}{get\+\_\+roll}} () const
+\item 
+void \mbox{\hyperlink{classAP__MotorsUGV_ad13aed5dbfc0214c35bb24b777b4ea7e}{set\+\_\+roll}} (float roll)
+\item 
+float \mbox{\hyperlink{classAP__MotorsUGV_ab98dbbe6cdb486440e43d8cb6aabf017}{get\+\_\+pitch}} () const
+\item 
+void \mbox{\hyperlink{classAP__MotorsUGV_a593a56481b5ed86f43e6286659c78766}{set\+\_\+pitch}} (float pitch)
+\item 
+float \mbox{\hyperlink{classAP__MotorsUGV_a6117ac4cc12448bc3068fd4579f55aeb}{get\+\_\+walking\+\_\+height}} () const
+\item 
+void \mbox{\hyperlink{classAP__MotorsUGV_ac5a7d82e985adab5654108bcc8d8a8d4}{set\+\_\+walking\+\_\+height}} (float walking\+\_\+height)
+\item 
+float \mbox{\hyperlink{classAP__MotorsUGV_a84f58d7e0eb0d1db0df4618ebdf04aa8}{get\+\_\+lateral}} () const
+\item 
+void \mbox{\hyperlink{classAP__MotorsUGV_a32f1794ebf9887243f5c869bfbe834d3}{set\+\_\+lateral}} (float lateral)
+\item 
+void \mbox{\hyperlink{classAP__MotorsUGV_a0bba981606c09e5759b6f3c653e1f2aa}{set\+\_\+mainsail}} (float mainsail)
+\item 
+float \mbox{\hyperlink{classAP__MotorsUGV_aebb4d3349265872580379abfef0c461f}{get\+\_\+mainsail}} () const
+\item 
+void \mbox{\hyperlink{classAP__MotorsUGV_ab2c9f7d76c85a5899e7ed8d24ec9beda}{set\+\_\+wingsail}} (float wingsail)
+\item 
+float \mbox{\hyperlink{classAP__MotorsUGV_a0c14c6a25aa0a40c9a3c73d2da97173d}{get\+\_\+wingsail}} () const
+\item 
+void \mbox{\hyperlink{classAP__MotorsUGV_ad57aa417a039591759e5430d456ec4aa}{set\+\_\+mast\+\_\+rotation}} (float mast\+\_\+rotation)
+\item 
+float \mbox{\hyperlink{classAP__MotorsUGV_a1a7757da5ec889c65c73907c8a55a0c6}{get\+\_\+mast\+\_\+rotation}} () const
+\item 
+float \mbox{\hyperlink{classAP__MotorsUGV_aa5d7f743ab1b268aa6693444bfcb973c}{get\+\_\+slew\+\_\+limited\+\_\+throttle}} (float throttle, float dt) const
+\item 
+bool \mbox{\hyperlink{classAP__MotorsUGV_a3c13ea4a9949243234dce823c2fa961d}{have\+\_\+skid\+\_\+steering}} () const
+\item 
+bool \mbox{\hyperlink{classAP__MotorsUGV_a8d116d235f4f8f79bc837f34718f4776}{have\+\_\+vectored\+\_\+thrust}} () const
+\item 
+void \mbox{\hyperlink{classAP__MotorsUGV_aa030840d7598fc6302c3d523979b4b5b}{output}} (bool armed, float ground\+\_\+speed, float dt)
+\item 
+bool \mbox{\hyperlink{classAP__MotorsUGV_a91d747bc014f8d8c125c69b6eb598251}{output\+\_\+test\+\_\+pct}} (\mbox{\hyperlink{classAP__MotorsUGV_a3f57c8a316743b33c1a513fd5ffc2c4a}{motor\+\_\+test\+\_\+order}} motor\+\_\+seq, float pct)
+\item 
+bool \mbox{\hyperlink{classAP__MotorsUGV_aaa3219d6621f65d47b93b2af2fef51c5}{output\+\_\+test\+\_\+pwm}} (\mbox{\hyperlink{classAP__MotorsUGV_a3f57c8a316743b33c1a513fd5ffc2c4a}{motor\+\_\+test\+\_\+order}} motor\+\_\+seq, float pwm)
+\item 
+bool \mbox{\hyperlink{classAP__MotorsUGV_a85827508e66eefbeee6b28051b494a72}{pre\+\_\+arm\+\_\+check}} (bool report) const
+\item 
+uint32\+\_\+t \mbox{\hyperlink{classAP__MotorsUGV_ab47877ab610bf28ad8f5e80f698194e2}{get\+\_\+motor\+\_\+mask}} () const
+\item 
+bool \mbox{\hyperlink{classAP__MotorsUGV_a360ac26d49868ca5b56c6399ef106db1}{is\+\_\+digital\+\_\+pwm\+\_\+type}} () const
+\item 
+bool \mbox{\hyperlink{classAP__MotorsUGV_a40780e22d82105192d5adae466b4c461}{is\+\_\+omni}} () const
+\item 
+bool \mbox{\hyperlink{classAP__MotorsUGV_ad170a29352c1d547b3602f2f8e644cbe}{get\+\_\+legacy\+\_\+relay\+\_\+index}} (int8\+\_\+t \&index1, int8\+\_\+t \&index2, int8\+\_\+t \&index3, int8\+\_\+t \&index4) const
+\end{DoxyCompactItemize}
+\doxysubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static \mbox{\hyperlink{classAP__MotorsUGV}{AP\+\_\+\+Motors\+UGV}} $\ast$ \mbox{\hyperlink{classAP__MotorsUGV_a824fe68995cbbe9ac1c8c9eb82cc0cbe}{get\+\_\+singleton}} (void)
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structAP__MotorsUGV_1_1AP__MotorsUGV__limit}{AP\+\_\+\+Motors\+UGV\+::\+AP\+\_\+\+Motors\+UGV\+\_\+limit}} \mbox{\hyperlink{classAP__MotorsUGV_a88abdedf1b1220d748e4a5dc595bcdba}{limit}}
+\end{DoxyCompactItemize}
+\doxysubsection*{Static Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+static const struct \mbox{\hyperlink{structAP__Param_1_1GroupInfo}{AP\+\_\+\+Param\+::\+Group\+Info}} \mbox{\hyperlink{classAP__MotorsUGV_ab1d1490b3786f9b000f48cb3ecea6b1b}{var\+\_\+info}} \mbox{[}$\,$\mbox{]}
+\end{DoxyCompactItemize}
+\doxysubsection*{Private Types}
+\begin{DoxyCompactItemize}
+\item 
+enum \mbox{\hyperlink{classAP__MotorsUGV_afecd68436277d134a92bc06a81d0d2c2}{PWMType}} \{ \newline
+\mbox{\hyperlink{classAP__MotorsUGV_afecd68436277d134a92bc06a81d0d2c2ac459a9143b5f5ba5fbb5bc911517fd61}{NORMAL}} = 0
+, \mbox{\hyperlink{classAP__MotorsUGV_afecd68436277d134a92bc06a81d0d2c2abc0097a7bbb813451a3831edc3712f28}{ONESHOT}} = 1
+, \mbox{\hyperlink{classAP__MotorsUGV_afecd68436277d134a92bc06a81d0d2c2a9d5ddd3f72f3c6b61c0d5a27bbb01fc8}{ONESHOT125}} = 2
+, \mbox{\hyperlink{classAP__MotorsUGV_afecd68436277d134a92bc06a81d0d2c2af70f8747399bcc13cde98b009f772123}{BRUSHED\+\_\+\+WITH\+\_\+\+RELAY}} = 3
+, \newline
+\mbox{\hyperlink{classAP__MotorsUGV_afecd68436277d134a92bc06a81d0d2c2a960fb974a5e641d7e8629a56765448b5}{BRUSHED\+\_\+\+BIPOLAR}} = 4
+, \mbox{\hyperlink{classAP__MotorsUGV_afecd68436277d134a92bc06a81d0d2c2aa50f166bdc6d0931147dade9d4d415f9}{DSHOT150}} = 5
+, \mbox{\hyperlink{classAP__MotorsUGV_afecd68436277d134a92bc06a81d0d2c2acda6e731025af54b32254e79d07c7a80}{DSHOT300}} = 6
+, \mbox{\hyperlink{classAP__MotorsUGV_afecd68436277d134a92bc06a81d0d2c2acdf16394cbfec22ec9e11d206a9bf4b9}{DSHOT600}} = 7
+, \newline
+\mbox{\hyperlink{classAP__MotorsUGV_afecd68436277d134a92bc06a81d0d2c2ad36d973bc6956868c98b44e4c76c6f30}{DSHOT1200}} = 8
+ \}
+\end{DoxyCompactItemize}
+\doxysubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classAP__MotorsUGV_ae865bf6f4d58e187e73bd156ffae97b7}{sanity\+\_\+check\+\_\+parameters}} ()
+\item 
+void \mbox{\hyperlink{classAP__MotorsUGV_ad6bff94ef4f16c46677ffdda08d7c4ae}{setup\+\_\+pwm\+\_\+type}} ()
+\item 
+void \mbox{\hyperlink{classAP__MotorsUGV_abd435bb6c1dfb06e54efd524199e875f}{setup\+\_\+omni}} ()
+\item 
+void \mbox{\hyperlink{classAP__MotorsUGV_ab8b83e10df1f499ab233a87d9d3e4846}{add\+\_\+omni\+\_\+motor}} (int8\+\_\+t motor\+\_\+num, float throttle\+\_\+factor, float steering\+\_\+factor, float lateral\+\_\+factor)
+\item 
+void \mbox{\hyperlink{classAP__MotorsUGV_af983910c9f084457edc95cb60f79ec9b}{add\+\_\+omni\+\_\+motor\+\_\+num}} (int8\+\_\+t motor\+\_\+num)
+\item 
+void \mbox{\hyperlink{classAP__MotorsUGV_a56b43bbb927e44b7aec222c2c88ba1d1}{clear\+\_\+omni\+\_\+motors}} (int8\+\_\+t motor\+\_\+num)
+\item 
+void \mbox{\hyperlink{classAP__MotorsUGV_af72da5854381c77f10a70d4000cf3cbd}{output\+\_\+regular}} (bool armed, float ground\+\_\+speed, float steering, float throttle)
+\item 
+void \mbox{\hyperlink{classAP__MotorsUGV_ac6a939c7d6afae6228ac9447c08c195b}{output\+\_\+skid\+\_\+steering}} (bool armed, float steering, float throttle, float dt)
+\item 
+void \mbox{\hyperlink{classAP__MotorsUGV_af70a7aca5f94dea1ba7acf978a2a3d4b}{output\+\_\+omni}} (bool armed, float steering, float throttle, float lateral)
+\item 
+void \mbox{\hyperlink{classAP__MotorsUGV_a5ee47daafabdc96b1856e730a5caa585}{output\+\_\+throttle}} (SRV\+\_\+\+Channel\+::\+Function function, float throttle, float dt=0.\+0f)
+\item 
+void \mbox{\hyperlink{classAP__MotorsUGV_a8297191e477046bd6e326fd37668490d}{output\+\_\+sail}} ()
+\item 
+bool \mbox{\hyperlink{classAP__MotorsUGV_ac993a856521fd85525bce7007982f3d5}{has\+\_\+sail}} () const
+\item 
+void \mbox{\hyperlink{classAP__MotorsUGV_ab23ba8e3ee4a209bf43a7de7c5deab95}{slew\+\_\+limit\+\_\+throttle}} (float dt)
+\item 
+void \mbox{\hyperlink{classAP__MotorsUGV_aefc1524c06ea9c0049e70790f11a9334}{set\+\_\+limits\+\_\+from\+\_\+input}} (bool armed, float steering, float throttle)
+\item 
+float \mbox{\hyperlink{classAP__MotorsUGV_ac2c2665a6afdfc53cea1626643be4547}{get\+\_\+scaled\+\_\+throttle}} (float throttle) const
+\item 
+float \mbox{\hyperlink{classAP__MotorsUGV_a47de8d3c281f95f147fcdc2e7a770548}{get\+\_\+rate\+\_\+controlled\+\_\+throttle}} (SRV\+\_\+\+Channel\+::\+Function function, float throttle, float dt)
+\item 
+float \mbox{\hyperlink{classAP__MotorsUGV_a6cdc08a04d3e5be577345deb986f1b9f}{get\+\_\+power\+\_\+limit\+\_\+max\+\_\+throttle}} (float dt)
+\end{DoxyCompactItemize}
+\doxysubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+AP\+\_\+\+Wheel\+Rate\+Control \& \mbox{\hyperlink{classAP__MotorsUGV_a4dd27ce2264b533cdefd6f071d9444c6}{\+\_\+rate\+\_\+controller}}
+\item 
+AP\+\_\+\+Int8 \mbox{\hyperlink{classAP__MotorsUGV_ab33a40ca42efb7032c3abb8e57721aa4}{\+\_\+pwm\+\_\+type}}
+\item 
+AP\+\_\+\+Int8 \mbox{\hyperlink{classAP__MotorsUGV_acc8aac8396cac4090cbb12832668eaca}{\+\_\+pwm\+\_\+freq}}
+\item 
+AP\+\_\+\+Int8 \mbox{\hyperlink{classAP__MotorsUGV_a8b1c592622478d3b9ce90b11cfdb7c00}{\+\_\+disarm\+\_\+disable\+\_\+pwm}}
+\item 
+AP\+\_\+\+Int16 \mbox{\hyperlink{classAP__MotorsUGV_afcbfb99a2b4f6ef9709e32e1b3ba8c8a}{\+\_\+slew\+\_\+rate}}
+\item 
+AP\+\_\+\+Int8 \mbox{\hyperlink{classAP__MotorsUGV_ad34c71675d53bb34a38e363889110ebe}{\+\_\+throttle\+\_\+min}}
+\item 
+AP\+\_\+\+Int8 \mbox{\hyperlink{classAP__MotorsUGV_a1899ae8b286e235041609a84cc0f9d8d}{\+\_\+throttle\+\_\+max}}
+\item 
+AP\+\_\+\+Float \mbox{\hyperlink{classAP__MotorsUGV_aa977c3fdbdac7136e7926d78d9b8385d}{\+\_\+thrust\+\_\+curve\+\_\+expo}}
+\item 
+AP\+\_\+\+Float \mbox{\hyperlink{classAP__MotorsUGV_a27c52a892e7e27ddc9eee848380d07bf}{\+\_\+thrust\+\_\+asymmetry}}
+\item 
+AP\+\_\+\+Float \mbox{\hyperlink{classAP__MotorsUGV_a399fad8e84efcc630fe4bc204e001968}{\+\_\+vector\+\_\+angle\+\_\+max}}
+\item 
+AP\+\_\+\+Float \mbox{\hyperlink{classAP__MotorsUGV_a0c591a188874e128abf70a7404759caf}{\+\_\+speed\+\_\+scale\+\_\+base}}
+\item 
+AP\+\_\+\+Float \mbox{\hyperlink{classAP__MotorsUGV_af272ea8de4bb4050b92731609248f24a}{\+\_\+steering\+\_\+throttle\+\_\+mix}}
+\item 
+AP\+\_\+\+Float \mbox{\hyperlink{classAP__MotorsUGV_a933590b575e5fcf93673642f306a227a}{\+\_\+reverse\+\_\+delay}}
+\item 
+AP\+\_\+\+Float \mbox{\hyperlink{classAP__MotorsUGV_abc83243bd3a833250244f5dcd8ad78ca}{\+\_\+batt\+\_\+power\+\_\+time\+\_\+constant}}
+\item 
+float \mbox{\hyperlink{classAP__MotorsUGV_a44a5b389f5f47e42bffac0dc5acb4f6b}{\+\_\+steering}}
+\item 
+float \mbox{\hyperlink{classAP__MotorsUGV_a92a62eaaf0df1e20247b06fe456f298c}{\+\_\+throttle}}
+\item 
+float \mbox{\hyperlink{classAP__MotorsUGV_a16f779fadf5c976587d51d9fd02d00da}{\+\_\+throttle\+\_\+prev}}
+\item 
+float \mbox{\hyperlink{classAP__MotorsUGV_aba515c0d47b2dcd93a4a7a06b3280404}{\+\_\+throttle\+\_\+limit}} = 1.\+0f
+\item 
+bool \mbox{\hyperlink{classAP__MotorsUGV_a863105d4e480d2f916b545076db31bf2}{\+\_\+scale\+\_\+steering}} = true
+\item 
+float \mbox{\hyperlink{classAP__MotorsUGV_afb6ba2ed5993134dd5be96bd52c15f41}{\+\_\+lateral}}
+\item 
+float \mbox{\hyperlink{classAP__MotorsUGV_a58e5a82ba46fdc153af9f218f82ec537}{\+\_\+roll}}
+\item 
+float \mbox{\hyperlink{classAP__MotorsUGV_a71c35953b77d745524e249daeb4859a4}{\+\_\+pitch}}
+\item 
+float \mbox{\hyperlink{classAP__MotorsUGV_a6eacfd575127dce150089c5ece89a253}{\+\_\+walking\+\_\+height}}
+\item 
+float \mbox{\hyperlink{classAP__MotorsUGV_a1ffd5739c17022c664080ea128810fd3}{\+\_\+mainsail}}
+\item 
+float \mbox{\hyperlink{classAP__MotorsUGV_a297e34207c9bc335318c9f1698b7ee85}{\+\_\+wingsail}}
+\item 
+float \mbox{\hyperlink{classAP__MotorsUGV_a1236ffe326fed8e0299a2e67e65d9dc7}{\+\_\+mast\+\_\+rotation}}
+\item 
+uint32\+\_\+t \mbox{\hyperlink{classAP__MotorsUGV_a96b40cb1f4f6e535a7922a7df4ba6e06}{\+\_\+motor\+\_\+mask}}
+\item 
+\mbox{\hyperlink{classAP__MotorsUGV_a39112be7cfaa9679ae45c5014aeb63bc}{frame\+\_\+type}} \mbox{\hyperlink{classAP__MotorsUGV_a8fc45391d0e3ca2206741af6cc314b53}{\+\_\+frame\+\_\+type}}
+\item 
+float \mbox{\hyperlink{classAP__MotorsUGV_a39ec5ee1f11ac2fcca1eedd4ebf381f4}{\+\_\+throttle\+\_\+factor}} \mbox{[}\mbox{\hyperlink{classAP__MotorsUGV_a57fb04e0223dc86ef38e04e0190c19ed}{AP\+\_\+\+MOTORS\+\_\+\+NUM\+\_\+\+MOTORS\+\_\+\+MAX}}\mbox{]}
+\item 
+float \mbox{\hyperlink{classAP__MotorsUGV_a87b1939a9b432aaca7f0a9cc96ebcc8e}{\+\_\+steering\+\_\+factor}} \mbox{[}\mbox{\hyperlink{classAP__MotorsUGV_a57fb04e0223dc86ef38e04e0190c19ed}{AP\+\_\+\+MOTORS\+\_\+\+NUM\+\_\+\+MOTORS\+\_\+\+MAX}}\mbox{]}
+\item 
+float \mbox{\hyperlink{classAP__MotorsUGV_a982e43b7116337c7dfd900bf7c4c9302}{\+\_\+lateral\+\_\+factor}} \mbox{[}\mbox{\hyperlink{classAP__MotorsUGV_a57fb04e0223dc86ef38e04e0190c19ed}{AP\+\_\+\+MOTORS\+\_\+\+NUM\+\_\+\+MOTORS\+\_\+\+MAX}}\mbox{]}
+\item 
+uint8\+\_\+t \mbox{\hyperlink{classAP__MotorsUGV_a435c1d9805d846f9d6989d65c0203697}{\+\_\+motors\+\_\+num}}
+\item 
+struct \mbox{\hyperlink{structAP__MotorsUGV_1_1ReverseThrottle}{AP\+\_\+\+Motors\+UGV\+::\+Reverse\+Throttle}} \mbox{\hyperlink{classAP__MotorsUGV_a960aaf3348c109e73c28d6749e73eac5}{rev\+\_\+delay\+\_\+throttle}}
+\item 
+struct \mbox{\hyperlink{structAP__MotorsUGV_1_1ReverseThrottle}{AP\+\_\+\+Motors\+UGV\+::\+Reverse\+Throttle}} \mbox{\hyperlink{classAP__MotorsUGV_aff91fd6f3c3195d4d9ebb4a46731f326}{rev\+\_\+delay\+\_\+throttle\+Left}}
+\item 
+struct \mbox{\hyperlink{structAP__MotorsUGV_1_1ReverseThrottle}{AP\+\_\+\+Motors\+UGV\+::\+Reverse\+Throttle}} \mbox{\hyperlink{classAP__MotorsUGV_a0811f4ec1dde740d17b9cbb10958772e}{rev\+\_\+delay\+\_\+throttle\+Right}}
+\end{DoxyCompactItemize}
+\doxysubsection*{Static Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+static const int8\+\_\+t \mbox{\hyperlink{classAP__MotorsUGV_a57fb04e0223dc86ef38e04e0190c19ed}{AP\+\_\+\+MOTORS\+\_\+\+NUM\+\_\+\+MOTORS\+\_\+\+MAX}} = 4
+\item 
+static \mbox{\hyperlink{classAP__MotorsUGV}{AP\+\_\+\+Motors\+UGV}} $\ast$ \mbox{\hyperlink{classAP__MotorsUGV_a5b611f284a2c2cd3e9b6aaf98f10c74b}{\+\_\+singleton}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Member Enumeration Documentation}
+\mbox{\Hypertarget{classAP__MotorsUGV_a39112be7cfaa9679ae45c5014aeb63bc}\label{classAP__MotorsUGV_a39112be7cfaa9679ae45c5014aeb63bc}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!frame\_type@{frame\_type}}
+\index{frame\_type@{frame\_type}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{frame\_type}{frame\_type}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{classAP__MotorsUGV_a39112be7cfaa9679ae45c5014aeb63bc}{AP\+\_\+\+Motors\+UGV\+::frame\+\_\+type}}}
+
+\begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{FRAME\_TYPE\_UNDEFINED@{FRAME\_TYPE\_UNDEFINED}!AP\_MotorsUGV@{AP\_MotorsUGV}}\index{AP\_MotorsUGV@{AP\_MotorsUGV}!FRAME\_TYPE\_UNDEFINED@{FRAME\_TYPE\_UNDEFINED}}}\mbox{\Hypertarget{classAP__MotorsUGV_a39112be7cfaa9679ae45c5014aeb63bca32848fe6cc0e74cad4866a95e214cc48}\label{classAP__MotorsUGV_a39112be7cfaa9679ae45c5014aeb63bca32848fe6cc0e74cad4866a95e214cc48}} 
+FRAME\+\_\+\+TYPE\+\_\+\+UNDEFINED&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{FRAME\_TYPE\_OMNI3@{FRAME\_TYPE\_OMNI3}!AP\_MotorsUGV@{AP\_MotorsUGV}}\index{AP\_MotorsUGV@{AP\_MotorsUGV}!FRAME\_TYPE\_OMNI3@{FRAME\_TYPE\_OMNI3}}}\mbox{\Hypertarget{classAP__MotorsUGV_a39112be7cfaa9679ae45c5014aeb63bca26288a6a28b4c213cd669493d7d45292}\label{classAP__MotorsUGV_a39112be7cfaa9679ae45c5014aeb63bca26288a6a28b4c213cd669493d7d45292}} 
+FRAME\+\_\+\+TYPE\+\_\+\+OMNI3&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{FRAME\_TYPE\_OMNIX@{FRAME\_TYPE\_OMNIX}!AP\_MotorsUGV@{AP\_MotorsUGV}}\index{AP\_MotorsUGV@{AP\_MotorsUGV}!FRAME\_TYPE\_OMNIX@{FRAME\_TYPE\_OMNIX}}}\mbox{\Hypertarget{classAP__MotorsUGV_a39112be7cfaa9679ae45c5014aeb63bcad5af86b1581f6215d2306f3604c91af0}\label{classAP__MotorsUGV_a39112be7cfaa9679ae45c5014aeb63bcad5af86b1581f6215d2306f3604c91af0}} 
+FRAME\+\_\+\+TYPE\+\_\+\+OMNIX&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{FRAME\_TYPE\_OMNIPLUS@{FRAME\_TYPE\_OMNIPLUS}!AP\_MotorsUGV@{AP\_MotorsUGV}}\index{AP\_MotorsUGV@{AP\_MotorsUGV}!FRAME\_TYPE\_OMNIPLUS@{FRAME\_TYPE\_OMNIPLUS}}}\mbox{\Hypertarget{classAP__MotorsUGV_a39112be7cfaa9679ae45c5014aeb63bca927f6f4ade5de8c4f5f126b0790fe2b9}\label{classAP__MotorsUGV_a39112be7cfaa9679ae45c5014aeb63bca927f6f4ade5de8c4f5f126b0790fe2b9}} 
+FRAME\+\_\+\+TYPE\+\_\+\+OMNIPLUS&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{FRAME\_TYPE\_OMNI3MECANUM@{FRAME\_TYPE\_OMNI3MECANUM}!AP\_MotorsUGV@{AP\_MotorsUGV}}\index{AP\_MotorsUGV@{AP\_MotorsUGV}!FRAME\_TYPE\_OMNI3MECANUM@{FRAME\_TYPE\_OMNI3MECANUM}}}\mbox{\Hypertarget{classAP__MotorsUGV_a39112be7cfaa9679ae45c5014aeb63bcab9776a743ce36a30437df6e2fd4643af}\label{classAP__MotorsUGV_a39112be7cfaa9679ae45c5014aeb63bcab9776a743ce36a30437df6e2fd4643af}} 
+FRAME\+\_\+\+TYPE\+\_\+\+OMNI3\+MECANUM&\\
+\hline
+
+\end{DoxyEnumFields}
+\mbox{\Hypertarget{classAP__MotorsUGV_a3f57c8a316743b33c1a513fd5ffc2c4a}\label{classAP__MotorsUGV_a3f57c8a316743b33c1a513fd5ffc2c4a}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!motor\_test\_order@{motor\_test\_order}}
+\index{motor\_test\_order@{motor\_test\_order}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{motor\_test\_order}{motor\_test\_order}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{classAP__MotorsUGV_a3f57c8a316743b33c1a513fd5ffc2c4a}{AP\+\_\+\+Motors\+UGV\+::motor\+\_\+test\+\_\+order}}}
+
+\begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MOTOR\_TEST\_THROTTLE@{MOTOR\_TEST\_THROTTLE}!AP\_MotorsUGV@{AP\_MotorsUGV}}\index{AP\_MotorsUGV@{AP\_MotorsUGV}!MOTOR\_TEST\_THROTTLE@{MOTOR\_TEST\_THROTTLE}}}\mbox{\Hypertarget{classAP__MotorsUGV_a3f57c8a316743b33c1a513fd5ffc2c4aa0cae54d5256db765ee1d95ceb638638e}\label{classAP__MotorsUGV_a3f57c8a316743b33c1a513fd5ffc2c4aa0cae54d5256db765ee1d95ceb638638e}} 
+MOTOR\+\_\+\+TEST\+\_\+\+THROTTLE&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MOTOR\_TEST\_STEERING@{MOTOR\_TEST\_STEERING}!AP\_MotorsUGV@{AP\_MotorsUGV}}\index{AP\_MotorsUGV@{AP\_MotorsUGV}!MOTOR\_TEST\_STEERING@{MOTOR\_TEST\_STEERING}}}\mbox{\Hypertarget{classAP__MotorsUGV_a3f57c8a316743b33c1a513fd5ffc2c4aa34d5c0fe61f953eef03d85aa35ffc498}\label{classAP__MotorsUGV_a3f57c8a316743b33c1a513fd5ffc2c4aa34d5c0fe61f953eef03d85aa35ffc498}} 
+MOTOR\+\_\+\+TEST\+\_\+\+STEERING&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MOTOR\_TEST\_THROTTLE\_LEFT@{MOTOR\_TEST\_THROTTLE\_LEFT}!AP\_MotorsUGV@{AP\_MotorsUGV}}\index{AP\_MotorsUGV@{AP\_MotorsUGV}!MOTOR\_TEST\_THROTTLE\_LEFT@{MOTOR\_TEST\_THROTTLE\_LEFT}}}\mbox{\Hypertarget{classAP__MotorsUGV_a3f57c8a316743b33c1a513fd5ffc2c4aab369237f35aa9df97e162cdda12d80bc}\label{classAP__MotorsUGV_a3f57c8a316743b33c1a513fd5ffc2c4aab369237f35aa9df97e162cdda12d80bc}} 
+MOTOR\+\_\+\+TEST\+\_\+\+THROTTLE\+\_\+\+LEFT&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MOTOR\_TEST\_THROTTLE\_RIGHT@{MOTOR\_TEST\_THROTTLE\_RIGHT}!AP\_MotorsUGV@{AP\_MotorsUGV}}\index{AP\_MotorsUGV@{AP\_MotorsUGV}!MOTOR\_TEST\_THROTTLE\_RIGHT@{MOTOR\_TEST\_THROTTLE\_RIGHT}}}\mbox{\Hypertarget{classAP__MotorsUGV_a3f57c8a316743b33c1a513fd5ffc2c4aaf990a43d195b02b25a2347b211345b2e}\label{classAP__MotorsUGV_a3f57c8a316743b33c1a513fd5ffc2c4aaf990a43d195b02b25a2347b211345b2e}} 
+MOTOR\+\_\+\+TEST\+\_\+\+THROTTLE\+\_\+\+RIGHT&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MOTOR\_TEST\_MAINSAIL@{MOTOR\_TEST\_MAINSAIL}!AP\_MotorsUGV@{AP\_MotorsUGV}}\index{AP\_MotorsUGV@{AP\_MotorsUGV}!MOTOR\_TEST\_MAINSAIL@{MOTOR\_TEST\_MAINSAIL}}}\mbox{\Hypertarget{classAP__MotorsUGV_a3f57c8a316743b33c1a513fd5ffc2c4aa7b8a18b0f88a468b5df77a1c9f2011ac}\label{classAP__MotorsUGV_a3f57c8a316743b33c1a513fd5ffc2c4aa7b8a18b0f88a468b5df77a1c9f2011ac}} 
+MOTOR\+\_\+\+TEST\+\_\+\+MAINSAIL&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MOTOR\_TEST\_LAST@{MOTOR\_TEST\_LAST}!AP\_MotorsUGV@{AP\_MotorsUGV}}\index{AP\_MotorsUGV@{AP\_MotorsUGV}!MOTOR\_TEST\_LAST@{MOTOR\_TEST\_LAST}}}\mbox{\Hypertarget{classAP__MotorsUGV_a3f57c8a316743b33c1a513fd5ffc2c4aa0fd805669e357a44afda70af63002352}\label{classAP__MotorsUGV_a3f57c8a316743b33c1a513fd5ffc2c4aa0fd805669e357a44afda70af63002352}} 
+MOTOR\+\_\+\+TEST\+\_\+\+LAST&\\
+\hline
+
+\end{DoxyEnumFields}
+\mbox{\Hypertarget{classAP__MotorsUGV_afecd68436277d134a92bc06a81d0d2c2}\label{classAP__MotorsUGV_afecd68436277d134a92bc06a81d0d2c2}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!PWMType@{PWMType}}
+\index{PWMType@{PWMType}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{PWMType}{PWMType}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{classAP__MotorsUGV_afecd68436277d134a92bc06a81d0d2c2}{AP\+\_\+\+Motors\+UGV\+::\+PWMType}}\hspace{0.3cm}{\ttfamily [private]}}
+
+\begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{NORMAL@{NORMAL}!AP\_MotorsUGV@{AP\_MotorsUGV}}\index{AP\_MotorsUGV@{AP\_MotorsUGV}!NORMAL@{NORMAL}}}\mbox{\Hypertarget{classAP__MotorsUGV_afecd68436277d134a92bc06a81d0d2c2ac459a9143b5f5ba5fbb5bc911517fd61}\label{classAP__MotorsUGV_afecd68436277d134a92bc06a81d0d2c2ac459a9143b5f5ba5fbb5bc911517fd61}} 
+NORMAL&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{ONESHOT@{ONESHOT}!AP\_MotorsUGV@{AP\_MotorsUGV}}\index{AP\_MotorsUGV@{AP\_MotorsUGV}!ONESHOT@{ONESHOT}}}\mbox{\Hypertarget{classAP__MotorsUGV_afecd68436277d134a92bc06a81d0d2c2abc0097a7bbb813451a3831edc3712f28}\label{classAP__MotorsUGV_afecd68436277d134a92bc06a81d0d2c2abc0097a7bbb813451a3831edc3712f28}} 
+ONESHOT&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{ONESHOT125@{ONESHOT125}!AP\_MotorsUGV@{AP\_MotorsUGV}}\index{AP\_MotorsUGV@{AP\_MotorsUGV}!ONESHOT125@{ONESHOT125}}}\mbox{\Hypertarget{classAP__MotorsUGV_afecd68436277d134a92bc06a81d0d2c2a9d5ddd3f72f3c6b61c0d5a27bbb01fc8}\label{classAP__MotorsUGV_afecd68436277d134a92bc06a81d0d2c2a9d5ddd3f72f3c6b61c0d5a27bbb01fc8}} 
+ONESHOT125&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{BRUSHED\_WITH\_RELAY@{BRUSHED\_WITH\_RELAY}!AP\_MotorsUGV@{AP\_MotorsUGV}}\index{AP\_MotorsUGV@{AP\_MotorsUGV}!BRUSHED\_WITH\_RELAY@{BRUSHED\_WITH\_RELAY}}}\mbox{\Hypertarget{classAP__MotorsUGV_afecd68436277d134a92bc06a81d0d2c2af70f8747399bcc13cde98b009f772123}\label{classAP__MotorsUGV_afecd68436277d134a92bc06a81d0d2c2af70f8747399bcc13cde98b009f772123}} 
+BRUSHED\+\_\+\+WITH\+\_\+\+RELAY&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{BRUSHED\_BIPOLAR@{BRUSHED\_BIPOLAR}!AP\_MotorsUGV@{AP\_MotorsUGV}}\index{AP\_MotorsUGV@{AP\_MotorsUGV}!BRUSHED\_BIPOLAR@{BRUSHED\_BIPOLAR}}}\mbox{\Hypertarget{classAP__MotorsUGV_afecd68436277d134a92bc06a81d0d2c2a960fb974a5e641d7e8629a56765448b5}\label{classAP__MotorsUGV_afecd68436277d134a92bc06a81d0d2c2a960fb974a5e641d7e8629a56765448b5}} 
+BRUSHED\+\_\+\+BIPOLAR&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DSHOT150@{DSHOT150}!AP\_MotorsUGV@{AP\_MotorsUGV}}\index{AP\_MotorsUGV@{AP\_MotorsUGV}!DSHOT150@{DSHOT150}}}\mbox{\Hypertarget{classAP__MotorsUGV_afecd68436277d134a92bc06a81d0d2c2aa50f166bdc6d0931147dade9d4d415f9}\label{classAP__MotorsUGV_afecd68436277d134a92bc06a81d0d2c2aa50f166bdc6d0931147dade9d4d415f9}} 
+DSHOT150&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DSHOT300@{DSHOT300}!AP\_MotorsUGV@{AP\_MotorsUGV}}\index{AP\_MotorsUGV@{AP\_MotorsUGV}!DSHOT300@{DSHOT300}}}\mbox{\Hypertarget{classAP__MotorsUGV_afecd68436277d134a92bc06a81d0d2c2acda6e731025af54b32254e79d07c7a80}\label{classAP__MotorsUGV_afecd68436277d134a92bc06a81d0d2c2acda6e731025af54b32254e79d07c7a80}} 
+DSHOT300&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DSHOT600@{DSHOT600}!AP\_MotorsUGV@{AP\_MotorsUGV}}\index{AP\_MotorsUGV@{AP\_MotorsUGV}!DSHOT600@{DSHOT600}}}\mbox{\Hypertarget{classAP__MotorsUGV_afecd68436277d134a92bc06a81d0d2c2acdf16394cbfec22ec9e11d206a9bf4b9}\label{classAP__MotorsUGV_afecd68436277d134a92bc06a81d0d2c2acdf16394cbfec22ec9e11d206a9bf4b9}} 
+DSHOT600&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DSHOT1200@{DSHOT1200}!AP\_MotorsUGV@{AP\_MotorsUGV}}\index{AP\_MotorsUGV@{AP\_MotorsUGV}!DSHOT1200@{DSHOT1200}}}\mbox{\Hypertarget{classAP__MotorsUGV_afecd68436277d134a92bc06a81d0d2c2ad36d973bc6956868c98b44e4c76c6f30}\label{classAP__MotorsUGV_afecd68436277d134a92bc06a81d0d2c2ad36d973bc6956868c98b44e4c76c6f30}} 
+DSHOT1200&\\
+\hline
+
+\end{DoxyEnumFields}
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classAP__MotorsUGV_a99fd777fbb4bd462c5446991b96f68f9}\label{classAP__MotorsUGV_a99fd777fbb4bd462c5446991b96f68f9}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{AP\_MotorsUGV()}{AP\_MotorsUGV()}}
+{\footnotesize\ttfamily AP\+\_\+\+Motors\+UGV\+::\+AP\+\_\+\+Motors\+UGV (\begin{DoxyParamCaption}\item[{AP\+\_\+\+Wheel\+Rate\+Control \&}]{rate\+\_\+controller }\end{DoxyParamCaption})}
+
+
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classAP__MotorsUGV_ab02978771c0241b8823dc616a2121f19}\label{classAP__MotorsUGV_ab02978771c0241b8823dc616a2121f19}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!active@{active}}
+\index{active@{active}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{active()}{active()}}
+{\footnotesize\ttfamily bool AP\+\_\+\+Motors\+UGV\+::active (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_ab8b83e10df1f499ab233a87d9d3e4846}\label{classAP__MotorsUGV_ab8b83e10df1f499ab233a87d9d3e4846}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!add\_omni\_motor@{add\_omni\_motor}}
+\index{add\_omni\_motor@{add\_omni\_motor}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{add\_omni\_motor()}{add\_omni\_motor()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+UGV\+::add\+\_\+omni\+\_\+motor (\begin{DoxyParamCaption}\item[{int8\+\_\+t}]{motor\+\_\+num,  }\item[{float}]{throttle\+\_\+factor,  }\item[{float}]{steering\+\_\+factor,  }\item[{float}]{lateral\+\_\+factor }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_af983910c9f084457edc95cb60f79ec9b}\label{classAP__MotorsUGV_af983910c9f084457edc95cb60f79ec9b}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!add\_omni\_motor\_num@{add\_omni\_motor\_num}}
+\index{add\_omni\_motor\_num@{add\_omni\_motor\_num}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{add\_omni\_motor\_num()}{add\_omni\_motor\_num()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+UGV\+::add\+\_\+omni\+\_\+motor\+\_\+num (\begin{DoxyParamCaption}\item[{int8\+\_\+t}]{motor\+\_\+num }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_a56b43bbb927e44b7aec222c2c88ba1d1}\label{classAP__MotorsUGV_a56b43bbb927e44b7aec222c2c88ba1d1}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!clear\_omni\_motors@{clear\_omni\_motors}}
+\index{clear\_omni\_motors@{clear\_omni\_motors}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{clear\_omni\_motors()}{clear\_omni\_motors()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+UGV\+::clear\+\_\+omni\+\_\+motors (\begin{DoxyParamCaption}\item[{int8\+\_\+t}]{motor\+\_\+num }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_a84f58d7e0eb0d1db0df4618ebdf04aa8}\label{classAP__MotorsUGV_a84f58d7e0eb0d1db0df4618ebdf04aa8}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!get\_lateral@{get\_lateral}}
+\index{get\_lateral@{get\_lateral}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{get\_lateral()}{get\_lateral()}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+UGV\+::get\+\_\+lateral (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_ad170a29352c1d547b3602f2f8e644cbe}\label{classAP__MotorsUGV_ad170a29352c1d547b3602f2f8e644cbe}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!get\_legacy\_relay\_index@{get\_legacy\_relay\_index}}
+\index{get\_legacy\_relay\_index@{get\_legacy\_relay\_index}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{get\_legacy\_relay\_index()}{get\_legacy\_relay\_index()}}
+{\footnotesize\ttfamily bool AP\+\_\+\+Motors\+UGV\+::get\+\_\+legacy\+\_\+relay\+\_\+index (\begin{DoxyParamCaption}\item[{int8\+\_\+t \&}]{index1,  }\item[{int8\+\_\+t \&}]{index2,  }\item[{int8\+\_\+t \&}]{index3,  }\item[{int8\+\_\+t \&}]{index4 }\end{DoxyParamCaption}) const}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_aebb4d3349265872580379abfef0c461f}\label{classAP__MotorsUGV_aebb4d3349265872580379abfef0c461f}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!get\_mainsail@{get\_mainsail}}
+\index{get\_mainsail@{get\_mainsail}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{get\_mainsail()}{get\_mainsail()}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+UGV\+::get\+\_\+mainsail (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_a1a7757da5ec889c65c73907c8a55a0c6}\label{classAP__MotorsUGV_a1a7757da5ec889c65c73907c8a55a0c6}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!get\_mast\_rotation@{get\_mast\_rotation}}
+\index{get\_mast\_rotation@{get\_mast\_rotation}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{get\_mast\_rotation()}{get\_mast\_rotation()}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+UGV\+::get\+\_\+mast\+\_\+rotation (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_ab47877ab610bf28ad8f5e80f698194e2}\label{classAP__MotorsUGV_ab47877ab610bf28ad8f5e80f698194e2}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!get\_motor\_mask@{get\_motor\_mask}}
+\index{get\_motor\_mask@{get\_motor\_mask}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{get\_motor\_mask()}{get\_motor\_mask()}}
+{\footnotesize\ttfamily uint32\+\_\+t AP\+\_\+\+Motors\+UGV\+::get\+\_\+motor\+\_\+mask (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_ab98dbbe6cdb486440e43d8cb6aabf017}\label{classAP__MotorsUGV_ab98dbbe6cdb486440e43d8cb6aabf017}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!get\_pitch@{get\_pitch}}
+\index{get\_pitch@{get\_pitch}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{get\_pitch()}{get\_pitch()}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+UGV\+::get\+\_\+pitch (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_a6cdc08a04d3e5be577345deb986f1b9f}\label{classAP__MotorsUGV_a6cdc08a04d3e5be577345deb986f1b9f}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!get\_power\_limit\_max\_throttle@{get\_power\_limit\_max\_throttle}}
+\index{get\_power\_limit\_max\_throttle@{get\_power\_limit\_max\_throttle}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{get\_power\_limit\_max\_throttle()}{get\_power\_limit\_max\_throttle()}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+UGV\+::get\+\_\+power\+\_\+limit\+\_\+max\+\_\+throttle (\begin{DoxyParamCaption}\item[{float}]{dt }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_a47de8d3c281f95f147fcdc2e7a770548}\label{classAP__MotorsUGV_a47de8d3c281f95f147fcdc2e7a770548}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!get\_rate\_controlled\_throttle@{get\_rate\_controlled\_throttle}}
+\index{get\_rate\_controlled\_throttle@{get\_rate\_controlled\_throttle}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{get\_rate\_controlled\_throttle()}{get\_rate\_controlled\_throttle()}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+UGV\+::get\+\_\+rate\+\_\+controlled\+\_\+throttle (\begin{DoxyParamCaption}\item[{SRV\+\_\+\+Channel\+::\+Function}]{function,  }\item[{float}]{throttle,  }\item[{float}]{dt }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_ae73d9237dce10fab6fc78531dd29ee52}\label{classAP__MotorsUGV_ae73d9237dce10fab6fc78531dd29ee52}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!get\_roll@{get\_roll}}
+\index{get\_roll@{get\_roll}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{get\_roll()}{get\_roll()}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+UGV\+::get\+\_\+roll (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_ac2c2665a6afdfc53cea1626643be4547}\label{classAP__MotorsUGV_ac2c2665a6afdfc53cea1626643be4547}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!get\_scaled\_throttle@{get\_scaled\_throttle}}
+\index{get\_scaled\_throttle@{get\_scaled\_throttle}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{get\_scaled\_throttle()}{get\_scaled\_throttle()}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+UGV\+::get\+\_\+scaled\+\_\+throttle (\begin{DoxyParamCaption}\item[{float}]{throttle }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_a824fe68995cbbe9ac1c8c9eb82cc0cbe}\label{classAP__MotorsUGV_a824fe68995cbbe9ac1c8c9eb82cc0cbe}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!get\_singleton@{get\_singleton}}
+\index{get\_singleton@{get\_singleton}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{get\_singleton()}{get\_singleton()}}
+{\footnotesize\ttfamily static \mbox{\hyperlink{classAP__MotorsUGV}{AP\+\_\+\+Motors\+UGV}}$\ast$ AP\+\_\+\+Motors\+UGV\+::get\+\_\+singleton (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_aa5d7f743ab1b268aa6693444bfcb973c}\label{classAP__MotorsUGV_aa5d7f743ab1b268aa6693444bfcb973c}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!get\_slew\_limited\_throttle@{get\_slew\_limited\_throttle}}
+\index{get\_slew\_limited\_throttle@{get\_slew\_limited\_throttle}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{get\_slew\_limited\_throttle()}{get\_slew\_limited\_throttle()}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+UGV\+::get\+\_\+slew\+\_\+limited\+\_\+throttle (\begin{DoxyParamCaption}\item[{float}]{throttle,  }\item[{float}]{dt }\end{DoxyParamCaption}) const}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_ab4374f3262930fa94b7e3209dced5001}\label{classAP__MotorsUGV_ab4374f3262930fa94b7e3209dced5001}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!get\_steering@{get\_steering}}
+\index{get\_steering@{get\_steering}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{get\_steering()}{get\_steering()}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+UGV\+::get\+\_\+steering (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_a54d9d572b65b97f03c1db8484b896118}\label{classAP__MotorsUGV_a54d9d572b65b97f03c1db8484b896118}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!get\_throttle@{get\_throttle}}
+\index{get\_throttle@{get\_throttle}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{get\_throttle()}{get\_throttle()}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+UGV\+::get\+\_\+throttle (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_a6117ac4cc12448bc3068fd4579f55aeb}\label{classAP__MotorsUGV_a6117ac4cc12448bc3068fd4579f55aeb}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!get\_walking\_height@{get\_walking\_height}}
+\index{get\_walking\_height@{get\_walking\_height}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{get\_walking\_height()}{get\_walking\_height()}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+UGV\+::get\+\_\+walking\+\_\+height (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_a0c14c6a25aa0a40c9a3c73d2da97173d}\label{classAP__MotorsUGV_a0c14c6a25aa0a40c9a3c73d2da97173d}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!get\_wingsail@{get\_wingsail}}
+\index{get\_wingsail@{get\_wingsail}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{get\_wingsail()}{get\_wingsail()}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+UGV\+::get\+\_\+wingsail (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_ac993a856521fd85525bce7007982f3d5}\label{classAP__MotorsUGV_ac993a856521fd85525bce7007982f3d5}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!has\_sail@{has\_sail}}
+\index{has\_sail@{has\_sail}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{has\_sail()}{has\_sail()}}
+{\footnotesize\ttfamily bool AP\+\_\+\+Motors\+UGV\+::has\+\_\+sail (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_a3c13ea4a9949243234dce823c2fa961d}\label{classAP__MotorsUGV_a3c13ea4a9949243234dce823c2fa961d}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!have\_skid\_steering@{have\_skid\_steering}}
+\index{have\_skid\_steering@{have\_skid\_steering}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{have\_skid\_steering()}{have\_skid\_steering()}}
+{\footnotesize\ttfamily bool AP\+\_\+\+Motors\+UGV\+::have\+\_\+skid\+\_\+steering (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_a8d116d235f4f8f79bc837f34718f4776}\label{classAP__MotorsUGV_a8d116d235f4f8f79bc837f34718f4776}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!have\_vectored\_thrust@{have\_vectored\_thrust}}
+\index{have\_vectored\_thrust@{have\_vectored\_thrust}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{have\_vectored\_thrust()}{have\_vectored\_thrust()}}
+{\footnotesize\ttfamily bool AP\+\_\+\+Motors\+UGV\+::have\+\_\+vectored\+\_\+thrust (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_a1c5e16c084e3a1b2255bdfea8a7efb71}\label{classAP__MotorsUGV_a1c5e16c084e3a1b2255bdfea8a7efb71}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!init@{init}}
+\index{init@{init}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{init()}{init()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+UGV\+::init (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{ftype }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_a360ac26d49868ca5b56c6399ef106db1}\label{classAP__MotorsUGV_a360ac26d49868ca5b56c6399ef106db1}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!is\_digital\_pwm\_type@{is\_digital\_pwm\_type}}
+\index{is\_digital\_pwm\_type@{is\_digital\_pwm\_type}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{is\_digital\_pwm\_type()}{is\_digital\_pwm\_type()}}
+{\footnotesize\ttfamily bool AP\+\_\+\+Motors\+UGV\+::is\+\_\+digital\+\_\+pwm\+\_\+type (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_a40780e22d82105192d5adae466b4c461}\label{classAP__MotorsUGV_a40780e22d82105192d5adae466b4c461}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!is\_omni@{is\_omni}}
+\index{is\_omni@{is\_omni}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{is\_omni()}{is\_omni()}}
+{\footnotesize\ttfamily bool AP\+\_\+\+Motors\+UGV\+::is\+\_\+omni (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_aa030840d7598fc6302c3d523979b4b5b}\label{classAP__MotorsUGV_aa030840d7598fc6302c3d523979b4b5b}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!output@{output}}
+\index{output@{output}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{output()}{output()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+UGV\+::output (\begin{DoxyParamCaption}\item[{bool}]{armed,  }\item[{float}]{ground\+\_\+speed,  }\item[{float}]{dt }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_af70a7aca5f94dea1ba7acf978a2a3d4b}\label{classAP__MotorsUGV_af70a7aca5f94dea1ba7acf978a2a3d4b}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!output\_omni@{output\_omni}}
+\index{output\_omni@{output\_omni}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{output\_omni()}{output\_omni()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+UGV\+::output\+\_\+omni (\begin{DoxyParamCaption}\item[{bool}]{armed,  }\item[{float}]{steering,  }\item[{float}]{throttle,  }\item[{float}]{lateral }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_af72da5854381c77f10a70d4000cf3cbd}\label{classAP__MotorsUGV_af72da5854381c77f10a70d4000cf3cbd}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!output\_regular@{output\_regular}}
+\index{output\_regular@{output\_regular}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{output\_regular()}{output\_regular()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+UGV\+::output\+\_\+regular (\begin{DoxyParamCaption}\item[{bool}]{armed,  }\item[{float}]{ground\+\_\+speed,  }\item[{float}]{steering,  }\item[{float}]{throttle }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_a8297191e477046bd6e326fd37668490d}\label{classAP__MotorsUGV_a8297191e477046bd6e326fd37668490d}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!output\_sail@{output\_sail}}
+\index{output\_sail@{output\_sail}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{output\_sail()}{output\_sail()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+UGV\+::output\+\_\+sail (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_ac6a939c7d6afae6228ac9447c08c195b}\label{classAP__MotorsUGV_ac6a939c7d6afae6228ac9447c08c195b}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!output\_skid\_steering@{output\_skid\_steering}}
+\index{output\_skid\_steering@{output\_skid\_steering}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{output\_skid\_steering()}{output\_skid\_steering()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+UGV\+::output\+\_\+skid\+\_\+steering (\begin{DoxyParamCaption}\item[{bool}]{armed,  }\item[{float}]{steering,  }\item[{float}]{throttle,  }\item[{float}]{dt }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_a91d747bc014f8d8c125c69b6eb598251}\label{classAP__MotorsUGV_a91d747bc014f8d8c125c69b6eb598251}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!output\_test\_pct@{output\_test\_pct}}
+\index{output\_test\_pct@{output\_test\_pct}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{output\_test\_pct()}{output\_test\_pct()}}
+{\footnotesize\ttfamily bool AP\+\_\+\+Motors\+UGV\+::output\+\_\+test\+\_\+pct (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classAP__MotorsUGV_a3f57c8a316743b33c1a513fd5ffc2c4a}{motor\+\_\+test\+\_\+order}}}]{motor\+\_\+seq,  }\item[{float}]{pct }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_aaa3219d6621f65d47b93b2af2fef51c5}\label{classAP__MotorsUGV_aaa3219d6621f65d47b93b2af2fef51c5}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!output\_test\_pwm@{output\_test\_pwm}}
+\index{output\_test\_pwm@{output\_test\_pwm}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{output\_test\_pwm()}{output\_test\_pwm()}}
+{\footnotesize\ttfamily bool AP\+\_\+\+Motors\+UGV\+::output\+\_\+test\+\_\+pwm (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classAP__MotorsUGV_a3f57c8a316743b33c1a513fd5ffc2c4a}{motor\+\_\+test\+\_\+order}}}]{motor\+\_\+seq,  }\item[{float}]{pwm }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_a5ee47daafabdc96b1856e730a5caa585}\label{classAP__MotorsUGV_a5ee47daafabdc96b1856e730a5caa585}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!output\_throttle@{output\_throttle}}
+\index{output\_throttle@{output\_throttle}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{output\_throttle()}{output\_throttle()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+UGV\+::output\+\_\+throttle (\begin{DoxyParamCaption}\item[{SRV\+\_\+\+Channel\+::\+Function}]{function,  }\item[{float}]{throttle,  }\item[{float}]{dt = {\ttfamily 0.0f} }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_a85827508e66eefbeee6b28051b494a72}\label{classAP__MotorsUGV_a85827508e66eefbeee6b28051b494a72}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!pre\_arm\_check@{pre\_arm\_check}}
+\index{pre\_arm\_check@{pre\_arm\_check}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{pre\_arm\_check()}{pre\_arm\_check()}}
+{\footnotesize\ttfamily bool AP\+\_\+\+Motors\+UGV\+::pre\+\_\+arm\+\_\+check (\begin{DoxyParamCaption}\item[{bool}]{report }\end{DoxyParamCaption}) const}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_ae865bf6f4d58e187e73bd156ffae97b7}\label{classAP__MotorsUGV_ae865bf6f4d58e187e73bd156ffae97b7}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!sanity\_check\_parameters@{sanity\_check\_parameters}}
+\index{sanity\_check\_parameters@{sanity\_check\_parameters}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{sanity\_check\_parameters()}{sanity\_check\_parameters()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+UGV\+::sanity\+\_\+check\+\_\+parameters (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_a32f1794ebf9887243f5c869bfbe834d3}\label{classAP__MotorsUGV_a32f1794ebf9887243f5c869bfbe834d3}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!set\_lateral@{set\_lateral}}
+\index{set\_lateral@{set\_lateral}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{set\_lateral()}{set\_lateral()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+UGV\+::set\+\_\+lateral (\begin{DoxyParamCaption}\item[{float}]{lateral }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_aefc1524c06ea9c0049e70790f11a9334}\label{classAP__MotorsUGV_aefc1524c06ea9c0049e70790f11a9334}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!set\_limits\_from\_input@{set\_limits\_from\_input}}
+\index{set\_limits\_from\_input@{set\_limits\_from\_input}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{set\_limits\_from\_input()}{set\_limits\_from\_input()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+UGV\+::set\+\_\+limits\+\_\+from\+\_\+input (\begin{DoxyParamCaption}\item[{bool}]{armed,  }\item[{float}]{steering,  }\item[{float}]{throttle }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_a0bba981606c09e5759b6f3c653e1f2aa}\label{classAP__MotorsUGV_a0bba981606c09e5759b6f3c653e1f2aa}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!set\_mainsail@{set\_mainsail}}
+\index{set\_mainsail@{set\_mainsail}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{set\_mainsail()}{set\_mainsail()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+UGV\+::set\+\_\+mainsail (\begin{DoxyParamCaption}\item[{float}]{mainsail }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_ad57aa417a039591759e5430d456ec4aa}\label{classAP__MotorsUGV_ad57aa417a039591759e5430d456ec4aa}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!set\_mast\_rotation@{set\_mast\_rotation}}
+\index{set\_mast\_rotation@{set\_mast\_rotation}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{set\_mast\_rotation()}{set\_mast\_rotation()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+UGV\+::set\+\_\+mast\+\_\+rotation (\begin{DoxyParamCaption}\item[{float}]{mast\+\_\+rotation }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_a593a56481b5ed86f43e6286659c78766}\label{classAP__MotorsUGV_a593a56481b5ed86f43e6286659c78766}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!set\_pitch@{set\_pitch}}
+\index{set\_pitch@{set\_pitch}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{set\_pitch()}{set\_pitch()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+UGV\+::set\+\_\+pitch (\begin{DoxyParamCaption}\item[{float}]{pitch }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_ad13aed5dbfc0214c35bb24b777b4ea7e}\label{classAP__MotorsUGV_ad13aed5dbfc0214c35bb24b777b4ea7e}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!set\_roll@{set\_roll}}
+\index{set\_roll@{set\_roll}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{set\_roll()}{set\_roll()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+UGV\+::set\+\_\+roll (\begin{DoxyParamCaption}\item[{float}]{roll }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_ad962f64af80f94519b7e5de9f2973046}\label{classAP__MotorsUGV_ad962f64af80f94519b7e5de9f2973046}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!set\_steering@{set\_steering}}
+\index{set\_steering@{set\_steering}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{set\_steering()}{set\_steering()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+UGV\+::set\+\_\+steering (\begin{DoxyParamCaption}\item[{float}]{steering,  }\item[{bool}]{apply\+\_\+scaling = {\ttfamily true} }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_ad51931763e093262c254c2338e92f813}\label{classAP__MotorsUGV_ad51931763e093262c254c2338e92f813}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!set\_throttle@{set\_throttle}}
+\index{set\_throttle@{set\_throttle}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{set\_throttle()}{set\_throttle()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+UGV\+::set\+\_\+throttle (\begin{DoxyParamCaption}\item[{float}]{throttle }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_ac5a7d82e985adab5654108bcc8d8a8d4}\label{classAP__MotorsUGV_ac5a7d82e985adab5654108bcc8d8a8d4}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!set\_walking\_height@{set\_walking\_height}}
+\index{set\_walking\_height@{set\_walking\_height}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{set\_walking\_height()}{set\_walking\_height()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+UGV\+::set\+\_\+walking\+\_\+height (\begin{DoxyParamCaption}\item[{float}]{walking\+\_\+height }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_ab2c9f7d76c85a5899e7ed8d24ec9beda}\label{classAP__MotorsUGV_ab2c9f7d76c85a5899e7ed8d24ec9beda}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!set\_wingsail@{set\_wingsail}}
+\index{set\_wingsail@{set\_wingsail}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{set\_wingsail()}{set\_wingsail()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+UGV\+::set\+\_\+wingsail (\begin{DoxyParamCaption}\item[{float}]{wingsail }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_abd435bb6c1dfb06e54efd524199e875f}\label{classAP__MotorsUGV_abd435bb6c1dfb06e54efd524199e875f}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!setup\_omni@{setup\_omni}}
+\index{setup\_omni@{setup\_omni}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{setup\_omni()}{setup\_omni()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+UGV\+::setup\+\_\+omni (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_ad6bff94ef4f16c46677ffdda08d7c4ae}\label{classAP__MotorsUGV_ad6bff94ef4f16c46677ffdda08d7c4ae}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!setup\_pwm\_type@{setup\_pwm\_type}}
+\index{setup\_pwm\_type@{setup\_pwm\_type}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{setup\_pwm\_type()}{setup\_pwm\_type()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+UGV\+::setup\+\_\+pwm\+\_\+type (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_ab9980d91aa26e0e8c4ccac7f666e2fe3}\label{classAP__MotorsUGV_ab9980d91aa26e0e8c4ccac7f666e2fe3}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!setup\_safety\_output@{setup\_safety\_output}}
+\index{setup\_safety\_output@{setup\_safety\_output}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{setup\_safety\_output()}{setup\_safety\_output()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+UGV\+::setup\+\_\+safety\+\_\+output (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_a702499ded67a098a022e3457279c30db}\label{classAP__MotorsUGV_a702499ded67a098a022e3457279c30db}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!setup\_servo\_output@{setup\_servo\_output}}
+\index{setup\_servo\_output@{setup\_servo\_output}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{setup\_servo\_output()}{setup\_servo\_output()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+UGV\+::setup\+\_\+servo\+\_\+output (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_ab23ba8e3ee4a209bf43a7de7c5deab95}\label{classAP__MotorsUGV_ab23ba8e3ee4a209bf43a7de7c5deab95}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!slew\_limit\_throttle@{slew\_limit\_throttle}}
+\index{slew\_limit\_throttle@{slew\_limit\_throttle}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{slew\_limit\_throttle()}{slew\_limit\_throttle()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Motors\+UGV\+::slew\+\_\+limit\+\_\+throttle (\begin{DoxyParamCaption}\item[{float}]{dt }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{classAP__MotorsUGV_abc83243bd3a833250244f5dcd8ad78ca}\label{classAP__MotorsUGV_abc83243bd3a833250244f5dcd8ad78ca}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!\_batt\_power\_time\_constant@{\_batt\_power\_time\_constant}}
+\index{\_batt\_power\_time\_constant@{\_batt\_power\_time\_constant}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{\_batt\_power\_time\_constant}{\_batt\_power\_time\_constant}}
+{\footnotesize\ttfamily AP\+\_\+\+Float AP\+\_\+\+Motors\+UGV\+::\+\_\+batt\+\_\+power\+\_\+time\+\_\+constant\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_a8b1c592622478d3b9ce90b11cfdb7c00}\label{classAP__MotorsUGV_a8b1c592622478d3b9ce90b11cfdb7c00}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!\_disarm\_disable\_pwm@{\_disarm\_disable\_pwm}}
+\index{\_disarm\_disable\_pwm@{\_disarm\_disable\_pwm}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{\_disarm\_disable\_pwm}{\_disarm\_disable\_pwm}}
+{\footnotesize\ttfamily AP\+\_\+\+Int8 AP\+\_\+\+Motors\+UGV\+::\+\_\+disarm\+\_\+disable\+\_\+pwm\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_a8fc45391d0e3ca2206741af6cc314b53}\label{classAP__MotorsUGV_a8fc45391d0e3ca2206741af6cc314b53}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!\_frame\_type@{\_frame\_type}}
+\index{\_frame\_type@{\_frame\_type}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{\_frame\_type}{\_frame\_type}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classAP__MotorsUGV_a39112be7cfaa9679ae45c5014aeb63bc}{frame\+\_\+type}} AP\+\_\+\+Motors\+UGV\+::\+\_\+frame\+\_\+type\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_afb6ba2ed5993134dd5be96bd52c15f41}\label{classAP__MotorsUGV_afb6ba2ed5993134dd5be96bd52c15f41}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!\_lateral@{\_lateral}}
+\index{\_lateral@{\_lateral}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{\_lateral}{\_lateral}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+UGV\+::\+\_\+lateral\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_a982e43b7116337c7dfd900bf7c4c9302}\label{classAP__MotorsUGV_a982e43b7116337c7dfd900bf7c4c9302}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!\_lateral\_factor@{\_lateral\_factor}}
+\index{\_lateral\_factor@{\_lateral\_factor}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{\_lateral\_factor}{\_lateral\_factor}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+UGV\+::\+\_\+lateral\+\_\+factor\mbox{[}\mbox{\hyperlink{classAP__MotorsUGV_a57fb04e0223dc86ef38e04e0190c19ed}{AP\+\_\+\+MOTORS\+\_\+\+NUM\+\_\+\+MOTORS\+\_\+\+MAX}}\mbox{]}\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_a1ffd5739c17022c664080ea128810fd3}\label{classAP__MotorsUGV_a1ffd5739c17022c664080ea128810fd3}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!\_mainsail@{\_mainsail}}
+\index{\_mainsail@{\_mainsail}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{\_mainsail}{\_mainsail}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+UGV\+::\+\_\+mainsail\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_a1236ffe326fed8e0299a2e67e65d9dc7}\label{classAP__MotorsUGV_a1236ffe326fed8e0299a2e67e65d9dc7}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!\_mast\_rotation@{\_mast\_rotation}}
+\index{\_mast\_rotation@{\_mast\_rotation}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{\_mast\_rotation}{\_mast\_rotation}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+UGV\+::\+\_\+mast\+\_\+rotation\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_a96b40cb1f4f6e535a7922a7df4ba6e06}\label{classAP__MotorsUGV_a96b40cb1f4f6e535a7922a7df4ba6e06}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!\_motor\_mask@{\_motor\_mask}}
+\index{\_motor\_mask@{\_motor\_mask}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{\_motor\_mask}{\_motor\_mask}}
+{\footnotesize\ttfamily uint32\+\_\+t AP\+\_\+\+Motors\+UGV\+::\+\_\+motor\+\_\+mask\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_a435c1d9805d846f9d6989d65c0203697}\label{classAP__MotorsUGV_a435c1d9805d846f9d6989d65c0203697}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!\_motors\_num@{\_motors\_num}}
+\index{\_motors\_num@{\_motors\_num}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{\_motors\_num}{\_motors\_num}}
+{\footnotesize\ttfamily uint8\+\_\+t AP\+\_\+\+Motors\+UGV\+::\+\_\+motors\+\_\+num\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_a71c35953b77d745524e249daeb4859a4}\label{classAP__MotorsUGV_a71c35953b77d745524e249daeb4859a4}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!\_pitch@{\_pitch}}
+\index{\_pitch@{\_pitch}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{\_pitch}{\_pitch}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+UGV\+::\+\_\+pitch\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_acc8aac8396cac4090cbb12832668eaca}\label{classAP__MotorsUGV_acc8aac8396cac4090cbb12832668eaca}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!\_pwm\_freq@{\_pwm\_freq}}
+\index{\_pwm\_freq@{\_pwm\_freq}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{\_pwm\_freq}{\_pwm\_freq}}
+{\footnotesize\ttfamily AP\+\_\+\+Int8 AP\+\_\+\+Motors\+UGV\+::\+\_\+pwm\+\_\+freq\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_ab33a40ca42efb7032c3abb8e57721aa4}\label{classAP__MotorsUGV_ab33a40ca42efb7032c3abb8e57721aa4}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!\_pwm\_type@{\_pwm\_type}}
+\index{\_pwm\_type@{\_pwm\_type}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{\_pwm\_type}{\_pwm\_type}}
+{\footnotesize\ttfamily AP\+\_\+\+Int8 AP\+\_\+\+Motors\+UGV\+::\+\_\+pwm\+\_\+type\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_a4dd27ce2264b533cdefd6f071d9444c6}\label{classAP__MotorsUGV_a4dd27ce2264b533cdefd6f071d9444c6}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!\_rate\_controller@{\_rate\_controller}}
+\index{\_rate\_controller@{\_rate\_controller}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{\_rate\_controller}{\_rate\_controller}}
+{\footnotesize\ttfamily AP\+\_\+\+Wheel\+Rate\+Control\& AP\+\_\+\+Motors\+UGV\+::\+\_\+rate\+\_\+controller\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_a933590b575e5fcf93673642f306a227a}\label{classAP__MotorsUGV_a933590b575e5fcf93673642f306a227a}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!\_reverse\_delay@{\_reverse\_delay}}
+\index{\_reverse\_delay@{\_reverse\_delay}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{\_reverse\_delay}{\_reverse\_delay}}
+{\footnotesize\ttfamily AP\+\_\+\+Float AP\+\_\+\+Motors\+UGV\+::\+\_\+reverse\+\_\+delay\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_a58e5a82ba46fdc153af9f218f82ec537}\label{classAP__MotorsUGV_a58e5a82ba46fdc153af9f218f82ec537}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!\_roll@{\_roll}}
+\index{\_roll@{\_roll}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{\_roll}{\_roll}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+UGV\+::\+\_\+roll\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_a863105d4e480d2f916b545076db31bf2}\label{classAP__MotorsUGV_a863105d4e480d2f916b545076db31bf2}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!\_scale\_steering@{\_scale\_steering}}
+\index{\_scale\_steering@{\_scale\_steering}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{\_scale\_steering}{\_scale\_steering}}
+{\footnotesize\ttfamily bool AP\+\_\+\+Motors\+UGV\+::\+\_\+scale\+\_\+steering = true\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_a5b611f284a2c2cd3e9b6aaf98f10c74b}\label{classAP__MotorsUGV_a5b611f284a2c2cd3e9b6aaf98f10c74b}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!\_singleton@{\_singleton}}
+\index{\_singleton@{\_singleton}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{\_singleton}{\_singleton}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classAP__MotorsUGV}{AP\+\_\+\+Motors\+UGV}} $\ast$ AP\+\_\+\+Motors\+UGV\+::\+\_\+singleton\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_afcbfb99a2b4f6ef9709e32e1b3ba8c8a}\label{classAP__MotorsUGV_afcbfb99a2b4f6ef9709e32e1b3ba8c8a}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!\_slew\_rate@{\_slew\_rate}}
+\index{\_slew\_rate@{\_slew\_rate}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{\_slew\_rate}{\_slew\_rate}}
+{\footnotesize\ttfamily AP\+\_\+\+Int16 AP\+\_\+\+Motors\+UGV\+::\+\_\+slew\+\_\+rate\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_a0c591a188874e128abf70a7404759caf}\label{classAP__MotorsUGV_a0c591a188874e128abf70a7404759caf}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!\_speed\_scale\_base@{\_speed\_scale\_base}}
+\index{\_speed\_scale\_base@{\_speed\_scale\_base}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{\_speed\_scale\_base}{\_speed\_scale\_base}}
+{\footnotesize\ttfamily AP\+\_\+\+Float AP\+\_\+\+Motors\+UGV\+::\+\_\+speed\+\_\+scale\+\_\+base\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_a44a5b389f5f47e42bffac0dc5acb4f6b}\label{classAP__MotorsUGV_a44a5b389f5f47e42bffac0dc5acb4f6b}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!\_steering@{\_steering}}
+\index{\_steering@{\_steering}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{\_steering}{\_steering}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+UGV\+::\+\_\+steering\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_a87b1939a9b432aaca7f0a9cc96ebcc8e}\label{classAP__MotorsUGV_a87b1939a9b432aaca7f0a9cc96ebcc8e}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!\_steering\_factor@{\_steering\_factor}}
+\index{\_steering\_factor@{\_steering\_factor}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{\_steering\_factor}{\_steering\_factor}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+UGV\+::\+\_\+steering\+\_\+factor\mbox{[}\mbox{\hyperlink{classAP__MotorsUGV_a57fb04e0223dc86ef38e04e0190c19ed}{AP\+\_\+\+MOTORS\+\_\+\+NUM\+\_\+\+MOTORS\+\_\+\+MAX}}\mbox{]}\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_af272ea8de4bb4050b92731609248f24a}\label{classAP__MotorsUGV_af272ea8de4bb4050b92731609248f24a}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!\_steering\_throttle\_mix@{\_steering\_throttle\_mix}}
+\index{\_steering\_throttle\_mix@{\_steering\_throttle\_mix}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{\_steering\_throttle\_mix}{\_steering\_throttle\_mix}}
+{\footnotesize\ttfamily AP\+\_\+\+Float AP\+\_\+\+Motors\+UGV\+::\+\_\+steering\+\_\+throttle\+\_\+mix\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_a92a62eaaf0df1e20247b06fe456f298c}\label{classAP__MotorsUGV_a92a62eaaf0df1e20247b06fe456f298c}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!\_throttle@{\_throttle}}
+\index{\_throttle@{\_throttle}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{\_throttle}{\_throttle}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+UGV\+::\+\_\+throttle\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_a39ec5ee1f11ac2fcca1eedd4ebf381f4}\label{classAP__MotorsUGV_a39ec5ee1f11ac2fcca1eedd4ebf381f4}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!\_throttle\_factor@{\_throttle\_factor}}
+\index{\_throttle\_factor@{\_throttle\_factor}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{\_throttle\_factor}{\_throttle\_factor}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+UGV\+::\+\_\+throttle\+\_\+factor\mbox{[}\mbox{\hyperlink{classAP__MotorsUGV_a57fb04e0223dc86ef38e04e0190c19ed}{AP\+\_\+\+MOTORS\+\_\+\+NUM\+\_\+\+MOTORS\+\_\+\+MAX}}\mbox{]}\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_aba515c0d47b2dcd93a4a7a06b3280404}\label{classAP__MotorsUGV_aba515c0d47b2dcd93a4a7a06b3280404}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!\_throttle\_limit@{\_throttle\_limit}}
+\index{\_throttle\_limit@{\_throttle\_limit}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{\_throttle\_limit}{\_throttle\_limit}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+UGV\+::\+\_\+throttle\+\_\+limit = 1.\+0f\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_a1899ae8b286e235041609a84cc0f9d8d}\label{classAP__MotorsUGV_a1899ae8b286e235041609a84cc0f9d8d}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!\_throttle\_max@{\_throttle\_max}}
+\index{\_throttle\_max@{\_throttle\_max}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{\_throttle\_max}{\_throttle\_max}}
+{\footnotesize\ttfamily AP\+\_\+\+Int8 AP\+\_\+\+Motors\+UGV\+::\+\_\+throttle\+\_\+max\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_ad34c71675d53bb34a38e363889110ebe}\label{classAP__MotorsUGV_ad34c71675d53bb34a38e363889110ebe}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!\_throttle\_min@{\_throttle\_min}}
+\index{\_throttle\_min@{\_throttle\_min}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{\_throttle\_min}{\_throttle\_min}}
+{\footnotesize\ttfamily AP\+\_\+\+Int8 AP\+\_\+\+Motors\+UGV\+::\+\_\+throttle\+\_\+min\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_a16f779fadf5c976587d51d9fd02d00da}\label{classAP__MotorsUGV_a16f779fadf5c976587d51d9fd02d00da}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!\_throttle\_prev@{\_throttle\_prev}}
+\index{\_throttle\_prev@{\_throttle\_prev}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{\_throttle\_prev}{\_throttle\_prev}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+UGV\+::\+\_\+throttle\+\_\+prev\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_a27c52a892e7e27ddc9eee848380d07bf}\label{classAP__MotorsUGV_a27c52a892e7e27ddc9eee848380d07bf}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!\_thrust\_asymmetry@{\_thrust\_asymmetry}}
+\index{\_thrust\_asymmetry@{\_thrust\_asymmetry}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{\_thrust\_asymmetry}{\_thrust\_asymmetry}}
+{\footnotesize\ttfamily AP\+\_\+\+Float AP\+\_\+\+Motors\+UGV\+::\+\_\+thrust\+\_\+asymmetry\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_aa977c3fdbdac7136e7926d78d9b8385d}\label{classAP__MotorsUGV_aa977c3fdbdac7136e7926d78d9b8385d}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!\_thrust\_curve\_expo@{\_thrust\_curve\_expo}}
+\index{\_thrust\_curve\_expo@{\_thrust\_curve\_expo}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{\_thrust\_curve\_expo}{\_thrust\_curve\_expo}}
+{\footnotesize\ttfamily AP\+\_\+\+Float AP\+\_\+\+Motors\+UGV\+::\+\_\+thrust\+\_\+curve\+\_\+expo\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_a399fad8e84efcc630fe4bc204e001968}\label{classAP__MotorsUGV_a399fad8e84efcc630fe4bc204e001968}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!\_vector\_angle\_max@{\_vector\_angle\_max}}
+\index{\_vector\_angle\_max@{\_vector\_angle\_max}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{\_vector\_angle\_max}{\_vector\_angle\_max}}
+{\footnotesize\ttfamily AP\+\_\+\+Float AP\+\_\+\+Motors\+UGV\+::\+\_\+vector\+\_\+angle\+\_\+max\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_a6eacfd575127dce150089c5ece89a253}\label{classAP__MotorsUGV_a6eacfd575127dce150089c5ece89a253}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!\_walking\_height@{\_walking\_height}}
+\index{\_walking\_height@{\_walking\_height}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{\_walking\_height}{\_walking\_height}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+UGV\+::\+\_\+walking\+\_\+height\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_a297e34207c9bc335318c9f1698b7ee85}\label{classAP__MotorsUGV_a297e34207c9bc335318c9f1698b7ee85}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!\_wingsail@{\_wingsail}}
+\index{\_wingsail@{\_wingsail}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{\_wingsail}{\_wingsail}}
+{\footnotesize\ttfamily float AP\+\_\+\+Motors\+UGV\+::\+\_\+wingsail\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_a57fb04e0223dc86ef38e04e0190c19ed}\label{classAP__MotorsUGV_a57fb04e0223dc86ef38e04e0190c19ed}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!AP\_MOTORS\_NUM\_MOTORS\_MAX@{AP\_MOTORS\_NUM\_MOTORS\_MAX}}
+\index{AP\_MOTORS\_NUM\_MOTORS\_MAX@{AP\_MOTORS\_NUM\_MOTORS\_MAX}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{AP\_MOTORS\_NUM\_MOTORS\_MAX}{AP\_MOTORS\_NUM\_MOTORS\_MAX}}
+{\footnotesize\ttfamily const int8\+\_\+t AP\+\_\+\+Motors\+UGV\+::\+AP\+\_\+\+MOTORS\+\_\+\+NUM\+\_\+\+MOTORS\+\_\+\+MAX = 4\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_a88abdedf1b1220d748e4a5dc595bcdba}\label{classAP__MotorsUGV_a88abdedf1b1220d748e4a5dc595bcdba}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!limit@{limit}}
+\index{limit@{limit}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{limit}{limit}}
+{\footnotesize\ttfamily struct \mbox{\hyperlink{structAP__MotorsUGV_1_1AP__MotorsUGV__limit}{AP\+\_\+\+Motors\+UGV\+::\+AP\+\_\+\+Motors\+UGV\+\_\+limit}} AP\+\_\+\+Motors\+UGV\+::limit}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_a960aaf3348c109e73c28d6749e73eac5}\label{classAP__MotorsUGV_a960aaf3348c109e73c28d6749e73eac5}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!rev\_delay\_throttle@{rev\_delay\_throttle}}
+\index{rev\_delay\_throttle@{rev\_delay\_throttle}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{rev\_delay\_throttle}{rev\_delay\_throttle}}
+{\footnotesize\ttfamily struct \mbox{\hyperlink{structAP__MotorsUGV_1_1ReverseThrottle}{AP\+\_\+\+Motors\+UGV\+::\+Reverse\+Throttle}} AP\+\_\+\+Motors\+UGV\+::rev\+\_\+delay\+\_\+throttle\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_aff91fd6f3c3195d4d9ebb4a46731f326}\label{classAP__MotorsUGV_aff91fd6f3c3195d4d9ebb4a46731f326}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!rev\_delay\_throttleLeft@{rev\_delay\_throttleLeft}}
+\index{rev\_delay\_throttleLeft@{rev\_delay\_throttleLeft}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{rev\_delay\_throttleLeft}{rev\_delay\_throttleLeft}}
+{\footnotesize\ttfamily struct \mbox{\hyperlink{structAP__MotorsUGV_1_1ReverseThrottle}{AP\+\_\+\+Motors\+UGV\+::\+Reverse\+Throttle}} AP\+\_\+\+Motors\+UGV\+::rev\+\_\+delay\+\_\+throttle\+Left\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_a0811f4ec1dde740d17b9cbb10958772e}\label{classAP__MotorsUGV_a0811f4ec1dde740d17b9cbb10958772e}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!rev\_delay\_throttleRight@{rev\_delay\_throttleRight}}
+\index{rev\_delay\_throttleRight@{rev\_delay\_throttleRight}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{rev\_delay\_throttleRight}{rev\_delay\_throttleRight}}
+{\footnotesize\ttfamily struct \mbox{\hyperlink{structAP__MotorsUGV_1_1ReverseThrottle}{AP\+\_\+\+Motors\+UGV\+::\+Reverse\+Throttle}} AP\+\_\+\+Motors\+UGV\+::rev\+\_\+delay\+\_\+throttle\+Right\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__MotorsUGV_ab1d1490b3786f9b000f48cb3ecea6b1b}\label{classAP__MotorsUGV_ab1d1490b3786f9b000f48cb3ecea6b1b}} 
+\index{AP\_MotorsUGV@{AP\_MotorsUGV}!var\_info@{var\_info}}
+\index{var\_info@{var\_info}!AP\_MotorsUGV@{AP\_MotorsUGV}}
+\doxysubsubsection{\texorpdfstring{var\_info}{var\_info}}
+{\footnotesize\ttfamily const \mbox{\hyperlink{structAP__Param_1_1GroupInfo}{AP\+\_\+\+Param\+::\+Group\+Info}} AP\+\_\+\+Motors\+UGV\+::var\+\_\+info\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+/home/ywm/ardupilot/libraries/\+AR\+\_\+\+Motors/\mbox{\hyperlink{AP__MotorsUGV_8h}{AP\+\_\+\+Motors\+UGV.\+h}}\item 
+/home/ywm/ardupilot/libraries/\+AR\+\_\+\+Motors/\mbox{\hyperlink{AP__MotorsUGV_8cpp}{AP\+\_\+\+Motors\+UGV.\+cpp}}\end{DoxyCompactItemize}

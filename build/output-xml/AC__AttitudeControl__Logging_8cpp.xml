@@ -1,0 +1,106 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.1" xml:lang="en-US">
+  <compounddef id="AC__AttitudeControl__Logging_8cpp" kind="file" language="C++">
+    <compoundname>AC_AttitudeControl_Logging.cpp</compoundname>
+    <includes local="no">AP_Logger/AP_Logger_config.h</includes>
+    <incdepgraph>
+      <node id="2">
+        <label>AP_Logger/AP_Logger_config.h</label>
+      </node>
+      <node id="1">
+        <label>/home/ywm/ardupilot/libraries/AC_AttitudeControl/AC_AttitudeControl_Logging.cpp</label>
+        <link refid="AC__AttitudeControl__Logging_8cpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+    </incdepgraph>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#include<sp/>&lt;AP_Logger/AP_Logger_config.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>HAL_LOGGING_ENABLED</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="AC__AttitudeControl_8h" kindref="compound">AC_AttitudeControl.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="AC__PosControl_8h" kindref="compound">AC_PosControl.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;AP_Logger/AP_Logger.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;AP_Scheduler/AP_Scheduler.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;LogStructure.h&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"></highlight><highlight class="comment">//<sp/>Write<sp/>an<sp/>ANG<sp/>packet</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classAC__AttitudeControl_1af3b3ee7b828c608a292f2a517b60ebcb" kindref="member">AC_AttitudeControl::Write_ANG</ref>()</highlight><highlight class="keyword"><sp/>const</highlight></codeline>
+<codeline lineno="13"><highlight class="keyword"></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="14"><highlight class="normal"><sp/><sp/><sp/><sp/>Vector3f<sp/>targets<sp/>=<sp/><ref refid="classAC__AttitudeControl_1a5ff347e4838e44b9cc774a4a3d4c4d11" kindref="member">get_att_target_euler_rad</ref>()<sp/>*<sp/>RAD_TO_DEG;</highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight></codeline>
+<codeline lineno="16"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structlog__ANG" kindref="compound">log_ANG</ref><sp/>pkt{</highlight></codeline>
+<codeline lineno="17"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>LOG_PACKET_HEADER_INIT(LOG_ANG_MSG),</highlight></codeline>
+<codeline lineno="18"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>time_us<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>:<sp/>AP::scheduler().get_loop_start_time_us(),</highlight></codeline>
+<codeline lineno="19"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>control_roll<sp/><sp/><sp/><sp/>:<sp/>targets.x,</highlight></codeline>
+<codeline lineno="20"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>roll<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>:<sp/>degrees(<ref refid="classAC__AttitudeControl_1ac2103403600b54e8430aa9379dbe6a6a" kindref="member">_ahrs</ref>.<ref refid="classAP__AHRS__View_1ab667aa851f12b847896c4362d76ef073" kindref="member">roll</ref>),</highlight></codeline>
+<codeline lineno="21"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>control_pitch<sp/><sp/><sp/>:<sp/>targets.y,</highlight></codeline>
+<codeline lineno="22"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>pitch<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>:<sp/>degrees(<ref refid="classAC__AttitudeControl_1ac2103403600b54e8430aa9379dbe6a6a" kindref="member">_ahrs</ref>.<ref refid="classAP__AHRS__View_1abc2f4b451b23a0144630bb4ee5020e81" kindref="member">pitch</ref>),</highlight></codeline>
+<codeline lineno="23"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>control_yaw<sp/><sp/><sp/><sp/><sp/>:<sp/>wrap_360(targets.z),</highlight></codeline>
+<codeline lineno="24"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>yaw<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>:<sp/>wrap_360(degrees(<ref refid="classAC__AttitudeControl_1ac2103403600b54e8430aa9379dbe6a6a" kindref="member">_ahrs</ref>.<ref refid="classAP__AHRS__View_1a3c6af2441e41577e52ca07f74da62122" kindref="member">yaw</ref>)),</highlight></codeline>
+<codeline lineno="25"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>sensor_dt<sp/><sp/><sp/><sp/><sp/><sp/><sp/>:<sp/>AP::scheduler().get_last_loop_time_s()</highlight></codeline>
+<codeline lineno="26"><highlight class="normal"><sp/><sp/><sp/><sp/>};</highlight></codeline>
+<codeline lineno="27"><highlight class="normal"><sp/><sp/><sp/><sp/>AP::logger().WriteBlock(&amp;pkt,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(pkt));</highlight></codeline>
+<codeline lineno="28"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="29"><highlight class="normal"></highlight></codeline>
+<codeline lineno="30"><highlight class="normal"></highlight><highlight class="comment">//<sp/>Write<sp/>a<sp/>rate<sp/>packet</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="31"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classAC__AttitudeControl_1ade584731fd383a94703e7246f9e5b88a" kindref="member">AC_AttitudeControl::Write_Rate</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classAC__PosControl" kindref="compound">AC_PosControl</ref><sp/>&amp;pos_control)</highlight><highlight class="keyword"><sp/>const</highlight></codeline>
+<codeline lineno="32"><highlight class="keyword"></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Vector3f<sp/>rate_targets_degs<sp/>=<sp/><ref refid="classAC__AttitudeControl_1a31d06b169a8fc6c7ebf17b644e3c8597" kindref="member">rate_bf_targets</ref>()<sp/>*<sp/>RAD_TO_DEG;</highlight></codeline>
+<codeline lineno="34"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Vector3f<sp/>&amp;accel_target_ned_mss<sp/>=<sp/>pos_control.<ref refid="classAC__PosControl_1a25f54b2b0e5e99b8f6bbeb38debda6b6" kindref="member">get_accel_target_NED_mss</ref>();</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Vector3f<sp/>gyro_rate<sp/>=<sp/><ref refid="classAC__AttitudeControl_1ac3be973e023c2c93e0c140056e0cc81d" kindref="member">_rate_gyro_rads</ref><sp/>*<sp/>RAD_TO_DEG;</highlight></codeline>
+<codeline lineno="36"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structlog__Rate" kindref="compound">log_Rate</ref><sp/>pkt_rate{</highlight></codeline>
+<codeline lineno="37"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>LOG_PACKET_HEADER_INIT(LOG_RATE_MSG),</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>time_us<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>:<sp/><ref refid="classAC__AttitudeControl_1a8517401931a8d8be3a4ab22eb282ca43" kindref="member">_rate_gyro_time_us</ref>,</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>control_roll<sp/><sp/><sp/><sp/>:<sp/>rate_targets_degs.x,</highlight></codeline>
+<codeline lineno="40"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>roll<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>:<sp/>gyro_rate.x,</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>roll_out<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>:<sp/><ref refid="classAC__AttitudeControl_1a00bf6c6881bb98149ef36f14533f95cd" kindref="member">_motors</ref>.<ref refid="classAP__Motors_1a9d6fff42778f7a4337b549c76cedfd75" kindref="member">get_roll</ref>()+<ref refid="classAC__AttitudeControl_1a00bf6c6881bb98149ef36f14533f95cd" kindref="member">_motors</ref>.<ref refid="classAP__Motors_1aa7fc381a9ffc6718dcd098684b61d4d2" kindref="member">get_roll_ff</ref>(),</highlight></codeline>
+<codeline lineno="42"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>control_pitch<sp/><sp/><sp/>:<sp/>rate_targets_degs.y,</highlight></codeline>
+<codeline lineno="43"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>pitch<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>:<sp/>gyro_rate.y,</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>pitch_out<sp/><sp/><sp/><sp/><sp/><sp/><sp/>:<sp/><ref refid="classAC__AttitudeControl_1a00bf6c6881bb98149ef36f14533f95cd" kindref="member">_motors</ref>.<ref refid="classAP__Motors_1a761e52f1a7a67a6d22cb581d6c08de08" kindref="member">get_pitch</ref>()+<ref refid="classAC__AttitudeControl_1a00bf6c6881bb98149ef36f14533f95cd" kindref="member">_motors</ref>.<ref refid="classAP__Motors_1a5c85be15af1cfac4790561869a1ad553" kindref="member">get_pitch_ff</ref>(),</highlight></codeline>
+<codeline lineno="45"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>control_yaw<sp/><sp/><sp/><sp/><sp/>:<sp/>rate_targets_degs.z,</highlight></codeline>
+<codeline lineno="46"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>yaw<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>:<sp/>gyro_rate.z,</highlight></codeline>
+<codeline lineno="47"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>yaw_out<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>:<sp/><ref refid="classAC__AttitudeControl_1a00bf6c6881bb98149ef36f14533f95cd" kindref="member">_motors</ref>.<ref refid="classAP__Motors_1a9386115b33c9fdb54505d66439963ab4" kindref="member">get_yaw</ref>()+<ref refid="classAC__AttitudeControl_1a00bf6c6881bb98149ef36f14533f95cd" kindref="member">_motors</ref>.<ref refid="classAP__Motors_1ad23fb25e730de293bb96b0856d469dac" kindref="member">get_yaw_ff</ref>(),</highlight></codeline>
+<codeline lineno="48"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>control_accel<sp/><sp/><sp/>:<sp/>(float)(-accel_target_ned_mss.z),</highlight></codeline>
+<codeline lineno="49"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>accel<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>:<sp/>(float)(-(<ref refid="classAC__AttitudeControl_1ac2103403600b54e8430aa9379dbe6a6a" kindref="member">_ahrs</ref>.<ref refid="classAP__AHRS__View_1a361481a5c885244852e2cead1f5a9cc2" kindref="member">get_accel_ef</ref>().z<sp/>+<sp/>GRAVITY_MSS)),</highlight></codeline>
+<codeline lineno="50"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>accel_out<sp/><sp/><sp/><sp/><sp/><sp/><sp/>:<sp/><ref refid="classAC__AttitudeControl_1a00bf6c6881bb98149ef36f14533f95cd" kindref="member">_motors</ref>.<ref refid="classAP__Motors_1a7ba8503cfea374e85ff327dbe892f786" kindref="member">get_throttle</ref>(),</highlight></codeline>
+<codeline lineno="51"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>throttle_slew<sp/><sp/><sp/>:<sp/><ref refid="classAC__AttitudeControl_1a00bf6c6881bb98149ef36f14533f95cd" kindref="member">_motors</ref>.<ref refid="classAP__Motors_1a1e77d5799cf84a2c84fb98d17d35cebc" kindref="member">get_throttle_slew_rate</ref>()</highlight></codeline>
+<codeline lineno="52"><highlight class="normal"><sp/><sp/><sp/><sp/>};</highlight></codeline>
+<codeline lineno="53"><highlight class="normal"><sp/><sp/><sp/><sp/>AP::logger().WriteBlock(&amp;pkt_rate,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(pkt_rate));</highlight></codeline>
+<codeline lineno="54"><highlight class="normal"></highlight></codeline>
+<codeline lineno="55"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*</highlight></codeline>
+<codeline lineno="56"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/><sp/>log<sp/>P/PD<sp/>gain<sp/>scale<sp/>if<sp/>not<sp/>==<sp/>1.0</highlight></codeline>
+<codeline lineno="57"><highlight class="comment"><sp/><sp/><sp/><sp/><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="58"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Vector3f<sp/>&amp;scale<sp/>=<sp/><ref refid="classAC__AttitudeControl_1a94c03a151164972c296e78050dee46ee" kindref="member">get_last_angle_P_scale</ref>();</highlight></codeline>
+<codeline lineno="59"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Vector3f<sp/>&amp;pd_scale<sp/>=<sp/><ref refid="classAC__AttitudeControl_1a7288e7c70ec3a62c913c80abdae20f69" kindref="member">_pd_scale_used</ref>;</highlight></codeline>
+<codeline lineno="60"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Vector3f<sp/>&amp;i_scale<sp/>=<sp/><ref refid="classAC__AttitudeControl_1a58c1b8c03c09393e99acc06ec329a5f8" kindref="member">_i_scale_used</ref>;</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(scale<sp/>!=<sp/><ref refid="classAC__AttitudeControl_1a48aa65e9ef2323fb4873812af3637b2c" kindref="member">AC_AttitudeControl::VECTORF_111</ref><sp/></highlight></codeline>
+<codeline lineno="62"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>||<sp/>pd_scale<sp/>!=<sp/><ref refid="classAC__AttitudeControl_1a48aa65e9ef2323fb4873812af3637b2c" kindref="member">AC_AttitudeControl::VECTORF_111</ref></highlight></codeline>
+<codeline lineno="63"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>||<sp/>i_scale<sp/>!=<sp/><ref refid="classAC__AttitudeControl_1a48aa65e9ef2323fb4873812af3637b2c" kindref="member">AC_AttitudeControl::VECTORF_111</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal"><ref refid="structlog__ATSC" kindref="compound">log_ATSC</ref><sp/>pkt_ATSC<sp/>{</highlight></codeline>
+<codeline lineno="65"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>LOG_PACKET_HEADER_INIT(LOG_ATSC_MSG),</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>time_us<sp/><sp/>:<sp/><ref refid="classAC__AttitudeControl_1a8517401931a8d8be3a4ab22eb282ca43" kindref="member">_rate_gyro_time_us</ref>,</highlight></codeline>
+<codeline lineno="67"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>scaleP_x<sp/>:<sp/>scale.x,</highlight></codeline>
+<codeline lineno="68"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>scaleP_y<sp/>:<sp/>scale.y,</highlight></codeline>
+<codeline lineno="69"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>scaleP_z<sp/>:<sp/>scale.z,</highlight></codeline>
+<codeline lineno="70"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>scalePD_x<sp/>:<sp/>pd_scale.x,</highlight></codeline>
+<codeline lineno="71"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>scalePD_y<sp/>:<sp/>pd_scale.y,</highlight></codeline>
+<codeline lineno="72"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>scalePD_z<sp/>:<sp/>pd_scale.z,</highlight></codeline>
+<codeline lineno="73"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>scaleI_x<sp/>:<sp/>i_scale.x,</highlight></codeline>
+<codeline lineno="74"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>scaleI_y<sp/>:<sp/>i_scale.y,</highlight></codeline>
+<codeline lineno="75"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>scaleI_z<sp/>:<sp/>i_scale.z,</highlight></codeline>
+<codeline lineno="76"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>};</highlight></codeline>
+<codeline lineno="77"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>AP::logger().WriteBlock(&amp;pkt_ATSC,<sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(pkt_ATSC));</highlight></codeline>
+<codeline lineno="78"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="79"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="80"><highlight class="normal"></highlight></codeline>
+<codeline lineno="81"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/></highlight><highlight class="comment">//<sp/>HAL_LOGGING_ENABLED</highlight><highlight class="normal"></highlight></codeline>
+    </programlisting>
+    <location file="/home/ywm/ardupilot/libraries/AC_AttitudeControl/AC_AttitudeControl_Logging.cpp"/>
+  </compounddef>
+</doxygen>

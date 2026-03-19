@@ -1,0 +1,361 @@
+\hypertarget{AP__Baro__SPL06_8cpp}{}\doxysection{/home/ywm/ardupilot/libraries/\+AP\+\_\+\+Baro/\+AP\+\_\+\+Baro\+\_\+\+SPL06.cpp File Reference}
+\label{AP__Baro__SPL06_8cpp}\index{/home/ywm/ardupilot/libraries/AP\_Baro/AP\_Baro\_SPL06.cpp@{/home/ywm/ardupilot/libraries/AP\_Baro/AP\_Baro\_SPL06.cpp}}
+{\ttfamily \#include \char`\"{}AP\+\_\+\+Baro\+\_\+\+SPL06.\+h\char`\"{}}\newline
+{\ttfamily \#include $<$strings.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Math/definitions.\+h$>$}\newline
+\doxysubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{AP__Baro__SPL06_8cpp_adf3fe5239376c6cf4746bbdec10e8019}{SPL06\+\_\+\+CHIP\+\_\+\+ID}}~0x10
+\item 
+\#define \mbox{\hyperlink{AP__Baro__SPL06_8cpp_a59ffb8fb424b888dc755360c0f33553b}{SPA06\+\_\+\+CHIP\+\_\+\+ID}}~0x11
+\item 
+\#define \mbox{\hyperlink{AP__Baro__SPL06_8cpp_a057fa6000405b905ea81e5a5cc40f486}{SPL06\+\_\+\+REG\+\_\+\+PRESSURE\+\_\+\+B2}}~0x00
+\item 
+\#define \mbox{\hyperlink{AP__Baro__SPL06_8cpp_aa0b16c9a2e5d7670d83185b8c0759984}{SPL06\+\_\+\+REG\+\_\+\+PRESSURE\+\_\+\+B1}}~0x01
+\item 
+\#define \mbox{\hyperlink{AP__Baro__SPL06_8cpp_a43ee936d6cd68cfe14c80c624c68e512}{SPL06\+\_\+\+REG\+\_\+\+PRESSURE\+\_\+\+B0}}~0x02
+\item 
+\#define \mbox{\hyperlink{AP__Baro__SPL06_8cpp_a346df9349625954cee7d904e1dfd793a}{SPL06\+\_\+\+REG\+\_\+\+PRESSURE\+\_\+\+START}}~\mbox{\hyperlink{AP__Baro__SPL06_8cpp_a057fa6000405b905ea81e5a5cc40f486}{SPL06\+\_\+\+REG\+\_\+\+PRESSURE\+\_\+\+B2}}
+\item 
+\#define \mbox{\hyperlink{AP__Baro__SPL06_8cpp_a29c4313277e91b16cc426091455a7362}{SPL06\+\_\+\+PRESSURE\+\_\+\+LEN}}~3
+\item 
+\#define \mbox{\hyperlink{AP__Baro__SPL06_8cpp_a1cf86f53460bf3bc77125c1b872f7147}{SPL06\+\_\+\+REG\+\_\+\+TEMPERATURE\+\_\+\+B2}}~0x03
+\item 
+\#define \mbox{\hyperlink{AP__Baro__SPL06_8cpp_a2030cd6427801409ddd2a0750bb6bcba}{SPL06\+\_\+\+REG\+\_\+\+TEMPERATURE\+\_\+\+B1}}~0x04
+\item 
+\#define \mbox{\hyperlink{AP__Baro__SPL06_8cpp_a803085f12f432583188751c6f414f62b}{SPL06\+\_\+\+REG\+\_\+\+TEMPERATURE\+\_\+\+B0}}~0x05
+\item 
+\#define \mbox{\hyperlink{AP__Baro__SPL06_8cpp_aeb15ec5d1506d1163a9e616bf0cddf7a}{SPL06\+\_\+\+REG\+\_\+\+TEMPERATURE\+\_\+\+START}}~\mbox{\hyperlink{AP__Baro__SPL06_8cpp_a1cf86f53460bf3bc77125c1b872f7147}{SPL06\+\_\+\+REG\+\_\+\+TEMPERATURE\+\_\+\+B2}}
+\item 
+\#define \mbox{\hyperlink{AP__Baro__SPL06_8cpp_a487a3716aed64504da8598c2658b455b}{SPL06\+\_\+\+TEMPERATURE\+\_\+\+LEN}}~3
+\item 
+\#define \mbox{\hyperlink{AP__Baro__SPL06_8cpp_a5568a41fb039eeda17108c957a170445}{SPL06\+\_\+\+REG\+\_\+\+PRESSURE\+\_\+\+CFG}}~0x06
+\item 
+\#define \mbox{\hyperlink{AP__Baro__SPL06_8cpp_a70344e3596ffde265ec87d0f0cc0f855}{SPL06\+\_\+\+REG\+\_\+\+TEMPERATURE\+\_\+\+CFG}}~0x07
+\item 
+\#define \mbox{\hyperlink{AP__Baro__SPL06_8cpp_af6d77453c394e633abdaa1a5af0035b3}{SPL06\+\_\+\+REG\+\_\+\+MODE\+\_\+\+AND\+\_\+\+STATUS}}~0x08
+\item 
+\#define \mbox{\hyperlink{AP__Baro__SPL06_8cpp_a0d2c82be247ccc4fdcba34224c15d417}{SPL06\+\_\+\+REG\+\_\+\+INT\+\_\+\+AND\+\_\+\+FIFO\+\_\+\+CFG}}~0x09
+\item 
+\#define \mbox{\hyperlink{AP__Baro__SPL06_8cpp_a4ff737028d8944248b65490b8ff6f7ab}{SPL06\+\_\+\+REG\+\_\+\+INT\+\_\+\+STATUS}}~0x0A
+\item 
+\#define \mbox{\hyperlink{AP__Baro__SPL06_8cpp_ac554d07bc9cdd68b23ea94b51fa7dcf0}{SPL06\+\_\+\+REG\+\_\+\+FIFO\+\_\+\+STATUS}}~0x0B
+\item 
+\#define \mbox{\hyperlink{AP__Baro__SPL06_8cpp_a5588e97dba207580dcccacf1960a29c7}{SPL06\+\_\+\+REG\+\_\+\+RST}}~0x0C
+\item 
+\#define \mbox{\hyperlink{AP__Baro__SPL06_8cpp_a165dc4944bd4898a596e061d7c83dbe5}{SPL06\+\_\+\+REG\+\_\+\+CHIP\+\_\+\+ID}}~0x0D
+\item 
+\#define \mbox{\hyperlink{AP__Baro__SPL06_8cpp_a41d3056f81b82e9f3b7c09980b7a082f}{SPL06\+\_\+\+REG\+\_\+\+CALIB\+\_\+\+COEFFS\+\_\+\+START}}~0x10
+\item 
+\#define \mbox{\hyperlink{AP__Baro__SPL06_8cpp_a26eff3b358d84e54e1d654194b4ec794}{SPL06\+\_\+\+REG\+\_\+\+CALIB\+\_\+\+COEFFS\+\_\+\+END}}~0x21
+\item 
+\#define \mbox{\hyperlink{AP__Baro__SPL06_8cpp_a790c700ba638075ae438c70e2373eb7c}{SPA06\+\_\+\+REG\+\_\+\+CALIB\+\_\+\+COEFFS\+\_\+\+END}}~0x24
+\item 
+\#define \mbox{\hyperlink{AP__Baro__SPL06_8cpp_a6fbfc19eef003ed6ca5a0b52470fd98b}{SPL06\+\_\+\+PRES\+\_\+\+RATE\+\_\+32\+HZ}}~(0x05 $<$$<$ 4)
+\item 
+\#define \mbox{\hyperlink{AP__Baro__SPL06_8cpp_a94f33ecddcaf135701cec83b3a3240ed}{SPL06\+\_\+\+TEMP\+\_\+\+USE\+\_\+\+EXT\+\_\+\+SENSOR}}~(1$<$$<$7)
+\item 
+\#define \mbox{\hyperlink{AP__Baro__SPL06_8cpp_a716ae8642bbc6aa24e76e39c4cdb3097}{SPL06\+\_\+\+TEMP\+\_\+\+RATE\+\_\+32\+HZ}}~(0x05 $<$$<$ 4)
+\item 
+\#define \mbox{\hyperlink{AP__Baro__SPL06_8cpp_aa7f1627b6e356f75ef4e9ccb1bbde0a9}{SPL06\+\_\+\+MEAS\+\_\+\+PRESSURE}}~(1$<$$<$0)
+\item 
+\#define \mbox{\hyperlink{AP__Baro__SPL06_8cpp_a90431d900239306c7cb48b96381f280f}{SPL06\+\_\+\+MEAS\+\_\+\+TEMPERATURE}}~(1$<$$<$1)
+\item 
+\#define \mbox{\hyperlink{AP__Baro__SPL06_8cpp_ae7a167abe06bcb2f03efccf17b7f7796}{SPL06\+\_\+\+MEAS\+\_\+\+CON\+\_\+\+PRE\+\_\+\+TEM}}~0x07
+\item 
+\#define \mbox{\hyperlink{AP__Baro__SPL06_8cpp_a310d2565af19b315b3efb4634b512fd0}{SPL06\+\_\+\+MEAS\+\_\+\+CFG\+\_\+\+CONTINUOUS}}~(1$<$$<$2)
+\item 
+\#define \mbox{\hyperlink{AP__Baro__SPL06_8cpp_ab40acf83a842057f3710a01eb363a52d}{SPL06\+\_\+\+MEAS\+\_\+\+CFG\+\_\+\+PRESSURE\+\_\+\+RDY}}~(1$<$$<$4)
+\item 
+\#define \mbox{\hyperlink{AP__Baro__SPL06_8cpp_a8069e61d9e65d06170bddde4103c9a43}{SPL06\+\_\+\+MEAS\+\_\+\+CFG\+\_\+\+TEMPERATURE\+\_\+\+RDY}}~(1$<$$<$5)
+\item 
+\#define \mbox{\hyperlink{AP__Baro__SPL06_8cpp_a71f9a2eca83694761133023cb614c40d}{SPL06\+\_\+\+MEAS\+\_\+\+CFG\+\_\+\+SENSOR\+\_\+\+RDY}}~(1$<$$<$6)
+\item 
+\#define \mbox{\hyperlink{AP__Baro__SPL06_8cpp_af941a2580c5f35c3d9c0238f6dd9c74d}{SPL06\+\_\+\+MEAS\+\_\+\+CFG\+\_\+\+COEFFS\+\_\+\+RDY}}~(1$<$$<$7)
+\item 
+\#define \mbox{\hyperlink{AP__Baro__SPL06_8cpp_aca6e8cad04c004995e3ab007f1165598}{SPL06\+\_\+\+PRESSURE\+\_\+\+RESULT\+\_\+\+BIT\+\_\+\+SHIFT}}~(1$<$$<$2)
+\item 
+\#define \mbox{\hyperlink{AP__Baro__SPL06_8cpp_ab803bfdeedd84ad3152c527f06b96dd0}{SPL06\+\_\+\+TEMPERATURE\+\_\+\+RESULT\+\_\+\+BIT\+\_\+\+SHIFT}}~(1$<$$<$3)
+\item 
+\#define \mbox{\hyperlink{AP__Baro__SPL06_8cpp_abce6153bc22e1279738788c83e361070}{SPL06\+\_\+\+PRESSURE\+\_\+\+OVERSAMPLING}}~8
+\item 
+\#define \mbox{\hyperlink{AP__Baro__SPL06_8cpp_ae2cc8b264e6441b3377eaa44d668b817}{SPL06\+\_\+\+TEMPERATURE\+\_\+\+OVERSAMPLING}}~8
+\item 
+\#define \mbox{\hyperlink{AP__Baro__SPL06_8cpp_aaeb8d5bf038a3b21e2f84d37d5194a66}{SPL06\+\_\+\+OVERSAMPLING\+\_\+\+TO\+\_\+\+REG\+\_\+\+VALUE}}(n)~(ffs(n)-\/1)
+\item 
+\#define \mbox{\hyperlink{AP__Baro__SPL06_8cpp_a3064f5a67b8bf9a45b9d92ca70b1471b}{SPL06\+\_\+\+BACKGROUND\+\_\+\+SAMPLE\+\_\+\+RATE}}~32
+\item 
+\#define \mbox{\hyperlink{AP__Baro__SPL06_8cpp_a7ad9dea26f6d99c1b26a57bdbf55541d}{AP\+\_\+\+BARO\+\_\+\+SPL06\+\_\+\+BACKGROUND\+\_\+\+ENABLE}}~1
+\item 
+\#define \mbox{\hyperlink{AP__Baro__SPL06_8cpp_abd607f13447d238cfa36348ed8e5d383}{READ\+\_\+\+LENGTH}}~9
+\end{DoxyCompactItemize}
+\doxysubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+const AP\+\_\+\+HAL\+::\+HAL \& \mbox{\hyperlink{AP__Baro__SPL06_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785}{hal}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Macro Definition Documentation}
+\mbox{\Hypertarget{AP__Baro__SPL06_8cpp_a7ad9dea26f6d99c1b26a57bdbf55541d}\label{AP__Baro__SPL06_8cpp_a7ad9dea26f6d99c1b26a57bdbf55541d}} 
+\index{AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}!AP\_BARO\_SPL06\_BACKGROUND\_ENABLE@{AP\_BARO\_SPL06\_BACKGROUND\_ENABLE}}
+\index{AP\_BARO\_SPL06\_BACKGROUND\_ENABLE@{AP\_BARO\_SPL06\_BACKGROUND\_ENABLE}!AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}}
+\doxysubsubsection{\texorpdfstring{AP\_BARO\_SPL06\_BACKGROUND\_ENABLE}{AP\_BARO\_SPL06\_BACKGROUND\_ENABLE}}
+{\footnotesize\ttfamily \#define AP\+\_\+\+BARO\+\_\+\+SPL06\+\_\+\+BACKGROUND\+\_\+\+ENABLE~1}
+
+\mbox{\Hypertarget{AP__Baro__SPL06_8cpp_abd607f13447d238cfa36348ed8e5d383}\label{AP__Baro__SPL06_8cpp_abd607f13447d238cfa36348ed8e5d383}} 
+\index{AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}!READ\_LENGTH@{READ\_LENGTH}}
+\index{READ\_LENGTH@{READ\_LENGTH}!AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}}
+\doxysubsubsection{\texorpdfstring{READ\_LENGTH}{READ\_LENGTH}}
+{\footnotesize\ttfamily \#define READ\+\_\+\+LENGTH~9}
+
+\mbox{\Hypertarget{AP__Baro__SPL06_8cpp_a59ffb8fb424b888dc755360c0f33553b}\label{AP__Baro__SPL06_8cpp_a59ffb8fb424b888dc755360c0f33553b}} 
+\index{AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}!SPA06\_CHIP\_ID@{SPA06\_CHIP\_ID}}
+\index{SPA06\_CHIP\_ID@{SPA06\_CHIP\_ID}!AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}}
+\doxysubsubsection{\texorpdfstring{SPA06\_CHIP\_ID}{SPA06\_CHIP\_ID}}
+{\footnotesize\ttfamily \#define SPA06\+\_\+\+CHIP\+\_\+\+ID~0x11}
+
+\mbox{\Hypertarget{AP__Baro__SPL06_8cpp_a790c700ba638075ae438c70e2373eb7c}\label{AP__Baro__SPL06_8cpp_a790c700ba638075ae438c70e2373eb7c}} 
+\index{AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}!SPA06\_REG\_CALIB\_COEFFS\_END@{SPA06\_REG\_CALIB\_COEFFS\_END}}
+\index{SPA06\_REG\_CALIB\_COEFFS\_END@{SPA06\_REG\_CALIB\_COEFFS\_END}!AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}}
+\doxysubsubsection{\texorpdfstring{SPA06\_REG\_CALIB\_COEFFS\_END}{SPA06\_REG\_CALIB\_COEFFS\_END}}
+{\footnotesize\ttfamily \#define SPA06\+\_\+\+REG\+\_\+\+CALIB\+\_\+\+COEFFS\+\_\+\+END~0x24}
+
+\mbox{\Hypertarget{AP__Baro__SPL06_8cpp_a3064f5a67b8bf9a45b9d92ca70b1471b}\label{AP__Baro__SPL06_8cpp_a3064f5a67b8bf9a45b9d92ca70b1471b}} 
+\index{AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}!SPL06\_BACKGROUND\_SAMPLE\_RATE@{SPL06\_BACKGROUND\_SAMPLE\_RATE}}
+\index{SPL06\_BACKGROUND\_SAMPLE\_RATE@{SPL06\_BACKGROUND\_SAMPLE\_RATE}!AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}}
+\doxysubsubsection{\texorpdfstring{SPL06\_BACKGROUND\_SAMPLE\_RATE}{SPL06\_BACKGROUND\_SAMPLE\_RATE}}
+{\footnotesize\ttfamily \#define SPL06\+\_\+\+BACKGROUND\+\_\+\+SAMPLE\+\_\+\+RATE~32}
+
+\mbox{\Hypertarget{AP__Baro__SPL06_8cpp_adf3fe5239376c6cf4746bbdec10e8019}\label{AP__Baro__SPL06_8cpp_adf3fe5239376c6cf4746bbdec10e8019}} 
+\index{AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}!SPL06\_CHIP\_ID@{SPL06\_CHIP\_ID}}
+\index{SPL06\_CHIP\_ID@{SPL06\_CHIP\_ID}!AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}}
+\doxysubsubsection{\texorpdfstring{SPL06\_CHIP\_ID}{SPL06\_CHIP\_ID}}
+{\footnotesize\ttfamily \#define SPL06\+\_\+\+CHIP\+\_\+\+ID~0x10}
+
+\mbox{\Hypertarget{AP__Baro__SPL06_8cpp_af941a2580c5f35c3d9c0238f6dd9c74d}\label{AP__Baro__SPL06_8cpp_af941a2580c5f35c3d9c0238f6dd9c74d}} 
+\index{AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}!SPL06\_MEAS\_CFG\_COEFFS\_RDY@{SPL06\_MEAS\_CFG\_COEFFS\_RDY}}
+\index{SPL06\_MEAS\_CFG\_COEFFS\_RDY@{SPL06\_MEAS\_CFG\_COEFFS\_RDY}!AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}}
+\doxysubsubsection{\texorpdfstring{SPL06\_MEAS\_CFG\_COEFFS\_RDY}{SPL06\_MEAS\_CFG\_COEFFS\_RDY}}
+{\footnotesize\ttfamily \#define SPL06\+\_\+\+MEAS\+\_\+\+CFG\+\_\+\+COEFFS\+\_\+\+RDY~(1$<$$<$7)}
+
+\mbox{\Hypertarget{AP__Baro__SPL06_8cpp_a310d2565af19b315b3efb4634b512fd0}\label{AP__Baro__SPL06_8cpp_a310d2565af19b315b3efb4634b512fd0}} 
+\index{AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}!SPL06\_MEAS\_CFG\_CONTINUOUS@{SPL06\_MEAS\_CFG\_CONTINUOUS}}
+\index{SPL06\_MEAS\_CFG\_CONTINUOUS@{SPL06\_MEAS\_CFG\_CONTINUOUS}!AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}}
+\doxysubsubsection{\texorpdfstring{SPL06\_MEAS\_CFG\_CONTINUOUS}{SPL06\_MEAS\_CFG\_CONTINUOUS}}
+{\footnotesize\ttfamily \#define SPL06\+\_\+\+MEAS\+\_\+\+CFG\+\_\+\+CONTINUOUS~(1$<$$<$2)}
+
+\mbox{\Hypertarget{AP__Baro__SPL06_8cpp_ab40acf83a842057f3710a01eb363a52d}\label{AP__Baro__SPL06_8cpp_ab40acf83a842057f3710a01eb363a52d}} 
+\index{AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}!SPL06\_MEAS\_CFG\_PRESSURE\_RDY@{SPL06\_MEAS\_CFG\_PRESSURE\_RDY}}
+\index{SPL06\_MEAS\_CFG\_PRESSURE\_RDY@{SPL06\_MEAS\_CFG\_PRESSURE\_RDY}!AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}}
+\doxysubsubsection{\texorpdfstring{SPL06\_MEAS\_CFG\_PRESSURE\_RDY}{SPL06\_MEAS\_CFG\_PRESSURE\_RDY}}
+{\footnotesize\ttfamily \#define SPL06\+\_\+\+MEAS\+\_\+\+CFG\+\_\+\+PRESSURE\+\_\+\+RDY~(1$<$$<$4)}
+
+\mbox{\Hypertarget{AP__Baro__SPL06_8cpp_a71f9a2eca83694761133023cb614c40d}\label{AP__Baro__SPL06_8cpp_a71f9a2eca83694761133023cb614c40d}} 
+\index{AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}!SPL06\_MEAS\_CFG\_SENSOR\_RDY@{SPL06\_MEAS\_CFG\_SENSOR\_RDY}}
+\index{SPL06\_MEAS\_CFG\_SENSOR\_RDY@{SPL06\_MEAS\_CFG\_SENSOR\_RDY}!AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}}
+\doxysubsubsection{\texorpdfstring{SPL06\_MEAS\_CFG\_SENSOR\_RDY}{SPL06\_MEAS\_CFG\_SENSOR\_RDY}}
+{\footnotesize\ttfamily \#define SPL06\+\_\+\+MEAS\+\_\+\+CFG\+\_\+\+SENSOR\+\_\+\+RDY~(1$<$$<$6)}
+
+\mbox{\Hypertarget{AP__Baro__SPL06_8cpp_a8069e61d9e65d06170bddde4103c9a43}\label{AP__Baro__SPL06_8cpp_a8069e61d9e65d06170bddde4103c9a43}} 
+\index{AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}!SPL06\_MEAS\_CFG\_TEMPERATURE\_RDY@{SPL06\_MEAS\_CFG\_TEMPERATURE\_RDY}}
+\index{SPL06\_MEAS\_CFG\_TEMPERATURE\_RDY@{SPL06\_MEAS\_CFG\_TEMPERATURE\_RDY}!AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}}
+\doxysubsubsection{\texorpdfstring{SPL06\_MEAS\_CFG\_TEMPERATURE\_RDY}{SPL06\_MEAS\_CFG\_TEMPERATURE\_RDY}}
+{\footnotesize\ttfamily \#define SPL06\+\_\+\+MEAS\+\_\+\+CFG\+\_\+\+TEMPERATURE\+\_\+\+RDY~(1$<$$<$5)}
+
+\mbox{\Hypertarget{AP__Baro__SPL06_8cpp_ae7a167abe06bcb2f03efccf17b7f7796}\label{AP__Baro__SPL06_8cpp_ae7a167abe06bcb2f03efccf17b7f7796}} 
+\index{AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}!SPL06\_MEAS\_CON\_PRE\_TEM@{SPL06\_MEAS\_CON\_PRE\_TEM}}
+\index{SPL06\_MEAS\_CON\_PRE\_TEM@{SPL06\_MEAS\_CON\_PRE\_TEM}!AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}}
+\doxysubsubsection{\texorpdfstring{SPL06\_MEAS\_CON\_PRE\_TEM}{SPL06\_MEAS\_CON\_PRE\_TEM}}
+{\footnotesize\ttfamily \#define SPL06\+\_\+\+MEAS\+\_\+\+CON\+\_\+\+PRE\+\_\+\+TEM~0x07}
+
+\mbox{\Hypertarget{AP__Baro__SPL06_8cpp_aa7f1627b6e356f75ef4e9ccb1bbde0a9}\label{AP__Baro__SPL06_8cpp_aa7f1627b6e356f75ef4e9ccb1bbde0a9}} 
+\index{AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}!SPL06\_MEAS\_PRESSURE@{SPL06\_MEAS\_PRESSURE}}
+\index{SPL06\_MEAS\_PRESSURE@{SPL06\_MEAS\_PRESSURE}!AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}}
+\doxysubsubsection{\texorpdfstring{SPL06\_MEAS\_PRESSURE}{SPL06\_MEAS\_PRESSURE}}
+{\footnotesize\ttfamily \#define SPL06\+\_\+\+MEAS\+\_\+\+PRESSURE~(1$<$$<$0)}
+
+\mbox{\Hypertarget{AP__Baro__SPL06_8cpp_a90431d900239306c7cb48b96381f280f}\label{AP__Baro__SPL06_8cpp_a90431d900239306c7cb48b96381f280f}} 
+\index{AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}!SPL06\_MEAS\_TEMPERATURE@{SPL06\_MEAS\_TEMPERATURE}}
+\index{SPL06\_MEAS\_TEMPERATURE@{SPL06\_MEAS\_TEMPERATURE}!AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}}
+\doxysubsubsection{\texorpdfstring{SPL06\_MEAS\_TEMPERATURE}{SPL06\_MEAS\_TEMPERATURE}}
+{\footnotesize\ttfamily \#define SPL06\+\_\+\+MEAS\+\_\+\+TEMPERATURE~(1$<$$<$1)}
+
+\mbox{\Hypertarget{AP__Baro__SPL06_8cpp_aaeb8d5bf038a3b21e2f84d37d5194a66}\label{AP__Baro__SPL06_8cpp_aaeb8d5bf038a3b21e2f84d37d5194a66}} 
+\index{AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}!SPL06\_OVERSAMPLING\_TO\_REG\_VALUE@{SPL06\_OVERSAMPLING\_TO\_REG\_VALUE}}
+\index{SPL06\_OVERSAMPLING\_TO\_REG\_VALUE@{SPL06\_OVERSAMPLING\_TO\_REG\_VALUE}!AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}}
+\doxysubsubsection{\texorpdfstring{SPL06\_OVERSAMPLING\_TO\_REG\_VALUE}{SPL06\_OVERSAMPLING\_TO\_REG\_VALUE}}
+{\footnotesize\ttfamily \#define SPL06\+\_\+\+OVERSAMPLING\+\_\+\+TO\+\_\+\+REG\+\_\+\+VALUE(\begin{DoxyParamCaption}\item[{}]{n }\end{DoxyParamCaption})~(ffs(n)-\/1)}
+
+\mbox{\Hypertarget{AP__Baro__SPL06_8cpp_a6fbfc19eef003ed6ca5a0b52470fd98b}\label{AP__Baro__SPL06_8cpp_a6fbfc19eef003ed6ca5a0b52470fd98b}} 
+\index{AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}!SPL06\_PRES\_RATE\_32HZ@{SPL06\_PRES\_RATE\_32HZ}}
+\index{SPL06\_PRES\_RATE\_32HZ@{SPL06\_PRES\_RATE\_32HZ}!AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}}
+\doxysubsubsection{\texorpdfstring{SPL06\_PRES\_RATE\_32HZ}{SPL06\_PRES\_RATE\_32HZ}}
+{\footnotesize\ttfamily \#define SPL06\+\_\+\+PRES\+\_\+\+RATE\+\_\+32\+HZ~(0x05 $<$$<$ 4)}
+
+\mbox{\Hypertarget{AP__Baro__SPL06_8cpp_a29c4313277e91b16cc426091455a7362}\label{AP__Baro__SPL06_8cpp_a29c4313277e91b16cc426091455a7362}} 
+\index{AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}!SPL06\_PRESSURE\_LEN@{SPL06\_PRESSURE\_LEN}}
+\index{SPL06\_PRESSURE\_LEN@{SPL06\_PRESSURE\_LEN}!AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}}
+\doxysubsubsection{\texorpdfstring{SPL06\_PRESSURE\_LEN}{SPL06\_PRESSURE\_LEN}}
+{\footnotesize\ttfamily \#define SPL06\+\_\+\+PRESSURE\+\_\+\+LEN~3}
+
+\mbox{\Hypertarget{AP__Baro__SPL06_8cpp_abce6153bc22e1279738788c83e361070}\label{AP__Baro__SPL06_8cpp_abce6153bc22e1279738788c83e361070}} 
+\index{AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}!SPL06\_PRESSURE\_OVERSAMPLING@{SPL06\_PRESSURE\_OVERSAMPLING}}
+\index{SPL06\_PRESSURE\_OVERSAMPLING@{SPL06\_PRESSURE\_OVERSAMPLING}!AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}}
+\doxysubsubsection{\texorpdfstring{SPL06\_PRESSURE\_OVERSAMPLING}{SPL06\_PRESSURE\_OVERSAMPLING}}
+{\footnotesize\ttfamily \#define SPL06\+\_\+\+PRESSURE\+\_\+\+OVERSAMPLING~8}
+
+\mbox{\Hypertarget{AP__Baro__SPL06_8cpp_aca6e8cad04c004995e3ab007f1165598}\label{AP__Baro__SPL06_8cpp_aca6e8cad04c004995e3ab007f1165598}} 
+\index{AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}!SPL06\_PRESSURE\_RESULT\_BIT\_SHIFT@{SPL06\_PRESSURE\_RESULT\_BIT\_SHIFT}}
+\index{SPL06\_PRESSURE\_RESULT\_BIT\_SHIFT@{SPL06\_PRESSURE\_RESULT\_BIT\_SHIFT}!AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}}
+\doxysubsubsection{\texorpdfstring{SPL06\_PRESSURE\_RESULT\_BIT\_SHIFT}{SPL06\_PRESSURE\_RESULT\_BIT\_SHIFT}}
+{\footnotesize\ttfamily \#define SPL06\+\_\+\+PRESSURE\+\_\+\+RESULT\+\_\+\+BIT\+\_\+\+SHIFT~(1$<$$<$2)}
+
+\mbox{\Hypertarget{AP__Baro__SPL06_8cpp_a26eff3b358d84e54e1d654194b4ec794}\label{AP__Baro__SPL06_8cpp_a26eff3b358d84e54e1d654194b4ec794}} 
+\index{AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}!SPL06\_REG\_CALIB\_COEFFS\_END@{SPL06\_REG\_CALIB\_COEFFS\_END}}
+\index{SPL06\_REG\_CALIB\_COEFFS\_END@{SPL06\_REG\_CALIB\_COEFFS\_END}!AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}}
+\doxysubsubsection{\texorpdfstring{SPL06\_REG\_CALIB\_COEFFS\_END}{SPL06\_REG\_CALIB\_COEFFS\_END}}
+{\footnotesize\ttfamily \#define SPL06\+\_\+\+REG\+\_\+\+CALIB\+\_\+\+COEFFS\+\_\+\+END~0x21}
+
+\mbox{\Hypertarget{AP__Baro__SPL06_8cpp_a41d3056f81b82e9f3b7c09980b7a082f}\label{AP__Baro__SPL06_8cpp_a41d3056f81b82e9f3b7c09980b7a082f}} 
+\index{AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}!SPL06\_REG\_CALIB\_COEFFS\_START@{SPL06\_REG\_CALIB\_COEFFS\_START}}
+\index{SPL06\_REG\_CALIB\_COEFFS\_START@{SPL06\_REG\_CALIB\_COEFFS\_START}!AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}}
+\doxysubsubsection{\texorpdfstring{SPL06\_REG\_CALIB\_COEFFS\_START}{SPL06\_REG\_CALIB\_COEFFS\_START}}
+{\footnotesize\ttfamily \#define SPL06\+\_\+\+REG\+\_\+\+CALIB\+\_\+\+COEFFS\+\_\+\+START~0x10}
+
+\mbox{\Hypertarget{AP__Baro__SPL06_8cpp_a165dc4944bd4898a596e061d7c83dbe5}\label{AP__Baro__SPL06_8cpp_a165dc4944bd4898a596e061d7c83dbe5}} 
+\index{AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}!SPL06\_REG\_CHIP\_ID@{SPL06\_REG\_CHIP\_ID}}
+\index{SPL06\_REG\_CHIP\_ID@{SPL06\_REG\_CHIP\_ID}!AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}}
+\doxysubsubsection{\texorpdfstring{SPL06\_REG\_CHIP\_ID}{SPL06\_REG\_CHIP\_ID}}
+{\footnotesize\ttfamily \#define SPL06\+\_\+\+REG\+\_\+\+CHIP\+\_\+\+ID~0x0D}
+
+\mbox{\Hypertarget{AP__Baro__SPL06_8cpp_ac554d07bc9cdd68b23ea94b51fa7dcf0}\label{AP__Baro__SPL06_8cpp_ac554d07bc9cdd68b23ea94b51fa7dcf0}} 
+\index{AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}!SPL06\_REG\_FIFO\_STATUS@{SPL06\_REG\_FIFO\_STATUS}}
+\index{SPL06\_REG\_FIFO\_STATUS@{SPL06\_REG\_FIFO\_STATUS}!AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}}
+\doxysubsubsection{\texorpdfstring{SPL06\_REG\_FIFO\_STATUS}{SPL06\_REG\_FIFO\_STATUS}}
+{\footnotesize\ttfamily \#define SPL06\+\_\+\+REG\+\_\+\+FIFO\+\_\+\+STATUS~0x0B}
+
+\mbox{\Hypertarget{AP__Baro__SPL06_8cpp_a0d2c82be247ccc4fdcba34224c15d417}\label{AP__Baro__SPL06_8cpp_a0d2c82be247ccc4fdcba34224c15d417}} 
+\index{AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}!SPL06\_REG\_INT\_AND\_FIFO\_CFG@{SPL06\_REG\_INT\_AND\_FIFO\_CFG}}
+\index{SPL06\_REG\_INT\_AND\_FIFO\_CFG@{SPL06\_REG\_INT\_AND\_FIFO\_CFG}!AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}}
+\doxysubsubsection{\texorpdfstring{SPL06\_REG\_INT\_AND\_FIFO\_CFG}{SPL06\_REG\_INT\_AND\_FIFO\_CFG}}
+{\footnotesize\ttfamily \#define SPL06\+\_\+\+REG\+\_\+\+INT\+\_\+\+AND\+\_\+\+FIFO\+\_\+\+CFG~0x09}
+
+\mbox{\Hypertarget{AP__Baro__SPL06_8cpp_a4ff737028d8944248b65490b8ff6f7ab}\label{AP__Baro__SPL06_8cpp_a4ff737028d8944248b65490b8ff6f7ab}} 
+\index{AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}!SPL06\_REG\_INT\_STATUS@{SPL06\_REG\_INT\_STATUS}}
+\index{SPL06\_REG\_INT\_STATUS@{SPL06\_REG\_INT\_STATUS}!AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}}
+\doxysubsubsection{\texorpdfstring{SPL06\_REG\_INT\_STATUS}{SPL06\_REG\_INT\_STATUS}}
+{\footnotesize\ttfamily \#define SPL06\+\_\+\+REG\+\_\+\+INT\+\_\+\+STATUS~0x0A}
+
+\mbox{\Hypertarget{AP__Baro__SPL06_8cpp_af6d77453c394e633abdaa1a5af0035b3}\label{AP__Baro__SPL06_8cpp_af6d77453c394e633abdaa1a5af0035b3}} 
+\index{AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}!SPL06\_REG\_MODE\_AND\_STATUS@{SPL06\_REG\_MODE\_AND\_STATUS}}
+\index{SPL06\_REG\_MODE\_AND\_STATUS@{SPL06\_REG\_MODE\_AND\_STATUS}!AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}}
+\doxysubsubsection{\texorpdfstring{SPL06\_REG\_MODE\_AND\_STATUS}{SPL06\_REG\_MODE\_AND\_STATUS}}
+{\footnotesize\ttfamily \#define SPL06\+\_\+\+REG\+\_\+\+MODE\+\_\+\+AND\+\_\+\+STATUS~0x08}
+
+\mbox{\Hypertarget{AP__Baro__SPL06_8cpp_a43ee936d6cd68cfe14c80c624c68e512}\label{AP__Baro__SPL06_8cpp_a43ee936d6cd68cfe14c80c624c68e512}} 
+\index{AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}!SPL06\_REG\_PRESSURE\_B0@{SPL06\_REG\_PRESSURE\_B0}}
+\index{SPL06\_REG\_PRESSURE\_B0@{SPL06\_REG\_PRESSURE\_B0}!AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}}
+\doxysubsubsection{\texorpdfstring{SPL06\_REG\_PRESSURE\_B0}{SPL06\_REG\_PRESSURE\_B0}}
+{\footnotesize\ttfamily \#define SPL06\+\_\+\+REG\+\_\+\+PRESSURE\+\_\+\+B0~0x02}
+
+\mbox{\Hypertarget{AP__Baro__SPL06_8cpp_aa0b16c9a2e5d7670d83185b8c0759984}\label{AP__Baro__SPL06_8cpp_aa0b16c9a2e5d7670d83185b8c0759984}} 
+\index{AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}!SPL06\_REG\_PRESSURE\_B1@{SPL06\_REG\_PRESSURE\_B1}}
+\index{SPL06\_REG\_PRESSURE\_B1@{SPL06\_REG\_PRESSURE\_B1}!AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}}
+\doxysubsubsection{\texorpdfstring{SPL06\_REG\_PRESSURE\_B1}{SPL06\_REG\_PRESSURE\_B1}}
+{\footnotesize\ttfamily \#define SPL06\+\_\+\+REG\+\_\+\+PRESSURE\+\_\+\+B1~0x01}
+
+\mbox{\Hypertarget{AP__Baro__SPL06_8cpp_a057fa6000405b905ea81e5a5cc40f486}\label{AP__Baro__SPL06_8cpp_a057fa6000405b905ea81e5a5cc40f486}} 
+\index{AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}!SPL06\_REG\_PRESSURE\_B2@{SPL06\_REG\_PRESSURE\_B2}}
+\index{SPL06\_REG\_PRESSURE\_B2@{SPL06\_REG\_PRESSURE\_B2}!AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}}
+\doxysubsubsection{\texorpdfstring{SPL06\_REG\_PRESSURE\_B2}{SPL06\_REG\_PRESSURE\_B2}}
+{\footnotesize\ttfamily \#define SPL06\+\_\+\+REG\+\_\+\+PRESSURE\+\_\+\+B2~0x00}
+
+\mbox{\Hypertarget{AP__Baro__SPL06_8cpp_a5568a41fb039eeda17108c957a170445}\label{AP__Baro__SPL06_8cpp_a5568a41fb039eeda17108c957a170445}} 
+\index{AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}!SPL06\_REG\_PRESSURE\_CFG@{SPL06\_REG\_PRESSURE\_CFG}}
+\index{SPL06\_REG\_PRESSURE\_CFG@{SPL06\_REG\_PRESSURE\_CFG}!AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}}
+\doxysubsubsection{\texorpdfstring{SPL06\_REG\_PRESSURE\_CFG}{SPL06\_REG\_PRESSURE\_CFG}}
+{\footnotesize\ttfamily \#define SPL06\+\_\+\+REG\+\_\+\+PRESSURE\+\_\+\+CFG~0x06}
+
+\mbox{\Hypertarget{AP__Baro__SPL06_8cpp_a346df9349625954cee7d904e1dfd793a}\label{AP__Baro__SPL06_8cpp_a346df9349625954cee7d904e1dfd793a}} 
+\index{AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}!SPL06\_REG\_PRESSURE\_START@{SPL06\_REG\_PRESSURE\_START}}
+\index{SPL06\_REG\_PRESSURE\_START@{SPL06\_REG\_PRESSURE\_START}!AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}}
+\doxysubsubsection{\texorpdfstring{SPL06\_REG\_PRESSURE\_START}{SPL06\_REG\_PRESSURE\_START}}
+{\footnotesize\ttfamily \#define SPL06\+\_\+\+REG\+\_\+\+PRESSURE\+\_\+\+START~\mbox{\hyperlink{AP__Baro__SPL06_8cpp_a057fa6000405b905ea81e5a5cc40f486}{SPL06\+\_\+\+REG\+\_\+\+PRESSURE\+\_\+\+B2}}}
+
+\mbox{\Hypertarget{AP__Baro__SPL06_8cpp_a5588e97dba207580dcccacf1960a29c7}\label{AP__Baro__SPL06_8cpp_a5588e97dba207580dcccacf1960a29c7}} 
+\index{AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}!SPL06\_REG\_RST@{SPL06\_REG\_RST}}
+\index{SPL06\_REG\_RST@{SPL06\_REG\_RST}!AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}}
+\doxysubsubsection{\texorpdfstring{SPL06\_REG\_RST}{SPL06\_REG\_RST}}
+{\footnotesize\ttfamily \#define SPL06\+\_\+\+REG\+\_\+\+RST~0x0C}
+
+\mbox{\Hypertarget{AP__Baro__SPL06_8cpp_a803085f12f432583188751c6f414f62b}\label{AP__Baro__SPL06_8cpp_a803085f12f432583188751c6f414f62b}} 
+\index{AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}!SPL06\_REG\_TEMPERATURE\_B0@{SPL06\_REG\_TEMPERATURE\_B0}}
+\index{SPL06\_REG\_TEMPERATURE\_B0@{SPL06\_REG\_TEMPERATURE\_B0}!AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}}
+\doxysubsubsection{\texorpdfstring{SPL06\_REG\_TEMPERATURE\_B0}{SPL06\_REG\_TEMPERATURE\_B0}}
+{\footnotesize\ttfamily \#define SPL06\+\_\+\+REG\+\_\+\+TEMPERATURE\+\_\+\+B0~0x05}
+
+\mbox{\Hypertarget{AP__Baro__SPL06_8cpp_a2030cd6427801409ddd2a0750bb6bcba}\label{AP__Baro__SPL06_8cpp_a2030cd6427801409ddd2a0750bb6bcba}} 
+\index{AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}!SPL06\_REG\_TEMPERATURE\_B1@{SPL06\_REG\_TEMPERATURE\_B1}}
+\index{SPL06\_REG\_TEMPERATURE\_B1@{SPL06\_REG\_TEMPERATURE\_B1}!AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}}
+\doxysubsubsection{\texorpdfstring{SPL06\_REG\_TEMPERATURE\_B1}{SPL06\_REG\_TEMPERATURE\_B1}}
+{\footnotesize\ttfamily \#define SPL06\+\_\+\+REG\+\_\+\+TEMPERATURE\+\_\+\+B1~0x04}
+
+\mbox{\Hypertarget{AP__Baro__SPL06_8cpp_a1cf86f53460bf3bc77125c1b872f7147}\label{AP__Baro__SPL06_8cpp_a1cf86f53460bf3bc77125c1b872f7147}} 
+\index{AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}!SPL06\_REG\_TEMPERATURE\_B2@{SPL06\_REG\_TEMPERATURE\_B2}}
+\index{SPL06\_REG\_TEMPERATURE\_B2@{SPL06\_REG\_TEMPERATURE\_B2}!AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}}
+\doxysubsubsection{\texorpdfstring{SPL06\_REG\_TEMPERATURE\_B2}{SPL06\_REG\_TEMPERATURE\_B2}}
+{\footnotesize\ttfamily \#define SPL06\+\_\+\+REG\+\_\+\+TEMPERATURE\+\_\+\+B2~0x03}
+
+\mbox{\Hypertarget{AP__Baro__SPL06_8cpp_a70344e3596ffde265ec87d0f0cc0f855}\label{AP__Baro__SPL06_8cpp_a70344e3596ffde265ec87d0f0cc0f855}} 
+\index{AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}!SPL06\_REG\_TEMPERATURE\_CFG@{SPL06\_REG\_TEMPERATURE\_CFG}}
+\index{SPL06\_REG\_TEMPERATURE\_CFG@{SPL06\_REG\_TEMPERATURE\_CFG}!AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}}
+\doxysubsubsection{\texorpdfstring{SPL06\_REG\_TEMPERATURE\_CFG}{SPL06\_REG\_TEMPERATURE\_CFG}}
+{\footnotesize\ttfamily \#define SPL06\+\_\+\+REG\+\_\+\+TEMPERATURE\+\_\+\+CFG~0x07}
+
+\mbox{\Hypertarget{AP__Baro__SPL06_8cpp_aeb15ec5d1506d1163a9e616bf0cddf7a}\label{AP__Baro__SPL06_8cpp_aeb15ec5d1506d1163a9e616bf0cddf7a}} 
+\index{AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}!SPL06\_REG\_TEMPERATURE\_START@{SPL06\_REG\_TEMPERATURE\_START}}
+\index{SPL06\_REG\_TEMPERATURE\_START@{SPL06\_REG\_TEMPERATURE\_START}!AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}}
+\doxysubsubsection{\texorpdfstring{SPL06\_REG\_TEMPERATURE\_START}{SPL06\_REG\_TEMPERATURE\_START}}
+{\footnotesize\ttfamily \#define SPL06\+\_\+\+REG\+\_\+\+TEMPERATURE\+\_\+\+START~\mbox{\hyperlink{AP__Baro__SPL06_8cpp_a1cf86f53460bf3bc77125c1b872f7147}{SPL06\+\_\+\+REG\+\_\+\+TEMPERATURE\+\_\+\+B2}}}
+
+\mbox{\Hypertarget{AP__Baro__SPL06_8cpp_a716ae8642bbc6aa24e76e39c4cdb3097}\label{AP__Baro__SPL06_8cpp_a716ae8642bbc6aa24e76e39c4cdb3097}} 
+\index{AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}!SPL06\_TEMP\_RATE\_32HZ@{SPL06\_TEMP\_RATE\_32HZ}}
+\index{SPL06\_TEMP\_RATE\_32HZ@{SPL06\_TEMP\_RATE\_32HZ}!AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}}
+\doxysubsubsection{\texorpdfstring{SPL06\_TEMP\_RATE\_32HZ}{SPL06\_TEMP\_RATE\_32HZ}}
+{\footnotesize\ttfamily \#define SPL06\+\_\+\+TEMP\+\_\+\+RATE\+\_\+32\+HZ~(0x05 $<$$<$ 4)}
+
+\mbox{\Hypertarget{AP__Baro__SPL06_8cpp_a94f33ecddcaf135701cec83b3a3240ed}\label{AP__Baro__SPL06_8cpp_a94f33ecddcaf135701cec83b3a3240ed}} 
+\index{AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}!SPL06\_TEMP\_USE\_EXT\_SENSOR@{SPL06\_TEMP\_USE\_EXT\_SENSOR}}
+\index{SPL06\_TEMP\_USE\_EXT\_SENSOR@{SPL06\_TEMP\_USE\_EXT\_SENSOR}!AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}}
+\doxysubsubsection{\texorpdfstring{SPL06\_TEMP\_USE\_EXT\_SENSOR}{SPL06\_TEMP\_USE\_EXT\_SENSOR}}
+{\footnotesize\ttfamily \#define SPL06\+\_\+\+TEMP\+\_\+\+USE\+\_\+\+EXT\+\_\+\+SENSOR~(1$<$$<$7)}
+
+\mbox{\Hypertarget{AP__Baro__SPL06_8cpp_a487a3716aed64504da8598c2658b455b}\label{AP__Baro__SPL06_8cpp_a487a3716aed64504da8598c2658b455b}} 
+\index{AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}!SPL06\_TEMPERATURE\_LEN@{SPL06\_TEMPERATURE\_LEN}}
+\index{SPL06\_TEMPERATURE\_LEN@{SPL06\_TEMPERATURE\_LEN}!AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}}
+\doxysubsubsection{\texorpdfstring{SPL06\_TEMPERATURE\_LEN}{SPL06\_TEMPERATURE\_LEN}}
+{\footnotesize\ttfamily \#define SPL06\+\_\+\+TEMPERATURE\+\_\+\+LEN~3}
+
+\mbox{\Hypertarget{AP__Baro__SPL06_8cpp_ae2cc8b264e6441b3377eaa44d668b817}\label{AP__Baro__SPL06_8cpp_ae2cc8b264e6441b3377eaa44d668b817}} 
+\index{AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}!SPL06\_TEMPERATURE\_OVERSAMPLING@{SPL06\_TEMPERATURE\_OVERSAMPLING}}
+\index{SPL06\_TEMPERATURE\_OVERSAMPLING@{SPL06\_TEMPERATURE\_OVERSAMPLING}!AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}}
+\doxysubsubsection{\texorpdfstring{SPL06\_TEMPERATURE\_OVERSAMPLING}{SPL06\_TEMPERATURE\_OVERSAMPLING}}
+{\footnotesize\ttfamily \#define SPL06\+\_\+\+TEMPERATURE\+\_\+\+OVERSAMPLING~8}
+
+\mbox{\Hypertarget{AP__Baro__SPL06_8cpp_ab803bfdeedd84ad3152c527f06b96dd0}\label{AP__Baro__SPL06_8cpp_ab803bfdeedd84ad3152c527f06b96dd0}} 
+\index{AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}!SPL06\_TEMPERATURE\_RESULT\_BIT\_SHIFT@{SPL06\_TEMPERATURE\_RESULT\_BIT\_SHIFT}}
+\index{SPL06\_TEMPERATURE\_RESULT\_BIT\_SHIFT@{SPL06\_TEMPERATURE\_RESULT\_BIT\_SHIFT}!AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}}
+\doxysubsubsection{\texorpdfstring{SPL06\_TEMPERATURE\_RESULT\_BIT\_SHIFT}{SPL06\_TEMPERATURE\_RESULT\_BIT\_SHIFT}}
+{\footnotesize\ttfamily \#define SPL06\+\_\+\+TEMPERATURE\+\_\+\+RESULT\+\_\+\+BIT\+\_\+\+SHIFT~(1$<$$<$3)}
+
+
+
+\doxysubsection{Variable Documentation}
+\mbox{\Hypertarget{AP__Baro__SPL06_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785}\label{AP__Baro__SPL06_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785}} 
+\index{AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}!hal@{hal}}
+\index{hal@{hal}!AP\_Baro\_SPL06.cpp@{AP\_Baro\_SPL06.cpp}}
+\doxysubsubsection{\texorpdfstring{hal}{hal}}
+{\footnotesize\ttfamily const AP\+\_\+\+HAL\+::\+HAL\& hal\hspace{0.3cm}{\ttfamily [extern]}}
+

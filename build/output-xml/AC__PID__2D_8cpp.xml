@@ -1,0 +1,351 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.1" xml:lang="en-US">
+  <compounddef id="AC__PID__2D_8cpp" kind="file" language="C++">
+    <compoundname>AC_PID_2D.cpp</compoundname>
+    <includes local="no">AP_Math/AP_Math.h</includes>
+    <includes refid="AC__PID__2D_8h" local="yes">AC_PID_2D.h</includes>
+    <incdepgraph>
+      <node id="3">
+        <label>AC_PID_2D.h</label>
+        <link refid="AC__PID__2D_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+      </node>
+      <node id="18">
+        <label>float.h</label>
+      </node>
+      <node id="13">
+        <label>StorageManager/StorageManager.h</label>
+      </node>
+      <node id="8">
+        <label>stdint.h</label>
+      </node>
+      <node id="19">
+        <label>stdlib.h</label>
+      </node>
+      <node id="9">
+        <label>cmath</label>
+      </node>
+      <node id="17">
+        <label>AP_Filesystem/AP_Filesystem_config.h</label>
+      </node>
+      <node id="20">
+        <label>AC_PID/AP_PIDInfo.h</label>
+        <link refid="AP__PIDInfo_8h"/>
+      </node>
+      <node id="15">
+        <label>AP_Param_config.h</label>
+        <link refid="AP__Param__config_8h"/>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>stddef.h</label>
+      </node>
+      <node id="7">
+        <label>string.h</label>
+      </node>
+      <node id="5">
+        <label>AP_Param/AP_Param.h</label>
+        <link refid="AP__Param_8h"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>AP_Math/AP_Math.h</label>
+      </node>
+      <node id="4">
+        <label>AP_Common/AP_Common.h</label>
+      </node>
+      <node id="14">
+        <label>AP_Scripting/AP_Scripting_config.h</label>
+      </node>
+      <node id="11">
+        <label>AP_HAL/AP_HAL.h</label>
+      </node>
+      <node id="10">
+        <label>type_traits</label>
+      </node>
+      <node id="12">
+        <label>AP_HAL/utility/RingBuffer.h</label>
+      </node>
+      <node id="16">
+        <label>AP_HAL/AP_HAL_Boards.h</label>
+      </node>
+      <node id="1">
+        <label>/home/ywm/ardupilot/libraries/AC_PID/AC_PID_2D.cpp</label>
+        <link refid="AC__PID__2D_8cpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+    </incdepgraph>
+      <sectiondef kind="define">
+      <memberdef kind="define" id="AC__PID__2D_8cpp_1a6ea307d42d018628368babd93c953564" prot="public" static="no">
+        <name>AC_PID_2D_FILT_D_HZ_MIN</name>
+        <initializer>0.005f</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AC_PID/AC_PID_2D.cpp" line="7" column="9" bodyfile="/home/ywm/ardupilot/libraries/AC_PID/AC_PID_2D.cpp" bodystart="7" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+<para>2D PID controller with vector support, input filtering, integrator clamping, and EEPROM-backed gain storage. </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;AP_Math/AP_Math.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="AC__PID__2D_8h" kindref="compound">AC_PID_2D.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>AC_PID_2D_FILT_D_HZ_MIN<sp/><sp/><sp/><sp/><sp/><sp/>0.005f<sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>minimum<sp/>input<sp/>filter<sp/>frequency</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structAP__Param_1_1GroupInfo" kindref="compound">AP_Param::GroupInfo</ref><sp/><ref refid="classAC__PID__2D_1af206cf7d928897ef32787dddd2075f73" kindref="member">AC_PID_2D::var_info</ref>[]<sp/>=<sp/>{</highlight></codeline>
+<codeline lineno="10"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>@Param:<sp/>P</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>@DisplayName:<sp/>PID<sp/>Proportional<sp/>Gain</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>@Description:<sp/>P<sp/>Gain<sp/>which<sp/>produces<sp/>an<sp/>output<sp/>value<sp/>that<sp/>is<sp/>proportional<sp/>to<sp/>the<sp/>current<sp/>error<sp/>value</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="AP__Param_8h_1ae6f6624e36fa425cd5697c9fb76ce8f7" kindref="member">AP_GROUPINFO_FLAGS_DEFAULT_POINTER</ref>(</highlight><highlight class="stringliteral">&quot;P&quot;</highlight><highlight class="normal">,<sp/><sp/><sp/><sp/>0,<sp/><ref refid="classAC__PID__2D" kindref="compound">AC_PID_2D</ref>,<sp/>_kp,<sp/>default_kp),</highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight></codeline>
+<codeline lineno="15"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>@Param:<sp/>I</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="16"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>@DisplayName:<sp/>PID<sp/>Integral<sp/>Gain</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="17"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>@Description:<sp/>I<sp/>Gain<sp/>which<sp/>produces<sp/>an<sp/>output<sp/>that<sp/>is<sp/>proportional<sp/>to<sp/>both<sp/>the<sp/>magnitude<sp/>and<sp/>the<sp/>duration<sp/>of<sp/>the<sp/>error</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="18"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="AP__Param_8h_1ae6f6624e36fa425cd5697c9fb76ce8f7" kindref="member">AP_GROUPINFO_FLAGS_DEFAULT_POINTER</ref>(</highlight><highlight class="stringliteral">&quot;I&quot;</highlight><highlight class="normal">,<sp/><sp/><sp/><sp/>1,<sp/><ref refid="classAC__PID__2D" kindref="compound">AC_PID_2D</ref>,<sp/>_ki,<sp/>default_ki),</highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight></codeline>
+<codeline lineno="20"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>@Param:<sp/>IMAX</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="21"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>@DisplayName:<sp/>PID<sp/>Integral<sp/>Maximum</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="22"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>@Description:<sp/>The<sp/>maximum/minimum<sp/>value<sp/>that<sp/>the<sp/>I<sp/>term<sp/>can<sp/>output</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="23"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="AP__Param_8h_1ae6f6624e36fa425cd5697c9fb76ce8f7" kindref="member">AP_GROUPINFO_FLAGS_DEFAULT_POINTER</ref>(</highlight><highlight class="stringliteral">&quot;IMAX&quot;</highlight><highlight class="normal">,<sp/>2,<sp/><ref refid="classAC__PID__2D" kindref="compound">AC_PID_2D</ref>,<sp/>_kimax,<sp/>default_kimax),</highlight></codeline>
+<codeline lineno="24"><highlight class="normal"></highlight></codeline>
+<codeline lineno="25"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>@Param:<sp/>FLTE</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="26"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>@DisplayName:<sp/>PID<sp/>Error<sp/>filter<sp/>frequency<sp/>in<sp/>Hz</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="27"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>@Description:<sp/>Low-pass<sp/>filter<sp/>frequency<sp/>applied<sp/>to<sp/>the<sp/>error<sp/>(Hz)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="28"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>@Units:<sp/>Hz</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="29"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="AP__Param_8h_1ae6f6624e36fa425cd5697c9fb76ce8f7" kindref="member">AP_GROUPINFO_FLAGS_DEFAULT_POINTER</ref>(</highlight><highlight class="stringliteral">&quot;FLTE&quot;</highlight><highlight class="normal">,<sp/>3,<sp/><ref refid="classAC__PID__2D" kindref="compound">AC_PID_2D</ref>,<sp/>_filt_E_hz,<sp/>default_filt_E_hz),</highlight></codeline>
+<codeline lineno="30"><highlight class="normal"></highlight></codeline>
+<codeline lineno="31"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>@Param:<sp/>D</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="32"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>@DisplayName:<sp/>PID<sp/>Derivative<sp/>Gain</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="33"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>@Description:<sp/>D<sp/>Gain<sp/>which<sp/>produces<sp/>an<sp/>output<sp/>that<sp/>is<sp/>proportional<sp/>to<sp/>the<sp/>rate<sp/>of<sp/>change<sp/>of<sp/>the<sp/>error</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="34"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="AP__Param_8h_1ae6f6624e36fa425cd5697c9fb76ce8f7" kindref="member">AP_GROUPINFO_FLAGS_DEFAULT_POINTER</ref>(</highlight><highlight class="stringliteral">&quot;D&quot;</highlight><highlight class="normal">,<sp/><sp/><sp/><sp/>4,<sp/><ref refid="classAC__PID__2D" kindref="compound">AC_PID_2D</ref>,<sp/>_kd,<sp/>default_kd),</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"></highlight></codeline>
+<codeline lineno="36"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>@Param:<sp/>FLTD</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="37"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>@DisplayName:<sp/>D<sp/>term<sp/>filter<sp/>frequency<sp/>in<sp/>Hz</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="38"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>@Description:<sp/>Low-pass<sp/>filter<sp/>frequency<sp/>applied<sp/>to<sp/>the<sp/>derivative<sp/>(Hz)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="39"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>@Units:<sp/>Hzs</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="40"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="AP__Param_8h_1ae6f6624e36fa425cd5697c9fb76ce8f7" kindref="member">AP_GROUPINFO_FLAGS_DEFAULT_POINTER</ref>(</highlight><highlight class="stringliteral">&quot;FLTD&quot;</highlight><highlight class="normal">,<sp/>5,<sp/><ref refid="classAC__PID__2D" kindref="compound">AC_PID_2D</ref>,<sp/>_filt_D_hz,<sp/>default_filt_D_hz),</highlight></codeline>
+<codeline lineno="41"><highlight class="normal"></highlight></codeline>
+<codeline lineno="42"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>@Param:<sp/>FF</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="43"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>@DisplayName:<sp/>PID<sp/>Feed<sp/>Forward<sp/>Gain</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="44"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>@Description:<sp/>FF<sp/>Gain<sp/>which<sp/>produces<sp/>an<sp/>output<sp/>that<sp/>is<sp/>proportional<sp/>to<sp/>the<sp/>magnitude<sp/>of<sp/>the<sp/>target</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="45"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="AP__Param_8h_1ae6f6624e36fa425cd5697c9fb76ce8f7" kindref="member">AP_GROUPINFO_FLAGS_DEFAULT_POINTER</ref>(</highlight><highlight class="stringliteral">&quot;FF&quot;</highlight><highlight class="normal">,<sp/><sp/><sp/><sp/>6,<sp/><ref refid="classAC__PID__2D" kindref="compound">AC_PID_2D</ref>,<sp/>_kff,<sp/>default_kff),</highlight></codeline>
+<codeline lineno="46"><highlight class="normal"></highlight></codeline>
+<codeline lineno="47"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="AP__Param_8h_1a0f9acb038a5283b964b862aea8cc5051" kindref="member">AP_GROUPEND</ref></highlight></codeline>
+<codeline lineno="48"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="49"><highlight class="normal"></highlight></codeline>
+<codeline lineno="50"><highlight class="normal"></highlight><highlight class="comment">//<sp/>Constructor</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="51"><highlight class="normal"><ref refid="classAC__PID__2D_1ad28318a9b333926d34bb8142b71829b8" kindref="member">AC_PID_2D::AC_PID_2D</ref>(</highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/>initial_kP,<sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/>initial_kI,<sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/>initial_kD,<sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/>initial_kFF,<sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/>initial_imax,<sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/>initial_filt_E_hz,<sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/>initial_filt_D_hz)<sp/>:</highlight></codeline>
+<codeline lineno="52"><highlight class="normal"><sp/><sp/><sp/><sp/>default_kp(initial_kP),</highlight></codeline>
+<codeline lineno="53"><highlight class="normal"><sp/><sp/><sp/><sp/>default_ki(initial_kI),</highlight></codeline>
+<codeline lineno="54"><highlight class="normal"><sp/><sp/><sp/><sp/>default_kd(initial_kD),</highlight></codeline>
+<codeline lineno="55"><highlight class="normal"><sp/><sp/><sp/><sp/>default_kff(initial_kFF),</highlight></codeline>
+<codeline lineno="56"><highlight class="normal"><sp/><sp/><sp/><sp/>default_kimax(initial_imax),</highlight></codeline>
+<codeline lineno="57"><highlight class="normal"><sp/><sp/><sp/><sp/>default_filt_E_hz(initial_filt_E_hz),</highlight></codeline>
+<codeline lineno="58"><highlight class="normal"><sp/><sp/><sp/><sp/>default_filt_D_hz(initial_filt_D_hz)</highlight></codeline>
+<codeline lineno="59"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="60"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>load<sp/>parameter<sp/>values<sp/>from<sp/>eeprom</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="61"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAP__Param_1a5f6dcfce1c0a79cf5bd81283e22f3201" kindref="member">AP_Param::setup_object_defaults</ref>(</highlight><highlight class="keyword">this</highlight><highlight class="normal">,<sp/>var_info);</highlight></codeline>
+<codeline lineno="62"><highlight class="normal"></highlight></codeline>
+<codeline lineno="63"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>reset<sp/>input<sp/>filter<sp/>to<sp/>first<sp/>value<sp/>received</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/>_reset_filter<sp/>=<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="65"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"></highlight></codeline>
+<codeline lineno="67"><highlight class="normal"></highlight><highlight class="comment">//<sp/>Computes<sp/>the<sp/>2D<sp/>PID<sp/>output<sp/>from<sp/>target<sp/>and<sp/>measurement<sp/>vectors.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="68"><highlight class="normal"></highlight><highlight class="comment">//<sp/>Applies<sp/>filtering<sp/>to<sp/>error<sp/>and<sp/>derivative<sp/>terms.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="69"><highlight class="normal"></highlight><highlight class="comment">//<sp/>Integrator<sp/>is<sp/>updated<sp/>only<sp/>if<sp/>it<sp/>does<sp/>not<sp/>grow<sp/>in<sp/>the<sp/>direction<sp/>of<sp/>the<sp/>specified<sp/>limit<sp/>vector.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="70"><highlight class="normal">Vector2f<sp/><ref refid="classAC__PID__2D_1a83233658cc243d0e35d5953dd5089e1c" kindref="member">AC_PID_2D::update_all</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Vector2f<sp/>&amp;target,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Vector2f<sp/>&amp;measurement,<sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/>dt,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Vector2f<sp/>&amp;limit)</highlight></codeline>
+<codeline lineno="71"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="72"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Return<sp/>zero<sp/>if<sp/>any<sp/>component<sp/>is<sp/>NaN<sp/>or<sp/>infinite</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="73"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(target.is_nan()<sp/>||<sp/>target.is_inf()<sp/>||</highlight></codeline>
+<codeline lineno="74"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>measurement.is_nan()<sp/>||<sp/>measurement.is_inf())<sp/>{</highlight></codeline>
+<codeline lineno="75"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>Vector2f{};</highlight></codeline>
+<codeline lineno="76"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="77"><highlight class="normal"></highlight></codeline>
+<codeline lineno="78"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAC__PID__2D_1ab585bce55c4fc3e735ebfb1ca9a5885e" kindref="member">_target</ref><sp/>=<sp/>target;</highlight></codeline>
+<codeline lineno="79"><highlight class="normal"></highlight></codeline>
+<codeline lineno="80"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>reset<sp/>input<sp/>filter<sp/>to<sp/>value<sp/>received</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="81"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="classAC__PID__2D_1afa50759de8edde62c561e709b441e6c4" kindref="member">_reset_filter</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="82"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Reset<sp/>filters<sp/>to<sp/>match<sp/>the<sp/>current<sp/>inputs</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="83"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classAC__PID__2D_1afa50759de8edde62c561e709b441e6c4" kindref="member">_reset_filter</ref><sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="84"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classAC__PID__2D_1a7680fade2d9898b3fce592de0732aa2a" kindref="member">_error</ref><sp/>=<sp/><ref refid="classAC__PID__2D_1ab585bce55c4fc3e735ebfb1ca9a5885e" kindref="member">_target</ref><sp/>-<sp/>measurement;</highlight></codeline>
+<codeline lineno="85"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Reset<sp/>the<sp/>derivative<sp/>to<sp/>avoid<sp/>transients</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="86"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classAC__PID__2D_1a37115601ef614db662c6dcafb8138f27" kindref="member">_derivative</ref>.zero();</highlight></codeline>
+<codeline lineno="87"><highlight class="normal"><sp/><sp/><sp/><sp/>}<sp/></highlight><highlight class="keywordflow">else</highlight><highlight class="normal"><sp/>{</highlight></codeline>
+<codeline lineno="88"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>Vector2f<sp/>error_last{<ref refid="classAC__PID__2D_1a7680fade2d9898b3fce592de0732aa2a" kindref="member">_error</ref>};</highlight></codeline>
+<codeline lineno="89"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Apply<sp/>first-order<sp/>low-pass<sp/>filter<sp/>to<sp/>error</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="90"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classAC__PID__2D_1a7680fade2d9898b3fce592de0732aa2a" kindref="member">_error</ref><sp/>+=<sp/>((<ref refid="classAC__PID__2D_1ab585bce55c4fc3e735ebfb1ca9a5885e" kindref="member">_target</ref><sp/>-<sp/>measurement)<sp/>-<sp/><ref refid="classAC__PID__2D_1a7680fade2d9898b3fce592de0732aa2a" kindref="member">_error</ref>)<sp/>*<sp/><ref refid="classAC__PID__2D_1acf01eaf3d0b872589c76df1afba7290d" kindref="member">get_filt_E_alpha</ref>(dt);</highlight></codeline>
+<codeline lineno="91"><highlight class="normal"></highlight></codeline>
+<codeline lineno="92"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Compute<sp/>and<sp/>low-pass<sp/>filter<sp/>the<sp/>derivative</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="93"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(is_positive(dt))<sp/>{</highlight></codeline>
+<codeline lineno="94"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Vector2f<sp/>derivative{(<ref refid="classAC__PID__2D_1a7680fade2d9898b3fce592de0732aa2a" kindref="member">_error</ref><sp/>-<sp/>error_last)<sp/>/<sp/>dt};</highlight></codeline>
+<codeline lineno="95"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classAC__PID__2D_1a37115601ef614db662c6dcafb8138f27" kindref="member">_derivative</ref><sp/>+=<sp/>(derivative<sp/>-<sp/><ref refid="classAC__PID__2D_1a37115601ef614db662c6dcafb8138f27" kindref="member">_derivative</ref>)<sp/>*<sp/><ref refid="classAC__PID__2D_1a46de1241deef7ad6b3b7237baa1339a6" kindref="member">get_filt_D_alpha</ref>(dt);</highlight></codeline>
+<codeline lineno="96"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="97"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="98"><highlight class="normal"></highlight></codeline>
+<codeline lineno="99"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>update<sp/>I<sp/>term</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="100"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAC__PID__2D_1a6465fb13ef9068505ed690eb492506db" kindref="member">update_i</ref>(dt,<sp/>limit);</highlight></codeline>
+<codeline lineno="101"><highlight class="normal"><sp/></highlight></codeline>
+<codeline lineno="102"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAC__PID__2D_1a000bb5d0ad9935a0af45e0063148b39d" kindref="member">_pid_info_x</ref>.<ref refid="structAP__PIDInfo_1a980fa483168dc010d3d1aae3f4fd542c" kindref="member">target</ref><sp/>=<sp/><ref refid="classAC__PID__2D_1ab585bce55c4fc3e735ebfb1ca9a5885e" kindref="member">_target</ref>.x;</highlight></codeline>
+<codeline lineno="103"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAC__PID__2D_1a000bb5d0ad9935a0af45e0063148b39d" kindref="member">_pid_info_x</ref>.<ref refid="structAP__PIDInfo_1a5624fe9599ce630fdae3c67046721674" kindref="member">actual</ref><sp/>=<sp/>measurement.x;</highlight></codeline>
+<codeline lineno="104"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAC__PID__2D_1a000bb5d0ad9935a0af45e0063148b39d" kindref="member">_pid_info_x</ref>.<ref refid="structAP__PIDInfo_1a28c5b63568d49b7e50b7e54d80a492a5" kindref="member">error</ref><sp/>=<sp/><ref refid="classAC__PID__2D_1a7680fade2d9898b3fce592de0732aa2a" kindref="member">_error</ref>.x;</highlight></codeline>
+<codeline lineno="105"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAC__PID__2D_1a000bb5d0ad9935a0af45e0063148b39d" kindref="member">_pid_info_x</ref>.<ref refid="structAP__PIDInfo_1ad469cca8be9a0972c64dc19a13efc447" kindref="member">P</ref><sp/>=<sp/><ref refid="classAC__PID__2D_1a7680fade2d9898b3fce592de0732aa2a" kindref="member">_error</ref>.x<sp/>*<sp/><ref refid="classAC__PID__2D_1a3456e141d5c202d8a4ee02ade30498ae" kindref="member">_kp</ref>;</highlight></codeline>
+<codeline lineno="106"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAC__PID__2D_1a000bb5d0ad9935a0af45e0063148b39d" kindref="member">_pid_info_x</ref>.<ref refid="structAP__PIDInfo_1a68f1633a266ef8d3e5507526a8ac70f0" kindref="member">I</ref><sp/>=<sp/><ref refid="classAC__PID__2D_1a26b776ac703cf39c9c863700f0249b69" kindref="member">_integrator</ref>.x;</highlight></codeline>
+<codeline lineno="107"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAC__PID__2D_1a000bb5d0ad9935a0af45e0063148b39d" kindref="member">_pid_info_x</ref>.<ref refid="structAP__PIDInfo_1abe5166ca8a76c1b998b8942abd683ac1" kindref="member">D</ref><sp/>=<sp/><ref refid="classAC__PID__2D_1a37115601ef614db662c6dcafb8138f27" kindref="member">_derivative</ref>.x<sp/>*<sp/><ref refid="classAC__PID__2D_1a49956bf4517f058c03c48d56dfdef359" kindref="member">_kd</ref>;</highlight></codeline>
+<codeline lineno="108"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAC__PID__2D_1a000bb5d0ad9935a0af45e0063148b39d" kindref="member">_pid_info_x</ref>.<ref refid="structAP__PIDInfo_1a6415861ae1439a7dd3a61fb585e5ae91" kindref="member">FF</ref><sp/>=<sp/><ref refid="classAC__PID__2D_1ab585bce55c4fc3e735ebfb1ca9a5885e" kindref="member">_target</ref>.x<sp/>*<sp/><ref refid="classAC__PID__2D_1a60b8d383622584a73bbfa7e75382b819" kindref="member">_kff</ref>;</highlight></codeline>
+<codeline lineno="109"><highlight class="normal"></highlight></codeline>
+<codeline lineno="110"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAC__PID__2D_1a29930df2fdb888431b3544e829358f38" kindref="member">_pid_info_y</ref>.<ref refid="structAP__PIDInfo_1a980fa483168dc010d3d1aae3f4fd542c" kindref="member">target</ref><sp/>=<sp/><ref refid="classAC__PID__2D_1ab585bce55c4fc3e735ebfb1ca9a5885e" kindref="member">_target</ref>.y;</highlight></codeline>
+<codeline lineno="111"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAC__PID__2D_1a29930df2fdb888431b3544e829358f38" kindref="member">_pid_info_y</ref>.<ref refid="structAP__PIDInfo_1a5624fe9599ce630fdae3c67046721674" kindref="member">actual</ref><sp/>=<sp/>measurement.y;</highlight></codeline>
+<codeline lineno="112"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAC__PID__2D_1a29930df2fdb888431b3544e829358f38" kindref="member">_pid_info_y</ref>.<ref refid="structAP__PIDInfo_1a28c5b63568d49b7e50b7e54d80a492a5" kindref="member">error</ref><sp/>=<sp/><ref refid="classAC__PID__2D_1a7680fade2d9898b3fce592de0732aa2a" kindref="member">_error</ref>.y;</highlight></codeline>
+<codeline lineno="113"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAC__PID__2D_1a29930df2fdb888431b3544e829358f38" kindref="member">_pid_info_y</ref>.<ref refid="structAP__PIDInfo_1ad469cca8be9a0972c64dc19a13efc447" kindref="member">P</ref><sp/>=<sp/><ref refid="classAC__PID__2D_1a7680fade2d9898b3fce592de0732aa2a" kindref="member">_error</ref>.y<sp/>*<sp/><ref refid="classAC__PID__2D_1a3456e141d5c202d8a4ee02ade30498ae" kindref="member">_kp</ref>;</highlight></codeline>
+<codeline lineno="114"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAC__PID__2D_1a29930df2fdb888431b3544e829358f38" kindref="member">_pid_info_y</ref>.<ref refid="structAP__PIDInfo_1a68f1633a266ef8d3e5507526a8ac70f0" kindref="member">I</ref><sp/>=<sp/><ref refid="classAC__PID__2D_1a26b776ac703cf39c9c863700f0249b69" kindref="member">_integrator</ref>.y;</highlight></codeline>
+<codeline lineno="115"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAC__PID__2D_1a29930df2fdb888431b3544e829358f38" kindref="member">_pid_info_y</ref>.<ref refid="structAP__PIDInfo_1abe5166ca8a76c1b998b8942abd683ac1" kindref="member">D</ref><sp/>=<sp/><ref refid="classAC__PID__2D_1a37115601ef614db662c6dcafb8138f27" kindref="member">_derivative</ref>.y<sp/>*<sp/><ref refid="classAC__PID__2D_1a49956bf4517f058c03c48d56dfdef359" kindref="member">_kd</ref>;</highlight></codeline>
+<codeline lineno="116"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAC__PID__2D_1a29930df2fdb888431b3544e829358f38" kindref="member">_pid_info_y</ref>.<ref refid="structAP__PIDInfo_1a6415861ae1439a7dd3a61fb585e5ae91" kindref="member">FF</ref><sp/>=<sp/><ref refid="classAC__PID__2D_1ab585bce55c4fc3e735ebfb1ca9a5885e" kindref="member">_target</ref>.y<sp/>*<sp/><ref refid="classAC__PID__2D_1a60b8d383622584a73bbfa7e75382b819" kindref="member">_kff</ref>;</highlight></codeline>
+<codeline lineno="117"><highlight class="normal"></highlight></codeline>
+<codeline lineno="118"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Return<sp/>total<sp/>control<sp/>output:<sp/>P<sp/>+<sp/>I<sp/>+<sp/>D<sp/>+<sp/>FF<sp/>terms</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="119"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classAC__PID__2D_1a7680fade2d9898b3fce592de0732aa2a" kindref="member">_error</ref><sp/>*<sp/><ref refid="classAC__PID__2D_1a3456e141d5c202d8a4ee02ade30498ae" kindref="member">_kp</ref><sp/>+<sp/><ref refid="classAC__PID__2D_1a26b776ac703cf39c9c863700f0249b69" kindref="member">_integrator</ref><sp/>+<sp/><ref refid="classAC__PID__2D_1a37115601ef614db662c6dcafb8138f27" kindref="member">_derivative</ref><sp/>*<sp/><ref refid="classAC__PID__2D_1a49956bf4517f058c03c48d56dfdef359" kindref="member">_kd</ref><sp/>+<sp/><ref refid="classAC__PID__2D_1ab585bce55c4fc3e735ebfb1ca9a5885e" kindref="member">_target</ref><sp/>*<sp/><ref refid="classAC__PID__2D_1a60b8d383622584a73bbfa7e75382b819" kindref="member">_kff</ref>;</highlight></codeline>
+<codeline lineno="120"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="121"><highlight class="normal"></highlight></codeline>
+<codeline lineno="122"><highlight class="normal">Vector2f<sp/><ref refid="classAC__PID__2D_1a83233658cc243d0e35d5953dd5089e1c" kindref="member">AC_PID_2D::update_all</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Vector3f<sp/>&amp;target,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Vector3f<sp/>&amp;measurement,<sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/>dt,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Vector3f<sp/>&amp;limit)</highlight></codeline>
+<codeline lineno="123"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="124"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classAC__PID__2D_1a83233658cc243d0e35d5953dd5089e1c" kindref="member">update_all</ref>(Vector2f{target.x,<sp/>target.y},<sp/>Vector2f{measurement.x,<sp/>measurement.y},<sp/>dt,<sp/>Vector2f{limit.x,<sp/>limit.y});</highlight></codeline>
+<codeline lineno="125"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="126"><highlight class="normal"></highlight></codeline>
+<codeline lineno="127"><highlight class="normal"></highlight><highlight class="comment">//<sp/>Updates<sp/>the<sp/>2D<sp/>integrator<sp/>using<sp/>the<sp/>filtered<sp/>error.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="128"><highlight class="normal"></highlight><highlight class="comment">//<sp/>The<sp/>integrator<sp/>is<sp/>only<sp/>allowed<sp/>to<sp/>grow<sp/>if<sp/>it<sp/>does<sp/>not<sp/>push<sp/>further<sp/>in<sp/>the<sp/>direction<sp/>of<sp/>the<sp/>limit<sp/>vector.</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="129"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classAC__PID__2D_1a6465fb13ef9068505ed690eb492506db" kindref="member">AC_PID_2D::update_i</ref>(</highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/>dt,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Vector2f<sp/>&amp;limit)</highlight></codeline>
+<codeline lineno="130"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="131"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAC__PID__2D_1a000bb5d0ad9935a0af45e0063148b39d" kindref="member">_pid_info_x</ref>.<ref refid="structAP__PIDInfo_1a78ff1521e8321f1cc3fd6a0c2d41d756" kindref="member">limit</ref><sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="132"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAC__PID__2D_1a29930df2fdb888431b3544e829358f38" kindref="member">_pid_info_y</ref>.<ref refid="structAP__PIDInfo_1a78ff1521e8321f1cc3fd6a0c2d41d756" kindref="member">limit</ref><sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="133"><highlight class="normal"></highlight></codeline>
+<codeline lineno="134"><highlight class="normal"><sp/><sp/><sp/><sp/>Vector2f<sp/>delta_integrator<sp/>=<sp/>(<ref refid="classAC__PID__2D_1a7680fade2d9898b3fce592de0732aa2a" kindref="member">_error</ref><sp/>*<sp/><ref refid="classAC__PID__2D_1a46328e373b4c2dd8a81157ee4098540b" kindref="member">_ki</ref>)<sp/>*<sp/>dt;</highlight></codeline>
+<codeline lineno="135"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/>integrator_length<sp/>=<sp/><ref refid="classAC__PID__2D_1a26b776ac703cf39c9c863700f0249b69" kindref="member">_integrator</ref>.length();</highlight></codeline>
+<codeline lineno="136"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAC__PID__2D_1a26b776ac703cf39c9c863700f0249b69" kindref="member">_integrator</ref><sp/>+=<sp/>delta_integrator;</highlight></codeline>
+<codeline lineno="137"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Compute<sp/>integrator<sp/>delta<sp/>and<sp/>apply<sp/>anti-windup<sp/>by<sp/>limiting<sp/>growth<sp/>in<sp/>the<sp/>direction<sp/>of<sp/>the<sp/>limit<sp/>vector</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="138"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(is_positive(delta_integrator<sp/>*<sp/>limit)<sp/>&amp;&amp;<sp/><ref refid="classAC__PID__2D_1a26b776ac703cf39c9c863700f0249b69" kindref="member">_integrator</ref>.limit_length(integrator_length))<sp/>{</highlight></codeline>
+<codeline lineno="139"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classAC__PID__2D_1a000bb5d0ad9935a0af45e0063148b39d" kindref="member">_pid_info_x</ref>.<ref refid="structAP__PIDInfo_1a78ff1521e8321f1cc3fd6a0c2d41d756" kindref="member">limit</ref><sp/>=<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="140"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classAC__PID__2D_1a29930df2fdb888431b3544e829358f38" kindref="member">_pid_info_y</ref>.<ref refid="structAP__PIDInfo_1a78ff1521e8321f1cc3fd6a0c2d41d756" kindref="member">limit</ref><sp/>=<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="141"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="142"><highlight class="normal"></highlight></codeline>
+<codeline lineno="143"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Clamp<sp/>integrator<sp/>to<sp/>maximum<sp/>length<sp/>(IMAX)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="144"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAC__PID__2D_1a26b776ac703cf39c9c863700f0249b69" kindref="member">_integrator</ref>.limit_length(<ref refid="classAC__PID__2D_1ab6923347ed918defc80c709bb362eb15" kindref="member">_kimax</ref>);</highlight></codeline>
+<codeline lineno="145"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="146"><highlight class="normal"></highlight></codeline>
+<codeline lineno="147"><highlight class="normal">Vector2f<sp/><ref refid="classAC__PID__2D_1a6be6f457835b329a1d00ff7591c87717" kindref="member">AC_PID_2D::get_p</ref>()</highlight><highlight class="keyword"><sp/>const</highlight></codeline>
+<codeline lineno="148"><highlight class="keyword"></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="149"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classAC__PID__2D_1a7680fade2d9898b3fce592de0732aa2a" kindref="member">_error</ref><sp/>*<sp/><ref refid="classAC__PID__2D_1a3456e141d5c202d8a4ee02ade30498ae" kindref="member">_kp</ref>;</highlight></codeline>
+<codeline lineno="150"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="151"><highlight class="normal"></highlight></codeline>
+<codeline lineno="152"><highlight class="normal"></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Vector2f&amp;<sp/><ref refid="classAC__PID__2D_1a49d43921c8c5f1cc966c01a9f9000712" kindref="member">AC_PID_2D::get_i</ref>()</highlight><highlight class="keyword"><sp/>const</highlight></codeline>
+<codeline lineno="153"><highlight class="keyword"></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="154"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classAC__PID__2D_1a26b776ac703cf39c9c863700f0249b69" kindref="member">_integrator</ref>;</highlight></codeline>
+<codeline lineno="155"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="156"><highlight class="normal"></highlight></codeline>
+<codeline lineno="157"><highlight class="normal">Vector2f<sp/><ref refid="classAC__PID__2D_1a979754be9e6a3c8a1e2992aa798910a2" kindref="member">AC_PID_2D::get_d</ref>()</highlight><highlight class="keyword"><sp/>const</highlight></codeline>
+<codeline lineno="158"><highlight class="keyword"></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="159"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classAC__PID__2D_1a37115601ef614db662c6dcafb8138f27" kindref="member">_derivative</ref><sp/>*<sp/><ref refid="classAC__PID__2D_1a49956bf4517f058c03c48d56dfdef359" kindref="member">_kd</ref>;</highlight></codeline>
+<codeline lineno="160"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="161"><highlight class="normal"></highlight></codeline>
+<codeline lineno="162"><highlight class="normal"></highlight><highlight class="comment">//<sp/>Update<sp/>FF<sp/>terms<sp/>in<sp/>PID<sp/>logs<sp/>and<sp/>return<sp/>feedforward<sp/>vector</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="163"><highlight class="normal">Vector2f<sp/><ref refid="classAC__PID__2D_1a59fc72f50499510033213b46a1b8dfae" kindref="member">AC_PID_2D::get_ff</ref>()</highlight></codeline>
+<codeline lineno="164"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="165"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAC__PID__2D_1a000bb5d0ad9935a0af45e0063148b39d" kindref="member">_pid_info_x</ref>.<ref refid="structAP__PIDInfo_1a6415861ae1439a7dd3a61fb585e5ae91" kindref="member">FF</ref><sp/>=<sp/><ref refid="classAC__PID__2D_1ab585bce55c4fc3e735ebfb1ca9a5885e" kindref="member">_target</ref>.x<sp/>*<sp/><ref refid="classAC__PID__2D_1a60b8d383622584a73bbfa7e75382b819" kindref="member">_kff</ref>;</highlight></codeline>
+<codeline lineno="166"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAC__PID__2D_1a29930df2fdb888431b3544e829358f38" kindref="member">_pid_info_y</ref>.<ref refid="structAP__PIDInfo_1a6415861ae1439a7dd3a61fb585e5ae91" kindref="member">FF</ref><sp/>=<sp/><ref refid="classAC__PID__2D_1ab585bce55c4fc3e735ebfb1ca9a5885e" kindref="member">_target</ref>.y<sp/>*<sp/><ref refid="classAC__PID__2D_1a60b8d383622584a73bbfa7e75382b819" kindref="member">_kff</ref>;</highlight></codeline>
+<codeline lineno="167"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classAC__PID__2D_1ab585bce55c4fc3e735ebfb1ca9a5885e" kindref="member">_target</ref><sp/>*<sp/><ref refid="classAC__PID__2D_1a60b8d383622584a73bbfa7e75382b819" kindref="member">_kff</ref>;</highlight></codeline>
+<codeline lineno="168"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="169"><highlight class="normal"></highlight></codeline>
+<codeline lineno="170"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classAC__PID__2D_1a398a3a26981b329e00db5b4172713ecb" kindref="member">AC_PID_2D::reset_I</ref>()</highlight></codeline>
+<codeline lineno="171"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="172"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAC__PID__2D_1a26b776ac703cf39c9c863700f0249b69" kindref="member">_integrator</ref>.zero();<sp/></highlight></codeline>
+<codeline lineno="173"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="174"><highlight class="normal"></highlight></codeline>
+<codeline lineno="175"><highlight class="normal"></highlight><highlight class="comment">//<sp/>Saves<sp/>controller<sp/>configuration<sp/>from<sp/>EEPROM,<sp/>including<sp/>gains<sp/>and<sp/>filter<sp/>frequencies.<sp/>(not<sp/>used)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="176"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classAC__PID__2D_1a35add6c849472447253f4c16152047d2" kindref="member">AC_PID_2D::save_gains</ref>()</highlight></codeline>
+<codeline lineno="177"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="178"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAC__PID__2D_1a3456e141d5c202d8a4ee02ade30498ae" kindref="member">_kp</ref>.save();</highlight></codeline>
+<codeline lineno="179"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAC__PID__2D_1a46328e373b4c2dd8a81157ee4098540b" kindref="member">_ki</ref>.save();</highlight></codeline>
+<codeline lineno="180"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAC__PID__2D_1a49956bf4517f058c03c48d56dfdef359" kindref="member">_kd</ref>.save();</highlight></codeline>
+<codeline lineno="181"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAC__PID__2D_1a60b8d383622584a73bbfa7e75382b819" kindref="member">_kff</ref>.save();</highlight></codeline>
+<codeline lineno="182"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAC__PID__2D_1ab6923347ed918defc80c709bb362eb15" kindref="member">_kimax</ref>.save();</highlight></codeline>
+<codeline lineno="183"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAC__PID__2D_1a5c553b2fc3411b1022498196cebafd14" kindref="member">_filt_E_hz</ref>.save();</highlight></codeline>
+<codeline lineno="184"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAC__PID__2D_1a9cf76e242704f942e79de3641b5fbe55" kindref="member">_filt_D_hz</ref>.save();</highlight></codeline>
+<codeline lineno="185"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="186"><highlight class="normal"></highlight></codeline>
+<codeline lineno="187"><highlight class="normal"></highlight><highlight class="comment">//<sp/>Returns<sp/>alpha<sp/>value<sp/>for<sp/>the<sp/>error<sp/>low-pass<sp/>filter<sp/>(based<sp/>on<sp/>filter<sp/>frequency<sp/>and<sp/>dt)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="188"><highlight class="normal"></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="classAC__PID__2D_1acf01eaf3d0b872589c76df1afba7290d" kindref="member">AC_PID_2D::get_filt_E_alpha</ref>(</highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/>dt)</highlight><highlight class="keyword"><sp/>const</highlight></codeline>
+<codeline lineno="189"><highlight class="keyword"></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="190"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>calc_lowpass_alpha_dt(dt,<sp/><ref refid="classAC__PID__2D_1a5c553b2fc3411b1022498196cebafd14" kindref="member">_filt_E_hz</ref>);</highlight></codeline>
+<codeline lineno="191"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="192"><highlight class="normal"></highlight></codeline>
+<codeline lineno="193"><highlight class="normal"></highlight><highlight class="comment">//<sp/>Returns<sp/>alpha<sp/>value<sp/>for<sp/>the<sp/>derivative<sp/>low-pass<sp/>filter<sp/>(based<sp/>on<sp/>filter<sp/>frequency<sp/>and<sp/>dt)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="194"><highlight class="normal"></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="classAC__PID__2D_1a46de1241deef7ad6b3b7237baa1339a6" kindref="member">AC_PID_2D::get_filt_D_alpha</ref>(</highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/>dt)</highlight><highlight class="keyword"><sp/>const</highlight></codeline>
+<codeline lineno="195"><highlight class="keyword"></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="196"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>calc_lowpass_alpha_dt(dt,<sp/><ref refid="classAC__PID__2D_1a9cf76e242704f942e79de3641b5fbe55" kindref="member">_filt_D_hz</ref>);</highlight></codeline>
+<codeline lineno="197"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="198"><highlight class="normal"></highlight></codeline>
+<codeline lineno="199"><highlight class="normal"></highlight><highlight class="comment">//<sp/>Compute<sp/>error<sp/>from<sp/>target<sp/>and<sp/>measurement,<sp/>then<sp/>set<sp/>integrator</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="200"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classAC__PID__2D_1aa0df01a24e32cc8880faa8be24b17ff8" kindref="member">AC_PID_2D::set_integrator</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Vector2f&amp;<sp/>target,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Vector2f&amp;<sp/>measurement,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Vector2f&amp;<sp/>i)</highlight></codeline>
+<codeline lineno="201"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="202"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAC__PID__2D_1aa0df01a24e32cc8880faa8be24b17ff8" kindref="member">set_integrator</ref>(target<sp/>-<sp/>measurement,<sp/>i);</highlight></codeline>
+<codeline lineno="203"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="204"><highlight class="normal"></highlight></codeline>
+<codeline lineno="205"><highlight class="normal"></highlight><highlight class="comment">//<sp/>Convert<sp/>from<sp/>desired<sp/>total<sp/>output<sp/>and<sp/>error<sp/>to<sp/>integrator<sp/>value</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="206"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classAC__PID__2D_1aa0df01a24e32cc8880faa8be24b17ff8" kindref="member">AC_PID_2D::set_integrator</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Vector2f&amp;<sp/>error,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Vector2f&amp;<sp/>i)</highlight></codeline>
+<codeline lineno="207"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="208"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAC__PID__2D_1aa0df01a24e32cc8880faa8be24b17ff8" kindref="member">set_integrator</ref>(i<sp/>-<sp/>error<sp/>*<sp/><ref refid="classAC__PID__2D_1a3456e141d5c202d8a4ee02ade30498ae" kindref="member">_kp</ref>);</highlight></codeline>
+<codeline lineno="209"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="210"><highlight class="normal"></highlight></codeline>
+<codeline lineno="211"><highlight class="normal"></highlight><highlight class="comment">//<sp/>Set<sp/>integrator<sp/>directly<sp/>and<sp/>clamp<sp/>to<sp/>IMAX</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="212"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classAC__PID__2D_1aa0df01a24e32cc8880faa8be24b17ff8" kindref="member">AC_PID_2D::set_integrator</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Vector2f&amp;<sp/>i)</highlight></codeline>
+<codeline lineno="213"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="214"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAC__PID__2D_1a26b776ac703cf39c9c863700f0249b69" kindref="member">_integrator</ref><sp/>=<sp/>i;</highlight></codeline>
+<codeline lineno="215"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAC__PID__2D_1a26b776ac703cf39c9c863700f0249b69" kindref="member">_integrator</ref>.limit_length(<ref refid="classAC__PID__2D_1ab6923347ed918defc80c709bb362eb15" kindref="member">_kimax</ref>);</highlight></codeline>
+<codeline lineno="216"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="217"><highlight class="normal"></highlight></codeline>
+    </programlisting>
+    <location file="/home/ywm/ardupilot/libraries/AC_PID/AC_PID_2D.cpp"/>
+  </compounddef>
+</doxygen>

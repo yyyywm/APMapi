@@ -1,0 +1,156 @@
+\hypertarget{classAC__P}{}\doxysection{AC\+\_\+P Class Reference}
+\label{classAC__P}\index{AC\_P@{AC\_P}}
+
+
+Object managing one P controller.  
+
+
+
+
+{\ttfamily \#include $<$AC\+\_\+\+P.\+h$>$}
+
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classAC__P_a86b4d2f7dc92d0f986f0334cca2a3a5d}{AC\+\_\+P}} (const float \&initial\+\_\+p=0.\+0f)
+\item 
+\mbox{\hyperlink{classAC__P_ad3119ee6ea23c6adc81a0d641cad2dc7}{CLASS\+\_\+\+NO\+\_\+\+COPY}} (\mbox{\hyperlink{classAC__P}{AC\+\_\+P}})
+\item 
+float \mbox{\hyperlink{classAC__P_a7fd01b39a158855248caea5f76b366e7}{get\+\_\+p}} (float error) const
+\item 
+void \mbox{\hyperlink{classAC__P_a56ad903223cddc05001261b392103f44}{load\+\_\+gains}} ()
+\item 
+void \mbox{\hyperlink{classAC__P_ac4b7fac705bba7deb0a0640cc9182003}{save\+\_\+gains}} ()
+\end{DoxyCompactItemize}
+\doxysubsection*{parameter accessors}
+\begin{DoxyCompactItemize}
+\item 
+static const struct \mbox{\hyperlink{structAP__Param_1_1GroupInfo}{AP\+\_\+\+Param\+::\+Group\+Info}} \mbox{\hyperlink{classAC__P_a3461dede871691a2cf8aeabdcfd66137}{var\+\_\+info}} \mbox{[}$\,$\mbox{]}
+\item 
+AP\+\_\+\+Float \mbox{\hyperlink{classAC__P_a63bf64432b2bff0b7a204f2be2cb612a}{\+\_\+kp}}
+\item 
+const float \mbox{\hyperlink{classAC__P_a4a3c8ed0e4be44ec8c206bf39da87f93}{default\+\_\+kp}}
+\item 
+AP\+\_\+\+Float \& \mbox{\hyperlink{classAC__P_a723b372dfceb74ddb2edbe11544e9d5a}{kP}} ()
+\item 
+const AP\+\_\+\+Float \& \mbox{\hyperlink{classAC__P_a9328f21f42117a94b32d8f89f17421de}{kP}} () const
+\item 
+void \mbox{\hyperlink{classAC__P_a5967d9d9977115b7edc73c65a41dfbff}{set\+\_\+kP}} (const float v)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Object managing one P controller. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classAC__P_a86b4d2f7dc92d0f986f0334cca2a3a5d}\label{classAC__P_a86b4d2f7dc92d0f986f0334cca2a3a5d}} 
+\index{AC\_P@{AC\_P}!AC\_P@{AC\_P}}
+\index{AC\_P@{AC\_P}!AC\_P@{AC\_P}}
+\doxysubsubsection{\texorpdfstring{AC\_P()}{AC\_P()}}
+{\footnotesize\ttfamily AC\+\_\+\+P\+::\+AC\+\_\+P (\begin{DoxyParamCaption}\item[{const float \&}]{initial\+\_\+p = {\ttfamily 0.0f} }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+Constructor for P controller with EEPROM-\/backed gain. \mbox{\hyperlink{classParameters}{Parameters}} are initialized from defaults or EEPROM at runtime.
+
+\begin{DoxyNote}{Note}
+PIs must be named to avoid either multiple parameters with the same name, or an overly complex constructor.
+\end{DoxyNote}
+
+\begin{DoxyParams}{Parameters}
+{\em initial\+\_\+p} & Initial value for the P term. \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classAC__P_ad3119ee6ea23c6adc81a0d641cad2dc7}\label{classAC__P_ad3119ee6ea23c6adc81a0d641cad2dc7}} 
+\index{AC\_P@{AC\_P}!CLASS\_NO\_COPY@{CLASS\_NO\_COPY}}
+\index{CLASS\_NO\_COPY@{CLASS\_NO\_COPY}!AC\_P@{AC\_P}}
+\doxysubsubsection{\texorpdfstring{CLASS\_NO\_COPY()}{CLASS\_NO\_COPY()}}
+{\footnotesize\ttfamily AC\+\_\+\+P\+::\+CLASS\+\_\+\+NO\+\_\+\+COPY (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classAC__P}{AC\+\_\+P}}}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{classAC__P_a7fd01b39a158855248caea5f76b366e7}\label{classAC__P_a7fd01b39a158855248caea5f76b366e7}} 
+\index{AC\_P@{AC\_P}!get\_p@{get\_p}}
+\index{get\_p@{get\_p}!AC\_P@{AC\_P}}
+\doxysubsubsection{\texorpdfstring{get\_p()}{get\_p()}}
+{\footnotesize\ttfamily float AC\+\_\+\+P\+::get\+\_\+p (\begin{DoxyParamCaption}\item[{float}]{error }\end{DoxyParamCaption}) const}
+
+Iterate the P controller, return the new control value
+
+Positive error produces positive output.
+
+
+\begin{DoxyParams}{Parameters}
+{\em error} & The measured error value \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The updated control output. 
+\end{DoxyReturn}
+\mbox{\Hypertarget{classAC__P_a723b372dfceb74ddb2edbe11544e9d5a}\label{classAC__P_a723b372dfceb74ddb2edbe11544e9d5a}} 
+\index{AC\_P@{AC\_P}!kP@{kP}}
+\index{kP@{kP}!AC\_P@{AC\_P}}
+\doxysubsubsection{\texorpdfstring{kP()}{kP()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily AP\+\_\+\+Float\& AC\+\_\+\+P\+::kP (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAC__P_a9328f21f42117a94b32d8f89f17421de}\label{classAC__P_a9328f21f42117a94b32d8f89f17421de}} 
+\index{AC\_P@{AC\_P}!kP@{kP}}
+\index{kP@{kP}!AC\_P@{AC\_P}}
+\doxysubsubsection{\texorpdfstring{kP()}{kP()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily const AP\+\_\+\+Float\& AC\+\_\+\+P\+::kP (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAC__P_a56ad903223cddc05001261b392103f44}\label{classAC__P_a56ad903223cddc05001261b392103f44}} 
+\index{AC\_P@{AC\_P}!load\_gains@{load\_gains}}
+\index{load\_gains@{load\_gains}!AC\_P@{AC\_P}}
+\doxysubsubsection{\texorpdfstring{load\_gains()}{load\_gains()}}
+{\footnotesize\ttfamily void AC\+\_\+\+P\+::load\+\_\+gains (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{classAC__P_ac4b7fac705bba7deb0a0640cc9182003}\label{classAC__P_ac4b7fac705bba7deb0a0640cc9182003}} 
+\index{AC\_P@{AC\_P}!save\_gains@{save\_gains}}
+\index{save\_gains@{save\_gains}!AC\_P@{AC\_P}}
+\doxysubsubsection{\texorpdfstring{save\_gains()}{save\_gains()}}
+{\footnotesize\ttfamily void AC\+\_\+\+P\+::save\+\_\+gains (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{classAC__P_a5967d9d9977115b7edc73c65a41dfbff}\label{classAC__P_a5967d9d9977115b7edc73c65a41dfbff}} 
+\index{AC\_P@{AC\_P}!set\_kP@{set\_kP}}
+\index{set\_kP@{set\_kP}!AC\_P@{AC\_P}}
+\doxysubsubsection{\texorpdfstring{set\_kP()}{set\_kP()}}
+{\footnotesize\ttfamily void AC\+\_\+\+P\+::set\+\_\+kP (\begin{DoxyParamCaption}\item[{const float}]{v }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{classAC__P_a63bf64432b2bff0b7a204f2be2cb612a}\label{classAC__P_a63bf64432b2bff0b7a204f2be2cb612a}} 
+\index{AC\_P@{AC\_P}!\_kp@{\_kp}}
+\index{\_kp@{\_kp}!AC\_P@{AC\_P}}
+\doxysubsubsection{\texorpdfstring{\_kp}{\_kp}}
+{\footnotesize\ttfamily AP\+\_\+\+Float AC\+\_\+\+P\+::\+\_\+kp\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAC__P_a4a3c8ed0e4be44ec8c206bf39da87f93}\label{classAC__P_a4a3c8ed0e4be44ec8c206bf39da87f93}} 
+\index{AC\_P@{AC\_P}!default\_kp@{default\_kp}}
+\index{default\_kp@{default\_kp}!AC\_P@{AC\_P}}
+\doxysubsubsection{\texorpdfstring{default\_kp}{default\_kp}}
+{\footnotesize\ttfamily const float AC\+\_\+\+P\+::default\+\_\+kp\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAC__P_a3461dede871691a2cf8aeabdcfd66137}\label{classAC__P_a3461dede871691a2cf8aeabdcfd66137}} 
+\index{AC\_P@{AC\_P}!var\_info@{var\_info}}
+\index{var\_info@{var\_info}!AC\_P@{AC\_P}}
+\doxysubsubsection{\texorpdfstring{var\_info}{var\_info}}
+{\footnotesize\ttfamily const \mbox{\hyperlink{structAP__Param_1_1GroupInfo}{AP\+\_\+\+Param\+::\+Group\+Info}} AC\+\_\+\+P\+::var\+\_\+info\hspace{0.3cm}{\ttfamily [static]}}
+
+{\bfseries Initial value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{= \{}
+\DoxyCodeLine{    }
+\DoxyCodeLine{    }
+\DoxyCodeLine{    }
+\DoxyCodeLine{    \mbox{\hyperlink{AP__Param_8h_ae6f6624e36fa425cd5697c9fb76ce8f7}{AP\_GROUPINFO\_FLAGS\_DEFAULT\_POINTER}}(\textcolor{stringliteral}{"{}P"{}},    0, \mbox{\hyperlink{classAC__P}{AC\_P}}, \mbox{\hyperlink{classAC__P_a63bf64432b2bff0b7a204f2be2cb612a}{\_kp}}, \mbox{\hyperlink{classAC__P_a4a3c8ed0e4be44ec8c206bf39da87f93}{default\_kp}}),}
+\DoxyCodeLine{    \mbox{\hyperlink{AP__Param_8h_a0f9acb038a5283b964b862aea8cc5051}{AP\_GROUPEND}}}
+\DoxyCodeLine{\}}
+
+\end{DoxyCode}
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+/home/ywm/ardupilot/libraries/\+AC\+\_\+\+PID/\mbox{\hyperlink{AC__P_8h}{AC\+\_\+\+P.\+h}}\item 
+/home/ywm/ardupilot/libraries/\+AC\+\_\+\+PID/\mbox{\hyperlink{AC__P_8cpp}{AC\+\_\+\+P.\+cpp}}\end{DoxyCompactItemize}

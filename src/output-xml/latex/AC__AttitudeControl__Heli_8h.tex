@@ -1,0 +1,189 @@
+\hypertarget{AC__AttitudeControl__Heli_8h}{}\doxysection{/home/ywm/ardupilot/libraries/\+AC\+\_\+\+Attitude\+Control/\+AC\+\_\+\+Attitude\+Control\+\_\+\+Heli.h File Reference}
+\label{AC__AttitudeControl__Heli_8h}\index{/home/ywm/ardupilot/libraries/AC\_AttitudeControl/AC\_AttitudeControl\_Heli.h@{/home/ywm/ardupilot/libraries/AC\_AttitudeControl/AC\_AttitudeControl\_Heli.h}}
+
+
+Ardu\+Copter attitude control library for traditional helicopters.  
+
+
+{\ttfamily \#include \char`\"{}AC\+\_\+\+Attitude\+Control.\+h\char`\"{}}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Motors/\+AP\+\_\+\+Motors\+Heli.\+h$>$}\newline
+{\ttfamily \#include $<$AC\+\_\+\+PID/\+AC\+\_\+\+HELI\+\_\+\+PID.\+h$>$}\newline
+{\ttfamily \#include $<$Filter/\+Filter.\+h$>$}\newline
+\doxysubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{classAC__AttitudeControl__Heli}{AC\+\_\+\+Attitude\+Control\+\_\+\+Heli}}
+\item 
+struct \mbox{\hyperlink{structAC__AttitudeControl__Heli_1_1AttControlHeliFlags}{AC\+\_\+\+Attitude\+Control\+\_\+\+Heli\+::\+Att\+Control\+Heli\+Flags}}
+\end{DoxyCompactItemize}
+\doxysubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{AC__AttitudeControl__Heli_8h_ae4b9537629b3635f856400405af9541d}{AC\+\_\+\+ATC\+\_\+\+HELI\+\_\+\+RATE\+\_\+\+RP\+\_\+P}}~0.\+024f
+\item 
+\#define \mbox{\hyperlink{AC__AttitudeControl__Heli_8h_a44c6976b4f0cb2e0b7665631ed134455}{AC\+\_\+\+ATC\+\_\+\+HELI\+\_\+\+RATE\+\_\+\+RP\+\_\+I}}~0.\+15f
+\item 
+\#define \mbox{\hyperlink{AC__AttitudeControl__Heli_8h_a76dec3b172f2e55b7d886367657b217e}{AC\+\_\+\+ATC\+\_\+\+HELI\+\_\+\+RATE\+\_\+\+RP\+\_\+D}}~0.\+001f
+\item 
+\#define \mbox{\hyperlink{AC__AttitudeControl__Heli_8h_a10aa9173dda18831d42f257918665d2d}{AC\+\_\+\+ATC\+\_\+\+HELI\+\_\+\+RATE\+\_\+\+RP\+\_\+\+IMAX}}~0.\+4f
+\item 
+\#define \mbox{\hyperlink{AC__AttitudeControl__Heli_8h_a336fe97bbf7e49cd334467b9c2d03df5}{AC\+\_\+\+ATC\+\_\+\+HELI\+\_\+\+RATE\+\_\+\+RP\+\_\+\+FF}}~0.\+15f
+\item 
+\#define \mbox{\hyperlink{AC__AttitudeControl__Heli_8h_a5c95537852d75d1002816e417db1cde6}{AC\+\_\+\+ATC\+\_\+\+HELI\+\_\+\+RATE\+\_\+\+RP\+\_\+\+FILT\+\_\+\+HZ}}~20.\+0f
+\item 
+\#define \mbox{\hyperlink{AC__AttitudeControl__Heli_8h_a5892ea6356a8a8f1d7b831210f2e03f8}{AC\+\_\+\+ATC\+\_\+\+HELI\+\_\+\+RATE\+\_\+\+RP\+\_\+\+ILMI}}~0.\+05f
+\item 
+\#define \mbox{\hyperlink{AC__AttitudeControl__Heli_8h_a95f869a7885b1c7f71d427b840059a93}{AC\+\_\+\+ATC\+\_\+\+HELI\+\_\+\+RATE\+\_\+\+YAW\+\_\+P}}~0.\+18f
+\item 
+\#define \mbox{\hyperlink{AC__AttitudeControl__Heli_8h_a9dbe714fea6fe4f276f95583b925f851}{AC\+\_\+\+ATC\+\_\+\+HELI\+\_\+\+RATE\+\_\+\+YAW\+\_\+I}}~0.\+12f
+\item 
+\#define \mbox{\hyperlink{AC__AttitudeControl__Heli_8h_a9d1eba36c203ff2e23711f9ec54a797c}{AC\+\_\+\+ATC\+\_\+\+HELI\+\_\+\+RATE\+\_\+\+YAW\+\_\+D}}~0.\+003f
+\item 
+\#define \mbox{\hyperlink{AC__AttitudeControl__Heli_8h_a3ec9f4e31e4a5f3eb41323a6c6f0b180}{AC\+\_\+\+ATC\+\_\+\+HELI\+\_\+\+RATE\+\_\+\+YAW\+\_\+\+IMAX}}~0.\+4f
+\item 
+\#define \mbox{\hyperlink{AC__AttitudeControl__Heli_8h_af35ebe1f8dabd928fba6a253da3d7efb}{AC\+\_\+\+ATC\+\_\+\+HELI\+\_\+\+RATE\+\_\+\+YAW\+\_\+\+FF}}~0.\+024f
+\item 
+\#define \mbox{\hyperlink{AC__AttitudeControl__Heli_8h_a899f6b8467278e35622e0f338796b71b}{AC\+\_\+\+ATC\+\_\+\+HELI\+\_\+\+RATE\+\_\+\+YAW\+\_\+\+FILT\+\_\+\+HZ}}~20.\+0f
+\item 
+\#define \mbox{\hyperlink{AC__AttitudeControl__Heli_8h_a8b67f937f5c622c8c6a1501e0b75291c}{AC\+\_\+\+ATTITUDE\+\_\+\+HELI\+\_\+\+ANGLE\+\_\+\+LIMIT\+\_\+\+THROTTLE\+\_\+\+MAX}}~0.\+95f
+\item 
+\#define \mbox{\hyperlink{AC__AttitudeControl__Heli_8h_a9fce4e3000d4da30d546136a7c1e12a6}{AC\+\_\+\+ATTITUDE\+\_\+\+HELI\+\_\+\+RATE\+\_\+\+INTEGRATOR\+\_\+\+LEAK\+\_\+\+RATE}}~0.\+02f
+\item 
+\#define \mbox{\hyperlink{AC__AttitudeControl__Heli_8h_a51ff36ea41f9e7285ee94092c30cda1b}{AC\+\_\+\+ATTITUDE\+\_\+\+HELI\+\_\+\+RATE\+\_\+\+RP\+\_\+\+FF\+\_\+\+FILTER}}~20.\+0f
+\item 
+\#define \mbox{\hyperlink{AC__AttitudeControl__Heli_8h_ae34bd3c7aec4f18254d57e020908ab24}{AC\+\_\+\+ATTITUDE\+\_\+\+HELI\+\_\+\+RATE\+\_\+\+Y\+\_\+\+FF\+\_\+\+FILTER}}~20.\+0f
+\item 
+\#define \mbox{\hyperlink{AC__AttitudeControl__Heli_8h_a52077ef9a32f6edfe46303539e45c04d}{AC\+\_\+\+ATTITUDE\+\_\+\+HELI\+\_\+\+HOVER\+\_\+\+ROLL\+\_\+\+TRIM\+\_\+\+DEFAULT}}~300
+\item 
+\#define \mbox{\hyperlink{AC__AttitudeControl__Heli_8h_a6eb19999c1c55fdd126bdbe3e7f9f5d9}{AC\+\_\+\+ATTITUDE\+\_\+\+HELI\+\_\+\+ACRO\+\_\+\+OVERSHOOT\+\_\+\+ANGLE\+\_\+\+RAD}}~radians(30.\+0f)
+\item 
+\#define \mbox{\hyperlink{AC__AttitudeControl__Heli_8h_aa8e95aa35b2a872718cb7ca6ff423f9d}{AC\+\_\+\+ATTITUDE\+\_\+\+HELI\+\_\+\+INVERTED\+\_\+\+TRANSITION\+\_\+\+TIME}}~3.\+0f
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Ardu\+Copter attitude control library for traditional helicopters. 
+
+
+
+\doxysubsection{Macro Definition Documentation}
+\mbox{\Hypertarget{AC__AttitudeControl__Heli_8h_a76dec3b172f2e55b7d886367657b217e}\label{AC__AttitudeControl__Heli_8h_a76dec3b172f2e55b7d886367657b217e}} 
+\index{AC\_AttitudeControl\_Heli.h@{AC\_AttitudeControl\_Heli.h}!AC\_ATC\_HELI\_RATE\_RP\_D@{AC\_ATC\_HELI\_RATE\_RP\_D}}
+\index{AC\_ATC\_HELI\_RATE\_RP\_D@{AC\_ATC\_HELI\_RATE\_RP\_D}!AC\_AttitudeControl\_Heli.h@{AC\_AttitudeControl\_Heli.h}}
+\doxysubsubsection{\texorpdfstring{AC\_ATC\_HELI\_RATE\_RP\_D}{AC\_ATC\_HELI\_RATE\_RP\_D}}
+{\footnotesize\ttfamily \#define AC\+\_\+\+ATC\+\_\+\+HELI\+\_\+\+RATE\+\_\+\+RP\+\_\+D~0.\+001f}
+
+\mbox{\Hypertarget{AC__AttitudeControl__Heli_8h_a336fe97bbf7e49cd334467b9c2d03df5}\label{AC__AttitudeControl__Heli_8h_a336fe97bbf7e49cd334467b9c2d03df5}} 
+\index{AC\_AttitudeControl\_Heli.h@{AC\_AttitudeControl\_Heli.h}!AC\_ATC\_HELI\_RATE\_RP\_FF@{AC\_ATC\_HELI\_RATE\_RP\_FF}}
+\index{AC\_ATC\_HELI\_RATE\_RP\_FF@{AC\_ATC\_HELI\_RATE\_RP\_FF}!AC\_AttitudeControl\_Heli.h@{AC\_AttitudeControl\_Heli.h}}
+\doxysubsubsection{\texorpdfstring{AC\_ATC\_HELI\_RATE\_RP\_FF}{AC\_ATC\_HELI\_RATE\_RP\_FF}}
+{\footnotesize\ttfamily \#define AC\+\_\+\+ATC\+\_\+\+HELI\+\_\+\+RATE\+\_\+\+RP\+\_\+\+FF~0.\+15f}
+
+\mbox{\Hypertarget{AC__AttitudeControl__Heli_8h_a5c95537852d75d1002816e417db1cde6}\label{AC__AttitudeControl__Heli_8h_a5c95537852d75d1002816e417db1cde6}} 
+\index{AC\_AttitudeControl\_Heli.h@{AC\_AttitudeControl\_Heli.h}!AC\_ATC\_HELI\_RATE\_RP\_FILT\_HZ@{AC\_ATC\_HELI\_RATE\_RP\_FILT\_HZ}}
+\index{AC\_ATC\_HELI\_RATE\_RP\_FILT\_HZ@{AC\_ATC\_HELI\_RATE\_RP\_FILT\_HZ}!AC\_AttitudeControl\_Heli.h@{AC\_AttitudeControl\_Heli.h}}
+\doxysubsubsection{\texorpdfstring{AC\_ATC\_HELI\_RATE\_RP\_FILT\_HZ}{AC\_ATC\_HELI\_RATE\_RP\_FILT\_HZ}}
+{\footnotesize\ttfamily \#define AC\+\_\+\+ATC\+\_\+\+HELI\+\_\+\+RATE\+\_\+\+RP\+\_\+\+FILT\+\_\+\+HZ~20.\+0f}
+
+\mbox{\Hypertarget{AC__AttitudeControl__Heli_8h_a44c6976b4f0cb2e0b7665631ed134455}\label{AC__AttitudeControl__Heli_8h_a44c6976b4f0cb2e0b7665631ed134455}} 
+\index{AC\_AttitudeControl\_Heli.h@{AC\_AttitudeControl\_Heli.h}!AC\_ATC\_HELI\_RATE\_RP\_I@{AC\_ATC\_HELI\_RATE\_RP\_I}}
+\index{AC\_ATC\_HELI\_RATE\_RP\_I@{AC\_ATC\_HELI\_RATE\_RP\_I}!AC\_AttitudeControl\_Heli.h@{AC\_AttitudeControl\_Heli.h}}
+\doxysubsubsection{\texorpdfstring{AC\_ATC\_HELI\_RATE\_RP\_I}{AC\_ATC\_HELI\_RATE\_RP\_I}}
+{\footnotesize\ttfamily \#define AC\+\_\+\+ATC\+\_\+\+HELI\+\_\+\+RATE\+\_\+\+RP\+\_\+I~0.\+15f}
+
+\mbox{\Hypertarget{AC__AttitudeControl__Heli_8h_a5892ea6356a8a8f1d7b831210f2e03f8}\label{AC__AttitudeControl__Heli_8h_a5892ea6356a8a8f1d7b831210f2e03f8}} 
+\index{AC\_AttitudeControl\_Heli.h@{AC\_AttitudeControl\_Heli.h}!AC\_ATC\_HELI\_RATE\_RP\_ILMI@{AC\_ATC\_HELI\_RATE\_RP\_ILMI}}
+\index{AC\_ATC\_HELI\_RATE\_RP\_ILMI@{AC\_ATC\_HELI\_RATE\_RP\_ILMI}!AC\_AttitudeControl\_Heli.h@{AC\_AttitudeControl\_Heli.h}}
+\doxysubsubsection{\texorpdfstring{AC\_ATC\_HELI\_RATE\_RP\_ILMI}{AC\_ATC\_HELI\_RATE\_RP\_ILMI}}
+{\footnotesize\ttfamily \#define AC\+\_\+\+ATC\+\_\+\+HELI\+\_\+\+RATE\+\_\+\+RP\+\_\+\+ILMI~0.\+05f}
+
+\mbox{\Hypertarget{AC__AttitudeControl__Heli_8h_a10aa9173dda18831d42f257918665d2d}\label{AC__AttitudeControl__Heli_8h_a10aa9173dda18831d42f257918665d2d}} 
+\index{AC\_AttitudeControl\_Heli.h@{AC\_AttitudeControl\_Heli.h}!AC\_ATC\_HELI\_RATE\_RP\_IMAX@{AC\_ATC\_HELI\_RATE\_RP\_IMAX}}
+\index{AC\_ATC\_HELI\_RATE\_RP\_IMAX@{AC\_ATC\_HELI\_RATE\_RP\_IMAX}!AC\_AttitudeControl\_Heli.h@{AC\_AttitudeControl\_Heli.h}}
+\doxysubsubsection{\texorpdfstring{AC\_ATC\_HELI\_RATE\_RP\_IMAX}{AC\_ATC\_HELI\_RATE\_RP\_IMAX}}
+{\footnotesize\ttfamily \#define AC\+\_\+\+ATC\+\_\+\+HELI\+\_\+\+RATE\+\_\+\+RP\+\_\+\+IMAX~0.\+4f}
+
+\mbox{\Hypertarget{AC__AttitudeControl__Heli_8h_ae4b9537629b3635f856400405af9541d}\label{AC__AttitudeControl__Heli_8h_ae4b9537629b3635f856400405af9541d}} 
+\index{AC\_AttitudeControl\_Heli.h@{AC\_AttitudeControl\_Heli.h}!AC\_ATC\_HELI\_RATE\_RP\_P@{AC\_ATC\_HELI\_RATE\_RP\_P}}
+\index{AC\_ATC\_HELI\_RATE\_RP\_P@{AC\_ATC\_HELI\_RATE\_RP\_P}!AC\_AttitudeControl\_Heli.h@{AC\_AttitudeControl\_Heli.h}}
+\doxysubsubsection{\texorpdfstring{AC\_ATC\_HELI\_RATE\_RP\_P}{AC\_ATC\_HELI\_RATE\_RP\_P}}
+{\footnotesize\ttfamily \#define AC\+\_\+\+ATC\+\_\+\+HELI\+\_\+\+RATE\+\_\+\+RP\+\_\+P~0.\+024f}
+
+\mbox{\Hypertarget{AC__AttitudeControl__Heli_8h_a9d1eba36c203ff2e23711f9ec54a797c}\label{AC__AttitudeControl__Heli_8h_a9d1eba36c203ff2e23711f9ec54a797c}} 
+\index{AC\_AttitudeControl\_Heli.h@{AC\_AttitudeControl\_Heli.h}!AC\_ATC\_HELI\_RATE\_YAW\_D@{AC\_ATC\_HELI\_RATE\_YAW\_D}}
+\index{AC\_ATC\_HELI\_RATE\_YAW\_D@{AC\_ATC\_HELI\_RATE\_YAW\_D}!AC\_AttitudeControl\_Heli.h@{AC\_AttitudeControl\_Heli.h}}
+\doxysubsubsection{\texorpdfstring{AC\_ATC\_HELI\_RATE\_YAW\_D}{AC\_ATC\_HELI\_RATE\_YAW\_D}}
+{\footnotesize\ttfamily \#define AC\+\_\+\+ATC\+\_\+\+HELI\+\_\+\+RATE\+\_\+\+YAW\+\_\+D~0.\+003f}
+
+\mbox{\Hypertarget{AC__AttitudeControl__Heli_8h_af35ebe1f8dabd928fba6a253da3d7efb}\label{AC__AttitudeControl__Heli_8h_af35ebe1f8dabd928fba6a253da3d7efb}} 
+\index{AC\_AttitudeControl\_Heli.h@{AC\_AttitudeControl\_Heli.h}!AC\_ATC\_HELI\_RATE\_YAW\_FF@{AC\_ATC\_HELI\_RATE\_YAW\_FF}}
+\index{AC\_ATC\_HELI\_RATE\_YAW\_FF@{AC\_ATC\_HELI\_RATE\_YAW\_FF}!AC\_AttitudeControl\_Heli.h@{AC\_AttitudeControl\_Heli.h}}
+\doxysubsubsection{\texorpdfstring{AC\_ATC\_HELI\_RATE\_YAW\_FF}{AC\_ATC\_HELI\_RATE\_YAW\_FF}}
+{\footnotesize\ttfamily \#define AC\+\_\+\+ATC\+\_\+\+HELI\+\_\+\+RATE\+\_\+\+YAW\+\_\+\+FF~0.\+024f}
+
+\mbox{\Hypertarget{AC__AttitudeControl__Heli_8h_a899f6b8467278e35622e0f338796b71b}\label{AC__AttitudeControl__Heli_8h_a899f6b8467278e35622e0f338796b71b}} 
+\index{AC\_AttitudeControl\_Heli.h@{AC\_AttitudeControl\_Heli.h}!AC\_ATC\_HELI\_RATE\_YAW\_FILT\_HZ@{AC\_ATC\_HELI\_RATE\_YAW\_FILT\_HZ}}
+\index{AC\_ATC\_HELI\_RATE\_YAW\_FILT\_HZ@{AC\_ATC\_HELI\_RATE\_YAW\_FILT\_HZ}!AC\_AttitudeControl\_Heli.h@{AC\_AttitudeControl\_Heli.h}}
+\doxysubsubsection{\texorpdfstring{AC\_ATC\_HELI\_RATE\_YAW\_FILT\_HZ}{AC\_ATC\_HELI\_RATE\_YAW\_FILT\_HZ}}
+{\footnotesize\ttfamily \#define AC\+\_\+\+ATC\+\_\+\+HELI\+\_\+\+RATE\+\_\+\+YAW\+\_\+\+FILT\+\_\+\+HZ~20.\+0f}
+
+\mbox{\Hypertarget{AC__AttitudeControl__Heli_8h_a9dbe714fea6fe4f276f95583b925f851}\label{AC__AttitudeControl__Heli_8h_a9dbe714fea6fe4f276f95583b925f851}} 
+\index{AC\_AttitudeControl\_Heli.h@{AC\_AttitudeControl\_Heli.h}!AC\_ATC\_HELI\_RATE\_YAW\_I@{AC\_ATC\_HELI\_RATE\_YAW\_I}}
+\index{AC\_ATC\_HELI\_RATE\_YAW\_I@{AC\_ATC\_HELI\_RATE\_YAW\_I}!AC\_AttitudeControl\_Heli.h@{AC\_AttitudeControl\_Heli.h}}
+\doxysubsubsection{\texorpdfstring{AC\_ATC\_HELI\_RATE\_YAW\_I}{AC\_ATC\_HELI\_RATE\_YAW\_I}}
+{\footnotesize\ttfamily \#define AC\+\_\+\+ATC\+\_\+\+HELI\+\_\+\+RATE\+\_\+\+YAW\+\_\+I~0.\+12f}
+
+\mbox{\Hypertarget{AC__AttitudeControl__Heli_8h_a3ec9f4e31e4a5f3eb41323a6c6f0b180}\label{AC__AttitudeControl__Heli_8h_a3ec9f4e31e4a5f3eb41323a6c6f0b180}} 
+\index{AC\_AttitudeControl\_Heli.h@{AC\_AttitudeControl\_Heli.h}!AC\_ATC\_HELI\_RATE\_YAW\_IMAX@{AC\_ATC\_HELI\_RATE\_YAW\_IMAX}}
+\index{AC\_ATC\_HELI\_RATE\_YAW\_IMAX@{AC\_ATC\_HELI\_RATE\_YAW\_IMAX}!AC\_AttitudeControl\_Heli.h@{AC\_AttitudeControl\_Heli.h}}
+\doxysubsubsection{\texorpdfstring{AC\_ATC\_HELI\_RATE\_YAW\_IMAX}{AC\_ATC\_HELI\_RATE\_YAW\_IMAX}}
+{\footnotesize\ttfamily \#define AC\+\_\+\+ATC\+\_\+\+HELI\+\_\+\+RATE\+\_\+\+YAW\+\_\+\+IMAX~0.\+4f}
+
+\mbox{\Hypertarget{AC__AttitudeControl__Heli_8h_a95f869a7885b1c7f71d427b840059a93}\label{AC__AttitudeControl__Heli_8h_a95f869a7885b1c7f71d427b840059a93}} 
+\index{AC\_AttitudeControl\_Heli.h@{AC\_AttitudeControl\_Heli.h}!AC\_ATC\_HELI\_RATE\_YAW\_P@{AC\_ATC\_HELI\_RATE\_YAW\_P}}
+\index{AC\_ATC\_HELI\_RATE\_YAW\_P@{AC\_ATC\_HELI\_RATE\_YAW\_P}!AC\_AttitudeControl\_Heli.h@{AC\_AttitudeControl\_Heli.h}}
+\doxysubsubsection{\texorpdfstring{AC\_ATC\_HELI\_RATE\_YAW\_P}{AC\_ATC\_HELI\_RATE\_YAW\_P}}
+{\footnotesize\ttfamily \#define AC\+\_\+\+ATC\+\_\+\+HELI\+\_\+\+RATE\+\_\+\+YAW\+\_\+P~0.\+18f}
+
+\mbox{\Hypertarget{AC__AttitudeControl__Heli_8h_a6eb19999c1c55fdd126bdbe3e7f9f5d9}\label{AC__AttitudeControl__Heli_8h_a6eb19999c1c55fdd126bdbe3e7f9f5d9}} 
+\index{AC\_AttitudeControl\_Heli.h@{AC\_AttitudeControl\_Heli.h}!AC\_ATTITUDE\_HELI\_ACRO\_OVERSHOOT\_ANGLE\_RAD@{AC\_ATTITUDE\_HELI\_ACRO\_OVERSHOOT\_ANGLE\_RAD}}
+\index{AC\_ATTITUDE\_HELI\_ACRO\_OVERSHOOT\_ANGLE\_RAD@{AC\_ATTITUDE\_HELI\_ACRO\_OVERSHOOT\_ANGLE\_RAD}!AC\_AttitudeControl\_Heli.h@{AC\_AttitudeControl\_Heli.h}}
+\doxysubsubsection{\texorpdfstring{AC\_ATTITUDE\_HELI\_ACRO\_OVERSHOOT\_ANGLE\_RAD}{AC\_ATTITUDE\_HELI\_ACRO\_OVERSHOOT\_ANGLE\_RAD}}
+{\footnotesize\ttfamily \#define AC\+\_\+\+ATTITUDE\+\_\+\+HELI\+\_\+\+ACRO\+\_\+\+OVERSHOOT\+\_\+\+ANGLE\+\_\+\+RAD~radians(30.\+0f)}
+
+\mbox{\Hypertarget{AC__AttitudeControl__Heli_8h_a8b67f937f5c622c8c6a1501e0b75291c}\label{AC__AttitudeControl__Heli_8h_a8b67f937f5c622c8c6a1501e0b75291c}} 
+\index{AC\_AttitudeControl\_Heli.h@{AC\_AttitudeControl\_Heli.h}!AC\_ATTITUDE\_HELI\_ANGLE\_LIMIT\_THROTTLE\_MAX@{AC\_ATTITUDE\_HELI\_ANGLE\_LIMIT\_THROTTLE\_MAX}}
+\index{AC\_ATTITUDE\_HELI\_ANGLE\_LIMIT\_THROTTLE\_MAX@{AC\_ATTITUDE\_HELI\_ANGLE\_LIMIT\_THROTTLE\_MAX}!AC\_AttitudeControl\_Heli.h@{AC\_AttitudeControl\_Heli.h}}
+\doxysubsubsection{\texorpdfstring{AC\_ATTITUDE\_HELI\_ANGLE\_LIMIT\_THROTTLE\_MAX}{AC\_ATTITUDE\_HELI\_ANGLE\_LIMIT\_THROTTLE\_MAX}}
+{\footnotesize\ttfamily \#define AC\+\_\+\+ATTITUDE\+\_\+\+HELI\+\_\+\+ANGLE\+\_\+\+LIMIT\+\_\+\+THROTTLE\+\_\+\+MAX~0.\+95f}
+
+\mbox{\Hypertarget{AC__AttitudeControl__Heli_8h_a52077ef9a32f6edfe46303539e45c04d}\label{AC__AttitudeControl__Heli_8h_a52077ef9a32f6edfe46303539e45c04d}} 
+\index{AC\_AttitudeControl\_Heli.h@{AC\_AttitudeControl\_Heli.h}!AC\_ATTITUDE\_HELI\_HOVER\_ROLL\_TRIM\_DEFAULT@{AC\_ATTITUDE\_HELI\_HOVER\_ROLL\_TRIM\_DEFAULT}}
+\index{AC\_ATTITUDE\_HELI\_HOVER\_ROLL\_TRIM\_DEFAULT@{AC\_ATTITUDE\_HELI\_HOVER\_ROLL\_TRIM\_DEFAULT}!AC\_AttitudeControl\_Heli.h@{AC\_AttitudeControl\_Heli.h}}
+\doxysubsubsection{\texorpdfstring{AC\_ATTITUDE\_HELI\_HOVER\_ROLL\_TRIM\_DEFAULT}{AC\_ATTITUDE\_HELI\_HOVER\_ROLL\_TRIM\_DEFAULT}}
+{\footnotesize\ttfamily \#define AC\+\_\+\+ATTITUDE\+\_\+\+HELI\+\_\+\+HOVER\+\_\+\+ROLL\+\_\+\+TRIM\+\_\+\+DEFAULT~300}
+
+\mbox{\Hypertarget{AC__AttitudeControl__Heli_8h_aa8e95aa35b2a872718cb7ca6ff423f9d}\label{AC__AttitudeControl__Heli_8h_aa8e95aa35b2a872718cb7ca6ff423f9d}} 
+\index{AC\_AttitudeControl\_Heli.h@{AC\_AttitudeControl\_Heli.h}!AC\_ATTITUDE\_HELI\_INVERTED\_TRANSITION\_TIME@{AC\_ATTITUDE\_HELI\_INVERTED\_TRANSITION\_TIME}}
+\index{AC\_ATTITUDE\_HELI\_INVERTED\_TRANSITION\_TIME@{AC\_ATTITUDE\_HELI\_INVERTED\_TRANSITION\_TIME}!AC\_AttitudeControl\_Heli.h@{AC\_AttitudeControl\_Heli.h}}
+\doxysubsubsection{\texorpdfstring{AC\_ATTITUDE\_HELI\_INVERTED\_TRANSITION\_TIME}{AC\_ATTITUDE\_HELI\_INVERTED\_TRANSITION\_TIME}}
+{\footnotesize\ttfamily \#define AC\+\_\+\+ATTITUDE\+\_\+\+HELI\+\_\+\+INVERTED\+\_\+\+TRANSITION\+\_\+\+TIME~3.\+0f}
+
+\mbox{\Hypertarget{AC__AttitudeControl__Heli_8h_a9fce4e3000d4da30d546136a7c1e12a6}\label{AC__AttitudeControl__Heli_8h_a9fce4e3000d4da30d546136a7c1e12a6}} 
+\index{AC\_AttitudeControl\_Heli.h@{AC\_AttitudeControl\_Heli.h}!AC\_ATTITUDE\_HELI\_RATE\_INTEGRATOR\_LEAK\_RATE@{AC\_ATTITUDE\_HELI\_RATE\_INTEGRATOR\_LEAK\_RATE}}
+\index{AC\_ATTITUDE\_HELI\_RATE\_INTEGRATOR\_LEAK\_RATE@{AC\_ATTITUDE\_HELI\_RATE\_INTEGRATOR\_LEAK\_RATE}!AC\_AttitudeControl\_Heli.h@{AC\_AttitudeControl\_Heli.h}}
+\doxysubsubsection{\texorpdfstring{AC\_ATTITUDE\_HELI\_RATE\_INTEGRATOR\_LEAK\_RATE}{AC\_ATTITUDE\_HELI\_RATE\_INTEGRATOR\_LEAK\_RATE}}
+{\footnotesize\ttfamily \#define AC\+\_\+\+ATTITUDE\+\_\+\+HELI\+\_\+\+RATE\+\_\+\+INTEGRATOR\+\_\+\+LEAK\+\_\+\+RATE~0.\+02f}
+
+\mbox{\Hypertarget{AC__AttitudeControl__Heli_8h_a51ff36ea41f9e7285ee94092c30cda1b}\label{AC__AttitudeControl__Heli_8h_a51ff36ea41f9e7285ee94092c30cda1b}} 
+\index{AC\_AttitudeControl\_Heli.h@{AC\_AttitudeControl\_Heli.h}!AC\_ATTITUDE\_HELI\_RATE\_RP\_FF\_FILTER@{AC\_ATTITUDE\_HELI\_RATE\_RP\_FF\_FILTER}}
+\index{AC\_ATTITUDE\_HELI\_RATE\_RP\_FF\_FILTER@{AC\_ATTITUDE\_HELI\_RATE\_RP\_FF\_FILTER}!AC\_AttitudeControl\_Heli.h@{AC\_AttitudeControl\_Heli.h}}
+\doxysubsubsection{\texorpdfstring{AC\_ATTITUDE\_HELI\_RATE\_RP\_FF\_FILTER}{AC\_ATTITUDE\_HELI\_RATE\_RP\_FF\_FILTER}}
+{\footnotesize\ttfamily \#define AC\+\_\+\+ATTITUDE\+\_\+\+HELI\+\_\+\+RATE\+\_\+\+RP\+\_\+\+FF\+\_\+\+FILTER~20.\+0f}
+
+\mbox{\Hypertarget{AC__AttitudeControl__Heli_8h_ae34bd3c7aec4f18254d57e020908ab24}\label{AC__AttitudeControl__Heli_8h_ae34bd3c7aec4f18254d57e020908ab24}} 
+\index{AC\_AttitudeControl\_Heli.h@{AC\_AttitudeControl\_Heli.h}!AC\_ATTITUDE\_HELI\_RATE\_Y\_FF\_FILTER@{AC\_ATTITUDE\_HELI\_RATE\_Y\_FF\_FILTER}}
+\index{AC\_ATTITUDE\_HELI\_RATE\_Y\_FF\_FILTER@{AC\_ATTITUDE\_HELI\_RATE\_Y\_FF\_FILTER}!AC\_AttitudeControl\_Heli.h@{AC\_AttitudeControl\_Heli.h}}
+\doxysubsubsection{\texorpdfstring{AC\_ATTITUDE\_HELI\_RATE\_Y\_FF\_FILTER}{AC\_ATTITUDE\_HELI\_RATE\_Y\_FF\_FILTER}}
+{\footnotesize\ttfamily \#define AC\+\_\+\+ATTITUDE\+\_\+\+HELI\+\_\+\+RATE\+\_\+\+Y\+\_\+\+FF\+\_\+\+FILTER~20.\+0f}
+

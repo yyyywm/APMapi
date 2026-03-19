@@ -1,0 +1,142 @@
+\hypertarget{GCS__MAVLink_8cpp}{}\doxysection{/home/ywm/ardupilot/libraries/\+GCS\+\_\+\+MAVLink/\+GCS\+\_\+\+MAVLink.cpp File Reference}
+\label{GCS__MAVLink_8cpp}\index{/home/ywm/ardupilot/libraries/GCS\_MAVLink/GCS\_MAVLink.cpp@{/home/ywm/ardupilot/libraries/GCS\_MAVLink/GCS\_MAVLink.cpp}}
+{\ttfamily \#include \char`\"{}GCS\+\_\+config.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}GCS.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}GCS\+\_\+\+MAVLink.\+h\char`\"{}}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Common/\+AP\+\_\+\+Common.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+HAL/\+AP\+\_\+\+HAL.\+h$>$}\newline
+{\ttfamily \#include \char`\"{}include/mavlink/v2.\+0/mavlink\+\_\+helpers.\+h\char`\"{}}\newline
+\doxysubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+mavlink\+\_\+message\+\_\+t $\ast$ \mbox{\hyperlink{GCS__MAVLink_8cpp_a60c8798e0b0cd1616e8c185fb91acebb}{mavlink\+\_\+get\+\_\+channel\+\_\+buffer}} (uint8\+\_\+t chan)
+\item 
+mavlink\+\_\+status\+\_\+t $\ast$ \mbox{\hyperlink{GCS__MAVLink_8cpp_a8c23c3a5906e699fc72de9584c432196}{mavlink\+\_\+get\+\_\+channel\+\_\+status}} (uint8\+\_\+t chan)
+\item 
+uint16\+\_\+t \mbox{\hyperlink{GCS__MAVLink_8cpp_a2a0fd455fd37f642e9eb67373a14b7d9}{comm\+\_\+get\+\_\+txspace}} (mavlink\+\_\+channel\+\_\+t chan)
+\item 
+void \mbox{\hyperlink{GCS__MAVLink_8cpp_a0d47977e011c7c40f906819990b1584d}{comm\+\_\+send\+\_\+buffer}} (mavlink\+\_\+channel\+\_\+t chan, const uint8\+\_\+t $\ast$buf, uint8\+\_\+t len)
+\item 
+void \mbox{\hyperlink{GCS__MAVLink_8cpp_ad6ba304ad3f29e180dbb1e57c50d4e7b}{comm\+\_\+send\+\_\+lock}} (mavlink\+\_\+channel\+\_\+t chan\+\_\+m, uint16\+\_\+t size)
+\item 
+void \mbox{\hyperlink{GCS__MAVLink_8cpp_a2e3c096920c045561d40371ac2564cf2}{comm\+\_\+send\+\_\+unlock}} (mavlink\+\_\+channel\+\_\+t chan\+\_\+m)
+\item 
+HAL\+\_\+\+Semaphore \& \mbox{\hyperlink{GCS__MAVLink_8cpp_a9a03c2bb4652b2800b619eebe2fd4ee7}{comm\+\_\+chan\+\_\+lock}} (mavlink\+\_\+channel\+\_\+t chan)
+\end{DoxyCompactItemize}
+\doxysubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+const AP\+\_\+\+HAL\+::\+HAL \& \mbox{\hyperlink{GCS__MAVLink_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785}{hal}}
+\item 
+AP\+\_\+\+HAL\+::\+UARTDriver $\ast$ \mbox{\hyperlink{GCS__MAVLink_8cpp_a720a8c1ac96dc598d2715e7f567c9376}{mavlink\+\_\+comm\+\_\+port}} \mbox{[}\mbox{\hyperlink{GCS__MAVLink_8h_aff625e94451bf446bdd56f5d0e081077}{MAVLINK\+\_\+\+COMM\+\_\+\+NUM\+\_\+\+BUFFERS}}\mbox{]}
+\begin{DoxyCompactList}\small\item\em MAVLink streams used for each telemetry port. \end{DoxyCompactList}\item 
+bool \mbox{\hyperlink{GCS__MAVLink_8cpp_a0757a9df823da0368303c5e9ea47969d}{gcs\+\_\+alternative\+\_\+active}} \mbox{[}\mbox{\hyperlink{GCS__MAVLink_8h_aff625e94451bf446bdd56f5d0e081077}{MAVLINK\+\_\+\+COMM\+\_\+\+NUM\+\_\+\+BUFFERS}}\mbox{]}
+\item 
+static HAL\+\_\+\+Semaphore \mbox{\hyperlink{GCS__MAVLink_8cpp_a5b13e31856eb4fd51f1f9a3e7db774fc}{chan\+\_\+locks}} \mbox{[}\mbox{\hyperlink{GCS__MAVLink_8h_aff625e94451bf446bdd56f5d0e081077}{MAVLINK\+\_\+\+COMM\+\_\+\+NUM\+\_\+\+BUFFERS}}\mbox{]}
+\item 
+static bool \mbox{\hyperlink{GCS__MAVLink_8cpp_a32ddcc7dbb9c8c26dd755b9140b50860}{chan\+\_\+discard}} \mbox{[}\mbox{\hyperlink{GCS__MAVLink_8h_aff625e94451bf446bdd56f5d0e081077}{MAVLINK\+\_\+\+COMM\+\_\+\+NUM\+\_\+\+BUFFERS}}\mbox{]}
+\item 
+mavlink\+\_\+system\+\_\+t \mbox{\hyperlink{GCS__MAVLink_8cpp_a5123629902b8b0dcf1d5cb7336558801}{mavlink\+\_\+system}} = \{7,1\}
+\begin{DoxyCompactList}\small\item\em MAVLink system definition. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Function Documentation}
+\mbox{\Hypertarget{GCS__MAVLink_8cpp_a9a03c2bb4652b2800b619eebe2fd4ee7}\label{GCS__MAVLink_8cpp_a9a03c2bb4652b2800b619eebe2fd4ee7}} 
+\index{GCS\_MAVLink.cpp@{GCS\_MAVLink.cpp}!comm\_chan\_lock@{comm\_chan\_lock}}
+\index{comm\_chan\_lock@{comm\_chan\_lock}!GCS\_MAVLink.cpp@{GCS\_MAVLink.cpp}}
+\doxysubsubsection{\texorpdfstring{comm\_chan\_lock()}{comm\_chan\_lock()}}
+{\footnotesize\ttfamily HAL\+\_\+\+Semaphore\& comm\+\_\+chan\+\_\+lock (\begin{DoxyParamCaption}\item[{mavlink\+\_\+channel\+\_\+t}]{chan }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{GCS__MAVLink_8cpp_a2a0fd455fd37f642e9eb67373a14b7d9}\label{GCS__MAVLink_8cpp_a2a0fd455fd37f642e9eb67373a14b7d9}} 
+\index{GCS\_MAVLink.cpp@{GCS\_MAVLink.cpp}!comm\_get\_txspace@{comm\_get\_txspace}}
+\index{comm\_get\_txspace@{comm\_get\_txspace}!GCS\_MAVLink.cpp@{GCS\_MAVLink.cpp}}
+\doxysubsubsection{\texorpdfstring{comm\_get\_txspace()}{comm\_get\_txspace()}}
+{\footnotesize\ttfamily uint16\+\_\+t comm\+\_\+get\+\_\+txspace (\begin{DoxyParamCaption}\item[{mavlink\+\_\+channel\+\_\+t}]{chan }\end{DoxyParamCaption})}
+
+Check for available transmit space on the nominated MAVLink channel
+
+
+\begin{DoxyParams}{Parameters}
+{\em chan} & Channel to check \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Number of bytes available 
+\end{DoxyReturn}
+\mbox{\Hypertarget{GCS__MAVLink_8cpp_a0d47977e011c7c40f906819990b1584d}\label{GCS__MAVLink_8cpp_a0d47977e011c7c40f906819990b1584d}} 
+\index{GCS\_MAVLink.cpp@{GCS\_MAVLink.cpp}!comm\_send\_buffer@{comm\_send\_buffer}}
+\index{comm\_send\_buffer@{comm\_send\_buffer}!GCS\_MAVLink.cpp@{GCS\_MAVLink.cpp}}
+\doxysubsubsection{\texorpdfstring{comm\_send\_buffer()}{comm\_send\_buffer()}}
+{\footnotesize\ttfamily void comm\+\_\+send\+\_\+buffer (\begin{DoxyParamCaption}\item[{mavlink\+\_\+channel\+\_\+t}]{chan,  }\item[{const uint8\+\_\+t $\ast$}]{buf,  }\item[{uint8\+\_\+t}]{len }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{GCS__MAVLink_8cpp_ad6ba304ad3f29e180dbb1e57c50d4e7b}\label{GCS__MAVLink_8cpp_ad6ba304ad3f29e180dbb1e57c50d4e7b}} 
+\index{GCS\_MAVLink.cpp@{GCS\_MAVLink.cpp}!comm\_send\_lock@{comm\_send\_lock}}
+\index{comm\_send\_lock@{comm\_send\_lock}!GCS\_MAVLink.cpp@{GCS\_MAVLink.cpp}}
+\doxysubsubsection{\texorpdfstring{comm\_send\_lock()}{comm\_send\_lock()}}
+{\footnotesize\ttfamily void comm\+\_\+send\+\_\+lock (\begin{DoxyParamCaption}\item[{mavlink\+\_\+channel\+\_\+t}]{chan\+\_\+m,  }\item[{uint16\+\_\+t}]{size }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{GCS__MAVLink_8cpp_a2e3c096920c045561d40371ac2564cf2}\label{GCS__MAVLink_8cpp_a2e3c096920c045561d40371ac2564cf2}} 
+\index{GCS\_MAVLink.cpp@{GCS\_MAVLink.cpp}!comm\_send\_unlock@{comm\_send\_unlock}}
+\index{comm\_send\_unlock@{comm\_send\_unlock}!GCS\_MAVLink.cpp@{GCS\_MAVLink.cpp}}
+\doxysubsubsection{\texorpdfstring{comm\_send\_unlock()}{comm\_send\_unlock()}}
+{\footnotesize\ttfamily void comm\+\_\+send\+\_\+unlock (\begin{DoxyParamCaption}\item[{mavlink\+\_\+channel\+\_\+t}]{chan\+\_\+m }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{GCS__MAVLink_8cpp_a60c8798e0b0cd1616e8c185fb91acebb}\label{GCS__MAVLink_8cpp_a60c8798e0b0cd1616e8c185fb91acebb}} 
+\index{GCS\_MAVLink.cpp@{GCS\_MAVLink.cpp}!mavlink\_get\_channel\_buffer@{mavlink\_get\_channel\_buffer}}
+\index{mavlink\_get\_channel\_buffer@{mavlink\_get\_channel\_buffer}!GCS\_MAVLink.cpp@{GCS\_MAVLink.cpp}}
+\doxysubsubsection{\texorpdfstring{mavlink\_get\_channel\_buffer()}{mavlink\_get\_channel\_buffer()}}
+{\footnotesize\ttfamily mavlink\+\_\+message\+\_\+t$\ast$ mavlink\+\_\+get\+\_\+channel\+\_\+buffer (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{chan }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{GCS__MAVLink_8cpp_a8c23c3a5906e699fc72de9584c432196}\label{GCS__MAVLink_8cpp_a8c23c3a5906e699fc72de9584c432196}} 
+\index{GCS\_MAVLink.cpp@{GCS\_MAVLink.cpp}!mavlink\_get\_channel\_status@{mavlink\_get\_channel\_status}}
+\index{mavlink\_get\_channel\_status@{mavlink\_get\_channel\_status}!GCS\_MAVLink.cpp@{GCS\_MAVLink.cpp}}
+\doxysubsubsection{\texorpdfstring{mavlink\_get\_channel\_status()}{mavlink\_get\_channel\_status()}}
+{\footnotesize\ttfamily mavlink\+\_\+status\+\_\+t$\ast$ mavlink\+\_\+get\+\_\+channel\+\_\+status (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{chan }\end{DoxyParamCaption})}
+
+
+
+\doxysubsection{Variable Documentation}
+\mbox{\Hypertarget{GCS__MAVLink_8cpp_a32ddcc7dbb9c8c26dd755b9140b50860}\label{GCS__MAVLink_8cpp_a32ddcc7dbb9c8c26dd755b9140b50860}} 
+\index{GCS\_MAVLink.cpp@{GCS\_MAVLink.cpp}!chan\_discard@{chan\_discard}}
+\index{chan\_discard@{chan\_discard}!GCS\_MAVLink.cpp@{GCS\_MAVLink.cpp}}
+\doxysubsubsection{\texorpdfstring{chan\_discard}{chan\_discard}}
+{\footnotesize\ttfamily bool chan\+\_\+discard\mbox{[}\mbox{\hyperlink{GCS__MAVLink_8h_aff625e94451bf446bdd56f5d0e081077}{MAVLINK\+\_\+\+COMM\+\_\+\+NUM\+\_\+\+BUFFERS}}\mbox{]}\hspace{0.3cm}{\ttfamily [static]}}
+
+\mbox{\Hypertarget{GCS__MAVLink_8cpp_a5b13e31856eb4fd51f1f9a3e7db774fc}\label{GCS__MAVLink_8cpp_a5b13e31856eb4fd51f1f9a3e7db774fc}} 
+\index{GCS\_MAVLink.cpp@{GCS\_MAVLink.cpp}!chan\_locks@{chan\_locks}}
+\index{chan\_locks@{chan\_locks}!GCS\_MAVLink.cpp@{GCS\_MAVLink.cpp}}
+\doxysubsubsection{\texorpdfstring{chan\_locks}{chan\_locks}}
+{\footnotesize\ttfamily HAL\+\_\+\+Semaphore chan\+\_\+locks\mbox{[}\mbox{\hyperlink{GCS__MAVLink_8h_aff625e94451bf446bdd56f5d0e081077}{MAVLINK\+\_\+\+COMM\+\_\+\+NUM\+\_\+\+BUFFERS}}\mbox{]}\hspace{0.3cm}{\ttfamily [static]}}
+
+\mbox{\Hypertarget{GCS__MAVLink_8cpp_a0757a9df823da0368303c5e9ea47969d}\label{GCS__MAVLink_8cpp_a0757a9df823da0368303c5e9ea47969d}} 
+\index{GCS\_MAVLink.cpp@{GCS\_MAVLink.cpp}!gcs\_alternative\_active@{gcs\_alternative\_active}}
+\index{gcs\_alternative\_active@{gcs\_alternative\_active}!GCS\_MAVLink.cpp@{GCS\_MAVLink.cpp}}
+\doxysubsubsection{\texorpdfstring{gcs\_alternative\_active}{gcs\_alternative\_active}}
+{\footnotesize\ttfamily bool gcs\+\_\+alternative\+\_\+active\mbox{[}\mbox{\hyperlink{GCS__MAVLink_8h_aff625e94451bf446bdd56f5d0e081077}{MAVLINK\+\_\+\+COMM\+\_\+\+NUM\+\_\+\+BUFFERS}}\mbox{]}}
+
+\mbox{\Hypertarget{GCS__MAVLink_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785}\label{GCS__MAVLink_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785}} 
+\index{GCS\_MAVLink.cpp@{GCS\_MAVLink.cpp}!hal@{hal}}
+\index{hal@{hal}!GCS\_MAVLink.cpp@{GCS\_MAVLink.cpp}}
+\doxysubsubsection{\texorpdfstring{hal}{hal}}
+{\footnotesize\ttfamily const AP\+\_\+\+HAL\+::\+HAL\& hal\hspace{0.3cm}{\ttfamily [extern]}}
+
+\mbox{\Hypertarget{GCS__MAVLink_8cpp_a720a8c1ac96dc598d2715e7f567c9376}\label{GCS__MAVLink_8cpp_a720a8c1ac96dc598d2715e7f567c9376}} 
+\index{GCS\_MAVLink.cpp@{GCS\_MAVLink.cpp}!mavlink\_comm\_port@{mavlink\_comm\_port}}
+\index{mavlink\_comm\_port@{mavlink\_comm\_port}!GCS\_MAVLink.cpp@{GCS\_MAVLink.cpp}}
+\doxysubsubsection{\texorpdfstring{mavlink\_comm\_port}{mavlink\_comm\_port}}
+{\footnotesize\ttfamily AP\+\_\+\+HAL\+::\+UARTDriver$\ast$ mavlink\+\_\+comm\+\_\+port\mbox{[}\mbox{\hyperlink{GCS__MAVLink_8h_aff625e94451bf446bdd56f5d0e081077}{MAVLINK\+\_\+\+COMM\+\_\+\+NUM\+\_\+\+BUFFERS}}\mbox{]}}
+
+
+
+MAVLink streams used for each telemetry port. 
+
+\mbox{\Hypertarget{GCS__MAVLink_8cpp_a5123629902b8b0dcf1d5cb7336558801}\label{GCS__MAVLink_8cpp_a5123629902b8b0dcf1d5cb7336558801}} 
+\index{GCS\_MAVLink.cpp@{GCS\_MAVLink.cpp}!mavlink\_system@{mavlink\_system}}
+\index{mavlink\_system@{mavlink\_system}!GCS\_MAVLink.cpp@{GCS\_MAVLink.cpp}}
+\doxysubsubsection{\texorpdfstring{mavlink\_system}{mavlink\_system}}
+{\footnotesize\ttfamily mavlink\+\_\+system\+\_\+t mavlink\+\_\+system = \{7,1\}}
+
+
+
+MAVLink system definition. 
+

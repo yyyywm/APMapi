@@ -1,0 +1,113 @@
+\hypertarget{GCS__Common_8cpp}{}\doxysection{/home/ywm/ardupilot/libraries/\+GCS\+\_\+\+MAVLink/\+GCS\+\_\+\+Common.cpp File Reference}
+\label{GCS__Common_8cpp}\index{/home/ywm/ardupilot/libraries/GCS\_MAVLink/GCS\_Common.cpp@{/home/ywm/ardupilot/libraries/GCS\_MAVLink/GCS\_Common.cpp}}
+{\ttfamily \#include \char`\"{}GCS\+\_\+config.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}GCS.\+h\char`\"{}}\newline
+{\ttfamily \#include $<$AC\+\_\+\+Fence/\+AC\+\_\+\+Fence.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Compass/\+AP\+\_\+\+Compass.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+ADSB/\+AP\+\_\+\+ADSB.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Advanced\+Failsafe/\+AP\+\_\+\+Advanced\+Failsafe.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+AHRS/\+AP\+\_\+\+AHRS.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+HAL/\+AP\+\_\+\+HAL.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Arming/\+AP\+\_\+\+Arming.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Internal\+Error/\+AP\+\_\+\+Internal\+Error.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Logger/\+AP\+\_\+\+Logger.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Optical\+Flow/\+AP\+\_\+\+Optical\+Flow.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Vehicle/\+AP\+\_\+\+Vehicle.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Range\+Finder/\+AP\+\_\+\+Range\+Finder.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Range\+Finder/\+AP\+\_\+\+Range\+Finder\+\_\+\+Backend.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Airspeed/\+AP\+\_\+\+Airspeed.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Camera/\+AP\+\_\+\+Camera.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Gripper/\+AP\+\_\+\+Gripper.\+h$>$}\newline
+{\ttfamily \#include $<$AC\+\_\+\+Sprayer/\+AC\+\_\+\+Sprayer.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+BLHeli/\+AP\+\_\+\+BLHeli.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Relay/\+AP\+\_\+\+Relay.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+RSSI/\+AP\+\_\+\+RSSI.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+RTC/\+AP\+\_\+\+RTC.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Scheduler/\+AP\+\_\+\+Scheduler.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Serial\+Manager/\+AP\+\_\+\+Serial\+Manager.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+RCTelemetry/\+AP\+\_\+\+Spektrum\+\_\+\+Telem.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Mount/\+AP\+\_\+\+Mount.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Common/\+AP\+\_\+\+FWVersion.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Visual\+Odom/\+AP\+\_\+\+Visual\+Odom.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Baro/\+AP\+\_\+\+Baro.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+EFI/\+AP\+\_\+\+EFI.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Proximity/\+AP\+\_\+\+Proximity.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Scripting/\+AP\+\_\+\+Scripting.\+h$>$}\newline
+{\ttfamily \#include $<$SRV\+\_\+\+Channel/\+SRV\+\_\+\+Channel.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Terrain/\+AP\+\_\+\+Terrain.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Winch/\+AP\+\_\+\+Winch.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Mission/\+AP\+\_\+\+Mission.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Open\+Drone\+ID/\+AP\+\_\+\+Open\+Drone\+ID.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+OSD/\+AP\+\_\+\+OSD.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+RCTelemetry/\+AP\+\_\+\+CRSF\+\_\+\+Telem.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+RPM/\+AP\+\_\+\+RPM.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+AIS/\+AP\+\_\+\+AIS.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Filesystem/\+AP\+\_\+\+Filesystem.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Frsky\+\_\+\+Telem/\+AP\+\_\+\+Frsky\+\_\+\+Telem.\+h$>$}\newline
+{\ttfamily \#include $<$RC\+\_\+\+Channel/\+RC\+\_\+\+Channel.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Landing\+Gear/\+AP\+\_\+\+Landing\+Gear.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Landing/\+AP\+\_\+\+Landing\+\_\+config.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Generator/\+AP\+\_\+\+Generator\+\_\+\+Loweheiser.\+h$>$}\newline
+{\ttfamily \#include \char`\"{}Mission\+Item\+Protocol\+\_\+\+Waypoints.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}Mission\+Item\+Protocol\+\_\+\+Rally.\+h\char`\"{}}\newline
+{\ttfamily \#include \char`\"{}Mission\+Item\+Protocol\+\_\+\+Fence.\+h\char`\"{}}\newline
+{\ttfamily \#include $<$AP\+\_\+\+CANManager/\+AP\+\_\+\+MAVLink\+CAN.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Notify/\+AP\+\_\+\+Notify.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Vehicle/\+AP\+\_\+\+Vehicle\+\_\+config.\+h$>$}\newline
+{\ttfamily \#include $<$stdio.\+h$>$}\newline
+{\ttfamily \#include $<$SITL/\+SITL.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Batt\+Monitor/\+AP\+\_\+\+Batt\+Monitor\+\_\+config.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+GPS/\+AP\+\_\+\+GPS.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+RCProtocol/\+AP\+\_\+\+RCProtocol\+\_\+config.\+h$>$}\newline
+{\ttfamily \#include \char`\"{}GCS\+\_\+\+FTP.\+h\char`\"{}}\newline
+{\ttfamily \#include $<$ctype.\+h$>$}\newline
+\doxysubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{GCS__Common_8cpp_a7d5671c5b97065e3034d1fa1945d1d1b}{AP\+\_\+\+MAVLINK\+\_\+\+FOLLOW\+\_\+\+HANDLING\+\_\+\+ENABLED}}~0
+\end{DoxyCompactItemize}
+\doxysubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+static int32\+\_\+t \mbox{\hyperlink{GCS__Common_8cpp_ad8f19b8c731a8568167df03bdbd12e03}{convert\+\_\+\+COMMAND\+\_\+\+LONG\+\_\+loc\+\_\+param}} (float param, bool stores\+\_\+location)
+\item 
+\mbox{\hyperlink{classGCS}{GCS}} \& \mbox{\hyperlink{GCS__Common_8cpp_a1d3cc361b864ddf64a44c12ab3bd044e}{gcs}} ()
+\end{DoxyCompactItemize}
+\doxysubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+const AP\+\_\+\+HAL\+::\+HAL \& \mbox{\hyperlink{GCS__Common_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785}{hal}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Macro Definition Documentation}
+\mbox{\Hypertarget{GCS__Common_8cpp_a7d5671c5b97065e3034d1fa1945d1d1b}\label{GCS__Common_8cpp_a7d5671c5b97065e3034d1fa1945d1d1b}} 
+\index{GCS\_Common.cpp@{GCS\_Common.cpp}!AP\_MAVLINK\_FOLLOW\_HANDLING\_ENABLED@{AP\_MAVLINK\_FOLLOW\_HANDLING\_ENABLED}}
+\index{AP\_MAVLINK\_FOLLOW\_HANDLING\_ENABLED@{AP\_MAVLINK\_FOLLOW\_HANDLING\_ENABLED}!GCS\_Common.cpp@{GCS\_Common.cpp}}
+\doxysubsubsection{\texorpdfstring{AP\_MAVLINK\_FOLLOW\_HANDLING\_ENABLED}{AP\_MAVLINK\_FOLLOW\_HANDLING\_ENABLED}}
+{\footnotesize\ttfamily \#define AP\+\_\+\+MAVLINK\+\_\+\+FOLLOW\+\_\+\+HANDLING\+\_\+\+ENABLED~0}
+
+
+
+\doxysubsection{Function Documentation}
+\mbox{\Hypertarget{GCS__Common_8cpp_ad8f19b8c731a8568167df03bdbd12e03}\label{GCS__Common_8cpp_ad8f19b8c731a8568167df03bdbd12e03}} 
+\index{GCS\_Common.cpp@{GCS\_Common.cpp}!convert\_COMMAND\_LONG\_loc\_param@{convert\_COMMAND\_LONG\_loc\_param}}
+\index{convert\_COMMAND\_LONG\_loc\_param@{convert\_COMMAND\_LONG\_loc\_param}!GCS\_Common.cpp@{GCS\_Common.cpp}}
+\doxysubsubsection{\texorpdfstring{convert\_COMMAND\_LONG\_loc\_param()}{convert\_COMMAND\_LONG\_loc\_param()}}
+{\footnotesize\ttfamily static int32\+\_\+t convert\+\_\+\+COMMAND\+\_\+\+LONG\+\_\+loc\+\_\+param (\begin{DoxyParamCaption}\item[{float}]{param,  }\item[{bool}]{stores\+\_\+location }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\mbox{\Hypertarget{GCS__Common_8cpp_a1d3cc361b864ddf64a44c12ab3bd044e}\label{GCS__Common_8cpp_a1d3cc361b864ddf64a44c12ab3bd044e}} 
+\index{GCS\_Common.cpp@{GCS\_Common.cpp}!gcs@{gcs}}
+\index{gcs@{gcs}!GCS\_Common.cpp@{GCS\_Common.cpp}}
+\doxysubsubsection{\texorpdfstring{gcs()}{gcs()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classGCS}{GCS}}\& gcs (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+\doxysubsection{Variable Documentation}
+\mbox{\Hypertarget{GCS__Common_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785}\label{GCS__Common_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785}} 
+\index{GCS\_Common.cpp@{GCS\_Common.cpp}!hal@{hal}}
+\index{hal@{hal}!GCS\_Common.cpp@{GCS\_Common.cpp}}
+\doxysubsubsection{\texorpdfstring{hal}{hal}}
+{\footnotesize\ttfamily const AP\+\_\+\+HAL\+::\+HAL\& hal\hspace{0.3cm}{\ttfamily [extern]}}
+

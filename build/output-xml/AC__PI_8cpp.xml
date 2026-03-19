@@ -1,0 +1,155 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.1" xml:lang="en-US">
+  <compounddef id="AC__PI_8cpp" kind="file" language="C++">
+    <compoundname>AC_PI.cpp</compoundname>
+    <includes local="no">AP_Math/AP_Math.h</includes>
+    <includes refid="AC__PI_8h" local="yes">AC_PI.h</includes>
+    <incdepgraph>
+      <node id="18">
+        <label>float.h</label>
+      </node>
+      <node id="13">
+        <label>StorageManager/StorageManager.h</label>
+      </node>
+      <node id="8">
+        <label>stdint.h</label>
+      </node>
+      <node id="9">
+        <label>cmath</label>
+      </node>
+      <node id="17">
+        <label>AP_Filesystem/AP_Filesystem_config.h</label>
+      </node>
+      <node id="3">
+        <label>AC_PI.h</label>
+        <link refid="AC__PI_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="15">
+        <label>AP_Param_config.h</label>
+        <link refid="AP__Param__config_8h"/>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>stddef.h</label>
+      </node>
+      <node id="7">
+        <label>string.h</label>
+      </node>
+      <node id="5">
+        <label>AP_Param/AP_Param.h</label>
+        <link refid="AP__Param_8h"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>AP_Math/AP_Math.h</label>
+      </node>
+      <node id="4">
+        <label>AP_Common/AP_Common.h</label>
+      </node>
+      <node id="14">
+        <label>AP_Scripting/AP_Scripting_config.h</label>
+      </node>
+      <node id="11">
+        <label>AP_HAL/AP_HAL.h</label>
+      </node>
+      <node id="1">
+        <label>/home/ywm/ardupilot/libraries/AC_PID/AC_PI.cpp</label>
+        <link refid="AC__PI_8cpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="10">
+        <label>type_traits</label>
+      </node>
+      <node id="12">
+        <label>AP_HAL/utility/RingBuffer.h</label>
+      </node>
+      <node id="16">
+        <label>AP_HAL/AP_HAL_Boards.h</label>
+      </node>
+    </incdepgraph>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="comment">/*</highlight></codeline>
+<codeline lineno="2"><highlight class="comment"><sp/><sp/>Generic<sp/>PI<sp/>algorithm<sp/>for<sp/>controllers<sp/>that<sp/>don&apos;t<sp/>need<sp/>filtering<sp/>(such<sp/>as<sp/>heaters)</highlight></codeline>
+<codeline lineno="3"><highlight class="comment">*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;AP_Math/AP_Math.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="AC__PI_8h" kindref="compound">AC_PI.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structAP__Param_1_1GroupInfo" kindref="compound">AP_Param::GroupInfo</ref><sp/><ref refid="classAC__PI_1a0a3827b5aa2675a32a5c0243afe1e174" kindref="member">AC_PI::var_info</ref>[]<sp/>=<sp/>{</highlight></codeline>
+<codeline lineno="9"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>@Param:<sp/>P</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>@DisplayName:<sp/>PID<sp/>Proportional<sp/>Gain</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>@Description:<sp/>P<sp/>Gain<sp/>which<sp/>produces<sp/>an<sp/>output<sp/>value<sp/>that<sp/>is<sp/>proportional<sp/>to<sp/>the<sp/>current<sp/>error<sp/>value</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="AP__Param_8h_1ae6f6624e36fa425cd5697c9fb76ce8f7" kindref="member">AP_GROUPINFO_FLAGS_DEFAULT_POINTER</ref>(</highlight><highlight class="stringliteral">&quot;P&quot;</highlight><highlight class="normal">,<sp/><sp/><sp/><sp/>1,<sp/><ref refid="classAC__PI" kindref="compound">AC_PI</ref>,<sp/>kP,<sp/>default_kp),</highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight></codeline>
+<codeline lineno="14"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>@Param:<sp/>I</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="15"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>@DisplayName:<sp/>PID<sp/>Integral<sp/>Gain</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="16"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>@Description:<sp/>I<sp/>Gain<sp/>which<sp/>produces<sp/>an<sp/>output<sp/>that<sp/>is<sp/>proportional<sp/>to<sp/>both<sp/>the<sp/>magnitude<sp/>and<sp/>the<sp/>duration<sp/>of<sp/>the<sp/>error</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="17"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="AP__Param_8h_1ae6f6624e36fa425cd5697c9fb76ce8f7" kindref="member">AP_GROUPINFO_FLAGS_DEFAULT_POINTER</ref>(</highlight><highlight class="stringliteral">&quot;I&quot;</highlight><highlight class="normal">,<sp/><sp/><sp/><sp/>2,<sp/><ref refid="classAC__PI" kindref="compound">AC_PI</ref>,<sp/>kI,<sp/>default_ki),</highlight></codeline>
+<codeline lineno="18"><highlight class="normal"></highlight></codeline>
+<codeline lineno="19"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>@Param:<sp/>IMAX</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="20"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>@DisplayName:<sp/>PID<sp/>Integral<sp/>Maximum</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="21"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>@Description:<sp/>The<sp/>maximum/minimum<sp/>value<sp/>that<sp/>the<sp/>I<sp/>term<sp/>can<sp/>output</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="22"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="AP__Param_8h_1ae6f6624e36fa425cd5697c9fb76ce8f7" kindref="member">AP_GROUPINFO_FLAGS_DEFAULT_POINTER</ref>(</highlight><highlight class="stringliteral">&quot;IMAX&quot;</highlight><highlight class="normal">,<sp/>3,<sp/><ref refid="classAC__PI" kindref="compound">AC_PI</ref>,<sp/>imax,<sp/>default_imax),</highlight></codeline>
+<codeline lineno="23"><highlight class="normal"></highlight></codeline>
+<codeline lineno="24"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="AP__Param_8h_1a0f9acb038a5283b964b862aea8cc5051" kindref="member">AP_GROUPEND</ref></highlight></codeline>
+<codeline lineno="25"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="26"><highlight class="normal"></highlight></codeline>
+<codeline lineno="27"><highlight class="normal"></highlight><highlight class="comment">//<sp/>Constructor</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="28"><highlight class="normal"><ref refid="classAC__PI_1a720a2b6af225959a43942276642f2b15" kindref="member">AC_PI::AC_PI</ref>(</highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/>initial_p,<sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/>initial_i,<sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/>initial_imax)<sp/>:</highlight></codeline>
+<codeline lineno="29"><highlight class="normal"><sp/><sp/><sp/><sp/>default_kp(initial_p),</highlight></codeline>
+<codeline lineno="30"><highlight class="normal"><sp/><sp/><sp/><sp/>default_ki(initial_i),</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"><sp/><sp/><sp/><sp/>default_imax(initial_imax)</highlight></codeline>
+<codeline lineno="32"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>load<sp/>parameter<sp/>values<sp/>from<sp/>eeprom</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="34"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAP__Param_1a5f6dcfce1c0a79cf5bd81283e22f3201" kindref="member">AP_Param::setup_object_defaults</ref>(</highlight><highlight class="keyword">this</highlight><highlight class="normal">,<sp/>var_info);</highlight></codeline>
+<codeline lineno="35"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="36"><highlight class="normal"></highlight></codeline>
+<codeline lineno="37"><highlight class="normal"></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="classAC__PI_1ac7bd0c9479a841931a53ceb4db4277e8" kindref="member">AC_PI::update</ref>(</highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/>measurement,<sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/>target,<sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/>dt)</highlight></codeline>
+<codeline lineno="38"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/>err<sp/>=<sp/>target<sp/>-<sp/>measurement;</highlight></codeline>
+<codeline lineno="40"><highlight class="normal"></highlight></codeline>
+<codeline lineno="41"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAC__PI_1a75e23a16ad6f602d5019b37b69b0a894" kindref="member">integrator</ref><sp/>+=<sp/><ref refid="classAC__PI_1aa0eadad30cf03a30397f60cfe10f7690" kindref="member">kI</ref><sp/>*<sp/>err<sp/>*<sp/>dt;</highlight></codeline>
+<codeline lineno="42"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAC__PI_1a75e23a16ad6f602d5019b37b69b0a894" kindref="member">integrator</ref><sp/>=<sp/>constrain_float(<ref refid="classAC__PI_1a75e23a16ad6f602d5019b37b69b0a894" kindref="member">integrator</ref>,<sp/>0,<sp/><ref refid="classAC__PI_1a06315ae4eaf7892319e9043ef187f747" kindref="member">imax</ref>);</highlight></codeline>
+<codeline lineno="43"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAC__PI_1af4584b868ef752eb056060a0fab946ac" kindref="member">output_P</ref><sp/>=<sp/><ref refid="classAC__PI_1aaa2cc91231213e4eebf75d8ddef68f4e" kindref="member">kP</ref><sp/>*<sp/>err;</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"></highlight></codeline>
+<codeline lineno="45"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classAC__PI_1af4584b868ef752eb056060a0fab946ac" kindref="member">output_P</ref><sp/>+<sp/><ref refid="classAC__PI_1a75e23a16ad6f602d5019b37b69b0a894" kindref="member">integrator</ref>;</highlight></codeline>
+<codeline lineno="46"><highlight class="normal">}</highlight></codeline>
+    </programlisting>
+    <location file="/home/ywm/ardupilot/libraries/AC_PID/AC_PI.cpp"/>
+  </compounddef>
+</doxygen>

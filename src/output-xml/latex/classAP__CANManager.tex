@@ -1,0 +1,270 @@
+\hypertarget{classAP__CANManager}{}\doxysection{AP\+\_\+\+CANManager Class Reference}
+\label{classAP__CANManager}\index{AP\_CANManager@{AP\_CANManager}}
+
+
+{\ttfamily \#include $<$AP\+\_\+\+CANManager.\+h$>$}
+
+\doxysubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{classAP__CANManager_1_1CANDriver__Params}{CANDriver\+\_\+\+Params}}
+\item 
+class \mbox{\hyperlink{classAP__CANManager_1_1CANIface__Params}{CANIface\+\_\+\+Params}}
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+enum \mbox{\hyperlink{classAP__CANManager_aea0c3373069abcaabb97e78ef23ac4d3}{Log\+Level}} \+: uint8\+\_\+t \{ \newline
+\mbox{\hyperlink{classAP__CANManager_aea0c3373069abcaabb97e78ef23ac4d3aef823dd7165598c2f1cdd43cfc03f7ef}{LOG\+\_\+\+NONE}}
+, \mbox{\hyperlink{classAP__CANManager_aea0c3373069abcaabb97e78ef23ac4d3a18d3ff4392201cc1c79c700e45e8beec}{LOG\+\_\+\+ERROR}}
+, \mbox{\hyperlink{classAP__CANManager_aea0c3373069abcaabb97e78ef23ac4d3a1b8adf397cae8b6b0258ed76f8219939}{LOG\+\_\+\+WARNING}}
+, \mbox{\hyperlink{classAP__CANManager_aea0c3373069abcaabb97e78ef23ac4d3ad9ad5308db1bc6ac332cffa70c88a51e}{LOG\+\_\+\+INFO}}
+, \newline
+\mbox{\hyperlink{classAP__CANManager_aea0c3373069abcaabb97e78ef23ac4d3acd095c08e3af4539a9e7949685a5069e}{LOG\+\_\+\+DEBUG}}
+ \}
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classAP__CANManager_ac4c76dd5d9c67732a69a818bf659145a}{AP\+\_\+\+CANManager}} ()
+\item 
+\mbox{\hyperlink{classAP__CANManager_a3682ca20fe1a1d5b981afc12be6747e5}{CLASS\+\_\+\+NO\+\_\+\+COPY}} (\mbox{\hyperlink{classAP__CANManager}{AP\+\_\+\+CANManager}})
+\item 
+\+\_\+\+\_\+\+INITFUNC\+\_\+\+\_\+ void \mbox{\hyperlink{classAP__CANManager_a30f50984289ac9a18911e5a437ac887e}{init}} (void)
+\item 
+bool \mbox{\hyperlink{classAP__CANManager_a5f92047a1b45904fc95fbd2a50d4197b}{register\+\_\+driver}} (\mbox{\hyperlink{classAP__CAN_adaf3bb393dc06aa807a0a3c4e339c465}{AP\+\_\+\+CAN\+::\+Protocol}} dtype, \mbox{\hyperlink{classAP__CANDriver}{AP\+\_\+\+CANDriver}} $\ast$driver)
+\item 
+bool \mbox{\hyperlink{classAP__CANManager_a89f480c303f0ef9233267ca05026395f}{register\+\_\+11bit\+\_\+driver}} (\mbox{\hyperlink{classAP__CAN_adaf3bb393dc06aa807a0a3c4e339c465}{AP\+\_\+\+CAN\+::\+Protocol}} dtype, CANSensor $\ast$sensor, uint8\+\_\+t \&driver\+\_\+index)
+\item 
+uint8\+\_\+t \mbox{\hyperlink{classAP__CANManager_aa80d75cb59e997583121d739e7bae001}{get\+\_\+num\+\_\+drivers}} (void) const
+\item 
+\mbox{\hyperlink{classAP__CANDriver}{AP\+\_\+\+CANDriver}} $\ast$ \mbox{\hyperlink{classAP__CANManager_a3a1c7f94d49ce5fc41a426d9712732f5}{get\+\_\+driver}} (uint8\+\_\+t i) const
+\item 
+\mbox{\hyperlink{classAP__CANManager_aea0c3373069abcaabb97e78ef23ac4d3}{Log\+Level}} \mbox{\hyperlink{classAP__CANManager_aba6cc361cae8e362a43a8f3fb2ec42a5}{get\+\_\+log\+\_\+level}} (void) const
+\item 
+void \mbox{\hyperlink{classAP__CANManager_af27ff566da8af2d1359c6acbd70a8ede}{log\+\_\+text}} (\mbox{\hyperlink{classAP__CANManager_aea0c3373069abcaabb97e78ef23ac4d3}{AP\+\_\+\+CANManager\+::\+Log\+Level}} loglevel, const char $\ast$tag, const char $\ast$fmt,...) FMT\+\_\+\+PRINTF(4
+\item 
+void void \mbox{\hyperlink{classAP__CANManager_aff0122efbfb941c0280aec661b56e2e8}{log\+\_\+retrieve}} (Expanding\+String \&str) const
+\item 
+\mbox{\hyperlink{classAP__CAN_adaf3bb393dc06aa807a0a3c4e339c465}{AP\+\_\+\+CAN\+::\+Protocol}} \mbox{\hyperlink{classAP__CANManager_ab2d0bb946ea3446712b6a8ff65b3b072}{get\+\_\+driver\+\_\+type}} (uint8\+\_\+t i) const
+\end{DoxyCompactItemize}
+\doxysubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static \mbox{\hyperlink{classAP__CANManager}{AP\+\_\+\+CANManager}} $\ast$ \mbox{\hyperlink{classAP__CANManager_af9f3027d1ac0fdb9bc988ddd245ec435}{get\+\_\+singleton}} ()
+\end{DoxyCompactItemize}
+\doxysubsection*{Static Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+static const struct \mbox{\hyperlink{structAP__Param_1_1GroupInfo}{AP\+\_\+\+Param\+::\+Group\+Info}} \mbox{\hyperlink{classAP__CANManager_a821e0b4d3d17715d7a1974b7b8833a80}{var\+\_\+info}} \mbox{[}$\,$\mbox{]}
+\end{DoxyCompactItemize}
+\doxysubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classAP__CANManager_1_1CANIface__Params}{CANIface\+\_\+\+Params}} \mbox{\hyperlink{classAP__CANManager_a8b25ac859889f5d94a5f8cbd8e108ddf}{\+\_\+interfaces}} \mbox{[}HAL\+\_\+\+NUM\+\_\+\+CAN\+\_\+\+IFACES\mbox{]}
+\item 
+\mbox{\hyperlink{classAP__CANDriver}{AP\+\_\+\+CANDriver}} $\ast$ \mbox{\hyperlink{classAP__CANManager_ae5f46d41a0914df274edc13bbf6c5e22}{\+\_\+drivers}} \mbox{[}HAL\+\_\+\+MAX\+\_\+\+CAN\+\_\+\+PROTOCOL\+\_\+\+DRIVERS\mbox{]}
+\item 
+\mbox{\hyperlink{classAP__CANManager_1_1CANDriver__Params}{CANDriver\+\_\+\+Params}} \mbox{\hyperlink{classAP__CANManager_a8ab018fef66b65e98740c5b9c14d4864}{\+\_\+drv\+\_\+param}} \mbox{[}HAL\+\_\+\+MAX\+\_\+\+CAN\+\_\+\+PROTOCOL\+\_\+\+DRIVERS\mbox{]}
+\item 
+\mbox{\hyperlink{classAP__CAN_adaf3bb393dc06aa807a0a3c4e339c465}{AP\+\_\+\+CAN\+::\+Protocol}} \mbox{\hyperlink{classAP__CANManager_a2e2c1a31d960b20d9adc438315b6a4f5}{\+\_\+driver\+\_\+type\+\_\+cache}} \mbox{[}HAL\+\_\+\+MAX\+\_\+\+CAN\+\_\+\+PROTOCOL\+\_\+\+DRIVERS\mbox{]}
+\item 
+AP\+\_\+\+Int8 \mbox{\hyperlink{classAP__CANManager_ac471c85917fe4b2acc8e201575059862}{\+\_\+loglevel}}
+\item 
+uint8\+\_\+t \mbox{\hyperlink{classAP__CANManager_a1092a8df832c4d4b5c654e75023de235}{\+\_\+num\+\_\+drivers}}
+\item 
+char $\ast$ \mbox{\hyperlink{classAP__CANManager_a47b808f9222dc8d93f510a0ef9854cbc}{\+\_\+log\+\_\+buf}}
+\item 
+uint32\+\_\+t \mbox{\hyperlink{classAP__CANManager_a4347fca81835a0606505c1b6a5206cf3}{\+\_\+log\+\_\+pos}}
+\item 
+HAL\+\_\+\+Semaphore \mbox{\hyperlink{classAP__CANManager_a60ac2723b790a1e26b2498bf06d75b1e}{\+\_\+sem}}
+\end{DoxyCompactItemize}
+\doxysubsection*{Static Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+static \mbox{\hyperlink{classAP__CANManager}{AP\+\_\+\+CANManager}} $\ast$ \mbox{\hyperlink{classAP__CANManager_a67e06c9bcfb4cc6eb4a0db4c0c0f3b20}{\+\_\+singleton}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Member Enumeration Documentation}
+\mbox{\Hypertarget{classAP__CANManager_aea0c3373069abcaabb97e78ef23ac4d3}\label{classAP__CANManager_aea0c3373069abcaabb97e78ef23ac4d3}} 
+\index{AP\_CANManager@{AP\_CANManager}!LogLevel@{LogLevel}}
+\index{LogLevel@{LogLevel}!AP\_CANManager@{AP\_CANManager}}
+\doxysubsubsection{\texorpdfstring{LogLevel}{LogLevel}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{classAP__CANManager_aea0c3373069abcaabb97e78ef23ac4d3}{AP\+\_\+\+CANManager\+::\+Log\+Level}} \+: uint8\+\_\+t}
+
+\begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{LOG\_NONE@{LOG\_NONE}!AP\_CANManager@{AP\_CANManager}}\index{AP\_CANManager@{AP\_CANManager}!LOG\_NONE@{LOG\_NONE}}}\mbox{\Hypertarget{classAP__CANManager_aea0c3373069abcaabb97e78ef23ac4d3aef823dd7165598c2f1cdd43cfc03f7ef}\label{classAP__CANManager_aea0c3373069abcaabb97e78ef23ac4d3aef823dd7165598c2f1cdd43cfc03f7ef}} 
+LOG\+\_\+\+NONE&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{LOG\_ERROR@{LOG\_ERROR}!AP\_CANManager@{AP\_CANManager}}\index{AP\_CANManager@{AP\_CANManager}!LOG\_ERROR@{LOG\_ERROR}}}\mbox{\Hypertarget{classAP__CANManager_aea0c3373069abcaabb97e78ef23ac4d3a18d3ff4392201cc1c79c700e45e8beec}\label{classAP__CANManager_aea0c3373069abcaabb97e78ef23ac4d3a18d3ff4392201cc1c79c700e45e8beec}} 
+LOG\+\_\+\+ERROR&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{LOG\_WARNING@{LOG\_WARNING}!AP\_CANManager@{AP\_CANManager}}\index{AP\_CANManager@{AP\_CANManager}!LOG\_WARNING@{LOG\_WARNING}}}\mbox{\Hypertarget{classAP__CANManager_aea0c3373069abcaabb97e78ef23ac4d3a1b8adf397cae8b6b0258ed76f8219939}\label{classAP__CANManager_aea0c3373069abcaabb97e78ef23ac4d3a1b8adf397cae8b6b0258ed76f8219939}} 
+LOG\+\_\+\+WARNING&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{LOG\_INFO@{LOG\_INFO}!AP\_CANManager@{AP\_CANManager}}\index{AP\_CANManager@{AP\_CANManager}!LOG\_INFO@{LOG\_INFO}}}\mbox{\Hypertarget{classAP__CANManager_aea0c3373069abcaabb97e78ef23ac4d3ad9ad5308db1bc6ac332cffa70c88a51e}\label{classAP__CANManager_aea0c3373069abcaabb97e78ef23ac4d3ad9ad5308db1bc6ac332cffa70c88a51e}} 
+LOG\+\_\+\+INFO&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{LOG\_DEBUG@{LOG\_DEBUG}!AP\_CANManager@{AP\_CANManager}}\index{AP\_CANManager@{AP\_CANManager}!LOG\_DEBUG@{LOG\_DEBUG}}}\mbox{\Hypertarget{classAP__CANManager_aea0c3373069abcaabb97e78ef23ac4d3acd095c08e3af4539a9e7949685a5069e}\label{classAP__CANManager_aea0c3373069abcaabb97e78ef23ac4d3acd095c08e3af4539a9e7949685a5069e}} 
+LOG\+\_\+\+DEBUG&\\
+\hline
+
+\end{DoxyEnumFields}
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classAP__CANManager_ac4c76dd5d9c67732a69a818bf659145a}\label{classAP__CANManager_ac4c76dd5d9c67732a69a818bf659145a}} 
+\index{AP\_CANManager@{AP\_CANManager}!AP\_CANManager@{AP\_CANManager}}
+\index{AP\_CANManager@{AP\_CANManager}!AP\_CANManager@{AP\_CANManager}}
+\doxysubsubsection{\texorpdfstring{AP\_CANManager()}{AP\_CANManager()}}
+{\footnotesize\ttfamily AP\+\_\+\+CANManager\+::\+AP\+\_\+\+CANManager (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classAP__CANManager_a3682ca20fe1a1d5b981afc12be6747e5}\label{classAP__CANManager_a3682ca20fe1a1d5b981afc12be6747e5}} 
+\index{AP\_CANManager@{AP\_CANManager}!CLASS\_NO\_COPY@{CLASS\_NO\_COPY}}
+\index{CLASS\_NO\_COPY@{CLASS\_NO\_COPY}!AP\_CANManager@{AP\_CANManager}}
+\doxysubsubsection{\texorpdfstring{CLASS\_NO\_COPY()}{CLASS\_NO\_COPY()}}
+{\footnotesize\ttfamily AP\+\_\+\+CANManager\+::\+CLASS\+\_\+\+NO\+\_\+\+COPY (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classAP__CANManager}{AP\+\_\+\+CANManager}}}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{classAP__CANManager_a3a1c7f94d49ce5fc41a426d9712732f5}\label{classAP__CANManager_a3a1c7f94d49ce5fc41a426d9712732f5}} 
+\index{AP\_CANManager@{AP\_CANManager}!get\_driver@{get\_driver}}
+\index{get\_driver@{get\_driver}!AP\_CANManager@{AP\_CANManager}}
+\doxysubsubsection{\texorpdfstring{get\_driver()}{get\_driver()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classAP__CANDriver}{AP\+\_\+\+CANDriver}}$\ast$ AP\+\_\+\+CANManager\+::get\+\_\+driver (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{i }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__CANManager_ab2d0bb946ea3446712b6a8ff65b3b072}\label{classAP__CANManager_ab2d0bb946ea3446712b6a8ff65b3b072}} 
+\index{AP\_CANManager@{AP\_CANManager}!get\_driver\_type@{get\_driver\_type}}
+\index{get\_driver\_type@{get\_driver\_type}!AP\_CANManager@{AP\_CANManager}}
+\doxysubsubsection{\texorpdfstring{get\_driver\_type()}{get\_driver\_type()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classAP__CAN_adaf3bb393dc06aa807a0a3c4e339c465}{AP\+\_\+\+CAN\+::\+Protocol}} AP\+\_\+\+CANManager\+::get\+\_\+driver\+\_\+type (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{i }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__CANManager_aba6cc361cae8e362a43a8f3fb2ec42a5}\label{classAP__CANManager_aba6cc361cae8e362a43a8f3fb2ec42a5}} 
+\index{AP\_CANManager@{AP\_CANManager}!get\_log\_level@{get\_log\_level}}
+\index{get\_log\_level@{get\_log\_level}!AP\_CANManager@{AP\_CANManager}}
+\doxysubsubsection{\texorpdfstring{get\_log\_level()}{get\_log\_level()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classAP__CANManager_aea0c3373069abcaabb97e78ef23ac4d3}{Log\+Level}} AP\+\_\+\+CANManager\+::get\+\_\+log\+\_\+level (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__CANManager_aa80d75cb59e997583121d739e7bae001}\label{classAP__CANManager_aa80d75cb59e997583121d739e7bae001}} 
+\index{AP\_CANManager@{AP\_CANManager}!get\_num\_drivers@{get\_num\_drivers}}
+\index{get\_num\_drivers@{get\_num\_drivers}!AP\_CANManager@{AP\_CANManager}}
+\doxysubsubsection{\texorpdfstring{get\_num\_drivers()}{get\_num\_drivers()}}
+{\footnotesize\ttfamily uint8\+\_\+t AP\+\_\+\+CANManager\+::get\+\_\+num\+\_\+drivers (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__CANManager_af9f3027d1ac0fdb9bc988ddd245ec435}\label{classAP__CANManager_af9f3027d1ac0fdb9bc988ddd245ec435}} 
+\index{AP\_CANManager@{AP\_CANManager}!get\_singleton@{get\_singleton}}
+\index{get\_singleton@{get\_singleton}!AP\_CANManager@{AP\_CANManager}}
+\doxysubsubsection{\texorpdfstring{get\_singleton()}{get\_singleton()}}
+{\footnotesize\ttfamily static \mbox{\hyperlink{classAP__CANManager}{AP\+\_\+\+CANManager}}$\ast$ AP\+\_\+\+CANManager\+::get\+\_\+singleton (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+\mbox{\Hypertarget{classAP__CANManager_a30f50984289ac9a18911e5a437ac887e}\label{classAP__CANManager_a30f50984289ac9a18911e5a437ac887e}} 
+\index{AP\_CANManager@{AP\_CANManager}!init@{init}}
+\index{init@{init}!AP\_CANManager@{AP\_CANManager}}
+\doxysubsubsection{\texorpdfstring{init()}{init()}}
+{\footnotesize\ttfamily void AP\+\_\+\+CANManager\+::init (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{classAP__CANManager_aff0122efbfb941c0280aec661b56e2e8}\label{classAP__CANManager_aff0122efbfb941c0280aec661b56e2e8}} 
+\index{AP\_CANManager@{AP\_CANManager}!log\_retrieve@{log\_retrieve}}
+\index{log\_retrieve@{log\_retrieve}!AP\_CANManager@{AP\_CANManager}}
+\doxysubsubsection{\texorpdfstring{log\_retrieve()}{log\_retrieve()}}
+{\footnotesize\ttfamily void AP\+\_\+\+CANManager\+::log\+\_\+retrieve (\begin{DoxyParamCaption}\item[{Expanding\+String \&}]{str }\end{DoxyParamCaption}) const}
+
+\mbox{\Hypertarget{classAP__CANManager_af27ff566da8af2d1359c6acbd70a8ede}\label{classAP__CANManager_af27ff566da8af2d1359c6acbd70a8ede}} 
+\index{AP\_CANManager@{AP\_CANManager}!log\_text@{log\_text}}
+\index{log\_text@{log\_text}!AP\_CANManager@{AP\_CANManager}}
+\doxysubsubsection{\texorpdfstring{log\_text()}{log\_text()}}
+{\footnotesize\ttfamily void AP\+\_\+\+CANManager\+::log\+\_\+text (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classAP__CANManager_aea0c3373069abcaabb97e78ef23ac4d3}{AP\+\_\+\+CANManager\+::\+Log\+Level}}}]{loglevel,  }\item[{const char $\ast$}]{tag,  }\item[{const char $\ast$}]{fmt,  }\item[{}]{... }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{classAP__CANManager_a89f480c303f0ef9233267ca05026395f}\label{classAP__CANManager_a89f480c303f0ef9233267ca05026395f}} 
+\index{AP\_CANManager@{AP\_CANManager}!register\_11bit\_driver@{register\_11bit\_driver}}
+\index{register\_11bit\_driver@{register\_11bit\_driver}!AP\_CANManager@{AP\_CANManager}}
+\doxysubsubsection{\texorpdfstring{register\_11bit\_driver()}{register\_11bit\_driver()}}
+{\footnotesize\ttfamily bool AP\+\_\+\+CANManager\+::register\+\_\+11bit\+\_\+driver (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classAP__CAN_adaf3bb393dc06aa807a0a3c4e339c465}{AP\+\_\+\+CAN\+::\+Protocol}}}]{dtype,  }\item[{CANSensor $\ast$}]{sensor,  }\item[{uint8\+\_\+t \&}]{driver\+\_\+index }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{classAP__CANManager_a5f92047a1b45904fc95fbd2a50d4197b}\label{classAP__CANManager_a5f92047a1b45904fc95fbd2a50d4197b}} 
+\index{AP\_CANManager@{AP\_CANManager}!register\_driver@{register\_driver}}
+\index{register\_driver@{register\_driver}!AP\_CANManager@{AP\_CANManager}}
+\doxysubsubsection{\texorpdfstring{register\_driver()}{register\_driver()}}
+{\footnotesize\ttfamily bool AP\+\_\+\+CANManager\+::register\+\_\+driver (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classAP__CAN_adaf3bb393dc06aa807a0a3c4e339c465}{AP\+\_\+\+CAN\+::\+Protocol}}}]{dtype,  }\item[{\mbox{\hyperlink{classAP__CANDriver}{AP\+\_\+\+CANDriver}} $\ast$}]{driver }\end{DoxyParamCaption})}
+
+
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{classAP__CANManager_a2e2c1a31d960b20d9adc438315b6a4f5}\label{classAP__CANManager_a2e2c1a31d960b20d9adc438315b6a4f5}} 
+\index{AP\_CANManager@{AP\_CANManager}!\_driver\_type\_cache@{\_driver\_type\_cache}}
+\index{\_driver\_type\_cache@{\_driver\_type\_cache}!AP\_CANManager@{AP\_CANManager}}
+\doxysubsubsection{\texorpdfstring{\_driver\_type\_cache}{\_driver\_type\_cache}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classAP__CAN_adaf3bb393dc06aa807a0a3c4e339c465}{AP\+\_\+\+CAN\+::\+Protocol}} AP\+\_\+\+CANManager\+::\+\_\+driver\+\_\+type\+\_\+cache\mbox{[}HAL\+\_\+\+MAX\+\_\+\+CAN\+\_\+\+PROTOCOL\+\_\+\+DRIVERS\mbox{]}\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__CANManager_ae5f46d41a0914df274edc13bbf6c5e22}\label{classAP__CANManager_ae5f46d41a0914df274edc13bbf6c5e22}} 
+\index{AP\_CANManager@{AP\_CANManager}!\_drivers@{\_drivers}}
+\index{\_drivers@{\_drivers}!AP\_CANManager@{AP\_CANManager}}
+\doxysubsubsection{\texorpdfstring{\_drivers}{\_drivers}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classAP__CANDriver}{AP\+\_\+\+CANDriver}}$\ast$ AP\+\_\+\+CANManager\+::\+\_\+drivers\mbox{[}HAL\+\_\+\+MAX\+\_\+\+CAN\+\_\+\+PROTOCOL\+\_\+\+DRIVERS\mbox{]}\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__CANManager_a8ab018fef66b65e98740c5b9c14d4864}\label{classAP__CANManager_a8ab018fef66b65e98740c5b9c14d4864}} 
+\index{AP\_CANManager@{AP\_CANManager}!\_drv\_param@{\_drv\_param}}
+\index{\_drv\_param@{\_drv\_param}!AP\_CANManager@{AP\_CANManager}}
+\doxysubsubsection{\texorpdfstring{\_drv\_param}{\_drv\_param}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classAP__CANManager_1_1CANDriver__Params}{CANDriver\+\_\+\+Params}} AP\+\_\+\+CANManager\+::\+\_\+drv\+\_\+param\mbox{[}HAL\+\_\+\+MAX\+\_\+\+CAN\+\_\+\+PROTOCOL\+\_\+\+DRIVERS\mbox{]}\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__CANManager_a8b25ac859889f5d94a5f8cbd8e108ddf}\label{classAP__CANManager_a8b25ac859889f5d94a5f8cbd8e108ddf}} 
+\index{AP\_CANManager@{AP\_CANManager}!\_interfaces@{\_interfaces}}
+\index{\_interfaces@{\_interfaces}!AP\_CANManager@{AP\_CANManager}}
+\doxysubsubsection{\texorpdfstring{\_interfaces}{\_interfaces}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classAP__CANManager_1_1CANIface__Params}{CANIface\+\_\+\+Params}} AP\+\_\+\+CANManager\+::\+\_\+interfaces\mbox{[}HAL\+\_\+\+NUM\+\_\+\+CAN\+\_\+\+IFACES\mbox{]}\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__CANManager_a47b808f9222dc8d93f510a0ef9854cbc}\label{classAP__CANManager_a47b808f9222dc8d93f510a0ef9854cbc}} 
+\index{AP\_CANManager@{AP\_CANManager}!\_log\_buf@{\_log\_buf}}
+\index{\_log\_buf@{\_log\_buf}!AP\_CANManager@{AP\_CANManager}}
+\doxysubsubsection{\texorpdfstring{\_log\_buf}{\_log\_buf}}
+{\footnotesize\ttfamily char$\ast$ AP\+\_\+\+CANManager\+::\+\_\+log\+\_\+buf\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__CANManager_a4347fca81835a0606505c1b6a5206cf3}\label{classAP__CANManager_a4347fca81835a0606505c1b6a5206cf3}} 
+\index{AP\_CANManager@{AP\_CANManager}!\_log\_pos@{\_log\_pos}}
+\index{\_log\_pos@{\_log\_pos}!AP\_CANManager@{AP\_CANManager}}
+\doxysubsubsection{\texorpdfstring{\_log\_pos}{\_log\_pos}}
+{\footnotesize\ttfamily uint32\+\_\+t AP\+\_\+\+CANManager\+::\+\_\+log\+\_\+pos\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__CANManager_ac471c85917fe4b2acc8e201575059862}\label{classAP__CANManager_ac471c85917fe4b2acc8e201575059862}} 
+\index{AP\_CANManager@{AP\_CANManager}!\_loglevel@{\_loglevel}}
+\index{\_loglevel@{\_loglevel}!AP\_CANManager@{AP\_CANManager}}
+\doxysubsubsection{\texorpdfstring{\_loglevel}{\_loglevel}}
+{\footnotesize\ttfamily AP\+\_\+\+Int8 AP\+\_\+\+CANManager\+::\+\_\+loglevel\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__CANManager_a1092a8df832c4d4b5c654e75023de235}\label{classAP__CANManager_a1092a8df832c4d4b5c654e75023de235}} 
+\index{AP\_CANManager@{AP\_CANManager}!\_num\_drivers@{\_num\_drivers}}
+\index{\_num\_drivers@{\_num\_drivers}!AP\_CANManager@{AP\_CANManager}}
+\doxysubsubsection{\texorpdfstring{\_num\_drivers}{\_num\_drivers}}
+{\footnotesize\ttfamily uint8\+\_\+t AP\+\_\+\+CANManager\+::\+\_\+num\+\_\+drivers\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__CANManager_a60ac2723b790a1e26b2498bf06d75b1e}\label{classAP__CANManager_a60ac2723b790a1e26b2498bf06d75b1e}} 
+\index{AP\_CANManager@{AP\_CANManager}!\_sem@{\_sem}}
+\index{\_sem@{\_sem}!AP\_CANManager@{AP\_CANManager}}
+\doxysubsubsection{\texorpdfstring{\_sem}{\_sem}}
+{\footnotesize\ttfamily HAL\+\_\+\+Semaphore AP\+\_\+\+CANManager\+::\+\_\+sem\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__CANManager_a67e06c9bcfb4cc6eb4a0db4c0c0f3b20}\label{classAP__CANManager_a67e06c9bcfb4cc6eb4a0db4c0c0f3b20}} 
+\index{AP\_CANManager@{AP\_CANManager}!\_singleton@{\_singleton}}
+\index{\_singleton@{\_singleton}!AP\_CANManager@{AP\_CANManager}}
+\doxysubsubsection{\texorpdfstring{\_singleton}{\_singleton}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classAP__CANManager}{AP\+\_\+\+CANManager}} $\ast$ AP\+\_\+\+CANManager\+::\+\_\+singleton\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__CANManager_a821e0b4d3d17715d7a1974b7b8833a80}\label{classAP__CANManager_a821e0b4d3d17715d7a1974b7b8833a80}} 
+\index{AP\_CANManager@{AP\_CANManager}!var\_info@{var\_info}}
+\index{var\_info@{var\_info}!AP\_CANManager@{AP\_CANManager}}
+\doxysubsubsection{\texorpdfstring{var\_info}{var\_info}}
+{\footnotesize\ttfamily const \mbox{\hyperlink{structAP__Param_1_1GroupInfo}{AP\+\_\+\+Param\+::\+Group\+Info}} AP\+\_\+\+CANManager\+::var\+\_\+info\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+/home/ywm/ardupilot/libraries/\+AP\+\_\+\+CANManager/\mbox{\hyperlink{AP__CANManager_8h}{AP\+\_\+\+CANManager.\+h}}\item 
+/home/ywm/ardupilot/libraries/\+AP\+\_\+\+CANManager/\mbox{\hyperlink{AP__CANManager_8cpp}{AP\+\_\+\+CANManager.\+cpp}}\end{DoxyCompactItemize}

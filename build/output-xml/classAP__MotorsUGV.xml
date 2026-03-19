@@ -1,0 +1,1791 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.1" xml:lang="en-US">
+  <compounddef id="classAP__MotorsUGV" kind="class" language="C++" prot="public">
+    <compoundname>AP_MotorsUGV</compoundname>
+    <includes refid="AP__MotorsUGV_8h" local="no">AP_MotorsUGV.h</includes>
+    <innerclass refid="structAP__MotorsUGV_1_1AP__MotorsUGV__limit" prot="public">AP_MotorsUGV::AP_MotorsUGV_limit</innerclass>
+    <innerclass refid="structAP__MotorsUGV_1_1ReverseThrottle" prot="private">AP_MotorsUGV::ReverseThrottle</innerclass>
+      <sectiondef kind="public-type">
+      <memberdef kind="enum" id="classAP__MotorsUGV_1a3f57c8a316743b33c1a513fd5ffc2c4a" prot="public" static="no" strong="no">
+        <type></type>
+        <name>motor_test_order</name>
+        <enumvalue id="classAP__MotorsUGV_1a3f57c8a316743b33c1a513fd5ffc2c4aa0cae54d5256db765ee1d95ceb638638e" prot="public">
+          <name>MOTOR_TEST_THROTTLE</name>
+          <initializer>= 1</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAP__MotorsUGV_1a3f57c8a316743b33c1a513fd5ffc2c4aa34d5c0fe61f953eef03d85aa35ffc498" prot="public">
+          <name>MOTOR_TEST_STEERING</name>
+          <initializer>= 2</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAP__MotorsUGV_1a3f57c8a316743b33c1a513fd5ffc2c4aab369237f35aa9df97e162cdda12d80bc" prot="public">
+          <name>MOTOR_TEST_THROTTLE_LEFT</name>
+          <initializer>= 3</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAP__MotorsUGV_1a3f57c8a316743b33c1a513fd5ffc2c4aaf990a43d195b02b25a2347b211345b2e" prot="public">
+          <name>MOTOR_TEST_THROTTLE_RIGHT</name>
+          <initializer>= 4</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAP__MotorsUGV_1a3f57c8a316743b33c1a513fd5ffc2c4aa7b8a18b0f88a468b5df77a1c9f2011ac" prot="public">
+          <name>MOTOR_TEST_MAINSAIL</name>
+          <initializer>= 5</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAP__MotorsUGV_1a3f57c8a316743b33c1a513fd5ffc2c4aa0fd805669e357a44afda70af63002352" prot="public">
+          <name>MOTOR_TEST_LAST</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="16" column="5" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" bodystart="16" bodyend="23"/>
+      </memberdef>
+      <memberdef kind="enum" id="classAP__MotorsUGV_1a39112be7cfaa9679ae45c5014aeb63bc" prot="public" static="no" strong="no">
+        <type></type>
+        <name>frame_type</name>
+        <enumvalue id="classAP__MotorsUGV_1a39112be7cfaa9679ae45c5014aeb63bca32848fe6cc0e74cad4866a95e214cc48" prot="public">
+          <name>FRAME_TYPE_UNDEFINED</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAP__MotorsUGV_1a39112be7cfaa9679ae45c5014aeb63bca26288a6a28b4c213cd669493d7d45292" prot="public">
+          <name>FRAME_TYPE_OMNI3</name>
+          <initializer>= 1</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAP__MotorsUGV_1a39112be7cfaa9679ae45c5014aeb63bcad5af86b1581f6215d2306f3604c91af0" prot="public">
+          <name>FRAME_TYPE_OMNIX</name>
+          <initializer>= 2</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAP__MotorsUGV_1a39112be7cfaa9679ae45c5014aeb63bca927f6f4ade5de8c4f5f126b0790fe2b9" prot="public">
+          <name>FRAME_TYPE_OMNIPLUS</name>
+          <initializer>= 3</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAP__MotorsUGV_1a39112be7cfaa9679ae45c5014aeb63bcab9776a743ce36a30437df6e2fd4643af" prot="public">
+          <name>FRAME_TYPE_OMNI3MECANUM</name>
+          <initializer>= 4</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="26" column="5" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" bodystart="26" bodyend="32"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="private-type">
+      <memberdef kind="enum" id="classAP__MotorsUGV_1afecd68436277d134a92bc06a81d0d2c2" prot="private" static="no" strong="no">
+        <type></type>
+        <name>PWMType</name>
+        <enumvalue id="classAP__MotorsUGV_1afecd68436277d134a92bc06a81d0d2c2ac459a9143b5f5ba5fbb5bc911517fd61" prot="private">
+          <name>NORMAL</name>
+          <initializer>= 0</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAP__MotorsUGV_1afecd68436277d134a92bc06a81d0d2c2abc0097a7bbb813451a3831edc3712f28" prot="private">
+          <name>ONESHOT</name>
+          <initializer>= 1</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAP__MotorsUGV_1afecd68436277d134a92bc06a81d0d2c2a9d5ddd3f72f3c6b61c0d5a27bbb01fc8" prot="private">
+          <name>ONESHOT125</name>
+          <initializer>= 2</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAP__MotorsUGV_1afecd68436277d134a92bc06a81d0d2c2af70f8747399bcc13cde98b009f772123" prot="private">
+          <name>BRUSHED_WITH_RELAY</name>
+          <initializer>= 3</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAP__MotorsUGV_1afecd68436277d134a92bc06a81d0d2c2a960fb974a5e641d7e8629a56765448b5" prot="private">
+          <name>BRUSHED_BIPOLAR</name>
+          <initializer>= 4</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAP__MotorsUGV_1afecd68436277d134a92bc06a81d0d2c2aa50f166bdc6d0931147dade9d4d415f9" prot="private">
+          <name>DSHOT150</name>
+          <initializer>= 5</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAP__MotorsUGV_1afecd68436277d134a92bc06a81d0d2c2acda6e731025af54b32254e79d07c7a80" prot="private">
+          <name>DSHOT300</name>
+          <initializer>= 6</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAP__MotorsUGV_1afecd68436277d134a92bc06a81d0d2c2acdf16394cbfec22ec9e11d206a9bf4b9" prot="private">
+          <name>DSHOT600</name>
+          <initializer>= 7</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAP__MotorsUGV_1afecd68436277d134a92bc06a81d0d2c2ad36d973bc6956868c98b44e4c76c6f30" prot="private">
+          <name>DSHOT1200</name>
+          <initializer>= 8</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="135" column="5" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" bodystart="135" bodyend="145"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-attrib">
+      <memberdef kind="variable" id="classAP__MotorsUGV_1a88abdedf1b1220d748e4a5dc595bcdba" prot="public" static="no" mutable="no">
+        <type>struct <ref refid="structAP__MotorsUGV_1_1AP__MotorsUGV__limit" kindref="compound">AP_MotorsUGV::AP_MotorsUGV_limit</ref></type>
+        <definition>struct AP_MotorsUGV::AP_MotorsUGV_limit AP_MotorsUGV::limit</definition>
+        <argsstring></argsstring>
+        <name>limit</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="128" column="11"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="classAP__MotorsUGV_1ab1d1490b3786f9b000f48cb3ecea6b1b" prot="public" static="yes" mutable="no">
+        <type>const struct <ref refid="structAP__Param_1_1GroupInfo" kindref="compound">AP_Param::GroupInfo</ref></type>
+        <definition>const AP_Param::GroupInfo AP_MotorsUGV::var_info</definition>
+        <argsstring>[]</argsstring>
+        <name>var_info</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="120" column="10" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" bodystart="131" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classAP__MotorsUGV_1a4dd27ce2264b533cdefd6f071d9444c6" prot="private" static="no" mutable="no">
+        <type>AP_WheelRateControl &amp;</type>
+        <definition>AP_WheelRateControl&amp; AP_MotorsUGV::_rate_controller</definition>
+        <argsstring></argsstring>
+        <name>_rate_controller</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="205" column="25" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" bodystart="205" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__MotorsUGV_1ab33a40ca42efb7032c3abb8e57721aa4" prot="private" static="no" mutable="no">
+        <type>AP_Int8</type>
+        <definition>AP_Int8 AP_MotorsUGV::_pwm_type</definition>
+        <argsstring></argsstring>
+        <name>_pwm_type</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="210" column="13" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" bodystart="210" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__MotorsUGV_1acc8aac8396cac4090cbb12832668eaca" prot="private" static="no" mutable="no">
+        <type>AP_Int8</type>
+        <definition>AP_Int8 AP_MotorsUGV::_pwm_freq</definition>
+        <argsstring></argsstring>
+        <name>_pwm_freq</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="211" column="13" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" bodystart="211" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__MotorsUGV_1a8b1c592622478d3b9ce90b11cfdb7c00" prot="private" static="no" mutable="no">
+        <type>AP_Int8</type>
+        <definition>AP_Int8 AP_MotorsUGV::_disarm_disable_pwm</definition>
+        <argsstring></argsstring>
+        <name>_disarm_disable_pwm</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="212" column="13" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" bodystart="212" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__MotorsUGV_1afcbfb99a2b4f6ef9709e32e1b3ba8c8a" prot="private" static="no" mutable="no">
+        <type>AP_Int16</type>
+        <definition>AP_Int16 AP_MotorsUGV::_slew_rate</definition>
+        <argsstring></argsstring>
+        <name>_slew_rate</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="213" column="14" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" bodystart="213" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__MotorsUGV_1ad34c71675d53bb34a38e363889110ebe" prot="private" static="no" mutable="no">
+        <type>AP_Int8</type>
+        <definition>AP_Int8 AP_MotorsUGV::_throttle_min</definition>
+        <argsstring></argsstring>
+        <name>_throttle_min</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="214" column="13" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" bodystart="214" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__MotorsUGV_1a1899ae8b286e235041609a84cc0f9d8d" prot="private" static="no" mutable="no">
+        <type>AP_Int8</type>
+        <definition>AP_Int8 AP_MotorsUGV::_throttle_max</definition>
+        <argsstring></argsstring>
+        <name>_throttle_max</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="215" column="13" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" bodystart="215" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__MotorsUGV_1aa977c3fdbdac7136e7926d78d9b8385d" prot="private" static="no" mutable="no">
+        <type>AP_Float</type>
+        <definition>AP_Float AP_MotorsUGV::_thrust_curve_expo</definition>
+        <argsstring></argsstring>
+        <name>_thrust_curve_expo</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="216" column="14" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" bodystart="216" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__MotorsUGV_1a27c52a892e7e27ddc9eee848380d07bf" prot="private" static="no" mutable="no">
+        <type>AP_Float</type>
+        <definition>AP_Float AP_MotorsUGV::_thrust_asymmetry</definition>
+        <argsstring></argsstring>
+        <name>_thrust_asymmetry</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="217" column="14" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" bodystart="217" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__MotorsUGV_1a399fad8e84efcc630fe4bc204e001968" prot="private" static="no" mutable="no">
+        <type>AP_Float</type>
+        <definition>AP_Float AP_MotorsUGV::_vector_angle_max</definition>
+        <argsstring></argsstring>
+        <name>_vector_angle_max</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="218" column="14" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" bodystart="218" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__MotorsUGV_1a0c591a188874e128abf70a7404759caf" prot="private" static="no" mutable="no">
+        <type>AP_Float</type>
+        <definition>AP_Float AP_MotorsUGV::_speed_scale_base</definition>
+        <argsstring></argsstring>
+        <name>_speed_scale_base</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="219" column="14" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" bodystart="219" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__MotorsUGV_1af272ea8de4bb4050b92731609248f24a" prot="private" static="no" mutable="no">
+        <type>AP_Float</type>
+        <definition>AP_Float AP_MotorsUGV::_steering_throttle_mix</definition>
+        <argsstring></argsstring>
+        <name>_steering_throttle_mix</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="220" column="14" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" bodystart="220" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__MotorsUGV_1a933590b575e5fcf93673642f306a227a" prot="private" static="no" mutable="no">
+        <type>AP_Float</type>
+        <definition>AP_Float AP_MotorsUGV::_reverse_delay</definition>
+        <argsstring></argsstring>
+        <name>_reverse_delay</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="221" column="14" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" bodystart="221" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__MotorsUGV_1abc83243bd3a833250244f5dcd8ad78ca" prot="private" static="no" mutable="no">
+        <type>AP_Float</type>
+        <definition>AP_Float AP_MotorsUGV::_batt_power_time_constant</definition>
+        <argsstring></argsstring>
+        <name>_batt_power_time_constant</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="222" column="14" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" bodystart="222" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__MotorsUGV_1a44a5b389f5f47e42bffac0dc5acb4f6b" prot="private" static="no" mutable="no">
+        <type>float</type>
+        <definition>float AP_MotorsUGV::_steering</definition>
+        <argsstring></argsstring>
+        <name>_steering</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="225" column="13" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" bodystart="225" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__MotorsUGV_1a92a62eaaf0df1e20247b06fe456f298c" prot="private" static="no" mutable="no">
+        <type>float</type>
+        <definition>float AP_MotorsUGV::_throttle</definition>
+        <argsstring></argsstring>
+        <name>_throttle</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="226" column="13" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" bodystart="226" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__MotorsUGV_1a16f779fadf5c976587d51d9fd02d00da" prot="private" static="no" mutable="no">
+        <type>float</type>
+        <definition>float AP_MotorsUGV::_throttle_prev</definition>
+        <argsstring></argsstring>
+        <name>_throttle_prev</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="227" column="13" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" bodystart="227" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__MotorsUGV_1aba515c0d47b2dcd93a4a7a06b3280404" prot="private" static="no" mutable="no">
+        <type>float</type>
+        <definition>float AP_MotorsUGV::_throttle_limit</definition>
+        <argsstring></argsstring>
+        <name>_throttle_limit</name>
+        <initializer>= 1.0f</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="228" column="13" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" bodystart="228" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__MotorsUGV_1a863105d4e480d2f916b545076db31bf2" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool AP_MotorsUGV::_scale_steering</definition>
+        <argsstring></argsstring>
+        <name>_scale_steering</name>
+        <initializer>= true</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="229" column="13" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" bodystart="229" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__MotorsUGV_1afb6ba2ed5993134dd5be96bd52c15f41" prot="private" static="no" mutable="no">
+        <type>float</type>
+        <definition>float AP_MotorsUGV::_lateral</definition>
+        <argsstring></argsstring>
+        <name>_lateral</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="230" column="13" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" bodystart="230" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__MotorsUGV_1a58e5a82ba46fdc153af9f218f82ec537" prot="private" static="no" mutable="no">
+        <type>float</type>
+        <definition>float AP_MotorsUGV::_roll</definition>
+        <argsstring></argsstring>
+        <name>_roll</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="231" column="13" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" bodystart="231" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__MotorsUGV_1a71c35953b77d745524e249daeb4859a4" prot="private" static="no" mutable="no">
+        <type>float</type>
+        <definition>float AP_MotorsUGV::_pitch</definition>
+        <argsstring></argsstring>
+        <name>_pitch</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="232" column="13" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" bodystart="232" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__MotorsUGV_1a6eacfd575127dce150089c5ece89a253" prot="private" static="no" mutable="no">
+        <type>float</type>
+        <definition>float AP_MotorsUGV::_walking_height</definition>
+        <argsstring></argsstring>
+        <name>_walking_height</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="233" column="13" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" bodystart="233" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__MotorsUGV_1a1ffd5739c17022c664080ea128810fd3" prot="private" static="no" mutable="no">
+        <type>float</type>
+        <definition>float AP_MotorsUGV::_mainsail</definition>
+        <argsstring></argsstring>
+        <name>_mainsail</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="234" column="13" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" bodystart="234" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__MotorsUGV_1a297e34207c9bc335318c9f1698b7ee85" prot="private" static="no" mutable="no">
+        <type>float</type>
+        <definition>float AP_MotorsUGV::_wingsail</definition>
+        <argsstring></argsstring>
+        <name>_wingsail</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="235" column="13" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" bodystart="235" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__MotorsUGV_1a1236ffe326fed8e0299a2e67e65d9dc7" prot="private" static="no" mutable="no">
+        <type>float</type>
+        <definition>float AP_MotorsUGV::_mast_rotation</definition>
+        <argsstring></argsstring>
+        <name>_mast_rotation</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="236" column="13" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" bodystart="236" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__MotorsUGV_1a96b40cb1f4f6e535a7922a7df4ba6e06" prot="private" static="no" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t AP_MotorsUGV::_motor_mask</definition>
+        <argsstring></argsstring>
+        <name>_motor_mask</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="237" column="14" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" bodystart="237" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__MotorsUGV_1a8fc45391d0e3ca2206741af6cc314b53" prot="private" static="no" mutable="no">
+        <type><ref refid="classAP__MotorsUGV_1a39112be7cfaa9679ae45c5014aeb63bc" kindref="member">frame_type</ref></type>
+        <definition>frame_type AP_MotorsUGV::_frame_type</definition>
+        <argsstring></argsstring>
+        <name>_frame_type</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="238" column="16" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" bodystart="238" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__MotorsUGV_1a39ec5ee1f11ac2fcca1eedd4ebf381f4" prot="private" static="no" mutable="no">
+        <type>float</type>
+        <definition>float AP_MotorsUGV::_throttle_factor[AP_MOTORS_NUM_MOTORS_MAX]</definition>
+        <argsstring>[AP_MOTORS_NUM_MOTORS_MAX]</argsstring>
+        <name>_throttle_factor</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="241" column="13" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" bodystart="241" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__MotorsUGV_1a87b1939a9b432aaca7f0a9cc96ebcc8e" prot="private" static="no" mutable="no">
+        <type>float</type>
+        <definition>float AP_MotorsUGV::_steering_factor[AP_MOTORS_NUM_MOTORS_MAX]</definition>
+        <argsstring>[AP_MOTORS_NUM_MOTORS_MAX]</argsstring>
+        <name>_steering_factor</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="242" column="13" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" bodystart="242" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__MotorsUGV_1a982e43b7116337c7dfd900bf7c4c9302" prot="private" static="no" mutable="no">
+        <type>float</type>
+        <definition>float AP_MotorsUGV::_lateral_factor[AP_MOTORS_NUM_MOTORS_MAX]</definition>
+        <argsstring>[AP_MOTORS_NUM_MOTORS_MAX]</argsstring>
+        <name>_lateral_factor</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="243" column="13" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" bodystart="243" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__MotorsUGV_1a435c1d9805d846f9d6989d65c0203697" prot="private" static="no" mutable="no">
+        <type>uint8_t</type>
+        <definition>uint8_t AP_MotorsUGV::_motors_num</definition>
+        <argsstring></argsstring>
+        <name>_motors_num</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="244" column="15" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" bodystart="244" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__MotorsUGV_1a960aaf3348c109e73c28d6749e73eac5" prot="private" static="no" mutable="no">
+        <type>struct <ref refid="structAP__MotorsUGV_1_1ReverseThrottle" kindref="compound">AP_MotorsUGV::ReverseThrottle</ref></type>
+        <definition>struct AP_MotorsUGV::ReverseThrottle AP_MotorsUGV::rev_delay_throttle</definition>
+        <argsstring></argsstring>
+        <name>rev_delay_throttle</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="255" column="24"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__MotorsUGV_1aff91fd6f3c3195d4d9ebb4a46731f326" prot="private" static="no" mutable="no">
+        <type>struct <ref refid="structAP__MotorsUGV_1_1ReverseThrottle" kindref="compound">AP_MotorsUGV::ReverseThrottle</ref></type>
+        <definition>struct AP_MotorsUGV::ReverseThrottle AP_MotorsUGV::rev_delay_throttleLeft</definition>
+        <argsstring></argsstring>
+        <name>rev_delay_throttleLeft</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="255" column="47"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__MotorsUGV_1a0811f4ec1dde740d17b9cbb10958772e" prot="private" static="no" mutable="no">
+        <type>struct <ref refid="structAP__MotorsUGV_1_1ReverseThrottle" kindref="compound">AP_MotorsUGV::ReverseThrottle</ref></type>
+        <definition>struct AP_MotorsUGV::ReverseThrottle AP_MotorsUGV::rev_delay_throttleRight</definition>
+        <argsstring></argsstring>
+        <name>rev_delay_throttleRight</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="255" column="71"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classAP__MotorsUGV_1a57fb04e0223dc86ef38e04e0190c19ed" prot="private" static="yes" mutable="no">
+        <type>const int8_t</type>
+        <definition>const int8_t AP_MotorsUGV::AP_MOTORS_NUM_MOTORS_MAX</definition>
+        <argsstring></argsstring>
+        <name>AP_MOTORS_NUM_MOTORS_MAX</name>
+        <initializer>= 4</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="207" column="25" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" bodystart="207" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__MotorsUGV_1a5b611f284a2c2cd3e9b6aaf98f10c74b" prot="private" static="yes" mutable="no">
+        <type><ref refid="classAP__MotorsUGV" kindref="compound">AP_MotorsUGV</ref> *</type>
+        <definition>AP_MotorsUGV * AP_MotorsUGV::_singleton</definition>
+        <argsstring></argsstring>
+        <name>_singleton</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="257" column="25" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" bodystart="257" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="classAP__MotorsUGV_1a99fd777fbb4bd462c5446991b96f68f9" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AP_MotorsUGV::AP_MotorsUGV</definition>
+        <argsstring>(AP_WheelRateControl &amp;rate_controller)</argsstring>
+        <name>AP_MotorsUGV</name>
+        <param>
+          <type>AP_WheelRateControl &amp;</type>
+          <declname>rate_controller</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="11" column="5" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.cpp" bodystart="145" bodyend="150"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__MotorsUGV_1a1c5e16c084e3a1b2255bdfea8a7efb71" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_MotorsUGV::init</definition>
+        <argsstring>(uint8_t ftype)</argsstring>
+        <name>init</name>
+        <param>
+          <type>uint8_t</type>
+          <declname>ftype</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="35" column="10" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.cpp" bodystart="152" bodyend="170"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__MotorsUGV_1ab02978771c0241b8823dc616a2121f19" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_MotorsUGV::active</definition>
+        <argsstring>() const</argsstring>
+        <name>active</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="38" column="10" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.cpp" bodystart="1228" bodyend="1246"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__MotorsUGV_1ab9980d91aa26e0e8c4ccac7f666e2fe3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_MotorsUGV::setup_safety_output</definition>
+        <argsstring>()</argsstring>
+        <name>setup_safety_output</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="41" column="10" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.cpp" bodystart="200" bodyend="214"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__MotorsUGV_1a702499ded67a098a022e3457279c30db" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_MotorsUGV::setup_servo_output</definition>
+        <argsstring>()</argsstring>
+        <name>setup_servo_output</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="44" column="10" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.cpp" bodystart="217" bodyend="242"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__MotorsUGV_1ab4374f3262930fa94b7e3209dced5001" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>float</type>
+        <definition>float AP_MotorsUGV::get_steering</definition>
+        <argsstring>() const</argsstring>
+        <name>get_steering</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="49" column="11" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" bodystart="49" bodyend="49"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__MotorsUGV_1ad962f64af80f94519b7e5de9f2973046" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_MotorsUGV::set_steering</definition>
+        <argsstring>(float steering, bool apply_scaling=true)</argsstring>
+        <name>set_steering</name>
+        <param>
+          <type>float</type>
+          <declname>steering</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>apply_scaling</declname>
+          <defval>true</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="50" column="10" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.cpp" bodystart="247" bodyend="251"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__MotorsUGV_1a54d9d572b65b97f03c1db8484b896118" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>float</type>
+        <definition>float AP_MotorsUGV::get_throttle</definition>
+        <argsstring>() const</argsstring>
+        <name>get_throttle</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="53" column="11" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" bodystart="53" bodyend="53"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__MotorsUGV_1ad51931763e093262c254c2338e92f813" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_MotorsUGV::set_throttle</definition>
+        <argsstring>(float throttle)</argsstring>
+        <name>set_throttle</name>
+        <param>
+          <type>float</type>
+          <declname>throttle</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="54" column="10" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.cpp" bodystart="254" bodyend="263"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__MotorsUGV_1ae73d9237dce10fab6fc78531dd29ee52" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>float</type>
+        <definition>float AP_MotorsUGV::get_roll</definition>
+        <argsstring>() const</argsstring>
+        <name>get_roll</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="57" column="11" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" bodystart="57" bodyend="57"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__MotorsUGV_1ad13aed5dbfc0214c35bb24b777b4ea7e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_MotorsUGV::set_roll</definition>
+        <argsstring>(float roll)</argsstring>
+        <name>set_roll</name>
+        <param>
+          <type>float</type>
+          <declname>roll</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="58" column="10" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.cpp" bodystart="272" bodyend="275"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__MotorsUGV_1ab98dbbe6cdb486440e43d8cb6aabf017" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>float</type>
+        <definition>float AP_MotorsUGV::get_pitch</definition>
+        <argsstring>() const</argsstring>
+        <name>get_pitch</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="61" column="11" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" bodystart="61" bodyend="61"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__MotorsUGV_1a593a56481b5ed86f43e6286659c78766" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_MotorsUGV::set_pitch</definition>
+        <argsstring>(float pitch)</argsstring>
+        <name>set_pitch</name>
+        <param>
+          <type>float</type>
+          <declname>pitch</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="62" column="10" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.cpp" bodystart="278" bodyend="281"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__MotorsUGV_1a6117ac4cc12448bc3068fd4579f55aeb" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>float</type>
+        <definition>float AP_MotorsUGV::get_walking_height</definition>
+        <argsstring>() const</argsstring>
+        <name>get_walking_height</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="65" column="11" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" bodystart="65" bodyend="65"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__MotorsUGV_1ac5a7d82e985adab5654108bcc8d8a8d4" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_MotorsUGV::set_walking_height</definition>
+        <argsstring>(float walking_height)</argsstring>
+        <name>set_walking_height</name>
+        <param>
+          <type>float</type>
+          <declname>walking_height</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="66" column="10" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.cpp" bodystart="284" bodyend="287"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__MotorsUGV_1a84f58d7e0eb0d1db0df4618ebdf04aa8" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>float</type>
+        <definition>float AP_MotorsUGV::get_lateral</definition>
+        <argsstring>() const</argsstring>
+        <name>get_lateral</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="69" column="11" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" bodystart="69" bodyend="69"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__MotorsUGV_1a32f1794ebf9887243f5c869bfbe834d3" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_MotorsUGV::set_lateral</definition>
+        <argsstring>(float lateral)</argsstring>
+        <name>set_lateral</name>
+        <param>
+          <type>float</type>
+          <declname>lateral</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="70" column="10" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.cpp" bodystart="266" bodyend="269"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__MotorsUGV_1a0bba981606c09e5759b6f3c653e1f2aa" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_MotorsUGV::set_mainsail</definition>
+        <argsstring>(float mainsail)</argsstring>
+        <name>set_mainsail</name>
+        <param>
+          <type>float</type>
+          <declname>mainsail</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="73" column="10" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.cpp" bodystart="290" bodyend="293"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__MotorsUGV_1aebb4d3349265872580379abfef0c461f" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>float</type>
+        <definition>float AP_MotorsUGV::get_mainsail</definition>
+        <argsstring>() const</argsstring>
+        <name>get_mainsail</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="74" column="11" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" bodystart="74" bodyend="74"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__MotorsUGV_1ab2c9f7d76c85a5899e7ed8d24ec9beda" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_MotorsUGV::set_wingsail</definition>
+        <argsstring>(float wingsail)</argsstring>
+        <name>set_wingsail</name>
+        <param>
+          <type>float</type>
+          <declname>wingsail</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="77" column="10" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.cpp" bodystart="296" bodyend="299"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__MotorsUGV_1a0c14c6a25aa0a40c9a3c73d2da97173d" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>float</type>
+        <definition>float AP_MotorsUGV::get_wingsail</definition>
+        <argsstring>() const</argsstring>
+        <name>get_wingsail</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="78" column="11" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" bodystart="78" bodyend="78"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__MotorsUGV_1ad57aa417a039591759e5430d456ec4aa" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_MotorsUGV::set_mast_rotation</definition>
+        <argsstring>(float mast_rotation)</argsstring>
+        <name>set_mast_rotation</name>
+        <param>
+          <type>float</type>
+          <declname>mast_rotation</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="81" column="10" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.cpp" bodystart="302" bodyend="305"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__MotorsUGV_1a1a7757da5ec889c65c73907c8a55a0c6" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>float</type>
+        <definition>float AP_MotorsUGV::get_mast_rotation</definition>
+        <argsstring>() const</argsstring>
+        <name>get_mast_rotation</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="82" column="11" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" bodystart="82" bodyend="82"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__MotorsUGV_1aa5d7f743ab1b268aa6693444bfcb973c" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>float</type>
+        <definition>float AP_MotorsUGV::get_slew_limited_throttle</definition>
+        <argsstring>(float throttle, float dt) const</argsstring>
+        <name>get_slew_limited_throttle</name>
+        <param>
+          <type>float</type>
+          <declname>throttle</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>dt</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="87" column="11" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.cpp" bodystart="310" bodyend="318"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__MotorsUGV_1a3c13ea4a9949243234dce823c2fa961d" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_MotorsUGV::have_skid_steering</definition>
+        <argsstring>() const</argsstring>
+        <name>have_skid_steering</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="90" column="10" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.cpp" bodystart="323" bodyend="326"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__MotorsUGV_1a8d116d235f4f8f79bc837f34718f4776" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_MotorsUGV::have_vectored_thrust</definition>
+        <argsstring>() const</argsstring>
+        <name>have_vectored_thrust</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="93" column="10" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" bodystart="93" bodyend="93"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__MotorsUGV_1aa030840d7598fc6302c3d523979b4b5b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_MotorsUGV::output</definition>
+        <argsstring>(bool armed, float ground_speed, float dt)</argsstring>
+        <name>output</name>
+        <param>
+          <type>bool</type>
+          <declname>armed</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>ground_speed</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>dt</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="98" column="10" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.cpp" bodystart="334" bodyend="375"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__MotorsUGV_1a91d747bc014f8d8c125c69b6eb598251" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_MotorsUGV::output_test_pct</definition>
+        <argsstring>(motor_test_order motor_seq, float pct)</argsstring>
+        <name>output_test_pct</name>
+        <param>
+          <type><ref refid="classAP__MotorsUGV_1a3f57c8a316743b33c1a513fd5ffc2c4a" kindref="member">motor_test_order</ref></type>
+          <declname>motor_seq</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>pct</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="102" column="10" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.cpp" bodystart="379" bodyend="445"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__MotorsUGV_1aaa3219d6621f65d47b93b2af2fef51c5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_MotorsUGV::output_test_pwm</definition>
+        <argsstring>(motor_test_order motor_seq, float pwm)</argsstring>
+        <name>output_test_pwm</name>
+        <param>
+          <type><ref refid="classAP__MotorsUGV_1a3f57c8a316743b33c1a513fd5ffc2c4a" kindref="member">motor_test_order</ref></type>
+          <declname>motor_seq</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>pwm</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="105" column="10" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.cpp" bodystart="448" bodyend="512"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__MotorsUGV_1a85827508e66eefbeee6b28051b494a72" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_MotorsUGV::pre_arm_check</definition>
+        <argsstring>(bool report) const</argsstring>
+        <name>pre_arm_check</name>
+        <param>
+          <type>bool</type>
+          <declname>report</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="108" column="10" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.cpp" bodystart="515" bodyend="588"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__MotorsUGV_1ab47877ab610bf28ad8f5e80f698194e2" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>uint32_t</type>
+        <definition>uint32_t AP_MotorsUGV::get_motor_mask</definition>
+        <argsstring>() const</argsstring>
+        <name>get_motor_mask</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="111" column="14" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" bodystart="111" bodyend="111"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__MotorsUGV_1a360ac26d49868ca5b56c6399ef106db1" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_MotorsUGV::is_digital_pwm_type</definition>
+        <argsstring>() const</argsstring>
+        <name>is_digital_pwm_type</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="114" column="10" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.cpp" bodystart="1249" bodyend="1265"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__MotorsUGV_1a40780e22d82105192d5adae466b4c461" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_MotorsUGV::is_omni</definition>
+        <argsstring>() const</argsstring>
+        <name>is_omni</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="117" column="10" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" bodystart="117" bodyend="117"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__MotorsUGV_1ad170a29352c1d547b3602f2f8e644cbe" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_MotorsUGV::get_legacy_relay_index</definition>
+        <argsstring>(int8_t &amp;index1, int8_t &amp;index2, int8_t &amp;index3, int8_t &amp;index4) const</argsstring>
+        <name>get_legacy_relay_index</name>
+        <param>
+          <type>int8_t &amp;</type>
+          <declname>index1</declname>
+        </param>
+        <param>
+          <type>int8_t &amp;</type>
+          <declname>index2</declname>
+        </param>
+        <param>
+          <type>int8_t &amp;</type>
+          <declname>index3</declname>
+        </param>
+        <param>
+          <type>int8_t &amp;</type>
+          <declname>index4</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="120" column="10" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.cpp" bodystart="172" bodyend="197"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classAP__MotorsUGV_1a824fe68995cbbe9ac1c8c9eb82cc0cbe" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classAP__MotorsUGV" kindref="compound">AP_MotorsUGV</ref> *</type>
+        <definition>static AP_MotorsUGV* AP_MotorsUGV::get_singleton</definition>
+        <argsstring>(void)</argsstring>
+        <name>get_singleton</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="14" column="28" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" bodystart="14" bodyend="14"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="private-func">
+      <memberdef kind="function" id="classAP__MotorsUGV_1ae865bf6f4d58e187e73bd156ffae97b7" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_MotorsUGV::sanity_check_parameters</definition>
+        <argsstring>()</argsstring>
+        <name>sanity_check_parameters</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="148" column="10" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.cpp" bodystart="591" bodyend="596"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__MotorsUGV_1ad6bff94ef4f16c46677ffdda08d7c4ae" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_MotorsUGV::setup_pwm_type</definition>
+        <argsstring>()</argsstring>
+        <name>setup_pwm_type</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="151" column="10" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.cpp" bodystart="599" bodyend="641"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__MotorsUGV_1abd435bb6c1dfb06e54efd524199e875f" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_MotorsUGV::setup_omni</definition>
+        <argsstring>()</argsstring>
+        <name>setup_omni</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="154" column="10" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.cpp" bodystart="644" bodyend="688"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__MotorsUGV_1ab8b83e10df1f499ab233a87d9d3e4846" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_MotorsUGV::add_omni_motor</definition>
+        <argsstring>(int8_t motor_num, float throttle_factor, float steering_factor, float lateral_factor)</argsstring>
+        <name>add_omni_motor</name>
+        <param>
+          <type>int8_t</type>
+          <declname>motor_num</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>throttle_factor</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>steering_factor</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>lateral_factor</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="157" column="10" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.cpp" bodystart="691" bodyend="703"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__MotorsUGV_1af983910c9f084457edc95cb60f79ec9b" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_MotorsUGV::add_omni_motor_num</definition>
+        <argsstring>(int8_t motor_num)</argsstring>
+        <name>add_omni_motor_num</name>
+        <param>
+          <type>int8_t</type>
+          <declname>motor_num</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="160" column="10" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.cpp" bodystart="706" bodyend="717"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__MotorsUGV_1a56b43bbb927e44b7aec222c2c88ba1d1" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_MotorsUGV::clear_omni_motors</definition>
+        <argsstring>(int8_t motor_num)</argsstring>
+        <name>clear_omni_motors</name>
+        <param>
+          <type>int8_t</type>
+          <declname>motor_num</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="163" column="10" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.cpp" bodystart="720" bodyend="729"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__MotorsUGV_1af72da5854381c77f10a70d4000cf3cbd" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_MotorsUGV::output_regular</definition>
+        <argsstring>(bool armed, float ground_speed, float steering, float throttle)</argsstring>
+        <name>output_regular</name>
+        <param>
+          <type>bool</type>
+          <declname>armed</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>ground_speed</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>steering</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>throttle</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="166" column="10" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.cpp" bodystart="732" bodyend="818"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__MotorsUGV_1ac6a939c7d6afae6228ac9447c08c195b" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_MotorsUGV::output_skid_steering</definition>
+        <argsstring>(bool armed, float steering, float throttle, float dt)</argsstring>
+        <name>output_skid_steering</name>
+        <param>
+          <type>bool</type>
+          <declname>armed</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>steering</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>throttle</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>dt</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="169" column="10" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.cpp" bodystart="821" bodyend="943"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__MotorsUGV_1af70a7aca5f94dea1ba7acf978a2a3d4b" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_MotorsUGV::output_omni</definition>
+        <argsstring>(bool armed, float steering, float throttle, float lateral)</argsstring>
+        <name>output_omni</name>
+        <param>
+          <type>bool</type>
+          <declname>armed</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>steering</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>throttle</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>lateral</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="172" column="10" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.cpp" bodystart="946" bodyend="1002"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__MotorsUGV_1a5ee47daafabdc96b1856e730a5caa585" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_MotorsUGV::output_throttle</definition>
+        <argsstring>(SRV_Channel::Function function, float throttle, float dt=0.0f)</argsstring>
+        <name>output_throttle</name>
+        <param>
+          <type>SRV_Channel::Function</type>
+          <declname>function</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>throttle</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>dt</declname>
+          <defval>0.0f</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="176" column="10" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.cpp" bodystart="1035" bodyend="1121"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__MotorsUGV_1a8297191e477046bd6e326fd37668490d" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_MotorsUGV::output_sail</definition>
+        <argsstring>()</argsstring>
+        <name>output_sail</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="179" column="10" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.cpp" bodystart="1124" bodyend="1133"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__MotorsUGV_1ac993a856521fd85525bce7007982f3d5" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_MotorsUGV::has_sail</definition>
+        <argsstring>() const</argsstring>
+        <name>has_sail</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="182" column="10" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.cpp" bodystart="329" bodyend="332"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__MotorsUGV_1ab23ba8e3ee4a209bf43a7de7c5deab95" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_MotorsUGV::slew_limit_throttle</definition>
+        <argsstring>(float dt)</argsstring>
+        <name>slew_limit_throttle</name>
+        <param>
+          <type>float</type>
+          <declname>dt</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="185" column="10" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.cpp" bodystart="1136" bodyend="1146"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__MotorsUGV_1aefc1524c06ea9c0049e70790f11a9334" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_MotorsUGV::set_limits_from_input</definition>
+        <argsstring>(bool armed, float steering, float throttle)</argsstring>
+        <name>set_limits_from_input</name>
+        <param>
+          <type>bool</type>
+          <declname>armed</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>steering</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>throttle</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="193" column="10" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.cpp" bodystart="1168" bodyend="1175"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__MotorsUGV_1ac2c2665a6afdfc53cea1626643be4547" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>float</type>
+        <definition>float AP_MotorsUGV::get_scaled_throttle</definition>
+        <argsstring>(float throttle) const</argsstring>
+        <name>get_scaled_throttle</name>
+        <param>
+          <type>float</type>
+          <declname>throttle</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="196" column="11" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.cpp" bodystart="1178" bodyend="1203"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__MotorsUGV_1a47de8d3c281f95f147fcdc2e7a770548" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>float</type>
+        <definition>float AP_MotorsUGV::get_rate_controlled_throttle</definition>
+        <argsstring>(SRV_Channel::Function function, float throttle, float dt)</argsstring>
+        <name>get_rate_controlled_throttle</name>
+        <param>
+          <type>SRV_Channel::Function</type>
+          <declname>function</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>throttle</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>dt</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="199" column="11" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.cpp" bodystart="1206" bodyend="1225"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__MotorsUGV_1a6cdc08a04d3e5be577345deb986f1b9f" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>float</type>
+        <definition>float AP_MotorsUGV::get_power_limit_max_throttle</definition>
+        <argsstring>(float dt)</argsstring>
+        <name>get_power_limit_max_throttle</name>
+        <param>
+          <type>float</type>
+          <declname>dt</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="202" column="11"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="3">
+        <label>AP_Param::GroupInfo</label>
+        <link refid="structAP__Param_1_1GroupInfo"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>group_info</edgelabel>
+          <edgelabel>group_info_ptr</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>AP_MotorsUGV::ReverseThrottle</label>
+        <link refid="structAP__MotorsUGV_1_1ReverseThrottle"/>
+      </node>
+      <node id="4">
+        <label>AP_MotorsUGV::AP_MotorsUGV_limit</label>
+        <link refid="structAP__MotorsUGV_1_1AP__MotorsUGV__limit"/>
+      </node>
+      <node id="1">
+        <label>AP_MotorsUGV</label>
+        <link refid="classAP__MotorsUGV"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>rev_delay_throttle</edgelabel>
+          <edgelabel>rev_delay_throttleLeft</edgelabel>
+          <edgelabel>rev_delay_throttleRight</edgelabel>
+        </childnode>
+        <childnode refid="3" relation="usage">
+          <edgelabel>var_info</edgelabel>
+        </childnode>
+        <childnode refid="1" relation="usage">
+          <edgelabel>_singleton</edgelabel>
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>limit</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" line="8" column="1" bodyfile="/home/ywm/ardupilot/libraries/AR_Motors/AP_MotorsUGV.h" bodystart="8" bodyend="258"/>
+    <listofallmembers>
+      <member refid="classAP__MotorsUGV_1abc83243bd3a833250244f5dcd8ad78ca" prot="private" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>_batt_power_time_constant</name></member>
+      <member refid="classAP__MotorsUGV_1a8b1c592622478d3b9ce90b11cfdb7c00" prot="private" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>_disarm_disable_pwm</name></member>
+      <member refid="classAP__MotorsUGV_1a8fc45391d0e3ca2206741af6cc314b53" prot="private" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>_frame_type</name></member>
+      <member refid="classAP__MotorsUGV_1afb6ba2ed5993134dd5be96bd52c15f41" prot="private" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>_lateral</name></member>
+      <member refid="classAP__MotorsUGV_1a982e43b7116337c7dfd900bf7c4c9302" prot="private" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>_lateral_factor</name></member>
+      <member refid="classAP__MotorsUGV_1a1ffd5739c17022c664080ea128810fd3" prot="private" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>_mainsail</name></member>
+      <member refid="classAP__MotorsUGV_1a1236ffe326fed8e0299a2e67e65d9dc7" prot="private" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>_mast_rotation</name></member>
+      <member refid="classAP__MotorsUGV_1a96b40cb1f4f6e535a7922a7df4ba6e06" prot="private" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>_motor_mask</name></member>
+      <member refid="classAP__MotorsUGV_1a435c1d9805d846f9d6989d65c0203697" prot="private" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>_motors_num</name></member>
+      <member refid="classAP__MotorsUGV_1a71c35953b77d745524e249daeb4859a4" prot="private" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>_pitch</name></member>
+      <member refid="classAP__MotorsUGV_1acc8aac8396cac4090cbb12832668eaca" prot="private" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>_pwm_freq</name></member>
+      <member refid="classAP__MotorsUGV_1ab33a40ca42efb7032c3abb8e57721aa4" prot="private" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>_pwm_type</name></member>
+      <member refid="classAP__MotorsUGV_1a4dd27ce2264b533cdefd6f071d9444c6" prot="private" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>_rate_controller</name></member>
+      <member refid="classAP__MotorsUGV_1a933590b575e5fcf93673642f306a227a" prot="private" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>_reverse_delay</name></member>
+      <member refid="classAP__MotorsUGV_1a58e5a82ba46fdc153af9f218f82ec537" prot="private" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>_roll</name></member>
+      <member refid="classAP__MotorsUGV_1a863105d4e480d2f916b545076db31bf2" prot="private" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>_scale_steering</name></member>
+      <member refid="classAP__MotorsUGV_1a5b611f284a2c2cd3e9b6aaf98f10c74b" prot="private" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>_singleton</name></member>
+      <member refid="classAP__MotorsUGV_1afcbfb99a2b4f6ef9709e32e1b3ba8c8a" prot="private" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>_slew_rate</name></member>
+      <member refid="classAP__MotorsUGV_1a0c591a188874e128abf70a7404759caf" prot="private" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>_speed_scale_base</name></member>
+      <member refid="classAP__MotorsUGV_1a44a5b389f5f47e42bffac0dc5acb4f6b" prot="private" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>_steering</name></member>
+      <member refid="classAP__MotorsUGV_1a87b1939a9b432aaca7f0a9cc96ebcc8e" prot="private" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>_steering_factor</name></member>
+      <member refid="classAP__MotorsUGV_1af272ea8de4bb4050b92731609248f24a" prot="private" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>_steering_throttle_mix</name></member>
+      <member refid="classAP__MotorsUGV_1a92a62eaaf0df1e20247b06fe456f298c" prot="private" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>_throttle</name></member>
+      <member refid="classAP__MotorsUGV_1a39ec5ee1f11ac2fcca1eedd4ebf381f4" prot="private" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>_throttle_factor</name></member>
+      <member refid="classAP__MotorsUGV_1aba515c0d47b2dcd93a4a7a06b3280404" prot="private" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>_throttle_limit</name></member>
+      <member refid="classAP__MotorsUGV_1a1899ae8b286e235041609a84cc0f9d8d" prot="private" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>_throttle_max</name></member>
+      <member refid="classAP__MotorsUGV_1ad34c71675d53bb34a38e363889110ebe" prot="private" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>_throttle_min</name></member>
+      <member refid="classAP__MotorsUGV_1a16f779fadf5c976587d51d9fd02d00da" prot="private" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>_throttle_prev</name></member>
+      <member refid="classAP__MotorsUGV_1a27c52a892e7e27ddc9eee848380d07bf" prot="private" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>_thrust_asymmetry</name></member>
+      <member refid="classAP__MotorsUGV_1aa977c3fdbdac7136e7926d78d9b8385d" prot="private" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>_thrust_curve_expo</name></member>
+      <member refid="classAP__MotorsUGV_1a399fad8e84efcc630fe4bc204e001968" prot="private" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>_vector_angle_max</name></member>
+      <member refid="classAP__MotorsUGV_1a6eacfd575127dce150089c5ece89a253" prot="private" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>_walking_height</name></member>
+      <member refid="classAP__MotorsUGV_1a297e34207c9bc335318c9f1698b7ee85" prot="private" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>_wingsail</name></member>
+      <member refid="classAP__MotorsUGV_1ab02978771c0241b8823dc616a2121f19" prot="public" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>active</name></member>
+      <member refid="classAP__MotorsUGV_1ab8b83e10df1f499ab233a87d9d3e4846" prot="private" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>add_omni_motor</name></member>
+      <member refid="classAP__MotorsUGV_1af983910c9f084457edc95cb60f79ec9b" prot="private" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>add_omni_motor_num</name></member>
+      <member refid="classAP__MotorsUGV_1a57fb04e0223dc86ef38e04e0190c19ed" prot="private" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>AP_MOTORS_NUM_MOTORS_MAX</name></member>
+      <member refid="classAP__MotorsUGV_1a99fd777fbb4bd462c5446991b96f68f9" prot="public" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>AP_MotorsUGV</name></member>
+      <member refid="classAP__MotorsUGV_1afecd68436277d134a92bc06a81d0d2c2a960fb974a5e641d7e8629a56765448b5" prot="private" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>BRUSHED_BIPOLAR</name></member>
+      <member refid="classAP__MotorsUGV_1afecd68436277d134a92bc06a81d0d2c2af70f8747399bcc13cde98b009f772123" prot="private" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>BRUSHED_WITH_RELAY</name></member>
+      <member refid="classAP__MotorsUGV_1a56b43bbb927e44b7aec222c2c88ba1d1" prot="private" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>clear_omni_motors</name></member>
+      <member refid="classAP__MotorsUGV_1afecd68436277d134a92bc06a81d0d2c2ad36d973bc6956868c98b44e4c76c6f30" prot="private" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>DSHOT1200</name></member>
+      <member refid="classAP__MotorsUGV_1afecd68436277d134a92bc06a81d0d2c2aa50f166bdc6d0931147dade9d4d415f9" prot="private" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>DSHOT150</name></member>
+      <member refid="classAP__MotorsUGV_1afecd68436277d134a92bc06a81d0d2c2acda6e731025af54b32254e79d07c7a80" prot="private" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>DSHOT300</name></member>
+      <member refid="classAP__MotorsUGV_1afecd68436277d134a92bc06a81d0d2c2acdf16394cbfec22ec9e11d206a9bf4b9" prot="private" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>DSHOT600</name></member>
+      <member refid="classAP__MotorsUGV_1a39112be7cfaa9679ae45c5014aeb63bc" prot="public" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>frame_type</name></member>
+      <member refid="classAP__MotorsUGV_1a39112be7cfaa9679ae45c5014aeb63bca26288a6a28b4c213cd669493d7d45292" prot="public" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>FRAME_TYPE_OMNI3</name></member>
+      <member refid="classAP__MotorsUGV_1a39112be7cfaa9679ae45c5014aeb63bcab9776a743ce36a30437df6e2fd4643af" prot="public" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>FRAME_TYPE_OMNI3MECANUM</name></member>
+      <member refid="classAP__MotorsUGV_1a39112be7cfaa9679ae45c5014aeb63bca927f6f4ade5de8c4f5f126b0790fe2b9" prot="public" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>FRAME_TYPE_OMNIPLUS</name></member>
+      <member refid="classAP__MotorsUGV_1a39112be7cfaa9679ae45c5014aeb63bcad5af86b1581f6215d2306f3604c91af0" prot="public" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>FRAME_TYPE_OMNIX</name></member>
+      <member refid="classAP__MotorsUGV_1a39112be7cfaa9679ae45c5014aeb63bca32848fe6cc0e74cad4866a95e214cc48" prot="public" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>FRAME_TYPE_UNDEFINED</name></member>
+      <member refid="classAP__MotorsUGV_1a84f58d7e0eb0d1db0df4618ebdf04aa8" prot="public" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>get_lateral</name></member>
+      <member refid="classAP__MotorsUGV_1ad170a29352c1d547b3602f2f8e644cbe" prot="public" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>get_legacy_relay_index</name></member>
+      <member refid="classAP__MotorsUGV_1aebb4d3349265872580379abfef0c461f" prot="public" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>get_mainsail</name></member>
+      <member refid="classAP__MotorsUGV_1a1a7757da5ec889c65c73907c8a55a0c6" prot="public" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>get_mast_rotation</name></member>
+      <member refid="classAP__MotorsUGV_1ab47877ab610bf28ad8f5e80f698194e2" prot="public" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>get_motor_mask</name></member>
+      <member refid="classAP__MotorsUGV_1ab98dbbe6cdb486440e43d8cb6aabf017" prot="public" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>get_pitch</name></member>
+      <member refid="classAP__MotorsUGV_1a6cdc08a04d3e5be577345deb986f1b9f" prot="private" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>get_power_limit_max_throttle</name></member>
+      <member refid="classAP__MotorsUGV_1a47de8d3c281f95f147fcdc2e7a770548" prot="private" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>get_rate_controlled_throttle</name></member>
+      <member refid="classAP__MotorsUGV_1ae73d9237dce10fab6fc78531dd29ee52" prot="public" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>get_roll</name></member>
+      <member refid="classAP__MotorsUGV_1ac2c2665a6afdfc53cea1626643be4547" prot="private" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>get_scaled_throttle</name></member>
+      <member refid="classAP__MotorsUGV_1a824fe68995cbbe9ac1c8c9eb82cc0cbe" prot="public" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>get_singleton</name></member>
+      <member refid="classAP__MotorsUGV_1aa5d7f743ab1b268aa6693444bfcb973c" prot="public" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>get_slew_limited_throttle</name></member>
+      <member refid="classAP__MotorsUGV_1ab4374f3262930fa94b7e3209dced5001" prot="public" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>get_steering</name></member>
+      <member refid="classAP__MotorsUGV_1a54d9d572b65b97f03c1db8484b896118" prot="public" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>get_throttle</name></member>
+      <member refid="classAP__MotorsUGV_1a6117ac4cc12448bc3068fd4579f55aeb" prot="public" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>get_walking_height</name></member>
+      <member refid="classAP__MotorsUGV_1a0c14c6a25aa0a40c9a3c73d2da97173d" prot="public" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>get_wingsail</name></member>
+      <member refid="classAP__MotorsUGV_1ac993a856521fd85525bce7007982f3d5" prot="private" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>has_sail</name></member>
+      <member refid="classAP__MotorsUGV_1a3c13ea4a9949243234dce823c2fa961d" prot="public" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>have_skid_steering</name></member>
+      <member refid="classAP__MotorsUGV_1a8d116d235f4f8f79bc837f34718f4776" prot="public" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>have_vectored_thrust</name></member>
+      <member refid="classAP__MotorsUGV_1a1c5e16c084e3a1b2255bdfea8a7efb71" prot="public" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>init</name></member>
+      <member refid="classAP__MotorsUGV_1a360ac26d49868ca5b56c6399ef106db1" prot="public" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>is_digital_pwm_type</name></member>
+      <member refid="classAP__MotorsUGV_1a40780e22d82105192d5adae466b4c461" prot="public" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>is_omni</name></member>
+      <member refid="classAP__MotorsUGV_1a88abdedf1b1220d748e4a5dc595bcdba" prot="public" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>limit</name></member>
+      <member refid="classAP__MotorsUGV_1a3f57c8a316743b33c1a513fd5ffc2c4aa0fd805669e357a44afda70af63002352" prot="public" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>MOTOR_TEST_LAST</name></member>
+      <member refid="classAP__MotorsUGV_1a3f57c8a316743b33c1a513fd5ffc2c4aa7b8a18b0f88a468b5df77a1c9f2011ac" prot="public" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>MOTOR_TEST_MAINSAIL</name></member>
+      <member refid="classAP__MotorsUGV_1a3f57c8a316743b33c1a513fd5ffc2c4a" prot="public" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>motor_test_order</name></member>
+      <member refid="classAP__MotorsUGV_1a3f57c8a316743b33c1a513fd5ffc2c4aa34d5c0fe61f953eef03d85aa35ffc498" prot="public" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>MOTOR_TEST_STEERING</name></member>
+      <member refid="classAP__MotorsUGV_1a3f57c8a316743b33c1a513fd5ffc2c4aa0cae54d5256db765ee1d95ceb638638e" prot="public" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>MOTOR_TEST_THROTTLE</name></member>
+      <member refid="classAP__MotorsUGV_1a3f57c8a316743b33c1a513fd5ffc2c4aab369237f35aa9df97e162cdda12d80bc" prot="public" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>MOTOR_TEST_THROTTLE_LEFT</name></member>
+      <member refid="classAP__MotorsUGV_1a3f57c8a316743b33c1a513fd5ffc2c4aaf990a43d195b02b25a2347b211345b2e" prot="public" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>MOTOR_TEST_THROTTLE_RIGHT</name></member>
+      <member refid="classAP__MotorsUGV_1afecd68436277d134a92bc06a81d0d2c2ac459a9143b5f5ba5fbb5bc911517fd61" prot="private" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>NORMAL</name></member>
+      <member refid="classAP__MotorsUGV_1afecd68436277d134a92bc06a81d0d2c2abc0097a7bbb813451a3831edc3712f28" prot="private" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>ONESHOT</name></member>
+      <member refid="classAP__MotorsUGV_1afecd68436277d134a92bc06a81d0d2c2a9d5ddd3f72f3c6b61c0d5a27bbb01fc8" prot="private" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>ONESHOT125</name></member>
+      <member refid="classAP__MotorsUGV_1aa030840d7598fc6302c3d523979b4b5b" prot="public" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>output</name></member>
+      <member refid="classAP__MotorsUGV_1af70a7aca5f94dea1ba7acf978a2a3d4b" prot="private" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>output_omni</name></member>
+      <member refid="classAP__MotorsUGV_1af72da5854381c77f10a70d4000cf3cbd" prot="private" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>output_regular</name></member>
+      <member refid="classAP__MotorsUGV_1a8297191e477046bd6e326fd37668490d" prot="private" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>output_sail</name></member>
+      <member refid="classAP__MotorsUGV_1ac6a939c7d6afae6228ac9447c08c195b" prot="private" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>output_skid_steering</name></member>
+      <member refid="classAP__MotorsUGV_1a91d747bc014f8d8c125c69b6eb598251" prot="public" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>output_test_pct</name></member>
+      <member refid="classAP__MotorsUGV_1aaa3219d6621f65d47b93b2af2fef51c5" prot="public" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>output_test_pwm</name></member>
+      <member refid="classAP__MotorsUGV_1a5ee47daafabdc96b1856e730a5caa585" prot="private" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>output_throttle</name></member>
+      <member refid="classAP__MotorsUGV_1a85827508e66eefbeee6b28051b494a72" prot="public" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>pre_arm_check</name></member>
+      <member refid="classAP__MotorsUGV_1afecd68436277d134a92bc06a81d0d2c2" prot="private" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>PWMType</name></member>
+      <member refid="classAP__MotorsUGV_1a960aaf3348c109e73c28d6749e73eac5" prot="private" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>rev_delay_throttle</name></member>
+      <member refid="classAP__MotorsUGV_1aff91fd6f3c3195d4d9ebb4a46731f326" prot="private" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>rev_delay_throttleLeft</name></member>
+      <member refid="classAP__MotorsUGV_1a0811f4ec1dde740d17b9cbb10958772e" prot="private" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>rev_delay_throttleRight</name></member>
+      <member refid="classAP__MotorsUGV_1ae865bf6f4d58e187e73bd156ffae97b7" prot="private" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>sanity_check_parameters</name></member>
+      <member refid="classAP__MotorsUGV_1a32f1794ebf9887243f5c869bfbe834d3" prot="public" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>set_lateral</name></member>
+      <member refid="classAP__MotorsUGV_1aefc1524c06ea9c0049e70790f11a9334" prot="private" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>set_limits_from_input</name></member>
+      <member refid="classAP__MotorsUGV_1a0bba981606c09e5759b6f3c653e1f2aa" prot="public" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>set_mainsail</name></member>
+      <member refid="classAP__MotorsUGV_1ad57aa417a039591759e5430d456ec4aa" prot="public" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>set_mast_rotation</name></member>
+      <member refid="classAP__MotorsUGV_1a593a56481b5ed86f43e6286659c78766" prot="public" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>set_pitch</name></member>
+      <member refid="classAP__MotorsUGV_1ad13aed5dbfc0214c35bb24b777b4ea7e" prot="public" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>set_roll</name></member>
+      <member refid="classAP__MotorsUGV_1ad962f64af80f94519b7e5de9f2973046" prot="public" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>set_steering</name></member>
+      <member refid="classAP__MotorsUGV_1ad51931763e093262c254c2338e92f813" prot="public" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>set_throttle</name></member>
+      <member refid="classAP__MotorsUGV_1ac5a7d82e985adab5654108bcc8d8a8d4" prot="public" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>set_walking_height</name></member>
+      <member refid="classAP__MotorsUGV_1ab2c9f7d76c85a5899e7ed8d24ec9beda" prot="public" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>set_wingsail</name></member>
+      <member refid="classAP__MotorsUGV_1abd435bb6c1dfb06e54efd524199e875f" prot="private" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>setup_omni</name></member>
+      <member refid="classAP__MotorsUGV_1ad6bff94ef4f16c46677ffdda08d7c4ae" prot="private" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>setup_pwm_type</name></member>
+      <member refid="classAP__MotorsUGV_1ab9980d91aa26e0e8c4ccac7f666e2fe3" prot="public" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>setup_safety_output</name></member>
+      <member refid="classAP__MotorsUGV_1a702499ded67a098a022e3457279c30db" prot="public" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>setup_servo_output</name></member>
+      <member refid="classAP__MotorsUGV_1ab23ba8e3ee4a209bf43a7de7c5deab95" prot="private" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>slew_limit_throttle</name></member>
+      <member refid="classAP__MotorsUGV_1ab1d1490b3786f9b000f48cb3ecea6b1b" prot="public" virt="non-virtual"><scope>AP_MotorsUGV</scope><name>var_info</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

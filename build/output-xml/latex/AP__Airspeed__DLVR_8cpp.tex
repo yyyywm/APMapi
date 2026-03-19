@@ -1,0 +1,96 @@
+\hypertarget{AP__Airspeed__DLVR_8cpp}{}\doxysection{/home/ywm/ardupilot/libraries/\+AP\+\_\+\+Airspeed/\+AP\+\_\+\+Airspeed\+\_\+\+DLVR.cpp File Reference}
+\label{AP__Airspeed__DLVR_8cpp}\index{/home/ywm/ardupilot/libraries/AP\_Airspeed/AP\_Airspeed\_DLVR.cpp@{/home/ywm/ardupilot/libraries/AP\_Airspeed/AP\_Airspeed\_DLVR.cpp}}
+{\ttfamily \#include \char`\"{}AP\+\_\+\+Airspeed\+\_\+\+DLVR.\+h\char`\"{}}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Math/\+AP\+\_\+\+Math.\+h$>$}\newline
+\doxysubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{AP__Airspeed__DLVR_8cpp_a6f6a83e06c74be407c45a7881e31f5b0}{DLVR\+\_\+\+I2\+C\+\_\+\+ADDR}}~0x28
+\item 
+\#define \mbox{\hyperlink{AP__Airspeed__DLVR_8cpp_a323c80a92fab4037fe4440664139c522}{Debug}}(fmt,  args ...)
+\item 
+\#define \mbox{\hyperlink{AP__Airspeed__DLVR_8cpp_a3c231326082c50c28e6c22fe96479fd9}{STATUS\+\_\+\+SHIFT}}~30
+\item 
+\#define \mbox{\hyperlink{AP__Airspeed__DLVR_8cpp_a15ef5638d5dd374204816c77c2cd9aa9}{TEMPERATURE\+\_\+\+SHIFT}}~5
+\item 
+\#define \mbox{\hyperlink{AP__Airspeed__DLVR_8cpp_aad93eefe2b241f5b8fd6299062a118d3}{TEMPERATURE\+\_\+\+MASK}}~((1 $<$$<$ 11) -\/ 1)
+\item 
+\#define \mbox{\hyperlink{AP__Airspeed__DLVR_8cpp_a3128fe1ce829dfbb53c30cd4492e4993}{PRESSURE\+\_\+\+SHIFT}}~16
+\item 
+\#define \mbox{\hyperlink{AP__Airspeed__DLVR_8cpp_aedd4574e68b5c74502b3de9da4e941a8}{PRESSURE\+\_\+\+MASK}}~((1 $<$$<$ 14) -\/ 1)
+\item 
+\#define \mbox{\hyperlink{AP__Airspeed__DLVR_8cpp_a92acc536feff9294f4c871778e30c747}{DLVR\+\_\+\+OFFSET}}~8192.\+0f
+\item 
+\#define \mbox{\hyperlink{AP__Airspeed__DLVR_8cpp_ae60e30bc7eed1228bdf740c927ddf763}{DLVR\+\_\+\+SCALE}}~16384.\+0f
+\end{DoxyCompactItemize}
+\doxysubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+const AP\+\_\+\+HAL\+::\+HAL \& \mbox{\hyperlink{AP__Airspeed__DLVR_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785}{hal}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Macro Definition Documentation}
+\mbox{\Hypertarget{AP__Airspeed__DLVR_8cpp_a323c80a92fab4037fe4440664139c522}\label{AP__Airspeed__DLVR_8cpp_a323c80a92fab4037fe4440664139c522}} 
+\index{AP\_Airspeed\_DLVR.cpp@{AP\_Airspeed\_DLVR.cpp}!Debug@{Debug}}
+\index{Debug@{Debug}!AP\_Airspeed\_DLVR.cpp@{AP\_Airspeed\_DLVR.cpp}}
+\doxysubsubsection{\texorpdfstring{Debug}{Debug}}
+{\footnotesize\ttfamily \#define Debug(\begin{DoxyParamCaption}\item[{}]{fmt,  }\item[{}]{args ... }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{AP__Airspeed__DLVR_8cpp_a6f6a83e06c74be407c45a7881e31f5b0}\label{AP__Airspeed__DLVR_8cpp_a6f6a83e06c74be407c45a7881e31f5b0}} 
+\index{AP\_Airspeed\_DLVR.cpp@{AP\_Airspeed\_DLVR.cpp}!DLVR\_I2C\_ADDR@{DLVR\_I2C\_ADDR}}
+\index{DLVR\_I2C\_ADDR@{DLVR\_I2C\_ADDR}!AP\_Airspeed\_DLVR.cpp@{AP\_Airspeed\_DLVR.cpp}}
+\doxysubsubsection{\texorpdfstring{DLVR\_I2C\_ADDR}{DLVR\_I2C\_ADDR}}
+{\footnotesize\ttfamily \#define DLVR\+\_\+\+I2\+C\+\_\+\+ADDR~0x28}
+
+\mbox{\Hypertarget{AP__Airspeed__DLVR_8cpp_a92acc536feff9294f4c871778e30c747}\label{AP__Airspeed__DLVR_8cpp_a92acc536feff9294f4c871778e30c747}} 
+\index{AP\_Airspeed\_DLVR.cpp@{AP\_Airspeed\_DLVR.cpp}!DLVR\_OFFSET@{DLVR\_OFFSET}}
+\index{DLVR\_OFFSET@{DLVR\_OFFSET}!AP\_Airspeed\_DLVR.cpp@{AP\_Airspeed\_DLVR.cpp}}
+\doxysubsubsection{\texorpdfstring{DLVR\_OFFSET}{DLVR\_OFFSET}}
+{\footnotesize\ttfamily \#define DLVR\+\_\+\+OFFSET~8192.\+0f}
+
+\mbox{\Hypertarget{AP__Airspeed__DLVR_8cpp_ae60e30bc7eed1228bdf740c927ddf763}\label{AP__Airspeed__DLVR_8cpp_ae60e30bc7eed1228bdf740c927ddf763}} 
+\index{AP\_Airspeed\_DLVR.cpp@{AP\_Airspeed\_DLVR.cpp}!DLVR\_SCALE@{DLVR\_SCALE}}
+\index{DLVR\_SCALE@{DLVR\_SCALE}!AP\_Airspeed\_DLVR.cpp@{AP\_Airspeed\_DLVR.cpp}}
+\doxysubsubsection{\texorpdfstring{DLVR\_SCALE}{DLVR\_SCALE}}
+{\footnotesize\ttfamily \#define DLVR\+\_\+\+SCALE~16384.\+0f}
+
+\mbox{\Hypertarget{AP__Airspeed__DLVR_8cpp_aedd4574e68b5c74502b3de9da4e941a8}\label{AP__Airspeed__DLVR_8cpp_aedd4574e68b5c74502b3de9da4e941a8}} 
+\index{AP\_Airspeed\_DLVR.cpp@{AP\_Airspeed\_DLVR.cpp}!PRESSURE\_MASK@{PRESSURE\_MASK}}
+\index{PRESSURE\_MASK@{PRESSURE\_MASK}!AP\_Airspeed\_DLVR.cpp@{AP\_Airspeed\_DLVR.cpp}}
+\doxysubsubsection{\texorpdfstring{PRESSURE\_MASK}{PRESSURE\_MASK}}
+{\footnotesize\ttfamily \#define PRESSURE\+\_\+\+MASK~((1 $<$$<$ 14) -\/ 1)}
+
+\mbox{\Hypertarget{AP__Airspeed__DLVR_8cpp_a3128fe1ce829dfbb53c30cd4492e4993}\label{AP__Airspeed__DLVR_8cpp_a3128fe1ce829dfbb53c30cd4492e4993}} 
+\index{AP\_Airspeed\_DLVR.cpp@{AP\_Airspeed\_DLVR.cpp}!PRESSURE\_SHIFT@{PRESSURE\_SHIFT}}
+\index{PRESSURE\_SHIFT@{PRESSURE\_SHIFT}!AP\_Airspeed\_DLVR.cpp@{AP\_Airspeed\_DLVR.cpp}}
+\doxysubsubsection{\texorpdfstring{PRESSURE\_SHIFT}{PRESSURE\_SHIFT}}
+{\footnotesize\ttfamily \#define PRESSURE\+\_\+\+SHIFT~16}
+
+\mbox{\Hypertarget{AP__Airspeed__DLVR_8cpp_a3c231326082c50c28e6c22fe96479fd9}\label{AP__Airspeed__DLVR_8cpp_a3c231326082c50c28e6c22fe96479fd9}} 
+\index{AP\_Airspeed\_DLVR.cpp@{AP\_Airspeed\_DLVR.cpp}!STATUS\_SHIFT@{STATUS\_SHIFT}}
+\index{STATUS\_SHIFT@{STATUS\_SHIFT}!AP\_Airspeed\_DLVR.cpp@{AP\_Airspeed\_DLVR.cpp}}
+\doxysubsubsection{\texorpdfstring{STATUS\_SHIFT}{STATUS\_SHIFT}}
+{\footnotesize\ttfamily \#define STATUS\+\_\+\+SHIFT~30}
+
+\mbox{\Hypertarget{AP__Airspeed__DLVR_8cpp_aad93eefe2b241f5b8fd6299062a118d3}\label{AP__Airspeed__DLVR_8cpp_aad93eefe2b241f5b8fd6299062a118d3}} 
+\index{AP\_Airspeed\_DLVR.cpp@{AP\_Airspeed\_DLVR.cpp}!TEMPERATURE\_MASK@{TEMPERATURE\_MASK}}
+\index{TEMPERATURE\_MASK@{TEMPERATURE\_MASK}!AP\_Airspeed\_DLVR.cpp@{AP\_Airspeed\_DLVR.cpp}}
+\doxysubsubsection{\texorpdfstring{TEMPERATURE\_MASK}{TEMPERATURE\_MASK}}
+{\footnotesize\ttfamily \#define TEMPERATURE\+\_\+\+MASK~((1 $<$$<$ 11) -\/ 1)}
+
+\mbox{\Hypertarget{AP__Airspeed__DLVR_8cpp_a15ef5638d5dd374204816c77c2cd9aa9}\label{AP__Airspeed__DLVR_8cpp_a15ef5638d5dd374204816c77c2cd9aa9}} 
+\index{AP\_Airspeed\_DLVR.cpp@{AP\_Airspeed\_DLVR.cpp}!TEMPERATURE\_SHIFT@{TEMPERATURE\_SHIFT}}
+\index{TEMPERATURE\_SHIFT@{TEMPERATURE\_SHIFT}!AP\_Airspeed\_DLVR.cpp@{AP\_Airspeed\_DLVR.cpp}}
+\doxysubsubsection{\texorpdfstring{TEMPERATURE\_SHIFT}{TEMPERATURE\_SHIFT}}
+{\footnotesize\ttfamily \#define TEMPERATURE\+\_\+\+SHIFT~5}
+
+
+
+\doxysubsection{Variable Documentation}
+\mbox{\Hypertarget{AP__Airspeed__DLVR_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785}\label{AP__Airspeed__DLVR_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785}} 
+\index{AP\_Airspeed\_DLVR.cpp@{AP\_Airspeed\_DLVR.cpp}!hal@{hal}}
+\index{hal@{hal}!AP\_Airspeed\_DLVR.cpp@{AP\_Airspeed\_DLVR.cpp}}
+\doxysubsubsection{\texorpdfstring{hal}{hal}}
+{\footnotesize\ttfamily const AP\+\_\+\+HAL\+::\+HAL\& hal\hspace{0.3cm}{\ttfamily [extern]}}
+

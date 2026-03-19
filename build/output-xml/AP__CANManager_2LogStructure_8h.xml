@@ -1,0 +1,147 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.1" xml:lang="en-US">
+  <compounddef id="AP__CANManager_2LogStructure_8h" kind="file" language="C++">
+    <compoundname>LogStructure.h</compoundname>
+    <includes local="no">AP_Logger/LogStructure.h</includes>
+    <includes refid="AP__CANManager__config_8h" local="yes">AP_CANManager_config.h</includes>
+    <incdepgraph>
+      <node id="5">
+        <label>AP_Logger/AP_Logger_config.h</label>
+      </node>
+      <node id="1">
+        <label>/home/ywm/ardupilot/libraries/AP_CANManager/LogStructure.h</label>
+        <link refid="AP__CANManager_2LogStructure_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>AP_Logger/LogStructure.h</label>
+      </node>
+      <node id="3">
+        <label>AP_CANManager_config.h</label>
+        <link refid="AP__CANManager__config_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>AP_HAL/AP_HAL_Boards.h</label>
+      </node>
+    </incdepgraph>
+    <innerclass refid="structlog__CANF" prot="public">log_CANF</innerclass>
+    <innerclass refid="structlog__CAFD" prot="public">log_CAFD</innerclass>
+      <sectiondef kind="define">
+      <memberdef kind="define" id="AP__CANManager_2LogStructure_8h_1a836b13f8b252375d07ca100fdd0b1603" prot="public" static="no">
+        <name>LOG_IDS_FROM_CANMANAGER</name>
+        <initializer>    LOG_CANF_MSG,               \
+    LOG_CAFD_MSG</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_CANManager/LogStructure.h" line="9" column="9" bodyfile="/home/ywm/ardupilot/libraries/AP_CANManager/LogStructure.h" bodystart="9" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="AP__CANManager_2LogStructure_8h_1a4d00f4123c756c29af7529b6e960675a" prot="public" static="no">
+        <name>LOG_STRUCTURE_FROM_CANMANAGER</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_CANManager/LogStructure.h" line="78" column="10" bodyfile="/home/ywm/ardupilot/libraries/AP_CANManager/LogStructure.h" bodystart="78" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight><highlight class="comment">/*</highlight></codeline>
+<codeline lineno="3"><highlight class="comment"><sp/><sp/>log<sp/>structures<sp/>for<sp/>AP_CANManager</highlight></codeline>
+<codeline lineno="4"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;AP_Logger/LogStructure.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="AP__CANManager__config_8h" kindref="compound">AP_CANManager_config.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="8"><highlight class="normal"></highlight></codeline>
+<codeline lineno="9" refid="AP__CANManager_2LogStructure_8h_1a836b13f8b252375d07ca100fdd0b1603" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LOG_IDS_FROM_CANMANAGER<sp/>\</highlight></codeline>
+<codeline lineno="10"><highlight class="preprocessor"><sp/><sp/><sp/><sp/>LOG_CANF_MSG,<sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>\</highlight></codeline>
+<codeline lineno="11"><highlight class="preprocessor"><sp/><sp/><sp/><sp/>LOG_CAFD_MSG</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@LoggerMessage:<sp/>CANF</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Description:<sp/>CAN<sp/>Frame</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>TimeUS:<sp/>Time<sp/>since<sp/>system<sp/>startup</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>Bus:<sp/>bus<sp/>number</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>Id:<sp/>frame<sp/>identifier</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="18"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>DLC:<sp/>data<sp/>length<sp/>code</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>B0:<sp/>byte<sp/>0</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="20"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>B1:<sp/>byte<sp/>1</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="21"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>B2:<sp/>byte<sp/>2</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="22"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>B3:<sp/>byte<sp/>3</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="23"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>B4:<sp/>byte<sp/>4</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="24"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>B5:<sp/>byte<sp/>5</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="25"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>B6:<sp/>byte<sp/>6</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="26"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>B7:<sp/>byte<sp/>7</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="27" refid="structlog__CANF" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">PACKED<sp/><ref refid="structlog__CANF" kindref="compound">log_CANF</ref><sp/>{</highlight></codeline>
+<codeline lineno="28" refid="structlog__CANF_1ab0aecda5c953627a394d8e7a4628b4d8" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structlog__CANF_1ab0aecda5c953627a394d8e7a4628b4d8" kindref="member">LOG_PACKET_HEADER</ref>;</highlight></codeline>
+<codeline lineno="29" refid="structlog__CANF_1a37fba8705b2202cb1d29b6b3d76c0567" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint64_t<sp/><ref refid="structlog__CANF_1a37fba8705b2202cb1d29b6b3d76c0567" kindref="member">time_us</ref>;</highlight></codeline>
+<codeline lineno="30" refid="structlog__CANF_1ac6fd91dac1c81a6b519cf0ce97129117" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/><ref refid="structlog__CANF_1ac6fd91dac1c81a6b519cf0ce97129117" kindref="member">bus</ref>;</highlight></codeline>
+<codeline lineno="31" refid="structlog__CANF_1af643020654f9f5e16f3523d61437f6a3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32_t<sp/><ref refid="structlog__CANF_1af643020654f9f5e16f3523d61437f6a3" kindref="member">id</ref>;</highlight></codeline>
+<codeline lineno="32" refid="structlog__CANF_1aac37f92a26dff0e0c2bbe05c96d91988" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/><ref refid="structlog__CANF_1aac37f92a26dff0e0c2bbe05c96d91988" kindref="member">dlc</ref>;</highlight></codeline>
+<codeline lineno="33" refid="structlog__CANF_1a59da25dd76c6db05489d62c394aed73a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/>data[8];</highlight></codeline>
+<codeline lineno="34"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"></highlight></codeline>
+<codeline lineno="36"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@LoggerMessage:<sp/>CAFD</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="37"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Description:<sp/>CANFD<sp/>Frame</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="38"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>TimeUS:<sp/>Time<sp/>since<sp/>system<sp/>startup</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="39"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>Bus:<sp/>bus<sp/>number</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="40"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>Id:<sp/>frame<sp/>identifier</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="41"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>DLC:<sp/>data<sp/>length<sp/>code</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="42"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>D0:<sp/>data<sp/>0</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="43"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>D1:<sp/>data<sp/>1</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="44"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>D2:<sp/>data<sp/>2</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="45"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>D3:<sp/>data<sp/>3</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="46"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>D4:<sp/>data<sp/>4</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="47"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>D5:<sp/>data<sp/>5</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="48"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>D6:<sp/>data<sp/>6</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="49"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>D7:<sp/>data<sp/>7</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="50" refid="structlog__CAFD" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">PACKED<sp/><ref refid="structlog__CAFD" kindref="compound">log_CAFD</ref><sp/>{</highlight></codeline>
+<codeline lineno="51" refid="structlog__CAFD_1a6a656ce47e38891bc29d2ea71eaff417" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structlog__CAFD_1a6a656ce47e38891bc29d2ea71eaff417" kindref="member">LOG_PACKET_HEADER</ref>;</highlight></codeline>
+<codeline lineno="52" refid="structlog__CAFD_1a83979019275ba13273e3edcca369a8de" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint64_t<sp/><ref refid="structlog__CAFD_1a83979019275ba13273e3edcca369a8de" kindref="member">time_us</ref>;</highlight></codeline>
+<codeline lineno="53" refid="structlog__CAFD_1addbcfb4f2d6fe411436f634dc6bbfed5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/><ref refid="structlog__CAFD_1addbcfb4f2d6fe411436f634dc6bbfed5" kindref="member">bus</ref>;</highlight></codeline>
+<codeline lineno="54" refid="structlog__CAFD_1a3ac49bfd50591813f3cc70611a414a61" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint32_t<sp/><ref refid="structlog__CAFD_1a3ac49bfd50591813f3cc70611a414a61" kindref="member">id</ref>;</highlight></codeline>
+<codeline lineno="55" refid="structlog__CAFD_1abf77468debe461f68a099297d6e19f39" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/><ref refid="structlog__CAFD_1abf77468debe461f68a099297d6e19f39" kindref="member">dlc</ref>;</highlight></codeline>
+<codeline lineno="56" refid="structlog__CAFD_1a29b7e1d1f8e4511828e6150cf2929a93" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint64_t<sp/>data[8];</highlight></codeline>
+<codeline lineno="57"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="58"><highlight class="normal"></highlight></codeline>
+<codeline lineno="59"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>AP_CAN_LOGGING_ENABLED</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="60"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LOG_STRUCTURE_FROM_CANMANAGER<sp/>\</highlight></codeline>
+<codeline lineno="61"><highlight class="preprocessor"><sp/><sp/><sp/><sp/>{<sp/>LOG_CANF_MSG,<sp/>sizeof(log_CANF),<sp/>\</highlight></codeline>
+<codeline lineno="62"><highlight class="preprocessor"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&quot;CANF&quot;</highlight><highlight class="normal">,<sp/>\</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&quot;Q&quot;<sp/><sp/><sp/><sp/><sp/><sp/><sp/>&quot;B&quot;<sp/><sp/><sp/><sp/>&quot;I&quot;<sp/><sp/><sp/><sp/>&quot;B&quot;<sp/><sp/><sp/><sp/>&quot;B&quot;<sp/><sp/><sp/><sp/>&quot;B&quot;<sp/><sp/><sp/><sp/>&quot;B&quot;<sp/><sp/><sp/><sp/>&quot;B&quot;<sp/><sp/><sp/><sp/>&quot;B&quot;<sp/><sp/><sp/><sp/>&quot;B&quot;<sp/><sp/><sp/><sp/>&quot;B&quot;<sp/><sp/><sp/><sp/>&quot;B&quot;,<sp/>\</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&quot;TimeUS,&quot;<sp/>&quot;Bus,&quot;<sp/>&quot;Id,&quot;<sp/><sp/>&quot;DLC,&quot;<sp/>&quot;B0,&quot;<sp/><sp/>&quot;B1,&quot;<sp/><sp/>&quot;B2,&quot;<sp/><sp/>&quot;B3,&quot;<sp/><sp/>&quot;B4,&quot;<sp/><sp/>&quot;B5,&quot;<sp/><sp/>&quot;B6,&quot;<sp/><sp/>&quot;B7&quot;,<sp/>\</highlight></codeline>
+<codeline lineno="65"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&quot;s&quot;<sp/><sp/><sp/><sp/><sp/><sp/><sp/>&quot;#&quot;<sp/><sp/><sp/><sp/>&quot;-&quot;<sp/><sp/><sp/><sp/>&quot;-&quot;<sp/><sp/><sp/><sp/>&quot;-&quot;<sp/><sp/><sp/><sp/>&quot;-&quot;<sp/><sp/><sp/><sp/>&quot;-&quot;<sp/><sp/><sp/><sp/>&quot;-&quot;<sp/><sp/><sp/><sp/>&quot;-&quot;<sp/><sp/><sp/><sp/>&quot;-&quot;<sp/><sp/><sp/><sp/>&quot;-&quot;<sp/><sp/><sp/><sp/>&quot;-&quot;,<sp/>\</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&quot;F&quot;<sp/><sp/><sp/><sp/><sp/><sp/><sp/>&quot;-&quot;<sp/><sp/><sp/><sp/>&quot;-&quot;<sp/><sp/><sp/><sp/>&quot;-&quot;<sp/><sp/><sp/><sp/>&quot;-&quot;<sp/><sp/><sp/><sp/>&quot;-&quot;<sp/><sp/><sp/><sp/>&quot;-&quot;<sp/><sp/><sp/><sp/>&quot;-&quot;<sp/><sp/><sp/><sp/>&quot;-&quot;<sp/><sp/><sp/><sp/>&quot;-&quot;<sp/><sp/><sp/><sp/>&quot;-&quot;<sp/><sp/><sp/><sp/>&quot;-&quot;,<sp/>\</highlight></codeline>
+<codeline lineno="67"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>false<sp/>\</highlight></codeline>
+<codeline lineno="68"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>},<sp/>\</highlight></codeline>
+<codeline lineno="69"><highlight class="normal"><sp/><sp/><sp/><sp/>{<sp/>LOG_CAFD_MSG,<sp/>sizeof(log_CAFD),<sp/>\</highlight></codeline>
+<codeline lineno="70"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&quot;CAFD&quot;,<sp/>\</highlight></codeline>
+<codeline lineno="71"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&quot;Q&quot;<sp/><sp/><sp/><sp/><sp/><sp/><sp/>&quot;B&quot;<sp/><sp/><sp/><sp/>&quot;I&quot;<sp/><sp/><sp/><sp/>&quot;B&quot;<sp/><sp/><sp/><sp/>&quot;Q&quot;<sp/><sp/><sp/><sp/>&quot;Q&quot;<sp/><sp/><sp/><sp/>&quot;Q&quot;<sp/><sp/><sp/><sp/>&quot;Q&quot;<sp/><sp/><sp/><sp/>&quot;Q&quot;<sp/><sp/><sp/><sp/>&quot;Q&quot;<sp/><sp/><sp/><sp/>&quot;Q&quot;<sp/><sp/><sp/><sp/>&quot;Q&quot;,<sp/>\</highlight></codeline>
+<codeline lineno="72"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&quot;TimeUS,&quot;<sp/>&quot;Bus,&quot;<sp/>&quot;Id,&quot;<sp/><sp/>&quot;DLC,&quot;<sp/>&quot;D0,&quot;<sp/><sp/>&quot;D1,&quot;<sp/><sp/>&quot;D2,&quot;<sp/><sp/>&quot;D3,&quot;<sp/><sp/>&quot;D4,&quot;<sp/><sp/>&quot;D5,&quot;<sp/><sp/>&quot;D6,&quot;<sp/><sp/>&quot;D7&quot;,<sp/>\</highlight></codeline>
+<codeline lineno="73"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&quot;s&quot;<sp/><sp/><sp/><sp/><sp/><sp/><sp/>&quot;#&quot;<sp/><sp/><sp/><sp/>&quot;-&quot;<sp/><sp/><sp/><sp/>&quot;-&quot;<sp/><sp/><sp/><sp/>&quot;-&quot;<sp/><sp/><sp/><sp/>&quot;-&quot;<sp/><sp/><sp/><sp/>&quot;-&quot;<sp/><sp/><sp/><sp/>&quot;-&quot;<sp/><sp/><sp/><sp/>&quot;-&quot;<sp/><sp/><sp/><sp/>&quot;-&quot;<sp/><sp/><sp/><sp/>&quot;-&quot;<sp/><sp/><sp/><sp/>&quot;-&quot;,<sp/>\</highlight></codeline>
+<codeline lineno="74"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&quot;F&quot;<sp/><sp/><sp/><sp/><sp/><sp/><sp/>&quot;-&quot;<sp/><sp/><sp/><sp/>&quot;-&quot;<sp/><sp/><sp/><sp/>&quot;-&quot;<sp/><sp/><sp/><sp/>&quot;-&quot;<sp/><sp/><sp/><sp/>&quot;-&quot;<sp/><sp/><sp/><sp/>&quot;-&quot;<sp/><sp/><sp/><sp/>&quot;-&quot;<sp/><sp/><sp/><sp/>&quot;-&quot;<sp/><sp/><sp/><sp/>&quot;-&quot;<sp/><sp/><sp/><sp/>&quot;-&quot;<sp/><sp/><sp/><sp/>&quot;-&quot;,<sp/>\</highlight></codeline>
+<codeline lineno="75"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>false<sp/>\</highlight></codeline>
+<codeline lineno="76"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>},</highlight></codeline>
+<codeline lineno="77"><highlight class="normal"></highlight><highlight class="preprocessor">#else</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="78" refid="AP__CANManager_2LogStructure_8h_1a4d00f4123c756c29af7529b6e960675a" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LOG_STRUCTURE_FROM_CANMANAGER</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="79"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/></highlight><highlight class="comment">//<sp/>AP_CAN_LOGGING_ENABLED</highlight><highlight class="normal"></highlight></codeline>
+    </programlisting>
+    <location file="/home/ywm/ardupilot/libraries/AP_CANManager/LogStructure.h"/>
+  </compounddef>
+</doxygen>

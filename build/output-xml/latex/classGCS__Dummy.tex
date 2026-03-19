@@ -1,0 +1,836 @@
+\hypertarget{classGCS__Dummy}{}\doxysection{GCS\+\_\+\+Dummy Class Reference}
+\label{classGCS__Dummy}\index{GCS\_Dummy@{GCS\_Dummy}}
+
+
+{\ttfamily \#include $<$GCS\+\_\+\+Dummy.\+h$>$}
+
+\doxysubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+enum class \mbox{\hyperlink{classGCS_ae3890d3e5197b2fa374250165f71485c}{Option}} \{ \mbox{\hyperlink{classGCS_ae3890d3e5197b2fa374250165f71485ca2f68581cf67cc59a0ed57e24a73f3308}{GCS\+\_\+\+SYSID\+\_\+\+ENFORCE}} = (1U $<$$<$ 0)
+ \}
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classGCS__Dummy_a6489ea087dd616d2fbfb9346f828d9a3}{GCS}} ()
+\item 
+virtual const char $\ast$ \mbox{\hyperlink{classGCS_a8b7cc8a5ab2df85a39bb62010503d08d}{frame\+\_\+string}} () const
+\item 
+\mbox{\hyperlink{classGCS_1_1StatusTextQueue}{Status\+Text\+Queue}} \& \mbox{\hyperlink{classGCS_ac43fea3be4f87b01ab4a7673ee24312b}{statustext\+\_\+queue}} ()
+\item 
+bool \mbox{\hyperlink{classGCS_ad5305cfdb1890922aa0ef277006561c3}{sysid\+\_\+is\+\_\+gcs}} (uint8\+\_\+t \mbox{\hyperlink{classGCS_a2a1149260ed27820461aa2ba5a84b4af}{sysid}}) const
+\item 
+uint32\+\_\+t \mbox{\hyperlink{classGCS_a43d3ccfa7e6fac100883d9cc64108199}{sysid\+\_\+mygcs\+\_\+last\+\_\+seen\+\_\+time\+\_\+ms}} () const
+\item 
+void \mbox{\hyperlink{classGCS_a9b694917856e2667fa4db5a9a7c30f0c}{sysid\+\_\+mygcs\+\_\+seen}} (uint32\+\_\+t seen\+\_\+time\+\_\+ms)
+\item 
+void \mbox{\hyperlink{classGCS_ad303c099a0fc8035085a95d1d14eec0c}{send\+\_\+to\+\_\+active\+\_\+channels}} (uint32\+\_\+t msgid, const char $\ast$pkt)
+\item 
+void \mbox{\hyperlink{classGCS_a2f099d18721b0874af08fde3f6aae6b6}{send\+\_\+text}} (MAV\+\_\+\+SEVERITY severity, const char $\ast$fmt,...) FMT\+\_\+\+PRINTF(3
+\item 
+void void \mbox{\hyperlink{classGCS_a96bea5f4a8234593db645ec80adb36f4}{send\+\_\+textv}} (MAV\+\_\+\+SEVERITY severity, const char $\ast$fmt, va\+\_\+list arg\+\_\+list)
+\item 
+\mbox{\hyperlink{GCS__MAVLink_8h_a38bef524f2cf1be6ba5eeb5a738ee5d9}{mavlink\+\_\+channel\+\_\+mask\+\_\+t}} \mbox{\hyperlink{classGCS_a220f5ba8666397588a1b064d3e7318e3}{statustext\+\_\+send\+\_\+channel\+\_\+mask}} () const
+\item 
+virtual \mbox{\hyperlink{classGCS__MAVLINK}{GCS\+\_\+\+MAVLINK}} $\ast$ \mbox{\hyperlink{classGCS_ad995eabf86cc0f71fe9a1aec9feb97ce}{chan}} (const uint8\+\_\+t ofs)=0
+\item 
+virtual const \mbox{\hyperlink{classGCS__MAVLINK}{GCS\+\_\+\+MAVLINK}} $\ast$ \mbox{\hyperlink{classGCS_a8481e6ff533d3a4208f0130e3779e2ed}{chan}} (const uint8\+\_\+t ofs) const =0
+\item 
+uint8\+\_\+t \mbox{\hyperlink{classGCS_a9bfb097857b89971e396ceffd809df11}{num\+\_\+gcs}} () const
+\item 
+void \mbox{\hyperlink{classGCS_a49e7272eb586b48b04d970d13ef3d95f}{send\+\_\+message}} (enum \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991}{ap\+\_\+message}} id)
+\item 
+void \mbox{\hyperlink{classGCS_ade82ad44b8dcea3f95ab08f4f8b59924}{send\+\_\+mission\+\_\+item\+\_\+reached\+\_\+message}} (uint16\+\_\+t mission\+\_\+index)
+\item 
+void \mbox{\hyperlink{classGCS_a36bac57d1573fce99894d56aef0f7c59}{send\+\_\+named\+\_\+float}} (const char $\ast$name, float value) const
+\item 
+void \mbox{\hyperlink{classGCS_a303adaeacc8d2e1b03ee2ccf9c81b53d}{send\+\_\+named\+\_\+string}} (const char $\ast$name, const char $\ast$value) const
+\item 
+void \mbox{\hyperlink{classGCS_a324769a550ab1cef735783be8845013c}{send\+\_\+parameter\+\_\+value}} (const char $\ast$param\+\_\+name, \mbox{\hyperlink{AP__Param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\+\_\+var\+\_\+type}} param\+\_\+type, float param\+\_\+value)
+\item 
+class \mbox{\hyperlink{classMissionItemProtocol}{Mission\+Item\+Protocol}} $\ast$ \mbox{\hyperlink{classGCS_aed6a0f9e19a4077461d2eafee723e8b0}{get\+\_\+prot\+\_\+for\+\_\+mission\+\_\+type}} (const MAV\+\_\+\+MISSION\+\_\+\+TYPE mission\+\_\+type) const
+\item 
+void \mbox{\hyperlink{classGCS_a8d297f143d7bda6312738508085ee007}{try\+\_\+send\+\_\+queued\+\_\+message\+\_\+for\+\_\+type}} (MAV\+\_\+\+MISSION\+\_\+\+TYPE type) const
+\item 
+void \mbox{\hyperlink{classGCS_a07a8ce284513a8ce8336b085d0b8aadf}{update\+\_\+send}} ()
+\item 
+void \mbox{\hyperlink{classGCS_a251ed0e59b370cc9f0c50d64b7a390ac}{update\+\_\+receive}} ()
+\item 
+virtual uint16\+\_\+t \mbox{\hyperlink{classGCS_a4024b4b7d485407be5309f24804c6565}{min\+\_\+loop\+\_\+time\+\_\+remaining\+\_\+for\+\_\+message\+\_\+send\+\_\+us}} () const
+\item 
+void \mbox{\hyperlink{classGCS_a076a69e746d545fa0ddfd724927a91f3}{init}} ()
+\item 
+void \mbox{\hyperlink{classGCS_af4e8e2640dfe6dabdc0fcb6126967348}{setup\+\_\+console}} ()
+\item 
+void \mbox{\hyperlink{classGCS_a114e9a61009d41f517a06646afe67d18}{setup\+\_\+uarts}} ()
+\item 
+bool \mbox{\hyperlink{classGCS_a8d62a32b440a488942ebee1f7a081524}{option\+\_\+is\+\_\+enabled}} (\mbox{\hyperlink{classGCS_ae3890d3e5197b2fa374250165f71485c}{Option}} option) const
+\item 
+bool \mbox{\hyperlink{classGCS_aa9ecaf98bfcf49488f6b6cfeb8961d98}{get\+\_\+allow\+\_\+param\+\_\+set}} () const
+\item 
+void \mbox{\hyperlink{classGCS_aa0b2bb9a6051f00e28866875eadb7c37}{set\+\_\+allow\+\_\+param\+\_\+set}} (bool new\+\_\+allowed)
+\item 
+bool \mbox{\hyperlink{classGCS_adc06cbf07b2744e5fc57d3224196485a}{out\+\_\+of\+\_\+time}} () const
+\item 
+bool \mbox{\hyperlink{classGCS_a92af82ddb2c70c8d5cdadcefc5b4e856}{install\+\_\+alternative\+\_\+protocol}} (mavlink\+\_\+channel\+\_\+t \mbox{\hyperlink{classGCS_ad995eabf86cc0f71fe9a1aec9feb97ce}{chan}}, GCS\+\_\+\+MAVLINK\+::protocol\+\_\+handler\+\_\+fn\+\_\+t handler)
+\item 
+int16\+\_\+t \mbox{\hyperlink{classGCS_ad552f91addbd9925b167f39f98599cdc}{get\+\_\+hud\+\_\+throttle}} (void) const
+\item 
+void \mbox{\hyperlink{classGCS_adc7c302e95484e1e69d31469263d5cc6}{update\+\_\+passthru}} ()
+\item 
+void \mbox{\hyperlink{classGCS_aacaf8dfffa2f8c3d542705a9b62206a3}{get\+\_\+sensor\+\_\+status\+\_\+flags}} (uint32\+\_\+t \&present, uint32\+\_\+t \&\mbox{\hyperlink{classGCS_aef0051fb119f32631310ac40f6e11ddf}{enabled}}, uint32\+\_\+t \&health)
+\item 
+virtual bool \mbox{\hyperlink{classGCS_ab14e54881a416b2cdbb3aedc30548821}{vehicle\+\_\+initialised}} () const
+\item 
+virtual bool \mbox{\hyperlink{classGCS_ae4cc77ff60bdf7f3c3f68f8754c7b024}{simple\+\_\+input\+\_\+active}} () const
+\item 
+virtual bool \mbox{\hyperlink{classGCS_adfbf6a1aa4664b3545fd4d95cc7e350b}{supersimple\+\_\+input\+\_\+active}} () const
+\item 
+MAV\+\_\+\+RESULT \mbox{\hyperlink{classGCS_a19d898cfdd0e6979290264bb5ae82422}{set\+\_\+message\+\_\+interval}} (uint8\+\_\+t port\+\_\+num, uint32\+\_\+t msg\+\_\+id, int32\+\_\+t interval\+\_\+us)
+\item 
+uint8\+\_\+t \mbox{\hyperlink{classGCS_a24c75a4123cd0236f584e49b1f612b8f}{get\+\_\+channel\+\_\+from\+\_\+port\+\_\+number}} (uint8\+\_\+t port\+\_\+num)
+\item 
+void \mbox{\hyperlink{classGCS_a89900ef78453f09c4ce31a4ee7d3fcb1}{enable\+\_\+high\+\_\+latency\+\_\+connections}} (bool \mbox{\hyperlink{classGCS_aef0051fb119f32631310ac40f6e11ddf}{enabled}})
+\item 
+bool \mbox{\hyperlink{classGCS_a778ab48f6c80ef536a84a4aaabd264b0}{get\+\_\+high\+\_\+latency\+\_\+status}} ()
+\item 
+uint8\+\_\+t \mbox{\hyperlink{classGCS_ad23704c2250e30c71973c475aa0e1f21}{sysid\+\_\+this\+\_\+mav}} () const
+\item 
+uint32\+\_\+t \mbox{\hyperlink{classGCS_abed79143febce49e0b05eae03b42f9f0}{telem\+\_\+delay}} () const
+\item 
+uint8\+\_\+t \mbox{\hyperlink{classGCS_a7d3fe028780a81a76e2542e68a827c20}{get\+\_\+available\+\_\+modes\+\_\+sequence}} () const
+\item 
+void \mbox{\hyperlink{classGCS_a87d8bebade73ac13fb33d6eb9e183bf7}{available\+\_\+modes\+\_\+changed}} ()
+\end{DoxyCompactItemize}
+\doxysubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static class \mbox{\hyperlink{classGCS}{GCS}} $\ast$ \mbox{\hyperlink{classGCS_a684e9575c690f04ad04e105d6e8fde49}{get\+\_\+singleton}} ()
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+bool \mbox{\hyperlink{classGCS_a196b4d938ee0cc1f95812362c4698be0}{high\+\_\+latency\+\_\+link\+\_\+enabled}}
+\end{DoxyCompactItemize}
+\doxysubsection*{Static Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+static const struct \mbox{\hyperlink{structAP__Param_1_1GroupInfo}{AP\+\_\+\+Param\+::\+Group\+Info}} \mbox{\hyperlink{classGCS_aa240753fa95cd11b648a8495940d8456}{var\+\_\+info}} \mbox{[}$\,$\mbox{]}
+\item 
+static class \mbox{\hyperlink{classMissionItemProtocol}{Mission\+Item\+Protocol}} $\ast$ \mbox{\hyperlink{classGCS_ab4fd01a5748623e0d8e0e32e6d013fa2}{missionitemprotocols}} \mbox{[}3\mbox{]}
+\end{DoxyCompactItemize}
+\doxysubsection*{Protected Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classGCS__MAVLINK__Dummy}{GCS\+\_\+\+MAVLINK\+\_\+\+Dummy}} $\ast$ \mbox{\hyperlink{classGCS__Dummy_a2ae78ba498fbb9d6180102ed8c213a48}{new\+\_\+gcs\+\_\+mavlink\+\_\+backend}} (AP\+\_\+\+HAL\+::\+UARTDriver \&uart) override
+\item 
+virtual void \mbox{\hyperlink{classGCS_abbcabb03a6e99fe3cab1eb34a52ef7bf}{update\+\_\+vehicle\+\_\+sensor\+\_\+status\+\_\+flags}} ()
+\end{DoxyCompactItemize}
+\doxysubsection*{Protected Attributes}
+\begin{DoxyCompactItemize}
+\item 
+HAL\+\_\+\+Semaphore \mbox{\hyperlink{classGCS_a39cc363f01d0bd4d2268d6c49901e20e}{control\+\_\+sensors\+\_\+sem}}
+\item 
+uint32\+\_\+t \mbox{\hyperlink{classGCS_af9b7980d2729cdc5ebaf1d8db761c714}{control\+\_\+sensors\+\_\+present}}
+\item 
+uint32\+\_\+t \mbox{\hyperlink{classGCS_a90c1f2aebacb5d5c0242ef7160d5712c}{control\+\_\+sensors\+\_\+enabled}}
+\item 
+uint32\+\_\+t \mbox{\hyperlink{classGCS_a93c8e7413e20872ec03f347121ddcb75}{control\+\_\+sensors\+\_\+health}}
+\item 
+uint8\+\_\+t \mbox{\hyperlink{classGCS_afccaa59832ded088f6a34c2a6f870e56}{\+\_\+num\+\_\+gcs}}
+\item 
+\mbox{\hyperlink{classGCS__MAVLINK}{GCS\+\_\+\+MAVLINK}} $\ast$ \mbox{\hyperlink{classGCS_a8c58c1dfdd46acbacf6817e9db63aaf2}{\+\_\+chan}} \mbox{[}\mbox{\hyperlink{GCS__MAVLink_8h_aff625e94451bf446bdd56f5d0e081077}{MAVLINK\+\_\+\+COMM\+\_\+\+NUM\+\_\+\+BUFFERS}}\mbox{]}
+\item 
+AP\+\_\+\+Int16 \mbox{\hyperlink{classGCS_a2a1149260ed27820461aa2ba5a84b4af}{sysid}}
+\item 
+AP\+\_\+\+Int16 \mbox{\hyperlink{classGCS_a8a4b168c20a1efedfc1ef0f75f0c7792}{mav\+\_\+gcs\+\_\+sysid}}
+\item 
+AP\+\_\+\+Int16 \mbox{\hyperlink{classGCS_a5547f5e3c27e86138d9f95dd09212a13}{mav\+\_\+gcs\+\_\+sysid\+\_\+high}}
+\item 
+\mbox{\hyperlink{classAP__Enum16}{AP\+\_\+\+Enum16}}$<$ \mbox{\hyperlink{classGCS_ae3890d3e5197b2fa374250165f71485c}{Option}} $>$ \mbox{\hyperlink{classGCS_a9f06c850c1d36f5d57d76e25c41aa0a5}{mav\+\_\+options}}
+\item 
+AP\+\_\+\+Int8 \mbox{\hyperlink{classGCS_abe538bf8775c71c177c69fa670879647}{mav\+\_\+telem\+\_\+delay}}
+\end{DoxyCompactItemize}
+\doxysubsection*{Static Protected Attributes}
+\begin{DoxyCompactItemize}
+\item 
+static const struct \mbox{\hyperlink{structAP__Param_1_1GroupInfo}{AP\+\_\+\+Param\+::\+Group\+Info}} $\ast$ \mbox{\hyperlink{classGCS_a0fa839bea6f5861254e70faa3db32df7}{\+\_\+chan\+\_\+var\+\_\+info}} \mbox{[}\mbox{\hyperlink{GCS__MAVLink_8h_aff625e94451bf446bdd56f5d0e081077}{MAVLINK\+\_\+\+COMM\+\_\+\+NUM\+\_\+\+BUFFERS}}\mbox{]}
+\end{DoxyCompactItemize}
+\doxysubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classGCS__Dummy_a73722cc865dc9cb571c6c12c4d61bf73}{GCS\+\_\+\+MAVLINK\+\_\+\+CHAN\+\_\+\+METHOD\+\_\+\+DEFINITIONS}} (\mbox{\hyperlink{classGCS__MAVLINK__Dummy}{GCS\+\_\+\+MAVLINK\+\_\+\+Dummy}})
+\item 
+void \mbox{\hyperlink{classGCS__Dummy_ae1035e0dd2d988a653a311f4febc2313}{send\+\_\+textv}} (MAV\+\_\+\+SEVERITY severity, const char $\ast$fmt, va\+\_\+list arg\+\_\+list, \mbox{\hyperlink{GCS__MAVLink_8h_a38bef524f2cf1be6ba5eeb5a738ee5d9}{mavlink\+\_\+channel\+\_\+mask\+\_\+t}} dest\+\_\+bitmask) override
+\item 
+MAV\+\_\+\+TYPE \mbox{\hyperlink{classGCS__Dummy_a0f01d6326d0bd7b6309e4816b4fd9115}{frame\+\_\+type}} () const override
+\item 
+uint32\+\_\+t \mbox{\hyperlink{classGCS__Dummy_ab9d558ae11596261edcccaa813188cec}{custom\+\_\+mode}} () const override
+\item 
+void \mbox{\hyperlink{classGCS_a74c1bbc2836e53e8300a482feac89a57}{create\+\_\+gcs\+\_\+mavlink\+\_\+backend}} (AP\+\_\+\+HAL\+::\+UARTDriver \&uart)
+\item 
+void \mbox{\hyperlink{classGCS_a58c4990409a09826f330b3510573e2db}{update\+\_\+sensor\+\_\+status\+\_\+flags}} ()
+\item 
+void \mbox{\hyperlink{classGCS_a824e538eff6cbf7c9074840600fbf6ff}{service\+\_\+statustext}} (void)
+\item 
+void \mbox{\hyperlink{classGCS_a087d7e22cbeaf19adc59c3057970335a}{passthru\+\_\+timer}} ()
+\end{DoxyCompactItemize}
+\doxysubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+char \mbox{\hyperlink{classGCS_a37d59ad2c3f537a656741552114aa67c}{statustext\+\_\+printf\+\_\+buffer}} \mbox{[}256+1\mbox{]}
+\item 
+uint32\+\_\+t \mbox{\hyperlink{classGCS_a99c17401097904bd81dae5da8be25588}{\+\_\+sysid\+\_\+gcs\+\_\+last\+\_\+seen\+\_\+time\+\_\+ms}}
+\item 
+bool \mbox{\hyperlink{classGCS_abd0b4499784fa0691a3eb219c10060f4}{allow\+\_\+param\+\_\+set}} = \mbox{\hyperlink{GCS_8h_a2602cedb63066081837ec22362296772}{HAL\+\_\+\+GCS\+\_\+\+ALLOW\+\_\+\+PARAM\+\_\+\+SET\+\_\+\+DEFAULT}}
+\item 
+\mbox{\hyperlink{classGCS_1_1StatusTextQueue}{Status\+Text\+Queue}} \mbox{\hyperlink{classGCS_a04fb0c53a0b8c722d257cb3432b499fb}{\+\_\+statustext\+\_\+queue}} \{\mbox{\hyperlink{classGCS_a3cab10e6191aa7c29f5ae5d13e264800}{\+\_\+status\+\_\+capacity}}\}
+\item 
+bool \mbox{\hyperlink{classGCS_a7bd52c23028bb9b4f350963da5adf7d3}{initialised\+\_\+missionitemprotocol\+\_\+objects}}
+\item 
+bool \mbox{\hyperlink{classGCS_aca43eb65cf9df7b9fd534e1ff150dd67}{update\+\_\+send\+\_\+has\+\_\+been\+\_\+called}}
+\item 
+\begin{tabbing}
+xx\=xx\=xx\=xx\=xx\=xx\=xx\=xx\=xx\=\kill
+struct \{\\
+\>bool \mbox{\hyperlink{classGCS_aef0051fb119f32631310ac40f6e11ddf}{enabled}}\\
+\>bool \mbox{\hyperlink{classGCS_a647752d09989ede6f45481533ee133e1}{timer\_installed}}\\
+\>AP\_HAL::UARTDriver $\ast$ \mbox{\hyperlink{classGCS_aa9b51679eb21380ba6c25437140a71f4}{port1}}\\
+\>AP\_HAL::UARTDriver $\ast$ \mbox{\hyperlink{classGCS_ac1ac853a456f8829d6d54fa44c390876}{port2}}\\
+\>uint32\_t \mbox{\hyperlink{classGCS_a24689b68cebcf0b54ecb204ab8eedad3}{start\_ms}}\\
+\>uint32\_t \mbox{\hyperlink{classGCS_a1ec9aba85e24da0dc32784a43bf34767}{last\_ms}}\\
+\>uint32\_t \mbox{\hyperlink{classGCS_a4dfb63472c7223bb4b2bcfac768b6a99}{last\_port1\_data\_ms}}\\
+\>uint32\_t \mbox{\hyperlink{classGCS_ad7512a8ed66ba883c0b1efa8c8acaa30}{baud1}}\\
+\>uint32\_t \mbox{\hyperlink{classGCS_a7659d764b4042439a1b2114e25cfec71}{baud2}}\\
+\>uint8\_t \mbox{\hyperlink{classGCS_a179602ac0e8a88a68d3a3bdc2d660c1f}{parity1}}\\
+\>uint8\_t \mbox{\hyperlink{classGCS_aebdf4646ca127f615df30a4c3d67e88c}{parity2}}\\
+\>uint8\_t \mbox{\hyperlink{classGCS_a39409bda31cfba1f8ff50db985359ac4}{timeout\_s}}\\
+\>HAL\_Semaphore \mbox{\hyperlink{classGCS_a8a20873b84654e91b60bf40deb2b5bce}{sem}}\\
+\} \mbox{\hyperlink{classGCS_af65d5607dc282a7c83e580b675d1f102}{\_passthru}}\\
+
+\end{tabbing}\item 
+uint8\+\_\+t \mbox{\hyperlink{classGCS_a12ca893c874a39390b4c62fa3f142c42}{first\+\_\+backend\+\_\+to\+\_\+send}}
+\item 
+uint8\+\_\+t \mbox{\hyperlink{classGCS_af4bb03447713916126c1eadfd8cf8714}{available\+\_\+modes\+\_\+sequence}}
+\end{DoxyCompactItemize}
+\doxysubsection*{Static Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+static \mbox{\hyperlink{classGCS}{GCS}} $\ast$ \mbox{\hyperlink{classGCS_aa7c87cc985a830a5c5ac16d5a84d1a31}{\+\_\+singleton}} = nullptr
+\item 
+static const uint8\+\_\+t \mbox{\hyperlink{classGCS_a3cab10e6191aa7c29f5ae5d13e264800}{\+\_\+status\+\_\+capacity}} = 10
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Member Enumeration Documentation}
+\mbox{\Hypertarget{classGCS_ae3890d3e5197b2fa374250165f71485c}\label{classGCS_ae3890d3e5197b2fa374250165f71485c}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!Option@{Option}}
+\index{Option@{Option}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{Option}{Option}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{classGCS_ae3890d3e5197b2fa374250165f71485c}{GCS\+::\+Option}}\hspace{0.3cm}{\ttfamily [strong]}, {\ttfamily [inherited]}}
+
+\begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GCS\_SYSID\_ENFORCE@{GCS\_SYSID\_ENFORCE}!GCS\_Dummy@{GCS\_Dummy}}\index{GCS\_Dummy@{GCS\_Dummy}!GCS\_SYSID\_ENFORCE@{GCS\_SYSID\_ENFORCE}}}\mbox{\Hypertarget{classGCS_ae3890d3e5197b2fa374250165f71485ca2f68581cf67cc59a0ed57e24a73f3308}\label{classGCS_ae3890d3e5197b2fa374250165f71485ca2f68581cf67cc59a0ed57e24a73f3308}} 
+GCS\+\_\+\+SYSID\+\_\+\+ENFORCE&\\
+\hline
+
+\end{DoxyEnumFields}
+
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classGCS_a87d8bebade73ac13fb33d6eb9e183bf7}\label{classGCS_a87d8bebade73ac13fb33d6eb9e183bf7}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!available\_modes\_changed@{available\_modes\_changed}}
+\index{available\_modes\_changed@{available\_modes\_changed}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{available\_modes\_changed()}{available\_modes\_changed()}}
+{\footnotesize\ttfamily void GCS\+::available\+\_\+modes\+\_\+changed (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_a8481e6ff533d3a4208f0130e3779e2ed}\label{classGCS_a8481e6ff533d3a4208f0130e3779e2ed}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!chan@{chan}}
+\index{chan@{chan}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{chan()}{chan()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily virtual const \mbox{\hyperlink{classGCS__MAVLINK}{GCS\+\_\+\+MAVLINK}}$\ast$ GCS\+::chan (\begin{DoxyParamCaption}\item[{const uint8\+\_\+t}]{ofs }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [pure virtual]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_ad995eabf86cc0f71fe9a1aec9feb97ce}\label{classGCS_ad995eabf86cc0f71fe9a1aec9feb97ce}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!chan@{chan}}
+\index{chan@{chan}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{chan()}{chan()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily virtual \mbox{\hyperlink{classGCS__MAVLINK}{GCS\+\_\+\+MAVLINK}}$\ast$ GCS\+::chan (\begin{DoxyParamCaption}\item[{const uint8\+\_\+t}]{ofs }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [pure virtual]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_a74c1bbc2836e53e8300a482feac89a57}\label{classGCS_a74c1bbc2836e53e8300a482feac89a57}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!create\_gcs\_mavlink\_backend@{create\_gcs\_mavlink\_backend}}
+\index{create\_gcs\_mavlink\_backend@{create\_gcs\_mavlink\_backend}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{create\_gcs\_mavlink\_backend()}{create\_gcs\_mavlink\_backend()}}
+{\footnotesize\ttfamily void GCS\+::create\+\_\+gcs\+\_\+mavlink\+\_\+backend (\begin{DoxyParamCaption}\item[{AP\+\_\+\+HAL\+::\+UARTDriver \&}]{uart }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS__Dummy_ab9d558ae11596261edcccaa813188cec}\label{classGCS__Dummy_ab9d558ae11596261edcccaa813188cec}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!custom\_mode@{custom\_mode}}
+\index{custom\_mode@{custom\_mode}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{custom\_mode()}{custom\_mode()}}
+{\footnotesize\ttfamily uint32\+\_\+t GCS\+\_\+\+Dummy\+::custom\+\_\+mode (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [private]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classGCS_a811e72a9d3b66beb8c6e723714dfda41}{GCS}}.
+
+\mbox{\Hypertarget{classGCS_a89900ef78453f09c4ce31a4ee7d3fcb1}\label{classGCS_a89900ef78453f09c4ce31a4ee7d3fcb1}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!enable\_high\_latency\_connections@{enable\_high\_latency\_connections}}
+\index{enable\_high\_latency\_connections@{enable\_high\_latency\_connections}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{enable\_high\_latency\_connections()}{enable\_high\_latency\_connections()}}
+{\footnotesize\ttfamily void GCS\+::enable\+\_\+high\+\_\+latency\+\_\+connections (\begin{DoxyParamCaption}\item[{bool}]{enabled }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_a8b7cc8a5ab2df85a39bb62010503d08d}\label{classGCS_a8b7cc8a5ab2df85a39bb62010503d08d}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!frame\_string@{frame\_string}}
+\index{frame\_string@{frame\_string}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{frame\_string()}{frame\_string()}}
+{\footnotesize\ttfamily virtual const char$\ast$ GCS\+::frame\+\_\+string (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS__Dummy_a0f01d6326d0bd7b6309e4816b4fd9115}\label{classGCS__Dummy_a0f01d6326d0bd7b6309e4816b4fd9115}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!frame\_type@{frame\_type}}
+\index{frame\_type@{frame\_type}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{frame\_type()}{frame\_type()}}
+{\footnotesize\ttfamily MAV\+\_\+\+TYPE GCS\+\_\+\+Dummy\+::frame\+\_\+type (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [private]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classGCS_a17943db71c851282d428a5acbcce418f}{GCS}}.
+
+\mbox{\Hypertarget{classGCS__Dummy_a6489ea087dd616d2fbfb9346f828d9a3}\label{classGCS__Dummy_a6489ea087dd616d2fbfb9346f828d9a3}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!GCS@{GCS}}
+\index{GCS@{GCS}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{GCS()}{GCS()}}
+{\footnotesize\ttfamily GCS\+::\+GCS\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classGCS__Dummy_a73722cc865dc9cb571c6c12c4d61bf73}\label{classGCS__Dummy_a73722cc865dc9cb571c6c12c4d61bf73}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!GCS\_MAVLINK\_CHAN\_METHOD\_DEFINITIONS@{GCS\_MAVLINK\_CHAN\_METHOD\_DEFINITIONS}}
+\index{GCS\_MAVLINK\_CHAN\_METHOD\_DEFINITIONS@{GCS\_MAVLINK\_CHAN\_METHOD\_DEFINITIONS}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{GCS\_MAVLINK\_CHAN\_METHOD\_DEFINITIONS()}{GCS\_MAVLINK\_CHAN\_METHOD\_DEFINITIONS()}}
+{\footnotesize\ttfamily GCS\+\_\+\+Dummy\+::\+GCS\+\_\+\+MAVLINK\+\_\+\+CHAN\+\_\+\+METHOD\+\_\+\+DEFINITIONS (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classGCS__MAVLINK__Dummy}{GCS\+\_\+\+MAVLINK\+\_\+\+Dummy}}}]{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classGCS_aa9ecaf98bfcf49488f6b6cfeb8961d98}\label{classGCS_aa9ecaf98bfcf49488f6b6cfeb8961d98}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!get\_allow\_param\_set@{get\_allow\_param\_set}}
+\index{get\_allow\_param\_set@{get\_allow\_param\_set}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{get\_allow\_param\_set()}{get\_allow\_param\_set()}}
+{\footnotesize\ttfamily bool GCS\+::get\+\_\+allow\+\_\+param\+\_\+set (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_a7d3fe028780a81a76e2542e68a827c20}\label{classGCS_a7d3fe028780a81a76e2542e68a827c20}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!get\_available\_modes\_sequence@{get\_available\_modes\_sequence}}
+\index{get\_available\_modes\_sequence@{get\_available\_modes\_sequence}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{get\_available\_modes\_sequence()}{get\_available\_modes\_sequence()}}
+{\footnotesize\ttfamily uint8\+\_\+t GCS\+::get\+\_\+available\+\_\+modes\+\_\+sequence (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_a24c75a4123cd0236f584e49b1f612b8f}\label{classGCS_a24c75a4123cd0236f584e49b1f612b8f}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!get\_channel\_from\_port\_number@{get\_channel\_from\_port\_number}}
+\index{get\_channel\_from\_port\_number@{get\_channel\_from\_port\_number}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{get\_channel\_from\_port\_number()}{get\_channel\_from\_port\_number()}}
+{\footnotesize\ttfamily uint8\+\_\+t GCS\+::get\+\_\+channel\+\_\+from\+\_\+port\+\_\+number (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{port\+\_\+num }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_a778ab48f6c80ef536a84a4aaabd264b0}\label{classGCS_a778ab48f6c80ef536a84a4aaabd264b0}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!get\_high\_latency\_status@{get\_high\_latency\_status}}
+\index{get\_high\_latency\_status@{get\_high\_latency\_status}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{get\_high\_latency\_status()}{get\_high\_latency\_status()}}
+{\footnotesize\ttfamily bool GCS\+::get\+\_\+high\+\_\+latency\+\_\+status (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_ad552f91addbd9925b167f39f98599cdc}\label{classGCS_ad552f91addbd9925b167f39f98599cdc}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!get\_hud\_throttle@{get\_hud\_throttle}}
+\index{get\_hud\_throttle@{get\_hud\_throttle}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{get\_hud\_throttle()}{get\_hud\_throttle()}}
+{\footnotesize\ttfamily int16\+\_\+t GCS\+::get\+\_\+hud\+\_\+throttle (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_aed6a0f9e19a4077461d2eafee723e8b0}\label{classGCS_aed6a0f9e19a4077461d2eafee723e8b0}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!get\_prot\_for\_mission\_type@{get\_prot\_for\_mission\_type}}
+\index{get\_prot\_for\_mission\_type@{get\_prot\_for\_mission\_type}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{get\_prot\_for\_mission\_type()}{get\_prot\_for\_mission\_type()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classMissionItemProtocol}{Mission\+Item\+Protocol}} $\ast$ GCS\+::get\+\_\+prot\+\_\+for\+\_\+mission\+\_\+type (\begin{DoxyParamCaption}\item[{const MAV\+\_\+\+MISSION\+\_\+\+TYPE}]{mission\+\_\+type }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_aacaf8dfffa2f8c3d542705a9b62206a3}\label{classGCS_aacaf8dfffa2f8c3d542705a9b62206a3}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!get\_sensor\_status\_flags@{get\_sensor\_status\_flags}}
+\index{get\_sensor\_status\_flags@{get\_sensor\_status\_flags}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{get\_sensor\_status\_flags()}{get\_sensor\_status\_flags()}}
+{\footnotesize\ttfamily void GCS\+::get\+\_\+sensor\+\_\+status\+\_\+flags (\begin{DoxyParamCaption}\item[{uint32\+\_\+t \&}]{present,  }\item[{uint32\+\_\+t \&}]{enabled,  }\item[{uint32\+\_\+t \&}]{health }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_a684e9575c690f04ad04e105d6e8fde49}\label{classGCS_a684e9575c690f04ad04e105d6e8fde49}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!get\_singleton@{get\_singleton}}
+\index{get\_singleton@{get\_singleton}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{get\_singleton()}{get\_singleton()}}
+{\footnotesize\ttfamily static class \mbox{\hyperlink{classGCS}{GCS}}$\ast$ GCS\+::get\+\_\+singleton (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_a076a69e746d545fa0ddfd724927a91f3}\label{classGCS_a076a69e746d545fa0ddfd724927a91f3}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!init@{init}}
+\index{init@{init}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{init()}{init()}}
+{\footnotesize\ttfamily void GCS\+::init (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_a92af82ddb2c70c8d5cdadcefc5b4e856}\label{classGCS_a92af82ddb2c70c8d5cdadcefc5b4e856}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!install\_alternative\_protocol@{install\_alternative\_protocol}}
+\index{install\_alternative\_protocol@{install\_alternative\_protocol}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{install\_alternative\_protocol()}{install\_alternative\_protocol()}}
+{\footnotesize\ttfamily bool GCS\+::install\+\_\+alternative\+\_\+protocol (\begin{DoxyParamCaption}\item[{mavlink\+\_\+channel\+\_\+t}]{chan,  }\item[{GCS\+\_\+\+MAVLINK\+::protocol\+\_\+handler\+\_\+fn\+\_\+t}]{handler }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_a4024b4b7d485407be5309f24804c6565}\label{classGCS_a4024b4b7d485407be5309f24804c6565}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!min\_loop\_time\_remaining\_for\_message\_send\_us@{min\_loop\_time\_remaining\_for\_message\_send\_us}}
+\index{min\_loop\_time\_remaining\_for\_message\_send\_us@{min\_loop\_time\_remaining\_for\_message\_send\_us}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{min\_loop\_time\_remaining\_for\_message\_send\_us()}{min\_loop\_time\_remaining\_for\_message\_send\_us()}}
+{\footnotesize\ttfamily virtual uint16\+\_\+t GCS\+::min\+\_\+loop\+\_\+time\+\_\+remaining\+\_\+for\+\_\+message\+\_\+send\+\_\+us (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS__Dummy_a2ae78ba498fbb9d6180102ed8c213a48}\label{classGCS__Dummy_a2ae78ba498fbb9d6180102ed8c213a48}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!new\_gcs\_mavlink\_backend@{new\_gcs\_mavlink\_backend}}
+\index{new\_gcs\_mavlink\_backend@{new\_gcs\_mavlink\_backend}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{new\_gcs\_mavlink\_backend()}{new\_gcs\_mavlink\_backend()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classGCS__MAVLINK__Dummy}{GCS\+\_\+\+MAVLINK\+\_\+\+Dummy}}$\ast$ GCS\+\_\+\+Dummy\+::new\+\_\+gcs\+\_\+mavlink\+\_\+backend (\begin{DoxyParamCaption}\item[{AP\+\_\+\+HAL\+::\+UARTDriver \&}]{uart }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [override]}, {\ttfamily [protected]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classGCS_a127ff3ae1d0e3673aa871ac8190e93c5}{GCS}}.
+
+\mbox{\Hypertarget{classGCS_a9bfb097857b89971e396ceffd809df11}\label{classGCS_a9bfb097857b89971e396ceffd809df11}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!num\_gcs@{num\_gcs}}
+\index{num\_gcs@{num\_gcs}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{num\_gcs()}{num\_gcs()}}
+{\footnotesize\ttfamily uint8\+\_\+t GCS\+::num\+\_\+gcs (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_a8d62a32b440a488942ebee1f7a081524}\label{classGCS_a8d62a32b440a488942ebee1f7a081524}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!option\_is\_enabled@{option\_is\_enabled}}
+\index{option\_is\_enabled@{option\_is\_enabled}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{option\_is\_enabled()}{option\_is\_enabled()}}
+{\footnotesize\ttfamily bool GCS\+::option\+\_\+is\+\_\+enabled (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classGCS_ae3890d3e5197b2fa374250165f71485c}{Option}}}]{option }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_adc06cbf07b2744e5fc57d3224196485a}\label{classGCS_adc06cbf07b2744e5fc57d3224196485a}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!out\_of\_time@{out\_of\_time}}
+\index{out\_of\_time@{out\_of\_time}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{out\_of\_time()}{out\_of\_time()}}
+{\footnotesize\ttfamily bool GCS\+::out\+\_\+of\+\_\+time (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_a087d7e22cbeaf19adc59c3057970335a}\label{classGCS_a087d7e22cbeaf19adc59c3057970335a}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!passthru\_timer@{passthru\_timer}}
+\index{passthru\_timer@{passthru\_timer}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{passthru\_timer()}{passthru\_timer()}}
+{\footnotesize\ttfamily void GCS\+::passthru\+\_\+timer (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_a49e7272eb586b48b04d970d13ef3d95f}\label{classGCS_a49e7272eb586b48b04d970d13ef3d95f}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!send\_message@{send\_message}}
+\index{send\_message@{send\_message}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{send\_message()}{send\_message()}}
+{\footnotesize\ttfamily void GCS\+::send\+\_\+message (\begin{DoxyParamCaption}\item[{enum \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991}{ap\+\_\+message}}}]{id }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_ade82ad44b8dcea3f95ab08f4f8b59924}\label{classGCS_ade82ad44b8dcea3f95ab08f4f8b59924}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!send\_mission\_item\_reached\_message@{send\_mission\_item\_reached\_message}}
+\index{send\_mission\_item\_reached\_message@{send\_mission\_item\_reached\_message}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{send\_mission\_item\_reached\_message()}{send\_mission\_item\_reached\_message()}}
+{\footnotesize\ttfamily void GCS\+::send\+\_\+mission\+\_\+item\+\_\+reached\+\_\+message (\begin{DoxyParamCaption}\item[{uint16\+\_\+t}]{mission\+\_\+index }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_a36bac57d1573fce99894d56aef0f7c59}\label{classGCS_a36bac57d1573fce99894d56aef0f7c59}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!send\_named\_float@{send\_named\_float}}
+\index{send\_named\_float@{send\_named\_float}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{send\_named\_float()}{send\_named\_float()}}
+{\footnotesize\ttfamily void GCS\+::send\+\_\+named\+\_\+float (\begin{DoxyParamCaption}\item[{const char $\ast$}]{name,  }\item[{float}]{value }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_a303adaeacc8d2e1b03ee2ccf9c81b53d}\label{classGCS_a303adaeacc8d2e1b03ee2ccf9c81b53d}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!send\_named\_string@{send\_named\_string}}
+\index{send\_named\_string@{send\_named\_string}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{send\_named\_string()}{send\_named\_string()}}
+{\footnotesize\ttfamily void GCS\+::send\+\_\+named\+\_\+string (\begin{DoxyParamCaption}\item[{const char $\ast$}]{name,  }\item[{const char $\ast$}]{value }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_a324769a550ab1cef735783be8845013c}\label{classGCS_a324769a550ab1cef735783be8845013c}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!send\_parameter\_value@{send\_parameter\_value}}
+\index{send\_parameter\_value@{send\_parameter\_value}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{send\_parameter\_value()}{send\_parameter\_value()}}
+{\footnotesize\ttfamily void GCS\+::send\+\_\+parameter\+\_\+value (\begin{DoxyParamCaption}\item[{const char $\ast$}]{param\+\_\+name,  }\item[{\mbox{\hyperlink{AP__Param_8h_ad9ca22a1e508dceea20feda89a344f9a}{ap\+\_\+var\+\_\+type}}}]{param\+\_\+type,  }\item[{float}]{param\+\_\+value }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_a2f099d18721b0874af08fde3f6aae6b6}\label{classGCS_a2f099d18721b0874af08fde3f6aae6b6}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!send\_text@{send\_text}}
+\index{send\_text@{send\_text}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{send\_text()}{send\_text()}}
+{\footnotesize\ttfamily void GCS\+::send\+\_\+text (\begin{DoxyParamCaption}\item[{MAV\+\_\+\+SEVERITY}]{severity,  }\item[{const char $\ast$}]{fmt,  }\item[{}]{... }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_a96bea5f4a8234593db645ec80adb36f4}\label{classGCS_a96bea5f4a8234593db645ec80adb36f4}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!send\_textv@{send\_textv}}
+\index{send\_textv@{send\_textv}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{send\_textv()}{send\_textv()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily void GCS\+::send\+\_\+textv (\begin{DoxyParamCaption}\item[{MAV\+\_\+\+SEVERITY}]{severity,  }\item[{const char $\ast$}]{fmt,  }\item[{va\+\_\+list}]{arg\+\_\+list }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS__Dummy_ae1035e0dd2d988a653a311f4febc2313}\label{classGCS__Dummy_ae1035e0dd2d988a653a311f4febc2313}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!send\_textv@{send\_textv}}
+\index{send\_textv@{send\_textv}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{send\_textv()}{send\_textv()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily void GCS\+\_\+\+Dummy\+::send\+\_\+textv (\begin{DoxyParamCaption}\item[{MAV\+\_\+\+SEVERITY}]{severity,  }\item[{const char $\ast$}]{fmt,  }\item[{va\+\_\+list}]{arg\+\_\+list,  }\item[{\mbox{\hyperlink{GCS__MAVLink_8h_a38bef524f2cf1be6ba5eeb5a738ee5d9}{mavlink\+\_\+channel\+\_\+mask\+\_\+t}}}]{dest\+\_\+bitmask }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [private]}, {\ttfamily [virtual]}}
+
+
+
+Reimplemented from \mbox{\hyperlink{classGCS_af15c7af15fa73854aaf5367ec8bf43e7}{GCS}}.
+
+\mbox{\Hypertarget{classGCS_ad303c099a0fc8035085a95d1d14eec0c}\label{classGCS_ad303c099a0fc8035085a95d1d14eec0c}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!send\_to\_active\_channels@{send\_to\_active\_channels}}
+\index{send\_to\_active\_channels@{send\_to\_active\_channels}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{send\_to\_active\_channels()}{send\_to\_active\_channels()}}
+{\footnotesize\ttfamily void GCS\+::send\+\_\+to\+\_\+active\+\_\+channels (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{msgid,  }\item[{const char $\ast$}]{pkt }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_a824e538eff6cbf7c9074840600fbf6ff}\label{classGCS_a824e538eff6cbf7c9074840600fbf6ff}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!service\_statustext@{service\_statustext}}
+\index{service\_statustext@{service\_statustext}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{service\_statustext()}{service\_statustext()}}
+{\footnotesize\ttfamily void GCS\+::service\+\_\+statustext (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_aa0b2bb9a6051f00e28866875eadb7c37}\label{classGCS_aa0b2bb9a6051f00e28866875eadb7c37}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!set\_allow\_param\_set@{set\_allow\_param\_set}}
+\index{set\_allow\_param\_set@{set\_allow\_param\_set}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{set\_allow\_param\_set()}{set\_allow\_param\_set()}}
+{\footnotesize\ttfamily void GCS\+::set\+\_\+allow\+\_\+param\+\_\+set (\begin{DoxyParamCaption}\item[{bool}]{new\+\_\+allowed }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_a19d898cfdd0e6979290264bb5ae82422}\label{classGCS_a19d898cfdd0e6979290264bb5ae82422}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!set\_message\_interval@{set\_message\_interval}}
+\index{set\_message\_interval@{set\_message\_interval}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{set\_message\_interval()}{set\_message\_interval()}}
+{\footnotesize\ttfamily MAV\+\_\+\+RESULT GCS\+::set\+\_\+message\+\_\+interval (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{port\+\_\+num,  }\item[{uint32\+\_\+t}]{msg\+\_\+id,  }\item[{int32\+\_\+t}]{interval\+\_\+us }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_af4e8e2640dfe6dabdc0fcb6126967348}\label{classGCS_af4e8e2640dfe6dabdc0fcb6126967348}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!setup\_console@{setup\_console}}
+\index{setup\_console@{setup\_console}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{setup\_console()}{setup\_console()}}
+{\footnotesize\ttfamily void GCS\+::setup\+\_\+console (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_a114e9a61009d41f517a06646afe67d18}\label{classGCS_a114e9a61009d41f517a06646afe67d18}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!setup\_uarts@{setup\_uarts}}
+\index{setup\_uarts@{setup\_uarts}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{setup\_uarts()}{setup\_uarts()}}
+{\footnotesize\ttfamily void GCS\+::setup\+\_\+uarts (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_ae4cc77ff60bdf7f3c3f68f8754c7b024}\label{classGCS_ae4cc77ff60bdf7f3c3f68f8754c7b024}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!simple\_input\_active@{simple\_input\_active}}
+\index{simple\_input\_active@{simple\_input\_active}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{simple\_input\_active()}{simple\_input\_active()}}
+{\footnotesize\ttfamily virtual bool GCS\+::simple\+\_\+input\+\_\+active (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_ac43fea3be4f87b01ab4a7673ee24312b}\label{classGCS_ac43fea3be4f87b01ab4a7673ee24312b}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!statustext\_queue@{statustext\_queue}}
+\index{statustext\_queue@{statustext\_queue}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{statustext\_queue()}{statustext\_queue()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classGCS_1_1StatusTextQueue}{Status\+Text\+Queue}}\& GCS\+::statustext\+\_\+queue (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_a220f5ba8666397588a1b064d3e7318e3}\label{classGCS_a220f5ba8666397588a1b064d3e7318e3}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!statustext\_send\_channel\_mask@{statustext\_send\_channel\_mask}}
+\index{statustext\_send\_channel\_mask@{statustext\_send\_channel\_mask}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{statustext\_send\_channel\_mask()}{statustext\_send\_channel\_mask()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{GCS__MAVLink_8h_a38bef524f2cf1be6ba5eeb5a738ee5d9}{mavlink\+\_\+channel\+\_\+mask\+\_\+t}} GCS\+::statustext\+\_\+send\+\_\+channel\+\_\+mask (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_adfbf6a1aa4664b3545fd4d95cc7e350b}\label{classGCS_adfbf6a1aa4664b3545fd4d95cc7e350b}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!supersimple\_input\_active@{supersimple\_input\_active}}
+\index{supersimple\_input\_active@{supersimple\_input\_active}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{supersimple\_input\_active()}{supersimple\_input\_active()}}
+{\footnotesize\ttfamily virtual bool GCS\+::supersimple\+\_\+input\+\_\+active (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_ad5305cfdb1890922aa0ef277006561c3}\label{classGCS_ad5305cfdb1890922aa0ef277006561c3}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!sysid\_is\_gcs@{sysid\_is\_gcs}}
+\index{sysid\_is\_gcs@{sysid\_is\_gcs}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{sysid\_is\_gcs()}{sysid\_is\_gcs()}}
+{\footnotesize\ttfamily bool GCS\+::sysid\+\_\+is\+\_\+gcs (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{sysid }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_a43d3ccfa7e6fac100883d9cc64108199}\label{classGCS_a43d3ccfa7e6fac100883d9cc64108199}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!sysid\_mygcs\_last\_seen\_time\_ms@{sysid\_mygcs\_last\_seen\_time\_ms}}
+\index{sysid\_mygcs\_last\_seen\_time\_ms@{sysid\_mygcs\_last\_seen\_time\_ms}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{sysid\_mygcs\_last\_seen\_time\_ms()}{sysid\_mygcs\_last\_seen\_time\_ms()}}
+{\footnotesize\ttfamily uint32\+\_\+t GCS\+::sysid\+\_\+mygcs\+\_\+last\+\_\+seen\+\_\+time\+\_\+ms (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_a9b694917856e2667fa4db5a9a7c30f0c}\label{classGCS_a9b694917856e2667fa4db5a9a7c30f0c}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!sysid\_mygcs\_seen@{sysid\_mygcs\_seen}}
+\index{sysid\_mygcs\_seen@{sysid\_mygcs\_seen}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{sysid\_mygcs\_seen()}{sysid\_mygcs\_seen()}}
+{\footnotesize\ttfamily void GCS\+::sysid\+\_\+mygcs\+\_\+seen (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{seen\+\_\+time\+\_\+ms }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_ad23704c2250e30c71973c475aa0e1f21}\label{classGCS_ad23704c2250e30c71973c475aa0e1f21}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!sysid\_this\_mav@{sysid\_this\_mav}}
+\index{sysid\_this\_mav@{sysid\_this\_mav}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{sysid\_this\_mav()}{sysid\_this\_mav()}}
+{\footnotesize\ttfamily uint8\+\_\+t GCS\+::sysid\+\_\+this\+\_\+mav (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_abed79143febce49e0b05eae03b42f9f0}\label{classGCS_abed79143febce49e0b05eae03b42f9f0}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!telem\_delay@{telem\_delay}}
+\index{telem\_delay@{telem\_delay}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{telem\_delay()}{telem\_delay()}}
+{\footnotesize\ttfamily uint32\+\_\+t GCS\+::telem\+\_\+delay (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_a8d297f143d7bda6312738508085ee007}\label{classGCS_a8d297f143d7bda6312738508085ee007}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!try\_send\_queued\_message\_for\_type@{try\_send\_queued\_message\_for\_type}}
+\index{try\_send\_queued\_message\_for\_type@{try\_send\_queued\_message\_for\_type}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{try\_send\_queued\_message\_for\_type()}{try\_send\_queued\_message\_for\_type()}}
+{\footnotesize\ttfamily void GCS\+::try\+\_\+send\+\_\+queued\+\_\+message\+\_\+for\+\_\+type (\begin{DoxyParamCaption}\item[{MAV\+\_\+\+MISSION\+\_\+\+TYPE}]{type }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_adc7c302e95484e1e69d31469263d5cc6}\label{classGCS_adc7c302e95484e1e69d31469263d5cc6}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!update\_passthru@{update\_passthru}}
+\index{update\_passthru@{update\_passthru}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{update\_passthru()}{update\_passthru()}}
+{\footnotesize\ttfamily void GCS\+::update\+\_\+passthru (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_a251ed0e59b370cc9f0c50d64b7a390ac}\label{classGCS_a251ed0e59b370cc9f0c50d64b7a390ac}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!update\_receive@{update\_receive}}
+\index{update\_receive@{update\_receive}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{update\_receive()}{update\_receive()}}
+{\footnotesize\ttfamily void GCS\+::update\+\_\+receive (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_a07a8ce284513a8ce8336b085d0b8aadf}\label{classGCS_a07a8ce284513a8ce8336b085d0b8aadf}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!update\_send@{update\_send}}
+\index{update\_send@{update\_send}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{update\_send()}{update\_send()}}
+{\footnotesize\ttfamily void GCS\+::update\+\_\+send (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_a58c4990409a09826f330b3510573e2db}\label{classGCS_a58c4990409a09826f330b3510573e2db}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!update\_sensor\_status\_flags@{update\_sensor\_status\_flags}}
+\index{update\_sensor\_status\_flags@{update\_sensor\_status\_flags}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{update\_sensor\_status\_flags()}{update\_sensor\_status\_flags()}}
+{\footnotesize\ttfamily void GCS\+::update\+\_\+sensor\+\_\+status\+\_\+flags (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_abbcabb03a6e99fe3cab1eb34a52ef7bf}\label{classGCS_abbcabb03a6e99fe3cab1eb34a52ef7bf}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!update\_vehicle\_sensor\_status\_flags@{update\_vehicle\_sensor\_status\_flags}}
+\index{update\_vehicle\_sensor\_status\_flags@{update\_vehicle\_sensor\_status\_flags}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{update\_vehicle\_sensor\_status\_flags()}{update\_vehicle\_sensor\_status\_flags()}}
+{\footnotesize\ttfamily virtual void GCS\+::update\+\_\+vehicle\+\_\+sensor\+\_\+status\+\_\+flags (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [protected]}, {\ttfamily [virtual]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_ab14e54881a416b2cdbb3aedc30548821}\label{classGCS_ab14e54881a416b2cdbb3aedc30548821}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!vehicle\_initialised@{vehicle\_initialised}}
+\index{vehicle\_initialised@{vehicle\_initialised}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{vehicle\_initialised()}{vehicle\_initialised()}}
+{\footnotesize\ttfamily virtual bool GCS\+::vehicle\+\_\+initialised (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}, {\ttfamily [inherited]}}
+
+
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{classGCS_a8c58c1dfdd46acbacf6817e9db63aaf2}\label{classGCS_a8c58c1dfdd46acbacf6817e9db63aaf2}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!\_chan@{\_chan}}
+\index{\_chan@{\_chan}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{\_chan}{\_chan}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classGCS__MAVLINK}{GCS\+\_\+\+MAVLINK}}$\ast$ GCS\+::\+\_\+chan\mbox{[}\mbox{\hyperlink{GCS__MAVLink_8h_aff625e94451bf446bdd56f5d0e081077}{MAVLINK\+\_\+\+COMM\+\_\+\+NUM\+\_\+\+BUFFERS}}\mbox{]}\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_a0fa839bea6f5861254e70faa3db32df7}\label{classGCS_a0fa839bea6f5861254e70faa3db32df7}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!\_chan\_var\_info@{\_chan\_var\_info}}
+\index{\_chan\_var\_info@{\_chan\_var\_info}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{\_chan\_var\_info}{\_chan\_var\_info}}
+{\footnotesize\ttfamily const struct \mbox{\hyperlink{structAP__Param_1_1GroupInfo}{AP\+\_\+\+Param\+::\+Group\+Info}} $\ast$ GCS\+::\+\_\+chan\+\_\+var\+\_\+info\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_afccaa59832ded088f6a34c2a6f870e56}\label{classGCS_afccaa59832ded088f6a34c2a6f870e56}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!\_num\_gcs@{\_num\_gcs}}
+\index{\_num\_gcs@{\_num\_gcs}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{\_num\_gcs}{\_num\_gcs}}
+{\footnotesize\ttfamily uint8\+\_\+t GCS\+::\+\_\+num\+\_\+gcs\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_af65d5607dc282a7c83e580b675d1f102}\label{classGCS_af65d5607dc282a7c83e580b675d1f102}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!\_passthru@{\_passthru}}
+\index{\_passthru@{\_passthru}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{}{}}
+{\footnotesize\ttfamily struct \{ ... \}  GCS\+::\+\_\+passthru\hspace{0.3cm}{\ttfamily [private]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_aa7c87cc985a830a5c5ac16d5a84d1a31}\label{classGCS_aa7c87cc985a830a5c5ac16d5a84d1a31}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!\_singleton@{\_singleton}}
+\index{\_singleton@{\_singleton}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{\_singleton}{\_singleton}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classGCS}{GCS}} $\ast$ GCS\+::\+\_\+singleton = nullptr\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_a3cab10e6191aa7c29f5ae5d13e264800}\label{classGCS_a3cab10e6191aa7c29f5ae5d13e264800}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!\_status\_capacity@{\_status\_capacity}}
+\index{\_status\_capacity@{\_status\_capacity}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{\_status\_capacity}{\_status\_capacity}}
+{\footnotesize\ttfamily const uint8\+\_\+t GCS\+::\+\_\+status\+\_\+capacity = 10\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_a04fb0c53a0b8c722d257cb3432b499fb}\label{classGCS_a04fb0c53a0b8c722d257cb3432b499fb}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!\_statustext\_queue@{\_statustext\_queue}}
+\index{\_statustext\_queue@{\_statustext\_queue}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{\_statustext\_queue}{\_statustext\_queue}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classGCS_1_1StatusTextQueue}{Status\+Text\+Queue}} GCS\+::\+\_\+statustext\+\_\+queue \{\mbox{\hyperlink{classGCS_a3cab10e6191aa7c29f5ae5d13e264800}{\+\_\+status\+\_\+capacity}}\}\hspace{0.3cm}{\ttfamily [private]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_a99c17401097904bd81dae5da8be25588}\label{classGCS_a99c17401097904bd81dae5da8be25588}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!\_sysid\_gcs\_last\_seen\_time\_ms@{\_sysid\_gcs\_last\_seen\_time\_ms}}
+\index{\_sysid\_gcs\_last\_seen\_time\_ms@{\_sysid\_gcs\_last\_seen\_time\_ms}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{\_sysid\_gcs\_last\_seen\_time\_ms}{\_sysid\_gcs\_last\_seen\_time\_ms}}
+{\footnotesize\ttfamily uint32\+\_\+t GCS\+::\+\_\+sysid\+\_\+gcs\+\_\+last\+\_\+seen\+\_\+time\+\_\+ms\hspace{0.3cm}{\ttfamily [private]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_abd0b4499784fa0691a3eb219c10060f4}\label{classGCS_abd0b4499784fa0691a3eb219c10060f4}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!allow\_param\_set@{allow\_param\_set}}
+\index{allow\_param\_set@{allow\_param\_set}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{allow\_param\_set}{allow\_param\_set}}
+{\footnotesize\ttfamily bool GCS\+::allow\+\_\+param\+\_\+set = \mbox{\hyperlink{GCS_8h_a2602cedb63066081837ec22362296772}{HAL\+\_\+\+GCS\+\_\+\+ALLOW\+\_\+\+PARAM\+\_\+\+SET\+\_\+\+DEFAULT}}\hspace{0.3cm}{\ttfamily [private]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_af4bb03447713916126c1eadfd8cf8714}\label{classGCS_af4bb03447713916126c1eadfd8cf8714}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!available\_modes\_sequence@{available\_modes\_sequence}}
+\index{available\_modes\_sequence@{available\_modes\_sequence}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{available\_modes\_sequence}{available\_modes\_sequence}}
+{\footnotesize\ttfamily uint8\+\_\+t GCS\+::available\+\_\+modes\+\_\+sequence\hspace{0.3cm}{\ttfamily [private]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_ad7512a8ed66ba883c0b1efa8c8acaa30}\label{classGCS_ad7512a8ed66ba883c0b1efa8c8acaa30}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!baud1@{baud1}}
+\index{baud1@{baud1}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{baud1}{baud1}}
+{\footnotesize\ttfamily uint32\+\_\+t GCS\+::baud1\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_a7659d764b4042439a1b2114e25cfec71}\label{classGCS_a7659d764b4042439a1b2114e25cfec71}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!baud2@{baud2}}
+\index{baud2@{baud2}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{baud2}{baud2}}
+{\footnotesize\ttfamily uint32\+\_\+t GCS\+::baud2\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_a90c1f2aebacb5d5c0242ef7160d5712c}\label{classGCS_a90c1f2aebacb5d5c0242ef7160d5712c}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!control\_sensors\_enabled@{control\_sensors\_enabled}}
+\index{control\_sensors\_enabled@{control\_sensors\_enabled}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{control\_sensors\_enabled}{control\_sensors\_enabled}}
+{\footnotesize\ttfamily uint32\+\_\+t GCS\+::control\+\_\+sensors\+\_\+enabled\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_a93c8e7413e20872ec03f347121ddcb75}\label{classGCS_a93c8e7413e20872ec03f347121ddcb75}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!control\_sensors\_health@{control\_sensors\_health}}
+\index{control\_sensors\_health@{control\_sensors\_health}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{control\_sensors\_health}{control\_sensors\_health}}
+{\footnotesize\ttfamily uint32\+\_\+t GCS\+::control\+\_\+sensors\+\_\+health\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_af9b7980d2729cdc5ebaf1d8db761c714}\label{classGCS_af9b7980d2729cdc5ebaf1d8db761c714}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!control\_sensors\_present@{control\_sensors\_present}}
+\index{control\_sensors\_present@{control\_sensors\_present}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{control\_sensors\_present}{control\_sensors\_present}}
+{\footnotesize\ttfamily uint32\+\_\+t GCS\+::control\+\_\+sensors\+\_\+present\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_a39cc363f01d0bd4d2268d6c49901e20e}\label{classGCS_a39cc363f01d0bd4d2268d6c49901e20e}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!control\_sensors\_sem@{control\_sensors\_sem}}
+\index{control\_sensors\_sem@{control\_sensors\_sem}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{control\_sensors\_sem}{control\_sensors\_sem}}
+{\footnotesize\ttfamily HAL\+\_\+\+Semaphore GCS\+::control\+\_\+sensors\+\_\+sem\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_aef0051fb119f32631310ac40f6e11ddf}\label{classGCS_aef0051fb119f32631310ac40f6e11ddf}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!enabled@{enabled}}
+\index{enabled@{enabled}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{enabled}{enabled}}
+{\footnotesize\ttfamily bool GCS\+::enabled\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_a12ca893c874a39390b4c62fa3f142c42}\label{classGCS_a12ca893c874a39390b4c62fa3f142c42}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!first\_backend\_to\_send@{first\_backend\_to\_send}}
+\index{first\_backend\_to\_send@{first\_backend\_to\_send}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{first\_backend\_to\_send}{first\_backend\_to\_send}}
+{\footnotesize\ttfamily uint8\+\_\+t GCS\+::first\+\_\+backend\+\_\+to\+\_\+send\hspace{0.3cm}{\ttfamily [private]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_a196b4d938ee0cc1f95812362c4698be0}\label{classGCS_a196b4d938ee0cc1f95812362c4698be0}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!high\_latency\_link\_enabled@{high\_latency\_link\_enabled}}
+\index{high\_latency\_link\_enabled@{high\_latency\_link\_enabled}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{high\_latency\_link\_enabled}{high\_latency\_link\_enabled}}
+{\footnotesize\ttfamily bool GCS\+::high\+\_\+latency\+\_\+link\+\_\+enabled\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_a7bd52c23028bb9b4f350963da5adf7d3}\label{classGCS_a7bd52c23028bb9b4f350963da5adf7d3}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!initialised\_missionitemprotocol\_objects@{initialised\_missionitemprotocol\_objects}}
+\index{initialised\_missionitemprotocol\_objects@{initialised\_missionitemprotocol\_objects}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{initialised\_missionitemprotocol\_objects}{initialised\_missionitemprotocol\_objects}}
+{\footnotesize\ttfamily bool GCS\+::initialised\+\_\+missionitemprotocol\+\_\+objects\hspace{0.3cm}{\ttfamily [private]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_a1ec9aba85e24da0dc32784a43bf34767}\label{classGCS_a1ec9aba85e24da0dc32784a43bf34767}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!last\_ms@{last\_ms}}
+\index{last\_ms@{last\_ms}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{last\_ms}{last\_ms}}
+{\footnotesize\ttfamily uint32\+\_\+t GCS\+::last\+\_\+ms\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_a4dfb63472c7223bb4b2bcfac768b6a99}\label{classGCS_a4dfb63472c7223bb4b2bcfac768b6a99}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!last\_port1\_data\_ms@{last\_port1\_data\_ms}}
+\index{last\_port1\_data\_ms@{last\_port1\_data\_ms}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{last\_port1\_data\_ms}{last\_port1\_data\_ms}}
+{\footnotesize\ttfamily uint32\+\_\+t GCS\+::last\+\_\+port1\+\_\+data\+\_\+ms\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_a8a4b168c20a1efedfc1ef0f75f0c7792}\label{classGCS_a8a4b168c20a1efedfc1ef0f75f0c7792}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!mav\_gcs\_sysid@{mav\_gcs\_sysid}}
+\index{mav\_gcs\_sysid@{mav\_gcs\_sysid}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{mav\_gcs\_sysid}{mav\_gcs\_sysid}}
+{\footnotesize\ttfamily AP\+\_\+\+Int16 GCS\+::mav\+\_\+gcs\+\_\+sysid\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_a5547f5e3c27e86138d9f95dd09212a13}\label{classGCS_a5547f5e3c27e86138d9f95dd09212a13}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!mav\_gcs\_sysid\_high@{mav\_gcs\_sysid\_high}}
+\index{mav\_gcs\_sysid\_high@{mav\_gcs\_sysid\_high}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{mav\_gcs\_sysid\_high}{mav\_gcs\_sysid\_high}}
+{\footnotesize\ttfamily AP\+\_\+\+Int16 GCS\+::mav\+\_\+gcs\+\_\+sysid\+\_\+high\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_a9f06c850c1d36f5d57d76e25c41aa0a5}\label{classGCS_a9f06c850c1d36f5d57d76e25c41aa0a5}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!mav\_options@{mav\_options}}
+\index{mav\_options@{mav\_options}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{mav\_options}{mav\_options}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classAP__Enum16}{AP\+\_\+\+Enum16}}$<$\mbox{\hyperlink{classGCS_ae3890d3e5197b2fa374250165f71485c}{Option}}$>$ GCS\+::mav\+\_\+options\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_abe538bf8775c71c177c69fa670879647}\label{classGCS_abe538bf8775c71c177c69fa670879647}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!mav\_telem\_delay@{mav\_telem\_delay}}
+\index{mav\_telem\_delay@{mav\_telem\_delay}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{mav\_telem\_delay}{mav\_telem\_delay}}
+{\footnotesize\ttfamily AP\+\_\+\+Int8 GCS\+::mav\+\_\+telem\+\_\+delay\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_ab4fd01a5748623e0d8e0e32e6d013fa2}\label{classGCS_ab4fd01a5748623e0d8e0e32e6d013fa2}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!missionitemprotocols@{missionitemprotocols}}
+\index{missionitemprotocols@{missionitemprotocols}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{missionitemprotocols}{missionitemprotocols}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classMissionItemProtocol}{Mission\+Item\+Protocol}} $\ast$ GCS\+::missionitemprotocols\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_a179602ac0e8a88a68d3a3bdc2d660c1f}\label{classGCS_a179602ac0e8a88a68d3a3bdc2d660c1f}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!parity1@{parity1}}
+\index{parity1@{parity1}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{parity1}{parity1}}
+{\footnotesize\ttfamily uint8\+\_\+t GCS\+::parity1\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_aebdf4646ca127f615df30a4c3d67e88c}\label{classGCS_aebdf4646ca127f615df30a4c3d67e88c}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!parity2@{parity2}}
+\index{parity2@{parity2}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{parity2}{parity2}}
+{\footnotesize\ttfamily uint8\+\_\+t GCS\+::parity2\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_aa9b51679eb21380ba6c25437140a71f4}\label{classGCS_aa9b51679eb21380ba6c25437140a71f4}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!port1@{port1}}
+\index{port1@{port1}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{port1}{port1}}
+{\footnotesize\ttfamily AP\+\_\+\+HAL\+::\+UARTDriver$\ast$ GCS\+::port1\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_ac1ac853a456f8829d6d54fa44c390876}\label{classGCS_ac1ac853a456f8829d6d54fa44c390876}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!port2@{port2}}
+\index{port2@{port2}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{port2}{port2}}
+{\footnotesize\ttfamily AP\+\_\+\+HAL\+::\+UARTDriver$\ast$ GCS\+::port2\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_a8a20873b84654e91b60bf40deb2b5bce}\label{classGCS_a8a20873b84654e91b60bf40deb2b5bce}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!sem@{sem}}
+\index{sem@{sem}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{sem}{sem}}
+{\footnotesize\ttfamily HAL\+\_\+\+Semaphore GCS\+::sem\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_a24689b68cebcf0b54ecb204ab8eedad3}\label{classGCS_a24689b68cebcf0b54ecb204ab8eedad3}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!start\_ms@{start\_ms}}
+\index{start\_ms@{start\_ms}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{start\_ms}{start\_ms}}
+{\footnotesize\ttfamily uint32\+\_\+t GCS\+::start\+\_\+ms\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_a37d59ad2c3f537a656741552114aa67c}\label{classGCS_a37d59ad2c3f537a656741552114aa67c}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!statustext\_printf\_buffer@{statustext\_printf\_buffer}}
+\index{statustext\_printf\_buffer@{statustext\_printf\_buffer}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{statustext\_printf\_buffer}{statustext\_printf\_buffer}}
+{\footnotesize\ttfamily char GCS\+::statustext\+\_\+printf\+\_\+buffer\mbox{[}256+1\mbox{]}\hspace{0.3cm}{\ttfamily [private]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_a2a1149260ed27820461aa2ba5a84b4af}\label{classGCS_a2a1149260ed27820461aa2ba5a84b4af}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!sysid@{sysid}}
+\index{sysid@{sysid}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{sysid}{sysid}}
+{\footnotesize\ttfamily AP\+\_\+\+Int16 GCS\+::sysid\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_a39409bda31cfba1f8ff50db985359ac4}\label{classGCS_a39409bda31cfba1f8ff50db985359ac4}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!timeout\_s@{timeout\_s}}
+\index{timeout\_s@{timeout\_s}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{timeout\_s}{timeout\_s}}
+{\footnotesize\ttfamily uint8\+\_\+t GCS\+::timeout\+\_\+s\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_a647752d09989ede6f45481533ee133e1}\label{classGCS_a647752d09989ede6f45481533ee133e1}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!timer\_installed@{timer\_installed}}
+\index{timer\_installed@{timer\_installed}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{timer\_installed}{timer\_installed}}
+{\footnotesize\ttfamily bool GCS\+::timer\+\_\+installed\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_aca43eb65cf9df7b9fd534e1ff150dd67}\label{classGCS_aca43eb65cf9df7b9fd534e1ff150dd67}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!update\_send\_has\_been\_called@{update\_send\_has\_been\_called}}
+\index{update\_send\_has\_been\_called@{update\_send\_has\_been\_called}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{update\_send\_has\_been\_called}{update\_send\_has\_been\_called}}
+{\footnotesize\ttfamily bool GCS\+::update\+\_\+send\+\_\+has\+\_\+been\+\_\+called\hspace{0.3cm}{\ttfamily [private]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classGCS_aa240753fa95cd11b648a8495940d8456}\label{classGCS_aa240753fa95cd11b648a8495940d8456}} 
+\index{GCS\_Dummy@{GCS\_Dummy}!var\_info@{var\_info}}
+\index{var\_info@{var\_info}!GCS\_Dummy@{GCS\_Dummy}}
+\doxysubsubsection{\texorpdfstring{var\_info}{var\_info}}
+{\footnotesize\ttfamily const \mbox{\hyperlink{structAP__Param_1_1GroupInfo}{AP\+\_\+\+Param\+::\+Group\+Info}} GCS\+::var\+\_\+info\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [inherited]}}
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+/home/ywm/ardupilot/libraries/\+GCS\+\_\+\+MAVLink/\mbox{\hyperlink{GCS__Dummy_8h}{GCS\+\_\+\+Dummy.\+h}}\item 
+/home/ywm/ardupilot/libraries/\+GCS\+\_\+\+MAVLink/\mbox{\hyperlink{GCS__Dummy_8cpp}{GCS\+\_\+\+Dummy.\+cpp}}\end{DoxyCompactItemize}

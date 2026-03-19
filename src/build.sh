@@ -29,6 +29,11 @@ mkdir -p "$BUILD_DIR/output-xml"
 sed "s|%INPUT_PATH%|$SOURCE_PATH|g" "$SCRIPT_DIR/Doxyfile.xml" > "$SCRIPT_DIR/Doxyfile"
 doxygen "$SCRIPT_DIR/Doxyfile"
 
+# Move XML output to correct location (Doxygen outputs to src/output-xml)
+if [ -d "$SCRIPT_DIR/output-xml" ]; then
+    mv "$SCRIPT_DIR/output-xml"/* "$BUILD_DIR/output-xml/" 2>/dev/null || true
+fi
+
 echo "Step 2: Building Sphinx documentation..."
 sphinx-build -b html . "$BUILD_DIR/html"
 

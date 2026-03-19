@@ -42,7 +42,7 @@ This documentation is generated from ArduPilot source code. The current version 
 1. Clone this repository:
 
 ```bash
-git clone https://github.com/your-username/APMapi.git
+git clone https://github.com/yyyywm/APMapi.git
 cd APMapi
 ```
 
@@ -81,7 +81,7 @@ Then visit `http://localhost:8000`
 
 This documentation is automatically deployed to GitHub Pages via GitHub Actions.
 
-- **Production URL**: `https://your-username.github.io/APMapi/`
+- **Production URL**: `https://yyyywm.github.io/APMapi/`
 
 The deployment happens automatically when changes are pushed to the `main` or `master` branch.
 
@@ -89,12 +89,12 @@ The deployment happens automatically when changes are pushed to the `main` or `m
 
 ### Fork the Repository
 
-1. Visit [APMapi Repository](https://github.com/your-username/APMapi)
+1. Visit [APMapi Repository](https://github.com/yyyywm/APMapi)
 2. Click the **Fork** button in the top-right corner
 3. Clone your fork:
 
 ```bash
-git clone https://github.com/your-username/APMapi.git
+git clone https://github.com/yyyywm/APMapi.git
 ```
 
 ### Submit Changes
@@ -124,7 +124,7 @@ git push origin my-feature
 
 If you find any issues with the documentation:
 
-1. Go to the [Issue Tracker](https://github.com/your-username/APMapi/issues)
+1. Go to the [Issue Tracker](https://github.com/yyyywm/APMapi/issues)
 2. Click **New Issue**
 3. Choose the appropriate template:
    - **Documentation Bug**: For incorrect or missing information
@@ -140,7 +140,7 @@ Please include:
 
 If you find this documentation useful, please consider starring the repository!
 
-1. Visit [APMapi Repository](https://github.com/your-username/APMapi)
+1. Visit [APMapi Repository](https://github.com/yyyywm/APMapi)
 2. Click the **Star** button in the top-right corner
 
 Staring helps others discover this project and shows appreciation for the work.

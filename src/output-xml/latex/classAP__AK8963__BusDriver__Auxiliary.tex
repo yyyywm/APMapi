@@ -1,0 +1,175 @@
+\hypertarget{classAP__AK8963__BusDriver__Auxiliary}{}\doxysection{AP\+\_\+\+AK8963\+\_\+\+Bus\+Driver\+\_\+\+Auxiliary Class Reference}
+\label{classAP__AK8963__BusDriver__Auxiliary}\index{AP\_AK8963\_BusDriver\_Auxiliary@{AP\_AK8963\_BusDriver\_Auxiliary}}
+
+
+{\ttfamily \#include $<$AP\+\_\+\+Compass\+\_\+\+AK8963.\+h$>$}
+
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classAP__AK8963__BusDriver__Auxiliary_ae2a9c85ebb96b5f2a230918d7bb1e494}{AP\+\_\+\+AK8963\+\_\+\+Bus\+Driver\+\_\+\+Auxiliary}} (AP\+\_\+\+Inertial\+Sensor \&ins, uint8\+\_\+t backend\+\_\+id, uint8\+\_\+t backend\+\_\+instance, uint8\+\_\+t addr)
+\item 
+\mbox{\hyperlink{classAP__AK8963__BusDriver__Auxiliary_afee0845aae8984d383fea372e723493e}{$\sim$\+AP\+\_\+\+AK8963\+\_\+\+Bus\+Driver\+\_\+\+Auxiliary}} ()
+\item 
+bool \mbox{\hyperlink{classAP__AK8963__BusDriver__Auxiliary_a49b3465fb2f83b4e881367cb67b8d238}{block\+\_\+read}} (uint8\+\_\+t reg, uint8\+\_\+t $\ast$buf, uint32\+\_\+t size) override
+\item 
+bool \mbox{\hyperlink{classAP__AK8963__BusDriver__Auxiliary_aa55b18dd89e52f2e062098f2712b5c96}{register\+\_\+read}} (uint8\+\_\+t reg, uint8\+\_\+t $\ast$val) override
+\item 
+bool \mbox{\hyperlink{classAP__AK8963__BusDriver__Auxiliary_acc7f0bca37426e34f4184caea6be5329}{register\+\_\+write}} (uint8\+\_\+t reg, uint8\+\_\+t val) override
+\item 
+AP\+\_\+\+HAL\+::\+Device\+::\+Periodic\+Handle \mbox{\hyperlink{classAP__AK8963__BusDriver__Auxiliary_afd0044eeca4b1e379978699a4bda7eeb}{register\+\_\+periodic\+\_\+callback}} (uint32\+\_\+t period\+\_\+usec, AP\+\_\+\+HAL\+::\+Device\+::\+Periodic\+Cb) override
+\item 
+AP\+\_\+\+HAL\+::\+Semaphore $\ast$ \mbox{\hyperlink{classAP__AK8963__BusDriver__Auxiliary_a9eabff5e72868b122ff1648d1c06894b}{get\+\_\+semaphore}} () override
+\item 
+bool \mbox{\hyperlink{classAP__AK8963__BusDriver__Auxiliary_a402a54608cb9e739a80d084e952a7c85}{configure}} () override
+\item 
+bool \mbox{\hyperlink{classAP__AK8963__BusDriver__Auxiliary_a204e3f7e66cd5ef2c41d864843bbc5b8}{start\+\_\+measurements}} () override
+\item 
+void \mbox{\hyperlink{classAP__AK8963__BusDriver__Auxiliary_a03265a879d254687a1c48afadc2fd620}{set\+\_\+device\+\_\+type}} (uint8\+\_\+t devtype) override
+\item 
+uint32\+\_\+t \mbox{\hyperlink{classAP__AK8963__BusDriver__Auxiliary_a84abdcc3d4a6ca8373ebb684d9aeffbd}{get\+\_\+bus\+\_\+id}} (void) const override
+\end{DoxyCompactItemize}
+\doxysubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+Auxiliary\+Bus $\ast$ \mbox{\hyperlink{classAP__AK8963__BusDriver__Auxiliary_a4920c82afccb62a821559e136da2efa3}{\+\_\+bus}}
+\item 
+Auxiliary\+Bus\+Slave $\ast$ \mbox{\hyperlink{classAP__AK8963__BusDriver__Auxiliary_aaf4395da3fa88526782c31a1d70eb0ce}{\+\_\+slave}}
+\item 
+bool \mbox{\hyperlink{classAP__AK8963__BusDriver__Auxiliary_a0f9b5ccfc9ecf957b7b9ed5cb7d99fba}{\+\_\+started}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classAP__AK8963__BusDriver__Auxiliary_ae2a9c85ebb96b5f2a230918d7bb1e494}\label{classAP__AK8963__BusDriver__Auxiliary_ae2a9c85ebb96b5f2a230918d7bb1e494}} 
+\index{AP\_AK8963\_BusDriver\_Auxiliary@{AP\_AK8963\_BusDriver\_Auxiliary}!AP\_AK8963\_BusDriver\_Auxiliary@{AP\_AK8963\_BusDriver\_Auxiliary}}
+\index{AP\_AK8963\_BusDriver\_Auxiliary@{AP\_AK8963\_BusDriver\_Auxiliary}!AP\_AK8963\_BusDriver\_Auxiliary@{AP\_AK8963\_BusDriver\_Auxiliary}}
+\doxysubsubsection{\texorpdfstring{AP\_AK8963\_BusDriver\_Auxiliary()}{AP\_AK8963\_BusDriver\_Auxiliary()}}
+{\footnotesize\ttfamily AP\+\_\+\+AK8963\+\_\+\+Bus\+Driver\+\_\+\+Auxiliary\+::\+AP\+\_\+\+AK8963\+\_\+\+Bus\+Driver\+\_\+\+Auxiliary (\begin{DoxyParamCaption}\item[{AP\+\_\+\+Inertial\+Sensor \&}]{ins,  }\item[{uint8\+\_\+t}]{backend\+\_\+id,  }\item[{uint8\+\_\+t}]{backend\+\_\+instance,  }\item[{uint8\+\_\+t}]{addr }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{classAP__AK8963__BusDriver__Auxiliary_afee0845aae8984d383fea372e723493e}\label{classAP__AK8963__BusDriver__Auxiliary_afee0845aae8984d383fea372e723493e}} 
+\index{AP\_AK8963\_BusDriver\_Auxiliary@{AP\_AK8963\_BusDriver\_Auxiliary}!````~AP\_AK8963\_BusDriver\_Auxiliary@{$\sim$AP\_AK8963\_BusDriver\_Auxiliary}}
+\index{````~AP\_AK8963\_BusDriver\_Auxiliary@{$\sim$AP\_AK8963\_BusDriver\_Auxiliary}!AP\_AK8963\_BusDriver\_Auxiliary@{AP\_AK8963\_BusDriver\_Auxiliary}}
+\doxysubsubsection{\texorpdfstring{$\sim$AP\_AK8963\_BusDriver\_Auxiliary()}{~AP\_AK8963\_BusDriver\_Auxiliary()}}
+{\footnotesize\ttfamily AP\+\_\+\+AK8963\+\_\+\+Bus\+Driver\+\_\+\+Auxiliary\+::$\sim$\+AP\+\_\+\+AK8963\+\_\+\+Bus\+Driver\+\_\+\+Auxiliary (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classAP__AK8963__BusDriver__Auxiliary_a49b3465fb2f83b4e881367cb67b8d238}\label{classAP__AK8963__BusDriver__Auxiliary_a49b3465fb2f83b4e881367cb67b8d238}} 
+\index{AP\_AK8963\_BusDriver\_Auxiliary@{AP\_AK8963\_BusDriver\_Auxiliary}!block\_read@{block\_read}}
+\index{block\_read@{block\_read}!AP\_AK8963\_BusDriver\_Auxiliary@{AP\_AK8963\_BusDriver\_Auxiliary}}
+\doxysubsubsection{\texorpdfstring{block\_read()}{block\_read()}}
+{\footnotesize\ttfamily bool AP\+\_\+\+AK8963\+\_\+\+Bus\+Driver\+\_\+\+Auxiliary\+::block\+\_\+read (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{reg,  }\item[{uint8\+\_\+t $\ast$}]{buf,  }\item[{uint32\+\_\+t}]{size }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classAP__AK8963__BusDriver_a35810a867ead2cb1b6e2740ef77093f3}{AP\+\_\+\+AK8963\+\_\+\+Bus\+Driver}}.
+
+\mbox{\Hypertarget{classAP__AK8963__BusDriver__Auxiliary_a402a54608cb9e739a80d084e952a7c85}\label{classAP__AK8963__BusDriver__Auxiliary_a402a54608cb9e739a80d084e952a7c85}} 
+\index{AP\_AK8963\_BusDriver\_Auxiliary@{AP\_AK8963\_BusDriver\_Auxiliary}!configure@{configure}}
+\index{configure@{configure}!AP\_AK8963\_BusDriver\_Auxiliary@{AP\_AK8963\_BusDriver\_Auxiliary}}
+\doxysubsubsection{\texorpdfstring{configure()}{configure()}}
+{\footnotesize\ttfamily bool AP\+\_\+\+AK8963\+\_\+\+Bus\+Driver\+\_\+\+Auxiliary\+::configure (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Reimplemented from \mbox{\hyperlink{classAP__AK8963__BusDriver_a06d529de27d4480fc51c730956ed2609}{AP\+\_\+\+AK8963\+\_\+\+Bus\+Driver}}.
+
+\mbox{\Hypertarget{classAP__AK8963__BusDriver__Auxiliary_a84abdcc3d4a6ca8373ebb684d9aeffbd}\label{classAP__AK8963__BusDriver__Auxiliary_a84abdcc3d4a6ca8373ebb684d9aeffbd}} 
+\index{AP\_AK8963\_BusDriver\_Auxiliary@{AP\_AK8963\_BusDriver\_Auxiliary}!get\_bus\_id@{get\_bus\_id}}
+\index{get\_bus\_id@{get\_bus\_id}!AP\_AK8963\_BusDriver\_Auxiliary@{AP\_AK8963\_BusDriver\_Auxiliary}}
+\doxysubsubsection{\texorpdfstring{get\_bus\_id()}{get\_bus\_id()}}
+{\footnotesize\ttfamily uint32\+\_\+t AP\+\_\+\+AK8963\+\_\+\+Bus\+Driver\+\_\+\+Auxiliary\+::get\+\_\+bus\+\_\+id (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classAP__AK8963__BusDriver_aee7c4fd84d0157bccc7a6e13029b309a}{AP\+\_\+\+AK8963\+\_\+\+Bus\+Driver}}.
+
+\mbox{\Hypertarget{classAP__AK8963__BusDriver__Auxiliary_a9eabff5e72868b122ff1648d1c06894b}\label{classAP__AK8963__BusDriver__Auxiliary_a9eabff5e72868b122ff1648d1c06894b}} 
+\index{AP\_AK8963\_BusDriver\_Auxiliary@{AP\_AK8963\_BusDriver\_Auxiliary}!get\_semaphore@{get\_semaphore}}
+\index{get\_semaphore@{get\_semaphore}!AP\_AK8963\_BusDriver\_Auxiliary@{AP\_AK8963\_BusDriver\_Auxiliary}}
+\doxysubsubsection{\texorpdfstring{get\_semaphore()}{get\_semaphore()}}
+{\footnotesize\ttfamily AP\+\_\+\+HAL\+::\+Semaphore $\ast$ AP\+\_\+\+AK8963\+\_\+\+Bus\+Driver\+\_\+\+Auxiliary\+::get\+\_\+semaphore (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classAP__AK8963__BusDriver_ac27b460004cff5f4fd5f81e0be4da9aa}{AP\+\_\+\+AK8963\+\_\+\+Bus\+Driver}}.
+
+\mbox{\Hypertarget{classAP__AK8963__BusDriver__Auxiliary_afd0044eeca4b1e379978699a4bda7eeb}\label{classAP__AK8963__BusDriver__Auxiliary_afd0044eeca4b1e379978699a4bda7eeb}} 
+\index{AP\_AK8963\_BusDriver\_Auxiliary@{AP\_AK8963\_BusDriver\_Auxiliary}!register\_periodic\_callback@{register\_periodic\_callback}}
+\index{register\_periodic\_callback@{register\_periodic\_callback}!AP\_AK8963\_BusDriver\_Auxiliary@{AP\_AK8963\_BusDriver\_Auxiliary}}
+\doxysubsubsection{\texorpdfstring{register\_periodic\_callback()}{register\_periodic\_callback()}}
+{\footnotesize\ttfamily AP\+\_\+\+HAL\+::\+Device\+::\+Periodic\+Handle AP\+\_\+\+AK8963\+\_\+\+Bus\+Driver\+\_\+\+Auxiliary\+::register\+\_\+periodic\+\_\+callback (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{period\+\_\+usec,  }\item[{AP\+\_\+\+HAL\+::\+Device\+::\+Periodic\+Cb}]{cb }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classAP__AK8963__BusDriver_a49dd92803db24b00ba6bab2ead96f69b}{AP\+\_\+\+AK8963\+\_\+\+Bus\+Driver}}.
+
+\mbox{\Hypertarget{classAP__AK8963__BusDriver__Auxiliary_aa55b18dd89e52f2e062098f2712b5c96}\label{classAP__AK8963__BusDriver__Auxiliary_aa55b18dd89e52f2e062098f2712b5c96}} 
+\index{AP\_AK8963\_BusDriver\_Auxiliary@{AP\_AK8963\_BusDriver\_Auxiliary}!register\_read@{register\_read}}
+\index{register\_read@{register\_read}!AP\_AK8963\_BusDriver\_Auxiliary@{AP\_AK8963\_BusDriver\_Auxiliary}}
+\doxysubsubsection{\texorpdfstring{register\_read()}{register\_read()}}
+{\footnotesize\ttfamily bool AP\+\_\+\+AK8963\+\_\+\+Bus\+Driver\+\_\+\+Auxiliary\+::register\+\_\+read (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{reg,  }\item[{uint8\+\_\+t $\ast$}]{val }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classAP__AK8963__BusDriver_ad1372c7a2f0a8124fd3795f9c5e08472}{AP\+\_\+\+AK8963\+\_\+\+Bus\+Driver}}.
+
+\mbox{\Hypertarget{classAP__AK8963__BusDriver__Auxiliary_acc7f0bca37426e34f4184caea6be5329}\label{classAP__AK8963__BusDriver__Auxiliary_acc7f0bca37426e34f4184caea6be5329}} 
+\index{AP\_AK8963\_BusDriver\_Auxiliary@{AP\_AK8963\_BusDriver\_Auxiliary}!register\_write@{register\_write}}
+\index{register\_write@{register\_write}!AP\_AK8963\_BusDriver\_Auxiliary@{AP\_AK8963\_BusDriver\_Auxiliary}}
+\doxysubsubsection{\texorpdfstring{register\_write()}{register\_write()}}
+{\footnotesize\ttfamily bool AP\+\_\+\+AK8963\+\_\+\+Bus\+Driver\+\_\+\+Auxiliary\+::register\+\_\+write (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{reg,  }\item[{uint8\+\_\+t}]{val }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classAP__AK8963__BusDriver_aeba83e5e29f283a5f6dad5ac74ccbc0c}{AP\+\_\+\+AK8963\+\_\+\+Bus\+Driver}}.
+
+\mbox{\Hypertarget{classAP__AK8963__BusDriver__Auxiliary_a03265a879d254687a1c48afadc2fd620}\label{classAP__AK8963__BusDriver__Auxiliary_a03265a879d254687a1c48afadc2fd620}} 
+\index{AP\_AK8963\_BusDriver\_Auxiliary@{AP\_AK8963\_BusDriver\_Auxiliary}!set\_device\_type@{set\_device\_type}}
+\index{set\_device\_type@{set\_device\_type}!AP\_AK8963\_BusDriver\_Auxiliary@{AP\_AK8963\_BusDriver\_Auxiliary}}
+\doxysubsubsection{\texorpdfstring{set\_device\_type()}{set\_device\_type()}}
+{\footnotesize\ttfamily void AP\+\_\+\+AK8963\+\_\+\+Bus\+Driver\+\_\+\+Auxiliary\+::set\+\_\+device\+\_\+type (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{devtype }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classAP__AK8963__BusDriver_af0f2bf50fb00cc22e246c58f6d1788c3}{AP\+\_\+\+AK8963\+\_\+\+Bus\+Driver}}.
+
+\mbox{\Hypertarget{classAP__AK8963__BusDriver__Auxiliary_a204e3f7e66cd5ef2c41d864843bbc5b8}\label{classAP__AK8963__BusDriver__Auxiliary_a204e3f7e66cd5ef2c41d864843bbc5b8}} 
+\index{AP\_AK8963\_BusDriver\_Auxiliary@{AP\_AK8963\_BusDriver\_Auxiliary}!start\_measurements@{start\_measurements}}
+\index{start\_measurements@{start\_measurements}!AP\_AK8963\_BusDriver\_Auxiliary@{AP\_AK8963\_BusDriver\_Auxiliary}}
+\doxysubsubsection{\texorpdfstring{start\_measurements()}{start\_measurements()}}
+{\footnotesize\ttfamily bool AP\+\_\+\+AK8963\+\_\+\+Bus\+Driver\+\_\+\+Auxiliary\+::start\+\_\+measurements (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Reimplemented from \mbox{\hyperlink{classAP__AK8963__BusDriver_ad7e89bf8e83c1862d27b82172bc44749}{AP\+\_\+\+AK8963\+\_\+\+Bus\+Driver}}.
+
+
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{classAP__AK8963__BusDriver__Auxiliary_a4920c82afccb62a821559e136da2efa3}\label{classAP__AK8963__BusDriver__Auxiliary_a4920c82afccb62a821559e136da2efa3}} 
+\index{AP\_AK8963\_BusDriver\_Auxiliary@{AP\_AK8963\_BusDriver\_Auxiliary}!\_bus@{\_bus}}
+\index{\_bus@{\_bus}!AP\_AK8963\_BusDriver\_Auxiliary@{AP\_AK8963\_BusDriver\_Auxiliary}}
+\doxysubsubsection{\texorpdfstring{\_bus}{\_bus}}
+{\footnotesize\ttfamily Auxiliary\+Bus$\ast$ AP\+\_\+\+AK8963\+\_\+\+Bus\+Driver\+\_\+\+Auxiliary\+::\+\_\+bus\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__AK8963__BusDriver__Auxiliary_aaf4395da3fa88526782c31a1d70eb0ce}\label{classAP__AK8963__BusDriver__Auxiliary_aaf4395da3fa88526782c31a1d70eb0ce}} 
+\index{AP\_AK8963\_BusDriver\_Auxiliary@{AP\_AK8963\_BusDriver\_Auxiliary}!\_slave@{\_slave}}
+\index{\_slave@{\_slave}!AP\_AK8963\_BusDriver\_Auxiliary@{AP\_AK8963\_BusDriver\_Auxiliary}}
+\doxysubsubsection{\texorpdfstring{\_slave}{\_slave}}
+{\footnotesize\ttfamily Auxiliary\+Bus\+Slave$\ast$ AP\+\_\+\+AK8963\+\_\+\+Bus\+Driver\+\_\+\+Auxiliary\+::\+\_\+slave\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__AK8963__BusDriver__Auxiliary_a0f9b5ccfc9ecf957b7b9ed5cb7d99fba}\label{classAP__AK8963__BusDriver__Auxiliary_a0f9b5ccfc9ecf957b7b9ed5cb7d99fba}} 
+\index{AP\_AK8963\_BusDriver\_Auxiliary@{AP\_AK8963\_BusDriver\_Auxiliary}!\_started@{\_started}}
+\index{\_started@{\_started}!AP\_AK8963\_BusDriver\_Auxiliary@{AP\_AK8963\_BusDriver\_Auxiliary}}
+\doxysubsubsection{\texorpdfstring{\_started}{\_started}}
+{\footnotesize\ttfamily bool AP\+\_\+\+AK8963\+\_\+\+Bus\+Driver\+\_\+\+Auxiliary\+::\+\_\+started\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+/home/ywm/ardupilot/libraries/\+AP\+\_\+\+Compass/\mbox{\hyperlink{AP__Compass__AK8963_8h}{AP\+\_\+\+Compass\+\_\+\+AK8963.\+h}}\item 
+/home/ywm/ardupilot/libraries/\+AP\+\_\+\+Compass/\mbox{\hyperlink{AP__Compass__AK8963_8cpp}{AP\+\_\+\+Compass\+\_\+\+AK8963.\+cpp}}\end{DoxyCompactItemize}

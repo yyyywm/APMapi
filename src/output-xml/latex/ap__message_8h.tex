@@ -1,0 +1,441 @@
+\hypertarget{ap__message_8h}{}\doxysection{/home/ywm/ardupilot/libraries/\+GCS\+\_\+\+MAVLink/ap\+\_\+message.h File Reference}
+\label{ap__message_8h}\index{/home/ywm/ardupilot/libraries/GCS\_MAVLink/ap\_message.h@{/home/ywm/ardupilot/libraries/GCS\_MAVLink/ap\_message.h}}
+{\ttfamily \#include \char`\"{}GCS\+\_\+config.\+h\char`\"{}}\newline
+{\ttfamily \#include $<$AP\+\_\+\+AHRS/\+AP\+\_\+\+AHRS\+\_\+config.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Terrain/\+AP\+\_\+\+Terrain\+\_\+config.\+h$>$}\newline
+\doxysubsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+enum \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991}{ap\+\_\+message}} \+: uint8\+\_\+t \{ \newline
+\mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991aaf685040f895290768639de8386f0f75}{MSG\+\_\+\+HEARTBEAT}} = 0
+, \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991ad6d3d1976c7c297320d0a22fb827017a}{MSG\+\_\+\+SYS\+\_\+\+STATUS}} = 7
+, \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991a4759d8aac0540ff1bb3bff473f9a91f2}{MSG\+\_\+\+POWER\+\_\+\+STATUS}} = 8
+, \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991a272f1bc1b83c115d1447c95d965a8184}{MSG\+\_\+\+MEMINFO}} = 9
+, \newline
+\mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991a95af9461c6a4e8216750a1ceefa4ed27}{MSG\+\_\+\+NAV\+\_\+\+CONTROLLER\+\_\+\+OUTPUT}} = 10
+, \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991a6a14481a31e91d7aa41f6da668fbd792}{MSG\+\_\+\+CURRENT\+\_\+\+WAYPOINT}} = 11
+, \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991a817773171d33c6e3c664d8f408d3e2fa}{MSG\+\_\+\+SERVO\+\_\+\+OUTPUT\+\_\+\+RAW}} = 12
+, \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991a6f54574c93c3fac75f233979803d8a6a}{MSG\+\_\+\+RC\+\_\+\+CHANNELS}} = 13
+, \newline
+\mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991a54a9bfe37e3928d9145e37cb0a4eb86b}{MSG\+\_\+\+RC\+\_\+\+CHANNELS\+\_\+\+RAW}} = 14
+, \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991ac4581ddf59eacccb739fe968d8ccdeb1}{MSG\+\_\+\+RAW\+\_\+\+IMU}} = 15
+, \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991a7fca0791c3a7bcd42e0185784d67c0f3}{MSG\+\_\+\+SCALED\+\_\+\+IMU}} = 16
+, \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991a670942393e2610f590949912ed3d1df8}{MSG\+\_\+\+SCALED\+\_\+\+IMU2}} = 17
+, \newline
+\mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991ad022ac06a04612e3ccac40b3b1f6f15a}{MSG\+\_\+\+SCALED\+\_\+\+IMU3}} = 18
+, \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991a620e330b9e238577b3c088dce5d5337d}{MSG\+\_\+\+SCALED\+\_\+\+PRESSURE}} = 19
+, \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991a01fbfb12e47029f9621c94ff2c64e614}{MSG\+\_\+\+SCALED\+\_\+\+PRESSURE2}} = 20
+, \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991a1e77ebaf5b0b961a589efe3fc0fef2fd}{MSG\+\_\+\+SCALED\+\_\+\+PRESSURE3}} = 21
+, \newline
+\mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991a4c7517102745667e743de0b380d2989f}{MSG\+\_\+\+GPS\+\_\+\+RAW}} = 22
+, \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991a6dfd24fe06164421c8f0f936bc88f062}{MSG\+\_\+\+GPS\+\_\+\+RTK}} = 23
+, \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991a3ff54982e66b2ab26ae02153da744788}{MSG\+\_\+\+GPS2\+\_\+\+RAW}} = 24
+, \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991ae759c992f698fa86600e959b3358ae9b}{MSG\+\_\+\+GPS2\+\_\+\+RTK}} = 25
+, \newline
+\mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991af867b3847c7b81984f0479271acc306e}{MSG\+\_\+\+SYSTEM\+\_\+\+TIME}} = 26
+, \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991ab9957ad69d3436bc6718dfd36763aece}{MSG\+\_\+\+UNUSED1}} = 27
+, \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991a0914d9b9c0654977fa3edd375b0d07ba}{MSG\+\_\+\+NEXT\+\_\+\+MISSION\+\_\+\+REQUEST\+\_\+\+WAYPOINTS}} = 28
+, \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991a9e75afa34cdb7e71a4f6069d53e84b27}{MSG\+\_\+\+NEXT\+\_\+\+MISSION\+\_\+\+REQUEST\+\_\+\+RALLY}} = 29
+, \newline
+\mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991a2d434919855ebc5d429291d9bd3c4870}{MSG\+\_\+\+NEXT\+\_\+\+MISSION\+\_\+\+REQUEST\+\_\+\+FENCE}} = 30
+, \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991a1d5ca2d41c5912a2b2d745603598e06b}{MSG\+\_\+\+NEXT\+\_\+\+PARAM}} = 31
+, \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991ae9a7c633e107e9cea381665f0c0a93d5}{MSG\+\_\+\+FENCE\+\_\+\+STATUS}} = 32
+, \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991aadb1c1b31dc09b85abc9355c8a06a5a4}{MSG\+\_\+\+SIMSTATE}} = 33
+, \newline
+\mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991a4cb02b06786091facb784963d926feb6}{MSG\+\_\+\+SIM\+\_\+\+STATE}} = 34
+, \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991a4fa1059971a3676668c5854556cea8c0}{MSG\+\_\+\+WIND}} = 36
+, \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991ae4beecf8a2a68dbee2cb06e3cb96a8a3}{MSG\+\_\+\+DISTANCE\+\_\+\+SENSOR}} = 38
+, \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991a3cc847eae554448608c08ab4880a2fb4}{MSG\+\_\+\+BATTERY2\+\_\+\+UNUSED}} = 41
+, \newline
+\mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991aafd3d6c9917b97e76f2dcebabe9cfd1d}{MSG\+\_\+\+CAMERA\+\_\+\+FEEDBACK}} = 42
+, \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991add193ffcec73ccb4a98df4c0d3baae9b}{MSG\+\_\+\+CAMERA\+\_\+\+INFORMATION}} = 43
+, \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991afe5fea8a337352a9d46f13abdbccd921}{MSG\+\_\+\+CAMERA\+\_\+\+SETTINGS}} = 44
+, \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991a49cf18514a646441d01e3e1475c643ab}{MSG\+\_\+\+CAMERA\+\_\+\+FOV\+\_\+\+STATUS}} = 45
+, \newline
+\mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991abe0ed572cd12d3a276a414d825081325}{MSG\+\_\+\+CAMERA\+\_\+\+CAPTURE\+\_\+\+STATUS}} = 46
+, \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991adb1dac9fa4589f43db603d5ee36fd77f}{MSG\+\_\+\+CAMERA\+\_\+\+THERMAL\+\_\+\+RANGE}} = 47
+, \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991acee87b86b22a2f551ab0f2824bd452b5}{MSG\+\_\+\+GIMBAL\+\_\+\+DEVICE\+\_\+\+ATTITUDE\+\_\+\+STATUS}} = 48
+, \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991a18067e80487f493dc0919f1f358c06ce}{MSG\+\_\+\+GIMBAL\+\_\+\+MANAGER\+\_\+\+INFORMATION}} = 49
+, \newline
+\mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991aa9514f0b34554316b0d5291ad30e745b}{MSG\+\_\+\+GIMBAL\+\_\+\+MANAGER\+\_\+\+STATUS}} = 50
+, \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991a8a0698976560a8e6ad9b99e0cbe0c8f4}{MSG\+\_\+\+VIDEO\+\_\+\+STREAM\+\_\+\+INFORMATION}} = 51
+, \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991aec6be05f52859e4bbaf957e598699333}{MSG\+\_\+\+OPTICAL\+\_\+\+FLOW}} = 52
+, \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991a3c88ebe543de65cbff2cda10622c016f}{MSG\+\_\+\+MAG\+\_\+\+CAL\+\_\+\+PROGRESS}} = 53
+, \newline
+\mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991a0e50f472a0810b781212091a1ec7757c}{MSG\+\_\+\+MAG\+\_\+\+CAL\+\_\+\+REPORT}} = 54
+, \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991aca4b6be3d7289e59f079ff0a82963fe0}{MSG\+\_\+\+EKF\+\_\+\+STATUS\+\_\+\+REPORT}} = 55
+, \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991a272283e2882b1fe0dd3672e9d28853c3}{MSG\+\_\+\+LOCAL\+\_\+\+POSITION}} = 56
+, \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991ac135e7becb863f5bf647e16fd8bc3aa2}{MSG\+\_\+\+PID\+\_\+\+TUNING}} = 57
+, \newline
+\mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991a465cc8bb7530784d28105720cdd90786}{MSG\+\_\+\+VIBRATION}} = 58
+, \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991abb84d7bdc2da17d4cf7b7c9de283a579}{MSG\+\_\+\+RPM}} = 59
+, \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991ad000b6b7b24cca454e3253ab6feab05b}{MSG\+\_\+\+WHEEL\+\_\+\+DISTANCE}} = 60
+, \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991a582437196b32d4486ddd95fa10e31bcd}{MSG\+\_\+\+MISSION\+\_\+\+ITEM\+\_\+\+REACHED}} = 61
+, \newline
+\mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991a692bcb4ac40fb82572a744f263fb17e1}{MSG\+\_\+\+POSITION\+\_\+\+TARGET\+\_\+\+GLOBAL\+\_\+\+INT}} = 62
+, \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991a2ecc69fc8fb933e2fb079da4bc06fec6}{MSG\+\_\+\+POSITION\+\_\+\+TARGET\+\_\+\+LOCAL\+\_\+\+NED}} = 63
+, \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991a9ed648daa77cef3377e0d2591ce92859}{MSG\+\_\+\+ADSB\+\_\+\+VEHICLE}} = 64
+, \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991a953b154df3b239607deff1c1461c88ed}{MSG\+\_\+\+BATTERY\+\_\+\+STATUS}} = 65
+, \newline
+\mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991a6a0c1385a70ee68415e770306d6e19db}{MSG\+\_\+\+AOA\+\_\+\+SSA}} = 66
+, \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991aed7bdc26192f9a7239a1d205bc77d07d}{MSG\+\_\+\+LANDING}} = 67
+, \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991acbbb4b0664daf80d9f5db9e4d5d53191}{MSG\+\_\+\+ESC\+\_\+\+TELEMETRY}} = 68
+, \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991af5b97ab8c9c725ebc1a437d5145a96d9}{MSG\+\_\+\+ORIGIN}} = 69
+, \newline
+\mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991ae245f098f5ee0ec75b4dc6331f769f8f}{MSG\+\_\+\+HOME}} = 70
+, \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991a1acb803eef096e967569babcbe67029d}{MSG\+\_\+\+NAMED\+\_\+\+FLOAT}} = 71
+, \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991a276c699b197f97ea3abe7e92c920cd2b}{MSG\+\_\+\+EXTENDED\+\_\+\+SYS\+\_\+\+STATE}} = 72
+, \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991a9b3c41cf01a48ec685c051faff690a51}{MSG\+\_\+\+AUTOPILOT\+\_\+\+VERSION}} = 73
+, \newline
+\mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991ac3daf5356cf6b8d39b020b5ff0d0a6e3}{MSG\+\_\+\+EFI\+\_\+\+STATUS}} = 74
+, \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991ac2740b04ca36b44d1ff64547b946379c}{MSG\+\_\+\+GENERATOR\+\_\+\+STATUS}} = 75
+, \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991a2fd6228234f8d361de94e838d624ff4c}{MSG\+\_\+\+WINCH\+\_\+\+STATUS}} = 76
+, \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991a7e205303e88e734dfb182df8347564f9}{MSG\+\_\+\+WATER\+\_\+\+DEPTH}} = 77
+, \newline
+\mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991a573398f8e14fbeb1216345fee0354ac6}{MSG\+\_\+\+HIGH\+\_\+\+LATENCY2}} = 78
+, \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991a0e670753cc1600d7d2143a32c8cbcfb5}{MSG\+\_\+\+AIS\+\_\+\+VESSEL}} = 79
+, \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991ab9909a33055212aab0afca59a8e99359}{MSG\+\_\+\+MCU\+\_\+\+STATUS}} = 90
+, \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991a694ced006226ced5e3e4d5d2fdac242e}{MSG\+\_\+\+UAVIONIX\+\_\+\+ADSB\+\_\+\+OUT\+\_\+\+STATUS}} = 91
+, \newline
+\mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991a7354caba9bf6f012aac8561595908bf1}{MSG\+\_\+\+ATTITUDE\+\_\+\+TARGET}} = 92
+, \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991a39769b2d3a7e878a5dead7fef2620b6a}{MSG\+\_\+\+HYGROMETER}} = 93
+, \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991a02b84bd7493d605b4bf33e53894605da}{MSG\+\_\+\+AUTOPILOT\+\_\+\+STATE\+\_\+\+FOR\+\_\+\+GIMBAL\+\_\+\+DEVICE}} =94
+, \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991a1f277d6ce11e68860268aef6f704dd3d}{MSG\+\_\+\+RELAY\+\_\+\+STATUS}} = 95
+, \newline
+\mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991a63401d08a3c53b9c434ab47fc0f5c181}{MSG\+\_\+\+AIRSPEED}} = 97
+, \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991a939c81dd432357b2b7a2e76a20709f6c}{MSG\+\_\+\+AVAILABLE\+\_\+\+MODES}} = 98
+, \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991af9c077bf3d0e498fa49e05abcac5127a}{MSG\+\_\+\+AVAILABLE\+\_\+\+MODES\+\_\+\+MONITOR}} = 99
+, \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991a67d8257d6aa089cfd08b5c6f35b7718e}{MSG\+\_\+\+LAST}}
+ \}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Enumeration Type Documentation}
+\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991}} 
+\index{ap\_message.h@{ap\_message.h}!ap\_message@{ap\_message}}
+\index{ap\_message@{ap\_message}!ap\_message.h@{ap\_message.h}}
+\doxysubsubsection{\texorpdfstring{ap\_message}{ap\_message}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{ap__message_8h_abeccfcc1b97df359517df10fa4209991}{ap\+\_\+message}} \+: uint8\+\_\+t}
+
+NOTE\+: to ensure we never block on sending MAVLink messages please keep each MSG\+\_\+ to a single MAVLink message. If need be create new MSG\+\_\+ IDs for additional messages on the same stream \begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_HEARTBEAT@{MSG\_HEARTBEAT}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_HEARTBEAT@{MSG\_HEARTBEAT}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991aaf685040f895290768639de8386f0f75}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991aaf685040f895290768639de8386f0f75}} 
+MSG\+\_\+\+HEARTBEAT&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_SYS\_STATUS@{MSG\_SYS\_STATUS}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_SYS\_STATUS@{MSG\_SYS\_STATUS}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991ad6d3d1976c7c297320d0a22fb827017a}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991ad6d3d1976c7c297320d0a22fb827017a}} 
+MSG\+\_\+\+SYS\+\_\+\+STATUS&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_POWER\_STATUS@{MSG\_POWER\_STATUS}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_POWER\_STATUS@{MSG\_POWER\_STATUS}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991a4759d8aac0540ff1bb3bff473f9a91f2}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991a4759d8aac0540ff1bb3bff473f9a91f2}} 
+MSG\+\_\+\+POWER\+\_\+\+STATUS&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_MEMINFO@{MSG\_MEMINFO}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_MEMINFO@{MSG\_MEMINFO}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991a272f1bc1b83c115d1447c95d965a8184}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991a272f1bc1b83c115d1447c95d965a8184}} 
+MSG\+\_\+\+MEMINFO&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_NAV\_CONTROLLER\_OUTPUT@{MSG\_NAV\_CONTROLLER\_OUTPUT}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_NAV\_CONTROLLER\_OUTPUT@{MSG\_NAV\_CONTROLLER\_OUTPUT}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991a95af9461c6a4e8216750a1ceefa4ed27}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991a95af9461c6a4e8216750a1ceefa4ed27}} 
+MSG\+\_\+\+NAV\+\_\+\+CONTROLLER\+\_\+\+OUTPUT&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_CURRENT\_WAYPOINT@{MSG\_CURRENT\_WAYPOINT}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_CURRENT\_WAYPOINT@{MSG\_CURRENT\_WAYPOINT}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991a6a14481a31e91d7aa41f6da668fbd792}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991a6a14481a31e91d7aa41f6da668fbd792}} 
+MSG\+\_\+\+CURRENT\+\_\+\+WAYPOINT&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_SERVO\_OUTPUT\_RAW@{MSG\_SERVO\_OUTPUT\_RAW}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_SERVO\_OUTPUT\_RAW@{MSG\_SERVO\_OUTPUT\_RAW}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991a817773171d33c6e3c664d8f408d3e2fa}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991a817773171d33c6e3c664d8f408d3e2fa}} 
+MSG\+\_\+\+SERVO\+\_\+\+OUTPUT\+\_\+\+RAW&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_RC\_CHANNELS@{MSG\_RC\_CHANNELS}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_RC\_CHANNELS@{MSG\_RC\_CHANNELS}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991a6f54574c93c3fac75f233979803d8a6a}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991a6f54574c93c3fac75f233979803d8a6a}} 
+MSG\+\_\+\+RC\+\_\+\+CHANNELS&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_RC\_CHANNELS\_RAW@{MSG\_RC\_CHANNELS\_RAW}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_RC\_CHANNELS\_RAW@{MSG\_RC\_CHANNELS\_RAW}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991a54a9bfe37e3928d9145e37cb0a4eb86b}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991a54a9bfe37e3928d9145e37cb0a4eb86b}} 
+MSG\+\_\+\+RC\+\_\+\+CHANNELS\+\_\+\+RAW&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_RAW\_IMU@{MSG\_RAW\_IMU}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_RAW\_IMU@{MSG\_RAW\_IMU}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991ac4581ddf59eacccb739fe968d8ccdeb1}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991ac4581ddf59eacccb739fe968d8ccdeb1}} 
+MSG\+\_\+\+RAW\+\_\+\+IMU&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_SCALED\_IMU@{MSG\_SCALED\_IMU}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_SCALED\_IMU@{MSG\_SCALED\_IMU}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991a7fca0791c3a7bcd42e0185784d67c0f3}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991a7fca0791c3a7bcd42e0185784d67c0f3}} 
+MSG\+\_\+\+SCALED\+\_\+\+IMU&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_SCALED\_IMU2@{MSG\_SCALED\_IMU2}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_SCALED\_IMU2@{MSG\_SCALED\_IMU2}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991a670942393e2610f590949912ed3d1df8}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991a670942393e2610f590949912ed3d1df8}} 
+MSG\+\_\+\+SCALED\+\_\+\+IMU2&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_SCALED\_IMU3@{MSG\_SCALED\_IMU3}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_SCALED\_IMU3@{MSG\_SCALED\_IMU3}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991ad022ac06a04612e3ccac40b3b1f6f15a}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991ad022ac06a04612e3ccac40b3b1f6f15a}} 
+MSG\+\_\+\+SCALED\+\_\+\+IMU3&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_SCALED\_PRESSURE@{MSG\_SCALED\_PRESSURE}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_SCALED\_PRESSURE@{MSG\_SCALED\_PRESSURE}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991a620e330b9e238577b3c088dce5d5337d}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991a620e330b9e238577b3c088dce5d5337d}} 
+MSG\+\_\+\+SCALED\+\_\+\+PRESSURE&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_SCALED\_PRESSURE2@{MSG\_SCALED\_PRESSURE2}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_SCALED\_PRESSURE2@{MSG\_SCALED\_PRESSURE2}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991a01fbfb12e47029f9621c94ff2c64e614}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991a01fbfb12e47029f9621c94ff2c64e614}} 
+MSG\+\_\+\+SCALED\+\_\+\+PRESSURE2&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_SCALED\_PRESSURE3@{MSG\_SCALED\_PRESSURE3}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_SCALED\_PRESSURE3@{MSG\_SCALED\_PRESSURE3}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991a1e77ebaf5b0b961a589efe3fc0fef2fd}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991a1e77ebaf5b0b961a589efe3fc0fef2fd}} 
+MSG\+\_\+\+SCALED\+\_\+\+PRESSURE3&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_GPS\_RAW@{MSG\_GPS\_RAW}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_GPS\_RAW@{MSG\_GPS\_RAW}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991a4c7517102745667e743de0b380d2989f}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991a4c7517102745667e743de0b380d2989f}} 
+MSG\+\_\+\+GPS\+\_\+\+RAW&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_GPS\_RTK@{MSG\_GPS\_RTK}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_GPS\_RTK@{MSG\_GPS\_RTK}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991a6dfd24fe06164421c8f0f936bc88f062}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991a6dfd24fe06164421c8f0f936bc88f062}} 
+MSG\+\_\+\+GPS\+\_\+\+RTK&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_GPS2\_RAW@{MSG\_GPS2\_RAW}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_GPS2\_RAW@{MSG\_GPS2\_RAW}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991a3ff54982e66b2ab26ae02153da744788}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991a3ff54982e66b2ab26ae02153da744788}} 
+MSG\+\_\+\+GPS2\+\_\+\+RAW&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_GPS2\_RTK@{MSG\_GPS2\_RTK}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_GPS2\_RTK@{MSG\_GPS2\_RTK}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991ae759c992f698fa86600e959b3358ae9b}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991ae759c992f698fa86600e959b3358ae9b}} 
+MSG\+\_\+\+GPS2\+\_\+\+RTK&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_SYSTEM\_TIME@{MSG\_SYSTEM\_TIME}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_SYSTEM\_TIME@{MSG\_SYSTEM\_TIME}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991af867b3847c7b81984f0479271acc306e}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991af867b3847c7b81984f0479271acc306e}} 
+MSG\+\_\+\+SYSTEM\+\_\+\+TIME&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_UNUSED1@{MSG\_UNUSED1}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_UNUSED1@{MSG\_UNUSED1}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991ab9957ad69d3436bc6718dfd36763aece}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991ab9957ad69d3436bc6718dfd36763aece}} 
+MSG\+\_\+\+UNUSED1&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_NEXT\_MISSION\_REQUEST\_WAYPOINTS@{MSG\_NEXT\_MISSION\_REQUEST\_WAYPOINTS}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_NEXT\_MISSION\_REQUEST\_WAYPOINTS@{MSG\_NEXT\_MISSION\_REQUEST\_WAYPOINTS}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991a0914d9b9c0654977fa3edd375b0d07ba}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991a0914d9b9c0654977fa3edd375b0d07ba}} 
+MSG\+\_\+\+NEXT\+\_\+\+MISSION\+\_\+\+REQUEST\+\_\+\+WAYPOINTS&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_NEXT\_MISSION\_REQUEST\_RALLY@{MSG\_NEXT\_MISSION\_REQUEST\_RALLY}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_NEXT\_MISSION\_REQUEST\_RALLY@{MSG\_NEXT\_MISSION\_REQUEST\_RALLY}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991a9e75afa34cdb7e71a4f6069d53e84b27}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991a9e75afa34cdb7e71a4f6069d53e84b27}} 
+MSG\+\_\+\+NEXT\+\_\+\+MISSION\+\_\+\+REQUEST\+\_\+\+RALLY&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_NEXT\_MISSION\_REQUEST\_FENCE@{MSG\_NEXT\_MISSION\_REQUEST\_FENCE}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_NEXT\_MISSION\_REQUEST\_FENCE@{MSG\_NEXT\_MISSION\_REQUEST\_FENCE}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991a2d434919855ebc5d429291d9bd3c4870}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991a2d434919855ebc5d429291d9bd3c4870}} 
+MSG\+\_\+\+NEXT\+\_\+\+MISSION\+\_\+\+REQUEST\+\_\+\+FENCE&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_NEXT\_PARAM@{MSG\_NEXT\_PARAM}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_NEXT\_PARAM@{MSG\_NEXT\_PARAM}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991a1d5ca2d41c5912a2b2d745603598e06b}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991a1d5ca2d41c5912a2b2d745603598e06b}} 
+MSG\+\_\+\+NEXT\+\_\+\+PARAM&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_FENCE\_STATUS@{MSG\_FENCE\_STATUS}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_FENCE\_STATUS@{MSG\_FENCE\_STATUS}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991ae9a7c633e107e9cea381665f0c0a93d5}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991ae9a7c633e107e9cea381665f0c0a93d5}} 
+MSG\+\_\+\+FENCE\+\_\+\+STATUS&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_SIMSTATE@{MSG\_SIMSTATE}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_SIMSTATE@{MSG\_SIMSTATE}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991aadb1c1b31dc09b85abc9355c8a06a5a4}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991aadb1c1b31dc09b85abc9355c8a06a5a4}} 
+MSG\+\_\+\+SIMSTATE&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_SIM\_STATE@{MSG\_SIM\_STATE}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_SIM\_STATE@{MSG\_SIM\_STATE}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991a4cb02b06786091facb784963d926feb6}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991a4cb02b06786091facb784963d926feb6}} 
+MSG\+\_\+\+SIM\+\_\+\+STATE&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_WIND@{MSG\_WIND}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_WIND@{MSG\_WIND}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991a4fa1059971a3676668c5854556cea8c0}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991a4fa1059971a3676668c5854556cea8c0}} 
+MSG\+\_\+\+WIND&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_DISTANCE\_SENSOR@{MSG\_DISTANCE\_SENSOR}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_DISTANCE\_SENSOR@{MSG\_DISTANCE\_SENSOR}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991ae4beecf8a2a68dbee2cb06e3cb96a8a3}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991ae4beecf8a2a68dbee2cb06e3cb96a8a3}} 
+MSG\+\_\+\+DISTANCE\+\_\+\+SENSOR&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_BATTERY2\_UNUSED@{MSG\_BATTERY2\_UNUSED}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_BATTERY2\_UNUSED@{MSG\_BATTERY2\_UNUSED}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991a3cc847eae554448608c08ab4880a2fb4}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991a3cc847eae554448608c08ab4880a2fb4}} 
+MSG\+\_\+\+BATTERY2\+\_\+\+UNUSED&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_CAMERA\_FEEDBACK@{MSG\_CAMERA\_FEEDBACK}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_CAMERA\_FEEDBACK@{MSG\_CAMERA\_FEEDBACK}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991aafd3d6c9917b97e76f2dcebabe9cfd1d}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991aafd3d6c9917b97e76f2dcebabe9cfd1d}} 
+MSG\+\_\+\+CAMERA\+\_\+\+FEEDBACK&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_CAMERA\_INFORMATION@{MSG\_CAMERA\_INFORMATION}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_CAMERA\_INFORMATION@{MSG\_CAMERA\_INFORMATION}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991add193ffcec73ccb4a98df4c0d3baae9b}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991add193ffcec73ccb4a98df4c0d3baae9b}} 
+MSG\+\_\+\+CAMERA\+\_\+\+INFORMATION&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_CAMERA\_SETTINGS@{MSG\_CAMERA\_SETTINGS}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_CAMERA\_SETTINGS@{MSG\_CAMERA\_SETTINGS}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991afe5fea8a337352a9d46f13abdbccd921}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991afe5fea8a337352a9d46f13abdbccd921}} 
+MSG\+\_\+\+CAMERA\+\_\+\+SETTINGS&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_CAMERA\_FOV\_STATUS@{MSG\_CAMERA\_FOV\_STATUS}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_CAMERA\_FOV\_STATUS@{MSG\_CAMERA\_FOV\_STATUS}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991a49cf18514a646441d01e3e1475c643ab}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991a49cf18514a646441d01e3e1475c643ab}} 
+MSG\+\_\+\+CAMERA\+\_\+\+FOV\+\_\+\+STATUS&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_CAMERA\_CAPTURE\_STATUS@{MSG\_CAMERA\_CAPTURE\_STATUS}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_CAMERA\_CAPTURE\_STATUS@{MSG\_CAMERA\_CAPTURE\_STATUS}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991abe0ed572cd12d3a276a414d825081325}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991abe0ed572cd12d3a276a414d825081325}} 
+MSG\+\_\+\+CAMERA\+\_\+\+CAPTURE\+\_\+\+STATUS&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_CAMERA\_THERMAL\_RANGE@{MSG\_CAMERA\_THERMAL\_RANGE}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_CAMERA\_THERMAL\_RANGE@{MSG\_CAMERA\_THERMAL\_RANGE}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991adb1dac9fa4589f43db603d5ee36fd77f}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991adb1dac9fa4589f43db603d5ee36fd77f}} 
+MSG\+\_\+\+CAMERA\+\_\+\+THERMAL\+\_\+\+RANGE&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_GIMBAL\_DEVICE\_ATTITUDE\_STATUS@{MSG\_GIMBAL\_DEVICE\_ATTITUDE\_STATUS}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_GIMBAL\_DEVICE\_ATTITUDE\_STATUS@{MSG\_GIMBAL\_DEVICE\_ATTITUDE\_STATUS}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991acee87b86b22a2f551ab0f2824bd452b5}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991acee87b86b22a2f551ab0f2824bd452b5}} 
+MSG\+\_\+\+GIMBAL\+\_\+\+DEVICE\+\_\+\+ATTITUDE\+\_\+\+STATUS&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_GIMBAL\_MANAGER\_INFORMATION@{MSG\_GIMBAL\_MANAGER\_INFORMATION}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_GIMBAL\_MANAGER\_INFORMATION@{MSG\_GIMBAL\_MANAGER\_INFORMATION}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991a18067e80487f493dc0919f1f358c06ce}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991a18067e80487f493dc0919f1f358c06ce}} 
+MSG\+\_\+\+GIMBAL\+\_\+\+MANAGER\+\_\+\+INFORMATION&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_GIMBAL\_MANAGER\_STATUS@{MSG\_GIMBAL\_MANAGER\_STATUS}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_GIMBAL\_MANAGER\_STATUS@{MSG\_GIMBAL\_MANAGER\_STATUS}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991aa9514f0b34554316b0d5291ad30e745b}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991aa9514f0b34554316b0d5291ad30e745b}} 
+MSG\+\_\+\+GIMBAL\+\_\+\+MANAGER\+\_\+\+STATUS&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_VIDEO\_STREAM\_INFORMATION@{MSG\_VIDEO\_STREAM\_INFORMATION}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_VIDEO\_STREAM\_INFORMATION@{MSG\_VIDEO\_STREAM\_INFORMATION}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991a8a0698976560a8e6ad9b99e0cbe0c8f4}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991a8a0698976560a8e6ad9b99e0cbe0c8f4}} 
+MSG\+\_\+\+VIDEO\+\_\+\+STREAM\+\_\+\+INFORMATION&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_OPTICAL\_FLOW@{MSG\_OPTICAL\_FLOW}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_OPTICAL\_FLOW@{MSG\_OPTICAL\_FLOW}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991aec6be05f52859e4bbaf957e598699333}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991aec6be05f52859e4bbaf957e598699333}} 
+MSG\+\_\+\+OPTICAL\+\_\+\+FLOW&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_MAG\_CAL\_PROGRESS@{MSG\_MAG\_CAL\_PROGRESS}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_MAG\_CAL\_PROGRESS@{MSG\_MAG\_CAL\_PROGRESS}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991a3c88ebe543de65cbff2cda10622c016f}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991a3c88ebe543de65cbff2cda10622c016f}} 
+MSG\+\_\+\+MAG\+\_\+\+CAL\+\_\+\+PROGRESS&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_MAG\_CAL\_REPORT@{MSG\_MAG\_CAL\_REPORT}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_MAG\_CAL\_REPORT@{MSG\_MAG\_CAL\_REPORT}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991a0e50f472a0810b781212091a1ec7757c}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991a0e50f472a0810b781212091a1ec7757c}} 
+MSG\+\_\+\+MAG\+\_\+\+CAL\+\_\+\+REPORT&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_EKF\_STATUS\_REPORT@{MSG\_EKF\_STATUS\_REPORT}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_EKF\_STATUS\_REPORT@{MSG\_EKF\_STATUS\_REPORT}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991aca4b6be3d7289e59f079ff0a82963fe0}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991aca4b6be3d7289e59f079ff0a82963fe0}} 
+MSG\+\_\+\+EKF\+\_\+\+STATUS\+\_\+\+REPORT&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_LOCAL\_POSITION@{MSG\_LOCAL\_POSITION}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_LOCAL\_POSITION@{MSG\_LOCAL\_POSITION}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991a272283e2882b1fe0dd3672e9d28853c3}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991a272283e2882b1fe0dd3672e9d28853c3}} 
+MSG\+\_\+\+LOCAL\+\_\+\+POSITION&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_PID\_TUNING@{MSG\_PID\_TUNING}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_PID\_TUNING@{MSG\_PID\_TUNING}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991ac135e7becb863f5bf647e16fd8bc3aa2}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991ac135e7becb863f5bf647e16fd8bc3aa2}} 
+MSG\+\_\+\+PID\+\_\+\+TUNING&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_VIBRATION@{MSG\_VIBRATION}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_VIBRATION@{MSG\_VIBRATION}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991a465cc8bb7530784d28105720cdd90786}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991a465cc8bb7530784d28105720cdd90786}} 
+MSG\+\_\+\+VIBRATION&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_RPM@{MSG\_RPM}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_RPM@{MSG\_RPM}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991abb84d7bdc2da17d4cf7b7c9de283a579}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991abb84d7bdc2da17d4cf7b7c9de283a579}} 
+MSG\+\_\+\+RPM&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_WHEEL\_DISTANCE@{MSG\_WHEEL\_DISTANCE}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_WHEEL\_DISTANCE@{MSG\_WHEEL\_DISTANCE}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991ad000b6b7b24cca454e3253ab6feab05b}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991ad000b6b7b24cca454e3253ab6feab05b}} 
+MSG\+\_\+\+WHEEL\+\_\+\+DISTANCE&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_MISSION\_ITEM\_REACHED@{MSG\_MISSION\_ITEM\_REACHED}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_MISSION\_ITEM\_REACHED@{MSG\_MISSION\_ITEM\_REACHED}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991a582437196b32d4486ddd95fa10e31bcd}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991a582437196b32d4486ddd95fa10e31bcd}} 
+MSG\+\_\+\+MISSION\+\_\+\+ITEM\+\_\+\+REACHED&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_POSITION\_TARGET\_GLOBAL\_INT@{MSG\_POSITION\_TARGET\_GLOBAL\_INT}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_POSITION\_TARGET\_GLOBAL\_INT@{MSG\_POSITION\_TARGET\_GLOBAL\_INT}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991a692bcb4ac40fb82572a744f263fb17e1}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991a692bcb4ac40fb82572a744f263fb17e1}} 
+MSG\+\_\+\+POSITION\+\_\+\+TARGET\+\_\+\+GLOBAL\+\_\+\+INT&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_POSITION\_TARGET\_LOCAL\_NED@{MSG\_POSITION\_TARGET\_LOCAL\_NED}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_POSITION\_TARGET\_LOCAL\_NED@{MSG\_POSITION\_TARGET\_LOCAL\_NED}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991a2ecc69fc8fb933e2fb079da4bc06fec6}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991a2ecc69fc8fb933e2fb079da4bc06fec6}} 
+MSG\+\_\+\+POSITION\+\_\+\+TARGET\+\_\+\+LOCAL\+\_\+\+NED&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_ADSB\_VEHICLE@{MSG\_ADSB\_VEHICLE}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_ADSB\_VEHICLE@{MSG\_ADSB\_VEHICLE}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991a9ed648daa77cef3377e0d2591ce92859}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991a9ed648daa77cef3377e0d2591ce92859}} 
+MSG\+\_\+\+ADSB\+\_\+\+VEHICLE&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_BATTERY\_STATUS@{MSG\_BATTERY\_STATUS}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_BATTERY\_STATUS@{MSG\_BATTERY\_STATUS}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991a953b154df3b239607deff1c1461c88ed}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991a953b154df3b239607deff1c1461c88ed}} 
+MSG\+\_\+\+BATTERY\+\_\+\+STATUS&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_AOA\_SSA@{MSG\_AOA\_SSA}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_AOA\_SSA@{MSG\_AOA\_SSA}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991a6a0c1385a70ee68415e770306d6e19db}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991a6a0c1385a70ee68415e770306d6e19db}} 
+MSG\+\_\+\+AOA\+\_\+\+SSA&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_LANDING@{MSG\_LANDING}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_LANDING@{MSG\_LANDING}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991aed7bdc26192f9a7239a1d205bc77d07d}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991aed7bdc26192f9a7239a1d205bc77d07d}} 
+MSG\+\_\+\+LANDING&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_ESC\_TELEMETRY@{MSG\_ESC\_TELEMETRY}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_ESC\_TELEMETRY@{MSG\_ESC\_TELEMETRY}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991acbbb4b0664daf80d9f5db9e4d5d53191}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991acbbb4b0664daf80d9f5db9e4d5d53191}} 
+MSG\+\_\+\+ESC\+\_\+\+TELEMETRY&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_ORIGIN@{MSG\_ORIGIN}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_ORIGIN@{MSG\_ORIGIN}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991af5b97ab8c9c725ebc1a437d5145a96d9}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991af5b97ab8c9c725ebc1a437d5145a96d9}} 
+MSG\+\_\+\+ORIGIN&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_HOME@{MSG\_HOME}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_HOME@{MSG\_HOME}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991ae245f098f5ee0ec75b4dc6331f769f8f}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991ae245f098f5ee0ec75b4dc6331f769f8f}} 
+MSG\+\_\+\+HOME&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_NAMED\_FLOAT@{MSG\_NAMED\_FLOAT}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_NAMED\_FLOAT@{MSG\_NAMED\_FLOAT}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991a1acb803eef096e967569babcbe67029d}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991a1acb803eef096e967569babcbe67029d}} 
+MSG\+\_\+\+NAMED\+\_\+\+FLOAT&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_EXTENDED\_SYS\_STATE@{MSG\_EXTENDED\_SYS\_STATE}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_EXTENDED\_SYS\_STATE@{MSG\_EXTENDED\_SYS\_STATE}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991a276c699b197f97ea3abe7e92c920cd2b}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991a276c699b197f97ea3abe7e92c920cd2b}} 
+MSG\+\_\+\+EXTENDED\+\_\+\+SYS\+\_\+\+STATE&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_AUTOPILOT\_VERSION@{MSG\_AUTOPILOT\_VERSION}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_AUTOPILOT\_VERSION@{MSG\_AUTOPILOT\_VERSION}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991a9b3c41cf01a48ec685c051faff690a51}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991a9b3c41cf01a48ec685c051faff690a51}} 
+MSG\+\_\+\+AUTOPILOT\+\_\+\+VERSION&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_EFI\_STATUS@{MSG\_EFI\_STATUS}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_EFI\_STATUS@{MSG\_EFI\_STATUS}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991ac3daf5356cf6b8d39b020b5ff0d0a6e3}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991ac3daf5356cf6b8d39b020b5ff0d0a6e3}} 
+MSG\+\_\+\+EFI\+\_\+\+STATUS&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_GENERATOR\_STATUS@{MSG\_GENERATOR\_STATUS}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_GENERATOR\_STATUS@{MSG\_GENERATOR\_STATUS}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991ac2740b04ca36b44d1ff64547b946379c}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991ac2740b04ca36b44d1ff64547b946379c}} 
+MSG\+\_\+\+GENERATOR\+\_\+\+STATUS&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_WINCH\_STATUS@{MSG\_WINCH\_STATUS}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_WINCH\_STATUS@{MSG\_WINCH\_STATUS}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991a2fd6228234f8d361de94e838d624ff4c}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991a2fd6228234f8d361de94e838d624ff4c}} 
+MSG\+\_\+\+WINCH\+\_\+\+STATUS&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_WATER\_DEPTH@{MSG\_WATER\_DEPTH}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_WATER\_DEPTH@{MSG\_WATER\_DEPTH}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991a7e205303e88e734dfb182df8347564f9}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991a7e205303e88e734dfb182df8347564f9}} 
+MSG\+\_\+\+WATER\+\_\+\+DEPTH&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_HIGH\_LATENCY2@{MSG\_HIGH\_LATENCY2}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_HIGH\_LATENCY2@{MSG\_HIGH\_LATENCY2}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991a573398f8e14fbeb1216345fee0354ac6}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991a573398f8e14fbeb1216345fee0354ac6}} 
+MSG\+\_\+\+HIGH\+\_\+\+LATENCY2&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_AIS\_VESSEL@{MSG\_AIS\_VESSEL}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_AIS\_VESSEL@{MSG\_AIS\_VESSEL}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991a0e670753cc1600d7d2143a32c8cbcfb5}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991a0e670753cc1600d7d2143a32c8cbcfb5}} 
+MSG\+\_\+\+AIS\+\_\+\+VESSEL&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_MCU\_STATUS@{MSG\_MCU\_STATUS}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_MCU\_STATUS@{MSG\_MCU\_STATUS}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991ab9909a33055212aab0afca59a8e99359}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991ab9909a33055212aab0afca59a8e99359}} 
+MSG\+\_\+\+MCU\+\_\+\+STATUS&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_UAVIONIX\_ADSB\_OUT\_STATUS@{MSG\_UAVIONIX\_ADSB\_OUT\_STATUS}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_UAVIONIX\_ADSB\_OUT\_STATUS@{MSG\_UAVIONIX\_ADSB\_OUT\_STATUS}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991a694ced006226ced5e3e4d5d2fdac242e}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991a694ced006226ced5e3e4d5d2fdac242e}} 
+MSG\+\_\+\+UAVIONIX\+\_\+\+ADSB\+\_\+\+OUT\+\_\+\+STATUS&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_ATTITUDE\_TARGET@{MSG\_ATTITUDE\_TARGET}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_ATTITUDE\_TARGET@{MSG\_ATTITUDE\_TARGET}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991a7354caba9bf6f012aac8561595908bf1}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991a7354caba9bf6f012aac8561595908bf1}} 
+MSG\+\_\+\+ATTITUDE\+\_\+\+TARGET&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_HYGROMETER@{MSG\_HYGROMETER}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_HYGROMETER@{MSG\_HYGROMETER}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991a39769b2d3a7e878a5dead7fef2620b6a}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991a39769b2d3a7e878a5dead7fef2620b6a}} 
+MSG\+\_\+\+HYGROMETER&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_AUTOPILOT\_STATE\_FOR\_GIMBAL\_DEVICE@{MSG\_AUTOPILOT\_STATE\_FOR\_GIMBAL\_DEVICE}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_AUTOPILOT\_STATE\_FOR\_GIMBAL\_DEVICE@{MSG\_AUTOPILOT\_STATE\_FOR\_GIMBAL\_DEVICE}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991a02b84bd7493d605b4bf33e53894605da}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991a02b84bd7493d605b4bf33e53894605da}} 
+MSG\+\_\+\+AUTOPILOT\+\_\+\+STATE\+\_\+\+FOR\+\_\+\+GIMBAL\+\_\+\+DEVICE&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_RELAY\_STATUS@{MSG\_RELAY\_STATUS}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_RELAY\_STATUS@{MSG\_RELAY\_STATUS}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991a1f277d6ce11e68860268aef6f704dd3d}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991a1f277d6ce11e68860268aef6f704dd3d}} 
+MSG\+\_\+\+RELAY\+\_\+\+STATUS&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_AIRSPEED@{MSG\_AIRSPEED}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_AIRSPEED@{MSG\_AIRSPEED}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991a63401d08a3c53b9c434ab47fc0f5c181}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991a63401d08a3c53b9c434ab47fc0f5c181}} 
+MSG\+\_\+\+AIRSPEED&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_AVAILABLE\_MODES@{MSG\_AVAILABLE\_MODES}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_AVAILABLE\_MODES@{MSG\_AVAILABLE\_MODES}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991a939c81dd432357b2b7a2e76a20709f6c}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991a939c81dd432357b2b7a2e76a20709f6c}} 
+MSG\+\_\+\+AVAILABLE\+\_\+\+MODES&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_AVAILABLE\_MODES\_MONITOR@{MSG\_AVAILABLE\_MODES\_MONITOR}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_AVAILABLE\_MODES\_MONITOR@{MSG\_AVAILABLE\_MODES\_MONITOR}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991af9c077bf3d0e498fa49e05abcac5127a}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991af9c077bf3d0e498fa49e05abcac5127a}} 
+MSG\+\_\+\+AVAILABLE\+\_\+\+MODES\+\_\+\+MONITOR&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{MSG\_LAST@{MSG\_LAST}!ap\_message.h@{ap\_message.h}}\index{ap\_message.h@{ap\_message.h}!MSG\_LAST@{MSG\_LAST}}}\mbox{\Hypertarget{ap__message_8h_abeccfcc1b97df359517df10fa4209991a67d8257d6aa089cfd08b5c6f35b7718e}\label{ap__message_8h_abeccfcc1b97df359517df10fa4209991a67d8257d6aa089cfd08b5c6f35b7718e}} 
+MSG\+\_\+\+LAST&\\
+\hline
+
+\end{DoxyEnumFields}

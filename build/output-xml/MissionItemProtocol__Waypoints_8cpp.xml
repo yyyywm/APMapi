@@ -1,0 +1,196 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.1" xml:lang="en-US">
+  <compounddef id="MissionItemProtocol__Waypoints_8cpp" kind="file" language="C++">
+    <compoundname>MissionItemProtocol_Waypoints.cpp</compoundname>
+    <includes refid="GCS__config_8h" local="yes">GCS_config.h</includes>
+    <includes refid="AP__Mission__config_8h" local="no">AP_Mission/AP_Mission_config.h</includes>
+    <incdepgraph>
+      <node id="7">
+        <label>AP_Arming/AP_Arming_config.h</label>
+      </node>
+      <node id="4">
+        <label>AP_Relay/AP_Relay_config.h</label>
+      </node>
+      <node id="1">
+        <label>/home/ywm/ardupilot/libraries/GCS_MAVLink/MissionItemProtocol_Waypoints.cpp</label>
+        <link refid="MissionItemProtocol__Waypoints_8cpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>AP_InertialSensor/AP_InertialSensor_config.h</label>
+      </node>
+      <node id="8">
+        <label>AP_RangeFinder/AP_RangeFinder_config.h</label>
+      </node>
+      <node id="2">
+        <label>GCS_config.h</label>
+        <link refid="GCS__config_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>AP_Mission/AP_Mission_config.h</label>
+        <link refid="AP__Mission__config_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>AP_HAL/AP_HAL_Boards.h</label>
+      </node>
+    </incdepgraph>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="comment">/*</highlight></codeline>
+<codeline lineno="2"><highlight class="comment"><sp/><sp/>Implementation<sp/>details<sp/>for<sp/>transfering<sp/>waypoint<sp/>information<sp/>using</highlight></codeline>
+<codeline lineno="3"><highlight class="comment"><sp/><sp/>the<sp/>MISSION_ITEM<sp/>protocol<sp/>to<sp/>and<sp/>from<sp/>a<sp/>GCS.</highlight></codeline>
+<codeline lineno="4"><highlight class="comment"></highlight></codeline>
+<codeline lineno="5"><highlight class="comment"><sp/><sp/>This<sp/>program<sp/>is<sp/>free<sp/>software:<sp/>you<sp/>can<sp/>redistribute<sp/>it<sp/>and/or<sp/>modify</highlight></codeline>
+<codeline lineno="6"><highlight class="comment"><sp/><sp/>it<sp/>under<sp/>the<sp/>terms<sp/>of<sp/>the<sp/>GNU<sp/>General<sp/>Public<sp/>License<sp/>as<sp/>published<sp/>by</highlight></codeline>
+<codeline lineno="7"><highlight class="comment"><sp/><sp/>the<sp/>Free<sp/>Software<sp/>Foundation,<sp/>either<sp/>version<sp/>3<sp/>of<sp/>the<sp/>License,<sp/>or</highlight></codeline>
+<codeline lineno="8"><highlight class="comment"><sp/><sp/>(at<sp/>your<sp/>option)<sp/>any<sp/>later<sp/>version.</highlight></codeline>
+<codeline lineno="9"><highlight class="comment"></highlight></codeline>
+<codeline lineno="10"><highlight class="comment"><sp/><sp/>This<sp/>program<sp/>is<sp/>distributed<sp/>in<sp/>the<sp/>hope<sp/>that<sp/>it<sp/>will<sp/>be<sp/>useful,</highlight></codeline>
+<codeline lineno="11"><highlight class="comment"><sp/><sp/>but<sp/>WITHOUT<sp/>ANY<sp/>WARRANTY;<sp/>without<sp/>even<sp/>the<sp/>implied<sp/>warranty<sp/>of</highlight></codeline>
+<codeline lineno="12"><highlight class="comment"><sp/><sp/>MERCHANTABILITY<sp/>or<sp/>FITNESS<sp/>FOR<sp/>A<sp/>PARTICULAR<sp/>PURPOSE.<sp/><sp/>See<sp/>the</highlight></codeline>
+<codeline lineno="13"><highlight class="comment"><sp/><sp/>GNU<sp/>General<sp/>Public<sp/>License<sp/>for<sp/>more<sp/>details.</highlight></codeline>
+<codeline lineno="14"><highlight class="comment"></highlight></codeline>
+<codeline lineno="15"><highlight class="comment"><sp/><sp/>You<sp/>should<sp/>have<sp/>received<sp/>a<sp/>copy<sp/>of<sp/>the<sp/>GNU<sp/>General<sp/>Public<sp/>License</highlight></codeline>
+<codeline lineno="16"><highlight class="comment"><sp/><sp/>along<sp/>with<sp/>this<sp/>program.<sp/><sp/>If<sp/>not,<sp/>see<sp/>&lt;http://www.gnu.org/licenses/&gt;.</highlight></codeline>
+<codeline lineno="17"><highlight class="comment">*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="18"><highlight class="normal"></highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="GCS__config_8h" kindref="compound">GCS_config.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="20"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;<ref refid="AP__Mission__config_8h" kindref="compound">AP_Mission/AP_Mission_config.h</ref>&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="21"><highlight class="normal"></highlight></codeline>
+<codeline lineno="22"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>HAL_GCS_ENABLED<sp/>&amp;&amp;<sp/>AP_MISSION_ENABLED</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="23"><highlight class="normal"></highlight></codeline>
+<codeline lineno="24"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="MissionItemProtocol__Waypoints_8h" kindref="compound">MissionItemProtocol_Waypoints.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="25"><highlight class="normal"></highlight></codeline>
+<codeline lineno="26"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;AP_Logger/AP_Logger.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="27"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;<ref refid="AP__Mission_8h" kindref="compound">AP_Mission/AP_Mission.h</ref>&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="28"><highlight class="normal"></highlight></codeline>
+<codeline lineno="29"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="GCS_8h" kindref="compound">GCS.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="30"><highlight class="normal"></highlight></codeline>
+<codeline lineno="31"><highlight class="normal">MAV_MISSION_RESULT<sp/><ref refid="classMissionItemProtocol__Waypoints_1a52f39d336a1735dd0be1fef51b822aca" kindref="member">MissionItemProtocol_Waypoints::append_item</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>mavlink_mission_item_int_t<sp/>&amp;mission_item_int)</highlight></codeline>
+<codeline lineno="32"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="33"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>sanity<sp/>check<sp/>for<sp/>DO_JUMP<sp/>command</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="34"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structAP__Mission_1_1Mission__Command" kindref="compound">AP_Mission::Mission_Command</ref><sp/>cmd<sp/>{};</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"></highlight></codeline>
+<codeline lineno="36"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>MAV_MISSION_RESULT<sp/>res<sp/>=<sp/><ref refid="classAP__Mission_1a2afe2a4283e99a9cabc8e9b5417a1fdf" kindref="member">AP_Mission::mavlink_int_to_mission_cmd</ref>(mission_item_int,<sp/>cmd);</highlight></codeline>
+<codeline lineno="37"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(res<sp/>!=<sp/>MAV_MISSION_ACCEPTED)<sp/>{</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res;</highlight></codeline>
+<codeline lineno="39"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="40"><highlight class="normal"></highlight></codeline>
+<codeline lineno="41"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(cmd.id<sp/>==<sp/>MAV_CMD_DO_JUMP)<sp/>{</highlight></codeline>
+<codeline lineno="42"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>((cmd.content.jump.target<sp/>&gt;=<sp/><ref refid="classMissionItemProtocol__Waypoints_1a771ecb1605f6048514b306aa5e533046" kindref="member">item_count</ref>()<sp/>&amp;&amp;<sp/>cmd.content.jump.target<sp/>&gt;<sp/><ref refid="classMissionItemProtocol_1af312b1e6bbfbb7569d4911794987a2b3" kindref="member">request_last</ref>)<sp/>||<sp/>cmd.content.jump.target<sp/>==<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="43"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>MAV_MISSION_ERROR;</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="45"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="46"><highlight class="normal"></highlight></codeline>
+<codeline lineno="47"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!<ref refid="classMissionItemProtocol__Waypoints_1aab4e30e0915079ca9e3996024af93a9a" kindref="member">mission</ref>.<ref refid="classAP__Mission_1ac4c73bdc284bb26ca56cd8253d6c3cdd" kindref="member">add_cmd</ref>(cmd))<sp/>{</highlight></codeline>
+<codeline lineno="48"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>MAV_MISSION_ERROR;</highlight></codeline>
+<codeline lineno="49"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="50"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>MAV_MISSION_ACCEPTED;</highlight></codeline>
+<codeline lineno="51"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="52"><highlight class="normal"></highlight></codeline>
+<codeline lineno="53"><highlight class="normal"></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classMissionItemProtocol__Waypoints_1ac55fa04b8a2cbcd80c0a67c90033f9f9" kindref="member">MissionItemProtocol_Waypoints::clear_all_items</ref>()</highlight></codeline>
+<codeline lineno="54"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="55"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classMissionItemProtocol__Waypoints_1aab4e30e0915079ca9e3996024af93a9a" kindref="member">mission</ref>.<ref refid="classAP__Mission_1acfd61ebf8361f71fa75c9088dd8b7e3b" kindref="member">clear</ref>();</highlight></codeline>
+<codeline lineno="56"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="57"><highlight class="normal"></highlight></codeline>
+<codeline lineno="58"><highlight class="normal">MAV_MISSION_RESULT<sp/><ref refid="classMissionItemProtocol__Waypoints_1a2594262ddb43c6b8630cfad2771dd55b" kindref="member">MissionItemProtocol_Waypoints::complete</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="classGCS__MAVLINK" kindref="compound">GCS_MAVLINK</ref><sp/>&amp;_link)</highlight></codeline>
+<codeline lineno="59"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="60"><highlight class="normal"><sp/><sp/><sp/><sp/>_link.<ref refid="classGCS__MAVLINK_1a97f1ae6658f9cf86cb94562e5fe4bc7f" kindref="member">send_text</ref>(MAV_SEVERITY_INFO,<sp/></highlight><highlight class="stringliteral">&quot;Flight<sp/>plan<sp/>received&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>HAL_LOGGING_ENABLED</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="62"><highlight class="normal"><sp/><sp/><sp/><sp/>AP::logger().Write_EntireMission();</highlight></codeline>
+<codeline lineno="63"><highlight class="normal"></highlight><highlight class="preprocessor">#endif</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="64"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>MAV_MISSION_ACCEPTED;</highlight></codeline>
+<codeline lineno="65"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="66"><highlight class="normal"></highlight></codeline>
+<codeline lineno="67"><highlight class="normal">MAV_MISSION_RESULT<sp/><ref refid="classMissionItemProtocol__Waypoints_1ab4d82b50da3eab36052d2488772c5d32" kindref="member">MissionItemProtocol_Waypoints::get_item</ref>(uint16_t<sp/>seq,<sp/>mavlink_mission_item_int_t<sp/>&amp;ret_packet)</highlight></codeline>
+<codeline lineno="68"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="69"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(seq<sp/>!=<sp/>0<sp/>&amp;&amp;<sp/></highlight><highlight class="comment">//<sp/>always<sp/>allow<sp/>HOME<sp/>to<sp/>be<sp/>read</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="70"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>seq<sp/>&gt;=<sp/><ref refid="classMissionItemProtocol__Waypoints_1aab4e30e0915079ca9e3996024af93a9a" kindref="member">mission</ref>.<ref refid="classAP__Mission_1af26b7935304c34d8c03881b02beb3f48" kindref="member">num_commands</ref>())<sp/>{</highlight></codeline>
+<codeline lineno="71"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>MAV_MISSION_INVALID_SEQUENCE;</highlight></codeline>
+<codeline lineno="72"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="73"><highlight class="normal"></highlight></codeline>
+<codeline lineno="74"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structAP__Mission_1_1Mission__Command" kindref="compound">AP_Mission::Mission_Command</ref><sp/>cmd;</highlight></codeline>
+<codeline lineno="75"><highlight class="normal"></highlight></codeline>
+<codeline lineno="76"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>retrieve<sp/>mission<sp/>from<sp/>eeprom</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="77"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!<ref refid="classMissionItemProtocol__Waypoints_1aab4e30e0915079ca9e3996024af93a9a" kindref="member">mission</ref>.<ref refid="classAP__Mission_1aac82471fe961e31cd0fba02ba7783aba" kindref="member">read_cmd_from_storage</ref>(seq,<sp/>cmd))<sp/>{</highlight></codeline>
+<codeline lineno="78"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>MAV_MISSION_ERROR;</highlight></codeline>
+<codeline lineno="79"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="80"><highlight class="normal"></highlight></codeline>
+<codeline lineno="81"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!<ref refid="classAP__Mission_1aad4f99bcc9d7059597d75f42057fc7a9" kindref="member">AP_Mission::mission_cmd_to_mavlink_int</ref>(cmd,<sp/>ret_packet))<sp/>{</highlight></codeline>
+<codeline lineno="82"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>MAV_MISSION_ERROR;</highlight></codeline>
+<codeline lineno="83"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="84"><highlight class="normal"><sp/><sp/><sp/><sp/>ret_packet.mission_type<sp/>=<sp/>MAV_MISSION_TYPE_MISSION;</highlight></codeline>
+<codeline lineno="85"><highlight class="normal"></highlight></codeline>
+<codeline lineno="86"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>set<sp/>packet&apos;s<sp/>current<sp/>field<sp/>to<sp/>1<sp/>if<sp/>this<sp/>is<sp/>the<sp/>command<sp/>being<sp/>executed</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="87"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(cmd.<ref refid="structAP__Mission_1_1Mission__Command_1a272ab59936fd9d78bb5898b4b53ba688" kindref="member">id</ref><sp/>==<sp/>(uint16_t)<ref refid="classMissionItemProtocol__Waypoints_1aab4e30e0915079ca9e3996024af93a9a" kindref="member">mission</ref>.<ref refid="classAP__Mission_1a2e5e9369c28e90e4fe93c0d4c3ab471c" kindref="member">get_current_nav_cmd</ref>().<ref refid="structAP__Mission_1_1Mission__Command_1a5afe16b2b1a93a0cf340a4199a9c6c3a" kindref="member">index</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="88"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>ret_packet.current<sp/>=<sp/>1;</highlight></codeline>
+<codeline lineno="89"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="90"><highlight class="normal"></highlight></codeline>
+<codeline lineno="91"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>MAV_MISSION_ACCEPTED;</highlight></codeline>
+<codeline lineno="92"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="93"><highlight class="normal"></highlight></codeline>
+<codeline lineno="94"><highlight class="normal">uint16_t<sp/><ref refid="classMissionItemProtocol__Waypoints_1a771ecb1605f6048514b306aa5e533046" kindref="member">MissionItemProtocol_Waypoints::item_count</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="95"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classMissionItemProtocol__Waypoints_1aab4e30e0915079ca9e3996024af93a9a" kindref="member">mission</ref>.<ref refid="classAP__Mission_1af26b7935304c34d8c03881b02beb3f48" kindref="member">num_commands</ref>();</highlight></codeline>
+<codeline lineno="96"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="97"><highlight class="normal"></highlight></codeline>
+<codeline lineno="98"><highlight class="normal">uint16_t<sp/><ref refid="classMissionItemProtocol__Waypoints_1a5870519f2c192391924b87854da64494" kindref="member">MissionItemProtocol_Waypoints::max_items</ref>()</highlight><highlight class="keyword"><sp/>const<sp/></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="99"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classMissionItemProtocol__Waypoints_1aab4e30e0915079ca9e3996024af93a9a" kindref="member">mission</ref>.<ref refid="classAP__Mission_1a8da65cb025ac03d381635653634450ab" kindref="member">num_commands_max</ref>();</highlight></codeline>
+<codeline lineno="100"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="101"><highlight class="normal"></highlight></codeline>
+<codeline lineno="102"><highlight class="normal">MAV_MISSION_RESULT<sp/><ref refid="classMissionItemProtocol__Waypoints_1ab8e3067c9746ee9ebf15b19f56ea95e4" kindref="member">MissionItemProtocol_Waypoints::replace_item</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>mavlink_mission_item_int_t<sp/>&amp;mission_item_int)</highlight></codeline>
+<codeline lineno="103"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="104"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structAP__Mission_1_1Mission__Command" kindref="compound">AP_Mission::Mission_Command</ref><sp/>cmd<sp/>{};</highlight></codeline>
+<codeline lineno="105"><highlight class="normal"></highlight></codeline>
+<codeline lineno="106"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>MAV_MISSION_RESULT<sp/>res<sp/>=<sp/><ref refid="classAP__Mission_1a2afe2a4283e99a9cabc8e9b5417a1fdf" kindref="member">AP_Mission::mavlink_int_to_mission_cmd</ref>(mission_item_int,<sp/>cmd);</highlight></codeline>
+<codeline lineno="107"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(res<sp/>!=<sp/>MAV_MISSION_ACCEPTED)<sp/>{</highlight></codeline>
+<codeline lineno="108"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>res;</highlight></codeline>
+<codeline lineno="109"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="110"><highlight class="normal"></highlight></codeline>
+<codeline lineno="111"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>sanity<sp/>check<sp/>for<sp/>DO_JUMP<sp/>command</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="112"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(cmd.<ref refid="structAP__Mission_1_1Mission__Command_1a272ab59936fd9d78bb5898b4b53ba688" kindref="member">id</ref><sp/>==<sp/>MAV_CMD_DO_JUMP)<sp/>{</highlight></codeline>
+<codeline lineno="113"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>((cmd.<ref refid="structAP__Mission_1_1Mission__Command_1a41a7d992648b468243195e1e0af22f10" kindref="member">content</ref>.<ref refid="unionAP__Mission_1_1Content_1a504fcc7e9ab1d880aa002d87f9f53c72" kindref="member">jump</ref>.<ref refid="structAP__Mission_1_1Jump__Command_1a76ee1d372eb1fc2bf12b1f6daf661bd7" kindref="member">target</ref><sp/>&gt;=<sp/><ref refid="classMissionItemProtocol__Waypoints_1a771ecb1605f6048514b306aa5e533046" kindref="member">item_count</ref>()<sp/>&amp;&amp;<sp/>cmd.<ref refid="structAP__Mission_1_1Mission__Command_1a41a7d992648b468243195e1e0af22f10" kindref="member">content</ref>.<ref refid="unionAP__Mission_1_1Content_1a504fcc7e9ab1d880aa002d87f9f53c72" kindref="member">jump</ref>.<ref refid="structAP__Mission_1_1Jump__Command_1a76ee1d372eb1fc2bf12b1f6daf661bd7" kindref="member">target</ref><sp/>&gt;<sp/><ref refid="classMissionItemProtocol_1af312b1e6bbfbb7569d4911794987a2b3" kindref="member">request_last</ref>)<sp/>||<sp/>cmd.<ref refid="structAP__Mission_1_1Mission__Command_1a41a7d992648b468243195e1e0af22f10" kindref="member">content</ref>.<ref refid="unionAP__Mission_1_1Content_1a504fcc7e9ab1d880aa002d87f9f53c72" kindref="member">jump</ref>.<ref refid="structAP__Mission_1_1Jump__Command_1a76ee1d372eb1fc2bf12b1f6daf661bd7" kindref="member">target</ref><sp/>==<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="114"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>MAV_MISSION_ERROR;</highlight></codeline>
+<codeline lineno="115"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="116"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="117"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!<ref refid="classMissionItemProtocol__Waypoints_1aab4e30e0915079ca9e3996024af93a9a" kindref="member">mission</ref>.<ref refid="classAP__Mission_1a74f49ceedab01ca1503d6532370298fa" kindref="member">replace_cmd</ref>(cmd.<ref refid="structAP__Mission_1_1Mission__Command_1a5afe16b2b1a93a0cf340a4199a9c6c3a" kindref="member">index</ref>,<sp/>cmd))<sp/>{</highlight></codeline>
+<codeline lineno="118"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>MAV_MISSION_ERROR;</highlight></codeline>
+<codeline lineno="119"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="120"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>MAV_MISSION_ACCEPTED;</highlight></codeline>
+<codeline lineno="121"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="122"><highlight class="normal"></highlight></codeline>
+<codeline lineno="123"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classMissionItemProtocol__Waypoints_1ad4dbe9ab0d79e7c7282cfa13b83b7ade" kindref="member">MissionItemProtocol_Waypoints::timeout</ref>()</highlight></codeline>
+<codeline lineno="124"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="125"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classMissionItemProtocol_1ad5e2f0616260b53ffe638c67a33b6cb6" kindref="member">link</ref>-&gt;<ref refid="classGCS__MAVLINK_1a97f1ae6658f9cf86cb94562e5fe4bc7f" kindref="member">send_text</ref>(MAV_SEVERITY_WARNING,<sp/></highlight><highlight class="stringliteral">&quot;Mission<sp/>upload<sp/>timeout&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="126"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="127"><highlight class="normal"></highlight></codeline>
+<codeline lineno="128"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classMissionItemProtocol__Waypoints_1ab76f98403886621360a5bb32a108e6bb" kindref="member">MissionItemProtocol_Waypoints::truncate</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>mavlink_mission_count_t<sp/>&amp;packet)</highlight></codeline>
+<codeline lineno="129"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="130"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>new<sp/>mission<sp/>arriving,<sp/>truncate<sp/>mission<sp/>to<sp/>be<sp/>the<sp/>same<sp/>length</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="131"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classMissionItemProtocol__Waypoints_1aab4e30e0915079ca9e3996024af93a9a" kindref="member">mission</ref>.<ref refid="classAP__Mission_1afaab7a93d7a18a068d1ff267b987bb64" kindref="member">truncate</ref>(packet.count);</highlight></codeline>
+<codeline lineno="132"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="133"><highlight class="normal"></highlight></codeline>
+<codeline lineno="134"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/><sp/></highlight><highlight class="comment">//<sp/>HAL_GCS_ENABLED<sp/>&amp;&amp;<sp/>AP_MISSION_ENABLED</highlight><highlight class="normal"></highlight></codeline>
+    </programlisting>
+    <location file="/home/ywm/ardupilot/libraries/GCS_MAVLink/MissionItemProtocol_Waypoints.cpp"/>
+  </compounddef>
+</doxygen>
