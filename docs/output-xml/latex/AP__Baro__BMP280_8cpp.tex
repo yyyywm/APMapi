@@ -1,0 +1,192 @@
+\hypertarget{AP__Baro__BMP280_8cpp}{}\doxysection{/home/ywm/ardupilot/libraries/\+AP\+\_\+\+Baro/\+AP\+\_\+\+Baro\+\_\+\+BMP280.cpp File Reference}
+\label{AP__Baro__BMP280_8cpp}\index{/home/ywm/ardupilot/libraries/AP\_Baro/AP\_Baro\_BMP280.cpp@{/home/ywm/ardupilot/libraries/AP\_Baro/AP\_Baro\_BMP280.cpp}}
+{\ttfamily \#include \char`\"{}AP\+\_\+\+Baro\+\_\+\+BMP280.\+h\char`\"{}}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Math/definitions.\+h$>$}\newline
+\doxysubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{AP__Baro__BMP280_8cpp_a5898ff8da489719c6568bc2e739595cb}{BMP280\+\_\+\+MODE\+\_\+\+SLEEP}}~0
+\item 
+\#define \mbox{\hyperlink{AP__Baro__BMP280_8cpp_a43df8f5458d2ee06cfd747ead2af88a7}{BMP280\+\_\+\+MODE\+\_\+\+FORCED}}~1
+\item 
+\#define \mbox{\hyperlink{AP__Baro__BMP280_8cpp_ac25d771978c6fb5891d036a66a4e392d}{BMP280\+\_\+\+MODE\+\_\+\+NORMAL}}~3
+\item 
+\#define \mbox{\hyperlink{AP__Baro__BMP280_8cpp_adbf063cd71cdd21913571ac0a0739763}{BMP280\+\_\+\+MODE}}~\mbox{\hyperlink{AP__Baro__BMP280_8cpp_ac25d771978c6fb5891d036a66a4e392d}{BMP280\+\_\+\+MODE\+\_\+\+NORMAL}}
+\item 
+\#define \mbox{\hyperlink{AP__Baro__BMP280_8cpp_ad8a24d8959bac31f657b9bb51780670e}{BMP280\+\_\+\+OVERSAMPLING\+\_\+1}}~1
+\item 
+\#define \mbox{\hyperlink{AP__Baro__BMP280_8cpp_a1dd1e96c06baf67d76ca35ff522f19a0}{BMP280\+\_\+\+OVERSAMPLING\+\_\+2}}~2
+\item 
+\#define \mbox{\hyperlink{AP__Baro__BMP280_8cpp_a4b7c63cf6b9b72ade2d8facf5e2034f2}{BMP280\+\_\+\+OVERSAMPLING\+\_\+4}}~3
+\item 
+\#define \mbox{\hyperlink{AP__Baro__BMP280_8cpp_afcd346fcf356707dfd2ae9dcaaa0bfe7}{BMP280\+\_\+\+OVERSAMPLING\+\_\+8}}~4
+\item 
+\#define \mbox{\hyperlink{AP__Baro__BMP280_8cpp_a7e10f1f2224aa44987a4a29b265d230c}{BMP280\+\_\+\+OVERSAMPLING\+\_\+16}}~5
+\item 
+\#define \mbox{\hyperlink{AP__Baro__BMP280_8cpp_ac4fa569ddcebd5a4cd313e4654d80483}{BMP280\+\_\+\+OVERSAMPLING\+\_\+P}}~\mbox{\hyperlink{AP__Baro__BMP280_8cpp_a7e10f1f2224aa44987a4a29b265d230c}{BMP280\+\_\+\+OVERSAMPLING\+\_\+16}}
+\item 
+\#define \mbox{\hyperlink{AP__Baro__BMP280_8cpp_a351fed20c0014a57603e5094e600ead3}{BMP280\+\_\+\+OVERSAMPLING\+\_\+T}}~\mbox{\hyperlink{AP__Baro__BMP280_8cpp_a1dd1e96c06baf67d76ca35ff522f19a0}{BMP280\+\_\+\+OVERSAMPLING\+\_\+2}}
+\item 
+\#define \mbox{\hyperlink{AP__Baro__BMP280_8cpp_aec9ce928d5e85cc98e65582d5576c8a8}{BMP280\+\_\+\+FILTER\+\_\+\+COEFFICIENT}}~2
+\item 
+\#define \mbox{\hyperlink{AP__Baro__BMP280_8cpp_a24516fbdd3744d32b811c21e802cc8d5}{BMP280\+\_\+\+ID}}~0x58
+\item 
+\#define \mbox{\hyperlink{AP__Baro__BMP280_8cpp_a9aa1e714b7260f21de419112f041aad7}{BME280\+\_\+\+ID}}~0x60
+\item 
+\#define \mbox{\hyperlink{AP__Baro__BMP280_8cpp_a68622050abfca784a2080b6edc8fc1e0}{BMP280\+\_\+\+REG\+\_\+\+CALIB}}~0x88
+\item 
+\#define \mbox{\hyperlink{AP__Baro__BMP280_8cpp_a37f071326f27f31400e13cc00ff3faa4}{BMP280\+\_\+\+REG\+\_\+\+ID}}~0x\+D0
+\item 
+\#define \mbox{\hyperlink{AP__Baro__BMP280_8cpp_a32455aa8a6c26667ef99d73fc02b662b}{BMP280\+\_\+\+REG\+\_\+\+RESET}}~0x\+E0
+\item 
+\#define \mbox{\hyperlink{AP__Baro__BMP280_8cpp_a51471f4c3ee565c77fdcca39802cc197}{BMP280\+\_\+\+REG\+\_\+\+STATUS}}~0x\+F3
+\item 
+\#define \mbox{\hyperlink{AP__Baro__BMP280_8cpp_ac7b0712eb91fb4c21e488cf9d1177dbb}{BMP280\+\_\+\+REG\+\_\+\+CTRL\+\_\+\+MEAS}}~0x\+F4
+\item 
+\#define \mbox{\hyperlink{AP__Baro__BMP280_8cpp_a45694d6e3967184999c884d88a76178e}{BMP280\+\_\+\+REG\+\_\+\+CONFIG}}~0x\+F5
+\item 
+\#define \mbox{\hyperlink{AP__Baro__BMP280_8cpp_a06f8ce3e8566066c7ee1eb0a1cf61f95}{BMP280\+\_\+\+REG\+\_\+\+DATA}}~0x\+F7
+\end{DoxyCompactItemize}
+\doxysubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+const AP\+\_\+\+HAL\+::\+HAL \& \mbox{\hyperlink{AP__Baro__BMP280_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785}{hal}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Macro Definition Documentation}
+\mbox{\Hypertarget{AP__Baro__BMP280_8cpp_a9aa1e714b7260f21de419112f041aad7}\label{AP__Baro__BMP280_8cpp_a9aa1e714b7260f21de419112f041aad7}} 
+\index{AP\_Baro\_BMP280.cpp@{AP\_Baro\_BMP280.cpp}!BME280\_ID@{BME280\_ID}}
+\index{BME280\_ID@{BME280\_ID}!AP\_Baro\_BMP280.cpp@{AP\_Baro\_BMP280.cpp}}
+\doxysubsubsection{\texorpdfstring{BME280\_ID}{BME280\_ID}}
+{\footnotesize\ttfamily \#define BME280\+\_\+\+ID~0x60}
+
+\mbox{\Hypertarget{AP__Baro__BMP280_8cpp_aec9ce928d5e85cc98e65582d5576c8a8}\label{AP__Baro__BMP280_8cpp_aec9ce928d5e85cc98e65582d5576c8a8}} 
+\index{AP\_Baro\_BMP280.cpp@{AP\_Baro\_BMP280.cpp}!BMP280\_FILTER\_COEFFICIENT@{BMP280\_FILTER\_COEFFICIENT}}
+\index{BMP280\_FILTER\_COEFFICIENT@{BMP280\_FILTER\_COEFFICIENT}!AP\_Baro\_BMP280.cpp@{AP\_Baro\_BMP280.cpp}}
+\doxysubsubsection{\texorpdfstring{BMP280\_FILTER\_COEFFICIENT}{BMP280\_FILTER\_COEFFICIENT}}
+{\footnotesize\ttfamily \#define BMP280\+\_\+\+FILTER\+\_\+\+COEFFICIENT~2}
+
+\mbox{\Hypertarget{AP__Baro__BMP280_8cpp_a24516fbdd3744d32b811c21e802cc8d5}\label{AP__Baro__BMP280_8cpp_a24516fbdd3744d32b811c21e802cc8d5}} 
+\index{AP\_Baro\_BMP280.cpp@{AP\_Baro\_BMP280.cpp}!BMP280\_ID@{BMP280\_ID}}
+\index{BMP280\_ID@{BMP280\_ID}!AP\_Baro\_BMP280.cpp@{AP\_Baro\_BMP280.cpp}}
+\doxysubsubsection{\texorpdfstring{BMP280\_ID}{BMP280\_ID}}
+{\footnotesize\ttfamily \#define BMP280\+\_\+\+ID~0x58}
+
+\mbox{\Hypertarget{AP__Baro__BMP280_8cpp_adbf063cd71cdd21913571ac0a0739763}\label{AP__Baro__BMP280_8cpp_adbf063cd71cdd21913571ac0a0739763}} 
+\index{AP\_Baro\_BMP280.cpp@{AP\_Baro\_BMP280.cpp}!BMP280\_MODE@{BMP280\_MODE}}
+\index{BMP280\_MODE@{BMP280\_MODE}!AP\_Baro\_BMP280.cpp@{AP\_Baro\_BMP280.cpp}}
+\doxysubsubsection{\texorpdfstring{BMP280\_MODE}{BMP280\_MODE}}
+{\footnotesize\ttfamily \#define BMP280\+\_\+\+MODE~\mbox{\hyperlink{AP__Baro__BMP280_8cpp_ac25d771978c6fb5891d036a66a4e392d}{BMP280\+\_\+\+MODE\+\_\+\+NORMAL}}}
+
+\mbox{\Hypertarget{AP__Baro__BMP280_8cpp_a43df8f5458d2ee06cfd747ead2af88a7}\label{AP__Baro__BMP280_8cpp_a43df8f5458d2ee06cfd747ead2af88a7}} 
+\index{AP\_Baro\_BMP280.cpp@{AP\_Baro\_BMP280.cpp}!BMP280\_MODE\_FORCED@{BMP280\_MODE\_FORCED}}
+\index{BMP280\_MODE\_FORCED@{BMP280\_MODE\_FORCED}!AP\_Baro\_BMP280.cpp@{AP\_Baro\_BMP280.cpp}}
+\doxysubsubsection{\texorpdfstring{BMP280\_MODE\_FORCED}{BMP280\_MODE\_FORCED}}
+{\footnotesize\ttfamily \#define BMP280\+\_\+\+MODE\+\_\+\+FORCED~1}
+
+\mbox{\Hypertarget{AP__Baro__BMP280_8cpp_ac25d771978c6fb5891d036a66a4e392d}\label{AP__Baro__BMP280_8cpp_ac25d771978c6fb5891d036a66a4e392d}} 
+\index{AP\_Baro\_BMP280.cpp@{AP\_Baro\_BMP280.cpp}!BMP280\_MODE\_NORMAL@{BMP280\_MODE\_NORMAL}}
+\index{BMP280\_MODE\_NORMAL@{BMP280\_MODE\_NORMAL}!AP\_Baro\_BMP280.cpp@{AP\_Baro\_BMP280.cpp}}
+\doxysubsubsection{\texorpdfstring{BMP280\_MODE\_NORMAL}{BMP280\_MODE\_NORMAL}}
+{\footnotesize\ttfamily \#define BMP280\+\_\+\+MODE\+\_\+\+NORMAL~3}
+
+\mbox{\Hypertarget{AP__Baro__BMP280_8cpp_a5898ff8da489719c6568bc2e739595cb}\label{AP__Baro__BMP280_8cpp_a5898ff8da489719c6568bc2e739595cb}} 
+\index{AP\_Baro\_BMP280.cpp@{AP\_Baro\_BMP280.cpp}!BMP280\_MODE\_SLEEP@{BMP280\_MODE\_SLEEP}}
+\index{BMP280\_MODE\_SLEEP@{BMP280\_MODE\_SLEEP}!AP\_Baro\_BMP280.cpp@{AP\_Baro\_BMP280.cpp}}
+\doxysubsubsection{\texorpdfstring{BMP280\_MODE\_SLEEP}{BMP280\_MODE\_SLEEP}}
+{\footnotesize\ttfamily \#define BMP280\+\_\+\+MODE\+\_\+\+SLEEP~0}
+
+\mbox{\Hypertarget{AP__Baro__BMP280_8cpp_ad8a24d8959bac31f657b9bb51780670e}\label{AP__Baro__BMP280_8cpp_ad8a24d8959bac31f657b9bb51780670e}} 
+\index{AP\_Baro\_BMP280.cpp@{AP\_Baro\_BMP280.cpp}!BMP280\_OVERSAMPLING\_1@{BMP280\_OVERSAMPLING\_1}}
+\index{BMP280\_OVERSAMPLING\_1@{BMP280\_OVERSAMPLING\_1}!AP\_Baro\_BMP280.cpp@{AP\_Baro\_BMP280.cpp}}
+\doxysubsubsection{\texorpdfstring{BMP280\_OVERSAMPLING\_1}{BMP280\_OVERSAMPLING\_1}}
+{\footnotesize\ttfamily \#define BMP280\+\_\+\+OVERSAMPLING\+\_\+1~1}
+
+\mbox{\Hypertarget{AP__Baro__BMP280_8cpp_a7e10f1f2224aa44987a4a29b265d230c}\label{AP__Baro__BMP280_8cpp_a7e10f1f2224aa44987a4a29b265d230c}} 
+\index{AP\_Baro\_BMP280.cpp@{AP\_Baro\_BMP280.cpp}!BMP280\_OVERSAMPLING\_16@{BMP280\_OVERSAMPLING\_16}}
+\index{BMP280\_OVERSAMPLING\_16@{BMP280\_OVERSAMPLING\_16}!AP\_Baro\_BMP280.cpp@{AP\_Baro\_BMP280.cpp}}
+\doxysubsubsection{\texorpdfstring{BMP280\_OVERSAMPLING\_16}{BMP280\_OVERSAMPLING\_16}}
+{\footnotesize\ttfamily \#define BMP280\+\_\+\+OVERSAMPLING\+\_\+16~5}
+
+\mbox{\Hypertarget{AP__Baro__BMP280_8cpp_a1dd1e96c06baf67d76ca35ff522f19a0}\label{AP__Baro__BMP280_8cpp_a1dd1e96c06baf67d76ca35ff522f19a0}} 
+\index{AP\_Baro\_BMP280.cpp@{AP\_Baro\_BMP280.cpp}!BMP280\_OVERSAMPLING\_2@{BMP280\_OVERSAMPLING\_2}}
+\index{BMP280\_OVERSAMPLING\_2@{BMP280\_OVERSAMPLING\_2}!AP\_Baro\_BMP280.cpp@{AP\_Baro\_BMP280.cpp}}
+\doxysubsubsection{\texorpdfstring{BMP280\_OVERSAMPLING\_2}{BMP280\_OVERSAMPLING\_2}}
+{\footnotesize\ttfamily \#define BMP280\+\_\+\+OVERSAMPLING\+\_\+2~2}
+
+\mbox{\Hypertarget{AP__Baro__BMP280_8cpp_a4b7c63cf6b9b72ade2d8facf5e2034f2}\label{AP__Baro__BMP280_8cpp_a4b7c63cf6b9b72ade2d8facf5e2034f2}} 
+\index{AP\_Baro\_BMP280.cpp@{AP\_Baro\_BMP280.cpp}!BMP280\_OVERSAMPLING\_4@{BMP280\_OVERSAMPLING\_4}}
+\index{BMP280\_OVERSAMPLING\_4@{BMP280\_OVERSAMPLING\_4}!AP\_Baro\_BMP280.cpp@{AP\_Baro\_BMP280.cpp}}
+\doxysubsubsection{\texorpdfstring{BMP280\_OVERSAMPLING\_4}{BMP280\_OVERSAMPLING\_4}}
+{\footnotesize\ttfamily \#define BMP280\+\_\+\+OVERSAMPLING\+\_\+4~3}
+
+\mbox{\Hypertarget{AP__Baro__BMP280_8cpp_afcd346fcf356707dfd2ae9dcaaa0bfe7}\label{AP__Baro__BMP280_8cpp_afcd346fcf356707dfd2ae9dcaaa0bfe7}} 
+\index{AP\_Baro\_BMP280.cpp@{AP\_Baro\_BMP280.cpp}!BMP280\_OVERSAMPLING\_8@{BMP280\_OVERSAMPLING\_8}}
+\index{BMP280\_OVERSAMPLING\_8@{BMP280\_OVERSAMPLING\_8}!AP\_Baro\_BMP280.cpp@{AP\_Baro\_BMP280.cpp}}
+\doxysubsubsection{\texorpdfstring{BMP280\_OVERSAMPLING\_8}{BMP280\_OVERSAMPLING\_8}}
+{\footnotesize\ttfamily \#define BMP280\+\_\+\+OVERSAMPLING\+\_\+8~4}
+
+\mbox{\Hypertarget{AP__Baro__BMP280_8cpp_ac4fa569ddcebd5a4cd313e4654d80483}\label{AP__Baro__BMP280_8cpp_ac4fa569ddcebd5a4cd313e4654d80483}} 
+\index{AP\_Baro\_BMP280.cpp@{AP\_Baro\_BMP280.cpp}!BMP280\_OVERSAMPLING\_P@{BMP280\_OVERSAMPLING\_P}}
+\index{BMP280\_OVERSAMPLING\_P@{BMP280\_OVERSAMPLING\_P}!AP\_Baro\_BMP280.cpp@{AP\_Baro\_BMP280.cpp}}
+\doxysubsubsection{\texorpdfstring{BMP280\_OVERSAMPLING\_P}{BMP280\_OVERSAMPLING\_P}}
+{\footnotesize\ttfamily \#define BMP280\+\_\+\+OVERSAMPLING\+\_\+P~\mbox{\hyperlink{AP__Baro__BMP280_8cpp_a7e10f1f2224aa44987a4a29b265d230c}{BMP280\+\_\+\+OVERSAMPLING\+\_\+16}}}
+
+\mbox{\Hypertarget{AP__Baro__BMP280_8cpp_a351fed20c0014a57603e5094e600ead3}\label{AP__Baro__BMP280_8cpp_a351fed20c0014a57603e5094e600ead3}} 
+\index{AP\_Baro\_BMP280.cpp@{AP\_Baro\_BMP280.cpp}!BMP280\_OVERSAMPLING\_T@{BMP280\_OVERSAMPLING\_T}}
+\index{BMP280\_OVERSAMPLING\_T@{BMP280\_OVERSAMPLING\_T}!AP\_Baro\_BMP280.cpp@{AP\_Baro\_BMP280.cpp}}
+\doxysubsubsection{\texorpdfstring{BMP280\_OVERSAMPLING\_T}{BMP280\_OVERSAMPLING\_T}}
+{\footnotesize\ttfamily \#define BMP280\+\_\+\+OVERSAMPLING\+\_\+T~\mbox{\hyperlink{AP__Baro__BMP280_8cpp_a1dd1e96c06baf67d76ca35ff522f19a0}{BMP280\+\_\+\+OVERSAMPLING\+\_\+2}}}
+
+\mbox{\Hypertarget{AP__Baro__BMP280_8cpp_a68622050abfca784a2080b6edc8fc1e0}\label{AP__Baro__BMP280_8cpp_a68622050abfca784a2080b6edc8fc1e0}} 
+\index{AP\_Baro\_BMP280.cpp@{AP\_Baro\_BMP280.cpp}!BMP280\_REG\_CALIB@{BMP280\_REG\_CALIB}}
+\index{BMP280\_REG\_CALIB@{BMP280\_REG\_CALIB}!AP\_Baro\_BMP280.cpp@{AP\_Baro\_BMP280.cpp}}
+\doxysubsubsection{\texorpdfstring{BMP280\_REG\_CALIB}{BMP280\_REG\_CALIB}}
+{\footnotesize\ttfamily \#define BMP280\+\_\+\+REG\+\_\+\+CALIB~0x88}
+
+\mbox{\Hypertarget{AP__Baro__BMP280_8cpp_a45694d6e3967184999c884d88a76178e}\label{AP__Baro__BMP280_8cpp_a45694d6e3967184999c884d88a76178e}} 
+\index{AP\_Baro\_BMP280.cpp@{AP\_Baro\_BMP280.cpp}!BMP280\_REG\_CONFIG@{BMP280\_REG\_CONFIG}}
+\index{BMP280\_REG\_CONFIG@{BMP280\_REG\_CONFIG}!AP\_Baro\_BMP280.cpp@{AP\_Baro\_BMP280.cpp}}
+\doxysubsubsection{\texorpdfstring{BMP280\_REG\_CONFIG}{BMP280\_REG\_CONFIG}}
+{\footnotesize\ttfamily \#define BMP280\+\_\+\+REG\+\_\+\+CONFIG~0x\+F5}
+
+\mbox{\Hypertarget{AP__Baro__BMP280_8cpp_ac7b0712eb91fb4c21e488cf9d1177dbb}\label{AP__Baro__BMP280_8cpp_ac7b0712eb91fb4c21e488cf9d1177dbb}} 
+\index{AP\_Baro\_BMP280.cpp@{AP\_Baro\_BMP280.cpp}!BMP280\_REG\_CTRL\_MEAS@{BMP280\_REG\_CTRL\_MEAS}}
+\index{BMP280\_REG\_CTRL\_MEAS@{BMP280\_REG\_CTRL\_MEAS}!AP\_Baro\_BMP280.cpp@{AP\_Baro\_BMP280.cpp}}
+\doxysubsubsection{\texorpdfstring{BMP280\_REG\_CTRL\_MEAS}{BMP280\_REG\_CTRL\_MEAS}}
+{\footnotesize\ttfamily \#define BMP280\+\_\+\+REG\+\_\+\+CTRL\+\_\+\+MEAS~0x\+F4}
+
+\mbox{\Hypertarget{AP__Baro__BMP280_8cpp_a06f8ce3e8566066c7ee1eb0a1cf61f95}\label{AP__Baro__BMP280_8cpp_a06f8ce3e8566066c7ee1eb0a1cf61f95}} 
+\index{AP\_Baro\_BMP280.cpp@{AP\_Baro\_BMP280.cpp}!BMP280\_REG\_DATA@{BMP280\_REG\_DATA}}
+\index{BMP280\_REG\_DATA@{BMP280\_REG\_DATA}!AP\_Baro\_BMP280.cpp@{AP\_Baro\_BMP280.cpp}}
+\doxysubsubsection{\texorpdfstring{BMP280\_REG\_DATA}{BMP280\_REG\_DATA}}
+{\footnotesize\ttfamily \#define BMP280\+\_\+\+REG\+\_\+\+DATA~0x\+F7}
+
+\mbox{\Hypertarget{AP__Baro__BMP280_8cpp_a37f071326f27f31400e13cc00ff3faa4}\label{AP__Baro__BMP280_8cpp_a37f071326f27f31400e13cc00ff3faa4}} 
+\index{AP\_Baro\_BMP280.cpp@{AP\_Baro\_BMP280.cpp}!BMP280\_REG\_ID@{BMP280\_REG\_ID}}
+\index{BMP280\_REG\_ID@{BMP280\_REG\_ID}!AP\_Baro\_BMP280.cpp@{AP\_Baro\_BMP280.cpp}}
+\doxysubsubsection{\texorpdfstring{BMP280\_REG\_ID}{BMP280\_REG\_ID}}
+{\footnotesize\ttfamily \#define BMP280\+\_\+\+REG\+\_\+\+ID~0x\+D0}
+
+\mbox{\Hypertarget{AP__Baro__BMP280_8cpp_a32455aa8a6c26667ef99d73fc02b662b}\label{AP__Baro__BMP280_8cpp_a32455aa8a6c26667ef99d73fc02b662b}} 
+\index{AP\_Baro\_BMP280.cpp@{AP\_Baro\_BMP280.cpp}!BMP280\_REG\_RESET@{BMP280\_REG\_RESET}}
+\index{BMP280\_REG\_RESET@{BMP280\_REG\_RESET}!AP\_Baro\_BMP280.cpp@{AP\_Baro\_BMP280.cpp}}
+\doxysubsubsection{\texorpdfstring{BMP280\_REG\_RESET}{BMP280\_REG\_RESET}}
+{\footnotesize\ttfamily \#define BMP280\+\_\+\+REG\+\_\+\+RESET~0x\+E0}
+
+\mbox{\Hypertarget{AP__Baro__BMP280_8cpp_a51471f4c3ee565c77fdcca39802cc197}\label{AP__Baro__BMP280_8cpp_a51471f4c3ee565c77fdcca39802cc197}} 
+\index{AP\_Baro\_BMP280.cpp@{AP\_Baro\_BMP280.cpp}!BMP280\_REG\_STATUS@{BMP280\_REG\_STATUS}}
+\index{BMP280\_REG\_STATUS@{BMP280\_REG\_STATUS}!AP\_Baro\_BMP280.cpp@{AP\_Baro\_BMP280.cpp}}
+\doxysubsubsection{\texorpdfstring{BMP280\_REG\_STATUS}{BMP280\_REG\_STATUS}}
+{\footnotesize\ttfamily \#define BMP280\+\_\+\+REG\+\_\+\+STATUS~0x\+F3}
+
+
+
+\doxysubsection{Variable Documentation}
+\mbox{\Hypertarget{AP__Baro__BMP280_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785}\label{AP__Baro__BMP280_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785}} 
+\index{AP\_Baro\_BMP280.cpp@{AP\_Baro\_BMP280.cpp}!hal@{hal}}
+\index{hal@{hal}!AP\_Baro\_BMP280.cpp@{AP\_Baro\_BMP280.cpp}}
+\doxysubsubsection{\texorpdfstring{hal}{hal}}
+{\footnotesize\ttfamily const AP\+\_\+\+HAL\+::\+HAL\& hal\hspace{0.3cm}{\ttfamily [extern]}}
+

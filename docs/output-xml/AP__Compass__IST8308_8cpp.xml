@@ -1,0 +1,894 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.1" xml:lang="en-US">
+  <compounddef id="AP__Compass__IST8308_8cpp" kind="file" language="C++">
+    <compoundname>AP_Compass_IST8308.cpp</compoundname>
+    <includes refid="AP__Compass__IST8308_8h" local="yes">AP_Compass_IST8308.h</includes>
+    <includes local="no">stdio.h</includes>
+    <includes local="no">utility</includes>
+    <includes local="no">AP_HAL/AP_HAL.h</includes>
+    <includes local="no">AP_HAL/utility/sparse-endian.h</includes>
+    <includes local="no">AP_Math/AP_Math.h</includes>
+    <incdepgraph>
+      <node id="13">
+        <label>AP_Arming/AP_Arming_config.h</label>
+      </node>
+      <node id="2">
+        <label>AP_Compass_IST8308.h</label>
+        <link refid="AP__Compass__IST8308_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+      </node>
+      <node id="17">
+        <label>AP_HAL/Device.h</label>
+      </node>
+      <node id="22">
+        <label>AP_HAL/utility/sparse-endian.h</label>
+      </node>
+      <node id="6">
+        <label>AP_MSP/msp.h</label>
+      </node>
+      <node id="11">
+        <label>AP_Relay/AP_Relay_config.h</label>
+      </node>
+      <node id="18">
+        <label>AP_Compass_Backend.h</label>
+        <link refid="AP__Compass__Backend_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>AP_GPS/AP_GPS_config.h</label>
+        <link refid="AP__GPS__config_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>AP_ExternalAHRS/AP_ExternalAHRS_config.h</label>
+      </node>
+      <node id="8">
+        <label>AP_InertialSensor/AP_InertialSensor_config.h</label>
+      </node>
+      <node id="14">
+        <label>AP_RangeFinder/AP_RangeFinder_config.h</label>
+      </node>
+      <node id="21">
+        <label>utility</label>
+      </node>
+      <node id="10">
+        <label>GCS_MAVLink/GCS_config.h</label>
+        <link refid="GCS__config_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+      </node>
+      <node id="19">
+        <label>AP_Math/AP_Math.h</label>
+      </node>
+      <node id="3">
+        <label>AP_Compass_config.h</label>
+        <link refid="AP__Compass__config_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp</label>
+        <link refid="AP__Compass__IST8308_8cpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="20" relation="include">
+        </childnode>
+        <childnode refid="21" relation="include">
+        </childnode>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="22" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+      </node>
+      <node id="15">
+        <label>AP_Common/AP_Common.h</label>
+      </node>
+      <node id="16">
+        <label>AP_HAL/AP_HAL.h</label>
+      </node>
+      <node id="12">
+        <label>AP_Mission/AP_Mission_config.h</label>
+        <link refid="AP__Mission__config_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+      </node>
+      <node id="7">
+        <label>AP_AHRS/AP_AHRS_config.h</label>
+        <link refid="AP__AHRS__config_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+      </node>
+      <node id="20">
+        <label>stdio.h</label>
+      </node>
+      <node id="4">
+        <label>AP_HAL/AP_HAL_Boards.h</label>
+      </node>
+    </incdepgraph>
+      <sectiondef kind="define">
+      <memberdef kind="define" id="AP__Compass__IST8308_8cpp_1ac1aa3553161967944a625e602400d1a5" prot="public" static="no">
+        <name>WAI_REG</name>
+        <initializer>0x0</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" line="28" column="9" bodyfile="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" bodystart="28" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="AP__Compass__IST8308_8cpp_1a0b85963cace75e76ae726bcffb04eb70" prot="public" static="no">
+        <name>DEVICE_ID</name>
+        <initializer>0x08</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" line="29" column="9" bodyfile="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" bodystart="29" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="AP__Compass__IST8308_8cpp_1a57ad68412fa23de073f035d3a2d7ef56" prot="public" static="no">
+        <name>STAT1_REG</name>
+        <initializer>0x10</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" line="31" column="9" bodyfile="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" bodystart="31" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="AP__Compass__IST8308_8cpp_1aa4eb7ed9e8c4304c629061e5a5579b55" prot="public" static="no">
+        <name>STAT1_VAL_DRDY</name>
+        <initializer>0x1</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" line="32" column="9" bodyfile="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" bodystart="32" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="AP__Compass__IST8308_8cpp_1a1cc403f1af93187411bd53037770e0e7" prot="public" static="no">
+        <name>STAT1_VAL_DOR</name>
+        <initializer>0x2</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" line="33" column="9" bodyfile="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" bodystart="33" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="AP__Compass__IST8308_8cpp_1abf68893ecea2a242b43d5107a639d668" prot="public" static="no">
+        <name>DATAX_L_REG</name>
+        <initializer>0x11</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" line="35" column="9" bodyfile="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" bodystart="35" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="AP__Compass__IST8308_8cpp_1a16ee09348eebc6d6c9c13ab169f18f26" prot="public" static="no">
+        <name>DATAX_H_REG</name>
+        <initializer>0x12</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" line="36" column="9" bodyfile="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" bodystart="36" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="AP__Compass__IST8308_8cpp_1ab927d5c6b5dba4848c9fbaa1ee9286ea" prot="public" static="no">
+        <name>DATAY_L_REG</name>
+        <initializer>0x13</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" line="37" column="9" bodyfile="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" bodystart="37" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="AP__Compass__IST8308_8cpp_1a7ec199f40a51473aa170b75d2fc03cfb" prot="public" static="no">
+        <name>DATAY_H_REG</name>
+        <initializer>0x14</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" line="38" column="9" bodyfile="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" bodystart="38" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="AP__Compass__IST8308_8cpp_1a195f757fde8188dbbc3f0e259bedda5d" prot="public" static="no">
+        <name>DATAZ_L_REG</name>
+        <initializer>0x15</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" line="39" column="9" bodyfile="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" bodystart="39" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="AP__Compass__IST8308_8cpp_1a78b155cc9bea2f26485f2b266eb401a1" prot="public" static="no">
+        <name>DATAZ_H_REG</name>
+        <initializer>0x16</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" line="40" column="9" bodyfile="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" bodystart="40" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="AP__Compass__IST8308_8cpp_1a069cc6f06fe85cc1af33131de0ad7b22" prot="public" static="no">
+        <name>CNTL1_REG</name>
+        <initializer>0x30</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" line="42" column="9" bodyfile="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" bodystart="42" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="AP__Compass__IST8308_8cpp_1a76ceeb116bbe56dd090fedad593e0bac" prot="public" static="no">
+        <name>CNTL2_REG</name>
+        <initializer>0x31</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" line="44" column="9" bodyfile="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" bodystart="44" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="AP__Compass__IST8308_8cpp_1a7c689e2a60c0f0cd56c3bac4d0e39d6f" prot="public" static="no">
+        <name>CNTL2_VAL_STANDBY_MODE</name>
+        <initializer>0x0</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" line="45" column="9" bodyfile="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" bodystart="45" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="AP__Compass__IST8308_8cpp_1a5877f9b8a71b4c36fd1df99701cd309b" prot="public" static="no">
+        <name>CNTL2_VAL_SINGLE_MODE</name>
+        <initializer>0x1</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" line="46" column="9" bodyfile="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" bodystart="46" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="AP__Compass__IST8308_8cpp_1a400e1cc68f512d29a2f7dba1bdfbd136" prot="public" static="no">
+        <name>CNTL2_VAL_CONT_ODR10_MODE</name>
+        <initializer>0x2</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" line="47" column="9" bodyfile="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" bodystart="47" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="AP__Compass__IST8308_8cpp_1adbd84176a65e8b6eff0f73eb43c4678e" prot="public" static="no">
+        <name>CNTL2_VAL_CONT_ODR20_MODE</name>
+        <initializer>0x4</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" line="48" column="9" bodyfile="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" bodystart="48" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="AP__Compass__IST8308_8cpp_1aa6a66c8610786cc29478717d6dbfc1fd" prot="public" static="no">
+        <name>CNTL2_VAL_CONT_ODR50_MODE</name>
+        <initializer>0x6</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" line="49" column="9" bodyfile="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" bodystart="49" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="AP__Compass__IST8308_8cpp_1a7c16e98e1676df21f78e6e017eb12dc8" prot="public" static="no">
+        <name>CNTL2_VAL_CONT_ODR100_MODE</name>
+        <initializer>0x8</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" line="50" column="9" bodyfile="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" bodystart="50" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="AP__Compass__IST8308_8cpp_1af7075b9c9d303a5ec713738f2c12557c" prot="public" static="no">
+        <name>CNTL2_VAL_CONT_ODR200_MODE</name>
+        <initializer>0xA</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" line="51" column="9" bodyfile="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" bodystart="51" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="AP__Compass__IST8308_8cpp_1aa3ca9079bfd9d13defea062d8e02a345" prot="public" static="no">
+        <name>CNTL2_VAL_CONT_ODR8_MODE</name>
+        <initializer>0xB</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" line="52" column="9" bodyfile="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" bodystart="52" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="AP__Compass__IST8308_8cpp_1ad37f50be77be8c9b9a581981b14f297b" prot="public" static="no">
+        <name>CNTL2_VAL_CONT_ODR1_MODE</name>
+        <initializer>0xC</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" line="53" column="9" bodyfile="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" bodystart="53" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="AP__Compass__IST8308_8cpp_1a0317055d97daad00a0cdd38cfacad16c" prot="public" static="no">
+        <name>CNTL2_VAL_CONT_ODR0P5_MODE</name>
+        <initializer>0xD</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" line="54" column="9" bodyfile="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" bodystart="54" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="AP__Compass__IST8308_8cpp_1addd8ceb9b6e3a70e947751ce7f882cf2" prot="public" static="no">
+        <name>CNTL2_VAL_SINGLE_TEST_MODE</name>
+        <initializer>0x10</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" line="55" column="9" bodyfile="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" bodystart="55" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="AP__Compass__IST8308_8cpp_1a3cdbe47235380db37d1ac031b9c372ef" prot="public" static="no">
+        <name>CNTL3_REG</name>
+        <initializer>0x32</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" line="57" column="9" bodyfile="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" bodystart="57" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="AP__Compass__IST8308_8cpp_1aa504583bbeb4765d94932bd3a3614163" prot="public" static="no">
+        <name>CNTL3_VAL_SRST</name>
+        <initializer>1</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" line="58" column="9" bodyfile="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" bodystart="58" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="AP__Compass__IST8308_8cpp_1a8e6a66614a00e7a5d868bbd3dae33614" prot="public" static="no">
+        <name>CNTL3_VAL_DRDY_POLARITY_HIGH</name>
+        <initializer>(1 &lt;&lt; 2)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" line="59" column="9" bodyfile="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" bodystart="59" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="AP__Compass__IST8308_8cpp_1a1b099d5cefb95cd24abcb7a8b1438ca5" prot="public" static="no">
+        <name>CNTL3_VAL_DRDY_EN</name>
+        <initializer>(1 &lt;&lt; 3)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" line="60" column="9" bodyfile="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" bodystart="60" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="AP__Compass__IST8308_8cpp_1adda76a70113ebc01ebcecef100f37f96" prot="public" static="no">
+        <name>CNTL4_REG</name>
+        <initializer>0x34</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" line="62" column="9" bodyfile="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" bodystart="62" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="AP__Compass__IST8308_8cpp_1a107fe9bef516ec973e7c949a509dfaae" prot="public" static="no">
+        <name>CNTL4_VAL_DYNAMIC_RANGE_500</name>
+        <initializer>0</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" line="63" column="9" bodyfile="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" bodystart="63" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="AP__Compass__IST8308_8cpp_1aae59061499dd06b0d592cc45cecdfd66" prot="public" static="no">
+        <name>CNTL4_VAL_DYNAMIC_RANGE_200</name>
+        <initializer>0x1</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" line="64" column="9" bodyfile="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" bodystart="64" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="AP__Compass__IST8308_8cpp_1a1ea5333db14e338b6364f27735f56bd9" prot="public" static="no">
+        <name>OSRCNTL_REG</name>
+        <initializer>0x41</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" line="66" column="9" bodyfile="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" bodystart="66" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="AP__Compass__IST8308_8cpp_1a51626bd6e701f278ba5d72d5c24736f1" prot="public" static="no">
+        <name>OSRCNTL_VAL_XZ_1</name>
+        <initializer>(0)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" line="67" column="9" bodyfile="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" bodystart="67" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="AP__Compass__IST8308_8cpp_1aee3f70fa9b0cb8062f85d814cb546cff" prot="public" static="no">
+        <name>OSRCNTL_VAL_XZ_2</name>
+        <initializer>(1)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" line="68" column="9" bodyfile="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" bodystart="68" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="AP__Compass__IST8308_8cpp_1ad885cce78fc00eb93f5d1f867811c0db" prot="public" static="no">
+        <name>OSRCNTL_VAL_XZ_4</name>
+        <initializer>(2)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" line="69" column="9" bodyfile="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" bodystart="69" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="AP__Compass__IST8308_8cpp_1aba703ad074045b198e44f508a5d20f82" prot="public" static="no">
+        <name>OSRCNTL_VAL_XZ_8</name>
+        <initializer>(3)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" line="70" column="9" bodyfile="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" bodystart="70" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="AP__Compass__IST8308_8cpp_1a4cdd0474679b288e9a6a8d1300964d0b" prot="public" static="no">
+        <name>OSRCNTL_VAL_XZ_16</name>
+        <initializer>(4)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" line="71" column="9" bodyfile="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" bodystart="71" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="AP__Compass__IST8308_8cpp_1ac4256e58834071500a1671596e7d16a5" prot="public" static="no">
+        <name>OSRCNTL_VAL_XZ_32</name>
+        <initializer>(4)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" line="72" column="9" bodyfile="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" bodystart="72" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="AP__Compass__IST8308_8cpp_1a7e687da7188e01d55e28a4da92009a6c" prot="public" static="no">
+        <name>OSRCNTL_VAL_Y_1</name>
+        <initializer>(0 &lt;&lt; 3)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" line="73" column="9" bodyfile="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" bodystart="73" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="AP__Compass__IST8308_8cpp_1a483fbb1d6a95360ad9ca7963d53eafb2" prot="public" static="no">
+        <name>OSRCNTL_VAL_Y_2</name>
+        <initializer>(1 &lt;&lt; 3)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" line="74" column="9" bodyfile="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" bodystart="74" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="AP__Compass__IST8308_8cpp_1a999625ba7c484197754c0bcd967cfbed" prot="public" static="no">
+        <name>OSRCNTL_VAL_Y_4</name>
+        <initializer>(2 &lt;&lt; 3)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" line="75" column="9" bodyfile="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" bodystart="75" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="AP__Compass__IST8308_8cpp_1ab1c9ee6ccb92975a8dd7b80cf631581a" prot="public" static="no">
+        <name>OSRCNTL_VAL_Y_8</name>
+        <initializer>(3 &lt;&lt; 3)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" line="76" column="9" bodyfile="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" bodystart="76" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="AP__Compass__IST8308_8cpp_1a156a0ef400ec09fdc4695d6dbf490a70" prot="public" static="no">
+        <name>OSRCNTL_VAL_Y_16</name>
+        <initializer>(4 &lt;&lt; 3)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" line="77" column="9" bodyfile="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" bodystart="77" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="AP__Compass__IST8308_8cpp_1a2d5eeaf1e49f902f3fd4f1ca7975cf04" prot="public" static="no">
+        <name>OSRCNTL_VAL_Y_32</name>
+        <initializer>(5 &lt;&lt; 3)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" line="78" column="9" bodyfile="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" bodystart="78" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="AP__Compass__IST8308_8cpp_1a30516ab0d35888ae35ed4bb6bccea0a7" prot="public" static="no">
+        <name>SAMPLING_PERIOD_USEC</name>
+        <initializer>(10 * AP_USEC_PER_MSEC)</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" line="80" column="9" bodyfile="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" bodystart="80" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="var">
+      <memberdef kind="variable" id="AP__Compass__IST8308_8cpp_1ae08c3ca4ba26b63cda0bb3e3c6c02785" prot="public" static="no" mutable="no">
+        <type>const AP_HAL::HAL &amp;</type>
+        <definition>const AP_HAL::HAL&amp; hal</definition>
+        <argsstring></argsstring>
+        <name>hal</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" line="82" column="26" bodyfile="/home/ywm/ardupilot/libraries/AP_GPS/examples/GPS_AUTO_test/GPS_AUTO_test.cpp" bodystart="34" bodyend="-1" declfile="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp" declline="82" declcolumn="26"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="comment">/*</highlight></codeline>
+<codeline lineno="2"><highlight class="comment"><sp/>*<sp/>Copyright<sp/>(C)<sp/>2018<sp/><sp/>Lucas<sp/>De<sp/>Marchi.<sp/>All<sp/>rights<sp/>reserved.</highlight></codeline>
+<codeline lineno="3"><highlight class="comment"><sp/>*</highlight></codeline>
+<codeline lineno="4"><highlight class="comment"><sp/>*<sp/>This<sp/>file<sp/>is<sp/>free<sp/>software:<sp/>you<sp/>can<sp/>redistribute<sp/>it<sp/>and/or<sp/>modify<sp/>it</highlight></codeline>
+<codeline lineno="5"><highlight class="comment"><sp/>*<sp/>under<sp/>the<sp/>terms<sp/>of<sp/>the<sp/>GNU<sp/>General<sp/>Public<sp/>License<sp/>as<sp/>published<sp/>by<sp/>the</highlight></codeline>
+<codeline lineno="6"><highlight class="comment"><sp/>*<sp/>Free<sp/>Software<sp/>Foundation,<sp/>either<sp/>version<sp/>2<sp/>of<sp/>the<sp/>License,<sp/>or</highlight></codeline>
+<codeline lineno="7"><highlight class="comment"><sp/>*<sp/>(at<sp/>your<sp/>option)<sp/>any<sp/>later<sp/>version.</highlight></codeline>
+<codeline lineno="8"><highlight class="comment"><sp/>*</highlight></codeline>
+<codeline lineno="9"><highlight class="comment"><sp/>*<sp/>This<sp/>file<sp/>is<sp/>distributed<sp/>in<sp/>the<sp/>hope<sp/>that<sp/>it<sp/>will<sp/>be<sp/>useful,<sp/>but</highlight></codeline>
+<codeline lineno="10"><highlight class="comment"><sp/>*<sp/>WITHOUT<sp/>ANY<sp/>WARRANTY;<sp/>without<sp/>even<sp/>the<sp/>implied<sp/>warranty<sp/>of</highlight></codeline>
+<codeline lineno="11"><highlight class="comment"><sp/>*<sp/>MERCHANTABILITY<sp/>or<sp/>FITNESS<sp/>FOR<sp/>A<sp/>PARTICULAR<sp/>PURPOSE.</highlight></codeline>
+<codeline lineno="12"><highlight class="comment"><sp/>*<sp/>See<sp/>the<sp/>GNU<sp/>General<sp/>Public<sp/>License<sp/>for<sp/>more<sp/>details.</highlight></codeline>
+<codeline lineno="13"><highlight class="comment"><sp/>*</highlight></codeline>
+<codeline lineno="14"><highlight class="comment"><sp/>*<sp/>You<sp/>should<sp/>have<sp/>received<sp/>a<sp/>copy<sp/>of<sp/>the<sp/>GNU<sp/>General<sp/>Public<sp/>License<sp/>along</highlight></codeline>
+<codeline lineno="15"><highlight class="comment"><sp/>*<sp/>with<sp/>this<sp/>program.<sp/><sp/>If<sp/>not,<sp/>see<sp/>&lt;http://www.gnu.org/licenses/&gt;.</highlight></codeline>
+<codeline lineno="16"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="AP__Compass__IST8308_8h" kindref="compound">AP_Compass_IST8308.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="18"><highlight class="normal"></highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight><highlight class="preprocessor">#if<sp/>AP_COMPASS_IST8308_ENABLED</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="20"><highlight class="normal"></highlight></codeline>
+<codeline lineno="21"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;stdio.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="22"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;utility&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="23"><highlight class="normal"></highlight></codeline>
+<codeline lineno="24"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;AP_HAL/AP_HAL.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="25"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;AP_HAL/utility/sparse-endian.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="26"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;AP_Math/AP_Math.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="27"><highlight class="normal"></highlight></codeline>
+<codeline lineno="28"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>WAI_REG<sp/>0x0</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="29"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>DEVICE_ID<sp/>0x08</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="30"><highlight class="normal"></highlight></codeline>
+<codeline lineno="31"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>STAT1_REG<sp/>0x10</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="32"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>STAT1_VAL_DRDY<sp/>0x1</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="33"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>STAT1_VAL_DOR<sp/>0x2</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="34"><highlight class="normal"></highlight></codeline>
+<codeline lineno="35"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>DATAX_L_REG<sp/>0x11</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="36"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>DATAX_H_REG<sp/>0x12</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="37"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>DATAY_L_REG<sp/>0x13</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="38"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>DATAY_H_REG<sp/>0x14</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="39"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>DATAZ_L_REG<sp/>0x15</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="40"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>DATAZ_H_REG<sp/>0x16</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="41"><highlight class="normal"></highlight></codeline>
+<codeline lineno="42"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>CNTL1_REG<sp/>0x30</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="43"><highlight class="normal"></highlight></codeline>
+<codeline lineno="44"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>CNTL2_REG<sp/>0x31</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="45"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>CNTL2_VAL_STANDBY_MODE<sp/><sp/><sp/><sp/><sp/><sp/>0x0</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="46"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>CNTL2_VAL_SINGLE_MODE<sp/><sp/><sp/><sp/><sp/><sp/><sp/>0x1</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="47"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>CNTL2_VAL_CONT_ODR10_MODE<sp/><sp/><sp/>0x2</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="48"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>CNTL2_VAL_CONT_ODR20_MODE<sp/><sp/><sp/>0x4</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="49"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>CNTL2_VAL_CONT_ODR50_MODE<sp/><sp/><sp/>0x6</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="50"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>CNTL2_VAL_CONT_ODR100_MODE<sp/><sp/>0x8</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="51"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>CNTL2_VAL_CONT_ODR200_MODE<sp/><sp/>0xA</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="52"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>CNTL2_VAL_CONT_ODR8_MODE<sp/><sp/><sp/><sp/>0xB</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="53"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>CNTL2_VAL_CONT_ODR1_MODE<sp/><sp/><sp/><sp/>0xC</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="54"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>CNTL2_VAL_CONT_ODR0P5_MODE<sp/><sp/>0xD</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="55"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>CNTL2_VAL_SINGLE_TEST_MODE<sp/><sp/>0x10</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="56"><highlight class="normal"></highlight></codeline>
+<codeline lineno="57"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>CNTL3_REG<sp/>0x32</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="58"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>CNTL3_VAL_SRST<sp/>1</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="59"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>CNTL3_VAL_DRDY_POLARITY_HIGH<sp/>(1<sp/>&lt;&lt;<sp/>2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="60"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>CNTL3_VAL_DRDY_EN<sp/>(1<sp/>&lt;&lt;<sp/>3)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="61"><highlight class="normal"></highlight></codeline>
+<codeline lineno="62"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>CNTL4_REG<sp/>0x34</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="63"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>CNTL4_VAL_DYNAMIC_RANGE_500<sp/>0</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="64"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>CNTL4_VAL_DYNAMIC_RANGE_200<sp/>0x1</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="65"><highlight class="normal"></highlight></codeline>
+<codeline lineno="66"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>OSRCNTL_REG<sp/>0x41</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="67"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>OSRCNTL_VAL_XZ_1<sp/><sp/>(0)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="68"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>OSRCNTL_VAL_XZ_2<sp/><sp/>(1)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="69"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>OSRCNTL_VAL_XZ_4<sp/><sp/>(2)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="70"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>OSRCNTL_VAL_XZ_8<sp/><sp/>(3)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="71"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>OSRCNTL_VAL_XZ_16<sp/>(4)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="72"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>OSRCNTL_VAL_XZ_32<sp/>(4)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="73"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>OSRCNTL_VAL_Y_1<sp/><sp/>(0<sp/>&lt;&lt;<sp/>3)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="74"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>OSRCNTL_VAL_Y_2<sp/><sp/>(1<sp/>&lt;&lt;<sp/>3)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="75"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>OSRCNTL_VAL_Y_4<sp/><sp/>(2<sp/>&lt;&lt;<sp/>3)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="76"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>OSRCNTL_VAL_Y_8<sp/><sp/>(3<sp/>&lt;&lt;<sp/>3)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="77"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>OSRCNTL_VAL_Y_16<sp/>(4<sp/>&lt;&lt;<sp/>3)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="78"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>OSRCNTL_VAL_Y_32<sp/>(5<sp/>&lt;&lt;<sp/>3)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="79"><highlight class="normal"></highlight></codeline>
+<codeline lineno="80"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>SAMPLING_PERIOD_USEC<sp/>(10<sp/>*<sp/>AP_USEC_PER_MSEC)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="81"><highlight class="normal"></highlight></codeline>
+<codeline lineno="82"><highlight class="normal"></highlight><highlight class="keyword">extern</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>AP_HAL::HAL<sp/>&amp;<ref refid="AP__Compass__IST8308_8cpp_1ae08c3ca4ba26b63cda0bb3e3c6c02785" kindref="member">hal</ref>;</highlight></codeline>
+<codeline lineno="83"><highlight class="normal"></highlight></codeline>
+<codeline lineno="84"><highlight class="normal"><ref refid="classAP__Compass__Backend" kindref="compound">AP_Compass_Backend</ref><sp/>*<ref refid="classAP__Compass__IST8308_1a82c8c443eb96feacc7095c95a13f31c8" kindref="member">AP_Compass_IST8308::probe</ref>(AP_HAL::OwnPtr&lt;AP_HAL::Device&gt;<sp/>dev,</highlight></codeline>
+<codeline lineno="85"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>force_external,</highlight></codeline>
+<codeline lineno="86"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">enum</highlight><highlight class="normal"><sp/>Rotation<sp/>rotation)</highlight></codeline>
+<codeline lineno="87"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="88"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!dev)<sp/>{</highlight></codeline>
+<codeline lineno="89"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="90"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="91"><highlight class="normal"></highlight></codeline>
+<codeline lineno="92"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAP__Compass__IST8308" kindref="compound">AP_Compass_IST8308</ref><sp/>*sensor<sp/>=<sp/>NEW_NOTHROW<sp/><ref refid="classAP__Compass__IST8308_1a6893aa9f9546e2044ff60b03de68ce2f" kindref="member">AP_Compass_IST8308</ref>(std::move(dev),<sp/>force_external,<sp/>rotation);</highlight></codeline>
+<codeline lineno="93"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!sensor<sp/>||<sp/>!sensor-&gt;<ref refid="classAP__Compass__IST8308_1a58d7d320cef74856326a30048b8f9f36" kindref="member">init</ref>())<sp/>{</highlight></codeline>
+<codeline lineno="94"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">delete</highlight><highlight class="normal"><sp/>sensor;</highlight></codeline>
+<codeline lineno="95"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">nullptr</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="96"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="97"><highlight class="normal"></highlight></codeline>
+<codeline lineno="98"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>sensor;</highlight></codeline>
+<codeline lineno="99"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="100"><highlight class="normal"></highlight></codeline>
+<codeline lineno="101"><highlight class="normal"><ref refid="classAP__Compass__IST8308_1a6893aa9f9546e2044ff60b03de68ce2f" kindref="member">AP_Compass_IST8308::AP_Compass_IST8308</ref>(AP_HAL::OwnPtr&lt;AP_HAL::Device&gt;<sp/>dev,</highlight></codeline>
+<codeline lineno="102"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/>force_external,</highlight></codeline>
+<codeline lineno="103"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">enum</highlight><highlight class="normal"><sp/>Rotation<sp/>rotation)</highlight></codeline>
+<codeline lineno="104"><highlight class="normal"><sp/><sp/><sp/><sp/>:<sp/>_dev(std::move(dev))</highlight></codeline>
+<codeline lineno="105"><highlight class="normal"><sp/><sp/><sp/><sp/>,<sp/>_rotation(rotation)</highlight></codeline>
+<codeline lineno="106"><highlight class="normal"><sp/><sp/><sp/><sp/>,<sp/>_force_external(force_external)</highlight></codeline>
+<codeline lineno="107"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="108"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="109"><highlight class="normal"></highlight></codeline>
+<codeline lineno="110"><highlight class="normal"></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classAP__Compass__IST8308_1a58d7d320cef74856326a30048b8f9f36" kindref="member">AP_Compass_IST8308::init</ref>()</highlight></codeline>
+<codeline lineno="111"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="112"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/>reset_count<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="113"><highlight class="normal"></highlight></codeline>
+<codeline lineno="114"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAP__Compass__IST8308_1af1060c0a644aa1c6063b799436e1d424" kindref="member">_dev</ref>-&gt;get_semaphore()-&gt;take_blocking();</highlight></codeline>
+<codeline lineno="115"><highlight class="normal"></highlight></codeline>
+<codeline lineno="116"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>high<sp/>retries<sp/>for<sp/>init</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="117"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAP__Compass__IST8308_1af1060c0a644aa1c6063b799436e1d424" kindref="member">_dev</ref>-&gt;set_retries(10);</highlight></codeline>
+<codeline lineno="118"><highlight class="normal"></highlight></codeline>
+<codeline lineno="119"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/>whoami;</highlight></codeline>
+<codeline lineno="120"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!<ref refid="classAP__Compass__IST8308_1af1060c0a644aa1c6063b799436e1d424" kindref="member">_dev</ref>-&gt;read_registers(<ref refid="AP__Compass__IST8308_8cpp_1ac1aa3553161967944a625e602400d1a5" kindref="member">WAI_REG</ref>,<sp/>&amp;whoami,<sp/>1)<sp/>||</highlight></codeline>
+<codeline lineno="121"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>whoami<sp/>!=<sp/><ref refid="AP__Compass__IST8308_8cpp_1a0b85963cace75e76ae726bcffb04eb70" kindref="member">DEVICE_ID</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="122"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>not<sp/>an<sp/>IST8308</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="123"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">goto</highlight><highlight class="normal"><sp/>fail;</highlight></codeline>
+<codeline lineno="124"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="125"><highlight class="normal"></highlight></codeline>
+<codeline lineno="126"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">for</highlight><highlight class="normal"><sp/>(;<sp/>reset_count<sp/>&lt;<sp/>5;<sp/>reset_count++)<sp/>{</highlight></codeline>
+<codeline lineno="127"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!<ref refid="classAP__Compass__IST8308_1af1060c0a644aa1c6063b799436e1d424" kindref="member">_dev</ref>-&gt;write_register(<ref refid="AP__Compass__IST8308_8cpp_1a3cdbe47235380db37d1ac031b9c372ef" kindref="member">CNTL3_REG</ref>,<sp/><ref refid="AP__Compass__IST8308_8cpp_1aa504583bbeb4765d94932bd3a3614163" kindref="member">CNTL3_VAL_SRST</ref>))<sp/>{</highlight></codeline>
+<codeline lineno="128"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="AP__Compass__IST8308_8cpp_1ae08c3ca4ba26b63cda0bb3e3c6c02785" kindref="member">hal</ref>.scheduler-&gt;delay(10);</highlight></codeline>
+<codeline lineno="129"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">continue</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="130"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="131"><highlight class="normal"></highlight></codeline>
+<codeline lineno="132"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="AP__Compass__IST8308_8cpp_1ae08c3ca4ba26b63cda0bb3e3c6c02785" kindref="member">hal</ref>.scheduler-&gt;delay(20);</highlight></codeline>
+<codeline lineno="133"><highlight class="normal"></highlight></codeline>
+<codeline lineno="134"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>uint8_t<sp/>cntl3<sp/>=<sp/>0xFF;</highlight></codeline>
+<codeline lineno="135"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="classAP__Compass__IST8308_1af1060c0a644aa1c6063b799436e1d424" kindref="member">_dev</ref>-&gt;read_registers(<ref refid="AP__Compass__IST8308_8cpp_1a3cdbe47235380db37d1ac031b9c372ef" kindref="member">CNTL3_REG</ref>,<sp/>&amp;cntl3,<sp/>1)<sp/>&amp;&amp;</highlight></codeline>
+<codeline lineno="136"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>(cntl3<sp/>&amp;<sp/>0x01)<sp/>==<sp/>0)<sp/>{</highlight></codeline>
+<codeline lineno="137"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">break</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="138"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="139"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="140"><highlight class="normal"></highlight></codeline>
+<codeline lineno="141"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(reset_count<sp/>==<sp/>5)<sp/>{</highlight></codeline>
+<codeline lineno="142"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>printf(</highlight><highlight class="stringliteral">&quot;IST8308:<sp/>failed<sp/>to<sp/>reset<sp/>device\n&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="143"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">goto</highlight><highlight class="normal"><sp/>fail;</highlight></codeline>
+<codeline lineno="144"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="145"><highlight class="normal"></highlight></codeline>
+<codeline lineno="146"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>DRDY<sp/>enabled</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="147"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Dynamic<sp/>Range=±500<sp/>uT,<sp/>Sensitivity=6.6<sp/>LSB/uT</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="148"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>OSR<sp/>16<sp/>(max<sp/>100Hz)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="149"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>Start<sp/>continuous<sp/>mode<sp/>at<sp/>100Hz</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="150"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!<ref refid="classAP__Compass__IST8308_1af1060c0a644aa1c6063b799436e1d424" kindref="member">_dev</ref>-&gt;write_register(<ref refid="AP__Compass__IST8308_8cpp_1a3cdbe47235380db37d1ac031b9c372ef" kindref="member">CNTL3_REG</ref>,<sp/><ref refid="AP__Compass__IST8308_8cpp_1a1b099d5cefb95cd24abcb7a8b1438ca5" kindref="member">CNTL3_VAL_DRDY_EN</ref>)<sp/>||</highlight></codeline>
+<codeline lineno="151"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>!<ref refid="classAP__Compass__IST8308_1af1060c0a644aa1c6063b799436e1d424" kindref="member">_dev</ref>-&gt;write_register(<ref refid="AP__Compass__IST8308_8cpp_1adda76a70113ebc01ebcecef100f37f96" kindref="member">CNTL4_REG</ref>,<sp/><ref refid="AP__Compass__IST8308_8cpp_1a107fe9bef516ec973e7c949a509dfaae" kindref="member">CNTL4_VAL_DYNAMIC_RANGE_500</ref>)<sp/>||</highlight></codeline>
+<codeline lineno="152"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>!<ref refid="classAP__Compass__IST8308_1af1060c0a644aa1c6063b799436e1d424" kindref="member">_dev</ref>-&gt;write_register(<ref refid="AP__Compass__IST8308_8cpp_1a1ea5333db14e338b6364f27735f56bd9" kindref="member">OSRCNTL_REG</ref>,<sp/><ref refid="AP__Compass__IST8308_8cpp_1a156a0ef400ec09fdc4695d6dbf490a70" kindref="member">OSRCNTL_VAL_Y_16</ref><sp/>|<sp/><ref refid="AP__Compass__IST8308_8cpp_1a4cdd0474679b288e9a6a8d1300964d0b" kindref="member">OSRCNTL_VAL_XZ_16</ref>)<sp/>||</highlight></codeline>
+<codeline lineno="153"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>!<ref refid="classAP__Compass__IST8308_1af1060c0a644aa1c6063b799436e1d424" kindref="member">_dev</ref>-&gt;write_register(<ref refid="AP__Compass__IST8308_8cpp_1a76ceeb116bbe56dd090fedad593e0bac" kindref="member">CNTL2_REG</ref>,<sp/><ref refid="AP__Compass__IST8308_8cpp_1a7c16e98e1676df21f78e6e017eb12dc8" kindref="member">CNTL2_VAL_CONT_ODR100_MODE</ref>))<sp/>{</highlight></codeline>
+<codeline lineno="154"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>printf(</highlight><highlight class="stringliteral">&quot;IST8308:<sp/>found<sp/>device<sp/>but<sp/>could<sp/>not<sp/>set<sp/>it<sp/>up\n&quot;</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="155"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">goto</highlight><highlight class="normal"><sp/>fail;</highlight></codeline>
+<codeline lineno="156"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="157"><highlight class="normal"></highlight></codeline>
+<codeline lineno="158"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>lower<sp/>retries<sp/>for<sp/>run</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="159"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAP__Compass__IST8308_1af1060c0a644aa1c6063b799436e1d424" kindref="member">_dev</ref>-&gt;set_retries(3);</highlight></codeline>
+<codeline lineno="160"><highlight class="normal"></highlight></codeline>
+<codeline lineno="161"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAP__Compass__IST8308_1af1060c0a644aa1c6063b799436e1d424" kindref="member">_dev</ref>-&gt;get_semaphore()-&gt;give();</highlight></codeline>
+<codeline lineno="162"><highlight class="normal"></highlight></codeline>
+<codeline lineno="163"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//register<sp/>compass<sp/>instance</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="164"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAP__Compass__IST8308_1af1060c0a644aa1c6063b799436e1d424" kindref="member">_dev</ref>-&gt;set_device_type(<ref refid="classAP__Compass__Backend_1a12f08b25f833331e02b4811f90461d26a15becc2bc5c404cdf340bd1cb802cee8" kindref="member">DEVTYPE_IST8308</ref>);</highlight></codeline>
+<codeline lineno="165"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!<ref refid="classAP__Compass__Backend_1a67f06bd74ad52641a4f969107650c7a4" kindref="member">register_compass</ref>(<ref refid="classAP__Compass__IST8308_1af1060c0a644aa1c6063b799436e1d424" kindref="member">_dev</ref>-&gt;get_bus_id()))<sp/>{</highlight></codeline>
+<codeline lineno="166"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="167"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="168"><highlight class="normal"></highlight></codeline>
+<codeline lineno="169"><highlight class="normal"><sp/><sp/><sp/><sp/>printf(</highlight><highlight class="stringliteral">&quot;%s<sp/>found<sp/>on<sp/>bus<sp/>%u<sp/>id<sp/>%u<sp/>address<sp/>0x%02x\n&quot;</highlight><highlight class="normal">,<sp/><ref refid="classAP__Compass__IST8308_1ab93fe720a9dad9473d024b962745207d" kindref="member">name</ref>,</highlight></codeline>
+<codeline lineno="170"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classAP__Compass__IST8308_1af1060c0a644aa1c6063b799436e1d424" kindref="member">_dev</ref>-&gt;bus_num(),<sp/></highlight><highlight class="keywordtype">unsigned</highlight><highlight class="normal">(<ref refid="classAP__Compass__IST8308_1af1060c0a644aa1c6063b799436e1d424" kindref="member">_dev</ref>-&gt;get_bus_id()),<sp/><ref refid="classAP__Compass__IST8308_1af1060c0a644aa1c6063b799436e1d424" kindref="member">_dev</ref>-&gt;get_bus_address());</highlight></codeline>
+<codeline lineno="171"><highlight class="normal"></highlight></codeline>
+<codeline lineno="172"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAP__Compass__Backend_1a6f9b424d92e27799e044ec2eeaf235d2" kindref="member">set_rotation</ref>(<ref refid="classAP__Compass__IST8308_1aa5f156ebf86abd012320592c2afdc5a7" kindref="member">_rotation</ref>);</highlight></codeline>
+<codeline lineno="173"><highlight class="normal"></highlight></codeline>
+<codeline lineno="174"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="classAP__Compass__IST8308_1a05f61364bb629172d479029b0ba9edb9" kindref="member">_force_external</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="175"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classAP__Compass__Backend_1a75169e014b93fdc92d89cd3bbfe17434" kindref="member">set_external</ref>(</highlight><highlight class="keyword">true</highlight><highlight class="normal">);</highlight></codeline>
+<codeline lineno="176"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="177"><highlight class="normal"></highlight></codeline>
+<codeline lineno="178"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAP__Compass__IST8308_1af1060c0a644aa1c6063b799436e1d424" kindref="member">_dev</ref>-&gt;register_periodic_callback(<ref refid="AP__Compass__IST8308_8cpp_1a30516ab0d35888ae35ed4bb6bccea0a7" kindref="member">SAMPLING_PERIOD_USEC</ref>,</highlight></codeline>
+<codeline lineno="179"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>FUNCTOR_BIND_MEMBER(&amp;<ref refid="classAP__Compass__IST8308_1a0634dadcf0e11b82ca3a09dce369a867" kindref="member">AP_Compass_IST8308::timer</ref>,<sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal">));</highlight></codeline>
+<codeline lineno="180"><highlight class="normal"></highlight></codeline>
+<codeline lineno="181"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="182"><highlight class="normal"></highlight></codeline>
+<codeline lineno="183"><highlight class="normal">fail:</highlight></codeline>
+<codeline lineno="184"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAP__Compass__IST8308_1af1060c0a644aa1c6063b799436e1d424" kindref="member">_dev</ref>-&gt;get_semaphore()-&gt;give();</highlight></codeline>
+<codeline lineno="185"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="186"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="187"><highlight class="normal"></highlight></codeline>
+<codeline lineno="188"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classAP__Compass__IST8308_1a0634dadcf0e11b82ca3a09dce369a867" kindref="member">AP_Compass_IST8308::timer</ref>()</highlight></codeline>
+<codeline lineno="189"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="190"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">PACKED<sp/>{</highlight></codeline>
+<codeline lineno="191"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>le16_t<sp/>rx;</highlight></codeline>
+<codeline lineno="192"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>le16_t<sp/>ry;</highlight></codeline>
+<codeline lineno="193"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>le16_t<sp/>rz;</highlight></codeline>
+<codeline lineno="194"><highlight class="normal"><sp/><sp/><sp/><sp/>}<sp/>buffer;</highlight></codeline>
+<codeline lineno="195"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/>stat;</highlight></codeline>
+<codeline lineno="196"><highlight class="normal"></highlight></codeline>
+<codeline lineno="197"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!<ref refid="classAP__Compass__IST8308_1af1060c0a644aa1c6063b799436e1d424" kindref="member">_dev</ref>-&gt;read_registers(<ref refid="AP__Compass__IST8308_8cpp_1a57ad68412fa23de073f035d3a2d7ef56" kindref="member">STAT1_REG</ref>,<sp/>&amp;stat,<sp/>1)<sp/>||</highlight></codeline>
+<codeline lineno="198"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>!(stat<sp/>&amp;<sp/><ref refid="AP__Compass__IST8308_8cpp_1aa4eb7ed9e8c4304c629061e5a5579b55" kindref="member">STAT1_VAL_DRDY</ref>))<sp/>{</highlight></codeline>
+<codeline lineno="199"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="200"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="201"><highlight class="normal"></highlight></codeline>
+<codeline lineno="202"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!<ref refid="classAP__Compass__IST8308_1af1060c0a644aa1c6063b799436e1d424" kindref="member">_dev</ref>-&gt;read_registers(<ref refid="AP__Compass__IST8308_8cpp_1abf68893ecea2a242b43d5107a639d668" kindref="member">DATAX_L_REG</ref>,<sp/>(uint8_t<sp/>*)<sp/>&amp;buffer,</highlight></codeline>
+<codeline lineno="203"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">sizeof</highlight><highlight class="normal">(buffer)))<sp/>{</highlight></codeline>
+<codeline lineno="204"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="205"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="206"><highlight class="normal"></highlight></codeline>
+<codeline lineno="207"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>x<sp/>=<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal">int16_t</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(le16toh(buffer.rx));</highlight></codeline>
+<codeline lineno="208"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>y<sp/>=<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal">int16_t</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(le16toh(buffer.ry));</highlight></codeline>
+<codeline lineno="209"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">auto</highlight><highlight class="normal"><sp/>z<sp/>=<sp/></highlight><highlight class="keyword">static_cast&lt;</highlight><highlight class="normal">int16_t</highlight><highlight class="keyword">&gt;</highlight><highlight class="normal">(le16toh(buffer.rz));</highlight></codeline>
+<codeline lineno="210"><highlight class="normal"></highlight></codeline>
+<codeline lineno="211"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>flip<sp/>Z<sp/>to<sp/>conform<sp/>to<sp/>right-hand<sp/>rule<sp/>convention</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="212"><highlight class="normal"><sp/><sp/><sp/><sp/>z<sp/>=<sp/>-z;</highlight></codeline>
+<codeline lineno="213"><highlight class="normal"></highlight></codeline>
+<codeline lineno="214"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">/*<sp/>Resolution:<sp/>0.1515<sp/>µT/LSB<sp/>-<sp/>already<sp/>convert<sp/>to<sp/>milligauss<sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="215"><highlight class="normal"><sp/><sp/><sp/><sp/>Vector3f<sp/>field<sp/>=<sp/>Vector3f{x<sp/>*<sp/>1.515f,<sp/>y<sp/>*<sp/>1.515f,<sp/>z<sp/>*<sp/>1.515f};</highlight></codeline>
+<codeline lineno="216"><highlight class="normal"></highlight></codeline>
+<codeline lineno="217"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAP__Compass__Backend_1ae72bea5264f016c9318bd35c32aa0c89" kindref="member">accumulate_sample</ref>(field);</highlight></codeline>
+<codeline lineno="218"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="219"><highlight class="normal"></highlight></codeline>
+<codeline lineno="220"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classAP__Compass__IST8308_1adc53d6037c53b9c1b0b17c9fb6b75428" kindref="member">AP_Compass_IST8308::read</ref>()</highlight></codeline>
+<codeline lineno="221"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="222"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAP__Compass__Backend_1adf956b4bea8ead2c72daf7a5151a9e38" kindref="member">drain_accumulated_samples</ref>();</highlight></codeline>
+<codeline lineno="223"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="224"><highlight class="normal"></highlight></codeline>
+<codeline lineno="225"><highlight class="normal"></highlight><highlight class="preprocessor">#endif<sp/><sp/></highlight><highlight class="comment">//<sp/>AP_COMPASS_IST8308_ENABLED</highlight><highlight class="normal"></highlight></codeline>
+    </programlisting>
+    <location file="/home/ywm/ardupilot/libraries/AP_Compass/AP_Compass_IST8308.cpp"/>
+  </compounddef>
+</doxygen>

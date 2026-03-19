@@ -1,0 +1,512 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.1" xml:lang="en-US">
+  <compounddef id="classAP__CANManager" kind="class" language="C++" prot="public">
+    <compoundname>AP_CANManager</compoundname>
+    <includes refid="AP__CANManager_8h" local="no">AP_CANManager.h</includes>
+    <innerclass refid="classAP__CANManager_1_1CANDriver__Params" prot="private">AP_CANManager::CANDriver_Params</innerclass>
+    <innerclass refid="classAP__CANManager_1_1CANIface__Params" prot="private">AP_CANManager::CANIface_Params</innerclass>
+      <sectiondef kind="public-type">
+      <memberdef kind="enum" id="classAP__CANManager_1aea0c3373069abcaabb97e78ef23ac4d3" prot="public" static="no" strong="no">
+        <type>uint8_t</type>
+        <name>LogLevel</name>
+        <enumvalue id="classAP__CANManager_1aea0c3373069abcaabb97e78ef23ac4d3aef823dd7165598c2f1cdd43cfc03f7ef" prot="public">
+          <name>LOG_NONE</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAP__CANManager_1aea0c3373069abcaabb97e78ef23ac4d3a18d3ff4392201cc1c79c700e45e8beec" prot="public">
+          <name>LOG_ERROR</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAP__CANManager_1aea0c3373069abcaabb97e78ef23ac4d3a1b8adf397cae8b6b0258ed76f8219939" prot="public">
+          <name>LOG_WARNING</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAP__CANManager_1aea0c3373069abcaabb97e78ef23ac4d3ad9ad5308db1bc6ac332cffa70c88a51e" prot="public">
+          <name>LOG_INFO</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAP__CANManager_1aea0c3373069abcaabb97e78ef23ac4d3acd095c08e3af4539a9e7949685a5069e" prot="public">
+          <name>LOG_DEBUG</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_CANManager/AP_CANManager.h" line="50" column="5" bodyfile="/home/ywm/ardupilot/libraries/AP_CANManager/AP_CANManager.h" bodystart="50" bodyend="56"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-static-attrib">
+      <memberdef kind="variable" id="classAP__CANManager_1a821e0b4d3d17715d7a1974b7b8833a80" prot="public" static="yes" mutable="no">
+        <type>const struct <ref refid="structAP__Param_1_1GroupInfo" kindref="compound">AP_Param::GroupInfo</ref></type>
+        <definition>const AP_Param::GroupInfo AP_CANManager::var_info</definition>
+        <argsstring>[]</argsstring>
+        <name>var_info</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_CANManager/AP_CANManager.h" line="93" column="22" bodyfile="/home/ywm/ardupilot/libraries/AP_CANManager/AP_CANManager.h" bodystart="101" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classAP__CANManager_1a8b25ac859889f5d94a5f8cbd8e108ddf" prot="private" static="no" mutable="no">
+        <type><ref refid="classAP__CANManager_1_1CANIface__Params" kindref="compound">CANIface_Params</ref></type>
+        <definition>CANIface_Params AP_CANManager::_interfaces[HAL_NUM_CAN_IFACES]</definition>
+        <argsstring>[HAL_NUM_CAN_IFACES]</argsstring>
+        <name>_interfaces</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_CANManager/AP_CANManager.h" line="156" column="21" bodyfile="/home/ywm/ardupilot/libraries/AP_CANManager/AP_CANManager.h" bodystart="156" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__CANManager_1ae5f46d41a0914df274edc13bbf6c5e22" prot="private" static="no" mutable="no">
+        <type><ref refid="classAP__CANDriver" kindref="compound">AP_CANDriver</ref> *</type>
+        <definition>AP_CANDriver* AP_CANManager::_drivers[HAL_MAX_CAN_PROTOCOL_DRIVERS]</definition>
+        <argsstring>[HAL_MAX_CAN_PROTOCOL_DRIVERS]</argsstring>
+        <name>_drivers</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_CANManager/AP_CANManager.h" line="157" column="18" bodyfile="/home/ywm/ardupilot/libraries/AP_CANManager/AP_CANManager.h" bodystart="157" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__CANManager_1a8ab018fef66b65e98740c5b9c14d4864" prot="private" static="no" mutable="no">
+        <type><ref refid="classAP__CANManager_1_1CANDriver__Params" kindref="compound">CANDriver_Params</ref></type>
+        <definition>CANDriver_Params AP_CANManager::_drv_param[HAL_MAX_CAN_PROTOCOL_DRIVERS]</definition>
+        <argsstring>[HAL_MAX_CAN_PROTOCOL_DRIVERS]</argsstring>
+        <name>_drv_param</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_CANManager/AP_CANManager.h" line="158" column="22" bodyfile="/home/ywm/ardupilot/libraries/AP_CANManager/AP_CANManager.h" bodystart="158" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__CANManager_1a2e2c1a31d960b20d9adc438315b6a4f5" prot="private" static="no" mutable="no">
+        <type><ref refid="classAP__CAN_1adaf3bb393dc06aa807a0a3c4e339c465" kindref="member">AP_CAN::Protocol</ref></type>
+        <definition>AP_CAN::Protocol AP_CANManager::_driver_type_cache[HAL_MAX_CAN_PROTOCOL_DRIVERS]</definition>
+        <argsstring>[HAL_MAX_CAN_PROTOCOL_DRIVERS]</argsstring>
+        <name>_driver_type_cache</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_CANManager/AP_CANManager.h" line="159" column="22" bodyfile="/home/ywm/ardupilot/libraries/AP_CANManager/AP_CANManager.h" bodystart="159" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__CANManager_1ac471c85917fe4b2acc8e201575059862" prot="private" static="no" mutable="no">
+        <type>AP_Int8</type>
+        <definition>AP_Int8 AP_CANManager::_loglevel</definition>
+        <argsstring></argsstring>
+        <name>_loglevel</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_CANManager/AP_CANManager.h" line="161" column="13" bodyfile="/home/ywm/ardupilot/libraries/AP_CANManager/AP_CANManager.h" bodystart="161" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__CANManager_1a1092a8df832c4d4b5c654e75023de235" prot="private" static="no" mutable="no">
+        <type>uint8_t</type>
+        <definition>uint8_t AP_CANManager::_num_drivers</definition>
+        <argsstring></argsstring>
+        <name>_num_drivers</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_CANManager/AP_CANManager.h" line="162" column="13" bodyfile="/home/ywm/ardupilot/libraries/AP_CANManager/AP_CANManager.h" bodystart="162" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__CANManager_1a47b808f9222dc8d93f510a0ef9854cbc" prot="private" static="no" mutable="no">
+        <type>char *</type>
+        <definition>char* AP_CANManager::_log_buf</definition>
+        <argsstring></argsstring>
+        <name>_log_buf</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_CANManager/AP_CANManager.h" line="169" column="10" bodyfile="/home/ywm/ardupilot/libraries/AP_CANManager/AP_CANManager.h" bodystart="169" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__CANManager_1a4347fca81835a0606505c1b6a5206cf3" prot="private" static="no" mutable="no">
+        <type>uint32_t</type>
+        <definition>uint32_t AP_CANManager::_log_pos</definition>
+        <argsstring></argsstring>
+        <name>_log_pos</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_CANManager/AP_CANManager.h" line="170" column="14" bodyfile="/home/ywm/ardupilot/libraries/AP_CANManager/AP_CANManager.h" bodystart="170" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__CANManager_1a60ac2723b790a1e26b2498bf06d75b1e" prot="private" static="no" mutable="no">
+        <type>HAL_Semaphore</type>
+        <definition>HAL_Semaphore AP_CANManager::_sem</definition>
+        <argsstring></argsstring>
+        <name>_sem</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_CANManager/AP_CANManager.h" line="172" column="19" bodyfile="/home/ywm/ardupilot/libraries/AP_CANManager/AP_CANManager.h" bodystart="172" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classAP__CANManager_1a67e06c9bcfb4cc6eb4a0db4c0c0f3b20" prot="private" static="yes" mutable="no">
+        <type><ref refid="classAP__CANManager" kindref="compound">AP_CANManager</ref> *</type>
+        <definition>AP_CANManager * AP_CANManager::_singleton</definition>
+        <argsstring></argsstring>
+        <name>_singleton</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_CANManager/AP_CANManager.h" line="167" column="26" bodyfile="/home/ywm/ardupilot/libraries/AP_CANManager/AP_CANManager.h" bodystart="167" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="classAP__CANManager_1ac4c76dd5d9c67732a69a818bf659145a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AP_CANManager::AP_CANManager</definition>
+        <argsstring>()</argsstring>
+        <name>AP_CANManager</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_CANManager/AP_CANManager.h" line="37" column="5" bodyfile="/home/ywm/ardupilot/libraries/AP_CANManager/AP_CANManager.cpp" bodystart="109" bodyend="116"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__CANManager_1a3682ca20fe1a1d5b981afc12be6747e5" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type></type>
+        <definition>AP_CANManager::CLASS_NO_COPY</definition>
+        <argsstring>(AP_CANManager)</argsstring>
+        <name>CLASS_NO_COPY</name>
+        <param>
+          <type><ref refid="classAP__CANManager" kindref="compound">AP_CANManager</ref></type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_CANManager/AP_CANManager.h" line="40" column="5"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__CANManager_1a30f50984289ac9a18911e5a437ac887e" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>__INITFUNC__ void</type>
+        <definition>void AP_CANManager::init</definition>
+        <argsstring>(void)</argsstring>
+        <name>init</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_CANManager/AP_CANManager.h" line="58" column="23" bodyfile="/home/ywm/ardupilot/libraries/AP_CANManager/AP_CANManager.cpp" bodystart="119" bodyend="257"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__CANManager_1a5f92047a1b45904fc95fbd2a50d4197b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_CANManager::register_driver</definition>
+        <argsstring>(AP_CAN::Protocol dtype, AP_CANDriver *driver)</argsstring>
+        <name>register_driver</name>
+        <param>
+          <type><ref refid="classAP__CAN_1adaf3bb393dc06aa807a0a3c4e339c465" kindref="member">AP_CAN::Protocol</ref></type>
+          <declname>dtype</declname>
+        </param>
+        <param>
+          <type><ref refid="classAP__CANDriver" kindref="compound">AP_CANDriver</ref> *</type>
+          <declname>driver</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_CANManager/AP_CANManager.h" line="61" column="10" bodyfile="/home/ywm/ardupilot/libraries/AP_CANManager/AP_CANManager.cpp" bodystart="282" bodyend="331"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__CANManager_1a89f480c303f0ef9233267ca05026395f" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_CANManager::register_11bit_driver</definition>
+        <argsstring>(AP_CAN::Protocol dtype, CANSensor *sensor, uint8_t &amp;driver_index)</argsstring>
+        <name>register_11bit_driver</name>
+        <param>
+          <type><ref refid="classAP__CAN_1adaf3bb393dc06aa807a0a3c4e339c465" kindref="member">AP_CAN::Protocol</ref></type>
+          <declname>dtype</declname>
+        </param>
+        <param>
+          <type>CANSensor *</type>
+          <declname>sensor</declname>
+        </param>
+        <param>
+          <type>uint8_t &amp;</type>
+          <declname>driver_index</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_CANManager/AP_CANManager.h" line="64" column="10" bodyfile="/home/ywm/ardupilot/libraries/AP_CANManager/AP_CANManager.cpp" bodystart="334" bodyend="357"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__CANManager_1aa80d75cb59e997583121d739e7bae001" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type>uint8_t</type>
+        <definition>uint8_t AP_CANManager::get_num_drivers</definition>
+        <argsstring>(void) const</argsstring>
+        <name>get_num_drivers</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_CANManager/AP_CANManager.h" line="67" column="13" bodyfile="/home/ywm/ardupilot/libraries/AP_CANManager/AP_CANManager.h" bodystart="67" bodyend="70"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__CANManager_1a3a1c7f94d49ce5fc41a426d9712732f5" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classAP__CANDriver" kindref="compound">AP_CANDriver</ref> *</type>
+        <definition>AP_CANDriver* AP_CANManager::get_driver</definition>
+        <argsstring>(uint8_t i) const</argsstring>
+        <name>get_driver</name>
+        <param>
+          <type>uint8_t</type>
+          <declname>i</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_CANManager/AP_CANManager.h" line="73" column="18" bodyfile="/home/ywm/ardupilot/libraries/AP_CANManager/AP_CANManager.h" bodystart="73" bodyend="79"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__CANManager_1aba6cc361cae8e362a43a8f3fb2ec42a5" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classAP__CANManager_1aea0c3373069abcaabb97e78ef23ac4d3" kindref="member">LogLevel</ref></type>
+        <definition>LogLevel AP_CANManager::get_log_level</definition>
+        <argsstring>(void) const</argsstring>
+        <name>get_log_level</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_CANManager/AP_CANManager.h" line="82" column="14" bodyfile="/home/ywm/ardupilot/libraries/AP_CANManager/AP_CANManager.h" bodystart="82" bodyend="85"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__CANManager_1af27ff566da8af2d1359c6acbd70a8ede" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_CANManager::log_text</definition>
+        <argsstring>(AP_CANManager::LogLevel loglevel, const char *tag, const char *fmt,...) FMT_PRINTF(4</argsstring>
+        <name>log_text</name>
+        <param>
+          <type><ref refid="classAP__CANManager_1aea0c3373069abcaabb97e78ef23ac4d3" kindref="member">AP_CANManager::LogLevel</ref></type>
+          <declname>loglevel</declname>
+        </param>
+        <param>
+          <type>const char *</type>
+          <declname>tag</declname>
+        </param>
+        <param>
+          <type>const char *</type>
+          <declname>fmt</declname>
+        </param>
+        <param>
+          <type>...</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_CANManager/AP_CANManager.h" line="88" column="10" bodyfile="/home/ywm/ardupilot/libraries/AP_CANManager/AP_CANManager.cpp" bodystart="361" bodyend="404"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__CANManager_1aff0122efbfb941c0280aec661b56e2e8" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>void void</type>
+        <definition>void AP_CANManager::log_retrieve</definition>
+        <argsstring>(ExpandingString &amp;str) const</argsstring>
+        <name>log_retrieve</name>
+        <param>
+          <type>ExpandingString &amp;</type>
+          <declname>str</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_CANManager/AP_CANManager.h" line="90" column="10" bodyfile="/home/ywm/ardupilot/libraries/AP_CANManager/AP_CANManager.cpp" bodystart="407" bodyend="414"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__CANManager_1ab2d0bb946ea3446712b6a8ff65b3b072" prot="public" static="no" const="yes" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classAP__CAN_1adaf3bb393dc06aa807a0a3c4e339c465" kindref="member">AP_CAN::Protocol</ref></type>
+        <definition>AP_CAN::Protocol AP_CANManager::get_driver_type</definition>
+        <argsstring>(uint8_t i) const</argsstring>
+        <name>get_driver_type</name>
+        <param>
+          <type>uint8_t</type>
+          <declname>i</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_CANManager/AP_CANManager.h" line="93" column="22" bodyfile="/home/ywm/ardupilot/libraries/AP_CANManager/AP_CANManager.h" bodystart="93" bodyend="99"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classAP__CANManager_1af9f3027d1ac0fdb9bc988ddd245ec435" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classAP__CANManager" kindref="compound">AP_CANManager</ref> *</type>
+        <definition>static AP_CANManager* AP_CANManager::get_singleton</definition>
+        <argsstring>()</argsstring>
+        <name>get_singleton</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_CANManager/AP_CANManager.h" line="42" column="26" bodyfile="/home/ywm/ardupilot/libraries/AP_CANManager/AP_CANManager.h" bodystart="42" bodyend="48"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="3">
+        <label>AP_Param::GroupInfo</label>
+        <link refid="structAP__Param_1_1GroupInfo"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>group_info</edgelabel>
+          <edgelabel>group_info_ptr</edgelabel>
+        </childnode>
+      </node>
+      <node id="5">
+        <label>AP_CANManager::CANDriver_Params</label>
+        <link refid="classAP__CANManager_1_1CANDriver__Params"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>var_info</edgelabel>
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>_piccolocan</edgelabel>
+          <edgelabel>_uavcan</edgelabel>
+        </childnode>
+      </node>
+      <node id="4">
+        <label>AP_CANDriver</label>
+        <link refid="classAP__CANDriver"/>
+      </node>
+      <node id="2">
+        <label>AP_CANManager::CANIface_Params</label>
+        <link refid="classAP__CANManager_1_1CANIface__Params"/>
+        <childnode refid="3" relation="usage">
+          <edgelabel>var_info</edgelabel>
+        </childnode>
+      </node>
+      <node id="1">
+        <label>AP_CANManager</label>
+        <link refid="classAP__CANManager"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>_interfaces</edgelabel>
+        </childnode>
+        <childnode refid="3" relation="usage">
+          <edgelabel>var_info</edgelabel>
+        </childnode>
+        <childnode refid="4" relation="usage">
+          <edgelabel>_drivers</edgelabel>
+        </childnode>
+        <childnode refid="1" relation="usage">
+          <edgelabel>_singleton</edgelabel>
+        </childnode>
+        <childnode refid="5" relation="usage">
+          <edgelabel>_drv_param</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="/home/ywm/ardupilot/libraries/AP_CANManager/AP_CANManager.h" line="34" column="1" bodyfile="/home/ywm/ardupilot/libraries/AP_CANManager/AP_CANManager.h" bodystart="35" bodyend="181"/>
+    <listofallmembers>
+      <member refid="classAP__CANManager_1a2e2c1a31d960b20d9adc438315b6a4f5" prot="private" virt="non-virtual"><scope>AP_CANManager</scope><name>_driver_type_cache</name></member>
+      <member refid="classAP__CANManager_1ae5f46d41a0914df274edc13bbf6c5e22" prot="private" virt="non-virtual"><scope>AP_CANManager</scope><name>_drivers</name></member>
+      <member refid="classAP__CANManager_1a8ab018fef66b65e98740c5b9c14d4864" prot="private" virt="non-virtual"><scope>AP_CANManager</scope><name>_drv_param</name></member>
+      <member refid="classAP__CANManager_1a8b25ac859889f5d94a5f8cbd8e108ddf" prot="private" virt="non-virtual"><scope>AP_CANManager</scope><name>_interfaces</name></member>
+      <member refid="classAP__CANManager_1a47b808f9222dc8d93f510a0ef9854cbc" prot="private" virt="non-virtual"><scope>AP_CANManager</scope><name>_log_buf</name></member>
+      <member refid="classAP__CANManager_1a4347fca81835a0606505c1b6a5206cf3" prot="private" virt="non-virtual"><scope>AP_CANManager</scope><name>_log_pos</name></member>
+      <member refid="classAP__CANManager_1ac471c85917fe4b2acc8e201575059862" prot="private" virt="non-virtual"><scope>AP_CANManager</scope><name>_loglevel</name></member>
+      <member refid="classAP__CANManager_1a1092a8df832c4d4b5c654e75023de235" prot="private" virt="non-virtual"><scope>AP_CANManager</scope><name>_num_drivers</name></member>
+      <member refid="classAP__CANManager_1a60ac2723b790a1e26b2498bf06d75b1e" prot="private" virt="non-virtual"><scope>AP_CANManager</scope><name>_sem</name></member>
+      <member refid="classAP__CANManager_1a67e06c9bcfb4cc6eb4a0db4c0c0f3b20" prot="private" virt="non-virtual"><scope>AP_CANManager</scope><name>_singleton</name></member>
+      <member refid="classAP__CANManager_1ac4c76dd5d9c67732a69a818bf659145a" prot="public" virt="non-virtual"><scope>AP_CANManager</scope><name>AP_CANManager</name></member>
+      <member refid="classAP__CANManager_1a3682ca20fe1a1d5b981afc12be6747e5" prot="public" virt="non-virtual"><scope>AP_CANManager</scope><name>CLASS_NO_COPY</name></member>
+      <member refid="classAP__CANManager_1a3a1c7f94d49ce5fc41a426d9712732f5" prot="public" virt="non-virtual"><scope>AP_CANManager</scope><name>get_driver</name></member>
+      <member refid="classAP__CANManager_1ab2d0bb946ea3446712b6a8ff65b3b072" prot="public" virt="non-virtual"><scope>AP_CANManager</scope><name>get_driver_type</name></member>
+      <member refid="classAP__CANManager_1aba6cc361cae8e362a43a8f3fb2ec42a5" prot="public" virt="non-virtual"><scope>AP_CANManager</scope><name>get_log_level</name></member>
+      <member refid="classAP__CANManager_1aa80d75cb59e997583121d739e7bae001" prot="public" virt="non-virtual"><scope>AP_CANManager</scope><name>get_num_drivers</name></member>
+      <member refid="classAP__CANManager_1af9f3027d1ac0fdb9bc988ddd245ec435" prot="public" virt="non-virtual"><scope>AP_CANManager</scope><name>get_singleton</name></member>
+      <member refid="classAP__CANManager_1a30f50984289ac9a18911e5a437ac887e" prot="public" virt="non-virtual"><scope>AP_CANManager</scope><name>init</name></member>
+      <member refid="classAP__CANManager_1aea0c3373069abcaabb97e78ef23ac4d3acd095c08e3af4539a9e7949685a5069e" prot="public" virt="non-virtual"><scope>AP_CANManager</scope><name>LOG_DEBUG</name></member>
+      <member refid="classAP__CANManager_1aea0c3373069abcaabb97e78ef23ac4d3a18d3ff4392201cc1c79c700e45e8beec" prot="public" virt="non-virtual"><scope>AP_CANManager</scope><name>LOG_ERROR</name></member>
+      <member refid="classAP__CANManager_1aea0c3373069abcaabb97e78ef23ac4d3ad9ad5308db1bc6ac332cffa70c88a51e" prot="public" virt="non-virtual"><scope>AP_CANManager</scope><name>LOG_INFO</name></member>
+      <member refid="classAP__CANManager_1aea0c3373069abcaabb97e78ef23ac4d3aef823dd7165598c2f1cdd43cfc03f7ef" prot="public" virt="non-virtual"><scope>AP_CANManager</scope><name>LOG_NONE</name></member>
+      <member refid="classAP__CANManager_1aff0122efbfb941c0280aec661b56e2e8" prot="public" virt="non-virtual"><scope>AP_CANManager</scope><name>log_retrieve</name></member>
+      <member refid="classAP__CANManager_1af27ff566da8af2d1359c6acbd70a8ede" prot="public" virt="non-virtual"><scope>AP_CANManager</scope><name>log_text</name></member>
+      <member refid="classAP__CANManager_1aea0c3373069abcaabb97e78ef23ac4d3a1b8adf397cae8b6b0258ed76f8219939" prot="public" virt="non-virtual"><scope>AP_CANManager</scope><name>LOG_WARNING</name></member>
+      <member refid="classAP__CANManager_1aea0c3373069abcaabb97e78ef23ac4d3" prot="public" virt="non-virtual"><scope>AP_CANManager</scope><name>LogLevel</name></member>
+      <member refid="classAP__CANManager_1a89f480c303f0ef9233267ca05026395f" prot="public" virt="non-virtual"><scope>AP_CANManager</scope><name>register_11bit_driver</name></member>
+      <member refid="classAP__CANManager_1a5f92047a1b45904fc95fbd2a50d4197b" prot="public" virt="non-virtual"><scope>AP_CANManager</scope><name>register_driver</name></member>
+      <member refid="classAP__CANManager_1a821e0b4d3d17715d7a1974b7b8833a80" prot="public" virt="non-virtual"><scope>AP_CANManager</scope><name>var_info</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

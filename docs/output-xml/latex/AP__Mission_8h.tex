@@ -1,0 +1,215 @@
+\hypertarget{AP__Mission_8h}{}\doxysection{/home/ywm/ardupilot/libraries/\+AP\+\_\+\+Mission/\+AP\+\_\+\+Mission.h File Reference}
+\label{AP__Mission_8h}\index{/home/ywm/ardupilot/libraries/AP\_Mission/AP\_Mission.h@{/home/ywm/ardupilot/libraries/AP\_Mission/AP\_Mission.h}}
+
+
+Handles the MAVLINK command mission stack. Reads and writes mission to storage.  
+
+
+{\ttfamily \#include \char`\"{}AP\+\_\+\+Mission\+\_\+config.\+h\char`\"{}}\newline
+{\ttfamily \#include $<$GCS\+\_\+\+MAVLink/\+GCS\+\_\+\+MAVLink.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Math/\+AP\+\_\+\+Math.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Common/\+AP\+\_\+\+Common.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Common/\+Location.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Param/\+AP\+\_\+\+Param.\+h$>$}\newline
+{\ttfamily \#include $<$Storage\+Manager/\+Storage\+Manager.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Common/float16.\+h$>$}\newline
+\doxysubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{classAP__Mission}{AP\+\_\+\+Mission}}
+\begin{DoxyCompactList}\small\item\em Object managing Mission. \end{DoxyCompactList}\item 
+struct \mbox{\hyperlink{structAP__Mission_1_1Jump__Command}{AP\+\_\+\+Mission\+::\+Jump\+\_\+\+Command}}
+\item 
+struct \mbox{\hyperlink{structAP__Mission_1_1Conditional__Delay__Command}{AP\+\_\+\+Mission\+::\+Conditional\+\_\+\+Delay\+\_\+\+Command}}
+\item 
+struct \mbox{\hyperlink{structAP__Mission_1_1Conditional__Distance__Command}{AP\+\_\+\+Mission\+::\+Conditional\+\_\+\+Distance\+\_\+\+Command}}
+\item 
+struct \mbox{\hyperlink{structAP__Mission_1_1Yaw__Command}{AP\+\_\+\+Mission\+::\+Yaw\+\_\+\+Command}}
+\item 
+struct \mbox{\hyperlink{structAP__Mission_1_1Change__Speed__Command}{AP\+\_\+\+Mission\+::\+Change\+\_\+\+Speed\+\_\+\+Command}}
+\item 
+struct \mbox{\hyperlink{structAP__Mission_1_1Set__Relay__Command}{AP\+\_\+\+Mission\+::\+Set\+\_\+\+Relay\+\_\+\+Command}}
+\item 
+struct \mbox{\hyperlink{structAP__Mission_1_1Repeat__Relay__Command}{AP\+\_\+\+Mission\+::\+Repeat\+\_\+\+Relay\+\_\+\+Command}}
+\item 
+struct \mbox{\hyperlink{structAP__Mission_1_1Set__Servo__Command}{AP\+\_\+\+Mission\+::\+Set\+\_\+\+Servo\+\_\+\+Command}}
+\item 
+struct \mbox{\hyperlink{structAP__Mission_1_1Repeat__Servo__Command}{AP\+\_\+\+Mission\+::\+Repeat\+\_\+\+Servo\+\_\+\+Command}}
+\item 
+struct \mbox{\hyperlink{structAP__Mission_1_1Mount__Control}{AP\+\_\+\+Mission\+::\+Mount\+\_\+\+Control}}
+\item 
+struct \mbox{\hyperlink{structAP__Mission_1_1Digicam__Configure}{AP\+\_\+\+Mission\+::\+Digicam\+\_\+\+Configure}}
+\item 
+struct \mbox{\hyperlink{structAP__Mission_1_1Digicam__Control}{AP\+\_\+\+Mission\+::\+Digicam\+\_\+\+Control}}
+\item 
+struct \mbox{\hyperlink{structAP__Mission_1_1Cam__Trigg__Distance}{AP\+\_\+\+Mission\+::\+Cam\+\_\+\+Trigg\+\_\+\+Distance}}
+\item 
+struct \mbox{\hyperlink{structAP__Mission_1_1Gripper__Command}{AP\+\_\+\+Mission\+::\+Gripper\+\_\+\+Command}}
+\item 
+struct \mbox{\hyperlink{structAP__Mission_1_1AuxFunction}{AP\+\_\+\+Mission\+::\+Aux\+Function}}
+\item 
+struct \mbox{\hyperlink{structAP__Mission_1_1Altitude__Wait}{AP\+\_\+\+Mission\+::\+Altitude\+\_\+\+Wait}}
+\item 
+struct \mbox{\hyperlink{structAP__Mission_1_1Guided__Limits__Command}{AP\+\_\+\+Mission\+::\+Guided\+\_\+\+Limits\+\_\+\+Command}}
+\item 
+struct \mbox{\hyperlink{structAP__Mission_1_1Do__VTOL__Transition}{AP\+\_\+\+Mission\+::\+Do\+\_\+\+VTOL\+\_\+\+Transition}}
+\item 
+struct \mbox{\hyperlink{structAP__Mission_1_1Navigation__Delay__Command}{AP\+\_\+\+Mission\+::\+Navigation\+\_\+\+Delay\+\_\+\+Command}}
+\item 
+struct \mbox{\hyperlink{structAP__Mission_1_1Do__Engine__Control}{AP\+\_\+\+Mission\+::\+Do\+\_\+\+Engine\+\_\+\+Control}}
+\item 
+struct \mbox{\hyperlink{structAP__Mission_1_1Set__Yaw__Speed}{AP\+\_\+\+Mission\+::\+Set\+\_\+\+Yaw\+\_\+\+Speed}}
+\item 
+struct \mbox{\hyperlink{structAP__Mission_1_1Winch__Command}{AP\+\_\+\+Mission\+::\+Winch\+\_\+\+Command}}
+\item 
+struct \mbox{\hyperlink{structAP__Mission_1_1scripting__Command}{AP\+\_\+\+Mission\+::scripting\+\_\+\+Command}}
+\item 
+struct \mbox{\hyperlink{structAP__Mission_1_1nav__attitude__time__Command}{AP\+\_\+\+Mission\+::nav\+\_\+attitude\+\_\+time\+\_\+\+Command}}
+\item 
+struct \mbox{\hyperlink{structAP__Mission_1_1gimbal__manager__pitchyaw__Command}{AP\+\_\+\+Mission\+::gimbal\+\_\+manager\+\_\+pitchyaw\+\_\+\+Command}}
+\item 
+struct \mbox{\hyperlink{structAP__Mission_1_1image__start__capture__Command}{AP\+\_\+\+Mission\+::image\+\_\+start\+\_\+capture\+\_\+\+Command}}
+\item 
+struct \mbox{\hyperlink{structAP__Mission_1_1set__camera__zoom__Command}{AP\+\_\+\+Mission\+::set\+\_\+camera\+\_\+zoom\+\_\+\+Command}}
+\item 
+struct \mbox{\hyperlink{structAP__Mission_1_1set__camera__focus__Command}{AP\+\_\+\+Mission\+::set\+\_\+camera\+\_\+focus\+\_\+\+Command}}
+\item 
+struct \mbox{\hyperlink{structAP__Mission_1_1set__camera__source__Command}{AP\+\_\+\+Mission\+::set\+\_\+camera\+\_\+source\+\_\+\+Command}}
+\item 
+struct \mbox{\hyperlink{structAP__Mission_1_1video__start__capture__Command}{AP\+\_\+\+Mission\+::video\+\_\+start\+\_\+capture\+\_\+\+Command}}
+\item 
+struct \mbox{\hyperlink{structAP__Mission_1_1video__stop__capture__Command}{AP\+\_\+\+Mission\+::video\+\_\+stop\+\_\+capture\+\_\+\+Command}}
+\item 
+union \mbox{\hyperlink{unionAP__Mission_1_1Content}{AP\+\_\+\+Mission\+::\+Content}}
+\item 
+struct \mbox{\hyperlink{structAP__Mission_1_1Mission__Command}{AP\+\_\+\+Mission\+::\+Mission\+\_\+\+Command}}
+\item 
+struct \mbox{\hyperlink{structAP__Mission_1_1Mission__Flags}{AP\+\_\+\+Mission\+::\+Mission\+\_\+\+Flags}}
+\item 
+struct \mbox{\hyperlink{structAP__Mission_1_1jump__tracking__struct}{AP\+\_\+\+Mission\+::jump\+\_\+tracking\+\_\+struct}}
+\end{DoxyCompactItemize}
+\doxysubsection*{Namespaces}
+\begin{DoxyCompactItemize}
+\item 
+ \mbox{\hyperlink{namespaceAP}{AP}}
+\end{DoxyCompactItemize}
+\doxysubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{AP__Mission_8h_a897ab3ca71a5fee64d9609342026d48c}{AP\+\_\+\+MISSION\+\_\+\+EEPROM\+\_\+\+VERSION}}~0x65\+AE
+\item 
+\#define \mbox{\hyperlink{AP__Mission_8h_a13cb8f31182ed2e0995ef439b2a903ee}{AP\+\_\+\+MISSION\+\_\+\+EEPROM\+\_\+\+COMMAND\+\_\+\+SIZE}}~15
+\item 
+\#define \mbox{\hyperlink{AP__Mission_8h_a35d27e12e79748233933c83e74806582}{AP\+\_\+\+MISSION\+\_\+\+MAX\+\_\+\+NUM\+\_\+\+DO\+\_\+\+JUMP\+\_\+\+COMMANDS}}~100
+\item 
+\#define \mbox{\hyperlink{AP__Mission_8h_ae76ec04199d4a90c5a1e9078a5b507bb}{AP\+\_\+\+MISSION\+\_\+\+JUMP\+\_\+\+REPEAT\+\_\+\+FOREVER}}~-\/1
+\item 
+\#define \mbox{\hyperlink{AP__Mission_8h_a2174343122fba62982a41873c8e194f0}{AP\+\_\+\+MISSION\+\_\+\+CMD\+\_\+\+ID\+\_\+\+NONE}}~0
+\item 
+\#define \mbox{\hyperlink{AP__Mission_8h_a3412b73e4e827504c952e555706826bd}{AP\+\_\+\+MISSION\+\_\+\+CMD\+\_\+\+INDEX\+\_\+\+NONE}}~65535
+\item 
+\#define \mbox{\hyperlink{AP__Mission_8h_a9fb34a53f0f2a69144aeb480606da9de}{AP\+\_\+\+MISSION\+\_\+\+JUMP\+\_\+\+TIMES\+\_\+\+MAX}}~32767
+\item 
+\#define \mbox{\hyperlink{AP__Mission_8h_a419e0f87ed70174bb0449dace020c80a}{AP\+\_\+\+MISSION\+\_\+\+FIRST\+\_\+\+REAL\+\_\+\+COMMAND}}~1
+\item 
+\#define \mbox{\hyperlink{AP__Mission_8h_a7bdec8a1307a6a5e555910a47a947df7}{AP\+\_\+\+MISSION\+\_\+\+RESTART\+\_\+\+DEFAULT}}~0
+\item 
+\#define \mbox{\hyperlink{AP__Mission_8h_a012bf393b542c4d6d6851b324e9e41f3}{AP\+\_\+\+MISSION\+\_\+\+OPTIONS\+\_\+\+DEFAULT}}~0
+\item 
+\#define \mbox{\hyperlink{AP__Mission_8h_a8c6b047a782a2e5f462bc1ea826f5c03}{AP\+\_\+\+MISSION\+\_\+\+MAX\+\_\+\+WP\+\_\+\+HISTORY}}~7
+\item 
+\#define \mbox{\hyperlink{AP__Mission_8h_a4178f448cc0d89cc22ff76a4c0ae5d58}{LAST\+\_\+\+WP\+\_\+\+PASSED}}~(\mbox{\hyperlink{AP__Mission_8h_a8c6b047a782a2e5f462bc1ea826f5c03}{AP\+\_\+\+MISSION\+\_\+\+MAX\+\_\+\+WP\+\_\+\+HISTORY}}-\/2)
+\item 
+\#define \mbox{\hyperlink{AP__Mission_8h_a9c5c26ecc99dd24d83435dc082954408}{AP\+\_\+\+MISSION\+\_\+\+SDCARD\+\_\+\+FILENAME}}~\char`\"{}APM/mission.\+stg\char`\"{}
+\end{DoxyCompactItemize}
+\doxysubsection*{Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classAP__Mission}{AP\+\_\+\+Mission}} $\ast$ \mbox{\hyperlink{namespaceAP_ad64abc46107c040dcbef6b75d640a510}{AP\+::mission}} ()
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Handles the MAVLINK command mission stack. Reads and writes mission to storage. 
+
+
+
+\doxysubsection{Macro Definition Documentation}
+\mbox{\Hypertarget{AP__Mission_8h_a2174343122fba62982a41873c8e194f0}\label{AP__Mission_8h_a2174343122fba62982a41873c8e194f0}} 
+\index{AP\_Mission.h@{AP\_Mission.h}!AP\_MISSION\_CMD\_ID\_NONE@{AP\_MISSION\_CMD\_ID\_NONE}}
+\index{AP\_MISSION\_CMD\_ID\_NONE@{AP\_MISSION\_CMD\_ID\_NONE}!AP\_Mission.h@{AP\_Mission.h}}
+\doxysubsubsection{\texorpdfstring{AP\_MISSION\_CMD\_ID\_NONE}{AP\_MISSION\_CMD\_ID\_NONE}}
+{\footnotesize\ttfamily \#define AP\+\_\+\+MISSION\+\_\+\+CMD\+\_\+\+ID\+\_\+\+NONE~0}
+
+\mbox{\Hypertarget{AP__Mission_8h_a3412b73e4e827504c952e555706826bd}\label{AP__Mission_8h_a3412b73e4e827504c952e555706826bd}} 
+\index{AP\_Mission.h@{AP\_Mission.h}!AP\_MISSION\_CMD\_INDEX\_NONE@{AP\_MISSION\_CMD\_INDEX\_NONE}}
+\index{AP\_MISSION\_CMD\_INDEX\_NONE@{AP\_MISSION\_CMD\_INDEX\_NONE}!AP\_Mission.h@{AP\_Mission.h}}
+\doxysubsubsection{\texorpdfstring{AP\_MISSION\_CMD\_INDEX\_NONE}{AP\_MISSION\_CMD\_INDEX\_NONE}}
+{\footnotesize\ttfamily \#define AP\+\_\+\+MISSION\+\_\+\+CMD\+\_\+\+INDEX\+\_\+\+NONE~65535}
+
+\mbox{\Hypertarget{AP__Mission_8h_a13cb8f31182ed2e0995ef439b2a903ee}\label{AP__Mission_8h_a13cb8f31182ed2e0995ef439b2a903ee}} 
+\index{AP\_Mission.h@{AP\_Mission.h}!AP\_MISSION\_EEPROM\_COMMAND\_SIZE@{AP\_MISSION\_EEPROM\_COMMAND\_SIZE}}
+\index{AP\_MISSION\_EEPROM\_COMMAND\_SIZE@{AP\_MISSION\_EEPROM\_COMMAND\_SIZE}!AP\_Mission.h@{AP\_Mission.h}}
+\doxysubsubsection{\texorpdfstring{AP\_MISSION\_EEPROM\_COMMAND\_SIZE}{AP\_MISSION\_EEPROM\_COMMAND\_SIZE}}
+{\footnotesize\ttfamily \#define AP\+\_\+\+MISSION\+\_\+\+EEPROM\+\_\+\+COMMAND\+\_\+\+SIZE~15}
+
+\mbox{\Hypertarget{AP__Mission_8h_a897ab3ca71a5fee64d9609342026d48c}\label{AP__Mission_8h_a897ab3ca71a5fee64d9609342026d48c}} 
+\index{AP\_Mission.h@{AP\_Mission.h}!AP\_MISSION\_EEPROM\_VERSION@{AP\_MISSION\_EEPROM\_VERSION}}
+\index{AP\_MISSION\_EEPROM\_VERSION@{AP\_MISSION\_EEPROM\_VERSION}!AP\_Mission.h@{AP\_Mission.h}}
+\doxysubsubsection{\texorpdfstring{AP\_MISSION\_EEPROM\_VERSION}{AP\_MISSION\_EEPROM\_VERSION}}
+{\footnotesize\ttfamily \#define AP\+\_\+\+MISSION\+\_\+\+EEPROM\+\_\+\+VERSION~0x65\+AE}
+
+\mbox{\Hypertarget{AP__Mission_8h_a419e0f87ed70174bb0449dace020c80a}\label{AP__Mission_8h_a419e0f87ed70174bb0449dace020c80a}} 
+\index{AP\_Mission.h@{AP\_Mission.h}!AP\_MISSION\_FIRST\_REAL\_COMMAND@{AP\_MISSION\_FIRST\_REAL\_COMMAND}}
+\index{AP\_MISSION\_FIRST\_REAL\_COMMAND@{AP\_MISSION\_FIRST\_REAL\_COMMAND}!AP\_Mission.h@{AP\_Mission.h}}
+\doxysubsubsection{\texorpdfstring{AP\_MISSION\_FIRST\_REAL\_COMMAND}{AP\_MISSION\_FIRST\_REAL\_COMMAND}}
+{\footnotesize\ttfamily \#define AP\+\_\+\+MISSION\+\_\+\+FIRST\+\_\+\+REAL\+\_\+\+COMMAND~1}
+
+\mbox{\Hypertarget{AP__Mission_8h_ae76ec04199d4a90c5a1e9078a5b507bb}\label{AP__Mission_8h_ae76ec04199d4a90c5a1e9078a5b507bb}} 
+\index{AP\_Mission.h@{AP\_Mission.h}!AP\_MISSION\_JUMP\_REPEAT\_FOREVER@{AP\_MISSION\_JUMP\_REPEAT\_FOREVER}}
+\index{AP\_MISSION\_JUMP\_REPEAT\_FOREVER@{AP\_MISSION\_JUMP\_REPEAT\_FOREVER}!AP\_Mission.h@{AP\_Mission.h}}
+\doxysubsubsection{\texorpdfstring{AP\_MISSION\_JUMP\_REPEAT\_FOREVER}{AP\_MISSION\_JUMP\_REPEAT\_FOREVER}}
+{\footnotesize\ttfamily \#define AP\+\_\+\+MISSION\+\_\+\+JUMP\+\_\+\+REPEAT\+\_\+\+FOREVER~-\/1}
+
+\mbox{\Hypertarget{AP__Mission_8h_a9fb34a53f0f2a69144aeb480606da9de}\label{AP__Mission_8h_a9fb34a53f0f2a69144aeb480606da9de}} 
+\index{AP\_Mission.h@{AP\_Mission.h}!AP\_MISSION\_JUMP\_TIMES\_MAX@{AP\_MISSION\_JUMP\_TIMES\_MAX}}
+\index{AP\_MISSION\_JUMP\_TIMES\_MAX@{AP\_MISSION\_JUMP\_TIMES\_MAX}!AP\_Mission.h@{AP\_Mission.h}}
+\doxysubsubsection{\texorpdfstring{AP\_MISSION\_JUMP\_TIMES\_MAX}{AP\_MISSION\_JUMP\_TIMES\_MAX}}
+{\footnotesize\ttfamily \#define AP\+\_\+\+MISSION\+\_\+\+JUMP\+\_\+\+TIMES\+\_\+\+MAX~32767}
+
+\mbox{\Hypertarget{AP__Mission_8h_a35d27e12e79748233933c83e74806582}\label{AP__Mission_8h_a35d27e12e79748233933c83e74806582}} 
+\index{AP\_Mission.h@{AP\_Mission.h}!AP\_MISSION\_MAX\_NUM\_DO\_JUMP\_COMMANDS@{AP\_MISSION\_MAX\_NUM\_DO\_JUMP\_COMMANDS}}
+\index{AP\_MISSION\_MAX\_NUM\_DO\_JUMP\_COMMANDS@{AP\_MISSION\_MAX\_NUM\_DO\_JUMP\_COMMANDS}!AP\_Mission.h@{AP\_Mission.h}}
+\doxysubsubsection{\texorpdfstring{AP\_MISSION\_MAX\_NUM\_DO\_JUMP\_COMMANDS}{AP\_MISSION\_MAX\_NUM\_DO\_JUMP\_COMMANDS}}
+{\footnotesize\ttfamily \#define AP\+\_\+\+MISSION\+\_\+\+MAX\+\_\+\+NUM\+\_\+\+DO\+\_\+\+JUMP\+\_\+\+COMMANDS~100}
+
+\mbox{\Hypertarget{AP__Mission_8h_a8c6b047a782a2e5f462bc1ea826f5c03}\label{AP__Mission_8h_a8c6b047a782a2e5f462bc1ea826f5c03}} 
+\index{AP\_Mission.h@{AP\_Mission.h}!AP\_MISSION\_MAX\_WP\_HISTORY@{AP\_MISSION\_MAX\_WP\_HISTORY}}
+\index{AP\_MISSION\_MAX\_WP\_HISTORY@{AP\_MISSION\_MAX\_WP\_HISTORY}!AP\_Mission.h@{AP\_Mission.h}}
+\doxysubsubsection{\texorpdfstring{AP\_MISSION\_MAX\_WP\_HISTORY}{AP\_MISSION\_MAX\_WP\_HISTORY}}
+{\footnotesize\ttfamily \#define AP\+\_\+\+MISSION\+\_\+\+MAX\+\_\+\+WP\+\_\+\+HISTORY~7}
+
+\mbox{\Hypertarget{AP__Mission_8h_a012bf393b542c4d6d6851b324e9e41f3}\label{AP__Mission_8h_a012bf393b542c4d6d6851b324e9e41f3}} 
+\index{AP\_Mission.h@{AP\_Mission.h}!AP\_MISSION\_OPTIONS\_DEFAULT@{AP\_MISSION\_OPTIONS\_DEFAULT}}
+\index{AP\_MISSION\_OPTIONS\_DEFAULT@{AP\_MISSION\_OPTIONS\_DEFAULT}!AP\_Mission.h@{AP\_Mission.h}}
+\doxysubsubsection{\texorpdfstring{AP\_MISSION\_OPTIONS\_DEFAULT}{AP\_MISSION\_OPTIONS\_DEFAULT}}
+{\footnotesize\ttfamily \#define AP\+\_\+\+MISSION\+\_\+\+OPTIONS\+\_\+\+DEFAULT~0}
+
+\mbox{\Hypertarget{AP__Mission_8h_a7bdec8a1307a6a5e555910a47a947df7}\label{AP__Mission_8h_a7bdec8a1307a6a5e555910a47a947df7}} 
+\index{AP\_Mission.h@{AP\_Mission.h}!AP\_MISSION\_RESTART\_DEFAULT@{AP\_MISSION\_RESTART\_DEFAULT}}
+\index{AP\_MISSION\_RESTART\_DEFAULT@{AP\_MISSION\_RESTART\_DEFAULT}!AP\_Mission.h@{AP\_Mission.h}}
+\doxysubsubsection{\texorpdfstring{AP\_MISSION\_RESTART\_DEFAULT}{AP\_MISSION\_RESTART\_DEFAULT}}
+{\footnotesize\ttfamily \#define AP\+\_\+\+MISSION\+\_\+\+RESTART\+\_\+\+DEFAULT~0}
+
+\mbox{\Hypertarget{AP__Mission_8h_a9c5c26ecc99dd24d83435dc082954408}\label{AP__Mission_8h_a9c5c26ecc99dd24d83435dc082954408}} 
+\index{AP\_Mission.h@{AP\_Mission.h}!AP\_MISSION\_SDCARD\_FILENAME@{AP\_MISSION\_SDCARD\_FILENAME}}
+\index{AP\_MISSION\_SDCARD\_FILENAME@{AP\_MISSION\_SDCARD\_FILENAME}!AP\_Mission.h@{AP\_Mission.h}}
+\doxysubsubsection{\texorpdfstring{AP\_MISSION\_SDCARD\_FILENAME}{AP\_MISSION\_SDCARD\_FILENAME}}
+{\footnotesize\ttfamily \#define AP\+\_\+\+MISSION\+\_\+\+SDCARD\+\_\+\+FILENAME~\char`\"{}APM/mission.\+stg\char`\"{}}
+
+\mbox{\Hypertarget{AP__Mission_8h_a4178f448cc0d89cc22ff76a4c0ae5d58}\label{AP__Mission_8h_a4178f448cc0d89cc22ff76a4c0ae5d58}} 
+\index{AP\_Mission.h@{AP\_Mission.h}!LAST\_WP\_PASSED@{LAST\_WP\_PASSED}}
+\index{LAST\_WP\_PASSED@{LAST\_WP\_PASSED}!AP\_Mission.h@{AP\_Mission.h}}
+\doxysubsubsection{\texorpdfstring{LAST\_WP\_PASSED}{LAST\_WP\_PASSED}}
+{\footnotesize\ttfamily \#define LAST\+\_\+\+WP\+\_\+\+PASSED~(\mbox{\hyperlink{AP__Mission_8h_a8c6b047a782a2e5f462bc1ea826f5c03}{AP\+\_\+\+MISSION\+\_\+\+MAX\+\_\+\+WP\+\_\+\+HISTORY}}-\/2)}
+

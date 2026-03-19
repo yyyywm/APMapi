@@ -1,9 +1,70 @@
 /* Custom styles for Qt-like documentation */
 
-/* Make the page wider for code examples */
-body {
-    max-width: 1400px;
-    margin: 0 auto;
+/* Remove container max-width constraints */
+.container {
+    max-width: 100% !important;
+}
+
+/* Right sidebar - auto width based on content */
+#right-sidebar {
+    position: sticky !important;
+    top: 4rem !important;
+    width: auto !important;
+    min-width: min-content !important;
+    flex: 0 0 auto !important;
+}
+
+/* Fix the grid layout - make right sidebar auto width */
+main {
+    display: flex !important;
+    flex-wrap: wrap !important;
+}
+
+main > div:first-child {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+}
+
+/* ============================================
+   SCROLLBAR STYLING - Make it subtle
+   ============================================ */
+
+/* WebKit (Chrome, Safari, Edge) */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(128, 128, 128, 0.4);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(128, 128, 128, 0.6);
+}
+
+/* Firefox */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(128, 128, 128, 0.4) transparent;
+}
+
+/* Dark mode scrollbar */
+html.dark ::-webkit-scrollbar-thumb {
+    background: rgba(100, 100, 100, 0.5);
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+    background: rgba(100, 100, 100, 0.7);
+}
+
+html.dark * {
+    scrollbar-color: rgba(100, 100, 100, 0.5) transparent;
 }
 
 /* Style the toctree (table of contents) */
@@ -77,14 +138,14 @@ nav.toc .current {
     color: var(--pst-color-link);
 }
 
-/* Make the sidebar more Qt-like */
-.sphinxsidebar {
+/* Make the sidebar more Qt-like (legacy - keeping for reference) */
+/* .sphinxsidebar {
     width: 280px !important;
 }
 
 .sphinxsidebarwrapper {
     padding: 10px;
-}
+} */
 
 /* Related links styling */
 .related {
@@ -139,10 +200,10 @@ dl[class*="member"] dd {
     margin-bottom: 12px;
 }
 
-/* Improve right sidebar (local TOC) */
-.sphinxsidebarright {
+/* Improve right sidebar (local TOC) - legacy */
+/* .sphinxsidebarright {
     width: 250px !important;
-}
+} */
 
 /* Make page content more readable */
 .body {

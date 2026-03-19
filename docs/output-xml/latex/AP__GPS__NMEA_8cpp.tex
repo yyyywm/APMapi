@@ -1,0 +1,73 @@
+\hypertarget{AP__GPS__NMEA_8cpp}{}\doxysection{/home/ywm/ardupilot/libraries/\+AP\+\_\+\+GPS/\+AP\+\_\+\+GPS\+\_\+\+NMEA.cpp File Reference}
+\label{AP__GPS__NMEA_8cpp}\index{/home/ywm/ardupilot/libraries/AP\_GPS/AP\_GPS\_NMEA.cpp@{/home/ywm/ardupilot/libraries/AP\_GPS/AP\_GPS\_NMEA.cpp}}
+
+
+NMEA protocol parser.  
+
+
+{\ttfamily \#include $<$AP\+\_\+\+Common/\+AP\+\_\+\+Common.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Common/\+NMEA.\+h$>$}\newline
+{\ttfamily \#include $<$GCS\+\_\+\+MAVLink/\+GCS.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Logger/\+AP\+\_\+\+Logger.\+h$>$}\newline
+{\ttfamily \#include $<$ctype.\+h$>$}\newline
+{\ttfamily \#include $<$stdint.\+h$>$}\newline
+{\ttfamily \#include $<$stdlib.\+h$>$}\newline
+{\ttfamily \#include $<$stdio.\+h$>$}\newline
+{\ttfamily \#include \char`\"{}AP\+\_\+\+GPS\+\_\+\+NMEA.\+h\char`\"{}}\newline
+\doxysubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{AP__GPS__NMEA_8cpp_af49c019657ca772ba9fe4a4dc00bdcde}{AP\+\_\+\+GPS\+\_\+\+NMEA\+\_\+\+CONFIG\+\_\+\+PERIOD\+\_\+\+MS}}~15000U
+\item 
+\#define \mbox{\hyperlink{AP__GPS__NMEA_8cpp_a67f015e7738730124bf5958c6957b4e4}{QNAN}}~nanf(\char`\"{}GPS\char`\"{})
+\item 
+\#define \mbox{\hyperlink{AP__GPS__NMEA_8cpp_a42466b5c0fb604a9369f5b13b10011a2}{DIGIT\+\_\+\+TO\+\_\+\+VAL}}(\+\_\+x)~(\+\_\+x -\/ \textquotesingle{}0\textquotesingle{})
+\item 
+\#define \mbox{\hyperlink{AP__GPS__NMEA_8cpp_a1cf38b22d3a118ad48d9282c32c048aa}{hexdigit}}(x)~((x)$>$9?\textquotesingle{}A\textquotesingle{}+((x)-\/10)\+:\textquotesingle{}0\textquotesingle{}+(x))
+\end{DoxyCompactItemize}
+\doxysubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+const AP\+\_\+\+HAL\+::\+HAL \& \mbox{\hyperlink{AP__GPS__NMEA_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785}{hal}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+NMEA protocol parser. 
+
+This is a lightweight NMEA parser, derived originally from the Tiny\+GPS parser by Mikal Hart. 
+
+\doxysubsection{Macro Definition Documentation}
+\mbox{\Hypertarget{AP__GPS__NMEA_8cpp_af49c019657ca772ba9fe4a4dc00bdcde}\label{AP__GPS__NMEA_8cpp_af49c019657ca772ba9fe4a4dc00bdcde}} 
+\index{AP\_GPS\_NMEA.cpp@{AP\_GPS\_NMEA.cpp}!AP\_GPS\_NMEA\_CONFIG\_PERIOD\_MS@{AP\_GPS\_NMEA\_CONFIG\_PERIOD\_MS}}
+\index{AP\_GPS\_NMEA\_CONFIG\_PERIOD\_MS@{AP\_GPS\_NMEA\_CONFIG\_PERIOD\_MS}!AP\_GPS\_NMEA.cpp@{AP\_GPS\_NMEA.cpp}}
+\doxysubsubsection{\texorpdfstring{AP\_GPS\_NMEA\_CONFIG\_PERIOD\_MS}{AP\_GPS\_NMEA\_CONFIG\_PERIOD\_MS}}
+{\footnotesize\ttfamily \#define AP\+\_\+\+GPS\+\_\+\+NMEA\+\_\+\+CONFIG\+\_\+\+PERIOD\+\_\+\+MS~15000U}
+
+\mbox{\Hypertarget{AP__GPS__NMEA_8cpp_a42466b5c0fb604a9369f5b13b10011a2}\label{AP__GPS__NMEA_8cpp_a42466b5c0fb604a9369f5b13b10011a2}} 
+\index{AP\_GPS\_NMEA.cpp@{AP\_GPS\_NMEA.cpp}!DIGIT\_TO\_VAL@{DIGIT\_TO\_VAL}}
+\index{DIGIT\_TO\_VAL@{DIGIT\_TO\_VAL}!AP\_GPS\_NMEA.cpp@{AP\_GPS\_NMEA.cpp}}
+\doxysubsubsection{\texorpdfstring{DIGIT\_TO\_VAL}{DIGIT\_TO\_VAL}}
+{\footnotesize\ttfamily \#define DIGIT\+\_\+\+TO\+\_\+\+VAL(\begin{DoxyParamCaption}\item[{}]{\+\_\+x }\end{DoxyParamCaption})~(\+\_\+x -\/ \textquotesingle{}0\textquotesingle{})}
+
+\mbox{\Hypertarget{AP__GPS__NMEA_8cpp_a1cf38b22d3a118ad48d9282c32c048aa}\label{AP__GPS__NMEA_8cpp_a1cf38b22d3a118ad48d9282c32c048aa}} 
+\index{AP\_GPS\_NMEA.cpp@{AP\_GPS\_NMEA.cpp}!hexdigit@{hexdigit}}
+\index{hexdigit@{hexdigit}!AP\_GPS\_NMEA.cpp@{AP\_GPS\_NMEA.cpp}}
+\doxysubsubsection{\texorpdfstring{hexdigit}{hexdigit}}
+{\footnotesize\ttfamily \#define hexdigit(\begin{DoxyParamCaption}\item[{}]{x }\end{DoxyParamCaption})~((x)$>$9?\textquotesingle{}A\textquotesingle{}+((x)-\/10)\+:\textquotesingle{}0\textquotesingle{}+(x))}
+
+\mbox{\Hypertarget{AP__GPS__NMEA_8cpp_a67f015e7738730124bf5958c6957b4e4}\label{AP__GPS__NMEA_8cpp_a67f015e7738730124bf5958c6957b4e4}} 
+\index{AP\_GPS\_NMEA.cpp@{AP\_GPS\_NMEA.cpp}!QNAN@{QNAN}}
+\index{QNAN@{QNAN}!AP\_GPS\_NMEA.cpp@{AP\_GPS\_NMEA.cpp}}
+\doxysubsubsection{\texorpdfstring{QNAN}{QNAN}}
+{\footnotesize\ttfamily \#define QNAN~nanf(\char`\"{}GPS\char`\"{})}
+
+
+
+\doxysubsection{Variable Documentation}
+\mbox{\Hypertarget{AP__GPS__NMEA_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785}\label{AP__GPS__NMEA_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785}} 
+\index{AP\_GPS\_NMEA.cpp@{AP\_GPS\_NMEA.cpp}!hal@{hal}}
+\index{hal@{hal}!AP\_GPS\_NMEA.cpp@{AP\_GPS\_NMEA.cpp}}
+\doxysubsubsection{\texorpdfstring{hal}{hal}}
+{\footnotesize\ttfamily const AP\+\_\+\+HAL\+::\+HAL\& hal\hspace{0.3cm}{\ttfamily [extern]}}
+

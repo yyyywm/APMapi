@@ -1,0 +1,254 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.1" xml:lang="en-US">
+  <compounddef id="AP__AHRS_2LogStructure_8h" kind="file" language="C++">
+    <compoundname>LogStructure.h</compoundname>
+    <includes local="no">AP_Logger/LogStructure.h</includes>
+    <incdepgraph>
+      <node id="1">
+        <label>/home/ywm/ardupilot/libraries/AP_AHRS/LogStructure.h</label>
+        <link refid="AP__AHRS_2LogStructure_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>AP_Logger/LogStructure.h</label>
+      </node>
+    </incdepgraph>
+    <innerclass refid="structlog__AHRS" prot="public">log_AHRS</innerclass>
+    <innerclass refid="structlog__AOA__SSA" prot="public">log_AOA_SSA</innerclass>
+    <innerclass refid="structlog__Attitude" prot="public">log_Attitude</innerclass>
+    <innerclass refid="structlog__ORGN" prot="public">log_ORGN</innerclass>
+    <innerclass refid="structlog__POS" prot="public">log_POS</innerclass>
+    <innerclass refid="structlog__Video__Stabilisation" prot="public">log_Video_Stabilisation</innerclass>
+    <innerclass refid="structlog__ATSC" prot="public">log_ATSC</innerclass>
+      <sectiondef kind="define">
+      <memberdef kind="define" id="AP__AHRS_2LogStructure_8h_1a4da879672c0699bf40e88dfffddd9869" prot="public" static="no">
+        <name>LOG_IDS_FROM_AHRS</name>
+        <initializer>    LOG_AHR2_MSG, \
+    LOG_AOA_SSA_MSG, \
+    LOG_ATTITUDE_MSG, \
+    LOG_ORGN_MSG, \
+    LOG_POS_MSG, \
+    LOG_RATE_MSG, \
+    LOG_ATSC_MSG</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_AHRS/LogStructure.h" line="5" column="9" bodyfile="/home/ywm/ardupilot/libraries/AP_AHRS/LogStructure.h" bodystart="5" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="define" id="AP__AHRS_2LogStructure_8h_1a2eeda9fbc56db3b13ddfe72a93b17c02" prot="public" static="no">
+        <name>LOG_STRUCTURE_FROM_AHRS</name>
+        <initializer>    { LOG_AHR2_MSG, sizeof(<ref refid="structlog__AHRS" kindref="compound">log_AHRS</ref>), \
+        &quot;AHR2&quot;,&quot;QccCfLLffff&quot;,&quot;TimeUS,Roll,Pitch,Yaw,Alt,Lat,Lng,Q1,Q2,Q3,Q4&quot;,&quot;sddhmDU----&quot;, &quot;FBBB0GG----&quot; , true }, \
+    { LOG_AOA_SSA_MSG, sizeof(<ref refid="structlog__AOA__SSA" kindref="compound">log_AOA_SSA</ref>), \
+        &quot;AOA&quot;, &quot;Qff&quot;, &quot;TimeUS,AOA,SSA&quot;, &quot;sdd&quot;, &quot;F00&quot; , true }, \
+    { LOG_ATTITUDE_MSG, sizeof(<ref refid="structlog__Attitude" kindref="compound">log_Attitude</ref>),\
+        &quot;ATT&quot;, &quot;QffffffB&quot;, &quot;TimeUS,DesRoll,Roll,DesPitch,Pitch,DesYaw,Yaw,AEKF&quot;, &quot;sddddhh-&quot;, &quot;F000000-&quot; , true }, \
+    { LOG_ORGN_MSG, sizeof(<ref refid="structlog__ORGN" kindref="compound">log_ORGN</ref>), \
+        &quot;ORGN&quot;,&quot;QBLLe&quot;,&quot;TimeUS,Type,Lat,Lng,Alt&quot;, &quot;s#DUm&quot;, &quot;F-GGB&quot; }, \
+    { LOG_POS_MSG, sizeof(<ref refid="structlog__POS" kindref="compound">log_POS</ref>), \
+        &quot;POS&quot;,&quot;QLLfff&quot;,&quot;TimeUS,Lat,Lng,Alt,RelHomeAlt,RelOriginAlt&quot;, &quot;sDUmmm&quot;, &quot;FGG000&quot; , true }, \
+    { LOG_ATSC_MSG, sizeof(<ref refid="structlog__ATSC" kindref="compound">log_ATSC</ref>), \
+        &quot;ATSC&quot;, &quot;Qfffffffff&quot;,  &quot;TimeUS,AngPScX,AngPScY,AngPScZ,PDScX,PDScY,PDScZ,IScX,IScY,IScZ&quot;, &quot;s---------&quot;, &quot;F000000000&quot; , true }, \
+    { LOG_VIDEO_STABILISATION_MSG, sizeof(<ref refid="structlog__Video__Stabilisation" kindref="compound">log_Video_Stabilisation</ref>), \
+        &quot;VSTB&quot;, &quot;Qffffffffff&quot;,  &quot;TimeUS,GyrX,GyrY,GyrZ,AccX,AccY,AccZ,Q1,Q2,Q3,Q4&quot;, &quot;sEEEooo----&quot;, &quot;F0000000000&quot; },</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_AHRS/LogStructure.h" line="164" column="9" bodyfile="/home/ywm/ardupilot/libraries/AP_AHRS/LogStructure.h" bodystart="164" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="2"><highlight class="normal"></highlight></codeline>
+<codeline lineno="3"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;AP_Logger/LogStructure.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight></codeline>
+<codeline lineno="5" refid="AP__AHRS_2LogStructure_8h_1a4da879672c0699bf40e88dfffddd9869" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LOG_IDS_FROM_AHRS<sp/>\</highlight></codeline>
+<codeline lineno="6"><highlight class="preprocessor"><sp/><sp/><sp/><sp/>LOG_AHR2_MSG,<sp/>\</highlight></codeline>
+<codeline lineno="7"><highlight class="preprocessor"><sp/><sp/><sp/><sp/>LOG_AOA_SSA_MSG,<sp/>\</highlight></codeline>
+<codeline lineno="8"><highlight class="preprocessor"><sp/><sp/><sp/><sp/>LOG_ATTITUDE_MSG,<sp/>\</highlight></codeline>
+<codeline lineno="9"><highlight class="preprocessor"><sp/><sp/><sp/><sp/>LOG_ORGN_MSG,<sp/>\</highlight></codeline>
+<codeline lineno="10"><highlight class="preprocessor"><sp/><sp/><sp/><sp/>LOG_POS_MSG,<sp/>\</highlight></codeline>
+<codeline lineno="11"><highlight class="preprocessor"><sp/><sp/><sp/><sp/>LOG_RATE_MSG,<sp/>\</highlight></codeline>
+<codeline lineno="12"><highlight class="preprocessor"><sp/><sp/><sp/><sp/>LOG_ATSC_MSG</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"></highlight></codeline>
+<codeline lineno="14"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@LoggerMessage:<sp/>AHR2</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="15"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Description:<sp/>Backup<sp/>AHRS<sp/>data</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="16"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>TimeUS:<sp/>Time<sp/>since<sp/>system<sp/>startup</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>Roll:<sp/>Estimated<sp/>roll</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="18"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>Pitch:<sp/>Estimated<sp/>pitch</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>Yaw:<sp/>Estimated<sp/>yaw</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="20"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>Alt:<sp/>Estimated<sp/>altitude</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="21"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>Lat:<sp/>Estimated<sp/>latitude</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="22"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>Lng:<sp/>Estimated<sp/>longitude</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="23"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>Q1:<sp/>Estimated<sp/>attitude<sp/>quaternion<sp/>component<sp/>1</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="24"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>Q2:<sp/>Estimated<sp/>attitude<sp/>quaternion<sp/>component<sp/>2</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="25"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>Q3:<sp/>Estimated<sp/>attitude<sp/>quaternion<sp/>component<sp/>3</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="26"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>Q4:<sp/>Estimated<sp/>attitude<sp/>quaternion<sp/>component<sp/>4</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="27" refid="structlog__AHRS" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">PACKED<sp/><ref refid="structlog__AHRS" kindref="compound">log_AHRS</ref><sp/>{</highlight></codeline>
+<codeline lineno="28" refid="structlog__AHRS_1a1f0597602f8057f163bc504acf7af96d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structlog__AHRS_1a1f0597602f8057f163bc504acf7af96d" kindref="member">LOG_PACKET_HEADER</ref>;</highlight></codeline>
+<codeline lineno="29" refid="structlog__AHRS_1aa823f638db32ae7cc14da9c9514b4a5c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint64_t<sp/><ref refid="structlog__AHRS_1aa823f638db32ae7cc14da9c9514b4a5c" kindref="member">time_us</ref>;</highlight></codeline>
+<codeline lineno="30" refid="structlog__AHRS_1af705af9451478409c42b43f009caf89d" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>int16_t<sp/><ref refid="structlog__AHRS_1af705af9451478409c42b43f009caf89d" kindref="member">roll</ref>;</highlight></codeline>
+<codeline lineno="31" refid="structlog__AHRS_1a9f90f1d61744f11d6367a6d4c430f089" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>int16_t<sp/><ref refid="structlog__AHRS_1a9f90f1d61744f11d6367a6d4c430f089" kindref="member">pitch</ref>;</highlight></codeline>
+<codeline lineno="32" refid="structlog__AHRS_1a80a490fbb759a20c40517218c6063837" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint16_t<sp/><ref refid="structlog__AHRS_1a80a490fbb759a20c40517218c6063837" kindref="member">yaw</ref>;</highlight></codeline>
+<codeline lineno="33" refid="structlog__AHRS_1a388c46eeebc1f6427f2f064f3ee219bf" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="structlog__AHRS_1a388c46eeebc1f6427f2f064f3ee219bf" kindref="member">alt</ref>;</highlight></codeline>
+<codeline lineno="34" refid="structlog__AHRS_1a26005e7db1af10f17d63caa9a972bf76" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>int32_t<sp/><ref refid="structlog__AHRS_1a26005e7db1af10f17d63caa9a972bf76" kindref="member">lat</ref>;</highlight></codeline>
+<codeline lineno="35" refid="structlog__AHRS_1a15a29b948de4806c5dd09fe3ce5627aa" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>int32_t<sp/><ref refid="structlog__AHRS_1a15a29b948de4806c5dd09fe3ce5627aa" kindref="member">lng</ref>;</highlight></codeline>
+<codeline lineno="36" refid="structlog__AHRS_1a236797d40c4b45f7039d63419b58f9f3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="structlog__AHRS_1a236797d40c4b45f7039d63419b58f9f3" kindref="member">q1</ref>,<sp/>q2,<sp/>q3,<sp/>q4;</highlight></codeline>
+<codeline lineno="37"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"></highlight></codeline>
+<codeline lineno="39"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@LoggerMessage:<sp/>AOA</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="40"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Description:<sp/>Angle<sp/>of<sp/>attack<sp/>and<sp/>Side<sp/>Slip<sp/>Angle<sp/>values</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="41"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>TimeUS:<sp/>Time<sp/>since<sp/>system<sp/>startup</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="42"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>AOA:<sp/>Angle<sp/>of<sp/>Attack<sp/>calculated<sp/>from<sp/>airspeed,<sp/>wind<sp/>vector,velocity<sp/>vector<sp/></highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="43"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>SSA:<sp/>Side<sp/>Slip<sp/>Angle<sp/>calculated<sp/>from<sp/>airspeed,<sp/>wind<sp/>vector,velocity<sp/>vector</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="44" refid="structlog__AOA__SSA" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">PACKED<sp/><ref refid="structlog__AOA__SSA" kindref="compound">log_AOA_SSA</ref><sp/>{</highlight></codeline>
+<codeline lineno="45" refid="structlog__AOA__SSA_1ac1048171546efb87471c4c20e9f451a2" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structlog__AOA__SSA_1ac1048171546efb87471c4c20e9f451a2" kindref="member">LOG_PACKET_HEADER</ref>;</highlight></codeline>
+<codeline lineno="46" refid="structlog__AOA__SSA_1a12698183d03fa2056c213ddb1222eaab" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint64_t<sp/><ref refid="structlog__AOA__SSA_1a12698183d03fa2056c213ddb1222eaab" kindref="member">time_us</ref>;</highlight></codeline>
+<codeline lineno="47" refid="structlog__AOA__SSA_1a27200f7305549cd1bd27db0bdcc43c21" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="structlog__AOA__SSA_1a27200f7305549cd1bd27db0bdcc43c21" kindref="member">AOA</ref>;</highlight></codeline>
+<codeline lineno="48" refid="structlog__AOA__SSA_1ac09c0b8bff1fe73c9ea1e32ce9cde133" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="structlog__AOA__SSA_1ac09c0b8bff1fe73c9ea1e32ce9cde133" kindref="member">SSA</ref>;</highlight></codeline>
+<codeline lineno="49"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="50"><highlight class="normal"></highlight></codeline>
+<codeline lineno="51"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@LoggerMessage:<sp/>ATT</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="52"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Description:<sp/>Canonical<sp/>vehicle<sp/>attitude</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="53"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>TimeUS:<sp/>Time<sp/>since<sp/>system<sp/>startup</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="54"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>DesRoll:<sp/>vehicle<sp/>desired<sp/>roll</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="55"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>Roll:<sp/>achieved<sp/>vehicle<sp/>roll</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="56"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>DesPitch:<sp/>vehicle<sp/>desired<sp/>pitch</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="57"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>Pitch:<sp/>achieved<sp/>vehicle<sp/>pitch</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="58"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>DesYaw:<sp/>vehicle<sp/>desired<sp/>yaw</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="59"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>Yaw:<sp/>achieved<sp/>vehicle<sp/>yaw</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="60"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>AEKF:<sp/>active<sp/>EKF<sp/>type</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="61" refid="structlog__Attitude" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">PACKED<sp/><ref refid="structlog__Attitude" kindref="compound">log_Attitude</ref><sp/>{</highlight></codeline>
+<codeline lineno="62" refid="structlog__Attitude_1a1359fd169437a3612e4c70a8a8530392" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structlog__Attitude_1a1359fd169437a3612e4c70a8a8530392" kindref="member">LOG_PACKET_HEADER</ref>;</highlight></codeline>
+<codeline lineno="63" refid="structlog__Attitude_1a8cf4fb27de39cd16c5c098ebe4cb5204" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint64_t<sp/><ref refid="structlog__Attitude_1a8cf4fb27de39cd16c5c098ebe4cb5204" kindref="member">time_us</ref>;</highlight></codeline>
+<codeline lineno="64" refid="structlog__Attitude_1a0599fa067fa944f21f6e0edb3941f981" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="structlog__Attitude_1a0599fa067fa944f21f6e0edb3941f981" kindref="member">control_roll</ref>;</highlight></codeline>
+<codeline lineno="65" refid="structlog__Attitude_1a6726cb668472c6572ed9596be0171ce7" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="structlog__Attitude_1a6726cb668472c6572ed9596be0171ce7" kindref="member">roll</ref>;</highlight></codeline>
+<codeline lineno="66" refid="structlog__Attitude_1aac90dc70ba7b328a9b0f74649a658a3c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="structlog__Attitude_1aac90dc70ba7b328a9b0f74649a658a3c" kindref="member">control_pitch</ref>;</highlight></codeline>
+<codeline lineno="67" refid="structlog__Attitude_1a4285c51c228926cfab67e714987ba310" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="structlog__Attitude_1a4285c51c228926cfab67e714987ba310" kindref="member">pitch</ref>;</highlight></codeline>
+<codeline lineno="68" refid="structlog__Attitude_1a3691baa237053df391b4ae0c9a97e883" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="structlog__Attitude_1a3691baa237053df391b4ae0c9a97e883" kindref="member">control_yaw</ref>;</highlight></codeline>
+<codeline lineno="69" refid="structlog__Attitude_1a431ac4fd8cdd43fa2ee821f37c13825f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="structlog__Attitude_1a431ac4fd8cdd43fa2ee821f37c13825f" kindref="member">yaw</ref>;</highlight></codeline>
+<codeline lineno="70" refid="structlog__Attitude_1a2bae0e170cf1915b0725dbb5f2134d6b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/><sp/><ref refid="structlog__Attitude_1a2bae0e170cf1915b0725dbb5f2134d6b" kindref="member">active</ref>;</highlight></codeline>
+<codeline lineno="71"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="72"><highlight class="normal"></highlight></codeline>
+<codeline lineno="73"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@LoggerMessage:<sp/>ORGN</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="74"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Description:<sp/>Vehicle<sp/>navigation<sp/>origin<sp/>or<sp/>other<sp/>notable<sp/>position</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="75"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>TimeUS:<sp/>Time<sp/>since<sp/>system<sp/>startup</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="76"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>Type:<sp/>Position<sp/>type</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="77"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@FieldValueEnum:<sp/>Type:<sp/>AP_AHRS::LogOriginType</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="78"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>Lat:<sp/>Position<sp/>latitude</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="79"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>Lng:<sp/>Position<sp/>longitude</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="80"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>Alt:<sp/>Position<sp/>altitude</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="81" refid="structlog__ORGN" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">PACKED<sp/><ref refid="structlog__ORGN" kindref="compound">log_ORGN</ref><sp/>{</highlight></codeline>
+<codeline lineno="82" refid="structlog__ORGN_1a91b76165097b18346fefb5b8c4252d5e" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structlog__ORGN_1a91b76165097b18346fefb5b8c4252d5e" kindref="member">LOG_PACKET_HEADER</ref>;</highlight></codeline>
+<codeline lineno="83" refid="structlog__ORGN_1acc4edf627a74002676dcfdde1a12c664" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint64_t<sp/><ref refid="structlog__ORGN_1acc4edf627a74002676dcfdde1a12c664" kindref="member">time_us</ref>;</highlight></codeline>
+<codeline lineno="84" refid="structlog__ORGN_1aaec485468f84f7178cbcb6cbe1eda514" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint8_t<sp/><ref refid="structlog__ORGN_1aaec485468f84f7178cbcb6cbe1eda514" kindref="member">origin_type</ref>;</highlight></codeline>
+<codeline lineno="85" refid="structlog__ORGN_1a7e35c80398621c566d7bd4dc1b906329" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>int32_t<sp/><ref refid="structlog__ORGN_1a7e35c80398621c566d7bd4dc1b906329" kindref="member">latitude</ref>;</highlight></codeline>
+<codeline lineno="86" refid="structlog__ORGN_1aa3b75e4d75c97c1f72604b261ab63330" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>int32_t<sp/><ref refid="structlog__ORGN_1aa3b75e4d75c97c1f72604b261ab63330" kindref="member">longitude</ref>;</highlight></codeline>
+<codeline lineno="87" refid="structlog__ORGN_1ab57e92c19de42756d19905908c3a1f76" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>int32_t<sp/><ref refid="structlog__ORGN_1ab57e92c19de42756d19905908c3a1f76" kindref="member">altitude</ref>;</highlight></codeline>
+<codeline lineno="88"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="89"><highlight class="normal"></highlight></codeline>
+<codeline lineno="90"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@LoggerMessage:<sp/>POS</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="91"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Description:<sp/>Canonical<sp/>vehicle<sp/>position</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="92"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>TimeUS:<sp/>Time<sp/>since<sp/>system<sp/>startup</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="93"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>Lat:<sp/>Canonical<sp/>vehicle<sp/>latitude</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="94"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>Lng:<sp/>Canonical<sp/>vehicle<sp/>longitude</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="95"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>Alt:<sp/>Canonical<sp/>vehicle<sp/>altitude</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="96"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>RelHomeAlt:<sp/>Canonical<sp/>vehicle<sp/>altitude<sp/>relative<sp/>to<sp/>home</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="97"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>RelOriginAlt:<sp/>Canonical<sp/>vehicle<sp/>altitude<sp/>relative<sp/>to<sp/>navigation<sp/>origin</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="98" refid="structlog__POS" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">PACKED<sp/><ref refid="structlog__POS" kindref="compound">log_POS</ref><sp/>{</highlight></codeline>
+<codeline lineno="99" refid="structlog__POS_1ad11c5922f269c91071ca7cc3bb41ec4a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structlog__POS_1ad11c5922f269c91071ca7cc3bb41ec4a" kindref="member">LOG_PACKET_HEADER</ref>;</highlight></codeline>
+<codeline lineno="100" refid="structlog__POS_1a61288c3eda570f76c338e45409c6518c" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint64_t<sp/><ref refid="structlog__POS_1a61288c3eda570f76c338e45409c6518c" kindref="member">time_us</ref>;</highlight></codeline>
+<codeline lineno="101" refid="structlog__POS_1a3bff439a4542b923744cd37f2ed92b20" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>int32_t<sp/><ref refid="structlog__POS_1a3bff439a4542b923744cd37f2ed92b20" kindref="member">lat</ref>;</highlight></codeline>
+<codeline lineno="102" refid="structlog__POS_1a509b61ffacf3ffbf469259d8a8c029cd" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>int32_t<sp/><ref refid="structlog__POS_1a509b61ffacf3ffbf469259d8a8c029cd" kindref="member">lng</ref>;</highlight></codeline>
+<codeline lineno="103" refid="structlog__POS_1ad0e6cc1c126aaa580f8197678be49d24" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="structlog__POS_1ad0e6cc1c126aaa580f8197678be49d24" kindref="member">alt</ref>;</highlight></codeline>
+<codeline lineno="104" refid="structlog__POS_1ae7e90a1570dfbb8008381d25320b7161" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="structlog__POS_1ae7e90a1570dfbb8008381d25320b7161" kindref="member">rel_home_alt</ref>;</highlight></codeline>
+<codeline lineno="105" refid="structlog__POS_1aa16c6e13ef7a112bcdec31afa38fd0a5" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="structlog__POS_1aa16c6e13ef7a112bcdec31afa38fd0a5" kindref="member">rel_origin_alt</ref>;</highlight></codeline>
+<codeline lineno="106"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="107"><highlight class="normal"></highlight></codeline>
+<codeline lineno="108"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@LoggerMessage:<sp/>VSTB</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="109"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Description:<sp/>Log<sp/>message<sp/>for<sp/>video<sp/>stabilisation<sp/>software<sp/>such<sp/>as<sp/>Gyroflow</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="110"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>TimeUS:<sp/>Time<sp/>since<sp/>system<sp/>startup</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="111"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>GyrX:<sp/>measured<sp/>rotation<sp/>rate<sp/>about<sp/>X<sp/>axis</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="112"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>GyrY:<sp/>measured<sp/>rotation<sp/>rate<sp/>about<sp/>Y<sp/>axis</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="113"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>GyrZ:<sp/>measured<sp/>rotation<sp/>rate<sp/>about<sp/>Z<sp/>axis</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="114"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>AccX:<sp/>acceleration<sp/>along<sp/>X<sp/>axis</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="115"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>AccY:<sp/>acceleration<sp/>along<sp/>Y<sp/>axis</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="116"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>AccZ:<sp/>acceleration<sp/>along<sp/>Z<sp/>axis</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="117"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>Q1:<sp/>Estimated<sp/>attitude<sp/>quaternion<sp/>component<sp/>1</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="118"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>Q2:<sp/>Estimated<sp/>attitude<sp/>quaternion<sp/>component<sp/>2</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="119"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>Q3:<sp/>Estimated<sp/>attitude<sp/>quaternion<sp/>component<sp/>3</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="120"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>Q4:<sp/>Estimated<sp/>attitude<sp/>quaternion<sp/>component<sp/>4</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="121"><highlight class="normal"></highlight></codeline>
+<codeline lineno="122" refid="structlog__Video__Stabilisation" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">PACKED<sp/><ref refid="structlog__Video__Stabilisation" kindref="compound">log_Video_Stabilisation</ref><sp/>{</highlight></codeline>
+<codeline lineno="123" refid="structlog__Video__Stabilisation_1a5c03a9407f1cee9b323fd2a6e92ff270" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structlog__Video__Stabilisation_1a5c03a9407f1cee9b323fd2a6e92ff270" kindref="member">LOG_PACKET_HEADER</ref>;</highlight></codeline>
+<codeline lineno="124" refid="structlog__Video__Stabilisation_1aa840a6a699517e3ff5c92f39094f64f4" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint64_t<sp/><ref refid="structlog__Video__Stabilisation_1aa840a6a699517e3ff5c92f39094f64f4" kindref="member">time_us</ref>;</highlight></codeline>
+<codeline lineno="125" refid="structlog__Video__Stabilisation_1a427392483f963dd69a783d360223b70a" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="structlog__Video__Stabilisation_1a427392483f963dd69a783d360223b70a" kindref="member">gyro_x</ref>;</highlight></codeline>
+<codeline lineno="126" refid="structlog__Video__Stabilisation_1a2cebb9dbd65f25c0218c6b7a3f210e5b" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="structlog__Video__Stabilisation_1a2cebb9dbd65f25c0218c6b7a3f210e5b" kindref="member">gyro_y</ref>;</highlight></codeline>
+<codeline lineno="127" refid="structlog__Video__Stabilisation_1a93f88631a62b1dcb6711ed6e80f92efc" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="structlog__Video__Stabilisation_1a93f88631a62b1dcb6711ed6e80f92efc" kindref="member">gyro_z</ref>;</highlight></codeline>
+<codeline lineno="128" refid="structlog__Video__Stabilisation_1a01c9fc6f8d872ccd0dbb2c4aa8110e42" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="structlog__Video__Stabilisation_1a01c9fc6f8d872ccd0dbb2c4aa8110e42" kindref="member">accel_x</ref>;</highlight></codeline>
+<codeline lineno="129" refid="structlog__Video__Stabilisation_1a3dc4d6cea500a2f775a99711443c7ca1" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="structlog__Video__Stabilisation_1a3dc4d6cea500a2f775a99711443c7ca1" kindref="member">accel_y</ref>;</highlight></codeline>
+<codeline lineno="130" refid="structlog__Video__Stabilisation_1ae196ea8519be7bd54a25f7b3a1609e87" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="structlog__Video__Stabilisation_1ae196ea8519be7bd54a25f7b3a1609e87" kindref="member">accel_z</ref>;</highlight></codeline>
+<codeline lineno="131" refid="structlog__Video__Stabilisation_1a20b1226d640fa75220d8f7ff3324b5ce" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="structlog__Video__Stabilisation_1a20b1226d640fa75220d8f7ff3324b5ce" kindref="member">Q1</ref>;</highlight></codeline>
+<codeline lineno="132" refid="structlog__Video__Stabilisation_1ab10788607a90682da2e87179ac74624f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="structlog__Video__Stabilisation_1ab10788607a90682da2e87179ac74624f" kindref="member">Q2</ref>;</highlight></codeline>
+<codeline lineno="133" refid="structlog__Video__Stabilisation_1a0598df4d6906607c90781380c2ef3ffa" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="structlog__Video__Stabilisation_1a0598df4d6906607c90781380c2ef3ffa" kindref="member">Q3</ref>;</highlight></codeline>
+<codeline lineno="134" refid="structlog__Video__Stabilisation_1a0afcd125f5122113c0012841d1846091" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="structlog__Video__Stabilisation_1a0afcd125f5122113c0012841d1846091" kindref="member">Q4</ref>;</highlight></codeline>
+<codeline lineno="135"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="136"><highlight class="normal"></highlight></codeline>
+<codeline lineno="137"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@LoggerMessage:<sp/>ATSC</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="138"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Description:<sp/>Scale<sp/>factors<sp/>for<sp/>attitude<sp/>controller</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="139"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>TimeUS:<sp/>Time<sp/>since<sp/>system<sp/>startup</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="140"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>AngPScX:<sp/>Angle<sp/>P<sp/>scale<sp/>X</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="141"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>AngPScY:<sp/>Angle<sp/>P<sp/>scale<sp/>Y</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="142"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>AngPScZ:<sp/>Angle<sp/>P<sp/>scale<sp/>Z</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="143"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>PDScX:<sp/>PD<sp/>scale<sp/>X</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="144"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>PDScY:<sp/>PD<sp/>scale<sp/>Y</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="145"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>PDScZ:<sp/>PD<sp/>scale<sp/>Z</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="146"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>IScX:<sp/>I<sp/>scale<sp/>X</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="147"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>IScY:<sp/>I<sp/>scale<sp/>Y</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="148"><highlight class="normal"></highlight><highlight class="comment">//<sp/>@Field:<sp/>IScZ:<sp/>I<sp/>scale<sp/>Z</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="149" refid="structlog__ATSC" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">struct<sp/></highlight><highlight class="normal">PACKED<sp/><ref refid="structlog__ATSC" kindref="compound">log_ATSC</ref><sp/>{</highlight></codeline>
+<codeline lineno="150" refid="structlog__ATSC_1a225492bb00d3d3c2ad4bfda1a616ed74" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="structlog__ATSC_1a225492bb00d3d3c2ad4bfda1a616ed74" kindref="member">LOG_PACKET_HEADER</ref>;</highlight></codeline>
+<codeline lineno="151" refid="structlog__ATSC_1afd4fb89a4f7e45e21ee676cc0a1f4723" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/>uint64_t<sp/><ref refid="structlog__ATSC_1afd4fb89a4f7e45e21ee676cc0a1f4723" kindref="member">time_us</ref>;</highlight></codeline>
+<codeline lineno="152" refid="structlog__ATSC_1a691d668a265d119ee0b7709f5898d039" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="structlog__ATSC_1a691d668a265d119ee0b7709f5898d039" kindref="member">scaleP_x</ref>;</highlight></codeline>
+<codeline lineno="153" refid="structlog__ATSC_1a08b023116603d467bd97ea2e488df6b4" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="structlog__ATSC_1a08b023116603d467bd97ea2e488df6b4" kindref="member">scaleP_y</ref>;</highlight></codeline>
+<codeline lineno="154" refid="structlog__ATSC_1add078ad50189340f2d81cbbd0bb0b4ce" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="structlog__ATSC_1add078ad50189340f2d81cbbd0bb0b4ce" kindref="member">scaleP_z</ref>;</highlight></codeline>
+<codeline lineno="155" refid="structlog__ATSC_1a8999ae776b67d836ffd8aaebc3dd3022" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="structlog__ATSC_1a8999ae776b67d836ffd8aaebc3dd3022" kindref="member">scalePD_x</ref>;</highlight></codeline>
+<codeline lineno="156" refid="structlog__ATSC_1a800b1da22c5d6c22577921e3d7a99ef9" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="structlog__ATSC_1a800b1da22c5d6c22577921e3d7a99ef9" kindref="member">scalePD_y</ref>;</highlight></codeline>
+<codeline lineno="157" refid="structlog__ATSC_1ab55264578fb7e56391d73c8b91d29e71" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="structlog__ATSC_1ab55264578fb7e56391d73c8b91d29e71" kindref="member">scalePD_z</ref>;</highlight></codeline>
+<codeline lineno="158" refid="structlog__ATSC_1a554fb92122c27656a97a5360ea2087d2" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="structlog__ATSC_1a554fb92122c27656a97a5360ea2087d2" kindref="member">scaleI_x</ref>;</highlight></codeline>
+<codeline lineno="159" refid="structlog__ATSC_1af0ed384fe8bda427f207bd024a5f8eb3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="structlog__ATSC_1af0ed384fe8bda427f207bd024a5f8eb3" kindref="member">scaleI_y</ref>;</highlight></codeline>
+<codeline lineno="160" refid="structlog__ATSC_1aea4a155521e1b9ae282bfe0daf677764" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/><ref refid="structlog__ATSC_1aea4a155521e1b9ae282bfe0daf677764" kindref="member">scaleI_z</ref>;</highlight></codeline>
+<codeline lineno="161"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="162"><highlight class="normal"></highlight></codeline>
+<codeline lineno="163"><highlight class="normal"></highlight></codeline>
+<codeline lineno="164" refid="AP__AHRS_2LogStructure_8h_1a2eeda9fbc56db3b13ddfe72a93b17c02" refkind="member"><highlight class="normal"></highlight><highlight class="preprocessor">#define<sp/>LOG_STRUCTURE_FROM_AHRS<sp/>\</highlight></codeline>
+<codeline lineno="165"><highlight class="preprocessor"><sp/><sp/><sp/><sp/>{<sp/>LOG_AHR2_MSG,<sp/>sizeof(log_AHRS),<sp/>\</highlight></codeline>
+<codeline lineno="166"><highlight class="preprocessor"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&quot;AHR2&quot;</highlight><highlight class="normal">,&quot;QccCfLLffff&quot;,&quot;TimeUS,Roll,Pitch,Yaw,Alt,Lat,Lng,Q1,Q2,Q3,Q4&quot;,&quot;sddhmDU----&quot;,<sp/>&quot;FBBB0GG----&quot;<sp/>,<sp/>true<sp/>},<sp/>\</highlight></codeline>
+<codeline lineno="167"><highlight class="normal"><sp/><sp/><sp/><sp/>{<sp/>LOG_AOA_SSA_MSG,<sp/>sizeof(log_AOA_SSA),<sp/>\</highlight></codeline>
+<codeline lineno="168"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&quot;AOA&quot;,<sp/>&quot;Qff&quot;,<sp/>&quot;TimeUS,AOA,SSA&quot;,<sp/>&quot;sdd&quot;,<sp/>&quot;F00&quot;<sp/>,<sp/>true<sp/>},<sp/>\</highlight></codeline>
+<codeline lineno="169"><highlight class="normal"><sp/><sp/><sp/><sp/>{<sp/>LOG_ATTITUDE_MSG,<sp/>sizeof(log_Attitude),\</highlight></codeline>
+<codeline lineno="170"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&quot;ATT&quot;,<sp/>&quot;QffffffB&quot;,<sp/>&quot;TimeUS,DesRoll,Roll,DesPitch,Pitch,DesYaw,Yaw,AEKF&quot;,<sp/>&quot;sddddhh-&quot;,<sp/>&quot;F000000-&quot;<sp/>,<sp/>true<sp/>},<sp/>\</highlight></codeline>
+<codeline lineno="171"><highlight class="normal"><sp/><sp/><sp/><sp/>{<sp/>LOG_ORGN_MSG,<sp/>sizeof(log_ORGN),<sp/>\</highlight></codeline>
+<codeline lineno="172"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&quot;ORGN&quot;,&quot;QBLLe&quot;,&quot;TimeUS,Type,Lat,Lng,Alt&quot;,<sp/>&quot;s#DUm&quot;,<sp/>&quot;F-GGB&quot;<sp/>},<sp/>\</highlight></codeline>
+<codeline lineno="173"><highlight class="normal"><sp/><sp/><sp/><sp/>{<sp/>LOG_POS_MSG,<sp/>sizeof(log_POS),<sp/>\</highlight></codeline>
+<codeline lineno="174"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&quot;POS&quot;,&quot;QLLfff&quot;,&quot;TimeUS,Lat,Lng,Alt,RelHomeAlt,RelOriginAlt&quot;,<sp/>&quot;sDUmmm&quot;,<sp/>&quot;FGG000&quot;<sp/>,<sp/>true<sp/>},<sp/>\</highlight></codeline>
+<codeline lineno="175"><highlight class="normal"><sp/><sp/><sp/><sp/>{<sp/>LOG_ATSC_MSG,<sp/>sizeof(log_ATSC),<sp/>\</highlight></codeline>
+<codeline lineno="176"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&quot;ATSC&quot;,<sp/>&quot;Qfffffffff&quot;,<sp/><sp/>&quot;TimeUS,AngPScX,AngPScY,AngPScZ,PDScX,PDScY,PDScZ,IScX,IScY,IScZ&quot;,<sp/>&quot;s---------&quot;,<sp/>&quot;F000000000&quot;<sp/>,<sp/>true<sp/>},<sp/>\</highlight></codeline>
+<codeline lineno="177"><highlight class="normal"><sp/><sp/><sp/><sp/>{<sp/>LOG_VIDEO_STABILISATION_MSG,<sp/>sizeof(log_Video_Stabilisation),<sp/>\</highlight></codeline>
+<codeline lineno="178"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>&quot;VSTB&quot;,<sp/>&quot;Qffffffffff&quot;,<sp/><sp/>&quot;TimeUS,GyrX,GyrY,GyrZ,AccX,AccY,AccZ,Q1,Q2,Q3,Q4&quot;,<sp/>&quot;sEEEooo----&quot;,<sp/>&quot;F0000000000&quot;<sp/>},</highlight></codeline>
+<codeline lineno="179"><highlight class="normal"></highlight></codeline>
+    </programlisting>
+    <location file="/home/ywm/ardupilot/libraries/AP_AHRS/LogStructure.h"/>
+  </compounddef>
+</doxygen>

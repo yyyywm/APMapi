@@ -1,0 +1,1885 @@
+\hypertarget{classAP__GPS}{}\doxysection{AP\+\_\+\+GPS Class Reference}
+\label{classAP__GPS}\index{AP\_GPS@{AP\_GPS}}
+
+
+{\ttfamily \#include $<$AP\+\_\+\+GPS.\+h$>$}
+
+\doxysubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structAP__GPS_1_1detect__state}{detect\+\_\+state}}
+\item 
+struct \mbox{\hyperlink{structAP__GPS_1_1GPS__State}{GPS\+\_\+\+State}}
+\item 
+struct \mbox{\hyperlink{structAP__GPS_1_1GPS__timing}{GPS\+\_\+timing}}
+\item 
+class \mbox{\hyperlink{classAP__GPS_1_1Params}{Params}}
+\item 
+struct \mbox{\hyperlink{structAP__GPS_1_1rtcm__buffer}{rtcm\+\_\+buffer}}
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+enum \mbox{\hyperlink{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6}{GPS\+\_\+\+Type}} \{ \newline
+\mbox{\hyperlink{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6acb925988f6661c9552b576d7078f8ca1}{GPS\+\_\+\+TYPE\+\_\+\+NONE}} = 0
+, \mbox{\hyperlink{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6a316eaa99b513960bd73ffc65f3ce94d3}{GPS\+\_\+\+TYPE\+\_\+\+AUTO}} = 1
+, \mbox{\hyperlink{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6afb53d6f3afb17c9ce056c2ce4dbfad79}{GPS\+\_\+\+TYPE\+\_\+\+UBLOX}} = 2
+, \mbox{\hyperlink{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6ae7f79347a000fb1cf52a29057a14c77d}{GPS\+\_\+\+TYPE\+\_\+\+NMEA}} = 5
+, \newline
+\mbox{\hyperlink{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6a1f0ab654d6f0fbe978f0f35438c04734}{GPS\+\_\+\+TYPE\+\_\+\+SIRF}} = 6
+, \mbox{\hyperlink{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6a09943533b34b8f6a3981a11329270230}{GPS\+\_\+\+TYPE\+\_\+\+HIL}} = 7
+, \mbox{\hyperlink{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6a755a5b90129ac93c5b947fd0430252aa}{GPS\+\_\+\+TYPE\+\_\+\+SBP}} = 8
+, \mbox{\hyperlink{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6aefdd545e85fc6611b1678e42cef8c0a1}{GPS\+\_\+\+TYPE\+\_\+\+UAVCAN}} = 9
+, \newline
+\mbox{\hyperlink{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6a18e7fef3055b02873f12983bd9c8b350}{GPS\+\_\+\+TYPE\+\_\+\+SBF}} = 10
+, \mbox{\hyperlink{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6a76a222d514c32a4bc7cb319b4572bb41}{GPS\+\_\+\+TYPE\+\_\+\+GSOF}} = 11
+, \mbox{\hyperlink{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6a9df7e102648dfe6247fc3390099c8e26}{GPS\+\_\+\+TYPE\+\_\+\+ERB}} = 13
+, \mbox{\hyperlink{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6ac02030cdc32f8c77fa5d3109f22ff324}{GPS\+\_\+\+TYPE\+\_\+\+MAV}} = 14
+, \newline
+\mbox{\hyperlink{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6a77521927cbe6149568d69e29b685fbcf}{GPS\+\_\+\+TYPE\+\_\+\+NOVA}} = 15
+, \mbox{\hyperlink{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6aa1216166deed216b7c367a3699b5aaf4}{GPS\+\_\+\+TYPE\+\_\+\+HEMI}} = 16
+, \mbox{\hyperlink{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6ac321f1a72ca71dcb3422583d70c338ae}{GPS\+\_\+\+TYPE\+\_\+\+UBLOX\+\_\+\+RTK\+\_\+\+BASE}} = 17
+, \mbox{\hyperlink{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6abcc48ceaf7bbb31d8a796680e1eb2bcc}{GPS\+\_\+\+TYPE\+\_\+\+UBLOX\+\_\+\+RTK\+\_\+\+ROVER}} = 18
+, \newline
+\mbox{\hyperlink{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6a9a591d38b406c75aa871f4632279b6ad}{GPS\+\_\+\+TYPE\+\_\+\+MSP}} = 19
+, \mbox{\hyperlink{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6a10288fb5254e0a5262cacc161cd70426}{GPS\+\_\+\+TYPE\+\_\+\+ALLYSTAR}} = 20
+, \mbox{\hyperlink{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6afc359305d346f6372b5a3a3278c0321f}{GPS\+\_\+\+TYPE\+\_\+\+EXTERNAL\+\_\+\+AHRS}} = 21
+, \mbox{\hyperlink{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6a41f46a7db0fc59a625550b9afb7ccbd8}{GPS\+\_\+\+TYPE\+\_\+\+UAVCAN\+\_\+\+RTK\+\_\+\+BASE}} = 22
+, \newline
+\mbox{\hyperlink{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6a6ce0728581a630cd12a7fb984dbf97a8}{GPS\+\_\+\+TYPE\+\_\+\+UAVCAN\+\_\+\+RTK\+\_\+\+ROVER}} = 23
+, \mbox{\hyperlink{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6a7de5228d3f6ae69c3d7df069fac0317d}{GPS\+\_\+\+TYPE\+\_\+\+UNICORE\+\_\+\+NMEA}} = 24
+, \mbox{\hyperlink{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6a4dad9018fe431987a8ed18081bcc92a3}{GPS\+\_\+\+TYPE\+\_\+\+UNICORE\+\_\+\+MOVINGBASE\+\_\+\+NMEA}} = 25
+, \mbox{\hyperlink{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6a99a7d3598332932a553a6e03d0a86b24}{GPS\+\_\+\+TYPE\+\_\+\+SBF\+\_\+\+DUAL\+\_\+\+ANTENNA}} = 26
+ \}
+\item 
+enum \mbox{\hyperlink{classAP__GPS_a7409121ce557236dce2fd541309af5fc}{GPS\+\_\+\+Status}} \{ \newline
+\mbox{\hyperlink{classAP__GPS_a7409121ce557236dce2fd541309af5fca5eba95d16dc0519820e356de7be1362d}{NO\+\_\+\+GPS}} = 0
+, \mbox{\hyperlink{classAP__GPS_a7409121ce557236dce2fd541309af5fca4166c675325c7b3e3e83c7c3ec1fbafb}{NO\+\_\+\+FIX}} = 1
+, \mbox{\hyperlink{classAP__GPS_a7409121ce557236dce2fd541309af5fca039c0783250f3296425dfc7b53bbdbff}{GPS\+\_\+\+OK\+\_\+\+FIX\+\_\+2D}} = 2
+, \mbox{\hyperlink{classAP__GPS_a7409121ce557236dce2fd541309af5fca3ea1cd30c63cf65db4a124bcd4b9fbdb}{GPS\+\_\+\+OK\+\_\+\+FIX\+\_\+3D}} = 3
+, \newline
+\mbox{\hyperlink{classAP__GPS_a7409121ce557236dce2fd541309af5fca70ff28e0bee1ab6c0b129b76b9fa7fc0}{GPS\+\_\+\+OK\+\_\+\+FIX\+\_\+3\+D\+\_\+\+DGPS}} = 4
+, \mbox{\hyperlink{classAP__GPS_a7409121ce557236dce2fd541309af5fcace8880546698f0209a3862137c76fd99}{GPS\+\_\+\+OK\+\_\+\+FIX\+\_\+3\+D\+\_\+\+RTK\+\_\+\+FLOAT}} = 5
+, \mbox{\hyperlink{classAP__GPS_a7409121ce557236dce2fd541309af5fcad9d2de41647dead30787d7b4f0c81539}{GPS\+\_\+\+OK\+\_\+\+FIX\+\_\+3\+D\+\_\+\+RTK\+\_\+\+FIXED}} = 6
+ \}
+\item 
+enum \mbox{\hyperlink{classAP__GPS_a179402b21d5a04e49f39c9760664fb78}{GPS\+\_\+\+Engine\+\_\+\+Setting}} \{ \newline
+\mbox{\hyperlink{classAP__GPS_a179402b21d5a04e49f39c9760664fb78a662c89bc334e0412159753cae220890d}{GPS\+\_\+\+ENGINE\+\_\+\+NONE}} = -\/1
+, \mbox{\hyperlink{classAP__GPS_a179402b21d5a04e49f39c9760664fb78a6f8aa0a7fb6053dda71af71da3188f3e}{GPS\+\_\+\+ENGINE\+\_\+\+PORTABLE}} = 0
+, \mbox{\hyperlink{classAP__GPS_a179402b21d5a04e49f39c9760664fb78a987b91d22c867f32d8205de3d5d7fe2c}{GPS\+\_\+\+ENGINE\+\_\+\+STATIONARY}} = 2
+, \mbox{\hyperlink{classAP__GPS_a179402b21d5a04e49f39c9760664fb78a747aa4664d4689445d99615444787f66}{GPS\+\_\+\+ENGINE\+\_\+\+PEDESTRIAN}} = 3
+, \newline
+\mbox{\hyperlink{classAP__GPS_a179402b21d5a04e49f39c9760664fb78a5da261ecd9f7c7a351f962555758598e}{GPS\+\_\+\+ENGINE\+\_\+\+AUTOMOTIVE}} = 4
+, \mbox{\hyperlink{classAP__GPS_a179402b21d5a04e49f39c9760664fb78ab46f15fb7d52483cac5034dcb33a8e99}{GPS\+\_\+\+ENGINE\+\_\+\+SEA}} = 5
+, \mbox{\hyperlink{classAP__GPS_a179402b21d5a04e49f39c9760664fb78a2c2ab2ed8f7b82b59c044f13c58ef15f}{GPS\+\_\+\+ENGINE\+\_\+\+AIRBORNE\+\_\+1G}} = 6
+, \mbox{\hyperlink{classAP__GPS_a179402b21d5a04e49f39c9760664fb78a4c84b929a07bce4a2232139005ab20bb}{GPS\+\_\+\+ENGINE\+\_\+\+AIRBORNE\+\_\+2G}} = 7
+, \newline
+\mbox{\hyperlink{classAP__GPS_a179402b21d5a04e49f39c9760664fb78a32388f28bad39f1ac514a10a8a3f5279}{GPS\+\_\+\+ENGINE\+\_\+\+AIRBORNE\+\_\+4G}} = 8
+ \}
+\item 
+enum \mbox{\hyperlink{classAP__GPS_acc9bc07dad20bdf5614079acb8038872}{GPS\+\_\+\+Role}} \{ \mbox{\hyperlink{classAP__GPS_acc9bc07dad20bdf5614079acb8038872af8309024d71439c3287810437cb1957a}{GPS\+\_\+\+ROLE\+\_\+\+NORMAL}}
+, \mbox{\hyperlink{classAP__GPS_acc9bc07dad20bdf5614079acb8038872ae8c20be64a1ba0c14cc5502bd73a8398}{GPS\+\_\+\+ROLE\+\_\+\+MB\+\_\+\+BASE}}
+, \mbox{\hyperlink{classAP__GPS_acc9bc07dad20bdf5614079acb8038872a673a642e61b261538e20b21e3dc16bac}{GPS\+\_\+\+ROLE\+\_\+\+MB\+\_\+\+ROVER}}
+ \}
+\item 
+enum class \mbox{\hyperlink{classAP__GPS_ad4d9eca67de1e324dd4f222b42fab3f3}{Covariance\+Type}} \+: uint8\+\_\+t \{ \mbox{\hyperlink{classAP__GPS_ad4d9eca67de1e324dd4f222b42fab3f3a696b031073e74bf2cb98e5ef201d4aa3}{UNKNOWN}} = 0
+, \mbox{\hyperlink{classAP__GPS_ad4d9eca67de1e324dd4f222b42fab3f3aaba25ddd1d525e43785a6f27a68e8eea}{APPROXIMATED}} = 1
+, \mbox{\hyperlink{classAP__GPS_ad4d9eca67de1e324dd4f222b42fab3f3aa63a4f0acef4f8fe6bf4fda391a2fb98}{DIAGONAL\+\_\+\+KNOWN}} = 2
+, \mbox{\hyperlink{classAP__GPS_ad4d9eca67de1e324dd4f222b42fab3f3a4d917430ea56b9675a5881191990c41a}{KNOWN}} = 3
+ \}
+\item 
+enum class \mbox{\hyperlink{classAP__GPS_ad65d3635f39dadc4affabeacabf7a50b}{SBAS\+\_\+\+Mode}} \+: int8\+\_\+t \{ \mbox{\hyperlink{classAP__GPS_ad65d3635f39dadc4affabeacabf7a50bab9f5c797ebbf55adccdd8539a65a0241}{Disabled}} = 0
+, \mbox{\hyperlink{classAP__GPS_ad65d3635f39dadc4affabeacabf7a50ba00d23a76e43b46dae9ec7aa9dcbebb32}{Enabled}} = 1
+, \mbox{\hyperlink{classAP__GPS_ad65d3635f39dadc4affabeacabf7a50ba310e4ff2c3fcd3dd8570b5ed0f4b410c}{Do\+Not\+Change}} = 2
+ \}
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classAP__GPS_aa64e78056c0899273bae42ac4874b7e0}{AP\+\_\+\+GPS}} ()
+\item 
+\mbox{\hyperlink{classAP__GPS_a9656a6a38e4b97127f4a9641fa7e9ce8}{CLASS\+\_\+\+NO\+\_\+\+COPY}} (\mbox{\hyperlink{classAP__GPS}{AP\+\_\+\+GPS}})
+\item 
+HAL\+\_\+\+Semaphore \& \mbox{\hyperlink{classAP__GPS_abddd26f9404531d1d9bf0d5713bbf680}{get\+\_\+semaphore}} (void)
+\item 
+bool \mbox{\hyperlink{classAP__GPS_a24d322b8d441adf2fbce3f85541bb48f}{is\+\_\+rtk\+\_\+base}} (uint8\+\_\+t instance) const
+\item 
+bool \mbox{\hyperlink{classAP__GPS_a9420cddb87152bbb37f32740403edfff}{is\+\_\+rtk\+\_\+rover}} (uint8\+\_\+t instance) const
+\item 
+void \mbox{\hyperlink{classAP__GPS_ab65ff56d765fbe7ba73614d7c6c93193}{init}} ()
+\begin{DoxyCompactList}\small\item\em Startup initialisation. \end{DoxyCompactList}\item 
+void \mbox{\hyperlink{classAP__GPS_a615de75cd1306ae8ab41c1e216fc5d7e}{set\+\_\+default\+\_\+type\+\_\+for\+\_\+gps1}} (uint8\+\_\+t default\+\_\+type)
+\item 
+void \mbox{\hyperlink{classAP__GPS_afe04427a47ab5e630cb979815abd911e}{update}} (void)
+\item 
+void \mbox{\hyperlink{classAP__GPS_a51331fa30a3661fd1c576bac4c9c834c}{handle\+\_\+msg}} (mavlink\+\_\+channel\+\_\+t chan, const mavlink\+\_\+message\+\_\+t \&msg)
+\item 
+uint8\+\_\+t \mbox{\hyperlink{classAP__GPS_a3d0a0e530c963bb5b7ffaf4eb74faef2}{num\+\_\+sensors}} (void) const
+\item 
+uint8\+\_\+t \mbox{\hyperlink{classAP__GPS_a658c400982bac280ee6d3658bf8c0060}{primary\+\_\+sensor}} (void) const
+\item 
+\mbox{\hyperlink{classAP__GPS_a7409121ce557236dce2fd541309af5fc}{GPS\+\_\+\+Status}} \mbox{\hyperlink{classAP__GPS_ac22b61d2e6cf0b6ff647173ea336de01}{status}} (uint8\+\_\+t instance) const
+\begin{DoxyCompactList}\small\item\em Query GPS status. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classAP__GPS_a7409121ce557236dce2fd541309af5fc}{GPS\+\_\+\+Status}} \mbox{\hyperlink{classAP__GPS_a23a9fce42abaf8f53d5a3f64c84461e7}{status}} (void) const
+\item 
+char \mbox{\hyperlink{classAP__GPS_a1016434fb243fd7ac73d6d83026d1f75}{status\+\_\+onechar}} (void) const
+\item 
+\mbox{\hyperlink{classAP__GPS_a7409121ce557236dce2fd541309af5fc}{GPS\+\_\+\+Status}} \mbox{\hyperlink{classAP__GPS_a12625bc53d5bcca1e07ce2c8e7ac20d6}{highest\+\_\+supported\+\_\+status}} (uint8\+\_\+t instance) const WARN\+\_\+\+IF\+\_\+\+UNUSED
+\item 
+const Location \& \mbox{\hyperlink{classAP__GPS_a14652c171d9c34d23f22f23b1ab04d12}{location}} (uint8\+\_\+t instance) const
+\item 
+const Location \& \mbox{\hyperlink{classAP__GPS_ae1b0d107cbdc490c1a41a452191952ea}{location}} () const
+\item 
+bool \mbox{\hyperlink{classAP__GPS_ada57975b705a9a505d9cfaddc9dee625}{get\+\_\+undulation}} (uint8\+\_\+t instance, float \&undulation) const
+\item 
+bool \mbox{\hyperlink{classAP__GPS_a3491fda4d13c69a912afcbbedeaf9d8d}{get\+\_\+undulation}} (float \&undulation) const
+\item 
+bool \mbox{\hyperlink{classAP__GPS_a32634fda14b879872e3434733dac25ba}{speed\+\_\+accuracy}} (uint8\+\_\+t instance, float \&sacc) const
+\item 
+bool \mbox{\hyperlink{classAP__GPS_a81a1a9992f5513476c34bbbf02838a0a}{speed\+\_\+accuracy}} (float \&sacc) const
+\item 
+bool \mbox{\hyperlink{classAP__GPS_abca09c2218f7fec3eef23679dead41b4}{horizontal\+\_\+accuracy}} (uint8\+\_\+t instance, float \&hacc) const
+\item 
+bool \mbox{\hyperlink{classAP__GPS_ae4c0cd827c23c1541443f75e6f4d0a1d}{horizontal\+\_\+accuracy}} (float \&hacc) const
+\item 
+bool \mbox{\hyperlink{classAP__GPS_afa08eb7c0337c97e2ebab7e7c930423d}{vertical\+\_\+accuracy}} (uint8\+\_\+t instance, float \&vacc) const
+\item 
+bool \mbox{\hyperlink{classAP__GPS_ad812d0867d42fb339786317ff9e747f6}{vertical\+\_\+accuracy}} (float \&vacc) const
+\item 
+\mbox{\hyperlink{classAP__GPS_ad4d9eca67de1e324dd4f222b42fab3f3}{Covariance\+Type}} \mbox{\hyperlink{classAP__GPS_ad2a61d6ab33c3f615359d230e8dcdbf5}{position\+\_\+covariance}} (const uint8\+\_\+t instance, Matrix3f \&cov) const WARN\+\_\+\+IF\+\_\+\+UNUSED
+\item 
+const Vector3f \& \mbox{\hyperlink{classAP__GPS_ac92efd3f6c2ad2af5b59635cb2c8eced}{velocity}} (uint8\+\_\+t instance) const
+\item 
+const Vector3f \& \mbox{\hyperlink{classAP__GPS_a35773018a70f4ded4f2f86b3b513c3a8}{velocity}} () const
+\item 
+float \mbox{\hyperlink{classAP__GPS_ae7f097588dd863d4624f6fec1509e0e6}{ground\+\_\+speed}} (uint8\+\_\+t instance) const
+\item 
+float \mbox{\hyperlink{classAP__GPS_a79f121ff20c9d3fe180f19f89150af4f}{ground\+\_\+speed}} () const
+\item 
+float \mbox{\hyperlink{classAP__GPS_ad72f2b7803a4aa0a90b6fb1ef34b33ae}{ground\+\_\+course}} (uint8\+\_\+t instance) const
+\item 
+float \mbox{\hyperlink{classAP__GPS_aa7e3f1447d7a25eebcc5f06d66cbf395}{ground\+\_\+course}} () const
+\item 
+int32\+\_\+t \mbox{\hyperlink{classAP__GPS_ae4e07a8489e0a7dcb1acbea52c687c0e}{ground\+\_\+course\+\_\+cd}} (uint8\+\_\+t instance) const
+\item 
+int32\+\_\+t \mbox{\hyperlink{classAP__GPS_aebfbb0663d99f6855c8dfd469921a2c3}{ground\+\_\+course\+\_\+cd}} () const
+\item 
+bool \mbox{\hyperlink{classAP__GPS_a8a76f3e0443a24ad11b645d7a765b452}{gps\+\_\+yaw\+\_\+deg}} (uint8\+\_\+t instance, float \&yaw\+\_\+deg, float \&accuracy\+\_\+deg, uint32\+\_\+t \&time\+\_\+ms) const
+\item 
+bool \mbox{\hyperlink{classAP__GPS_a5596183f159ca453178b9bd6143d3511}{gps\+\_\+yaw\+\_\+deg}} (float \&yaw\+\_\+deg, float \&accuracy\+\_\+deg, uint32\+\_\+t \&time\+\_\+ms) const
+\item 
+uint8\+\_\+t \mbox{\hyperlink{classAP__GPS_a5f6209342aaccbfacf35e844fc1d4f51}{num\+\_\+sats}} (uint8\+\_\+t instance) const
+\item 
+uint8\+\_\+t \mbox{\hyperlink{classAP__GPS_ab97af8b3f61b2c16596fd0617bfe93a0}{num\+\_\+sats}} () const
+\item 
+uint32\+\_\+t \mbox{\hyperlink{classAP__GPS_aef3476954ee02c2a53bc9f01f4a9e77c}{time\+\_\+week\+\_\+ms}} (uint8\+\_\+t instance) const
+\item 
+uint32\+\_\+t \mbox{\hyperlink{classAP__GPS_ab6690a9a05471bfb22fc7d171f12b4fc}{time\+\_\+week\+\_\+ms}} () const
+\item 
+uint16\+\_\+t \mbox{\hyperlink{classAP__GPS_af51ce257090ca4e18cd856403609d8ae}{time\+\_\+week}} (uint8\+\_\+t instance) const
+\item 
+uint16\+\_\+t \mbox{\hyperlink{classAP__GPS_a1edd7dcbf000c4d7cc4c2848e5ecf088}{time\+\_\+week}} () const
+\item 
+uint16\+\_\+t \mbox{\hyperlink{classAP__GPS_a7694bd90008b38bf507a902340b39b2d}{get\+\_\+hdop}} (uint8\+\_\+t instance) const
+\item 
+uint16\+\_\+t \mbox{\hyperlink{classAP__GPS_aa6e8517c91f43e38d41af7cf338c8d4f}{get\+\_\+hdop}} () const
+\item 
+uint16\+\_\+t \mbox{\hyperlink{classAP__GPS_a047b5e9ae239ea138ca05635cfa3338e}{get\+\_\+vdop}} (uint8\+\_\+t instance) const
+\item 
+uint16\+\_\+t \mbox{\hyperlink{classAP__GPS_a1673a3811b1c622d90db33b223950557}{get\+\_\+vdop}} () const
+\item 
+uint32\+\_\+t \mbox{\hyperlink{classAP__GPS_a80b6fe2aeb967ce44892c86ef3cd2f8e}{last\+\_\+fix\+\_\+time\+\_\+ms}} (uint8\+\_\+t instance) const
+\item 
+uint32\+\_\+t \mbox{\hyperlink{classAP__GPS_a8501b8d502d21be0e12bfd11db3e7dfe}{last\+\_\+fix\+\_\+time\+\_\+ms}} (void) const
+\item 
+uint32\+\_\+t \mbox{\hyperlink{classAP__GPS_ab17aaad1ae5d8d03fa7812f3ad0ffe00}{last\+\_\+message\+\_\+time\+\_\+ms}} (uint8\+\_\+t instance) const
+\item 
+uint32\+\_\+t \mbox{\hyperlink{classAP__GPS_a704e437c25ef2105580fbbfdaa8f9df4}{last\+\_\+message\+\_\+time\+\_\+ms}} (void) const
+\item 
+uint16\+\_\+t \mbox{\hyperlink{classAP__GPS_af68923cc80df7696e6c2d70f180ef776}{last\+\_\+message\+\_\+delta\+\_\+time\+\_\+ms}} (uint8\+\_\+t instance) const
+\item 
+uint16\+\_\+t \mbox{\hyperlink{classAP__GPS_ab817fb360313c84e12f9ee9bba776e60}{last\+\_\+message\+\_\+delta\+\_\+time\+\_\+ms}} (void) const
+\item 
+bool \mbox{\hyperlink{classAP__GPS_a146f8eb2463bec63f4ee65941a5bc684}{have\+\_\+vertical\+\_\+velocity}} (uint8\+\_\+t instance) const
+\item 
+bool \mbox{\hyperlink{classAP__GPS_adeb2695a00658d267b847fda8d08a5da}{have\+\_\+vertical\+\_\+velocity}} (void) const
+\item 
+bool \mbox{\hyperlink{classAP__GPS_a6ebf50d0af66ca5231bf57042c06c11a}{have\+\_\+gps\+\_\+yaw}} (uint8\+\_\+t instance) const
+\item 
+bool \mbox{\hyperlink{classAP__GPS_a7f7a01767467002a69f952fca557bd5d}{have\+\_\+gps\+\_\+yaw}} (void) const
+\item 
+bool \mbox{\hyperlink{classAP__GPS_a190bec437911b52d02d6b2aa499fb86a}{have\+\_\+gps\+\_\+yaw\+\_\+configured}} (uint8\+\_\+t instance) const
+\item 
+bool \mbox{\hyperlink{classAP__GPS_aaeb8dc7cbdae6534526a00444a53cda1}{get\+\_\+lag}} (uint8\+\_\+t instance, float \&lag\+\_\+sec) const
+\item 
+bool \mbox{\hyperlink{classAP__GPS_a5eee71534f983cc6dfefae631f4b9626}{get\+\_\+lag}} (float \&lag\+\_\+sec) const
+\item 
+const Vector3f \& \mbox{\hyperlink{classAP__GPS_a7647cae1e8f90b75020d3cd6c31470ff}{get\+\_\+antenna\+\_\+offset}} (uint8\+\_\+t instance) const
+\item 
+void \mbox{\hyperlink{classAP__GPS_a27bb197524818a82bd813d22a6b0c1b5}{lock\+\_\+port}} (uint8\+\_\+t instance, bool locked)
+\item 
+void \mbox{\hyperlink{classAP__GPS_a266ef4a39f7a303fc1905bf7f9e4ed09}{send\+\_\+mavlink\+\_\+gps\+\_\+raw}} (mavlink\+\_\+channel\+\_\+t chan)
+\item 
+void \mbox{\hyperlink{classAP__GPS_a559c00ff3bbc1232f68e64d29a892128}{send\+\_\+mavlink\+\_\+gps2\+\_\+raw}} (mavlink\+\_\+channel\+\_\+t chan)
+\item 
+void \mbox{\hyperlink{classAP__GPS_af0ca31342e4c693bf1ef3ec174145963}{send\+\_\+mavlink\+\_\+gps\+\_\+rtk}} (mavlink\+\_\+channel\+\_\+t chan, uint8\+\_\+t inst)
+\item 
+bool \mbox{\hyperlink{classAP__GPS_af7e7cb028cf6709b5df730e47ec65057}{first\+\_\+unconfigured\+\_\+gps}} (uint8\+\_\+t \&instance) const WARN\+\_\+\+IF\+\_\+\+UNUSED
+\item 
+void \mbox{\hyperlink{classAP__GPS_a24ab7def0009b4aa846163e9b9704338}{broadcast\+\_\+first\+\_\+configuration\+\_\+failure\+\_\+reason}} (void) const
+\item 
+bool \mbox{\hyperlink{classAP__GPS_ac2c5a58b9aa31a268047ce499f61f96c}{all\+\_\+consistent}} (float \&distance) const
+\item 
+void \mbox{\hyperlink{classAP__GPS_a0f6a558f34555f38daf4920d4ce87636}{send\+\_\+blob\+\_\+start}} (uint8\+\_\+t instance)
+\item 
+void \mbox{\hyperlink{classAP__GPS_a90b25b2edbb127b22e597a56f2a01e42}{send\+\_\+blob\+\_\+start}} (uint8\+\_\+t instance, const char $\ast$\+\_\+blob, uint16\+\_\+t size)
+\item 
+void \mbox{\hyperlink{classAP__GPS_ad4512e4952aa41566d6afb110e0fd6a1}{send\+\_\+blob\+\_\+update}} (uint8\+\_\+t instance)
+\item 
+uint64\+\_\+t \mbox{\hyperlink{classAP__GPS_ad5311f0750e62e87bc2bb666024028f6}{time\+\_\+epoch\+\_\+usec}} (uint8\+\_\+t instance) const
+\item 
+uint64\+\_\+t \mbox{\hyperlink{classAP__GPS_a13771e63e584a3bca073142b10316c05}{time\+\_\+epoch\+\_\+usec}} (void) const
+\item 
+uint64\+\_\+t \mbox{\hyperlink{classAP__GPS_a138bc706890b5b799ddc3c48e653e78d}{last\+\_\+message\+\_\+epoch\+\_\+usec}} (uint8\+\_\+t instance) const
+\item 
+uint64\+\_\+t \mbox{\hyperlink{classAP__GPS_a0a502425e4595848f264607483c4e1a4}{last\+\_\+message\+\_\+epoch\+\_\+usec}} () const
+\item 
+void \mbox{\hyperlink{classAP__GPS_a08c1c92dfb1d66b6f03babe57d5ebd05}{set\+\_\+log\+\_\+gps\+\_\+bit}} (uint32\+\_\+t bit)
+\item 
+bool \mbox{\hyperlink{classAP__GPS_a7c289e343fd9873111accc9bfa75da47}{is\+\_\+healthy}} (uint8\+\_\+t instance) const
+\item 
+bool \mbox{\hyperlink{classAP__GPS_a48d705a86f6f13cb6fe506c7b93d5262}{is\+\_\+healthy}} (void) const
+\item 
+bool \mbox{\hyperlink{classAP__GPS_ac66632e3a213d12c35d56ae65a3dfa08}{prepare\+\_\+for\+\_\+arming}} (void)
+\item 
+bool \mbox{\hyperlink{classAP__GPS_a0cce1cd8213107c1b17c65d3db4fa7cb}{pre\+\_\+arm\+\_\+checks}} (char failure\+\_\+msg\mbox{[}$\,$\mbox{]}, uint16\+\_\+t failure\+\_\+msg\+\_\+len)
+\item 
+bool \mbox{\hyperlink{classAP__GPS_afeaaca5dc2e03d6adb94588575b012f7}{logging\+\_\+failed}} (void) const
+\item 
+bool \mbox{\hyperlink{classAP__GPS_a79dff9931144a470253b91b204d1afdb}{logging\+\_\+present}} (void) const
+\item 
+bool \mbox{\hyperlink{classAP__GPS_a69448953b5035758f2d32bc78a0a2561}{logging\+\_\+enabled}} (void) const
+\item 
+void \mbox{\hyperlink{classAP__GPS_a4ad5d09166eec5bfc8f1c468aa396876}{force\+\_\+disable}} (bool disable)
+\item 
+void \mbox{\hyperlink{classAP__GPS_a0a1589e1de4441b7ae24aee4fd262396}{set\+\_\+force\+\_\+disable\+\_\+yaw}} (bool disable)
+\item 
+void \mbox{\hyperlink{classAP__GPS_a629018b7be7107c6b6a1a590873a93f0}{handle\+\_\+gps\+\_\+rtcm\+\_\+fragment}} (uint8\+\_\+t flags, const uint8\+\_\+t $\ast$data, uint8\+\_\+t len)
+\item 
+\mbox{\hyperlink{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6}{GPS\+\_\+\+Type}} \mbox{\hyperlink{classAP__GPS_a0101b0a077933c5bcbb15a6d63a03d07}{get\+\_\+type}} (uint8\+\_\+t instance) const
+\item 
+uint32\+\_\+t \mbox{\hyperlink{classAP__GPS_a64dec4a409a0ca00fcb8f7e458ddce1d}{get\+\_\+itow}} (uint8\+\_\+t instance) const
+\item 
+bool \mbox{\hyperlink{classAP__GPS_ae2ad6e24faf807c597055846aae3a98c}{get\+\_\+error\+\_\+codes}} (uint8\+\_\+t instance, uint32\+\_\+t \&error\+\_\+codes) const
+\item 
+bool \mbox{\hyperlink{classAP__GPS_aeb557ff3fc3b4162a390f346af9100ce}{get\+\_\+error\+\_\+codes}} (uint32\+\_\+t \&error\+\_\+codes) const
+\item 
+void \mbox{\hyperlink{classAP__GPS_a20b3824173929aaffa4eba5943e4bf0b}{inject\+\_\+\+MBL\+\_\+data}} (uint8\+\_\+t $\ast$data, uint16\+\_\+t length)
+\item 
+bool \mbox{\hyperlink{classAP__GPS_a046b2b57e8b7eddda8daedb3a6168a98}{get\+\_\+\+Rel\+Pos\+Heading}} (uint32\+\_\+t \&timestamp, float \&rel\+Pos\+Heading, float \&rel\+Pos\+Length, float \&rel\+PosD, float \&acc\+Heading) WARN\+\_\+\+IF\+\_\+\+UNUSED
+\item 
+bool \mbox{\hyperlink{classAP__GPS_a98763c63e4862b42f60a0926c3177413}{get\+\_\+\+RTCMV3}} (const uint8\+\_\+t $\ast$\&bytes, uint16\+\_\+t \&len)
+\item 
+void \mbox{\hyperlink{classAP__GPS_ab6d599f921fc0e7d66221f379de044f6}{clear\+\_\+\+RTCMV3}} ()
+\item 
+void \mbox{\hyperlink{classAP__GPS_a90fd13c4336af3e75e05b23dfa54cb81}{inject\+\_\+data}} (const uint8\+\_\+t $\ast$data, uint16\+\_\+t len)
+\end{DoxyCompactItemize}
+\doxysubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static \mbox{\hyperlink{classAP__GPS}{AP\+\_\+\+GPS}} $\ast$ \mbox{\hyperlink{classAP__GPS_a08d0437767d62a318e59b40cf323a31a}{get\+\_\+singleton}} ()
+\item 
+static uint64\+\_\+t \mbox{\hyperlink{classAP__GPS_a68c0d04e3d5352c21772ac88b140284f}{istate\+\_\+time\+\_\+to\+\_\+epoch\+\_\+ms}} (uint16\+\_\+t gps\+\_\+week, uint32\+\_\+t gps\+\_\+ms)
+\end{DoxyCompactItemize}
+\doxysubsection*{Static Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+static const struct \mbox{\hyperlink{structAP__Param_1_1GroupInfo}{AP\+\_\+\+Param\+::\+Group\+Info}} \mbox{\hyperlink{classAP__GPS_a58a05f48dce64267c71558d39b7917e9}{var\+\_\+info}} \mbox{[}$\,$\mbox{]}
+\end{DoxyCompactItemize}
+\doxysubsection*{Protected Types}
+\begin{DoxyCompactItemize}
+\item 
+enum \mbox{\hyperlink{classAP__GPS_a614930fee589e7a3d53b5adb17df0f3c}{Driver\+Options}} \+: int16\+\_\+t \{ \newline
+\mbox{\hyperlink{classAP__GPS_a614930fee589e7a3d53b5adb17df0f3cabc0aa22f695604e6ee5a23890ed541c0}{UBX\+\_\+\+MBUse\+Uart2}} = (1U $<$$<$ 0U)
+, \mbox{\hyperlink{classAP__GPS_a614930fee589e7a3d53b5adb17df0f3cab088bf003b7dbbcda095da5cf077dc99}{SBF\+\_\+\+Use\+Base\+For\+Yaw}} = (1U $<$$<$ 1U)
+, \mbox{\hyperlink{classAP__GPS_a614930fee589e7a3d53b5adb17df0f3ca445f9c1d140e715f5fe931c2648b621a}{UBX\+\_\+\+Use115200}} = (1U $<$$<$ 2U)
+, \mbox{\hyperlink{classAP__GPS_a614930fee589e7a3d53b5adb17df0f3cad12abbffb4b778053eca0b0ac8596505}{UAVCAN\+\_\+\+MBUse\+Dedicated\+Bus}} = (1 $<$$<$ 3U)
+, \newline
+\mbox{\hyperlink{classAP__GPS_a614930fee589e7a3d53b5adb17df0f3ca67ed3136db413ed3f8dd49225c968101}{Height\+Ellipsoid}} = (1U $<$$<$ 4)
+, \mbox{\hyperlink{classAP__GPS_a614930fee589e7a3d53b5adb17df0f3cad913c4970ad17ae416ea927344161ca6}{GPSL5\+Health\+Override}} = (1U $<$$<$ 5)
+, \mbox{\hyperlink{classAP__GPS_a614930fee589e7a3d53b5adb17df0f3ca1094a76c0752e8d8280511f69360dae2}{Always\+RTCMDecode}} = (1U $<$$<$ 6)
+, \mbox{\hyperlink{classAP__GPS_a614930fee589e7a3d53b5adb17df0f3ca3bbfb0578f308e855b286ee6b388fcd2}{Disable\+RTCMDecode}} = (1U $<$$<$ 7)
+, \newline
+\mbox{\hyperlink{classAP__GPS_a614930fee589e7a3d53b5adb17df0f3caa286c1581f5b855a40bbf709c5b18e0b}{Force\+UBXConfig\+V2}} = (1U $<$$<$ 8U)
+ \}
+\end{DoxyCompactItemize}
+\doxysubsection*{Protected Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+bool \mbox{\hyperlink{classAP__GPS_a52cd545a207e6b79f44db5b7f2ff6969}{option\+\_\+set}} (const \mbox{\hyperlink{classAP__GPS_a614930fee589e7a3d53b5adb17df0f3c}{Driver\+Options}} option) const
+\end{DoxyCompactItemize}
+\doxysubsection*{Protected Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classAP__GPS_1_1Params}{Params}} \mbox{\hyperlink{classAP__GPS_a37cd29146852a0b5b98a1e2a7753d9ca}{params}} \mbox{[}\mbox{\hyperlink{AP__GPS__config_8h_a3a734b4d4de7ca88c6563a5a476e3e87}{GPS\+\_\+\+MAX\+\_\+\+INSTANCES}}\mbox{]}
+\item 
+AP\+\_\+\+Int8 \mbox{\hyperlink{classAP__GPS_a1b0eb6ecb9fbfea58743cdcf197007f4}{\+\_\+navfilter}}
+\item 
+AP\+\_\+\+Int8 \mbox{\hyperlink{classAP__GPS_a6ea12f82bdeac194c101ce53c5ebf6bd}{\+\_\+auto\+\_\+switch}}
+\item 
+AP\+\_\+\+Int16 \mbox{\hyperlink{classAP__GPS_ae3ba5452cad8c0d8ebaeeb97935f9283}{\+\_\+sbp\+\_\+logmask}}
+\item 
+AP\+\_\+\+Int8 \mbox{\hyperlink{classAP__GPS_a5c43f8a7049939c439960e2d5431b09b}{\+\_\+inject\+\_\+to}}
+\item 
+uint32\+\_\+t \mbox{\hyperlink{classAP__GPS_ac72f28687a306b821da873c6b2145241}{\+\_\+last\+\_\+instance\+\_\+swap\+\_\+ms}}
+\item 
+\mbox{\hyperlink{classAP__Enum}{AP\+\_\+\+Enum}}$<$ \mbox{\hyperlink{classAP__GPS_ad65d3635f39dadc4affabeacabf7a50b}{SBAS\+\_\+\+Mode}} $>$ \mbox{\hyperlink{classAP__GPS_a5e77faeedb85903ae031399e46e40625}{\+\_\+sbas\+\_\+mode}}
+\item 
+AP\+\_\+\+Int8 \mbox{\hyperlink{classAP__GPS_a52e44fc62b6becf5d269b303ceafaacf}{\+\_\+min\+\_\+elevation}}
+\item 
+AP\+\_\+\+Int8 \mbox{\hyperlink{classAP__GPS_afbaefc08192797ad72140887aaf1c246}{\+\_\+raw\+\_\+data}}
+\item 
+AP\+\_\+\+Int8 \mbox{\hyperlink{classAP__GPS_af15f89b141a8d298e07932a6934dca9a}{\+\_\+save\+\_\+config}}
+\item 
+AP\+\_\+\+Int8 \mbox{\hyperlink{classAP__GPS_a4570c56a31686eb4fd74eaee91a00052}{\+\_\+auto\+\_\+config}}
+\item 
+AP\+\_\+\+Int8 \mbox{\hyperlink{classAP__GPS_a10564ab5cea24ce00f9fd6f641fe339a}{\+\_\+blend\+\_\+mask}}
+\item 
+AP\+\_\+\+Int16 \mbox{\hyperlink{classAP__GPS_a5e09029d780f2947602148ad94b987ee}{\+\_\+driver\+\_\+options}}
+\item 
+AP\+\_\+\+Int8 \mbox{\hyperlink{classAP__GPS_a6eb39317fffbbb7f860cf2c54858aab9}{\+\_\+primary}}
+\item 
+uint32\+\_\+t \mbox{\hyperlink{classAP__GPS_ace74b654aa086c9acccf62b71a58d5e8}{\+\_\+log\+\_\+gps\+\_\+bit}} = -\/1
+\end{DoxyCompactItemize}
+\doxysubsection*{Private Types}
+\begin{DoxyCompactItemize}
+\item 
+enum \mbox{\hyperlink{classAP__GPS_abbd67f2b9539b783cc40c5eb18f57077}{GPS\+\_\+\+AUTO\+\_\+\+CONFIG}} \{ \mbox{\hyperlink{classAP__GPS_abbd67f2b9539b783cc40c5eb18f57077a6e1561461c74ecebe50a8a9238bf74c0}{GPS\+\_\+\+AUTO\+\_\+\+CONFIG\+\_\+\+DISABLE}} = 0
+, \mbox{\hyperlink{classAP__GPS_abbd67f2b9539b783cc40c5eb18f57077a5232e4bd27c0b0d1c2d8c9f9a72cbc35}{GPS\+\_\+\+AUTO\+\_\+\+CONFIG\+\_\+\+ENABLE\+\_\+\+SERIAL\+\_\+\+ONLY}} = 1
+, \mbox{\hyperlink{classAP__GPS_abbd67f2b9539b783cc40c5eb18f57077ae80ecd69fe2d78ae0c0d9f28561c1c1a}{GPS\+\_\+\+AUTO\+\_\+\+CONFIG\+\_\+\+ENABLE\+\_\+\+ALL}} = 2
+, \mbox{\hyperlink{classAP__GPS_abbd67f2b9539b783cc40c5eb18f57077ad186d22267dfc166f908ab66594ad148}{GPS\+\_\+\+AUTO\+\_\+\+CLEAR\+\_\+\+CONFIG\+\_\+\+UBLOX\+\_\+\+SERIAL\+\_\+\+ONLY}} = 3
+ \}
+\item 
+enum class \mbox{\hyperlink{classAP__GPS_a634333ea407907ab706da51055907aa5}{GPSAuto\+Switch}} \{ \mbox{\hyperlink{classAP__GPS_a634333ea407907ab706da51055907aa5ab50339a10e1de285ac99d4c3990b8693}{NONE}} = 0
+, \mbox{\hyperlink{classAP__GPS_a634333ea407907ab706da51055907aa5a9bf87c30e2bf11eec596e1896825798e}{USE\+\_\+\+BEST}} = 1
+, \mbox{\hyperlink{classAP__GPS_a634333ea407907ab706da51055907aa5af58072a9536aaeef0196115e445fa4d8}{BLEND}} = 2
+, \mbox{\hyperlink{classAP__GPS_a634333ea407907ab706da51055907aa5adfc873ece0afbab4bff0a668ba669a81}{USE\+\_\+\+PRIMARY\+\_\+\+IF\+\_\+3\+D\+\_\+\+FIX}} = 4
+ \}
+\end{DoxyCompactItemize}
+\doxysubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+uint16\+\_\+t \mbox{\hyperlink{classAP__GPS_ac9f4da4e698ba211f2323a9a6731826c}{get\+\_\+rate\+\_\+ms}} (uint8\+\_\+t instance) const
+\item 
+void \mbox{\hyperlink{classAP__GPS_a4bdd5c70ed358b4147a58c7d09f040dd}{detect\+\_\+instance}} (uint8\+\_\+t instance)
+\item 
+\mbox{\hyperlink{classAP__GPS__Backend}{AP\+\_\+\+GPS\+\_\+\+Backend}} $\ast$ \mbox{\hyperlink{classAP__GPS_aaf84a5f2a3629a01d2e00c8a07f91865}{\+\_\+detect\+\_\+instance}} (uint8\+\_\+t instance)
+\item 
+void \mbox{\hyperlink{classAP__GPS_a83302e8b52e5d01ae67375b3542eb460}{update\+\_\+instance}} (uint8\+\_\+t instance)
+\item 
+void \mbox{\hyperlink{classAP__GPS_a26a409b50f1bbf539088095d4eb78092}{handle\+\_\+gps\+\_\+rtcm\+\_\+data}} (mavlink\+\_\+channel\+\_\+t chan, const mavlink\+\_\+message\+\_\+t \&msg)
+\item 
+void \mbox{\hyperlink{classAP__GPS_a99547c334b79105e677635048e8bd4b7}{handle\+\_\+gps\+\_\+inject}} (const mavlink\+\_\+message\+\_\+t \&msg)
+\item 
+void \mbox{\hyperlink{classAP__GPS_af37f4362574a6bf08aa9f9906cfc09ba}{inject\+\_\+data}} (uint8\+\_\+t instance, const uint8\+\_\+t $\ast$data, uint16\+\_\+t len)
+\item 
+bool \mbox{\hyperlink{classAP__GPS_a8d10f943cb245f20b1dc5f8e727f52eb}{should\+\_\+log}} () const
+\item 
+bool \mbox{\hyperlink{classAP__GPS_abe62aaf611872626904a46572c6bbda3}{needs\+\_\+uart}} (\mbox{\hyperlink{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6}{GPS\+\_\+\+Type}} type) const
+\item 
+void \mbox{\hyperlink{classAP__GPS_a351afca5ea59de076f93b611c1c9df90}{update\+\_\+primary}} (void)
+\begin{DoxyCompactList}\small\item\em Update primary instance. \end{DoxyCompactList}\item 
+uint16\+\_\+t \mbox{\hyperlink{classAP__GPS_af55ea526d84ab7a9361d905b90810fb3}{gps\+\_\+yaw\+\_\+cdeg}} (uint8\+\_\+t instance) const
+\item 
+void \mbox{\hyperlink{classAP__GPS_a22210502424345970c0ca3291d5d1aa1}{Write\+\_\+\+GPS}} (uint8\+\_\+t instance)
+\item 
+void \mbox{\hyperlink{classAP__GPS_afe5337d146aa4b6ddcffe21f8efba609}{convert\+\_\+parameters}} ()
+\end{DoxyCompactItemize}
+\doxysubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+HAL\+\_\+\+Semaphore \mbox{\hyperlink{classAP__GPS_a9431a0dd8acdad90322126e69ad53877}{rsem}}
+\item 
+\mbox{\hyperlink{structAP__GPS_1_1GPS__timing}{GPS\+\_\+timing}} \mbox{\hyperlink{classAP__GPS_ab8cf24c74d281be0f8cc68fcf924a678}{timing}} \mbox{[}\mbox{\hyperlink{AP__GPS__config_8h_a3a734b4d4de7ca88c6563a5a476e3e87}{GPS\+\_\+\+MAX\+\_\+\+INSTANCES}}\mbox{]}
+\item 
+\mbox{\hyperlink{structAP__GPS_1_1GPS__State}{GPS\+\_\+\+State}} \mbox{\hyperlink{classAP__GPS_acef6b2ae0cc95f78e18f5187591cb65f}{state}} \mbox{[}\mbox{\hyperlink{AP__GPS__config_8h_a3a734b4d4de7ca88c6563a5a476e3e87}{GPS\+\_\+\+MAX\+\_\+\+INSTANCES}}\mbox{]}
+\item 
+\mbox{\hyperlink{classAP__GPS__Backend}{AP\+\_\+\+GPS\+\_\+\+Backend}} $\ast$ \mbox{\hyperlink{classAP__GPS_a9c7030cf6793efa8ca5f8dcdb64be7d1}{drivers}} \mbox{[}\mbox{\hyperlink{AP__GPS__config_8h_a3a734b4d4de7ca88c6563a5a476e3e87}{GPS\+\_\+\+MAX\+\_\+\+INSTANCES}}\mbox{]}
+\item 
+AP\+\_\+\+HAL\+::\+UARTDriver $\ast$ \mbox{\hyperlink{classAP__GPS_af4b7f50483f14f3af3e561c18ffc7a71}{\+\_\+port}} \mbox{[}\mbox{\hyperlink{AP__GPS__config_8h_a6012722790893e4ac6b414c0b2fcd2dd}{GPS\+\_\+\+MAX\+\_\+\+RECEIVERS}}\mbox{]}
+\item 
+uint8\+\_\+t \mbox{\hyperlink{classAP__GPS_adbcf012c3f5dec8af367ee6b5e025573}{primary\+\_\+instance}}
+\begin{DoxyCompactList}\small\item\em primary GPS instance \end{DoxyCompactList}\item 
+uint8\+\_\+t \mbox{\hyperlink{classAP__GPS_a2632887b489c6de665ca309836a443f7}{num\+\_\+instances}}
+\begin{DoxyCompactList}\small\item\em number of GPS instances present \end{DoxyCompactList}\item 
+uint8\+\_\+t \mbox{\hyperlink{classAP__GPS_af5f34786e914886cbfe9f47cfcf2220d}{locked\+\_\+ports}}
+\item 
+struct \mbox{\hyperlink{structAP__GPS_1_1detect__state}{AP\+\_\+\+GPS\+::detect\+\_\+state}} \mbox{\hyperlink{classAP__GPS_adf7d1b56c0b73a07de6ac5b82d97abfc}{detect\+\_\+state}} \mbox{[}\mbox{\hyperlink{AP__GPS__config_8h_a6012722790893e4ac6b414c0b2fcd2dd}{GPS\+\_\+\+MAX\+\_\+\+RECEIVERS}}\mbox{]}
+\item 
+\begin{tabbing}
+xx\=xx\=xx\=xx\=xx\=xx\=xx\=xx\=xx\=\kill
+struct \{\\
+\>const char $\ast$ \mbox{\hyperlink{classAP__GPS_a9cc00433bd94933f1259dc8bfe859fe1}{blob}}\\
+\>uint16\_t \mbox{\hyperlink{classAP__GPS_a88ffa0ff28e2c65d11c8b1ced2c43760}{remaining}}\\
+\} \mbox{\hyperlink{classAP__GPS_afb96eac88b8f7b7eb64350b080613144}{initblob\_state}} \mbox{[}\mbox{\hyperlink{AP__GPS__config_8h_a6012722790893e4ac6b414c0b2fcd2dd}{GPS\_MAX\_RECEIVERS}}\mbox{]}\\
+
+\end{tabbing}\item 
+struct \mbox{\hyperlink{structAP__GPS_1_1rtcm__buffer}{AP\+\_\+\+GPS\+::rtcm\+\_\+buffer}} $\ast$ \mbox{\hyperlink{classAP__GPS_a5242d4bcd0b04a3006f332e5c624af65}{rtcm\+\_\+buffer}}
+\item 
+\begin{tabbing}
+xx\=xx\=xx\=xx\=xx\=xx\=xx\=xx\=xx\=\kill
+struct \{\\
+\>uint16\_t \mbox{\hyperlink{classAP__GPS_ace600655fd585bc234af297a58b4d6cb}{fragments\_used}}\\
+\>uint16\_t \mbox{\hyperlink{classAP__GPS_aac95c2c8b80cb8167db68d77364b3f81}{fragments\_discarded}}\\
+\} \mbox{\hyperlink{classAP__GPS_a9e479d98b829048183ed9be292ba6877}{rtcm\_stats}}\\
+
+\end{tabbing}\item 
+bool \mbox{\hyperlink{classAP__GPS_a5ec4e6f4bba7af336c54c75797148a38}{\+\_\+output\+\_\+is\+\_\+blended}}
+\item 
+bool \mbox{\hyperlink{classAP__GPS_a211bad61144989f47cbb56ddd1f41c16}{\+\_\+force\+\_\+disable\+\_\+gps}}
+\item 
+bool \mbox{\hyperlink{classAP__GPS_a7939519e76c85c0e508083edba979ec0}{\+\_\+force\+\_\+disable\+\_\+gps\+\_\+yaw}}
+\end{DoxyCompactItemize}
+\doxysubsection*{Static Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+static \mbox{\hyperlink{classAP__GPS}{AP\+\_\+\+GPS}} $\ast$ \mbox{\hyperlink{classAP__GPS_ab7d394dafbbd1d9c7d046aa195d49063}{\+\_\+singleton}}
+\item 
+static const uint32\+\_\+t \mbox{\hyperlink{classAP__GPS_ac89218621af4ae16bce41e0fbcb8faf1}{\+\_\+baudrates}} \mbox{[}$\,$\mbox{]} = \{9600U, 115200U, 4800U, 19200U, 38400U, 57600U, 230400U, 460800U\}
+\item 
+static const char \mbox{\hyperlink{classAP__GPS_a1b88be4642982ed39abefd25e9f38003}{\+\_\+initialisation\+\_\+blob}} \mbox{[}$\,$\mbox{]}
+\item 
+static const char \mbox{\hyperlink{classAP__GPS_ae5b7393bd3d45f06c14ead8a675bc90e}{\+\_\+initialisation\+\_\+raw\+\_\+blob}} \mbox{[}$\,$\mbox{]}
+\end{DoxyCompactItemize}
+\doxysubsection*{Friends}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{classAP__GPS_a4b9d5f24ff8b24e2f67297202a84aa27}{AP\+\_\+\+GPS\+\_\+\+Blended}}
+\item 
+class \mbox{\hyperlink{classAP__GPS_a43a8bf081e4d4415aa9bf6a273bcd0b6}{AP\+\_\+\+GPS\+\_\+\+ERB}}
+\item 
+class \mbox{\hyperlink{classAP__GPS_ab56525924639ff734a805b7bce10f5eb}{AP\+\_\+\+GPS\+\_\+\+GSOF}}
+\item 
+class \mbox{\hyperlink{classAP__GPS_a7bcfc49c7498cdd19ee51552d7edf506}{AP\+\_\+\+GPS\+\_\+\+MAV}}
+\item 
+class \mbox{\hyperlink{classAP__GPS_a465c5b4ba4f09c2d72440ac78d594d78}{AP\+\_\+\+GPS\+\_\+\+MSP}}
+\item 
+class \mbox{\hyperlink{classAP__GPS_a12fd0a2da4293937493788aca7a55de6}{AP\+\_\+\+GPS\+\_\+\+External\+AHRS}}
+\item 
+class \mbox{\hyperlink{classAP__GPS_a292dd764eb38dab205786a85e8ee7203}{AP\+\_\+\+GPS\+\_\+\+NMEA}}
+\item 
+class \mbox{\hyperlink{classAP__GPS_acb11fb039b919cc571307c0c6c265d7a}{AP\+\_\+\+GPS\+\_\+\+NOVA}}
+\item 
+class \mbox{\hyperlink{classAP__GPS_a5f00b61c6feb588df6bb0b93fdc6f9c8}{AP\+\_\+\+GPS\+\_\+\+PX4}}
+\item 
+class \mbox{\hyperlink{classAP__GPS_a7c57cd937a1702a32ea63dc30f271d5b}{AP\+\_\+\+GPS\+\_\+\+SBF}}
+\item 
+class \mbox{\hyperlink{classAP__GPS_ab61a817d51c7c3a3f1ae0dc36982b437}{AP\+\_\+\+GPS\+\_\+\+SBP}}
+\item 
+class \mbox{\hyperlink{classAP__GPS_a345149947e2742dfde06a095e40e5a9c}{AP\+\_\+\+GPS\+\_\+\+SBP2}}
+\item 
+class \mbox{\hyperlink{classAP__GPS_a42591c1b4bded833142990e8757c9f24}{AP\+\_\+\+GPS\+\_\+\+SIRF}}
+\item 
+class \mbox{\hyperlink{classAP__GPS_a46e5d33707cf47859f90bbbdc1bdbfc7}{AP\+\_\+\+GPS\+\_\+\+UBLOX}}
+\item 
+class \mbox{\hyperlink{classAP__GPS_aeef9ed8b20164208d3a0c489906e4f3c}{AP\+\_\+\+GPS\+\_\+\+Backend}}
+\item 
+class \mbox{\hyperlink{classAP__GPS_a32135622e9d98984b7f8fd1039f2885a}{AP\+\_\+\+GPS\+\_\+\+Drone\+CAN}}
+\item 
+class \mbox{\hyperlink{classAP__GPS_ac868cdf7a2a0a1271ace68465869bcaa}{AP\+\_\+\+GPS\+\_\+\+UBLOX\+\_\+\+CFGv2}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+GPS driver main class 
+
+\doxysubsection{Member Enumeration Documentation}
+\mbox{\Hypertarget{classAP__GPS_ad4d9eca67de1e324dd4f222b42fab3f3}\label{classAP__GPS_ad4d9eca67de1e324dd4f222b42fab3f3}} 
+\index{AP\_GPS@{AP\_GPS}!CovarianceType@{CovarianceType}}
+\index{CovarianceType@{CovarianceType}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{CovarianceType}{CovarianceType}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{classAP__GPS_ad4d9eca67de1e324dd4f222b42fab3f3}{AP\+\_\+\+GPS\+::\+Covariance\+Type}} \+: uint8\+\_\+t\hspace{0.3cm}{\ttfamily [strong]}}
+
+\begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{UNKNOWN@{UNKNOWN}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!UNKNOWN@{UNKNOWN}}}\mbox{\Hypertarget{classAP__GPS_ad4d9eca67de1e324dd4f222b42fab3f3a696b031073e74bf2cb98e5ef201d4aa3}\label{classAP__GPS_ad4d9eca67de1e324dd4f222b42fab3f3a696b031073e74bf2cb98e5ef201d4aa3}} 
+UNKNOWN&The GPS does not support any accuracy metrics. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{APPROXIMATED@{APPROXIMATED}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!APPROXIMATED@{APPROXIMATED}}}\mbox{\Hypertarget{classAP__GPS_ad4d9eca67de1e324dd4f222b42fab3f3aaba25ddd1d525e43785a6f27a68e8eea}\label{classAP__GPS_ad4d9eca67de1e324dd4f222b42fab3f3aaba25ddd1d525e43785a6f27a68e8eea}} 
+APPROXIMATED&The accuracy is approximated through metrics such as HDOP/\+VDOP. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DIAGONAL\_KNOWN@{DIAGONAL\_KNOWN}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!DIAGONAL\_KNOWN@{DIAGONAL\_KNOWN}}}\mbox{\Hypertarget{classAP__GPS_ad4d9eca67de1e324dd4f222b42fab3f3aa63a4f0acef4f8fe6bf4fda391a2fb98}\label{classAP__GPS_ad4d9eca67de1e324dd4f222b42fab3f3aa63a4f0acef4f8fe6bf4fda391a2fb98}} 
+DIAGONAL\+\_\+\+KNOWN&The diagonal (east, north, up) components of covariance are reported by the GPS. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{KNOWN@{KNOWN}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!KNOWN@{KNOWN}}}\mbox{\Hypertarget{classAP__GPS_ad4d9eca67de1e324dd4f222b42fab3f3a4d917430ea56b9675a5881191990c41a}\label{classAP__GPS_ad4d9eca67de1e324dd4f222b42fab3f3a4d917430ea56b9675a5881191990c41a}} 
+KNOWN&The full covariance array is reported by the GPS. \\
+\hline
+
+\end{DoxyEnumFields}
+\mbox{\Hypertarget{classAP__GPS_a614930fee589e7a3d53b5adb17df0f3c}\label{classAP__GPS_a614930fee589e7a3d53b5adb17df0f3c}} 
+\index{AP\_GPS@{AP\_GPS}!DriverOptions@{DriverOptions}}
+\index{DriverOptions@{DriverOptions}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{DriverOptions}{DriverOptions}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{classAP__GPS_a614930fee589e7a3d53b5adb17df0f3c}{AP\+\_\+\+GPS\+::\+Driver\+Options}} \+: int16\+\_\+t\hspace{0.3cm}{\ttfamily [protected]}}
+
+\begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{UBX\_MBUseUart2@{UBX\_MBUseUart2}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!UBX\_MBUseUart2@{UBX\_MBUseUart2}}}\mbox{\Hypertarget{classAP__GPS_a614930fee589e7a3d53b5adb17df0f3cabc0aa22f695604e6ee5a23890ed541c0}\label{classAP__GPS_a614930fee589e7a3d53b5adb17df0f3cabc0aa22f695604e6ee5a23890ed541c0}} 
+UBX\+\_\+\+MBUse\+Uart2&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{SBF\_UseBaseForYaw@{SBF\_UseBaseForYaw}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!SBF\_UseBaseForYaw@{SBF\_UseBaseForYaw}}}\mbox{\Hypertarget{classAP__GPS_a614930fee589e7a3d53b5adb17df0f3cab088bf003b7dbbcda095da5cf077dc99}\label{classAP__GPS_a614930fee589e7a3d53b5adb17df0f3cab088bf003b7dbbcda095da5cf077dc99}} 
+SBF\+\_\+\+Use\+Base\+For\+Yaw&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{UBX\_Use115200@{UBX\_Use115200}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!UBX\_Use115200@{UBX\_Use115200}}}\mbox{\Hypertarget{classAP__GPS_a614930fee589e7a3d53b5adb17df0f3ca445f9c1d140e715f5fe931c2648b621a}\label{classAP__GPS_a614930fee589e7a3d53b5adb17df0f3ca445f9c1d140e715f5fe931c2648b621a}} 
+UBX\+\_\+\+Use115200&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{UAVCAN\_MBUseDedicatedBus@{UAVCAN\_MBUseDedicatedBus}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!UAVCAN\_MBUseDedicatedBus@{UAVCAN\_MBUseDedicatedBus}}}\mbox{\Hypertarget{classAP__GPS_a614930fee589e7a3d53b5adb17df0f3cad12abbffb4b778053eca0b0ac8596505}\label{classAP__GPS_a614930fee589e7a3d53b5adb17df0f3cad12abbffb4b778053eca0b0ac8596505}} 
+UAVCAN\+\_\+\+MBUse\+Dedicated\+Bus&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{HeightEllipsoid@{HeightEllipsoid}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!HeightEllipsoid@{HeightEllipsoid}}}\mbox{\Hypertarget{classAP__GPS_a614930fee589e7a3d53b5adb17df0f3ca67ed3136db413ed3f8dd49225c968101}\label{classAP__GPS_a614930fee589e7a3d53b5adb17df0f3ca67ed3136db413ed3f8dd49225c968101}} 
+Height\+Ellipsoid&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GPSL5HealthOverride@{GPSL5HealthOverride}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!GPSL5HealthOverride@{GPSL5HealthOverride}}}\mbox{\Hypertarget{classAP__GPS_a614930fee589e7a3d53b5adb17df0f3cad913c4970ad17ae416ea927344161ca6}\label{classAP__GPS_a614930fee589e7a3d53b5adb17df0f3cad913c4970ad17ae416ea927344161ca6}} 
+GPSL5\+Health\+Override&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{AlwaysRTCMDecode@{AlwaysRTCMDecode}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!AlwaysRTCMDecode@{AlwaysRTCMDecode}}}\mbox{\Hypertarget{classAP__GPS_a614930fee589e7a3d53b5adb17df0f3ca1094a76c0752e8d8280511f69360dae2}\label{classAP__GPS_a614930fee589e7a3d53b5adb17df0f3ca1094a76c0752e8d8280511f69360dae2}} 
+Always\+RTCMDecode&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DisableRTCMDecode@{DisableRTCMDecode}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!DisableRTCMDecode@{DisableRTCMDecode}}}\mbox{\Hypertarget{classAP__GPS_a614930fee589e7a3d53b5adb17df0f3ca3bbfb0578f308e855b286ee6b388fcd2}\label{classAP__GPS_a614930fee589e7a3d53b5adb17df0f3ca3bbfb0578f308e855b286ee6b388fcd2}} 
+Disable\+RTCMDecode&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{ForceUBXConfigV2@{ForceUBXConfigV2}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!ForceUBXConfigV2@{ForceUBXConfigV2}}}\mbox{\Hypertarget{classAP__GPS_a614930fee589e7a3d53b5adb17df0f3caa286c1581f5b855a40bbf709c5b18e0b}\label{classAP__GPS_a614930fee589e7a3d53b5adb17df0f3caa286c1581f5b855a40bbf709c5b18e0b}} 
+Force\+UBXConfig\+V2&\\
+\hline
+
+\end{DoxyEnumFields}
+\mbox{\Hypertarget{classAP__GPS_abbd67f2b9539b783cc40c5eb18f57077}\label{classAP__GPS_abbd67f2b9539b783cc40c5eb18f57077}} 
+\index{AP\_GPS@{AP\_GPS}!GPS\_AUTO\_CONFIG@{GPS\_AUTO\_CONFIG}}
+\index{GPS\_AUTO\_CONFIG@{GPS\_AUTO\_CONFIG}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{GPS\_AUTO\_CONFIG}{GPS\_AUTO\_CONFIG}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{classAP__GPS_abbd67f2b9539b783cc40c5eb18f57077}{AP\+\_\+\+GPS\+::\+GPS\+\_\+\+AUTO\+\_\+\+CONFIG}}\hspace{0.3cm}{\ttfamily [private]}}
+
+\begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GPS\_AUTO\_CONFIG\_DISABLE@{GPS\_AUTO\_CONFIG\_DISABLE}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!GPS\_AUTO\_CONFIG\_DISABLE@{GPS\_AUTO\_CONFIG\_DISABLE}}}\mbox{\Hypertarget{classAP__GPS_abbd67f2b9539b783cc40c5eb18f57077a6e1561461c74ecebe50a8a9238bf74c0}\label{classAP__GPS_abbd67f2b9539b783cc40c5eb18f57077a6e1561461c74ecebe50a8a9238bf74c0}} 
+GPS\+\_\+\+AUTO\+\_\+\+CONFIG\+\_\+\+DISABLE&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GPS\_AUTO\_CONFIG\_ENABLE\_SERIAL\_ONLY@{GPS\_AUTO\_CONFIG\_ENABLE\_SERIAL\_ONLY}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!GPS\_AUTO\_CONFIG\_ENABLE\_SERIAL\_ONLY@{GPS\_AUTO\_CONFIG\_ENABLE\_SERIAL\_ONLY}}}\mbox{\Hypertarget{classAP__GPS_abbd67f2b9539b783cc40c5eb18f57077a5232e4bd27c0b0d1c2d8c9f9a72cbc35}\label{classAP__GPS_abbd67f2b9539b783cc40c5eb18f57077a5232e4bd27c0b0d1c2d8c9f9a72cbc35}} 
+GPS\+\_\+\+AUTO\+\_\+\+CONFIG\+\_\+\+ENABLE\+\_\+\+SERIAL\+\_\+\+ONLY&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GPS\_AUTO\_CONFIG\_ENABLE\_ALL@{GPS\_AUTO\_CONFIG\_ENABLE\_ALL}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!GPS\_AUTO\_CONFIG\_ENABLE\_ALL@{GPS\_AUTO\_CONFIG\_ENABLE\_ALL}}}\mbox{\Hypertarget{classAP__GPS_abbd67f2b9539b783cc40c5eb18f57077ae80ecd69fe2d78ae0c0d9f28561c1c1a}\label{classAP__GPS_abbd67f2b9539b783cc40c5eb18f57077ae80ecd69fe2d78ae0c0d9f28561c1c1a}} 
+GPS\+\_\+\+AUTO\+\_\+\+CONFIG\+\_\+\+ENABLE\+\_\+\+ALL&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GPS\_AUTO\_CLEAR\_CONFIG\_UBLOX\_SERIAL\_ONLY@{GPS\_AUTO\_CLEAR\_CONFIG\_UBLOX\_SERIAL\_ONLY}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!GPS\_AUTO\_CLEAR\_CONFIG\_UBLOX\_SERIAL\_ONLY@{GPS\_AUTO\_CLEAR\_CONFIG\_UBLOX\_SERIAL\_ONLY}}}\mbox{\Hypertarget{classAP__GPS_abbd67f2b9539b783cc40c5eb18f57077ad186d22267dfc166f908ab66594ad148}\label{classAP__GPS_abbd67f2b9539b783cc40c5eb18f57077ad186d22267dfc166f908ab66594ad148}} 
+GPS\+\_\+\+AUTO\+\_\+\+CLEAR\+\_\+\+CONFIG\+\_\+\+UBLOX\+\_\+\+SERIAL\+\_\+\+ONLY&\\
+\hline
+
+\end{DoxyEnumFields}
+\mbox{\Hypertarget{classAP__GPS_a179402b21d5a04e49f39c9760664fb78}\label{classAP__GPS_a179402b21d5a04e49f39c9760664fb78}} 
+\index{AP\_GPS@{AP\_GPS}!GPS\_Engine\_Setting@{GPS\_Engine\_Setting}}
+\index{GPS\_Engine\_Setting@{GPS\_Engine\_Setting}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{GPS\_Engine\_Setting}{GPS\_Engine\_Setting}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{classAP__GPS_a179402b21d5a04e49f39c9760664fb78}{AP\+\_\+\+GPS\+::\+GPS\+\_\+\+Engine\+\_\+\+Setting}}}
+
+\begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GPS\_ENGINE\_NONE@{GPS\_ENGINE\_NONE}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!GPS\_ENGINE\_NONE@{GPS\_ENGINE\_NONE}}}\mbox{\Hypertarget{classAP__GPS_a179402b21d5a04e49f39c9760664fb78a662c89bc334e0412159753cae220890d}\label{classAP__GPS_a179402b21d5a04e49f39c9760664fb78a662c89bc334e0412159753cae220890d}} 
+GPS\+\_\+\+ENGINE\+\_\+\+NONE&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GPS\_ENGINE\_PORTABLE@{GPS\_ENGINE\_PORTABLE}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!GPS\_ENGINE\_PORTABLE@{GPS\_ENGINE\_PORTABLE}}}\mbox{\Hypertarget{classAP__GPS_a179402b21d5a04e49f39c9760664fb78a6f8aa0a7fb6053dda71af71da3188f3e}\label{classAP__GPS_a179402b21d5a04e49f39c9760664fb78a6f8aa0a7fb6053dda71af71da3188f3e}} 
+GPS\+\_\+\+ENGINE\+\_\+\+PORTABLE&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GPS\_ENGINE\_STATIONARY@{GPS\_ENGINE\_STATIONARY}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!GPS\_ENGINE\_STATIONARY@{GPS\_ENGINE\_STATIONARY}}}\mbox{\Hypertarget{classAP__GPS_a179402b21d5a04e49f39c9760664fb78a987b91d22c867f32d8205de3d5d7fe2c}\label{classAP__GPS_a179402b21d5a04e49f39c9760664fb78a987b91d22c867f32d8205de3d5d7fe2c}} 
+GPS\+\_\+\+ENGINE\+\_\+\+STATIONARY&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GPS\_ENGINE\_PEDESTRIAN@{GPS\_ENGINE\_PEDESTRIAN}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!GPS\_ENGINE\_PEDESTRIAN@{GPS\_ENGINE\_PEDESTRIAN}}}\mbox{\Hypertarget{classAP__GPS_a179402b21d5a04e49f39c9760664fb78a747aa4664d4689445d99615444787f66}\label{classAP__GPS_a179402b21d5a04e49f39c9760664fb78a747aa4664d4689445d99615444787f66}} 
+GPS\+\_\+\+ENGINE\+\_\+\+PEDESTRIAN&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GPS\_ENGINE\_AUTOMOTIVE@{GPS\_ENGINE\_AUTOMOTIVE}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!GPS\_ENGINE\_AUTOMOTIVE@{GPS\_ENGINE\_AUTOMOTIVE}}}\mbox{\Hypertarget{classAP__GPS_a179402b21d5a04e49f39c9760664fb78a5da261ecd9f7c7a351f962555758598e}\label{classAP__GPS_a179402b21d5a04e49f39c9760664fb78a5da261ecd9f7c7a351f962555758598e}} 
+GPS\+\_\+\+ENGINE\+\_\+\+AUTOMOTIVE&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GPS\_ENGINE\_SEA@{GPS\_ENGINE\_SEA}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!GPS\_ENGINE\_SEA@{GPS\_ENGINE\_SEA}}}\mbox{\Hypertarget{classAP__GPS_a179402b21d5a04e49f39c9760664fb78ab46f15fb7d52483cac5034dcb33a8e99}\label{classAP__GPS_a179402b21d5a04e49f39c9760664fb78ab46f15fb7d52483cac5034dcb33a8e99}} 
+GPS\+\_\+\+ENGINE\+\_\+\+SEA&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GPS\_ENGINE\_AIRBORNE\_1G@{GPS\_ENGINE\_AIRBORNE\_1G}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!GPS\_ENGINE\_AIRBORNE\_1G@{GPS\_ENGINE\_AIRBORNE\_1G}}}\mbox{\Hypertarget{classAP__GPS_a179402b21d5a04e49f39c9760664fb78a2c2ab2ed8f7b82b59c044f13c58ef15f}\label{classAP__GPS_a179402b21d5a04e49f39c9760664fb78a2c2ab2ed8f7b82b59c044f13c58ef15f}} 
+GPS\+\_\+\+ENGINE\+\_\+\+AIRBORNE\+\_\+1G&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GPS\_ENGINE\_AIRBORNE\_2G@{GPS\_ENGINE\_AIRBORNE\_2G}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!GPS\_ENGINE\_AIRBORNE\_2G@{GPS\_ENGINE\_AIRBORNE\_2G}}}\mbox{\Hypertarget{classAP__GPS_a179402b21d5a04e49f39c9760664fb78a4c84b929a07bce4a2232139005ab20bb}\label{classAP__GPS_a179402b21d5a04e49f39c9760664fb78a4c84b929a07bce4a2232139005ab20bb}} 
+GPS\+\_\+\+ENGINE\+\_\+\+AIRBORNE\+\_\+2G&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GPS\_ENGINE\_AIRBORNE\_4G@{GPS\_ENGINE\_AIRBORNE\_4G}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!GPS\_ENGINE\_AIRBORNE\_4G@{GPS\_ENGINE\_AIRBORNE\_4G}}}\mbox{\Hypertarget{classAP__GPS_a179402b21d5a04e49f39c9760664fb78a32388f28bad39f1ac514a10a8a3f5279}\label{classAP__GPS_a179402b21d5a04e49f39c9760664fb78a32388f28bad39f1ac514a10a8a3f5279}} 
+GPS\+\_\+\+ENGINE\+\_\+\+AIRBORNE\+\_\+4G&\\
+\hline
+
+\end{DoxyEnumFields}
+\mbox{\Hypertarget{classAP__GPS_acc9bc07dad20bdf5614079acb8038872}\label{classAP__GPS_acc9bc07dad20bdf5614079acb8038872}} 
+\index{AP\_GPS@{AP\_GPS}!GPS\_Role@{GPS\_Role}}
+\index{GPS\_Role@{GPS\_Role}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{GPS\_Role}{GPS\_Role}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{classAP__GPS_acc9bc07dad20bdf5614079acb8038872}{AP\+\_\+\+GPS\+::\+GPS\+\_\+\+Role}}}
+
+\begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GPS\_ROLE\_NORMAL@{GPS\_ROLE\_NORMAL}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!GPS\_ROLE\_NORMAL@{GPS\_ROLE\_NORMAL}}}\mbox{\Hypertarget{classAP__GPS_acc9bc07dad20bdf5614079acb8038872af8309024d71439c3287810437cb1957a}\label{classAP__GPS_acc9bc07dad20bdf5614079acb8038872af8309024d71439c3287810437cb1957a}} 
+GPS\+\_\+\+ROLE\+\_\+\+NORMAL&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GPS\_ROLE\_MB\_BASE@{GPS\_ROLE\_MB\_BASE}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!GPS\_ROLE\_MB\_BASE@{GPS\_ROLE\_MB\_BASE}}}\mbox{\Hypertarget{classAP__GPS_acc9bc07dad20bdf5614079acb8038872ae8c20be64a1ba0c14cc5502bd73a8398}\label{classAP__GPS_acc9bc07dad20bdf5614079acb8038872ae8c20be64a1ba0c14cc5502bd73a8398}} 
+GPS\+\_\+\+ROLE\+\_\+\+MB\+\_\+\+BASE&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GPS\_ROLE\_MB\_ROVER@{GPS\_ROLE\_MB\_ROVER}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!GPS\_ROLE\_MB\_ROVER@{GPS\_ROLE\_MB\_ROVER}}}\mbox{\Hypertarget{classAP__GPS_acc9bc07dad20bdf5614079acb8038872a673a642e61b261538e20b21e3dc16bac}\label{classAP__GPS_acc9bc07dad20bdf5614079acb8038872a673a642e61b261538e20b21e3dc16bac}} 
+GPS\+\_\+\+ROLE\+\_\+\+MB\+\_\+\+ROVER&\\
+\hline
+
+\end{DoxyEnumFields}
+\mbox{\Hypertarget{classAP__GPS_a7409121ce557236dce2fd541309af5fc}\label{classAP__GPS_a7409121ce557236dce2fd541309af5fc}} 
+\index{AP\_GPS@{AP\_GPS}!GPS\_Status@{GPS\_Status}}
+\index{GPS\_Status@{GPS\_Status}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{GPS\_Status}{GPS\_Status}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{classAP__GPS_a7409121ce557236dce2fd541309af5fc}{AP\+\_\+\+GPS\+::\+GPS\+\_\+\+Status}}}
+
+GPS status codes. These are kept aligned with MAVLink by static\+\_\+assert in \mbox{\hyperlink{AP__GPS_8cpp}{AP\+\_\+\+GPS.\+cpp}} \begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{NO\_GPS@{NO\_GPS}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!NO\_GPS@{NO\_GPS}}}\mbox{\Hypertarget{classAP__GPS_a7409121ce557236dce2fd541309af5fca5eba95d16dc0519820e356de7be1362d}\label{classAP__GPS_a7409121ce557236dce2fd541309af5fca5eba95d16dc0519820e356de7be1362d}} 
+NO\+\_\+\+GPS&No GPS connected/detected. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{NO\_FIX@{NO\_FIX}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!NO\_FIX@{NO\_FIX}}}\mbox{\Hypertarget{classAP__GPS_a7409121ce557236dce2fd541309af5fca4166c675325c7b3e3e83c7c3ec1fbafb}\label{classAP__GPS_a7409121ce557236dce2fd541309af5fca4166c675325c7b3e3e83c7c3ec1fbafb}} 
+NO\+\_\+\+FIX&Receiving valid GPS messages but no lock. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GPS\_OK\_FIX\_2D@{GPS\_OK\_FIX\_2D}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!GPS\_OK\_FIX\_2D@{GPS\_OK\_FIX\_2D}}}\mbox{\Hypertarget{classAP__GPS_a7409121ce557236dce2fd541309af5fca039c0783250f3296425dfc7b53bbdbff}\label{classAP__GPS_a7409121ce557236dce2fd541309af5fca039c0783250f3296425dfc7b53bbdbff}} 
+GPS\+\_\+\+OK\+\_\+\+FIX\+\_\+2D&Receiving valid messages and 2D lock. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GPS\_OK\_FIX\_3D@{GPS\_OK\_FIX\_3D}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!GPS\_OK\_FIX\_3D@{GPS\_OK\_FIX\_3D}}}\mbox{\Hypertarget{classAP__GPS_a7409121ce557236dce2fd541309af5fca3ea1cd30c63cf65db4a124bcd4b9fbdb}\label{classAP__GPS_a7409121ce557236dce2fd541309af5fca3ea1cd30c63cf65db4a124bcd4b9fbdb}} 
+GPS\+\_\+\+OK\+\_\+\+FIX\+\_\+3D&Receiving valid messages and 3D lock. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GPS\_OK\_FIX\_3D\_DGPS@{GPS\_OK\_FIX\_3D\_DGPS}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!GPS\_OK\_FIX\_3D\_DGPS@{GPS\_OK\_FIX\_3D\_DGPS}}}\mbox{\Hypertarget{classAP__GPS_a7409121ce557236dce2fd541309af5fca70ff28e0bee1ab6c0b129b76b9fa7fc0}\label{classAP__GPS_a7409121ce557236dce2fd541309af5fca70ff28e0bee1ab6c0b129b76b9fa7fc0}} 
+GPS\+\_\+\+OK\+\_\+\+FIX\+\_\+3\+D\+\_\+\+DGPS&Receiving valid messages and 3D lock with differential improvements. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GPS\_OK\_FIX\_3D\_RTK\_FLOAT@{GPS\_OK\_FIX\_3D\_RTK\_FLOAT}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!GPS\_OK\_FIX\_3D\_RTK\_FLOAT@{GPS\_OK\_FIX\_3D\_RTK\_FLOAT}}}\mbox{\Hypertarget{classAP__GPS_a7409121ce557236dce2fd541309af5fcace8880546698f0209a3862137c76fd99}\label{classAP__GPS_a7409121ce557236dce2fd541309af5fcace8880546698f0209a3862137c76fd99}} 
+GPS\+\_\+\+OK\+\_\+\+FIX\+\_\+3\+D\+\_\+\+RTK\+\_\+\+FLOAT&Receiving valid messages and 3D RTK Float. \\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GPS\_OK\_FIX\_3D\_RTK\_FIXED@{GPS\_OK\_FIX\_3D\_RTK\_FIXED}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!GPS\_OK\_FIX\_3D\_RTK\_FIXED@{GPS\_OK\_FIX\_3D\_RTK\_FIXED}}}\mbox{\Hypertarget{classAP__GPS_a7409121ce557236dce2fd541309af5fcad9d2de41647dead30787d7b4f0c81539}\label{classAP__GPS_a7409121ce557236dce2fd541309af5fcad9d2de41647dead30787d7b4f0c81539}} 
+GPS\+\_\+\+OK\+\_\+\+FIX\+\_\+3\+D\+\_\+\+RTK\+\_\+\+FIXED&Receiving valid messages and 3D RTK Fixed. \\
+\hline
+
+\end{DoxyEnumFields}
+\mbox{\Hypertarget{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6}\label{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6}} 
+\index{AP\_GPS@{AP\_GPS}!GPS\_Type@{GPS\_Type}}
+\index{GPS\_Type@{GPS\_Type}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{GPS\_Type}{GPS\_Type}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6}{AP\+\_\+\+GPS\+::\+GPS\+\_\+\+Type}}}
+
+\begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GPS\_TYPE\_NONE@{GPS\_TYPE\_NONE}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!GPS\_TYPE\_NONE@{GPS\_TYPE\_NONE}}}\mbox{\Hypertarget{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6acb925988f6661c9552b576d7078f8ca1}\label{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6acb925988f6661c9552b576d7078f8ca1}} 
+GPS\+\_\+\+TYPE\+\_\+\+NONE&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GPS\_TYPE\_AUTO@{GPS\_TYPE\_AUTO}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!GPS\_TYPE\_AUTO@{GPS\_TYPE\_AUTO}}}\mbox{\Hypertarget{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6a316eaa99b513960bd73ffc65f3ce94d3}\label{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6a316eaa99b513960bd73ffc65f3ce94d3}} 
+GPS\+\_\+\+TYPE\+\_\+\+AUTO&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GPS\_TYPE\_UBLOX@{GPS\_TYPE\_UBLOX}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!GPS\_TYPE\_UBLOX@{GPS\_TYPE\_UBLOX}}}\mbox{\Hypertarget{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6afb53d6f3afb17c9ce056c2ce4dbfad79}\label{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6afb53d6f3afb17c9ce056c2ce4dbfad79}} 
+GPS\+\_\+\+TYPE\+\_\+\+UBLOX&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GPS\_TYPE\_NMEA@{GPS\_TYPE\_NMEA}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!GPS\_TYPE\_NMEA@{GPS\_TYPE\_NMEA}}}\mbox{\Hypertarget{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6ae7f79347a000fb1cf52a29057a14c77d}\label{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6ae7f79347a000fb1cf52a29057a14c77d}} 
+GPS\+\_\+\+TYPE\+\_\+\+NMEA&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GPS\_TYPE\_SIRF@{GPS\_TYPE\_SIRF}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!GPS\_TYPE\_SIRF@{GPS\_TYPE\_SIRF}}}\mbox{\Hypertarget{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6a1f0ab654d6f0fbe978f0f35438c04734}\label{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6a1f0ab654d6f0fbe978f0f35438c04734}} 
+GPS\+\_\+\+TYPE\+\_\+\+SIRF&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GPS\_TYPE\_HIL@{GPS\_TYPE\_HIL}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!GPS\_TYPE\_HIL@{GPS\_TYPE\_HIL}}}\mbox{\Hypertarget{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6a09943533b34b8f6a3981a11329270230}\label{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6a09943533b34b8f6a3981a11329270230}} 
+GPS\+\_\+\+TYPE\+\_\+\+HIL&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GPS\_TYPE\_SBP@{GPS\_TYPE\_SBP}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!GPS\_TYPE\_SBP@{GPS\_TYPE\_SBP}}}\mbox{\Hypertarget{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6a755a5b90129ac93c5b947fd0430252aa}\label{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6a755a5b90129ac93c5b947fd0430252aa}} 
+GPS\+\_\+\+TYPE\+\_\+\+SBP&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GPS\_TYPE\_UAVCAN@{GPS\_TYPE\_UAVCAN}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!GPS\_TYPE\_UAVCAN@{GPS\_TYPE\_UAVCAN}}}\mbox{\Hypertarget{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6aefdd545e85fc6611b1678e42cef8c0a1}\label{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6aefdd545e85fc6611b1678e42cef8c0a1}} 
+GPS\+\_\+\+TYPE\+\_\+\+UAVCAN&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GPS\_TYPE\_SBF@{GPS\_TYPE\_SBF}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!GPS\_TYPE\_SBF@{GPS\_TYPE\_SBF}}}\mbox{\Hypertarget{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6a18e7fef3055b02873f12983bd9c8b350}\label{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6a18e7fef3055b02873f12983bd9c8b350}} 
+GPS\+\_\+\+TYPE\+\_\+\+SBF&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GPS\_TYPE\_GSOF@{GPS\_TYPE\_GSOF}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!GPS\_TYPE\_GSOF@{GPS\_TYPE\_GSOF}}}\mbox{\Hypertarget{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6a76a222d514c32a4bc7cb319b4572bb41}\label{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6a76a222d514c32a4bc7cb319b4572bb41}} 
+GPS\+\_\+\+TYPE\+\_\+\+GSOF&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GPS\_TYPE\_ERB@{GPS\_TYPE\_ERB}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!GPS\_TYPE\_ERB@{GPS\_TYPE\_ERB}}}\mbox{\Hypertarget{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6a9df7e102648dfe6247fc3390099c8e26}\label{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6a9df7e102648dfe6247fc3390099c8e26}} 
+GPS\+\_\+\+TYPE\+\_\+\+ERB&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GPS\_TYPE\_MAV@{GPS\_TYPE\_MAV}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!GPS\_TYPE\_MAV@{GPS\_TYPE\_MAV}}}\mbox{\Hypertarget{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6ac02030cdc32f8c77fa5d3109f22ff324}\label{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6ac02030cdc32f8c77fa5d3109f22ff324}} 
+GPS\+\_\+\+TYPE\+\_\+\+MAV&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GPS\_TYPE\_NOVA@{GPS\_TYPE\_NOVA}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!GPS\_TYPE\_NOVA@{GPS\_TYPE\_NOVA}}}\mbox{\Hypertarget{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6a77521927cbe6149568d69e29b685fbcf}\label{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6a77521927cbe6149568d69e29b685fbcf}} 
+GPS\+\_\+\+TYPE\+\_\+\+NOVA&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GPS\_TYPE\_HEMI@{GPS\_TYPE\_HEMI}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!GPS\_TYPE\_HEMI@{GPS\_TYPE\_HEMI}}}\mbox{\Hypertarget{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6aa1216166deed216b7c367a3699b5aaf4}\label{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6aa1216166deed216b7c367a3699b5aaf4}} 
+GPS\+\_\+\+TYPE\+\_\+\+HEMI&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GPS\_TYPE\_UBLOX\_RTK\_BASE@{GPS\_TYPE\_UBLOX\_RTK\_BASE}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!GPS\_TYPE\_UBLOX\_RTK\_BASE@{GPS\_TYPE\_UBLOX\_RTK\_BASE}}}\mbox{\Hypertarget{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6ac321f1a72ca71dcb3422583d70c338ae}\label{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6ac321f1a72ca71dcb3422583d70c338ae}} 
+GPS\+\_\+\+TYPE\+\_\+\+UBLOX\+\_\+\+RTK\+\_\+\+BASE&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GPS\_TYPE\_UBLOX\_RTK\_ROVER@{GPS\_TYPE\_UBLOX\_RTK\_ROVER}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!GPS\_TYPE\_UBLOX\_RTK\_ROVER@{GPS\_TYPE\_UBLOX\_RTK\_ROVER}}}\mbox{\Hypertarget{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6abcc48ceaf7bbb31d8a796680e1eb2bcc}\label{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6abcc48ceaf7bbb31d8a796680e1eb2bcc}} 
+GPS\+\_\+\+TYPE\+\_\+\+UBLOX\+\_\+\+RTK\+\_\+\+ROVER&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GPS\_TYPE\_MSP@{GPS\_TYPE\_MSP}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!GPS\_TYPE\_MSP@{GPS\_TYPE\_MSP}}}\mbox{\Hypertarget{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6a9a591d38b406c75aa871f4632279b6ad}\label{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6a9a591d38b406c75aa871f4632279b6ad}} 
+GPS\+\_\+\+TYPE\+\_\+\+MSP&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GPS\_TYPE\_ALLYSTAR@{GPS\_TYPE\_ALLYSTAR}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!GPS\_TYPE\_ALLYSTAR@{GPS\_TYPE\_ALLYSTAR}}}\mbox{\Hypertarget{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6a10288fb5254e0a5262cacc161cd70426}\label{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6a10288fb5254e0a5262cacc161cd70426}} 
+GPS\+\_\+\+TYPE\+\_\+\+ALLYSTAR&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GPS\_TYPE\_EXTERNAL\_AHRS@{GPS\_TYPE\_EXTERNAL\_AHRS}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!GPS\_TYPE\_EXTERNAL\_AHRS@{GPS\_TYPE\_EXTERNAL\_AHRS}}}\mbox{\Hypertarget{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6afc359305d346f6372b5a3a3278c0321f}\label{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6afc359305d346f6372b5a3a3278c0321f}} 
+GPS\+\_\+\+TYPE\+\_\+\+EXTERNAL\+\_\+\+AHRS&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GPS\_TYPE\_UAVCAN\_RTK\_BASE@{GPS\_TYPE\_UAVCAN\_RTK\_BASE}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!GPS\_TYPE\_UAVCAN\_RTK\_BASE@{GPS\_TYPE\_UAVCAN\_RTK\_BASE}}}\mbox{\Hypertarget{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6a41f46a7db0fc59a625550b9afb7ccbd8}\label{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6a41f46a7db0fc59a625550b9afb7ccbd8}} 
+GPS\+\_\+\+TYPE\+\_\+\+UAVCAN\+\_\+\+RTK\+\_\+\+BASE&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GPS\_TYPE\_UAVCAN\_RTK\_ROVER@{GPS\_TYPE\_UAVCAN\_RTK\_ROVER}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!GPS\_TYPE\_UAVCAN\_RTK\_ROVER@{GPS\_TYPE\_UAVCAN\_RTK\_ROVER}}}\mbox{\Hypertarget{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6a6ce0728581a630cd12a7fb984dbf97a8}\label{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6a6ce0728581a630cd12a7fb984dbf97a8}} 
+GPS\+\_\+\+TYPE\+\_\+\+UAVCAN\+\_\+\+RTK\+\_\+\+ROVER&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GPS\_TYPE\_UNICORE\_NMEA@{GPS\_TYPE\_UNICORE\_NMEA}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!GPS\_TYPE\_UNICORE\_NMEA@{GPS\_TYPE\_UNICORE\_NMEA}}}\mbox{\Hypertarget{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6a7de5228d3f6ae69c3d7df069fac0317d}\label{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6a7de5228d3f6ae69c3d7df069fac0317d}} 
+GPS\+\_\+\+TYPE\+\_\+\+UNICORE\+\_\+\+NMEA&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GPS\_TYPE\_UNICORE\_MOVINGBASE\_NMEA@{GPS\_TYPE\_UNICORE\_MOVINGBASE\_NMEA}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!GPS\_TYPE\_UNICORE\_MOVINGBASE\_NMEA@{GPS\_TYPE\_UNICORE\_MOVINGBASE\_NMEA}}}\mbox{\Hypertarget{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6a4dad9018fe431987a8ed18081bcc92a3}\label{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6a4dad9018fe431987a8ed18081bcc92a3}} 
+GPS\+\_\+\+TYPE\+\_\+\+UNICORE\+\_\+\+MOVINGBASE\+\_\+\+NMEA&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{GPS\_TYPE\_SBF\_DUAL\_ANTENNA@{GPS\_TYPE\_SBF\_DUAL\_ANTENNA}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!GPS\_TYPE\_SBF\_DUAL\_ANTENNA@{GPS\_TYPE\_SBF\_DUAL\_ANTENNA}}}\mbox{\Hypertarget{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6a99a7d3598332932a553a6e03d0a86b24}\label{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6a99a7d3598332932a553a6e03d0a86b24}} 
+GPS\+\_\+\+TYPE\+\_\+\+SBF\+\_\+\+DUAL\+\_\+\+ANTENNA&\\
+\hline
+
+\end{DoxyEnumFields}
+\mbox{\Hypertarget{classAP__GPS_a634333ea407907ab706da51055907aa5}\label{classAP__GPS_a634333ea407907ab706da51055907aa5}} 
+\index{AP\_GPS@{AP\_GPS}!GPSAutoSwitch@{GPSAutoSwitch}}
+\index{GPSAutoSwitch@{GPSAutoSwitch}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{GPSAutoSwitch}{GPSAutoSwitch}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{classAP__GPS_a634333ea407907ab706da51055907aa5}{AP\+\_\+\+GPS\+::\+GPSAuto\+Switch}}\hspace{0.3cm}{\ttfamily [strong]}, {\ttfamily [private]}}
+
+\begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{NONE@{NONE}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!NONE@{NONE}}}\mbox{\Hypertarget{classAP__GPS_a634333ea407907ab706da51055907aa5ab50339a10e1de285ac99d4c3990b8693}\label{classAP__GPS_a634333ea407907ab706da51055907aa5ab50339a10e1de285ac99d4c3990b8693}} 
+NONE&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{USE\_BEST@{USE\_BEST}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!USE\_BEST@{USE\_BEST}}}\mbox{\Hypertarget{classAP__GPS_a634333ea407907ab706da51055907aa5a9bf87c30e2bf11eec596e1896825798e}\label{classAP__GPS_a634333ea407907ab706da51055907aa5a9bf87c30e2bf11eec596e1896825798e}} 
+USE\+\_\+\+BEST&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{BLEND@{BLEND}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!BLEND@{BLEND}}}\mbox{\Hypertarget{classAP__GPS_a634333ea407907ab706da51055907aa5af58072a9536aaeef0196115e445fa4d8}\label{classAP__GPS_a634333ea407907ab706da51055907aa5af58072a9536aaeef0196115e445fa4d8}} 
+BLEND&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{USE\_PRIMARY\_IF\_3D\_FIX@{USE\_PRIMARY\_IF\_3D\_FIX}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!USE\_PRIMARY\_IF\_3D\_FIX@{USE\_PRIMARY\_IF\_3D\_FIX}}}\mbox{\Hypertarget{classAP__GPS_a634333ea407907ab706da51055907aa5adfc873ece0afbab4bff0a668ba669a81}\label{classAP__GPS_a634333ea407907ab706da51055907aa5adfc873ece0afbab4bff0a668ba669a81}} 
+USE\+\_\+\+PRIMARY\+\_\+\+IF\+\_\+3\+D\+\_\+\+FIX&\\
+\hline
+
+\end{DoxyEnumFields}
+\mbox{\Hypertarget{classAP__GPS_ad65d3635f39dadc4affabeacabf7a50b}\label{classAP__GPS_ad65d3635f39dadc4affabeacabf7a50b}} 
+\index{AP\_GPS@{AP\_GPS}!SBAS\_Mode@{SBAS\_Mode}}
+\index{SBAS\_Mode@{SBAS\_Mode}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{SBAS\_Mode}{SBAS\_Mode}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{classAP__GPS_ad65d3635f39dadc4affabeacabf7a50b}{AP\+\_\+\+GPS\+::\+SBAS\+\_\+\+Mode}} \+: int8\+\_\+t\hspace{0.3cm}{\ttfamily [strong]}}
+
+\begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{Disabled@{Disabled}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!Disabled@{Disabled}}}\mbox{\Hypertarget{classAP__GPS_ad65d3635f39dadc4affabeacabf7a50bab9f5c797ebbf55adccdd8539a65a0241}\label{classAP__GPS_ad65d3635f39dadc4affabeacabf7a50bab9f5c797ebbf55adccdd8539a65a0241}} 
+Disabled&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{Enabled@{Enabled}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!Enabled@{Enabled}}}\mbox{\Hypertarget{classAP__GPS_ad65d3635f39dadc4affabeacabf7a50ba00d23a76e43b46dae9ec7aa9dcbebb32}\label{classAP__GPS_ad65d3635f39dadc4affabeacabf7a50ba00d23a76e43b46dae9ec7aa9dcbebb32}} 
+Enabled&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DoNotChange@{DoNotChange}!AP\_GPS@{AP\_GPS}}\index{AP\_GPS@{AP\_GPS}!DoNotChange@{DoNotChange}}}\mbox{\Hypertarget{classAP__GPS_ad65d3635f39dadc4affabeacabf7a50ba310e4ff2c3fcd3dd8570b5ed0f4b410c}\label{classAP__GPS_ad65d3635f39dadc4affabeacabf7a50ba310e4ff2c3fcd3dd8570b5ed0f4b410c}} 
+Do\+Not\+Change&\\
+\hline
+
+\end{DoxyEnumFields}
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classAP__GPS_aa64e78056c0899273bae42ac4874b7e0}\label{classAP__GPS_aa64e78056c0899273bae42ac4874b7e0}} 
+\index{AP\_GPS@{AP\_GPS}!AP\_GPS@{AP\_GPS}}
+\index{AP\_GPS@{AP\_GPS}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{AP\_GPS()}{AP\_GPS()}}
+{\footnotesize\ttfamily AP\+\_\+\+GPS\+::\+AP\+\_\+\+GPS (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classAP__GPS_aaf84a5f2a3629a01d2e00c8a07f91865}\label{classAP__GPS_aaf84a5f2a3629a01d2e00c8a07f91865}} 
+\index{AP\_GPS@{AP\_GPS}!\_detect\_instance@{\_detect\_instance}}
+\index{\_detect\_instance@{\_detect\_instance}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{\_detect\_instance()}{\_detect\_instance()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classAP__GPS__Backend}{AP\+\_\+\+GPS\+\_\+\+Backend}} $\ast$ AP\+\_\+\+GPS\+::\+\_\+detect\+\_\+instance (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{instance }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__GPS_ac2c5a58b9aa31a268047ce499f61f96c}\label{classAP__GPS_ac2c5a58b9aa31a268047ce499f61f96c}} 
+\index{AP\_GPS@{AP\_GPS}!all\_consistent@{all\_consistent}}
+\index{all\_consistent@{all\_consistent}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{all\_consistent()}{all\_consistent()}}
+{\footnotesize\ttfamily bool AP\+\_\+\+GPS\+::all\+\_\+consistent (\begin{DoxyParamCaption}\item[{float \&}]{distance }\end{DoxyParamCaption}) const}
+
+\mbox{\Hypertarget{classAP__GPS_a24ab7def0009b4aa846163e9b9704338}\label{classAP__GPS_a24ab7def0009b4aa846163e9b9704338}} 
+\index{AP\_GPS@{AP\_GPS}!broadcast\_first\_configuration\_failure\_reason@{broadcast\_first\_configuration\_failure\_reason}}
+\index{broadcast\_first\_configuration\_failure\_reason@{broadcast\_first\_configuration\_failure\_reason}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{broadcast\_first\_configuration\_failure\_reason()}{broadcast\_first\_configuration\_failure\_reason()}}
+{\footnotesize\ttfamily void AP\+\_\+\+GPS\+::broadcast\+\_\+first\+\_\+configuration\+\_\+failure\+\_\+reason (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption}) const}
+
+\mbox{\Hypertarget{classAP__GPS_a9656a6a38e4b97127f4a9641fa7e9ce8}\label{classAP__GPS_a9656a6a38e4b97127f4a9641fa7e9ce8}} 
+\index{AP\_GPS@{AP\_GPS}!CLASS\_NO\_COPY@{CLASS\_NO\_COPY}}
+\index{CLASS\_NO\_COPY@{CLASS\_NO\_COPY}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{CLASS\_NO\_COPY()}{CLASS\_NO\_COPY()}}
+{\footnotesize\ttfamily AP\+\_\+\+GPS\+::\+CLASS\+\_\+\+NO\+\_\+\+COPY (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classAP__GPS}{AP\+\_\+\+GPS}}}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{classAP__GPS_ab6d599f921fc0e7d66221f379de044f6}\label{classAP__GPS_ab6d599f921fc0e7d66221f379de044f6}} 
+\index{AP\_GPS@{AP\_GPS}!clear\_RTCMV3@{clear\_RTCMV3}}
+\index{clear\_RTCMV3@{clear\_RTCMV3}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{clear\_RTCMV3()}{clear\_RTCMV3()}}
+{\footnotesize\ttfamily void AP\+\_\+\+GPS\+::clear\+\_\+\+RTCMV3 (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{classAP__GPS_afe5337d146aa4b6ddcffe21f8efba609}\label{classAP__GPS_afe5337d146aa4b6ddcffe21f8efba609}} 
+\index{AP\_GPS@{AP\_GPS}!convert\_parameters@{convert\_parameters}}
+\index{convert\_parameters@{convert\_parameters}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{convert\_parameters()}{convert\_parameters()}}
+{\footnotesize\ttfamily void AP\+\_\+\+GPS\+::convert\+\_\+parameters (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__GPS_a4bdd5c70ed358b4147a58c7d09f040dd}\label{classAP__GPS_a4bdd5c70ed358b4147a58c7d09f040dd}} 
+\index{AP\_GPS@{AP\_GPS}!detect\_instance@{detect\_instance}}
+\index{detect\_instance@{detect\_instance}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{detect\_instance()}{detect\_instance()}}
+{\footnotesize\ttfamily void AP\+\_\+\+GPS\+::detect\+\_\+instance (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{instance }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__GPS_af7e7cb028cf6709b5df730e47ec65057}\label{classAP__GPS_af7e7cb028cf6709b5df730e47ec65057}} 
+\index{AP\_GPS@{AP\_GPS}!first\_unconfigured\_gps@{first\_unconfigured\_gps}}
+\index{first\_unconfigured\_gps@{first\_unconfigured\_gps}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{first\_unconfigured\_gps()}{first\_unconfigured\_gps()}}
+{\footnotesize\ttfamily bool AP\+\_\+\+GPS\+::first\+\_\+unconfigured\+\_\+gps (\begin{DoxyParamCaption}\item[{uint8\+\_\+t \&}]{instance }\end{DoxyParamCaption}) const}
+
+\mbox{\Hypertarget{classAP__GPS_a4ad5d09166eec5bfc8f1c468aa396876}\label{classAP__GPS_a4ad5d09166eec5bfc8f1c468aa396876}} 
+\index{AP\_GPS@{AP\_GPS}!force\_disable@{force\_disable}}
+\index{force\_disable@{force\_disable}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{force\_disable()}{force\_disable()}}
+{\footnotesize\ttfamily void AP\+\_\+\+GPS\+::force\+\_\+disable (\begin{DoxyParamCaption}\item[{bool}]{disable }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__GPS_a7647cae1e8f90b75020d3cd6c31470ff}\label{classAP__GPS_a7647cae1e8f90b75020d3cd6c31470ff}} 
+\index{AP\_GPS@{AP\_GPS}!get\_antenna\_offset@{get\_antenna\_offset}}
+\index{get\_antenna\_offset@{get\_antenna\_offset}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{get\_antenna\_offset()}{get\_antenna\_offset()}}
+{\footnotesize\ttfamily const Vector3f \& AP\+\_\+\+GPS\+::get\+\_\+antenna\+\_\+offset (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{instance }\end{DoxyParamCaption}) const}
+
+\mbox{\Hypertarget{classAP__GPS_aeb557ff3fc3b4162a390f346af9100ce}\label{classAP__GPS_aeb557ff3fc3b4162a390f346af9100ce}} 
+\index{AP\_GPS@{AP\_GPS}!get\_error\_codes@{get\_error\_codes}}
+\index{get\_error\_codes@{get\_error\_codes}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{get\_error\_codes()}{get\_error\_codes()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily bool AP\+\_\+\+GPS\+::get\+\_\+error\+\_\+codes (\begin{DoxyParamCaption}\item[{uint32\+\_\+t \&}]{error\+\_\+codes }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__GPS_ae2ad6e24faf807c597055846aae3a98c}\label{classAP__GPS_ae2ad6e24faf807c597055846aae3a98c}} 
+\index{AP\_GPS@{AP\_GPS}!get\_error\_codes@{get\_error\_codes}}
+\index{get\_error\_codes@{get\_error\_codes}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{get\_error\_codes()}{get\_error\_codes()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily bool AP\+\_\+\+GPS\+::get\+\_\+error\+\_\+codes (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{instance,  }\item[{uint32\+\_\+t \&}]{error\+\_\+codes }\end{DoxyParamCaption}) const}
+
+\mbox{\Hypertarget{classAP__GPS_aa6e8517c91f43e38d41af7cf338c8d4f}\label{classAP__GPS_aa6e8517c91f43e38d41af7cf338c8d4f}} 
+\index{AP\_GPS@{AP\_GPS}!get\_hdop@{get\_hdop}}
+\index{get\_hdop@{get\_hdop}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{get\_hdop()}{get\_hdop()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily uint16\+\_\+t AP\+\_\+\+GPS\+::get\+\_\+hdop (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__GPS_a7694bd90008b38bf507a902340b39b2d}\label{classAP__GPS_a7694bd90008b38bf507a902340b39b2d}} 
+\index{AP\_GPS@{AP\_GPS}!get\_hdop@{get\_hdop}}
+\index{get\_hdop@{get\_hdop}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{get\_hdop()}{get\_hdop()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily uint16\+\_\+t AP\+\_\+\+GPS\+::get\+\_\+hdop (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{instance }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__GPS_a64dec4a409a0ca00fcb8f7e458ddce1d}\label{classAP__GPS_a64dec4a409a0ca00fcb8f7e458ddce1d}} 
+\index{AP\_GPS@{AP\_GPS}!get\_itow@{get\_itow}}
+\index{get\_itow@{get\_itow}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{get\_itow()}{get\_itow()}}
+{\footnotesize\ttfamily uint32\+\_\+t AP\+\_\+\+GPS\+::get\+\_\+itow (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{instance }\end{DoxyParamCaption}) const}
+
+\mbox{\Hypertarget{classAP__GPS_a5eee71534f983cc6dfefae631f4b9626}\label{classAP__GPS_a5eee71534f983cc6dfefae631f4b9626}} 
+\index{AP\_GPS@{AP\_GPS}!get\_lag@{get\_lag}}
+\index{get\_lag@{get\_lag}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{get\_lag()}{get\_lag()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily bool AP\+\_\+\+GPS\+::get\+\_\+lag (\begin{DoxyParamCaption}\item[{float \&}]{lag\+\_\+sec }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__GPS_aaeb8dc7cbdae6534526a00444a53cda1}\label{classAP__GPS_aaeb8dc7cbdae6534526a00444a53cda1}} 
+\index{AP\_GPS@{AP\_GPS}!get\_lag@{get\_lag}}
+\index{get\_lag@{get\_lag}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{get\_lag()}{get\_lag()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily bool AP\+\_\+\+GPS\+::get\+\_\+lag (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{instance,  }\item[{float \&}]{lag\+\_\+sec }\end{DoxyParamCaption}) const}
+
+\mbox{\Hypertarget{classAP__GPS_ac9f4da4e698ba211f2323a9a6731826c}\label{classAP__GPS_ac9f4da4e698ba211f2323a9a6731826c}} 
+\index{AP\_GPS@{AP\_GPS}!get\_rate\_ms@{get\_rate\_ms}}
+\index{get\_rate\_ms@{get\_rate\_ms}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{get\_rate\_ms()}{get\_rate\_ms()}}
+{\footnotesize\ttfamily uint16\+\_\+t AP\+\_\+\+GPS\+::get\+\_\+rate\+\_\+ms (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{instance }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__GPS_a046b2b57e8b7eddda8daedb3a6168a98}\label{classAP__GPS_a046b2b57e8b7eddda8daedb3a6168a98}} 
+\index{AP\_GPS@{AP\_GPS}!get\_RelPosHeading@{get\_RelPosHeading}}
+\index{get\_RelPosHeading@{get\_RelPosHeading}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{get\_RelPosHeading()}{get\_RelPosHeading()}}
+{\footnotesize\ttfamily bool AP\+\_\+\+GPS\+::get\+\_\+\+Rel\+Pos\+Heading (\begin{DoxyParamCaption}\item[{uint32\+\_\+t \&}]{timestamp,  }\item[{float \&}]{rel\+Pos\+Heading,  }\item[{float \&}]{rel\+Pos\+Length,  }\item[{float \&}]{rel\+PosD,  }\item[{float \&}]{acc\+Heading }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{classAP__GPS_a98763c63e4862b42f60a0926c3177413}\label{classAP__GPS_a98763c63e4862b42f60a0926c3177413}} 
+\index{AP\_GPS@{AP\_GPS}!get\_RTCMV3@{get\_RTCMV3}}
+\index{get\_RTCMV3@{get\_RTCMV3}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{get\_RTCMV3()}{get\_RTCMV3()}}
+{\footnotesize\ttfamily bool AP\+\_\+\+GPS\+::get\+\_\+\+RTCMV3 (\begin{DoxyParamCaption}\item[{const uint8\+\_\+t $\ast$\&}]{bytes,  }\item[{uint16\+\_\+t \&}]{len }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{classAP__GPS_abddd26f9404531d1d9bf0d5713bbf680}\label{classAP__GPS_abddd26f9404531d1d9bf0d5713bbf680}} 
+\index{AP\_GPS@{AP\_GPS}!get\_semaphore@{get\_semaphore}}
+\index{get\_semaphore@{get\_semaphore}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{get\_semaphore()}{get\_semaphore()}}
+{\footnotesize\ttfamily HAL\+\_\+\+Semaphore\& AP\+\_\+\+GPS\+::get\+\_\+semaphore (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__GPS_a08d0437767d62a318e59b40cf323a31a}\label{classAP__GPS_a08d0437767d62a318e59b40cf323a31a}} 
+\index{AP\_GPS@{AP\_GPS}!get\_singleton@{get\_singleton}}
+\index{get\_singleton@{get\_singleton}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{get\_singleton()}{get\_singleton()}}
+{\footnotesize\ttfamily static \mbox{\hyperlink{classAP__GPS}{AP\+\_\+\+GPS}}$\ast$ AP\+\_\+\+GPS\+::get\+\_\+singleton (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [static]}}
+
+\mbox{\Hypertarget{classAP__GPS_a0101b0a077933c5bcbb15a6d63a03d07}\label{classAP__GPS_a0101b0a077933c5bcbb15a6d63a03d07}} 
+\index{AP\_GPS@{AP\_GPS}!get\_type@{get\_type}}
+\index{get\_type@{get\_type}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{get\_type()}{get\_type()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6}{GPS\+\_\+\+Type}} AP\+\_\+\+GPS\+::get\+\_\+type (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{instance }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__GPS_a3491fda4d13c69a912afcbbedeaf9d8d}\label{classAP__GPS_a3491fda4d13c69a912afcbbedeaf9d8d}} 
+\index{AP\_GPS@{AP\_GPS}!get\_undulation@{get\_undulation}}
+\index{get\_undulation@{get\_undulation}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{get\_undulation()}{get\_undulation()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily bool AP\+\_\+\+GPS\+::get\+\_\+undulation (\begin{DoxyParamCaption}\item[{float \&}]{undulation }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__GPS_ada57975b705a9a505d9cfaddc9dee625}\label{classAP__GPS_ada57975b705a9a505d9cfaddc9dee625}} 
+\index{AP\_GPS@{AP\_GPS}!get\_undulation@{get\_undulation}}
+\index{get\_undulation@{get\_undulation}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{get\_undulation()}{get\_undulation()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily bool AP\+\_\+\+GPS\+::get\+\_\+undulation (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{instance,  }\item[{float \&}]{undulation }\end{DoxyParamCaption}) const}
+
+\mbox{\Hypertarget{classAP__GPS_a1673a3811b1c622d90db33b223950557}\label{classAP__GPS_a1673a3811b1c622d90db33b223950557}} 
+\index{AP\_GPS@{AP\_GPS}!get\_vdop@{get\_vdop}}
+\index{get\_vdop@{get\_vdop}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{get\_vdop()}{get\_vdop()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily uint16\+\_\+t AP\+\_\+\+GPS\+::get\+\_\+vdop (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__GPS_a047b5e9ae239ea138ca05635cfa3338e}\label{classAP__GPS_a047b5e9ae239ea138ca05635cfa3338e}} 
+\index{AP\_GPS@{AP\_GPS}!get\_vdop@{get\_vdop}}
+\index{get\_vdop@{get\_vdop}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{get\_vdop()}{get\_vdop()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily uint16\+\_\+t AP\+\_\+\+GPS\+::get\+\_\+vdop (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{instance }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__GPS_af55ea526d84ab7a9361d905b90810fb3}\label{classAP__GPS_af55ea526d84ab7a9361d905b90810fb3}} 
+\index{AP\_GPS@{AP\_GPS}!gps\_yaw\_cdeg@{gps\_yaw\_cdeg}}
+\index{gps\_yaw\_cdeg@{gps\_yaw\_cdeg}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{gps\_yaw\_cdeg()}{gps\_yaw\_cdeg()}}
+{\footnotesize\ttfamily uint16\+\_\+t AP\+\_\+\+GPS\+::gps\+\_\+yaw\+\_\+cdeg (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{instance }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__GPS_a5596183f159ca453178b9bd6143d3511}\label{classAP__GPS_a5596183f159ca453178b9bd6143d3511}} 
+\index{AP\_GPS@{AP\_GPS}!gps\_yaw\_deg@{gps\_yaw\_deg}}
+\index{gps\_yaw\_deg@{gps\_yaw\_deg}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{gps\_yaw\_deg()}{gps\_yaw\_deg()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily bool AP\+\_\+\+GPS\+::gps\+\_\+yaw\+\_\+deg (\begin{DoxyParamCaption}\item[{float \&}]{yaw\+\_\+deg,  }\item[{float \&}]{accuracy\+\_\+deg,  }\item[{uint32\+\_\+t \&}]{time\+\_\+ms }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__GPS_a8a76f3e0443a24ad11b645d7a765b452}\label{classAP__GPS_a8a76f3e0443a24ad11b645d7a765b452}} 
+\index{AP\_GPS@{AP\_GPS}!gps\_yaw\_deg@{gps\_yaw\_deg}}
+\index{gps\_yaw\_deg@{gps\_yaw\_deg}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{gps\_yaw\_deg()}{gps\_yaw\_deg()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily bool AP\+\_\+\+GPS\+::gps\+\_\+yaw\+\_\+deg (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{instance,  }\item[{float \&}]{yaw\+\_\+deg,  }\item[{float \&}]{accuracy\+\_\+deg,  }\item[{uint32\+\_\+t \&}]{time\+\_\+ms }\end{DoxyParamCaption}) const}
+
+\mbox{\Hypertarget{classAP__GPS_aa7e3f1447d7a25eebcc5f06d66cbf395}\label{classAP__GPS_aa7e3f1447d7a25eebcc5f06d66cbf395}} 
+\index{AP\_GPS@{AP\_GPS}!ground\_course@{ground\_course}}
+\index{ground\_course@{ground\_course}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{ground\_course()}{ground\_course()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily float AP\+\_\+\+GPS\+::ground\+\_\+course (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__GPS_ad72f2b7803a4aa0a90b6fb1ef34b33ae}\label{classAP__GPS_ad72f2b7803a4aa0a90b6fb1ef34b33ae}} 
+\index{AP\_GPS@{AP\_GPS}!ground\_course@{ground\_course}}
+\index{ground\_course@{ground\_course}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{ground\_course()}{ground\_course()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily float AP\+\_\+\+GPS\+::ground\+\_\+course (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{instance }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__GPS_aebfbb0663d99f6855c8dfd469921a2c3}\label{classAP__GPS_aebfbb0663d99f6855c8dfd469921a2c3}} 
+\index{AP\_GPS@{AP\_GPS}!ground\_course\_cd@{ground\_course\_cd}}
+\index{ground\_course\_cd@{ground\_course\_cd}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{ground\_course\_cd()}{ground\_course\_cd()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily int32\+\_\+t AP\+\_\+\+GPS\+::ground\+\_\+course\+\_\+cd (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__GPS_ae4e07a8489e0a7dcb1acbea52c687c0e}\label{classAP__GPS_ae4e07a8489e0a7dcb1acbea52c687c0e}} 
+\index{AP\_GPS@{AP\_GPS}!ground\_course\_cd@{ground\_course\_cd}}
+\index{ground\_course\_cd@{ground\_course\_cd}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{ground\_course\_cd()}{ground\_course\_cd()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily int32\+\_\+t AP\+\_\+\+GPS\+::ground\+\_\+course\+\_\+cd (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{instance }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__GPS_a79f121ff20c9d3fe180f19f89150af4f}\label{classAP__GPS_a79f121ff20c9d3fe180f19f89150af4f}} 
+\index{AP\_GPS@{AP\_GPS}!ground\_speed@{ground\_speed}}
+\index{ground\_speed@{ground\_speed}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{ground\_speed()}{ground\_speed()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily float AP\+\_\+\+GPS\+::ground\+\_\+speed (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__GPS_ae7f097588dd863d4624f6fec1509e0e6}\label{classAP__GPS_ae7f097588dd863d4624f6fec1509e0e6}} 
+\index{AP\_GPS@{AP\_GPS}!ground\_speed@{ground\_speed}}
+\index{ground\_speed@{ground\_speed}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{ground\_speed()}{ground\_speed()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily float AP\+\_\+\+GPS\+::ground\+\_\+speed (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{instance }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__GPS_a99547c334b79105e677635048e8bd4b7}\label{classAP__GPS_a99547c334b79105e677635048e8bd4b7}} 
+\index{AP\_GPS@{AP\_GPS}!handle\_gps\_inject@{handle\_gps\_inject}}
+\index{handle\_gps\_inject@{handle\_gps\_inject}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{handle\_gps\_inject()}{handle\_gps\_inject()}}
+{\footnotesize\ttfamily void AP\+\_\+\+GPS\+::handle\+\_\+gps\+\_\+inject (\begin{DoxyParamCaption}\item[{const mavlink\+\_\+message\+\_\+t \&}]{msg }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__GPS_a26a409b50f1bbf539088095d4eb78092}\label{classAP__GPS_a26a409b50f1bbf539088095d4eb78092}} 
+\index{AP\_GPS@{AP\_GPS}!handle\_gps\_rtcm\_data@{handle\_gps\_rtcm\_data}}
+\index{handle\_gps\_rtcm\_data@{handle\_gps\_rtcm\_data}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{handle\_gps\_rtcm\_data()}{handle\_gps\_rtcm\_data()}}
+{\footnotesize\ttfamily void AP\+\_\+\+GPS\+::handle\+\_\+gps\+\_\+rtcm\+\_\+data (\begin{DoxyParamCaption}\item[{mavlink\+\_\+channel\+\_\+t}]{chan,  }\item[{const mavlink\+\_\+message\+\_\+t \&}]{msg }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__GPS_a629018b7be7107c6b6a1a590873a93f0}\label{classAP__GPS_a629018b7be7107c6b6a1a590873a93f0}} 
+\index{AP\_GPS@{AP\_GPS}!handle\_gps\_rtcm\_fragment@{handle\_gps\_rtcm\_fragment}}
+\index{handle\_gps\_rtcm\_fragment@{handle\_gps\_rtcm\_fragment}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{handle\_gps\_rtcm\_fragment()}{handle\_gps\_rtcm\_fragment()}}
+{\footnotesize\ttfamily void AP\+\_\+\+GPS\+::handle\+\_\+gps\+\_\+rtcm\+\_\+fragment (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{flags,  }\item[{const uint8\+\_\+t $\ast$}]{data,  }\item[{uint8\+\_\+t}]{len }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{classAP__GPS_a51331fa30a3661fd1c576bac4c9c834c}\label{classAP__GPS_a51331fa30a3661fd1c576bac4c9c834c}} 
+\index{AP\_GPS@{AP\_GPS}!handle\_msg@{handle\_msg}}
+\index{handle\_msg@{handle\_msg}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{handle\_msg()}{handle\_msg()}}
+{\footnotesize\ttfamily void AP\+\_\+\+GPS\+::handle\+\_\+msg (\begin{DoxyParamCaption}\item[{mavlink\+\_\+channel\+\_\+t}]{chan,  }\item[{const mavlink\+\_\+message\+\_\+t \&}]{msg }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{classAP__GPS_a6ebf50d0af66ca5231bf57042c06c11a}\label{classAP__GPS_a6ebf50d0af66ca5231bf57042c06c11a}} 
+\index{AP\_GPS@{AP\_GPS}!have\_gps\_yaw@{have\_gps\_yaw}}
+\index{have\_gps\_yaw@{have\_gps\_yaw}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{have\_gps\_yaw()}{have\_gps\_yaw()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily bool AP\+\_\+\+GPS\+::have\+\_\+gps\+\_\+yaw (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{instance }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__GPS_a7f7a01767467002a69f952fca557bd5d}\label{classAP__GPS_a7f7a01767467002a69f952fca557bd5d}} 
+\index{AP\_GPS@{AP\_GPS}!have\_gps\_yaw@{have\_gps\_yaw}}
+\index{have\_gps\_yaw@{have\_gps\_yaw}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{have\_gps\_yaw()}{have\_gps\_yaw()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily bool AP\+\_\+\+GPS\+::have\+\_\+gps\+\_\+yaw (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__GPS_a190bec437911b52d02d6b2aa499fb86a}\label{classAP__GPS_a190bec437911b52d02d6b2aa499fb86a}} 
+\index{AP\_GPS@{AP\_GPS}!have\_gps\_yaw\_configured@{have\_gps\_yaw\_configured}}
+\index{have\_gps\_yaw\_configured@{have\_gps\_yaw\_configured}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{have\_gps\_yaw\_configured()}{have\_gps\_yaw\_configured()}}
+{\footnotesize\ttfamily bool AP\+\_\+\+GPS\+::have\+\_\+gps\+\_\+yaw\+\_\+configured (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{instance }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__GPS_a146f8eb2463bec63f4ee65941a5bc684}\label{classAP__GPS_a146f8eb2463bec63f4ee65941a5bc684}} 
+\index{AP\_GPS@{AP\_GPS}!have\_vertical\_velocity@{have\_vertical\_velocity}}
+\index{have\_vertical\_velocity@{have\_vertical\_velocity}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{have\_vertical\_velocity()}{have\_vertical\_velocity()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily bool AP\+\_\+\+GPS\+::have\+\_\+vertical\+\_\+velocity (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{instance }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__GPS_adeb2695a00658d267b847fda8d08a5da}\label{classAP__GPS_adeb2695a00658d267b847fda8d08a5da}} 
+\index{AP\_GPS@{AP\_GPS}!have\_vertical\_velocity@{have\_vertical\_velocity}}
+\index{have\_vertical\_velocity@{have\_vertical\_velocity}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{have\_vertical\_velocity()}{have\_vertical\_velocity()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily bool AP\+\_\+\+GPS\+::have\+\_\+vertical\+\_\+velocity (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__GPS_a12625bc53d5bcca1e07ce2c8e7ac20d6}\label{classAP__GPS_a12625bc53d5bcca1e07ce2c8e7ac20d6}} 
+\index{AP\_GPS@{AP\_GPS}!highest\_supported\_status@{highest\_supported\_status}}
+\index{highest\_supported\_status@{highest\_supported\_status}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{highest\_supported\_status()}{highest\_supported\_status()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classAP__GPS_a7409121ce557236dce2fd541309af5fc}{AP\+\_\+\+GPS\+::\+GPS\+\_\+\+Status}} AP\+\_\+\+GPS\+::highest\+\_\+supported\+\_\+status (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{instance }\end{DoxyParamCaption}) const}
+
+\mbox{\Hypertarget{classAP__GPS_ae4c0cd827c23c1541443f75e6f4d0a1d}\label{classAP__GPS_ae4c0cd827c23c1541443f75e6f4d0a1d}} 
+\index{AP\_GPS@{AP\_GPS}!horizontal\_accuracy@{horizontal\_accuracy}}
+\index{horizontal\_accuracy@{horizontal\_accuracy}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{horizontal\_accuracy()}{horizontal\_accuracy()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily bool AP\+\_\+\+GPS\+::horizontal\+\_\+accuracy (\begin{DoxyParamCaption}\item[{float \&}]{hacc }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__GPS_abca09c2218f7fec3eef23679dead41b4}\label{classAP__GPS_abca09c2218f7fec3eef23679dead41b4}} 
+\index{AP\_GPS@{AP\_GPS}!horizontal\_accuracy@{horizontal\_accuracy}}
+\index{horizontal\_accuracy@{horizontal\_accuracy}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{horizontal\_accuracy()}{horizontal\_accuracy()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily bool AP\+\_\+\+GPS\+::horizontal\+\_\+accuracy (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{instance,  }\item[{float \&}]{hacc }\end{DoxyParamCaption}) const}
+
+\mbox{\Hypertarget{classAP__GPS_ab65ff56d765fbe7ba73614d7c6c93193}\label{classAP__GPS_ab65ff56d765fbe7ba73614d7c6c93193}} 
+\index{AP\_GPS@{AP\_GPS}!init@{init}}
+\index{init@{init}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{init()}{init()}}
+{\footnotesize\ttfamily void AP\+\_\+\+GPS\+::init (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Startup initialisation. 
+
+\mbox{\Hypertarget{classAP__GPS_a90fd13c4336af3e75e05b23dfa54cb81}\label{classAP__GPS_a90fd13c4336af3e75e05b23dfa54cb81}} 
+\index{AP\_GPS@{AP\_GPS}!inject\_data@{inject\_data}}
+\index{inject\_data@{inject\_data}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{inject\_data()}{inject\_data()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily void AP\+\_\+\+GPS\+::inject\+\_\+data (\begin{DoxyParamCaption}\item[{const uint8\+\_\+t $\ast$}]{data,  }\item[{uint16\+\_\+t}]{len }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{classAP__GPS_af37f4362574a6bf08aa9f9906cfc09ba}\label{classAP__GPS_af37f4362574a6bf08aa9f9906cfc09ba}} 
+\index{AP\_GPS@{AP\_GPS}!inject\_data@{inject\_data}}
+\index{inject\_data@{inject\_data}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{inject\_data()}{inject\_data()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily void AP\+\_\+\+GPS\+::inject\+\_\+data (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{instance,  }\item[{const uint8\+\_\+t $\ast$}]{data,  }\item[{uint16\+\_\+t}]{len }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__GPS_a20b3824173929aaffa4eba5943e4bf0b}\label{classAP__GPS_a20b3824173929aaffa4eba5943e4bf0b}} 
+\index{AP\_GPS@{AP\_GPS}!inject\_MBL\_data@{inject\_MBL\_data}}
+\index{inject\_MBL\_data@{inject\_MBL\_data}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{inject\_MBL\_data()}{inject\_MBL\_data()}}
+{\footnotesize\ttfamily void AP\+\_\+\+GPS\+::inject\+\_\+\+MBL\+\_\+data (\begin{DoxyParamCaption}\item[{uint8\+\_\+t $\ast$}]{data,  }\item[{uint16\+\_\+t}]{length }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{classAP__GPS_a7c289e343fd9873111accc9bfa75da47}\label{classAP__GPS_a7c289e343fd9873111accc9bfa75da47}} 
+\index{AP\_GPS@{AP\_GPS}!is\_healthy@{is\_healthy}}
+\index{is\_healthy@{is\_healthy}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{is\_healthy()}{is\_healthy()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily bool AP\+\_\+\+GPS\+::is\+\_\+healthy (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{instance }\end{DoxyParamCaption}) const}
+
+\mbox{\Hypertarget{classAP__GPS_a48d705a86f6f13cb6fe506c7b93d5262}\label{classAP__GPS_a48d705a86f6f13cb6fe506c7b93d5262}} 
+\index{AP\_GPS@{AP\_GPS}!is\_healthy@{is\_healthy}}
+\index{is\_healthy@{is\_healthy}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{is\_healthy()}{is\_healthy()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily bool AP\+\_\+\+GPS\+::is\+\_\+healthy (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__GPS_a24d322b8d441adf2fbce3f85541bb48f}\label{classAP__GPS_a24d322b8d441adf2fbce3f85541bb48f}} 
+\index{AP\_GPS@{AP\_GPS}!is\_rtk\_base@{is\_rtk\_base}}
+\index{is\_rtk\_base@{is\_rtk\_base}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{is\_rtk\_base()}{is\_rtk\_base()}}
+{\footnotesize\ttfamily bool AP\+\_\+\+GPS\+::is\+\_\+rtk\+\_\+base (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{instance }\end{DoxyParamCaption}) const}
+
+\mbox{\Hypertarget{classAP__GPS_a9420cddb87152bbb37f32740403edfff}\label{classAP__GPS_a9420cddb87152bbb37f32740403edfff}} 
+\index{AP\_GPS@{AP\_GPS}!is\_rtk\_rover@{is\_rtk\_rover}}
+\index{is\_rtk\_rover@{is\_rtk\_rover}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{is\_rtk\_rover()}{is\_rtk\_rover()}}
+{\footnotesize\ttfamily bool AP\+\_\+\+GPS\+::is\+\_\+rtk\+\_\+rover (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{instance }\end{DoxyParamCaption}) const}
+
+\mbox{\Hypertarget{classAP__GPS_a68c0d04e3d5352c21772ac88b140284f}\label{classAP__GPS_a68c0d04e3d5352c21772ac88b140284f}} 
+\index{AP\_GPS@{AP\_GPS}!istate\_time\_to\_epoch\_ms@{istate\_time\_to\_epoch\_ms}}
+\index{istate\_time\_to\_epoch\_ms@{istate\_time\_to\_epoch\_ms}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{istate\_time\_to\_epoch\_ms()}{istate\_time\_to\_epoch\_ms()}}
+{\footnotesize\ttfamily uint64\+\_\+t AP\+\_\+\+GPS\+::istate\+\_\+time\+\_\+to\+\_\+epoch\+\_\+ms (\begin{DoxyParamCaption}\item[{uint16\+\_\+t}]{gps\+\_\+week,  }\item[{uint32\+\_\+t}]{gps\+\_\+ms }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+convert GPS week and milliseconds to unix epoch in milliseconds \mbox{\Hypertarget{classAP__GPS_a80b6fe2aeb967ce44892c86ef3cd2f8e}\label{classAP__GPS_a80b6fe2aeb967ce44892c86ef3cd2f8e}} 
+\index{AP\_GPS@{AP\_GPS}!last\_fix\_time\_ms@{last\_fix\_time\_ms}}
+\index{last\_fix\_time\_ms@{last\_fix\_time\_ms}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{last\_fix\_time\_ms()}{last\_fix\_time\_ms()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily uint32\+\_\+t AP\+\_\+\+GPS\+::last\+\_\+fix\+\_\+time\+\_\+ms (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{instance }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__GPS_a8501b8d502d21be0e12bfd11db3e7dfe}\label{classAP__GPS_a8501b8d502d21be0e12bfd11db3e7dfe}} 
+\index{AP\_GPS@{AP\_GPS}!last\_fix\_time\_ms@{last\_fix\_time\_ms}}
+\index{last\_fix\_time\_ms@{last\_fix\_time\_ms}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{last\_fix\_time\_ms()}{last\_fix\_time\_ms()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily uint32\+\_\+t AP\+\_\+\+GPS\+::last\+\_\+fix\+\_\+time\+\_\+ms (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__GPS_af68923cc80df7696e6c2d70f180ef776}\label{classAP__GPS_af68923cc80df7696e6c2d70f180ef776}} 
+\index{AP\_GPS@{AP\_GPS}!last\_message\_delta\_time\_ms@{last\_message\_delta\_time\_ms}}
+\index{last\_message\_delta\_time\_ms@{last\_message\_delta\_time\_ms}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{last\_message\_delta\_time\_ms()}{last\_message\_delta\_time\_ms()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily uint16\+\_\+t AP\+\_\+\+GPS\+::last\+\_\+message\+\_\+delta\+\_\+time\+\_\+ms (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{instance }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__GPS_ab817fb360313c84e12f9ee9bba776e60}\label{classAP__GPS_ab817fb360313c84e12f9ee9bba776e60}} 
+\index{AP\_GPS@{AP\_GPS}!last\_message\_delta\_time\_ms@{last\_message\_delta\_time\_ms}}
+\index{last\_message\_delta\_time\_ms@{last\_message\_delta\_time\_ms}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{last\_message\_delta\_time\_ms()}{last\_message\_delta\_time\_ms()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily uint16\+\_\+t AP\+\_\+\+GPS\+::last\+\_\+message\+\_\+delta\+\_\+time\+\_\+ms (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__GPS_a0a502425e4595848f264607483c4e1a4}\label{classAP__GPS_a0a502425e4595848f264607483c4e1a4}} 
+\index{AP\_GPS@{AP\_GPS}!last\_message\_epoch\_usec@{last\_message\_epoch\_usec}}
+\index{last\_message\_epoch\_usec@{last\_message\_epoch\_usec}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{last\_message\_epoch\_usec()}{last\_message\_epoch\_usec()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily uint64\+\_\+t AP\+\_\+\+GPS\+::last\+\_\+message\+\_\+epoch\+\_\+usec (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__GPS_a138bc706890b5b799ddc3c48e653e78d}\label{classAP__GPS_a138bc706890b5b799ddc3c48e653e78d}} 
+\index{AP\_GPS@{AP\_GPS}!last\_message\_epoch\_usec@{last\_message\_epoch\_usec}}
+\index{last\_message\_epoch\_usec@{last\_message\_epoch\_usec}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{last\_message\_epoch\_usec()}{last\_message\_epoch\_usec()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily uint64\+\_\+t AP\+\_\+\+GPS\+::last\+\_\+message\+\_\+epoch\+\_\+usec (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{instance }\end{DoxyParamCaption}) const}
+
+calculate last message time since the unix epoch in microseconds \mbox{\Hypertarget{classAP__GPS_ab17aaad1ae5d8d03fa7812f3ad0ffe00}\label{classAP__GPS_ab17aaad1ae5d8d03fa7812f3ad0ffe00}} 
+\index{AP\_GPS@{AP\_GPS}!last\_message\_time\_ms@{last\_message\_time\_ms}}
+\index{last\_message\_time\_ms@{last\_message\_time\_ms}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{last\_message\_time\_ms()}{last\_message\_time\_ms()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily uint32\+\_\+t AP\+\_\+\+GPS\+::last\+\_\+message\+\_\+time\+\_\+ms (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{instance }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__GPS_a704e437c25ef2105580fbbfdaa8f9df4}\label{classAP__GPS_a704e437c25ef2105580fbbfdaa8f9df4}} 
+\index{AP\_GPS@{AP\_GPS}!last\_message\_time\_ms@{last\_message\_time\_ms}}
+\index{last\_message\_time\_ms@{last\_message\_time\_ms}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{last\_message\_time\_ms()}{last\_message\_time\_ms()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily uint32\+\_\+t AP\+\_\+\+GPS\+::last\+\_\+message\+\_\+time\+\_\+ms (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__GPS_ae1b0d107cbdc490c1a41a452191952ea}\label{classAP__GPS_ae1b0d107cbdc490c1a41a452191952ea}} 
+\index{AP\_GPS@{AP\_GPS}!location@{location}}
+\index{location@{location}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{location()}{location()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily const Location\& AP\+\_\+\+GPS\+::location (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__GPS_a14652c171d9c34d23f22f23b1ab04d12}\label{classAP__GPS_a14652c171d9c34d23f22f23b1ab04d12}} 
+\index{AP\_GPS@{AP\_GPS}!location@{location}}
+\index{location@{location}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{location()}{location()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily const Location\& AP\+\_\+\+GPS\+::location (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{instance }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__GPS_a27bb197524818a82bd813d22a6b0c1b5}\label{classAP__GPS_a27bb197524818a82bd813d22a6b0c1b5}} 
+\index{AP\_GPS@{AP\_GPS}!lock\_port@{lock\_port}}
+\index{lock\_port@{lock\_port}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{lock\_port()}{lock\_port()}}
+{\footnotesize\ttfamily void AP\+\_\+\+GPS\+::lock\+\_\+port (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{instance,  }\item[{bool}]{lock }\end{DoxyParamCaption})}
+
+Lock a GPS port, preventing the GPS driver from using it. This can be used to allow a user to control a GPS port via the SERIAL\+\_\+\+CONTROL protocol \mbox{\Hypertarget{classAP__GPS_a69448953b5035758f2d32bc78a0a2561}\label{classAP__GPS_a69448953b5035758f2d32bc78a0a2561}} 
+\index{AP\_GPS@{AP\_GPS}!logging\_enabled@{logging\_enabled}}
+\index{logging\_enabled@{logging\_enabled}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{logging\_enabled()}{logging\_enabled()}}
+{\footnotesize\ttfamily bool AP\+\_\+\+GPS\+::logging\+\_\+enabled (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__GPS_afeaaca5dc2e03d6adb94588575b012f7}\label{classAP__GPS_afeaaca5dc2e03d6adb94588575b012f7}} 
+\index{AP\_GPS@{AP\_GPS}!logging\_failed@{logging\_failed}}
+\index{logging\_failed@{logging\_failed}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{logging\_failed()}{logging\_failed()}}
+{\footnotesize\ttfamily bool AP\+\_\+\+GPS\+::logging\+\_\+failed (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption}) const}
+
+\mbox{\Hypertarget{classAP__GPS_a79dff9931144a470253b91b204d1afdb}\label{classAP__GPS_a79dff9931144a470253b91b204d1afdb}} 
+\index{AP\_GPS@{AP\_GPS}!logging\_present@{logging\_present}}
+\index{logging\_present@{logging\_present}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{logging\_present()}{logging\_present()}}
+{\footnotesize\ttfamily bool AP\+\_\+\+GPS\+::logging\+\_\+present (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__GPS_abe62aaf611872626904a46572c6bbda3}\label{classAP__GPS_abe62aaf611872626904a46572c6bbda3}} 
+\index{AP\_GPS@{AP\_GPS}!needs\_uart@{needs\_uart}}
+\index{needs\_uart@{needs\_uart}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{needs\_uart()}{needs\_uart()}}
+{\footnotesize\ttfamily bool AP\+\_\+\+GPS\+::needs\+\_\+uart (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classAP__GPS_ae4b5ac77aca03dd3d3f327f016c7e1e6}{GPS\+\_\+\+Type}}}]{type }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__GPS_ab97af8b3f61b2c16596fd0617bfe93a0}\label{classAP__GPS_ab97af8b3f61b2c16596fd0617bfe93a0}} 
+\index{AP\_GPS@{AP\_GPS}!num\_sats@{num\_sats}}
+\index{num\_sats@{num\_sats}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{num\_sats()}{num\_sats()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily uint8\+\_\+t AP\+\_\+\+GPS\+::num\+\_\+sats (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__GPS_a5f6209342aaccbfacf35e844fc1d4f51}\label{classAP__GPS_a5f6209342aaccbfacf35e844fc1d4f51}} 
+\index{AP\_GPS@{AP\_GPS}!num\_sats@{num\_sats}}
+\index{num\_sats@{num\_sats}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{num\_sats()}{num\_sats()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily uint8\+\_\+t AP\+\_\+\+GPS\+::num\+\_\+sats (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{instance }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__GPS_a3d0a0e530c963bb5b7ffaf4eb74faef2}\label{classAP__GPS_a3d0a0e530c963bb5b7ffaf4eb74faef2}} 
+\index{AP\_GPS@{AP\_GPS}!num\_sensors@{num\_sensors}}
+\index{num\_sensors@{num\_sensors}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{num\_sensors()}{num\_sensors()}}
+{\footnotesize\ttfamily uint8\+\_\+t AP\+\_\+\+GPS\+::num\+\_\+sensors (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption}) const}
+
+\mbox{\Hypertarget{classAP__GPS_a52cd545a207e6b79f44db5b7f2ff6969}\label{classAP__GPS_a52cd545a207e6b79f44db5b7f2ff6969}} 
+\index{AP\_GPS@{AP\_GPS}!option\_set@{option\_set}}
+\index{option\_set@{option\_set}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{option\_set()}{option\_set()}}
+{\footnotesize\ttfamily bool AP\+\_\+\+GPS\+::option\+\_\+set (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classAP__GPS_a614930fee589e7a3d53b5adb17df0f3c}{Driver\+Options}}}]{option }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [protected]}}
+
+\mbox{\Hypertarget{classAP__GPS_ad2a61d6ab33c3f615359d230e8dcdbf5}\label{classAP__GPS_ad2a61d6ab33c3f615359d230e8dcdbf5}} 
+\index{AP\_GPS@{AP\_GPS}!position\_covariance@{position\_covariance}}
+\index{position\_covariance@{position\_covariance}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{position\_covariance()}{position\_covariance()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classAP__GPS_ad4d9eca67de1e324dd4f222b42fab3f3}{AP\+\_\+\+GPS\+::\+Covariance\+Type}} AP\+\_\+\+GPS\+::position\+\_\+covariance (\begin{DoxyParamCaption}\item[{const uint8\+\_\+t}]{instance,  }\item[{Matrix3f \&}]{cov }\end{DoxyParamCaption}) const}
+
+\mbox{\Hypertarget{classAP__GPS_a0cce1cd8213107c1b17c65d3db4fa7cb}\label{classAP__GPS_a0cce1cd8213107c1b17c65d3db4fa7cb}} 
+\index{AP\_GPS@{AP\_GPS}!pre\_arm\_checks@{pre\_arm\_checks}}
+\index{pre\_arm\_checks@{pre\_arm\_checks}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{pre\_arm\_checks()}{pre\_arm\_checks()}}
+{\footnotesize\ttfamily bool AP\+\_\+\+GPS\+::pre\+\_\+arm\+\_\+checks (\begin{DoxyParamCaption}\item[{char}]{failure\+\_\+msg\mbox{[}$\,$\mbox{]},  }\item[{uint16\+\_\+t}]{failure\+\_\+msg\+\_\+len }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{classAP__GPS_ac66632e3a213d12c35d56ae65a3dfa08}\label{classAP__GPS_ac66632e3a213d12c35d56ae65a3dfa08}} 
+\index{AP\_GPS@{AP\_GPS}!prepare\_for\_arming@{prepare\_for\_arming}}
+\index{prepare\_for\_arming@{prepare\_for\_arming}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{prepare\_for\_arming()}{prepare\_for\_arming()}}
+{\footnotesize\ttfamily bool AP\+\_\+\+GPS\+::prepare\+\_\+for\+\_\+arming (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{classAP__GPS_a658c400982bac280ee6d3658bf8c0060}\label{classAP__GPS_a658c400982bac280ee6d3658bf8c0060}} 
+\index{AP\_GPS@{AP\_GPS}!primary\_sensor@{primary\_sensor}}
+\index{primary\_sensor@{primary\_sensor}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{primary\_sensor()}{primary\_sensor()}}
+{\footnotesize\ttfamily uint8\+\_\+t AP\+\_\+\+GPS\+::primary\+\_\+sensor (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__GPS_a0f6a558f34555f38daf4920d4ce87636}\label{classAP__GPS_a0f6a558f34555f38daf4920d4ce87636}} 
+\index{AP\_GPS@{AP\_GPS}!send\_blob\_start@{send\_blob\_start}}
+\index{send\_blob\_start@{send\_blob\_start}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{send\_blob\_start()}{send\_blob\_start()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily void AP\+\_\+\+GPS\+::send\+\_\+blob\+\_\+start (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{instance }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{classAP__GPS_a90b25b2edbb127b22e597a56f2a01e42}\label{classAP__GPS_a90b25b2edbb127b22e597a56f2a01e42}} 
+\index{AP\_GPS@{AP\_GPS}!send\_blob\_start@{send\_blob\_start}}
+\index{send\_blob\_start@{send\_blob\_start}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{send\_blob\_start()}{send\_blob\_start()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily void AP\+\_\+\+GPS\+::send\+\_\+blob\+\_\+start (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{instance,  }\item[{const char $\ast$}]{\+\_\+blob,  }\item[{uint16\+\_\+t}]{size }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{classAP__GPS_ad4512e4952aa41566d6afb110e0fd6a1}\label{classAP__GPS_ad4512e4952aa41566d6afb110e0fd6a1}} 
+\index{AP\_GPS@{AP\_GPS}!send\_blob\_update@{send\_blob\_update}}
+\index{send\_blob\_update@{send\_blob\_update}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{send\_blob\_update()}{send\_blob\_update()}}
+{\footnotesize\ttfamily void AP\+\_\+\+GPS\+::send\+\_\+blob\+\_\+update (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{instance }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{classAP__GPS_a559c00ff3bbc1232f68e64d29a892128}\label{classAP__GPS_a559c00ff3bbc1232f68e64d29a892128}} 
+\index{AP\_GPS@{AP\_GPS}!send\_mavlink\_gps2\_raw@{send\_mavlink\_gps2\_raw}}
+\index{send\_mavlink\_gps2\_raw@{send\_mavlink\_gps2\_raw}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{send\_mavlink\_gps2\_raw()}{send\_mavlink\_gps2\_raw()}}
+{\footnotesize\ttfamily void AP\+\_\+\+GPS\+::send\+\_\+mavlink\+\_\+gps2\+\_\+raw (\begin{DoxyParamCaption}\item[{mavlink\+\_\+channel\+\_\+t}]{chan }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{classAP__GPS_a266ef4a39f7a303fc1905bf7f9e4ed09}\label{classAP__GPS_a266ef4a39f7a303fc1905bf7f9e4ed09}} 
+\index{AP\_GPS@{AP\_GPS}!send\_mavlink\_gps\_raw@{send\_mavlink\_gps\_raw}}
+\index{send\_mavlink\_gps\_raw@{send\_mavlink\_gps\_raw}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{send\_mavlink\_gps\_raw()}{send\_mavlink\_gps\_raw()}}
+{\footnotesize\ttfamily void AP\+\_\+\+GPS\+::send\+\_\+mavlink\+\_\+gps\+\_\+raw (\begin{DoxyParamCaption}\item[{mavlink\+\_\+channel\+\_\+t}]{chan }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{classAP__GPS_af0ca31342e4c693bf1ef3ec174145963}\label{classAP__GPS_af0ca31342e4c693bf1ef3ec174145963}} 
+\index{AP\_GPS@{AP\_GPS}!send\_mavlink\_gps\_rtk@{send\_mavlink\_gps\_rtk}}
+\index{send\_mavlink\_gps\_rtk@{send\_mavlink\_gps\_rtk}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{send\_mavlink\_gps\_rtk()}{send\_mavlink\_gps\_rtk()}}
+{\footnotesize\ttfamily void AP\+\_\+\+GPS\+::send\+\_\+mavlink\+\_\+gps\+\_\+rtk (\begin{DoxyParamCaption}\item[{mavlink\+\_\+channel\+\_\+t}]{chan,  }\item[{uint8\+\_\+t}]{inst }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{classAP__GPS_a615de75cd1306ae8ab41c1e216fc5d7e}\label{classAP__GPS_a615de75cd1306ae8ab41c1e216fc5d7e}} 
+\index{AP\_GPS@{AP\_GPS}!set\_default\_type\_for\_gps1@{set\_default\_type\_for\_gps1}}
+\index{set\_default\_type\_for\_gps1@{set\_default\_type\_for\_gps1}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{set\_default\_type\_for\_gps1()}{set\_default\_type\_for\_gps1()}}
+{\footnotesize\ttfamily void AP\+\_\+\+GPS\+::set\+\_\+default\+\_\+type\+\_\+for\+\_\+gps1 (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{default\+\_\+type }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__GPS_a0a1589e1de4441b7ae24aee4fd262396}\label{classAP__GPS_a0a1589e1de4441b7ae24aee4fd262396}} 
+\index{AP\_GPS@{AP\_GPS}!set\_force\_disable\_yaw@{set\_force\_disable\_yaw}}
+\index{set\_force\_disable\_yaw@{set\_force\_disable\_yaw}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{set\_force\_disable\_yaw()}{set\_force\_disable\_yaw()}}
+{\footnotesize\ttfamily void AP\+\_\+\+GPS\+::set\+\_\+force\+\_\+disable\+\_\+yaw (\begin{DoxyParamCaption}\item[{bool}]{disable }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__GPS_a08c1c92dfb1d66b6f03babe57d5ebd05}\label{classAP__GPS_a08c1c92dfb1d66b6f03babe57d5ebd05}} 
+\index{AP\_GPS@{AP\_GPS}!set\_log\_gps\_bit@{set\_log\_gps\_bit}}
+\index{set\_log\_gps\_bit@{set\_log\_gps\_bit}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{set\_log\_gps\_bit()}{set\_log\_gps\_bit()}}
+{\footnotesize\ttfamily void AP\+\_\+\+GPS\+::set\+\_\+log\+\_\+gps\+\_\+bit (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{bit }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__GPS_a8d10f943cb245f20b1dc5f8e727f52eb}\label{classAP__GPS_a8d10f943cb245f20b1dc5f8e727f52eb}} 
+\index{AP\_GPS@{AP\_GPS}!should\_log@{should\_log}}
+\index{should\_log@{should\_log}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{should\_log()}{should\_log()}}
+{\footnotesize\ttfamily bool AP\+\_\+\+GPS\+::should\+\_\+log (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__GPS_a81a1a9992f5513476c34bbbf02838a0a}\label{classAP__GPS_a81a1a9992f5513476c34bbbf02838a0a}} 
+\index{AP\_GPS@{AP\_GPS}!speed\_accuracy@{speed\_accuracy}}
+\index{speed\_accuracy@{speed\_accuracy}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{speed\_accuracy()}{speed\_accuracy()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily bool AP\+\_\+\+GPS\+::speed\+\_\+accuracy (\begin{DoxyParamCaption}\item[{float \&}]{sacc }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__GPS_a32634fda14b879872e3434733dac25ba}\label{classAP__GPS_a32634fda14b879872e3434733dac25ba}} 
+\index{AP\_GPS@{AP\_GPS}!speed\_accuracy@{speed\_accuracy}}
+\index{speed\_accuracy@{speed\_accuracy}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{speed\_accuracy()}{speed\_accuracy()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily bool AP\+\_\+\+GPS\+::speed\+\_\+accuracy (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{instance,  }\item[{float \&}]{sacc }\end{DoxyParamCaption}) const}
+
+\mbox{\Hypertarget{classAP__GPS_ac22b61d2e6cf0b6ff647173ea336de01}\label{classAP__GPS_ac22b61d2e6cf0b6ff647173ea336de01}} 
+\index{AP\_GPS@{AP\_GPS}!status@{status}}
+\index{status@{status}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{status()}{status()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classAP__GPS_a7409121ce557236dce2fd541309af5fc}{GPS\+\_\+\+Status}} AP\+\_\+\+GPS\+::status (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{instance }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Query GPS status. 
+
+\mbox{\Hypertarget{classAP__GPS_a23a9fce42abaf8f53d5a3f64c84461e7}\label{classAP__GPS_a23a9fce42abaf8f53d5a3f64c84461e7}} 
+\index{AP\_GPS@{AP\_GPS}!status@{status}}
+\index{status@{status}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{status()}{status()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classAP__GPS_a7409121ce557236dce2fd541309af5fc}{GPS\+\_\+\+Status}} AP\+\_\+\+GPS\+::status (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__GPS_a1016434fb243fd7ac73d6d83026d1f75}\label{classAP__GPS_a1016434fb243fd7ac73d6d83026d1f75}} 
+\index{AP\_GPS@{AP\_GPS}!status\_onechar@{status\_onechar}}
+\index{status\_onechar@{status\_onechar}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{status\_onechar()}{status\_onechar()}}
+{\footnotesize\ttfamily char AP\+\_\+\+GPS\+::status\+\_\+onechar (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__GPS_ad5311f0750e62e87bc2bb666024028f6}\label{classAP__GPS_ad5311f0750e62e87bc2bb666024028f6}} 
+\index{AP\_GPS@{AP\_GPS}!time\_epoch\_usec@{time\_epoch\_usec}}
+\index{time\_epoch\_usec@{time\_epoch\_usec}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{time\_epoch\_usec()}{time\_epoch\_usec()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily uint64\+\_\+t AP\+\_\+\+GPS\+::time\+\_\+epoch\+\_\+usec (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{instance }\end{DoxyParamCaption}) const}
+
+calculate current time since the unix epoch in microseconds \mbox{\Hypertarget{classAP__GPS_a13771e63e584a3bca073142b10316c05}\label{classAP__GPS_a13771e63e584a3bca073142b10316c05}} 
+\index{AP\_GPS@{AP\_GPS}!time\_epoch\_usec@{time\_epoch\_usec}}
+\index{time\_epoch\_usec@{time\_epoch\_usec}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{time\_epoch\_usec()}{time\_epoch\_usec()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily uint64\+\_\+t AP\+\_\+\+GPS\+::time\+\_\+epoch\+\_\+usec (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__GPS_a1edd7dcbf000c4d7cc4c2848e5ecf088}\label{classAP__GPS_a1edd7dcbf000c4d7cc4c2848e5ecf088}} 
+\index{AP\_GPS@{AP\_GPS}!time\_week@{time\_week}}
+\index{time\_week@{time\_week}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{time\_week()}{time\_week()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily uint16\+\_\+t AP\+\_\+\+GPS\+::time\+\_\+week (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__GPS_af51ce257090ca4e18cd856403609d8ae}\label{classAP__GPS_af51ce257090ca4e18cd856403609d8ae}} 
+\index{AP\_GPS@{AP\_GPS}!time\_week@{time\_week}}
+\index{time\_week@{time\_week}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{time\_week()}{time\_week()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily uint16\+\_\+t AP\+\_\+\+GPS\+::time\+\_\+week (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{instance }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__GPS_ab6690a9a05471bfb22fc7d171f12b4fc}\label{classAP__GPS_ab6690a9a05471bfb22fc7d171f12b4fc}} 
+\index{AP\_GPS@{AP\_GPS}!time\_week\_ms@{time\_week\_ms}}
+\index{time\_week\_ms@{time\_week\_ms}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{time\_week\_ms()}{time\_week\_ms()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily uint32\+\_\+t AP\+\_\+\+GPS\+::time\+\_\+week\+\_\+ms (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__GPS_aef3476954ee02c2a53bc9f01f4a9e77c}\label{classAP__GPS_aef3476954ee02c2a53bc9f01f4a9e77c}} 
+\index{AP\_GPS@{AP\_GPS}!time\_week\_ms@{time\_week\_ms}}
+\index{time\_week\_ms@{time\_week\_ms}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{time\_week\_ms()}{time\_week\_ms()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily uint32\+\_\+t AP\+\_\+\+GPS\+::time\+\_\+week\+\_\+ms (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{instance }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__GPS_afe04427a47ab5e630cb979815abd911e}\label{classAP__GPS_afe04427a47ab5e630cb979815abd911e}} 
+\index{AP\_GPS@{AP\_GPS}!update@{update}}
+\index{update@{update}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{update()}{update()}}
+{\footnotesize\ttfamily void AP\+\_\+\+GPS\+::update (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})}
+
+Update GPS state based on possible bytes received from the module. This routine must be called periodically (typically at 10Hz or more) to process incoming data. \mbox{\Hypertarget{classAP__GPS_a83302e8b52e5d01ae67375b3542eb460}\label{classAP__GPS_a83302e8b52e5d01ae67375b3542eb460}} 
+\index{AP\_GPS@{AP\_GPS}!update\_instance@{update\_instance}}
+\index{update\_instance@{update\_instance}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{update\_instance()}{update\_instance()}}
+{\footnotesize\ttfamily void AP\+\_\+\+GPS\+::update\+\_\+instance (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{instance }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__GPS_a351afca5ea59de076f93b611c1c9df90}\label{classAP__GPS_a351afca5ea59de076f93b611c1c9df90}} 
+\index{AP\_GPS@{AP\_GPS}!update\_primary@{update\_primary}}
+\index{update\_primary@{update\_primary}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{update\_primary()}{update\_primary()}}
+{\footnotesize\ttfamily void AP\+\_\+\+GPS\+::update\+\_\+primary (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+Update primary instance. 
+
+\mbox{\Hypertarget{classAP__GPS_a35773018a70f4ded4f2f86b3b513c3a8}\label{classAP__GPS_a35773018a70f4ded4f2f86b3b513c3a8}} 
+\index{AP\_GPS@{AP\_GPS}!velocity@{velocity}}
+\index{velocity@{velocity}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{velocity()}{velocity()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily const Vector3f\& AP\+\_\+\+GPS\+::velocity (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__GPS_ac92efd3f6c2ad2af5b59635cb2c8eced}\label{classAP__GPS_ac92efd3f6c2ad2af5b59635cb2c8eced}} 
+\index{AP\_GPS@{AP\_GPS}!velocity@{velocity}}
+\index{velocity@{velocity}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{velocity()}{velocity()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily const Vector3f\& AP\+\_\+\+GPS\+::velocity (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{instance }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__GPS_ad812d0867d42fb339786317ff9e747f6}\label{classAP__GPS_ad812d0867d42fb339786317ff9e747f6}} 
+\index{AP\_GPS@{AP\_GPS}!vertical\_accuracy@{vertical\_accuracy}}
+\index{vertical\_accuracy@{vertical\_accuracy}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{vertical\_accuracy()}{vertical\_accuracy()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily bool AP\+\_\+\+GPS\+::vertical\+\_\+accuracy (\begin{DoxyParamCaption}\item[{float \&}]{vacc }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+\mbox{\Hypertarget{classAP__GPS_afa08eb7c0337c97e2ebab7e7c930423d}\label{classAP__GPS_afa08eb7c0337c97e2ebab7e7c930423d}} 
+\index{AP\_GPS@{AP\_GPS}!vertical\_accuracy@{vertical\_accuracy}}
+\index{vertical\_accuracy@{vertical\_accuracy}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{vertical\_accuracy()}{vertical\_accuracy()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily bool AP\+\_\+\+GPS\+::vertical\+\_\+accuracy (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{instance,  }\item[{float \&}]{vacc }\end{DoxyParamCaption}) const}
+
+\mbox{\Hypertarget{classAP__GPS_a22210502424345970c0ca3291d5d1aa1}\label{classAP__GPS_a22210502424345970c0ca3291d5d1aa1}} 
+\index{AP\_GPS@{AP\_GPS}!Write\_GPS@{Write\_GPS}}
+\index{Write\_GPS@{Write\_GPS}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{Write\_GPS()}{Write\_GPS()}}
+{\footnotesize\ttfamily void AP\+\_\+\+GPS\+::\+Write\+\_\+\+GPS (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{instance }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+\doxysubsection{Friends And Related Function Documentation}
+\mbox{\Hypertarget{classAP__GPS_aeef9ed8b20164208d3a0c489906e4f3c}\label{classAP__GPS_aeef9ed8b20164208d3a0c489906e4f3c}} 
+\index{AP\_GPS@{AP\_GPS}!AP\_GPS\_Backend@{AP\_GPS\_Backend}}
+\index{AP\_GPS\_Backend@{AP\_GPS\_Backend}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{AP\_GPS\_Backend}{AP\_GPS\_Backend}}
+{\footnotesize\ttfamily friend class \mbox{\hyperlink{classAP__GPS__Backend}{AP\+\_\+\+GPS\+\_\+\+Backend}}\hspace{0.3cm}{\ttfamily [friend]}}
+
+\mbox{\Hypertarget{classAP__GPS_a4b9d5f24ff8b24e2f67297202a84aa27}\label{classAP__GPS_a4b9d5f24ff8b24e2f67297202a84aa27}} 
+\index{AP\_GPS@{AP\_GPS}!AP\_GPS\_Blended@{AP\_GPS\_Blended}}
+\index{AP\_GPS\_Blended@{AP\_GPS\_Blended}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{AP\_GPS\_Blended}{AP\_GPS\_Blended}}
+{\footnotesize\ttfamily friend class \mbox{\hyperlink{classAP__GPS__Blended}{AP\+\_\+\+GPS\+\_\+\+Blended}}\hspace{0.3cm}{\ttfamily [friend]}}
+
+\mbox{\Hypertarget{classAP__GPS_a32135622e9d98984b7f8fd1039f2885a}\label{classAP__GPS_a32135622e9d98984b7f8fd1039f2885a}} 
+\index{AP\_GPS@{AP\_GPS}!AP\_GPS\_DroneCAN@{AP\_GPS\_DroneCAN}}
+\index{AP\_GPS\_DroneCAN@{AP\_GPS\_DroneCAN}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{AP\_GPS\_DroneCAN}{AP\_GPS\_DroneCAN}}
+{\footnotesize\ttfamily friend class AP\+\_\+\+GPS\+\_\+\+Drone\+CAN\hspace{0.3cm}{\ttfamily [friend]}}
+
+\mbox{\Hypertarget{classAP__GPS_a43a8bf081e4d4415aa9bf6a273bcd0b6}\label{classAP__GPS_a43a8bf081e4d4415aa9bf6a273bcd0b6}} 
+\index{AP\_GPS@{AP\_GPS}!AP\_GPS\_ERB@{AP\_GPS\_ERB}}
+\index{AP\_GPS\_ERB@{AP\_GPS\_ERB}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{AP\_GPS\_ERB}{AP\_GPS\_ERB}}
+{\footnotesize\ttfamily friend class \mbox{\hyperlink{classAP__GPS__ERB}{AP\+\_\+\+GPS\+\_\+\+ERB}}\hspace{0.3cm}{\ttfamily [friend]}}
+
+\mbox{\Hypertarget{classAP__GPS_a12fd0a2da4293937493788aca7a55de6}\label{classAP__GPS_a12fd0a2da4293937493788aca7a55de6}} 
+\index{AP\_GPS@{AP\_GPS}!AP\_GPS\_ExternalAHRS@{AP\_GPS\_ExternalAHRS}}
+\index{AP\_GPS\_ExternalAHRS@{AP\_GPS\_ExternalAHRS}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{AP\_GPS\_ExternalAHRS}{AP\_GPS\_ExternalAHRS}}
+{\footnotesize\ttfamily friend class AP\+\_\+\+GPS\+\_\+\+External\+AHRS\hspace{0.3cm}{\ttfamily [friend]}}
+
+\mbox{\Hypertarget{classAP__GPS_ab56525924639ff734a805b7bce10f5eb}\label{classAP__GPS_ab56525924639ff734a805b7bce10f5eb}} 
+\index{AP\_GPS@{AP\_GPS}!AP\_GPS\_GSOF@{AP\_GPS\_GSOF}}
+\index{AP\_GPS\_GSOF@{AP\_GPS\_GSOF}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{AP\_GPS\_GSOF}{AP\_GPS\_GSOF}}
+{\footnotesize\ttfamily friend class \mbox{\hyperlink{classAP__GPS__GSOF}{AP\+\_\+\+GPS\+\_\+\+GSOF}}\hspace{0.3cm}{\ttfamily [friend]}}
+
+\mbox{\Hypertarget{classAP__GPS_a7bcfc49c7498cdd19ee51552d7edf506}\label{classAP__GPS_a7bcfc49c7498cdd19ee51552d7edf506}} 
+\index{AP\_GPS@{AP\_GPS}!AP\_GPS\_MAV@{AP\_GPS\_MAV}}
+\index{AP\_GPS\_MAV@{AP\_GPS\_MAV}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{AP\_GPS\_MAV}{AP\_GPS\_MAV}}
+{\footnotesize\ttfamily friend class AP\+\_\+\+GPS\+\_\+\+MAV\hspace{0.3cm}{\ttfamily [friend]}}
+
+\mbox{\Hypertarget{classAP__GPS_a465c5b4ba4f09c2d72440ac78d594d78}\label{classAP__GPS_a465c5b4ba4f09c2d72440ac78d594d78}} 
+\index{AP\_GPS@{AP\_GPS}!AP\_GPS\_MSP@{AP\_GPS\_MSP}}
+\index{AP\_GPS\_MSP@{AP\_GPS\_MSP}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{AP\_GPS\_MSP}{AP\_GPS\_MSP}}
+{\footnotesize\ttfamily friend class AP\+\_\+\+GPS\+\_\+\+MSP\hspace{0.3cm}{\ttfamily [friend]}}
+
+\mbox{\Hypertarget{classAP__GPS_a292dd764eb38dab205786a85e8ee7203}\label{classAP__GPS_a292dd764eb38dab205786a85e8ee7203}} 
+\index{AP\_GPS@{AP\_GPS}!AP\_GPS\_NMEA@{AP\_GPS\_NMEA}}
+\index{AP\_GPS\_NMEA@{AP\_GPS\_NMEA}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{AP\_GPS\_NMEA}{AP\_GPS\_NMEA}}
+{\footnotesize\ttfamily friend class \mbox{\hyperlink{classAP__GPS__NMEA}{AP\+\_\+\+GPS\+\_\+\+NMEA}}\hspace{0.3cm}{\ttfamily [friend]}}
+
+\mbox{\Hypertarget{classAP__GPS_acb11fb039b919cc571307c0c6c265d7a}\label{classAP__GPS_acb11fb039b919cc571307c0c6c265d7a}} 
+\index{AP\_GPS@{AP\_GPS}!AP\_GPS\_NOVA@{AP\_GPS\_NOVA}}
+\index{AP\_GPS\_NOVA@{AP\_GPS\_NOVA}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{AP\_GPS\_NOVA}{AP\_GPS\_NOVA}}
+{\footnotesize\ttfamily friend class \mbox{\hyperlink{classAP__GPS__NOVA}{AP\+\_\+\+GPS\+\_\+\+NOVA}}\hspace{0.3cm}{\ttfamily [friend]}}
+
+\mbox{\Hypertarget{classAP__GPS_a5f00b61c6feb588df6bb0b93fdc6f9c8}\label{classAP__GPS_a5f00b61c6feb588df6bb0b93fdc6f9c8}} 
+\index{AP\_GPS@{AP\_GPS}!AP\_GPS\_PX4@{AP\_GPS\_PX4}}
+\index{AP\_GPS\_PX4@{AP\_GPS\_PX4}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{AP\_GPS\_PX4}{AP\_GPS\_PX4}}
+{\footnotesize\ttfamily friend class AP\+\_\+\+GPS\+\_\+\+PX4\hspace{0.3cm}{\ttfamily [friend]}}
+
+\mbox{\Hypertarget{classAP__GPS_a7c57cd937a1702a32ea63dc30f271d5b}\label{classAP__GPS_a7c57cd937a1702a32ea63dc30f271d5b}} 
+\index{AP\_GPS@{AP\_GPS}!AP\_GPS\_SBF@{AP\_GPS\_SBF}}
+\index{AP\_GPS\_SBF@{AP\_GPS\_SBF}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{AP\_GPS\_SBF}{AP\_GPS\_SBF}}
+{\footnotesize\ttfamily friend class \mbox{\hyperlink{classAP__GPS__SBF}{AP\+\_\+\+GPS\+\_\+\+SBF}}\hspace{0.3cm}{\ttfamily [friend]}}
+
+\mbox{\Hypertarget{classAP__GPS_ab61a817d51c7c3a3f1ae0dc36982b437}\label{classAP__GPS_ab61a817d51c7c3a3f1ae0dc36982b437}} 
+\index{AP\_GPS@{AP\_GPS}!AP\_GPS\_SBP@{AP\_GPS\_SBP}}
+\index{AP\_GPS\_SBP@{AP\_GPS\_SBP}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{AP\_GPS\_SBP}{AP\_GPS\_SBP}}
+{\footnotesize\ttfamily friend class \mbox{\hyperlink{classAP__GPS__SBP}{AP\+\_\+\+GPS\+\_\+\+SBP}}\hspace{0.3cm}{\ttfamily [friend]}}
+
+\mbox{\Hypertarget{classAP__GPS_a345149947e2742dfde06a095e40e5a9c}\label{classAP__GPS_a345149947e2742dfde06a095e40e5a9c}} 
+\index{AP\_GPS@{AP\_GPS}!AP\_GPS\_SBP2@{AP\_GPS\_SBP2}}
+\index{AP\_GPS\_SBP2@{AP\_GPS\_SBP2}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{AP\_GPS\_SBP2}{AP\_GPS\_SBP2}}
+{\footnotesize\ttfamily friend class \mbox{\hyperlink{classAP__GPS__SBP2}{AP\+\_\+\+GPS\+\_\+\+SBP2}}\hspace{0.3cm}{\ttfamily [friend]}}
+
+\mbox{\Hypertarget{classAP__GPS_a42591c1b4bded833142990e8757c9f24}\label{classAP__GPS_a42591c1b4bded833142990e8757c9f24}} 
+\index{AP\_GPS@{AP\_GPS}!AP\_GPS\_SIRF@{AP\_GPS\_SIRF}}
+\index{AP\_GPS\_SIRF@{AP\_GPS\_SIRF}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{AP\_GPS\_SIRF}{AP\_GPS\_SIRF}}
+{\footnotesize\ttfamily friend class \mbox{\hyperlink{classAP__GPS__SIRF}{AP\+\_\+\+GPS\+\_\+\+SIRF}}\hspace{0.3cm}{\ttfamily [friend]}}
+
+\mbox{\Hypertarget{classAP__GPS_a46e5d33707cf47859f90bbbdc1bdbfc7}\label{classAP__GPS_a46e5d33707cf47859f90bbbdc1bdbfc7}} 
+\index{AP\_GPS@{AP\_GPS}!AP\_GPS\_UBLOX@{AP\_GPS\_UBLOX}}
+\index{AP\_GPS\_UBLOX@{AP\_GPS\_UBLOX}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{AP\_GPS\_UBLOX}{AP\_GPS\_UBLOX}}
+{\footnotesize\ttfamily friend class \mbox{\hyperlink{classAP__GPS__UBLOX}{AP\+\_\+\+GPS\+\_\+\+UBLOX}}\hspace{0.3cm}{\ttfamily [friend]}}
+
+\mbox{\Hypertarget{classAP__GPS_ac868cdf7a2a0a1271ace68465869bcaa}\label{classAP__GPS_ac868cdf7a2a0a1271ace68465869bcaa}} 
+\index{AP\_GPS@{AP\_GPS}!AP\_GPS\_UBLOX\_CFGv2@{AP\_GPS\_UBLOX\_CFGv2}}
+\index{AP\_GPS\_UBLOX\_CFGv2@{AP\_GPS\_UBLOX\_CFGv2}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{AP\_GPS\_UBLOX\_CFGv2}{AP\_GPS\_UBLOX\_CFGv2}}
+{\footnotesize\ttfamily friend class AP\+\_\+\+GPS\+\_\+\+UBLOX\+\_\+\+CFGv2\hspace{0.3cm}{\ttfamily [friend]}}
+
+
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{classAP__GPS_a4570c56a31686eb4fd74eaee91a00052}\label{classAP__GPS_a4570c56a31686eb4fd74eaee91a00052}} 
+\index{AP\_GPS@{AP\_GPS}!\_auto\_config@{\_auto\_config}}
+\index{\_auto\_config@{\_auto\_config}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{\_auto\_config}{\_auto\_config}}
+{\footnotesize\ttfamily AP\+\_\+\+Int8 AP\+\_\+\+GPS\+::\+\_\+auto\+\_\+config\hspace{0.3cm}{\ttfamily [protected]}}
+
+\mbox{\Hypertarget{classAP__GPS_a6ea12f82bdeac194c101ce53c5ebf6bd}\label{classAP__GPS_a6ea12f82bdeac194c101ce53c5ebf6bd}} 
+\index{AP\_GPS@{AP\_GPS}!\_auto\_switch@{\_auto\_switch}}
+\index{\_auto\_switch@{\_auto\_switch}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{\_auto\_switch}{\_auto\_switch}}
+{\footnotesize\ttfamily AP\+\_\+\+Int8 AP\+\_\+\+GPS\+::\+\_\+auto\+\_\+switch\hspace{0.3cm}{\ttfamily [protected]}}
+
+\mbox{\Hypertarget{classAP__GPS_ac89218621af4ae16bce41e0fbcb8faf1}\label{classAP__GPS_ac89218621af4ae16bce41e0fbcb8faf1}} 
+\index{AP\_GPS@{AP\_GPS}!\_baudrates@{\_baudrates}}
+\index{\_baudrates@{\_baudrates}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{\_baudrates}{\_baudrates}}
+{\footnotesize\ttfamily const uint32\+\_\+t AP\+\_\+\+GPS\+::\+\_\+baudrates = \{9600U, 115200U, 4800U, 19200U, 38400U, 57600U, 230400U, 460800U\}\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__GPS_a10564ab5cea24ce00f9fd6f641fe339a}\label{classAP__GPS_a10564ab5cea24ce00f9fd6f641fe339a}} 
+\index{AP\_GPS@{AP\_GPS}!\_blend\_mask@{\_blend\_mask}}
+\index{\_blend\_mask@{\_blend\_mask}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{\_blend\_mask}{\_blend\_mask}}
+{\footnotesize\ttfamily AP\+\_\+\+Int8 AP\+\_\+\+GPS\+::\+\_\+blend\+\_\+mask\hspace{0.3cm}{\ttfamily [protected]}}
+
+\mbox{\Hypertarget{classAP__GPS_a5e09029d780f2947602148ad94b987ee}\label{classAP__GPS_a5e09029d780f2947602148ad94b987ee}} 
+\index{AP\_GPS@{AP\_GPS}!\_driver\_options@{\_driver\_options}}
+\index{\_driver\_options@{\_driver\_options}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{\_driver\_options}{\_driver\_options}}
+{\footnotesize\ttfamily AP\+\_\+\+Int16 AP\+\_\+\+GPS\+::\+\_\+driver\+\_\+options\hspace{0.3cm}{\ttfamily [protected]}}
+
+\mbox{\Hypertarget{classAP__GPS_a211bad61144989f47cbb56ddd1f41c16}\label{classAP__GPS_a211bad61144989f47cbb56ddd1f41c16}} 
+\index{AP\_GPS@{AP\_GPS}!\_force\_disable\_gps@{\_force\_disable\_gps}}
+\index{\_force\_disable\_gps@{\_force\_disable\_gps}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{\_force\_disable\_gps}{\_force\_disable\_gps}}
+{\footnotesize\ttfamily bool AP\+\_\+\+GPS\+::\+\_\+force\+\_\+disable\+\_\+gps\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__GPS_a7939519e76c85c0e508083edba979ec0}\label{classAP__GPS_a7939519e76c85c0e508083edba979ec0}} 
+\index{AP\_GPS@{AP\_GPS}!\_force\_disable\_gps\_yaw@{\_force\_disable\_gps\_yaw}}
+\index{\_force\_disable\_gps\_yaw@{\_force\_disable\_gps\_yaw}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{\_force\_disable\_gps\_yaw}{\_force\_disable\_gps\_yaw}}
+{\footnotesize\ttfamily bool AP\+\_\+\+GPS\+::\+\_\+force\+\_\+disable\+\_\+gps\+\_\+yaw\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__GPS_a1b88be4642982ed39abefd25e9f38003}\label{classAP__GPS_a1b88be4642982ed39abefd25e9f38003}} 
+\index{AP\_GPS@{AP\_GPS}!\_initialisation\_blob@{\_initialisation\_blob}}
+\index{\_initialisation\_blob@{\_initialisation\_blob}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{\_initialisation\_blob}{\_initialisation\_blob}}
+{\footnotesize\ttfamily const char AP\+\_\+\+GPS\+::\+\_\+initialisation\+\_\+blob\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+{\bfseries Initial value\+:}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{=}
+\DoxyCodeLine{}
+\DoxyCodeLine{    \mbox{\hyperlink{AP__GPS__UBLOX_8h_a6dcaff1e4e8070d32d636550027b847e}{UBLOX\_SET\_BINARY\_230400}}}
+\DoxyCodeLine{}
+\DoxyCodeLine{}
+\DoxyCodeLine{    \mbox{\hyperlink{AP__GPS__SIRF_8h_a688aa025e0239993674de15fccc32285}{SIRF\_SET\_BINARY}}}
+\DoxyCodeLine{}
+\DoxyCodeLine{}
+\DoxyCodeLine{    \mbox{\hyperlink{AP__GPS__NMEA_8h_ac689e8f0a43a8356808dd84cf6e49405}{NMEA\_UNICORE\_SETUP}}}
+\DoxyCodeLine{}
+\DoxyCodeLine{    \textcolor{stringliteral}{"{}"{}}}
+
+\end{DoxyCode}
+\mbox{\Hypertarget{classAP__GPS_ae5b7393bd3d45f06c14ead8a675bc90e}\label{classAP__GPS_ae5b7393bd3d45f06c14ead8a675bc90e}} 
+\index{AP\_GPS@{AP\_GPS}!\_initialisation\_raw\_blob@{\_initialisation\_raw\_blob}}
+\index{\_initialisation\_raw\_blob@{\_initialisation\_raw\_blob}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{\_initialisation\_raw\_blob}{\_initialisation\_raw\_blob}}
+{\footnotesize\ttfamily const char AP\+\_\+\+GPS\+::\+\_\+initialisation\+\_\+raw\+\_\+blob\mbox{[}$\,$\mbox{]}\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__GPS_a5c43f8a7049939c439960e2d5431b09b}\label{classAP__GPS_a5c43f8a7049939c439960e2d5431b09b}} 
+\index{AP\_GPS@{AP\_GPS}!\_inject\_to@{\_inject\_to}}
+\index{\_inject\_to@{\_inject\_to}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{\_inject\_to}{\_inject\_to}}
+{\footnotesize\ttfamily AP\+\_\+\+Int8 AP\+\_\+\+GPS\+::\+\_\+inject\+\_\+to\hspace{0.3cm}{\ttfamily [protected]}}
+
+\mbox{\Hypertarget{classAP__GPS_ac72f28687a306b821da873c6b2145241}\label{classAP__GPS_ac72f28687a306b821da873c6b2145241}} 
+\index{AP\_GPS@{AP\_GPS}!\_last\_instance\_swap\_ms@{\_last\_instance\_swap\_ms}}
+\index{\_last\_instance\_swap\_ms@{\_last\_instance\_swap\_ms}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{\_last\_instance\_swap\_ms}{\_last\_instance\_swap\_ms}}
+{\footnotesize\ttfamily uint32\+\_\+t AP\+\_\+\+GPS\+::\+\_\+last\+\_\+instance\+\_\+swap\+\_\+ms\hspace{0.3cm}{\ttfamily [protected]}}
+
+\mbox{\Hypertarget{classAP__GPS_ace74b654aa086c9acccf62b71a58d5e8}\label{classAP__GPS_ace74b654aa086c9acccf62b71a58d5e8}} 
+\index{AP\_GPS@{AP\_GPS}!\_log\_gps\_bit@{\_log\_gps\_bit}}
+\index{\_log\_gps\_bit@{\_log\_gps\_bit}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{\_log\_gps\_bit}{\_log\_gps\_bit}}
+{\footnotesize\ttfamily uint32\+\_\+t AP\+\_\+\+GPS\+::\+\_\+log\+\_\+gps\+\_\+bit = -\/1\hspace{0.3cm}{\ttfamily [protected]}}
+
+\mbox{\Hypertarget{classAP__GPS_a52e44fc62b6becf5d269b303ceafaacf}\label{classAP__GPS_a52e44fc62b6becf5d269b303ceafaacf}} 
+\index{AP\_GPS@{AP\_GPS}!\_min\_elevation@{\_min\_elevation}}
+\index{\_min\_elevation@{\_min\_elevation}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{\_min\_elevation}{\_min\_elevation}}
+{\footnotesize\ttfamily AP\+\_\+\+Int8 AP\+\_\+\+GPS\+::\+\_\+min\+\_\+elevation\hspace{0.3cm}{\ttfamily [protected]}}
+
+\mbox{\Hypertarget{classAP__GPS_a1b0eb6ecb9fbfea58743cdcf197007f4}\label{classAP__GPS_a1b0eb6ecb9fbfea58743cdcf197007f4}} 
+\index{AP\_GPS@{AP\_GPS}!\_navfilter@{\_navfilter}}
+\index{\_navfilter@{\_navfilter}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{\_navfilter}{\_navfilter}}
+{\footnotesize\ttfamily AP\+\_\+\+Int8 AP\+\_\+\+GPS\+::\+\_\+navfilter\hspace{0.3cm}{\ttfamily [protected]}}
+
+\mbox{\Hypertarget{classAP__GPS_a5ec4e6f4bba7af336c54c75797148a38}\label{classAP__GPS_a5ec4e6f4bba7af336c54c75797148a38}} 
+\index{AP\_GPS@{AP\_GPS}!\_output\_is\_blended@{\_output\_is\_blended}}
+\index{\_output\_is\_blended@{\_output\_is\_blended}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{\_output\_is\_blended}{\_output\_is\_blended}}
+{\footnotesize\ttfamily bool AP\+\_\+\+GPS\+::\+\_\+output\+\_\+is\+\_\+blended\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__GPS_af4b7f50483f14f3af3e561c18ffc7a71}\label{classAP__GPS_af4b7f50483f14f3af3e561c18ffc7a71}} 
+\index{AP\_GPS@{AP\_GPS}!\_port@{\_port}}
+\index{\_port@{\_port}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{\_port}{\_port}}
+{\footnotesize\ttfamily AP\+\_\+\+HAL\+::\+UARTDriver$\ast$ AP\+\_\+\+GPS\+::\+\_\+port\mbox{[}\mbox{\hyperlink{AP__GPS__config_8h_a6012722790893e4ac6b414c0b2fcd2dd}{GPS\+\_\+\+MAX\+\_\+\+RECEIVERS}}\mbox{]}\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__GPS_a6eb39317fffbbb7f860cf2c54858aab9}\label{classAP__GPS_a6eb39317fffbbb7f860cf2c54858aab9}} 
+\index{AP\_GPS@{AP\_GPS}!\_primary@{\_primary}}
+\index{\_primary@{\_primary}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{\_primary}{\_primary}}
+{\footnotesize\ttfamily AP\+\_\+\+Int8 AP\+\_\+\+GPS\+::\+\_\+primary\hspace{0.3cm}{\ttfamily [protected]}}
+
+\mbox{\Hypertarget{classAP__GPS_afbaefc08192797ad72140887aaf1c246}\label{classAP__GPS_afbaefc08192797ad72140887aaf1c246}} 
+\index{AP\_GPS@{AP\_GPS}!\_raw\_data@{\_raw\_data}}
+\index{\_raw\_data@{\_raw\_data}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{\_raw\_data}{\_raw\_data}}
+{\footnotesize\ttfamily AP\+\_\+\+Int8 AP\+\_\+\+GPS\+::\+\_\+raw\+\_\+data\hspace{0.3cm}{\ttfamily [protected]}}
+
+\mbox{\Hypertarget{classAP__GPS_af15f89b141a8d298e07932a6934dca9a}\label{classAP__GPS_af15f89b141a8d298e07932a6934dca9a}} 
+\index{AP\_GPS@{AP\_GPS}!\_save\_config@{\_save\_config}}
+\index{\_save\_config@{\_save\_config}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{\_save\_config}{\_save\_config}}
+{\footnotesize\ttfamily AP\+\_\+\+Int8 AP\+\_\+\+GPS\+::\+\_\+save\+\_\+config\hspace{0.3cm}{\ttfamily [protected]}}
+
+\mbox{\Hypertarget{classAP__GPS_a5e77faeedb85903ae031399e46e40625}\label{classAP__GPS_a5e77faeedb85903ae031399e46e40625}} 
+\index{AP\_GPS@{AP\_GPS}!\_sbas\_mode@{\_sbas\_mode}}
+\index{\_sbas\_mode@{\_sbas\_mode}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{\_sbas\_mode}{\_sbas\_mode}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classAP__Enum}{AP\+\_\+\+Enum}}$<$\mbox{\hyperlink{classAP__GPS_ad65d3635f39dadc4affabeacabf7a50b}{SBAS\+\_\+\+Mode}}$>$ AP\+\_\+\+GPS\+::\+\_\+sbas\+\_\+mode\hspace{0.3cm}{\ttfamily [protected]}}
+
+\mbox{\Hypertarget{classAP__GPS_ae3ba5452cad8c0d8ebaeeb97935f9283}\label{classAP__GPS_ae3ba5452cad8c0d8ebaeeb97935f9283}} 
+\index{AP\_GPS@{AP\_GPS}!\_sbp\_logmask@{\_sbp\_logmask}}
+\index{\_sbp\_logmask@{\_sbp\_logmask}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{\_sbp\_logmask}{\_sbp\_logmask}}
+{\footnotesize\ttfamily AP\+\_\+\+Int16 AP\+\_\+\+GPS\+::\+\_\+sbp\+\_\+logmask\hspace{0.3cm}{\ttfamily [protected]}}
+
+\mbox{\Hypertarget{classAP__GPS_ab7d394dafbbd1d9c7d046aa195d49063}\label{classAP__GPS_ab7d394dafbbd1d9c7d046aa195d49063}} 
+\index{AP\_GPS@{AP\_GPS}!\_singleton@{\_singleton}}
+\index{\_singleton@{\_singleton}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{\_singleton}{\_singleton}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classAP__GPS}{AP\+\_\+\+GPS}} $\ast$ AP\+\_\+\+GPS\+::\+\_\+singleton\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__GPS_a9cc00433bd94933f1259dc8bfe859fe1}\label{classAP__GPS_a9cc00433bd94933f1259dc8bfe859fe1}} 
+\index{AP\_GPS@{AP\_GPS}!blob@{blob}}
+\index{blob@{blob}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{blob}{blob}}
+{\footnotesize\ttfamily const char$\ast$ AP\+\_\+\+GPS\+::blob}
+
+\mbox{\Hypertarget{classAP__GPS_adf7d1b56c0b73a07de6ac5b82d97abfc}\label{classAP__GPS_adf7d1b56c0b73a07de6ac5b82d97abfc}} 
+\index{AP\_GPS@{AP\_GPS}!detect\_state@{detect\_state}}
+\index{detect\_state@{detect\_state}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{detect\_state}{detect\_state}}
+{\footnotesize\ttfamily struct \mbox{\hyperlink{structAP__GPS_1_1detect__state}{AP\+\_\+\+GPS\+::detect\+\_\+state}} \mbox{\hyperlink{structAP__GPS_1_1detect__state}{AP\+\_\+\+GPS\+::detect\+\_\+state}}\mbox{[}\mbox{\hyperlink{AP__GPS__config_8h_a6012722790893e4ac6b414c0b2fcd2dd}{GPS\+\_\+\+MAX\+\_\+\+RECEIVERS}}\mbox{]}\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__GPS_a9c7030cf6793efa8ca5f8dcdb64be7d1}\label{classAP__GPS_a9c7030cf6793efa8ca5f8dcdb64be7d1}} 
+\index{AP\_GPS@{AP\_GPS}!drivers@{drivers}}
+\index{drivers@{drivers}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{drivers}{drivers}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classAP__GPS__Backend}{AP\+\_\+\+GPS\+\_\+\+Backend}}$\ast$ AP\+\_\+\+GPS\+::drivers\mbox{[}\mbox{\hyperlink{AP__GPS__config_8h_a3a734b4d4de7ca88c6563a5a476e3e87}{GPS\+\_\+\+MAX\+\_\+\+INSTANCES}}\mbox{]}\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__GPS_aac95c2c8b80cb8167db68d77364b3f81}\label{classAP__GPS_aac95c2c8b80cb8167db68d77364b3f81}} 
+\index{AP\_GPS@{AP\_GPS}!fragments\_discarded@{fragments\_discarded}}
+\index{fragments\_discarded@{fragments\_discarded}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{fragments\_discarded}{fragments\_discarded}}
+{\footnotesize\ttfamily uint16\+\_\+t AP\+\_\+\+GPS\+::fragments\+\_\+discarded}
+
+\mbox{\Hypertarget{classAP__GPS_ace600655fd585bc234af297a58b4d6cb}\label{classAP__GPS_ace600655fd585bc234af297a58b4d6cb}} 
+\index{AP\_GPS@{AP\_GPS}!fragments\_used@{fragments\_used}}
+\index{fragments\_used@{fragments\_used}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{fragments\_used}{fragments\_used}}
+{\footnotesize\ttfamily uint16\+\_\+t AP\+\_\+\+GPS\+::fragments\+\_\+used}
+
+\mbox{\Hypertarget{classAP__GPS_afb96eac88b8f7b7eb64350b080613144}\label{classAP__GPS_afb96eac88b8f7b7eb64350b080613144}} 
+\index{AP\_GPS@{AP\_GPS}!initblob\_state@{initblob\_state}}
+\index{initblob\_state@{initblob\_state}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{}{}}
+{\footnotesize\ttfamily struct \{ ... \}  AP\+\_\+\+GPS\+::initblob\+\_\+state\mbox{[}\mbox{\hyperlink{AP__GPS__config_8h_a6012722790893e4ac6b414c0b2fcd2dd}{GPS\+\_\+\+MAX\+\_\+\+RECEIVERS}}\mbox{]}\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__GPS_af5f34786e914886cbfe9f47cfcf2220d}\label{classAP__GPS_af5f34786e914886cbfe9f47cfcf2220d}} 
+\index{AP\_GPS@{AP\_GPS}!locked\_ports@{locked\_ports}}
+\index{locked\_ports@{locked\_ports}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{locked\_ports}{locked\_ports}}
+{\footnotesize\ttfamily uint8\+\_\+t AP\+\_\+\+GPS\+::locked\+\_\+ports\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__GPS_a2632887b489c6de665ca309836a443f7}\label{classAP__GPS_a2632887b489c6de665ca309836a443f7}} 
+\index{AP\_GPS@{AP\_GPS}!num\_instances@{num\_instances}}
+\index{num\_instances@{num\_instances}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{num\_instances}{num\_instances}}
+{\footnotesize\ttfamily uint8\+\_\+t AP\+\_\+\+GPS\+::num\+\_\+instances\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+number of GPS instances present 
+
+\mbox{\Hypertarget{classAP__GPS_a37cd29146852a0b5b98a1e2a7753d9ca}\label{classAP__GPS_a37cd29146852a0b5b98a1e2a7753d9ca}} 
+\index{AP\_GPS@{AP\_GPS}!params@{params}}
+\index{params@{params}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{params}{params}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classAP__GPS_1_1Params}{Params}} AP\+\_\+\+GPS\+::params\mbox{[}\mbox{\hyperlink{AP__GPS__config_8h_a3a734b4d4de7ca88c6563a5a476e3e87}{GPS\+\_\+\+MAX\+\_\+\+INSTANCES}}\mbox{]}\hspace{0.3cm}{\ttfamily [protected]}}
+
+\mbox{\Hypertarget{classAP__GPS_adbcf012c3f5dec8af367ee6b5e025573}\label{classAP__GPS_adbcf012c3f5dec8af367ee6b5e025573}} 
+\index{AP\_GPS@{AP\_GPS}!primary\_instance@{primary\_instance}}
+\index{primary\_instance@{primary\_instance}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{primary\_instance}{primary\_instance}}
+{\footnotesize\ttfamily uint8\+\_\+t AP\+\_\+\+GPS\+::primary\+\_\+instance\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+primary GPS instance 
+
+\mbox{\Hypertarget{classAP__GPS_a88ffa0ff28e2c65d11c8b1ced2c43760}\label{classAP__GPS_a88ffa0ff28e2c65d11c8b1ced2c43760}} 
+\index{AP\_GPS@{AP\_GPS}!remaining@{remaining}}
+\index{remaining@{remaining}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{remaining}{remaining}}
+{\footnotesize\ttfamily uint16\+\_\+t AP\+\_\+\+GPS\+::remaining}
+
+\mbox{\Hypertarget{classAP__GPS_a9431a0dd8acdad90322126e69ad53877}\label{classAP__GPS_a9431a0dd8acdad90322126e69ad53877}} 
+\index{AP\_GPS@{AP\_GPS}!rsem@{rsem}}
+\index{rsem@{rsem}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{rsem}{rsem}}
+{\footnotesize\ttfamily HAL\+\_\+\+Semaphore AP\+\_\+\+GPS\+::rsem\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__GPS_a5242d4bcd0b04a3006f332e5c624af65}\label{classAP__GPS_a5242d4bcd0b04a3006f332e5c624af65}} 
+\index{AP\_GPS@{AP\_GPS}!rtcm\_buffer@{rtcm\_buffer}}
+\index{rtcm\_buffer@{rtcm\_buffer}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{rtcm\_buffer}{rtcm\_buffer}}
+{\footnotesize\ttfamily struct \mbox{\hyperlink{structAP__GPS_1_1rtcm__buffer}{AP\+\_\+\+GPS\+::rtcm\+\_\+buffer}} $\ast$ \mbox{\hyperlink{structAP__GPS_1_1rtcm__buffer}{AP\+\_\+\+GPS\+::rtcm\+\_\+buffer}}\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__GPS_a9e479d98b829048183ed9be292ba6877}\label{classAP__GPS_a9e479d98b829048183ed9be292ba6877}} 
+\index{AP\_GPS@{AP\_GPS}!rtcm\_stats@{rtcm\_stats}}
+\index{rtcm\_stats@{rtcm\_stats}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{}{}}
+{\footnotesize\ttfamily struct \{ ... \}  AP\+\_\+\+GPS\+::rtcm\+\_\+stats\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__GPS_acef6b2ae0cc95f78e18f5187591cb65f}\label{classAP__GPS_acef6b2ae0cc95f78e18f5187591cb65f}} 
+\index{AP\_GPS@{AP\_GPS}!state@{state}}
+\index{state@{state}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{state}{state}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structAP__GPS_1_1GPS__State}{GPS\+\_\+\+State}} AP\+\_\+\+GPS\+::state\mbox{[}\mbox{\hyperlink{AP__GPS__config_8h_a3a734b4d4de7ca88c6563a5a476e3e87}{GPS\+\_\+\+MAX\+\_\+\+INSTANCES}}\mbox{]}\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__GPS_ab8cf24c74d281be0f8cc68fcf924a678}\label{classAP__GPS_ab8cf24c74d281be0f8cc68fcf924a678}} 
+\index{AP\_GPS@{AP\_GPS}!timing@{timing}}
+\index{timing@{timing}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{timing}{timing}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structAP__GPS_1_1GPS__timing}{GPS\+\_\+timing}} AP\+\_\+\+GPS\+::timing\mbox{[}\mbox{\hyperlink{AP__GPS__config_8h_a3a734b4d4de7ca88c6563a5a476e3e87}{GPS\+\_\+\+MAX\+\_\+\+INSTANCES}}\mbox{]}\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__GPS_a58a05f48dce64267c71558d39b7917e9}\label{classAP__GPS_a58a05f48dce64267c71558d39b7917e9}} 
+\index{AP\_GPS@{AP\_GPS}!var\_info@{var\_info}}
+\index{var\_info@{var\_info}!AP\_GPS@{AP\_GPS}}
+\doxysubsubsection{\texorpdfstring{var\_info}{var\_info}}
+{\footnotesize\ttfamily const \mbox{\hyperlink{structAP__Param_1_1GroupInfo}{AP\+\_\+\+Param\+::\+Group\+Info}} AP\+\_\+\+GPS\+::var\+\_\+info\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+/home/ywm/ardupilot/libraries/\+AP\+\_\+\+GPS/\mbox{\hyperlink{AP__GPS_8h}{AP\+\_\+\+GPS.\+h}}\item 
+/home/ywm/ardupilot/libraries/\+AP\+\_\+\+GPS/\mbox{\hyperlink{AP__GPS_8cpp}{AP\+\_\+\+GPS.\+cpp}}\end{DoxyCompactItemize}

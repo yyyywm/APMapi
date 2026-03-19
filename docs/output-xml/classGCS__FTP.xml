@@ -1,0 +1,519 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.1" xml:lang="en-US">
+  <compounddef id="classGCS__FTP" kind="class" language="C++" prot="public">
+    <compoundname>GCS_FTP</compoundname>
+    <includes refid="GCS__FTP_8h" local="no">GCS_FTP.h</includes>
+    <innerclass refid="classGCS__FTP_1_1Session" prot="private">GCS_FTP::Session</innerclass>
+    <innerclass refid="structGCS__FTP_1_1Transaction" prot="private">GCS_FTP::Transaction</innerclass>
+      <sectiondef kind="private-type">
+      <memberdef kind="enum" id="classGCS__FTP_1a20f6109033e307c9abdac37440836028" prot="private" static="no" strong="yes">
+        <type>uint8_t</type>
+        <name>FTP_OP</name>
+        <enumvalue id="classGCS__FTP_1a20f6109033e307c9abdac37440836028a6adf97f83acf6453d4a6a4b1070f3754" prot="private">
+          <name>None</name>
+          <initializer>= MAV_FTP_OPCODE_NONE</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classGCS__FTP_1a20f6109033e307c9abdac37440836028a935957a305ea262131d8557c01b86743" prot="private">
+          <name>TerminateSession</name>
+          <initializer>= MAV_FTP_OPCODE_TERMINATESESSION</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classGCS__FTP_1a20f6109033e307c9abdac37440836028a91f0dd313ac47a326bff8824efc4271b" prot="private">
+          <name>ResetSessions</name>
+          <initializer>= MAV_FTP_OPCODE_RESETSESSION</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classGCS__FTP_1a20f6109033e307c9abdac37440836028ab7d3aa194943aa16f20889f042086069" prot="private">
+          <name>ListDirectory</name>
+          <initializer>= MAV_FTP_OPCODE_LISTDIRECTORY</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classGCS__FTP_1a20f6109033e307c9abdac37440836028a6d4456168c368cf8ac46203f71904c41" prot="private">
+          <name>OpenFileRO</name>
+          <initializer>= MAV_FTP_OPCODE_OPENFILERO</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classGCS__FTP_1a20f6109033e307c9abdac37440836028a9793e97d7800c4d457a5ddacf2871fba" prot="private">
+          <name>ReadFile</name>
+          <initializer>= MAV_FTP_OPCODE_READFILE</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classGCS__FTP_1a20f6109033e307c9abdac37440836028af83dd7896428e470a486020feb820863" prot="private">
+          <name>CreateFile</name>
+          <initializer>= MAV_FTP_OPCODE_CREATEFILE</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classGCS__FTP_1a20f6109033e307c9abdac37440836028a0305fc2edef33839fdf17bba2f9d98fe" prot="private">
+          <name>WriteFile</name>
+          <initializer>= MAV_FTP_OPCODE_WRITEFILE</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classGCS__FTP_1a20f6109033e307c9abdac37440836028a87f93bf54d00ef4fc27e6dbbdade3bcc" prot="private">
+          <name>RemoveFile</name>
+          <initializer>= MAV_FTP_OPCODE_REMOVEFILE</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classGCS__FTP_1a20f6109033e307c9abdac37440836028a9d6dd5a5d10f3ce4345deddd81dc164f" prot="private">
+          <name>CreateDirectory</name>
+          <initializer>= MAV_FTP_OPCODE_CREATEDIRECTORY</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classGCS__FTP_1a20f6109033e307c9abdac37440836028a745ec75b94e8bd9b34b1f89f46040bae" prot="private">
+          <name>RemoveDirectory</name>
+          <initializer>= MAV_FTP_OPCODE_REMOVEDIRECTORY</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classGCS__FTP_1a20f6109033e307c9abdac37440836028abd40c424dcdaca4525cfc3ef7c8aa680" prot="private">
+          <name>OpenFileWO</name>
+          <initializer>= MAV_FTP_OPCODE_OPENFILEWO</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classGCS__FTP_1a20f6109033e307c9abdac37440836028ad5d54878a579c6582072c068c0c3be76" prot="private">
+          <name>TruncateFile</name>
+          <initializer>= MAV_FTP_OPCODE_TRUNCATEFILE</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classGCS__FTP_1a20f6109033e307c9abdac37440836028a904a8304056d77e4547744781b7ceb50" prot="private">
+          <name>Rename</name>
+          <initializer>= MAV_FTP_OPCODE_RENAME</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classGCS__FTP_1a20f6109033e307c9abdac37440836028a11f6dd888c1abbd353f52bbcf1256b7f" prot="private">
+          <name>CalcFileCRC32</name>
+          <initializer>= MAV_FTP_OPCODE_CALCFILECRC</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classGCS__FTP_1a20f6109033e307c9abdac37440836028ab0a0e8ffebbbc3eed43722f1751e7a7f" prot="private">
+          <name>BurstReadFile</name>
+          <initializer>= MAV_FTP_OPCODE_BURSTREADFILE</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classGCS__FTP_1a20f6109033e307c9abdac37440836028ab25d8b2099e52bb9300aca6661601b8b" prot="private">
+          <name>Ack</name>
+          <initializer>= MAV_FTP_OPCODE_ACK</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classGCS__FTP_1a20f6109033e307c9abdac37440836028ac16538fc669daf2632d00a74dab67dfa" prot="private">
+          <name>Nack</name>
+          <initializer>= MAV_FTP_OPCODE_NAK</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/GCS_MAVLink/GCS_FTP.h" line="23" column="5" bodyfile="/home/ywm/ardupilot/libraries/GCS_MAVLink/GCS_FTP.h" bodystart="23" bodyend="42"/>
+      </memberdef>
+      <memberdef kind="enum" id="classGCS__FTP_1a7237caab31579baa69f794a7fdaad5be" prot="private" static="no" strong="yes">
+        <type>uint8_t</type>
+        <name>FTP_ERROR</name>
+        <enumvalue id="classGCS__FTP_1a7237caab31579baa69f794a7fdaad5bea6adf97f83acf6453d4a6a4b1070f3754" prot="private">
+          <name>None</name>
+          <initializer>= MAV_FTP_ERR_NONE</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classGCS__FTP_1a7237caab31579baa69f794a7fdaad5beaceaa0734f0b3c738120c67344d8f3ec1" prot="private">
+          <name>Fail</name>
+          <initializer>= MAV_FTP_ERR_FAIL</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classGCS__FTP_1a7237caab31579baa69f794a7fdaad5bea7ae91b730d6ab91df1c2e6b656dfaecf" prot="private">
+          <name>FailErrno</name>
+          <initializer>= MAV_FTP_ERR_FAILERRNO</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classGCS__FTP_1a7237caab31579baa69f794a7fdaad5bea0a86fcdcc2094e925e3166b9710f8d82" prot="private">
+          <name>InvalidDataSize</name>
+          <initializer>= MAV_FTP_ERR_INVALIDDATASIZE</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classGCS__FTP_1a7237caab31579baa69f794a7fdaad5bea082b94968d127d17abb24a69da6cda56" prot="private">
+          <name>InvalidSession</name>
+          <initializer>= MAV_FTP_ERR_INVALIDSESSION</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classGCS__FTP_1a7237caab31579baa69f794a7fdaad5bea2d4bb70a9d29181fe0a29f02023d394b" prot="private">
+          <name>NoSessionsAvailable</name>
+          <initializer>= MAV_FTP_ERR_NOSESSIONSAVAILABLE</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classGCS__FTP_1a7237caab31579baa69f794a7fdaad5bea9556e151da49cd4bcf0352857cb33509" prot="private">
+          <name>EndOfFile</name>
+          <initializer>= MAV_FTP_ERR_EOF</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classGCS__FTP_1a7237caab31579baa69f794a7fdaad5beae186ae062361df4aeb3f0c5420542d8e" prot="private">
+          <name>UnknownCommand</name>
+          <initializer>= MAV_FTP_ERR_UNKNOWNCOMMAND</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classGCS__FTP_1a7237caab31579baa69f794a7fdaad5beaea1776502570f06ddc0569c079cb9ee2" prot="private">
+          <name>FileExists</name>
+          <initializer>= MAV_FTP_ERR_FILEEXISTS</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classGCS__FTP_1a7237caab31579baa69f794a7fdaad5bea07b15a02a7ed4e09d46ea06d10d0e0cd" prot="private">
+          <name>FileProtected</name>
+          <initializer>= MAV_FTP_ERR_FILEPROTECTED</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classGCS__FTP_1a7237caab31579baa69f794a7fdaad5bea2767828026039e8ba7b38973cbb701f2" prot="private">
+          <name>FileNotFound</name>
+          <initializer>= MAV_FTP_ERR_FILENOTFOUND</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/GCS_MAVLink/GCS_FTP.h" line="44" column="5" bodyfile="/home/ywm/ardupilot/libraries/GCS_MAVLink/GCS_FTP.h" bodystart="44" bodyend="56"/>
+      </memberdef>
+      <memberdef kind="enum" id="classGCS__FTP_1a897b45ea18f18f51a5b7cd65561663e8" prot="private" static="no" strong="yes">
+        <type></type>
+        <name>FTP_FILE_MODE</name>
+        <enumvalue id="classGCS__FTP_1a897b45ea18f18f51a5b7cd65561663e8a7a1a5f3e79fdc91edf2f5ead9d66abb4" prot="private">
+          <name>Read</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classGCS__FTP_1a897b45ea18f18f51a5b7cd65561663e8a1129c0e4d43f2d121652a7302712cff6" prot="private">
+          <name>Write</name>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/GCS_MAVLink/GCS_FTP.h" line="72" column="5" bodyfile="/home/ywm/ardupilot/libraries/GCS_MAVLink/GCS_FTP.h" bodystart="72" bodyend="75"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="private-attrib">
+      <memberdef kind="variable" id="classGCS__FTP_1ac12b2bb7ee185a7f7319a0539a8fa4dd" prot="private" static="no" mutable="no">
+        <type>ObjectBuffer&lt; <ref refid="structGCS__FTP_1_1Transaction" kindref="compound">Transaction</ref> &gt;</type>
+        <definition>ObjectBuffer&lt;Transaction&gt; GCS_FTP::requests</definition>
+        <argsstring></argsstring>
+        <name>requests</name>
+        <initializer>{<ref refid="GCS__FTP_8h_1ac508c3e2cc9e7ba2c917183a4d7251a2" kindref="member">AP_MAVLINK_FTP_MAX_SESSIONS</ref>}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/GCS_MAVLink/GCS_FTP.h" line="77" column="18" bodyfile="/home/ywm/ardupilot/libraries/GCS_MAVLink/GCS_FTP.h" bodystart="77" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classGCS__FTP_1ab1ccd160336323d9c5c96b16698cd43c" prot="private" static="no" mutable="no">
+        <type>bool</type>
+        <definition>bool GCS_FTP::initialised</definition>
+        <argsstring></argsstring>
+        <name>initialised</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/GCS_MAVLink/GCS_FTP.h" line="79" column="10" bodyfile="/home/ywm/ardupilot/libraries/GCS_MAVLink/GCS_FTP.h" bodystart="79" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classGCS__FTP_1a030a35222d127fb2251373e19e639b65" prot="private" static="no" mutable="no">
+        <type><ref refid="classGCS__FTP_1_1Session" kindref="compound">Session</ref></type>
+        <definition>Session GCS_FTP::sessions[AP_MAVLINK_FTP_MAX_SESSIONS]</definition>
+        <argsstring>[AP_MAVLINK_FTP_MAX_SESSIONS]</argsstring>
+        <name>sessions</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/GCS_MAVLink/GCS_FTP.h" line="100" column="13" bodyfile="/home/ywm/ardupilot/libraries/GCS_MAVLink/GCS_FTP.h" bodystart="100" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classGCS__FTP_1a0adf8c5591f72563d639fd84e24c901d" prot="private" static="yes" mutable="no">
+        <type><ref refid="classGCS__FTP" kindref="compound">GCS_FTP</ref> *</type>
+        <definition>GCS_FTP * GCS_FTP::ftp</definition>
+        <argsstring></argsstring>
+        <name>ftp</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/GCS_MAVLink/GCS_FTP.h" line="115" column="20" bodyfile="/home/ywm/ardupilot/libraries/GCS_MAVLink/GCS_FTP.h" bodystart="115" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classGCS__FTP_1a69980512234fb28442c5dbe1b96472d4" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void GCS_FTP::handle_file_transfer_protocol</definition>
+        <argsstring>(const mavlink_message_t &amp;msg, mavlink_channel_t chan)</argsstring>
+        <name>handle_file_transfer_protocol</name>
+        <param>
+          <type>const mavlink_message_t &amp;</type>
+          <declname>msg</declname>
+        </param>
+        <param>
+          <type>mavlink_channel_t</type>
+          <declname>chan</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/GCS_MAVLink/GCS_FTP.h" line="19" column="17" bodyfile="/home/ywm/ardupilot/libraries/GCS_MAVLink/GCS_FTP.cpp" bodystart="61" bodyend="100"/>
+      </memberdef>
+      <memberdef kind="function" id="classGCS__FTP_1ab118919353abc435c0d3ac48e7535f9c" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint32_t</type>
+        <definition>uint32_t GCS_FTP::get_last_send_ms</definition>
+        <argsstring>(mavlink_channel_t chan)</argsstring>
+        <name>get_last_send_ms</name>
+        <param>
+          <type>mavlink_channel_t</type>
+          <declname>chan</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/GCS_MAVLink/GCS_FTP.h" line="20" column="21" bodyfile="/home/ywm/ardupilot/libraries/GCS_MAVLink/GCS_FTP.cpp" bodystart="677" bodyend="692"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="private-func">
+      <memberdef kind="function" id="classGCS__FTP_1ae0f0fb4a66d459495284ab56532c499c" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool GCS_FTP::init</definition>
+        <argsstring>(void)</argsstring>
+        <name>init</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/GCS_MAVLink/GCS_FTP.h" line="102" column="10" bodyfile="/home/ywm/ardupilot/libraries/GCS_MAVLink/GCS_FTP.cpp" bodystart="43" bodyend="56"/>
+      </memberdef>
+      <memberdef kind="function" id="classGCS__FTP_1af4593c7079f946158c6ddee35e2e9563" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void GCS_FTP::setup_reply</definition>
+        <argsstring>(const Transaction &amp;request, Transaction &amp;reply)</argsstring>
+        <name>setup_reply</name>
+        <param>
+          <type>const <ref refid="structGCS__FTP_1_1Transaction" kindref="compound">Transaction</ref> &amp;</type>
+          <declname>request</declname>
+        </param>
+        <param>
+          <type><ref refid="structGCS__FTP_1_1Transaction" kindref="compound">Transaction</ref> &amp;</type>
+          <declname>reply</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/GCS_MAVLink/GCS_FTP.h" line="110" column="10" bodyfile="/home/ywm/ardupilot/libraries/GCS_MAVLink/GCS_FTP.cpp" bodystart="724" bodyend="733"/>
+      </memberdef>
+      <memberdef kind="function" id="classGCS__FTP_1ad688c1f2d4d7ed58d587f525e52491ba" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void GCS_FTP::worker</definition>
+        <argsstring>(void)</argsstring>
+        <name>worker</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/GCS_MAVLink/GCS_FTP.h" line="112" column="10" bodyfile="/home/ywm/ardupilot/libraries/GCS_MAVLink/GCS_FTP.cpp" bodystart="738" bodyend="838"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classGCS__FTP_1ab1022f092a256b9be4b374810d806155" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool GCS_FTP::send_reply</definition>
+        <argsstring>(const Transaction &amp;reply)</argsstring>
+        <name>send_reply</name>
+        <param>
+          <type>const <ref refid="structGCS__FTP_1_1Transaction" kindref="compound">Transaction</ref> &amp;</type>
+          <declname>reply</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/GCS_MAVLink/GCS_FTP.h" line="104" column="17" bodyfile="/home/ywm/ardupilot/libraries/GCS_MAVLink/GCS_FTP.cpp" bodystart="102" bodyend="126"/>
+      </memberdef>
+      <memberdef kind="function" id="classGCS__FTP_1a17f2360b81d0450354516687957d8350" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void GCS_FTP::error</definition>
+        <argsstring>(Transaction &amp;response, FTP_ERROR error)</argsstring>
+        <name>error</name>
+        <param>
+          <type><ref refid="structGCS__FTP_1_1Transaction" kindref="compound">Transaction</ref> &amp;</type>
+          <declname>response</declname>
+        </param>
+        <param>
+          <type><ref refid="classGCS__FTP_1a7237caab31579baa69f794a7fdaad5be" kindref="member">FTP_ERROR</ref></type>
+          <declname>error</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/GCS_MAVLink/GCS_FTP.h" line="105" column="17" bodyfile="/home/ywm/ardupilot/libraries/GCS_MAVLink/GCS_FTP.cpp" bodystart="697" bodyend="719"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <collaborationgraph>
+      <node id="1">
+        <label>GCS_FTP</label>
+        <link refid="classGCS__FTP"/>
+        <childnode refid="1" relation="usage">
+          <edgelabel>ftp</edgelabel>
+        </childnode>
+        <childnode refid="2" relation="usage">
+          <edgelabel>sessions</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>GCS_FTP::Session</label>
+        <link refid="classGCS__FTP_1_1Session"/>
+      </node>
+    </collaborationgraph>
+    <location file="/home/ywm/ardupilot/libraries/GCS_MAVLink/GCS_FTP.h" line="17" column="1" bodyfile="/home/ywm/ardupilot/libraries/GCS_MAVLink/GCS_FTP.h" bodystart="17" bodyend="116"/>
+    <listofallmembers>
+      <member refid="classGCS__FTP_1a17f2360b81d0450354516687957d8350" prot="private" virt="non-virtual"><scope>GCS_FTP</scope><name>error</name></member>
+      <member refid="classGCS__FTP_1a0adf8c5591f72563d639fd84e24c901d" prot="private" virt="non-virtual"><scope>GCS_FTP</scope><name>ftp</name></member>
+      <member refid="classGCS__FTP_1a7237caab31579baa69f794a7fdaad5be" prot="private" virt="non-virtual"><scope>GCS_FTP</scope><name>FTP_ERROR</name></member>
+      <member refid="classGCS__FTP_1a897b45ea18f18f51a5b7cd65561663e8" prot="private" virt="non-virtual"><scope>GCS_FTP</scope><name>FTP_FILE_MODE</name></member>
+      <member refid="classGCS__FTP_1a20f6109033e307c9abdac37440836028" prot="private" virt="non-virtual"><scope>GCS_FTP</scope><name>FTP_OP</name></member>
+      <member refid="classGCS__FTP_1ab118919353abc435c0d3ac48e7535f9c" prot="public" virt="non-virtual"><scope>GCS_FTP</scope><name>get_last_send_ms</name></member>
+      <member refid="classGCS__FTP_1a69980512234fb28442c5dbe1b96472d4" prot="public" virt="non-virtual"><scope>GCS_FTP</scope><name>handle_file_transfer_protocol</name></member>
+      <member refid="classGCS__FTP_1ae0f0fb4a66d459495284ab56532c499c" prot="private" virt="non-virtual"><scope>GCS_FTP</scope><name>init</name></member>
+      <member refid="classGCS__FTP_1ab1ccd160336323d9c5c96b16698cd43c" prot="private" virt="non-virtual"><scope>GCS_FTP</scope><name>initialised</name></member>
+      <member refid="classGCS__FTP_1ac12b2bb7ee185a7f7319a0539a8fa4dd" prot="private" virt="non-virtual"><scope>GCS_FTP</scope><name>requests</name></member>
+      <member refid="classGCS__FTP_1ab1022f092a256b9be4b374810d806155" prot="private" virt="non-virtual"><scope>GCS_FTP</scope><name>send_reply</name></member>
+      <member refid="classGCS__FTP_1a030a35222d127fb2251373e19e639b65" prot="private" virt="non-virtual"><scope>GCS_FTP</scope><name>sessions</name></member>
+      <member refid="classGCS__FTP_1af4593c7079f946158c6ddee35e2e9563" prot="private" virt="non-virtual"><scope>GCS_FTP</scope><name>setup_reply</name></member>
+      <member refid="classGCS__FTP_1ad688c1f2d4d7ed58d587f525e52491ba" prot="private" virt="non-virtual"><scope>GCS_FTP</scope><name>worker</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

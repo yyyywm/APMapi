@@ -1,0 +1,543 @@
+\hypertarget{classAP__Compass__MMC3416}{}\doxysection{AP\+\_\+\+Compass\+\_\+\+MMC3416 Class Reference}
+\label{classAP__Compass__MMC3416}\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}
+
+
+{\ttfamily \#include $<$AP\+\_\+\+Compass\+\_\+\+MMC3416.\+h$>$}
+
+\doxysubsection*{Public Types}
+\begin{DoxyCompactItemize}
+\item 
+enum \mbox{\hyperlink{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26}{Dev\+Types}} \{ \newline
+\mbox{\hyperlink{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26a6babe4a528ec2e90d33ba34ec65c2d25}{DEVTYPE\+\_\+\+HMC5883\+\_\+\+OLD}} = 0x01
+, \mbox{\hyperlink{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26aa6f0a9082aa20eb5c2f41e99a56529b8}{DEVTYPE\+\_\+\+HMC5883}} = 0x07
+, \mbox{\hyperlink{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26a31a923f83fa688a01ccd79abf05812f6}{DEVTYPE\+\_\+\+LSM303D}} = 0x02
+, \mbox{\hyperlink{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26a88768cb4f79e3abe83dddf2f9d51bb02}{DEVTYPE\+\_\+\+AK8963}} = 0x04
+, \newline
+\mbox{\hyperlink{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26a92acd0b04e12d74385047878edd87b47}{DEVTYPE\+\_\+\+BMM150}} = 0x05
+, \mbox{\hyperlink{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26a1542219918aed5cd35c4cb1a148948ee}{DEVTYPE\+\_\+\+LSM9\+DS1}} = 0x06
+, \mbox{\hyperlink{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26add499092d7834d66bdbb8d95f1664fee}{DEVTYPE\+\_\+\+LIS3\+MDL}} = 0x08
+, \mbox{\hyperlink{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26a597908f8113a5630af124798cdc45c01}{DEVTYPE\+\_\+\+AK09916}} = 0x09
+, \newline
+\mbox{\hyperlink{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26aff02fb6a144e89a9d52383655abc31b0}{DEVTYPE\+\_\+\+IST8310}} = 0x0A
+, \mbox{\hyperlink{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26ade6d5ce333e328ff9f17c42ef1b8e892}{DEVTYPE\+\_\+\+ICM20948}} = 0x0B
+, \mbox{\hyperlink{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26a843378f742e6f8c88bbf2bfef56ecbfd}{DEVTYPE\+\_\+\+MMC3416}} = 0x0C
+, \mbox{\hyperlink{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26ac33d77a8bdf743141b10f10ccb367282}{DEVTYPE\+\_\+\+QMC5883L}} = 0x0D
+, \newline
+\mbox{\hyperlink{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26a4556ff0d57078d02ac78d61172c57846}{DEVTYPE\+\_\+\+MAG3110}} = 0x0E
+, \mbox{\hyperlink{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26ae67053a691f4113a94b763921d6fbfff}{DEVTYPE\+\_\+\+SITL}} = 0x0F
+, \mbox{\hyperlink{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26a15becc2bc5c404cdf340bd1cb802cee8}{DEVTYPE\+\_\+\+IST8308}} = 0x10
+, \mbox{\hyperlink{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26a57a65a1fb1f79d94fba6fe507b547f22}{DEVTYPE\+\_\+\+RM3100}} = 0x11
+, \newline
+\mbox{\hyperlink{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26aff1ec8e1c01888b840b6d7234ceac28d}{DEVTYPE\+\_\+\+RM3100\+\_\+2}} = 0x12
+, \mbox{\hyperlink{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26a7bad3f7c268c4355e2d28f8e803057ae}{DEVTYPE\+\_\+\+MMC5983}} = 0x13
+, \mbox{\hyperlink{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26a5a8527c4f93a8d89ac8d0f860fdeabf0}{DEVTYPE\+\_\+\+AK09918}} = 0x14
+, \mbox{\hyperlink{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26a809f6d7ef31fcf8143416be66e775475}{DEVTYPE\+\_\+\+AK09915}} = 0x15
+, \newline
+\mbox{\hyperlink{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26aebd5f231abfb60190477c42cffcb8bf2}{DEVTYPE\+\_\+\+QMC5883P}} = 0x16
+, \mbox{\hyperlink{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26afcf7e745399c3e5714f6f0f6f9b08294}{DEVTYPE\+\_\+\+BMM350}} = 0x17
+, \mbox{\hyperlink{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26ab9635297750d54ade158e4563d4d7a07}{DEVTYPE\+\_\+\+IIS2\+MDC}} = 0x18
+, \mbox{\hyperlink{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26a1e5e1ddeb2539ebc72a561ea5c5ab193}{DEVTYPE\+\_\+\+LIS2\+MDL}} = 0x19
+ \}
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classAP__Compass__MMC3416_a75248537b2ddfeb6cdf7d8a7775f50fe}{read}} () override
+\end{DoxyCompactItemize}
+\doxysubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+static \mbox{\hyperlink{classAP__Compass__Backend}{AP\+\_\+\+Compass\+\_\+\+Backend}} $\ast$ \mbox{\hyperlink{classAP__Compass__MMC3416_aea438fd38fdbc298fa6c92df20ad95c8}{probe}} (AP\+\_\+\+HAL\+::\+Own\+Ptr$<$ AP\+\_\+\+HAL\+::\+Device $>$ \mbox{\hyperlink{classAP__Compass__MMC3416_ab37903f7faf3f44a1b051be0632eba80}{dev}}, bool \mbox{\hyperlink{classAP__Compass__MMC3416_ab8155df37991988a3d926c4d65c6c8d4}{force\+\_\+external}}, enum Rotation \mbox{\hyperlink{classAP__Compass__MMC3416_aae3e4ab6be8cb4d0ce9f8b2c9f3df63c}{rotation}})
+\end{DoxyCompactItemize}
+\doxysubsection*{Static Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+static constexpr const char $\ast$ \mbox{\hyperlink{classAP__Compass__MMC3416_aa858289b51ccce609c5d475d124b6031}{name}} = \char`\"{}MMC3416\char`\"{}
+\end{DoxyCompactItemize}
+\doxysubsection*{Protected Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classAP__Compass__Backend_a3f5b9a58111b75e5fa161c9010ad0100}{rotate\+\_\+field}} (Vector3f \&mag)
+\item 
+void \mbox{\hyperlink{classAP__Compass__Backend_adc297e755518ff990d831d078e2555ed}{publish\+\_\+raw\+\_\+field}} (const Vector3f \&mag)
+\item 
+void \mbox{\hyperlink{classAP__Compass__Backend_a046b842acdd5239d5c52a2dcaa1d997e}{correct\+\_\+field}} (Vector3f \&mag)
+\item 
+void \mbox{\hyperlink{classAP__Compass__Backend_a37d16a443176048b30979628cdec773e}{publish\+\_\+filtered\+\_\+field}} (const Vector3f \&mag)
+\item 
+void \mbox{\hyperlink{classAP__Compass__Backend_a0a430b3169fb68fe73f235ba04f3ff6b}{set\+\_\+last\+\_\+update\+\_\+usec}} (uint32\+\_\+t last\+\_\+update)
+\item 
+void \mbox{\hyperlink{classAP__Compass__Backend_ae72bea5264f016c9318bd35c32aa0c89}{accumulate\+\_\+sample}} (Vector3f \&field, uint32\+\_\+t max\+\_\+samples=10)
+\item 
+void \mbox{\hyperlink{classAP__Compass__Backend_adf956b4bea8ead2c72daf7a5151a9e38}{drain\+\_\+accumulated\+\_\+samples}} (const Vector3f $\ast$scale=NULL)
+\item 
+bool \mbox{\hyperlink{classAP__Compass__Backend_a67f06bd74ad52641a4f969107650c7a4}{register\+\_\+compass}} (int32\+\_\+t dev\+\_\+id) WARN\+\_\+\+IF\+\_\+\+UNUSED
+\item 
+void \mbox{\hyperlink{classAP__Compass__Backend_a9068ca2ce03cabb65541d8e0e81ed236}{set\+\_\+dev\+\_\+id}} (uint32\+\_\+t dev\+\_\+id)
+\item 
+void \mbox{\hyperlink{classAP__Compass__Backend_ac89cab7be86189f998263cbfc1841df2}{save\+\_\+dev\+\_\+id}} ()
+\item 
+void \mbox{\hyperlink{classAP__Compass__Backend_a75169e014b93fdc92d89cd3bbfe17434}{set\+\_\+external}} (bool external)
+\item 
+bool \mbox{\hyperlink{classAP__Compass__Backend_ae27db2d380175614bfd1397983094657}{is\+\_\+external}} ()
+\item 
+void \mbox{\hyperlink{classAP__Compass__Backend_a6f9b424d92e27799e044ec2eeaf235d2}{set\+\_\+rotation}} (enum Rotation \mbox{\hyperlink{classAP__Compass__MMC3416_aae3e4ab6be8cb4d0ce9f8b2c9f3df63c}{rotation}})
+\item 
+enum Rotation \mbox{\hyperlink{classAP__Compass__Backend_a1dcbba48502e57c6cde9b99017eda2e5}{get\+\_\+board\+\_\+orientation}} (void) const
+\item 
+bool \mbox{\hyperlink{classAP__Compass__Backend_a7fe1ee6efc80500e3b2a9b9d569fa9fd}{field\+\_\+ok}} (const Vector3f \&field)
+\item 
+uint32\+\_\+t \mbox{\hyperlink{classAP__Compass__Backend_a70dfaf1a7166572a736c8490209140fb}{get\+\_\+error\+\_\+count}} () const
+\end{DoxyCompactItemize}
+\doxysubsection*{Protected Attributes}
+\begin{DoxyCompactItemize}
+\item 
+uint8\+\_\+t \mbox{\hyperlink{classAP__Compass__Backend_af80f7814cae0f95a202de2099427f806}{instance}}
+\item 
+\mbox{\hyperlink{classCompass}{Compass}} \& \mbox{\hyperlink{classAP__Compass__Backend_ae87e2d589e3a9717544ca9ff39abf8e0}{\+\_\+compass}}
+\item 
+HAL\+\_\+\+Semaphore \mbox{\hyperlink{classAP__Compass__Backend_a789f644b293b8617dec070b7ac8c3086}{\+\_\+sem}}
+\end{DoxyCompactItemize}
+\doxysubsection*{Private Types}
+\begin{DoxyCompactItemize}
+\item 
+enum \{ \newline
+\mbox{\hyperlink{classAP__Compass__MMC3416_a357e4c635aea4c377f243604991f1221abfa4348ab83755cdcbf07de4918c1fd5}{STATE\+\_\+\+REFILL1}}
+, \mbox{\hyperlink{classAP__Compass__MMC3416_a357e4c635aea4c377f243604991f1221a00b0c2ff08540a2cb82cf8fd1702101b}{STATE\+\_\+\+REFILL1\+\_\+\+WAIT}}
+, \mbox{\hyperlink{classAP__Compass__MMC3416_a357e4c635aea4c377f243604991f1221ab851f33aea182cf396b6d15742c05650}{STATE\+\_\+\+MEASURE\+\_\+\+WAIT1}}
+, \mbox{\hyperlink{classAP__Compass__MMC3416_a357e4c635aea4c377f243604991f1221a06af337a34306fad2242e0b2de445394}{STATE\+\_\+\+REFILL2\+\_\+\+WAIT}}
+, \newline
+\mbox{\hyperlink{classAP__Compass__MMC3416_a357e4c635aea4c377f243604991f1221a906f719c6a83e90d41af4e9dc1f20c1b}{STATE\+\_\+\+MEASURE\+\_\+\+WAIT2}}
+, \mbox{\hyperlink{classAP__Compass__MMC3416_a357e4c635aea4c377f243604991f1221a6b07935433f42daeb7e30d47619e8b7d}{STATE\+\_\+\+MEASURE\+\_\+\+WAIT3}}
+ \}
+\end{DoxyCompactItemize}
+\doxysubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classAP__Compass__MMC3416_ac6b8a9879014e7cdaccbef26678b97d8}{AP\+\_\+\+Compass\+\_\+\+MMC3416}} (AP\+\_\+\+HAL\+::\+Own\+Ptr$<$ AP\+\_\+\+HAL\+::\+Device $>$ \mbox{\hyperlink{classAP__Compass__MMC3416_ab37903f7faf3f44a1b051be0632eba80}{dev}}, bool \mbox{\hyperlink{classAP__Compass__MMC3416_ab8155df37991988a3d926c4d65c6c8d4}{force\+\_\+external}}, enum Rotation \mbox{\hyperlink{classAP__Compass__MMC3416_aae3e4ab6be8cb4d0ce9f8b2c9f3df63c}{rotation}})
+\item 
+bool \mbox{\hyperlink{classAP__Compass__MMC3416_af9749d12b13a50641e4c2b7b8b702ac2}{init}} ()
+\item 
+void \mbox{\hyperlink{classAP__Compass__MMC3416_a8b5b61173af45f3892c51bbeda783190}{timer}} ()
+\item 
+void \mbox{\hyperlink{classAP__Compass__MMC3416_aa81525e474696e469db55ad9712a1b4f}{accumulate\+\_\+field}} (Vector3f \&field)
+\item 
+void \mbox{\hyperlink{classAP__Compass__Backend_a2c550915f5cf24723480581d863c7b8c}{apply\+\_\+corrections}} (Vector3f \&mag, uint8\+\_\+t i)
+\end{DoxyCompactItemize}
+\doxysubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+AP\+\_\+\+HAL\+::\+Own\+Ptr$<$ AP\+\_\+\+HAL\+::\+Device $>$ \mbox{\hyperlink{classAP__Compass__MMC3416_ab37903f7faf3f44a1b051be0632eba80}{dev}}
+\item 
+enum AP\+\_\+\+Compass\+\_\+\+MMC3416\+:: \{ ... \}  \mbox{\hyperlink{classAP__Compass__MMC3416_aaecae61b63dd87d33c3f00b473a9da18}{state}}
+\item 
+bool \mbox{\hyperlink{classAP__Compass__MMC3416_ab8155df37991988a3d926c4d65c6c8d4}{force\+\_\+external}}
+\item 
+Vector3f \mbox{\hyperlink{classAP__Compass__MMC3416_a150246c8337ba72ef3443f9cceea9ead}{offset}}
+\item 
+uint16\+\_\+t \mbox{\hyperlink{classAP__Compass__MMC3416_acb60759c4fc94a678868873c0b6c4a6a}{measure\+\_\+count}}
+\item 
+bool \mbox{\hyperlink{classAP__Compass__MMC3416_a785ef75df584a56aac0f2c28a88957fb}{have\+\_\+initial\+\_\+offset}}
+\item 
+uint32\+\_\+t \mbox{\hyperlink{classAP__Compass__MMC3416_a204b2ca0c12922f4a6bb7cd07133c07a}{refill\+\_\+start\+\_\+ms}}
+\item 
+uint32\+\_\+t \mbox{\hyperlink{classAP__Compass__MMC3416_a804148c0f3208026e2e71c30cbab8e23}{last\+\_\+sample\+\_\+ms}}
+\item 
+uint16\+\_\+t \mbox{\hyperlink{classAP__Compass__MMC3416_a506cbe828793b645d90afa166fa72291}{data0}} \mbox{[}3\mbox{]}
+\item 
+enum Rotation \mbox{\hyperlink{classAP__Compass__MMC3416_aae3e4ab6be8cb4d0ce9f8b2c9f3df63c}{rotation}}
+\item 
+float \mbox{\hyperlink{classAP__Compass__Backend_a3552f20d374cdc9b15155fc6ae8282b3}{\+\_\+mean\+\_\+field\+\_\+length}}
+\item 
+uint32\+\_\+t \mbox{\hyperlink{classAP__Compass__Backend_ab0e3babea86f44fade970ae60decb3af}{\+\_\+error\+\_\+count}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Member Enumeration Documentation}
+\mbox{\Hypertarget{classAP__Compass__MMC3416_a357e4c635aea4c377f243604991f1221}\label{classAP__Compass__MMC3416_a357e4c635aea4c377f243604991f1221}} 
+\doxysubsubsection{\texorpdfstring{anonymous enum}{anonymous enum}}
+{\footnotesize\ttfamily anonymous enum\hspace{0.3cm}{\ttfamily [private]}}
+
+\begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{STATE\_REFILL1@{STATE\_REFILL1}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!STATE\_REFILL1@{STATE\_REFILL1}}}\mbox{\Hypertarget{classAP__Compass__MMC3416_a357e4c635aea4c377f243604991f1221abfa4348ab83755cdcbf07de4918c1fd5}\label{classAP__Compass__MMC3416_a357e4c635aea4c377f243604991f1221abfa4348ab83755cdcbf07de4918c1fd5}} 
+STATE\+\_\+\+REFILL1&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{STATE\_REFILL1\_WAIT@{STATE\_REFILL1\_WAIT}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!STATE\_REFILL1\_WAIT@{STATE\_REFILL1\_WAIT}}}\mbox{\Hypertarget{classAP__Compass__MMC3416_a357e4c635aea4c377f243604991f1221a00b0c2ff08540a2cb82cf8fd1702101b}\label{classAP__Compass__MMC3416_a357e4c635aea4c377f243604991f1221a00b0c2ff08540a2cb82cf8fd1702101b}} 
+STATE\+\_\+\+REFILL1\+\_\+\+WAIT&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{STATE\_MEASURE\_WAIT1@{STATE\_MEASURE\_WAIT1}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!STATE\_MEASURE\_WAIT1@{STATE\_MEASURE\_WAIT1}}}\mbox{\Hypertarget{classAP__Compass__MMC3416_a357e4c635aea4c377f243604991f1221ab851f33aea182cf396b6d15742c05650}\label{classAP__Compass__MMC3416_a357e4c635aea4c377f243604991f1221ab851f33aea182cf396b6d15742c05650}} 
+STATE\+\_\+\+MEASURE\+\_\+\+WAIT1&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{STATE\_REFILL2\_WAIT@{STATE\_REFILL2\_WAIT}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!STATE\_REFILL2\_WAIT@{STATE\_REFILL2\_WAIT}}}\mbox{\Hypertarget{classAP__Compass__MMC3416_a357e4c635aea4c377f243604991f1221a06af337a34306fad2242e0b2de445394}\label{classAP__Compass__MMC3416_a357e4c635aea4c377f243604991f1221a06af337a34306fad2242e0b2de445394}} 
+STATE\+\_\+\+REFILL2\+\_\+\+WAIT&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{STATE\_MEASURE\_WAIT2@{STATE\_MEASURE\_WAIT2}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!STATE\_MEASURE\_WAIT2@{STATE\_MEASURE\_WAIT2}}}\mbox{\Hypertarget{classAP__Compass__MMC3416_a357e4c635aea4c377f243604991f1221a906f719c6a83e90d41af4e9dc1f20c1b}\label{classAP__Compass__MMC3416_a357e4c635aea4c377f243604991f1221a906f719c6a83e90d41af4e9dc1f20c1b}} 
+STATE\+\_\+\+MEASURE\+\_\+\+WAIT2&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{STATE\_MEASURE\_WAIT3@{STATE\_MEASURE\_WAIT3}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!STATE\_MEASURE\_WAIT3@{STATE\_MEASURE\_WAIT3}}}\mbox{\Hypertarget{classAP__Compass__MMC3416_a357e4c635aea4c377f243604991f1221a6b07935433f42daeb7e30d47619e8b7d}\label{classAP__Compass__MMC3416_a357e4c635aea4c377f243604991f1221a6b07935433f42daeb7e30d47619e8b7d}} 
+STATE\+\_\+\+MEASURE\+\_\+\+WAIT3&\\
+\hline
+
+\end{DoxyEnumFields}
+\mbox{\Hypertarget{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26}\label{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26}} 
+\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!DevTypes@{DevTypes}}
+\index{DevTypes@{DevTypes}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}
+\doxysubsubsection{\texorpdfstring{DevTypes}{DevTypes}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26}{AP\+\_\+\+Compass\+\_\+\+Backend\+::\+Dev\+Types}}\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DEVTYPE\_HMC5883\_OLD@{DEVTYPE\_HMC5883\_OLD}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!DEVTYPE\_HMC5883\_OLD@{DEVTYPE\_HMC5883\_OLD}}}\mbox{\Hypertarget{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26a6babe4a528ec2e90d33ba34ec65c2d25}\label{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26a6babe4a528ec2e90d33ba34ec65c2d25}} 
+DEVTYPE\+\_\+\+HMC5883\+\_\+\+OLD&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DEVTYPE\_HMC5883@{DEVTYPE\_HMC5883}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!DEVTYPE\_HMC5883@{DEVTYPE\_HMC5883}}}\mbox{\Hypertarget{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26aa6f0a9082aa20eb5c2f41e99a56529b8}\label{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26aa6f0a9082aa20eb5c2f41e99a56529b8}} 
+DEVTYPE\+\_\+\+HMC5883&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DEVTYPE\_LSM303D@{DEVTYPE\_LSM303D}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!DEVTYPE\_LSM303D@{DEVTYPE\_LSM303D}}}\mbox{\Hypertarget{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26a31a923f83fa688a01ccd79abf05812f6}\label{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26a31a923f83fa688a01ccd79abf05812f6}} 
+DEVTYPE\+\_\+\+LSM303D&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DEVTYPE\_AK8963@{DEVTYPE\_AK8963}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!DEVTYPE\_AK8963@{DEVTYPE\_AK8963}}}\mbox{\Hypertarget{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26a88768cb4f79e3abe83dddf2f9d51bb02}\label{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26a88768cb4f79e3abe83dddf2f9d51bb02}} 
+DEVTYPE\+\_\+\+AK8963&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DEVTYPE\_BMM150@{DEVTYPE\_BMM150}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!DEVTYPE\_BMM150@{DEVTYPE\_BMM150}}}\mbox{\Hypertarget{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26a92acd0b04e12d74385047878edd87b47}\label{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26a92acd0b04e12d74385047878edd87b47}} 
+DEVTYPE\+\_\+\+BMM150&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DEVTYPE\_LSM9DS1@{DEVTYPE\_LSM9DS1}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!DEVTYPE\_LSM9DS1@{DEVTYPE\_LSM9DS1}}}\mbox{\Hypertarget{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26a1542219918aed5cd35c4cb1a148948ee}\label{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26a1542219918aed5cd35c4cb1a148948ee}} 
+DEVTYPE\+\_\+\+LSM9\+DS1&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DEVTYPE\_LIS3MDL@{DEVTYPE\_LIS3MDL}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!DEVTYPE\_LIS3MDL@{DEVTYPE\_LIS3MDL}}}\mbox{\Hypertarget{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26add499092d7834d66bdbb8d95f1664fee}\label{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26add499092d7834d66bdbb8d95f1664fee}} 
+DEVTYPE\+\_\+\+LIS3\+MDL&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DEVTYPE\_AK09916@{DEVTYPE\_AK09916}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!DEVTYPE\_AK09916@{DEVTYPE\_AK09916}}}\mbox{\Hypertarget{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26a597908f8113a5630af124798cdc45c01}\label{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26a597908f8113a5630af124798cdc45c01}} 
+DEVTYPE\+\_\+\+AK09916&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DEVTYPE\_IST8310@{DEVTYPE\_IST8310}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!DEVTYPE\_IST8310@{DEVTYPE\_IST8310}}}\mbox{\Hypertarget{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26aff02fb6a144e89a9d52383655abc31b0}\label{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26aff02fb6a144e89a9d52383655abc31b0}} 
+DEVTYPE\+\_\+\+IST8310&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DEVTYPE\_ICM20948@{DEVTYPE\_ICM20948}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!DEVTYPE\_ICM20948@{DEVTYPE\_ICM20948}}}\mbox{\Hypertarget{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26ade6d5ce333e328ff9f17c42ef1b8e892}\label{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26ade6d5ce333e328ff9f17c42ef1b8e892}} 
+DEVTYPE\+\_\+\+ICM20948&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DEVTYPE\_MMC3416@{DEVTYPE\_MMC3416}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!DEVTYPE\_MMC3416@{DEVTYPE\_MMC3416}}}\mbox{\Hypertarget{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26a843378f742e6f8c88bbf2bfef56ecbfd}\label{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26a843378f742e6f8c88bbf2bfef56ecbfd}} 
+DEVTYPE\+\_\+\+MMC3416&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DEVTYPE\_QMC5883L@{DEVTYPE\_QMC5883L}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!DEVTYPE\_QMC5883L@{DEVTYPE\_QMC5883L}}}\mbox{\Hypertarget{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26ac33d77a8bdf743141b10f10ccb367282}\label{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26ac33d77a8bdf743141b10f10ccb367282}} 
+DEVTYPE\+\_\+\+QMC5883L&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DEVTYPE\_MAG3110@{DEVTYPE\_MAG3110}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!DEVTYPE\_MAG3110@{DEVTYPE\_MAG3110}}}\mbox{\Hypertarget{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26a4556ff0d57078d02ac78d61172c57846}\label{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26a4556ff0d57078d02ac78d61172c57846}} 
+DEVTYPE\+\_\+\+MAG3110&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DEVTYPE\_SITL@{DEVTYPE\_SITL}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!DEVTYPE\_SITL@{DEVTYPE\_SITL}}}\mbox{\Hypertarget{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26ae67053a691f4113a94b763921d6fbfff}\label{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26ae67053a691f4113a94b763921d6fbfff}} 
+DEVTYPE\+\_\+\+SITL&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DEVTYPE\_IST8308@{DEVTYPE\_IST8308}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!DEVTYPE\_IST8308@{DEVTYPE\_IST8308}}}\mbox{\Hypertarget{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26a15becc2bc5c404cdf340bd1cb802cee8}\label{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26a15becc2bc5c404cdf340bd1cb802cee8}} 
+DEVTYPE\+\_\+\+IST8308&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DEVTYPE\_RM3100@{DEVTYPE\_RM3100}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!DEVTYPE\_RM3100@{DEVTYPE\_RM3100}}}\mbox{\Hypertarget{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26a57a65a1fb1f79d94fba6fe507b547f22}\label{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26a57a65a1fb1f79d94fba6fe507b547f22}} 
+DEVTYPE\+\_\+\+RM3100&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DEVTYPE\_RM3100\_2@{DEVTYPE\_RM3100\_2}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!DEVTYPE\_RM3100\_2@{DEVTYPE\_RM3100\_2}}}\mbox{\Hypertarget{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26aff1ec8e1c01888b840b6d7234ceac28d}\label{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26aff1ec8e1c01888b840b6d7234ceac28d}} 
+DEVTYPE\+\_\+\+RM3100\+\_\+2&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DEVTYPE\_MMC5983@{DEVTYPE\_MMC5983}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!DEVTYPE\_MMC5983@{DEVTYPE\_MMC5983}}}\mbox{\Hypertarget{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26a7bad3f7c268c4355e2d28f8e803057ae}\label{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26a7bad3f7c268c4355e2d28f8e803057ae}} 
+DEVTYPE\+\_\+\+MMC5983&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DEVTYPE\_AK09918@{DEVTYPE\_AK09918}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!DEVTYPE\_AK09918@{DEVTYPE\_AK09918}}}\mbox{\Hypertarget{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26a5a8527c4f93a8d89ac8d0f860fdeabf0}\label{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26a5a8527c4f93a8d89ac8d0f860fdeabf0}} 
+DEVTYPE\+\_\+\+AK09918&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DEVTYPE\_AK09915@{DEVTYPE\_AK09915}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!DEVTYPE\_AK09915@{DEVTYPE\_AK09915}}}\mbox{\Hypertarget{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26a809f6d7ef31fcf8143416be66e775475}\label{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26a809f6d7ef31fcf8143416be66e775475}} 
+DEVTYPE\+\_\+\+AK09915&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DEVTYPE\_QMC5883P@{DEVTYPE\_QMC5883P}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!DEVTYPE\_QMC5883P@{DEVTYPE\_QMC5883P}}}\mbox{\Hypertarget{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26aebd5f231abfb60190477c42cffcb8bf2}\label{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26aebd5f231abfb60190477c42cffcb8bf2}} 
+DEVTYPE\+\_\+\+QMC5883P&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DEVTYPE\_BMM350@{DEVTYPE\_BMM350}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!DEVTYPE\_BMM350@{DEVTYPE\_BMM350}}}\mbox{\Hypertarget{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26afcf7e745399c3e5714f6f0f6f9b08294}\label{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26afcf7e745399c3e5714f6f0f6f9b08294}} 
+DEVTYPE\+\_\+\+BMM350&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DEVTYPE\_IIS2MDC@{DEVTYPE\_IIS2MDC}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!DEVTYPE\_IIS2MDC@{DEVTYPE\_IIS2MDC}}}\mbox{\Hypertarget{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26ab9635297750d54ade158e4563d4d7a07}\label{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26ab9635297750d54ade158e4563d4d7a07}} 
+DEVTYPE\+\_\+\+IIS2\+MDC&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{DEVTYPE\_LIS2MDL@{DEVTYPE\_LIS2MDL}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!DEVTYPE\_LIS2MDL@{DEVTYPE\_LIS2MDL}}}\mbox{\Hypertarget{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26a1e5e1ddeb2539ebc72a561ea5c5ab193}\label{classAP__Compass__Backend_a12f08b25f833331e02b4811f90461d26a1e5e1ddeb2539ebc72a561ea5c5ab193}} 
+DEVTYPE\+\_\+\+LIS2\+MDL&\\
+\hline
+
+\end{DoxyEnumFields}
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classAP__Compass__MMC3416_ac6b8a9879014e7cdaccbef26678b97d8}\label{classAP__Compass__MMC3416_ac6b8a9879014e7cdaccbef26678b97d8}} 
+\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}
+\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}
+\doxysubsubsection{\texorpdfstring{AP\_Compass\_MMC3416()}{AP\_Compass\_MMC3416()}}
+{\footnotesize\ttfamily AP\+\_\+\+Compass\+\_\+\+MMC3416\+::\+AP\+\_\+\+Compass\+\_\+\+MMC3416 (\begin{DoxyParamCaption}\item[{AP\+\_\+\+HAL\+::\+Own\+Ptr$<$ AP\+\_\+\+HAL\+::\+Device $>$}]{dev,  }\item[{bool}]{force\+\_\+external,  }\item[{enum Rotation}]{rotation }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classAP__Compass__MMC3416_aa81525e474696e469db55ad9712a1b4f}\label{classAP__Compass__MMC3416_aa81525e474696e469db55ad9712a1b4f}} 
+\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!accumulate\_field@{accumulate\_field}}
+\index{accumulate\_field@{accumulate\_field}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}
+\doxysubsubsection{\texorpdfstring{accumulate\_field()}{accumulate\_field()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Compass\+\_\+\+MMC3416\+::accumulate\+\_\+field (\begin{DoxyParamCaption}\item[{Vector3f \&}]{field }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__Compass__Backend_ae72bea5264f016c9318bd35c32aa0c89}\label{classAP__Compass__Backend_ae72bea5264f016c9318bd35c32aa0c89}} 
+\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!accumulate\_sample@{accumulate\_sample}}
+\index{accumulate\_sample@{accumulate\_sample}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}
+\doxysubsubsection{\texorpdfstring{accumulate\_sample()}{accumulate\_sample()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Compass\+\_\+\+Backend\+::accumulate\+\_\+sample (\begin{DoxyParamCaption}\item[{Vector3f \&}]{field,  }\item[{uint32\+\_\+t}]{max\+\_\+samples = {\ttfamily 10} }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Compass__Backend_a2c550915f5cf24723480581d863c7b8c}\label{classAP__Compass__Backend_a2c550915f5cf24723480581d863c7b8c}} 
+\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!apply\_corrections@{apply\_corrections}}
+\index{apply\_corrections@{apply\_corrections}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}
+\doxysubsubsection{\texorpdfstring{apply\_corrections()}{apply\_corrections()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Compass\+\_\+\+Backend\+::apply\+\_\+corrections (\begin{DoxyParamCaption}\item[{Vector3f \&}]{mag,  }\item[{uint8\+\_\+t}]{i }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Compass__Backend_a046b842acdd5239d5c52a2dcaa1d997e}\label{classAP__Compass__Backend_a046b842acdd5239d5c52a2dcaa1d997e}} 
+\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!correct\_field@{correct\_field}}
+\index{correct\_field@{correct\_field}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}
+\doxysubsubsection{\texorpdfstring{correct\_field()}{correct\_field()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Compass\+\_\+\+Backend\+::correct\+\_\+field (\begin{DoxyParamCaption}\item[{Vector3f \&}]{mag }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Compass__Backend_adf956b4bea8ead2c72daf7a5151a9e38}\label{classAP__Compass__Backend_adf956b4bea8ead2c72daf7a5151a9e38}} 
+\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!drain\_accumulated\_samples@{drain\_accumulated\_samples}}
+\index{drain\_accumulated\_samples@{drain\_accumulated\_samples}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}
+\doxysubsubsection{\texorpdfstring{drain\_accumulated\_samples()}{drain\_accumulated\_samples()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Compass\+\_\+\+Backend\+::drain\+\_\+accumulated\+\_\+samples (\begin{DoxyParamCaption}\item[{const Vector3f $\ast$}]{scale = {\ttfamily NULL} }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Compass__Backend_a7fe1ee6efc80500e3b2a9b9d569fa9fd}\label{classAP__Compass__Backend_a7fe1ee6efc80500e3b2a9b9d569fa9fd}} 
+\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!field\_ok@{field\_ok}}
+\index{field\_ok@{field\_ok}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}
+\doxysubsubsection{\texorpdfstring{field\_ok()}{field\_ok()}}
+{\footnotesize\ttfamily bool AP\+\_\+\+Compass\+\_\+\+Backend\+::field\+\_\+ok (\begin{DoxyParamCaption}\item[{const Vector3f \&}]{field }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Compass__Backend_a1dcbba48502e57c6cde9b99017eda2e5}\label{classAP__Compass__Backend_a1dcbba48502e57c6cde9b99017eda2e5}} 
+\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!get\_board\_orientation@{get\_board\_orientation}}
+\index{get\_board\_orientation@{get\_board\_orientation}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}
+\doxysubsubsection{\texorpdfstring{get\_board\_orientation()}{get\_board\_orientation()}}
+{\footnotesize\ttfamily enum Rotation AP\+\_\+\+Compass\+\_\+\+Backend\+::get\+\_\+board\+\_\+orientation (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Compass__Backend_a70dfaf1a7166572a736c8490209140fb}\label{classAP__Compass__Backend_a70dfaf1a7166572a736c8490209140fb}} 
+\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!get\_error\_count@{get\_error\_count}}
+\index{get\_error\_count@{get\_error\_count}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}
+\doxysubsubsection{\texorpdfstring{get\_error\_count()}{get\_error\_count()}}
+{\footnotesize\ttfamily uint32\+\_\+t AP\+\_\+\+Compass\+\_\+\+Backend\+::get\+\_\+error\+\_\+count (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Compass__MMC3416_af9749d12b13a50641e4c2b7b8b702ac2}\label{classAP__Compass__MMC3416_af9749d12b13a50641e4c2b7b8b702ac2}} 
+\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!init@{init}}
+\index{init@{init}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}
+\doxysubsubsection{\texorpdfstring{init()}{init()}}
+{\footnotesize\ttfamily bool AP\+\_\+\+Compass\+\_\+\+MMC3416\+::init (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+Device periodic callback to read data from the sensor. \mbox{\Hypertarget{classAP__Compass__Backend_ae27db2d380175614bfd1397983094657}\label{classAP__Compass__Backend_ae27db2d380175614bfd1397983094657}} 
+\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!is\_external@{is\_external}}
+\index{is\_external@{is\_external}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}
+\doxysubsubsection{\texorpdfstring{is\_external()}{is\_external()}}
+{\footnotesize\ttfamily bool AP\+\_\+\+Compass\+\_\+\+Backend\+::is\+\_\+external (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Compass__MMC3416_aea438fd38fdbc298fa6c92df20ad95c8}\label{classAP__Compass__MMC3416_aea438fd38fdbc298fa6c92df20ad95c8}} 
+\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!probe@{probe}}
+\index{probe@{probe}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}
+\doxysubsubsection{\texorpdfstring{probe()}{probe()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classAP__Compass__Backend}{AP\+\_\+\+Compass\+\_\+\+Backend}} $\ast$ AP\+\_\+\+Compass\+\_\+\+MMC3416\+::probe (\begin{DoxyParamCaption}\item[{AP\+\_\+\+HAL\+::\+Own\+Ptr$<$ AP\+\_\+\+HAL\+::\+Device $>$}]{dev,  }\item[{bool}]{force\+\_\+external,  }\item[{enum Rotation}]{rotation }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [static]}}
+
+\mbox{\Hypertarget{classAP__Compass__Backend_a37d16a443176048b30979628cdec773e}\label{classAP__Compass__Backend_a37d16a443176048b30979628cdec773e}} 
+\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!publish\_filtered\_field@{publish\_filtered\_field}}
+\index{publish\_filtered\_field@{publish\_filtered\_field}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}
+\doxysubsubsection{\texorpdfstring{publish\_filtered\_field()}{publish\_filtered\_field()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Compass\+\_\+\+Backend\+::publish\+\_\+filtered\+\_\+field (\begin{DoxyParamCaption}\item[{const Vector3f \&}]{mag }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Compass__Backend_adc297e755518ff990d831d078e2555ed}\label{classAP__Compass__Backend_adc297e755518ff990d831d078e2555ed}} 
+\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!publish\_raw\_field@{publish\_raw\_field}}
+\index{publish\_raw\_field@{publish\_raw\_field}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}
+\doxysubsubsection{\texorpdfstring{publish\_raw\_field()}{publish\_raw\_field()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Compass\+\_\+\+Backend\+::publish\+\_\+raw\+\_\+field (\begin{DoxyParamCaption}\item[{const Vector3f \&}]{mag }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Compass__MMC3416_a75248537b2ddfeb6cdf7d8a7775f50fe}\label{classAP__Compass__MMC3416_a75248537b2ddfeb6cdf7d8a7775f50fe}} 
+\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!read@{read}}
+\index{read@{read}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}
+\doxysubsubsection{\texorpdfstring{read()}{read()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Compass\+\_\+\+MMC3416\+::read (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [override]}, {\ttfamily [virtual]}}
+
+
+
+Implements \mbox{\hyperlink{classAP__Compass__Backend_a4ad0e616103be3703829b829ab590a53}{AP\+\_\+\+Compass\+\_\+\+Backend}}.
+
+\mbox{\Hypertarget{classAP__Compass__Backend_a67f06bd74ad52641a4f969107650c7a4}\label{classAP__Compass__Backend_a67f06bd74ad52641a4f969107650c7a4}} 
+\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!register\_compass@{register\_compass}}
+\index{register\_compass@{register\_compass}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}
+\doxysubsubsection{\texorpdfstring{register\_compass()}{register\_compass()}}
+{\footnotesize\ttfamily bool AP\+\_\+\+Compass\+\_\+\+Backend\+::register\+\_\+compass (\begin{DoxyParamCaption}\item[{int32\+\_\+t}]{dev\+\_\+id }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Compass__Backend_a3f5b9a58111b75e5fa161c9010ad0100}\label{classAP__Compass__Backend_a3f5b9a58111b75e5fa161c9010ad0100}} 
+\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!rotate\_field@{rotate\_field}}
+\index{rotate\_field@{rotate\_field}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}
+\doxysubsubsection{\texorpdfstring{rotate\_field()}{rotate\_field()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Compass\+\_\+\+Backend\+::rotate\+\_\+field (\begin{DoxyParamCaption}\item[{Vector3f \&}]{mag }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Compass__Backend_ac89cab7be86189f998263cbfc1841df2}\label{classAP__Compass__Backend_ac89cab7be86189f998263cbfc1841df2}} 
+\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!save\_dev\_id@{save\_dev\_id}}
+\index{save\_dev\_id@{save\_dev\_id}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}
+\doxysubsubsection{\texorpdfstring{save\_dev\_id()}{save\_dev\_id()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Compass\+\_\+\+Backend\+::save\+\_\+dev\+\_\+id (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Compass__Backend_a9068ca2ce03cabb65541d8e0e81ed236}\label{classAP__Compass__Backend_a9068ca2ce03cabb65541d8e0e81ed236}} 
+\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!set\_dev\_id@{set\_dev\_id}}
+\index{set\_dev\_id@{set\_dev\_id}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}
+\doxysubsubsection{\texorpdfstring{set\_dev\_id()}{set\_dev\_id()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Compass\+\_\+\+Backend\+::set\+\_\+dev\+\_\+id (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{dev\+\_\+id }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Compass__Backend_a75169e014b93fdc92d89cd3bbfe17434}\label{classAP__Compass__Backend_a75169e014b93fdc92d89cd3bbfe17434}} 
+\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!set\_external@{set\_external}}
+\index{set\_external@{set\_external}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}
+\doxysubsubsection{\texorpdfstring{set\_external()}{set\_external()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Compass\+\_\+\+Backend\+::set\+\_\+external (\begin{DoxyParamCaption}\item[{bool}]{external }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Compass__Backend_a0a430b3169fb68fe73f235ba04f3ff6b}\label{classAP__Compass__Backend_a0a430b3169fb68fe73f235ba04f3ff6b}} 
+\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!set\_last\_update\_usec@{set\_last\_update\_usec}}
+\index{set\_last\_update\_usec@{set\_last\_update\_usec}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}
+\doxysubsubsection{\texorpdfstring{set\_last\_update\_usec()}{set\_last\_update\_usec()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Compass\+\_\+\+Backend\+::set\+\_\+last\+\_\+update\+\_\+usec (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{last\+\_\+update }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Compass__Backend_a6f9b424d92e27799e044ec2eeaf235d2}\label{classAP__Compass__Backend_a6f9b424d92e27799e044ec2eeaf235d2}} 
+\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!set\_rotation@{set\_rotation}}
+\index{set\_rotation@{set\_rotation}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}
+\doxysubsubsection{\texorpdfstring{set\_rotation()}{set\_rotation()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Compass\+\_\+\+Backend\+::set\+\_\+rotation (\begin{DoxyParamCaption}\item[{enum Rotation}]{rotation }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Compass__MMC3416_a8b5b61173af45f3892c51bbeda783190}\label{classAP__Compass__MMC3416_a8b5b61173af45f3892c51bbeda783190}} 
+\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!timer@{timer}}
+\index{timer@{timer}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}
+\doxysubsubsection{\texorpdfstring{timer()}{timer()}}
+{\footnotesize\ttfamily void AP\+\_\+\+Compass\+\_\+\+MMC3416\+::timer (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{classAP__Compass__Backend_ae87e2d589e3a9717544ca9ff39abf8e0}\label{classAP__Compass__Backend_ae87e2d589e3a9717544ca9ff39abf8e0}} 
+\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!\_compass@{\_compass}}
+\index{\_compass@{\_compass}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}
+\doxysubsubsection{\texorpdfstring{\_compass}{\_compass}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classCompass}{Compass}}\& AP\+\_\+\+Compass\+\_\+\+Backend\+::\+\_\+compass\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Compass__Backend_ab0e3babea86f44fade970ae60decb3af}\label{classAP__Compass__Backend_ab0e3babea86f44fade970ae60decb3af}} 
+\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!\_error\_count@{\_error\_count}}
+\index{\_error\_count@{\_error\_count}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}
+\doxysubsubsection{\texorpdfstring{\_error\_count}{\_error\_count}}
+{\footnotesize\ttfamily uint32\+\_\+t AP\+\_\+\+Compass\+\_\+\+Backend\+::\+\_\+error\+\_\+count\hspace{0.3cm}{\ttfamily [private]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Compass__Backend_a3552f20d374cdc9b15155fc6ae8282b3}\label{classAP__Compass__Backend_a3552f20d374cdc9b15155fc6ae8282b3}} 
+\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!\_mean\_field\_length@{\_mean\_field\_length}}
+\index{\_mean\_field\_length@{\_mean\_field\_length}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}
+\doxysubsubsection{\texorpdfstring{\_mean\_field\_length}{\_mean\_field\_length}}
+{\footnotesize\ttfamily float AP\+\_\+\+Compass\+\_\+\+Backend\+::\+\_\+mean\+\_\+field\+\_\+length\hspace{0.3cm}{\ttfamily [private]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Compass__Backend_a789f644b293b8617dec070b7ac8c3086}\label{classAP__Compass__Backend_a789f644b293b8617dec070b7ac8c3086}} 
+\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!\_sem@{\_sem}}
+\index{\_sem@{\_sem}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}
+\doxysubsubsection{\texorpdfstring{\_sem}{\_sem}}
+{\footnotesize\ttfamily HAL\+\_\+\+Semaphore AP\+\_\+\+Compass\+\_\+\+Backend\+::\+\_\+sem\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Compass__MMC3416_a506cbe828793b645d90afa166fa72291}\label{classAP__Compass__MMC3416_a506cbe828793b645d90afa166fa72291}} 
+\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!data0@{data0}}
+\index{data0@{data0}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}
+\doxysubsubsection{\texorpdfstring{data0}{data0}}
+{\footnotesize\ttfamily uint16\+\_\+t AP\+\_\+\+Compass\+\_\+\+MMC3416\+::data0\mbox{[}3\mbox{]}\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__Compass__MMC3416_ab37903f7faf3f44a1b051be0632eba80}\label{classAP__Compass__MMC3416_ab37903f7faf3f44a1b051be0632eba80}} 
+\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!dev@{dev}}
+\index{dev@{dev}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}
+\doxysubsubsection{\texorpdfstring{dev}{dev}}
+{\footnotesize\ttfamily AP\+\_\+\+HAL\+::\+Own\+Ptr$<$AP\+\_\+\+HAL\+::\+Device$>$ AP\+\_\+\+Compass\+\_\+\+MMC3416\+::dev\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__Compass__MMC3416_ab8155df37991988a3d926c4d65c6c8d4}\label{classAP__Compass__MMC3416_ab8155df37991988a3d926c4d65c6c8d4}} 
+\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!force\_external@{force\_external}}
+\index{force\_external@{force\_external}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}
+\doxysubsubsection{\texorpdfstring{force\_external}{force\_external}}
+{\footnotesize\ttfamily bool AP\+\_\+\+Compass\+\_\+\+MMC3416\+::force\+\_\+external\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__Compass__MMC3416_a785ef75df584a56aac0f2c28a88957fb}\label{classAP__Compass__MMC3416_a785ef75df584a56aac0f2c28a88957fb}} 
+\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!have\_initial\_offset@{have\_initial\_offset}}
+\index{have\_initial\_offset@{have\_initial\_offset}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}
+\doxysubsubsection{\texorpdfstring{have\_initial\_offset}{have\_initial\_offset}}
+{\footnotesize\ttfamily bool AP\+\_\+\+Compass\+\_\+\+MMC3416\+::have\+\_\+initial\+\_\+offset\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__Compass__Backend_af80f7814cae0f95a202de2099427f806}\label{classAP__Compass__Backend_af80f7814cae0f95a202de2099427f806}} 
+\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!instance@{instance}}
+\index{instance@{instance}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}
+\doxysubsubsection{\texorpdfstring{instance}{instance}}
+{\footnotesize\ttfamily uint8\+\_\+t AP\+\_\+\+Compass\+\_\+\+Backend\+::instance\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAP__Compass__MMC3416_a804148c0f3208026e2e71c30cbab8e23}\label{classAP__Compass__MMC3416_a804148c0f3208026e2e71c30cbab8e23}} 
+\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!last\_sample\_ms@{last\_sample\_ms}}
+\index{last\_sample\_ms@{last\_sample\_ms}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}
+\doxysubsubsection{\texorpdfstring{last\_sample\_ms}{last\_sample\_ms}}
+{\footnotesize\ttfamily uint32\+\_\+t AP\+\_\+\+Compass\+\_\+\+MMC3416\+::last\+\_\+sample\+\_\+ms\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__Compass__MMC3416_acb60759c4fc94a678868873c0b6c4a6a}\label{classAP__Compass__MMC3416_acb60759c4fc94a678868873c0b6c4a6a}} 
+\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!measure\_count@{measure\_count}}
+\index{measure\_count@{measure\_count}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}
+\doxysubsubsection{\texorpdfstring{measure\_count}{measure\_count}}
+{\footnotesize\ttfamily uint16\+\_\+t AP\+\_\+\+Compass\+\_\+\+MMC3416\+::measure\+\_\+count\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__Compass__MMC3416_aa858289b51ccce609c5d475d124b6031}\label{classAP__Compass__MMC3416_aa858289b51ccce609c5d475d124b6031}} 
+\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!name@{name}}
+\index{name@{name}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}
+\doxysubsubsection{\texorpdfstring{name}{name}}
+{\footnotesize\ttfamily constexpr const char$\ast$ AP\+\_\+\+Compass\+\_\+\+MMC3416\+::name = \char`\"{}MMC3416\char`\"{}\hspace{0.3cm}{\ttfamily [static]}, {\ttfamily [constexpr]}}
+
+\mbox{\Hypertarget{classAP__Compass__MMC3416_a150246c8337ba72ef3443f9cceea9ead}\label{classAP__Compass__MMC3416_a150246c8337ba72ef3443f9cceea9ead}} 
+\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!offset@{offset}}
+\index{offset@{offset}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}
+\doxysubsubsection{\texorpdfstring{offset}{offset}}
+{\footnotesize\ttfamily Vector3f AP\+\_\+\+Compass\+\_\+\+MMC3416\+::offset\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__Compass__MMC3416_a204b2ca0c12922f4a6bb7cd07133c07a}\label{classAP__Compass__MMC3416_a204b2ca0c12922f4a6bb7cd07133c07a}} 
+\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!refill\_start\_ms@{refill\_start\_ms}}
+\index{refill\_start\_ms@{refill\_start\_ms}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}
+\doxysubsubsection{\texorpdfstring{refill\_start\_ms}{refill\_start\_ms}}
+{\footnotesize\ttfamily uint32\+\_\+t AP\+\_\+\+Compass\+\_\+\+MMC3416\+::refill\+\_\+start\+\_\+ms\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__Compass__MMC3416_aae3e4ab6be8cb4d0ce9f8b2c9f3df63c}\label{classAP__Compass__MMC3416_aae3e4ab6be8cb4d0ce9f8b2c9f3df63c}} 
+\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!rotation@{rotation}}
+\index{rotation@{rotation}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}
+\doxysubsubsection{\texorpdfstring{rotation}{rotation}}
+{\footnotesize\ttfamily enum Rotation AP\+\_\+\+Compass\+\_\+\+MMC3416\+::rotation\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAP__Compass__MMC3416_aaecae61b63dd87d33c3f00b473a9da18}\label{classAP__Compass__MMC3416_aaecae61b63dd87d33c3f00b473a9da18}} 
+\index{AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}!state@{state}}
+\index{state@{state}!AP\_Compass\_MMC3416@{AP\_Compass\_MMC3416}}
+\doxysubsubsection{\texorpdfstring{}{}}
+{\footnotesize\ttfamily enum \{ ... \}  AP\+\_\+\+Compass\+\_\+\+MMC3416\+::state\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+/home/ywm/ardupilot/libraries/\+AP\+\_\+\+Compass/\mbox{\hyperlink{AP__Compass__MMC3416_8h}{AP\+\_\+\+Compass\+\_\+\+MMC3416.\+h}}\item 
+/home/ywm/ardupilot/libraries/\+AP\+\_\+\+Compass/\mbox{\hyperlink{AP__Compass__MMC3416_8cpp}{AP\+\_\+\+Compass\+\_\+\+MMC3416.\+cpp}}\end{DoxyCompactItemize}

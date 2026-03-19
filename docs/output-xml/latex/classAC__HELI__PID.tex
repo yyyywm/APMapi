@@ -1,0 +1,752 @@
+\hypertarget{classAC__HELI__PID}{}\doxysection{AC\+\_\+\+HELI\+\_\+\+PID Class Reference}
+\label{classAC__HELI__PID}\index{AC\_HELI\_PID@{AC\_HELI\_PID}}
+
+
+Heli PID control class.  
+
+
+
+
+{\ttfamily \#include $<$AC\+\_\+\+HELI\+\_\+\+PID.\+h$>$}
+
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classAC__HELI__PID_ad0782cb9dbc1a1d912d6fb24382d7a97}{AC\+\_\+\+HELI\+\_\+\+PID}} (const \mbox{\hyperlink{structAC__PID_1_1Defaults}{AC\+\_\+\+PID\+::\+Defaults}} \&defaults, float initial\+\_\+ilmi)
+\item 
+\mbox{\hyperlink{classAC__HELI__PID_aeade062a734fc346c61b904abc766bc8}{CLASS\+\_\+\+NO\+\_\+\+COPY}} (\mbox{\hyperlink{classAC__HELI__PID}{AC\+\_\+\+HELI\+\_\+\+PID}})
+\item 
+void \mbox{\hyperlink{classAC__HELI__PID_a47e972166cbba5b6a7343e6a84af362b}{update\+\_\+leaky\+\_\+i}} (float leak\+\_\+rate)
+\begin{DoxyCompactList}\small\item\em update\+\_\+leaky\+\_\+i -\/ replacement for get\+\_\+i but output is leaked at leak\+\_\+rate \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classAC__PID_a1681d03c5344952a3bf7116442479c84}{CLASS\+\_\+\+NO\+\_\+\+COPY}} (\mbox{\hyperlink{classAC__PID}{AC\+\_\+\+PID}})
+\item 
+float \mbox{\hyperlink{classAC__PID_af67fbcbf1148d7d636d922ce16bcdd44}{update\+\_\+all}} (float target, float measurement, float dt, bool limit=false, float pd\+\_\+scale=1.\+0f, float i\+\_\+scale=1.\+0f)
+\item 
+float \mbox{\hyperlink{classAC__PID_ada1ceed7976fd7a1a31e740357aed775}{update\+\_\+error}} (float error, float dt, bool limit=false)
+\item 
+float \mbox{\hyperlink{classAC__PID_a79324d6af91b6fbe7d4203585d254bf3}{get\+\_\+p}} () const
+\item 
+float \mbox{\hyperlink{classAC__PID_adb06fb6b336effbfc8b087ae0d8187bc}{get\+\_\+i}} () const
+\item 
+float \mbox{\hyperlink{classAC__PID_a95fe2f5a70546d48d3f237c5cf29b0b6}{get\+\_\+d}} () const
+\item 
+float \mbox{\hyperlink{classAC__PID_ad78d03d125980bae0d247e9db48b7460}{get\+\_\+ff}} () const
+\item 
+float \mbox{\hyperlink{classAC__PID_ad15c3a61a82256d99128d237e7c42985}{get\+\_\+ff\+\_\+component}} () const
+\item 
+float \mbox{\hyperlink{classAC__PID_afb6d08fe1ffeafb55a0236a7ef1b1af7}{get\+\_\+dff\+\_\+component}} () const
+\item 
+void \mbox{\hyperlink{classAC__PID_aeee26e2bec3de02355b307b2b40ddbaa}{reset\+\_\+I}} ()
+\item 
+void \mbox{\hyperlink{classAC__PID_a2fd30f6413ff1b18c387542450e15bb3}{reset\+\_\+filter}} ()
+\item 
+void \mbox{\hyperlink{classAC__PID_af40dd9513d3ca925d0486c5e420a8b4f}{load\+\_\+gains}} ()
+\item 
+void \mbox{\hyperlink{classAC__PID_ac0065460e0b0ed3600b60494f6c2a44b}{save\+\_\+gains}} ()
+\item 
+const AP\+\_\+\+Float \& \mbox{\hyperlink{classAC__PID_abefb82da2a23e66ea6aa6a60df750abb}{kP}} () const
+\item 
+AP\+\_\+\+Float \& \mbox{\hyperlink{classAC__PID_ac29a8c72a8618d87886599204dcb5b79}{kP}} ()
+\item 
+AP\+\_\+\+Float \& \mbox{\hyperlink{classAC__PID_af27f5e854a44864911720c12c3d1af0a}{kI}} ()
+\item 
+AP\+\_\+\+Float \& \mbox{\hyperlink{classAC__PID_a2d7be199fbc437ee472fad5a4308c668}{kD}} ()
+\item 
+AP\+\_\+\+Float \& \mbox{\hyperlink{classAC__PID_a8099e4239052cee9073bdb1e3f2a4102}{k\+IMAX}} ()
+\item 
+AP\+\_\+\+Float \& \mbox{\hyperlink{classAC__PID_a25c01244a266fea89b3cc09470612340}{k\+PDMAX}} ()
+\item 
+AP\+\_\+\+Float \& \mbox{\hyperlink{classAC__PID_a7862871f2866d17a7c9a5003f0332bec}{ff}} ()
+\item 
+AP\+\_\+\+Float \& \mbox{\hyperlink{classAC__PID_af6d0c24e928e390cc5e54c81d0a5ee9f}{filt\+\_\+\+T\+\_\+hz}} ()
+\item 
+AP\+\_\+\+Float \& \mbox{\hyperlink{classAC__PID_a8dd90e1a037eff267210484c69dfe47f}{filt\+\_\+\+E\+\_\+hz}} ()
+\item 
+AP\+\_\+\+Float \& \mbox{\hyperlink{classAC__PID_a2c48b339d366881ef7dbc346c0f295b9}{filt\+\_\+\+D\+\_\+hz}} ()
+\item 
+AP\+\_\+\+Float \& \mbox{\hyperlink{classAC__PID_abc864269301546fb57a1047bf6b84254}{slew\+\_\+limit}} ()
+\item 
+AP\+\_\+\+Float \& \mbox{\hyperlink{classAC__PID_afa3cac30e8dac9152c88768b0e7be509}{k\+Dff}} ()
+\item 
+float \mbox{\hyperlink{classAC__PID_a6550a7089832427fa7cc060b71cd9f87}{imax}} () const
+\item 
+float \mbox{\hyperlink{classAC__PID_ae3cafb1c7be7a0ce820b74035fb34d36}{pdmax}} () const
+\item 
+float \mbox{\hyperlink{classAC__PID_ab83edc5542b0d5e53e5e1cfe05f922ad}{get\+\_\+filt\+\_\+\+T\+\_\+alpha}} (float dt) const
+\item 
+float \mbox{\hyperlink{classAC__PID_a18ed49cf4719b11a3963c9ada9b8ff46}{get\+\_\+filt\+\_\+\+E\+\_\+alpha}} (float dt) const
+\item 
+float \mbox{\hyperlink{classAC__PID_a34a04ee96110a3f80a111b3c1c598d1c}{get\+\_\+filt\+\_\+\+D\+\_\+alpha}} (float dt) const
+\item 
+void \mbox{\hyperlink{classAC__PID_a5993c29eb78aaca2267f8865bb0e545c}{set\+\_\+kP}} (const float v)
+\item 
+void \mbox{\hyperlink{classAC__PID_a04b5a90c5c7d2e91694e03f8351db9a9}{set\+\_\+kI}} (const float v)
+\item 
+void \mbox{\hyperlink{classAC__PID_afddb485577a6eb83403ab884cb6bd4b6}{set\+\_\+kD}} (const float v)
+\item 
+void \mbox{\hyperlink{classAC__PID_aaf003f5e6b5ab5dd00e0646d045f3c91}{set\+\_\+ff}} (const float v)
+\item 
+void \mbox{\hyperlink{classAC__PID_a8e44f05a8d51f6689aa6f7f8f440db71}{set\+\_\+imax}} (const float v)
+\item 
+void \mbox{\hyperlink{classAC__PID_a40c49bd98b8ebbf8e0fe336b7c472a02}{set\+\_\+pdmax}} (const float v)
+\item 
+void \mbox{\hyperlink{classAC__PID_a2bff92807c99a2a7459f4a8646132cef}{set\+\_\+filt\+\_\+\+T\+\_\+hz}} (const float v)
+\item 
+void \mbox{\hyperlink{classAC__PID_a37600fa9dade8e7fac11b09954621873}{set\+\_\+filt\+\_\+\+E\+\_\+hz}} (const float v)
+\item 
+void \mbox{\hyperlink{classAC__PID_ad06d51e09f6e224081c6b9e9166db62f}{set\+\_\+filt\+\_\+\+D\+\_\+hz}} (const float v)
+\item 
+void \mbox{\hyperlink{classAC__PID_a5e8773f869d150a3430e894504e4b48c}{set\+\_\+slew\+\_\+limit}} (const float v)
+\item 
+void \mbox{\hyperlink{classAC__PID_a0f250717e92d7a7a52bed50037079e66}{set\+\_\+k\+Dff}} (const float v)
+\item 
+void \mbox{\hyperlink{classAC__PID_a99b88d4cb186e72cf06629d64f19acdf}{set\+\_\+target\+\_\+rate}} (float target)
+\item 
+void \mbox{\hyperlink{classAC__PID_a145ef8518ea98748f63f92c0ecb63432}{set\+\_\+actual\+\_\+rate}} (float actual)
+\item 
+void \mbox{\hyperlink{classAC__PID_a0ae837f35a5f8886c192e0400b1c5b4c}{set\+\_\+integrator}} (float i)
+\item 
+void \mbox{\hyperlink{classAC__PID_ad6b79d1ca6b17dd3d51a43aa90119412}{relax\+\_\+integrator}} (float integrator, float dt, float time\+\_\+constant)
+\item 
+void \mbox{\hyperlink{classAC__PID_a972e2c0ce1da75eb7aa89ff3efabeba2}{set\+\_\+slew\+\_\+limit\+\_\+scale}} (int8\+\_\+t scale)
+\item 
+float \mbox{\hyperlink{classAC__PID_a80fe552ce9712d9ffe29273248a2cca0}{get\+\_\+slew\+\_\+rate}} (void) const
+\item 
+const \mbox{\hyperlink{structAP__PIDInfo}{AP\+\_\+\+PIDInfo}} \& \mbox{\hyperlink{classAC__PID_aa7eda4a6523484465de5c913fca0f611}{get\+\_\+pid\+\_\+info}} (void) const
+\item 
+void \mbox{\hyperlink{classAC__PID_a77cbf62727e99b2a5b642bdaf6def9ca}{set\+\_\+notch\+\_\+sample\+\_\+rate}} (float)
+\end{DoxyCompactItemize}
+\doxysubsection*{Static Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+static const struct \mbox{\hyperlink{structAP__Param_1_1GroupInfo}{AP\+\_\+\+Param\+::\+Group\+Info}} \mbox{\hyperlink{classAC__HELI__PID_ad8dbe1e8a1fb345fc15ae4b2767887f7}{var\+\_\+info}} \mbox{[}$\,$\mbox{]}
+\end{DoxyCompactItemize}
+\doxysubsection*{Protected Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classAC__PID_a183052e6b447c7f5709ab1c53b5a5cd1}{update\+\_\+i}} (float dt, bool limit, float i\+\_\+scale=1.\+0f)
+\end{DoxyCompactItemize}
+\doxysubsection*{Protected Attributes}
+\begin{DoxyCompactItemize}
+\item 
+AP\+\_\+\+Float \mbox{\hyperlink{classAC__PID_a5610a283eb3ae09966545da156e07d69}{\+\_\+kp}}
+\item 
+AP\+\_\+\+Float \mbox{\hyperlink{classAC__PID_ad0ceaca386b9885da68f35f20ab501dd}{\+\_\+ki}}
+\item 
+AP\+\_\+\+Float \mbox{\hyperlink{classAC__PID_a6903feb42ac7bb1dd85578df7b634ad1}{\+\_\+kd}}
+\item 
+AP\+\_\+\+Float \mbox{\hyperlink{classAC__PID_a4e68674f644b2ec0b7a632a9113df39f}{\+\_\+kff}}
+\item 
+AP\+\_\+\+Float \mbox{\hyperlink{classAC__PID_a3d04b89ad875923b8993c67dedd706a1}{\+\_\+kimax}}
+\item 
+AP\+\_\+\+Float \mbox{\hyperlink{classAC__PID_af595b684ba1abce6c2adaf4775d81e19}{\+\_\+kpdmax}}
+\item 
+AP\+\_\+\+Float \mbox{\hyperlink{classAC__PID_a584051c3084ca169524b54c75dfa8131}{\+\_\+filt\+\_\+\+T\+\_\+hz}}
+\item 
+AP\+\_\+\+Float \mbox{\hyperlink{classAC__PID_a6a214472970516fc3e8d5664baa1559f}{\+\_\+filt\+\_\+\+E\+\_\+hz}}
+\item 
+AP\+\_\+\+Float \mbox{\hyperlink{classAC__PID_aa388023176106e729f3aeca11e9ad413}{\+\_\+filt\+\_\+\+D\+\_\+hz}}
+\item 
+AP\+\_\+\+Float \mbox{\hyperlink{classAC__PID_a91385ffeb729afa9669907925b6829f9}{\+\_\+slew\+\_\+rate\+\_\+max}}
+\item 
+AP\+\_\+\+Float \mbox{\hyperlink{classAC__PID_a47ded5d6470284eff4c2a13da6ba2f4e}{\+\_\+kdff}}
+\item 
+AP\+\_\+\+Float \mbox{\hyperlink{classAC__PID_a4382e17c7a477f9ff17d9975174fdebf}{\+\_\+slew\+\_\+rate\+\_\+tau}}
+\item 
+Slew\+Limiter \mbox{\hyperlink{classAC__PID_a093d834e80fcdc0dcf4f5453f0566fbf}{\+\_\+slew\+\_\+limiter}} \{\mbox{\hyperlink{classAC__PID_a91385ffeb729afa9669907925b6829f9}{\+\_\+slew\+\_\+rate\+\_\+max}}, \mbox{\hyperlink{classAC__PID_a4382e17c7a477f9ff17d9975174fdebf}{\+\_\+slew\+\_\+rate\+\_\+tau}}\}
+\item 
+struct \mbox{\hyperlink{structAC__PID_1_1ac__pid__flags}{AC\+\_\+\+PID\+::ac\+\_\+pid\+\_\+flags}} \mbox{\hyperlink{classAC__PID_ae2a4d0318f173ec6db309ca9ff1804c8}{\+\_\+flags}}
+\item 
+float \mbox{\hyperlink{classAC__PID_a5ccd5f780dfe4006679673501f293ecf}{\+\_\+integrator}}
+\item 
+float \mbox{\hyperlink{classAC__PID_aa1f5824116c08a225484c24858bd80c0}{\+\_\+target}}
+\item 
+float \mbox{\hyperlink{classAC__PID_ac2104a786797875b2567949ab356c1fc}{\+\_\+error}}
+\item 
+float \mbox{\hyperlink{classAC__PID_a4ba9bfd0a72ad2a4917cd9fc000650a6}{\+\_\+derivative}}
+\item 
+int8\+\_\+t \mbox{\hyperlink{classAC__PID_aee4cd80da087864a21c3077721651e26}{\+\_\+slew\+\_\+limit\+\_\+scale}}
+\item 
+float \mbox{\hyperlink{classAC__PID_a3d2eeae3d77fe29b585fe07c36e59da5}{\+\_\+target\+\_\+derivative}}
+\item 
+\mbox{\hyperlink{structAP__PIDInfo}{AP\+\_\+\+PIDInfo}} \mbox{\hyperlink{classAC__PID_a7e3ff5f49f28bce67519d223877c167d}{\+\_\+pid\+\_\+info}}
+\item 
+const float \mbox{\hyperlink{classAC__PID_aec51ef9777acf98b53c36860aa2c4e6c}{default\+\_\+kp}}
+\item 
+const float \mbox{\hyperlink{classAC__PID_acc0cb3011a8d22154ace36c0b4cb5d38}{default\+\_\+ki}}
+\item 
+const float \mbox{\hyperlink{classAC__PID_a03604a0e2b62610ce80744b050096eff}{default\+\_\+kd}}
+\item 
+const float \mbox{\hyperlink{classAC__PID_ac3c5608cf7f1ef765c55f60936f6be3f}{default\+\_\+kff}}
+\item 
+const float \mbox{\hyperlink{classAC__PID_a8f7999d6bb185bf37ca30f34a78431ca}{default\+\_\+kdff}}
+\item 
+const float \mbox{\hyperlink{classAC__PID_ab6b080b945ba2b88616bab4e32341f39}{default\+\_\+kimax}}
+\item 
+const float \mbox{\hyperlink{classAC__PID_a09b3dd581e20e54ef388e141011c4a39}{default\+\_\+filt\+\_\+\+T\+\_\+hz}}
+\item 
+const float \mbox{\hyperlink{classAC__PID_aaccfa5dd5f09014bc0776acc65ca30de}{default\+\_\+filt\+\_\+\+E\+\_\+hz}}
+\item 
+const float \mbox{\hyperlink{classAC__PID_a943022c1a7812806bc8042b26a02ec27}{default\+\_\+filt\+\_\+\+D\+\_\+hz}}
+\item 
+const float \mbox{\hyperlink{classAC__PID_a758e5b1e80e78667808a40bc2b24dab2}{default\+\_\+slew\+\_\+rate\+\_\+max}}
+\end{DoxyCompactItemize}
+\doxysubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+AP\+\_\+\+Float \mbox{\hyperlink{classAC__HELI__PID_a3bbdba4913e9a9f3a21fa7cf7cf97d93}{\+\_\+leak\+\_\+min}}
+\item 
+float \mbox{\hyperlink{classAC__HELI__PID_a5be610404d930903f172ac023d2a7eda}{\+\_\+last\+\_\+requested\+\_\+rate}}
+\item 
+const float \mbox{\hyperlink{classAC__HELI__PID_ab2569a05fa866e87258dc1455bde0e02}{default\+\_\+ilmi}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Heli PID control class. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classAC__HELI__PID_ad0782cb9dbc1a1d912d6fb24382d7a97}\label{classAC__HELI__PID_ad0782cb9dbc1a1d912d6fb24382d7a97}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{AC\_HELI\_PID()}{AC\_HELI\_PID()}}
+{\footnotesize\ttfamily AC\+\_\+\+HELI\+\_\+\+PID\+::\+AC\+\_\+\+HELI\+\_\+\+PID (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{structAC__PID_1_1Defaults}{AC\+\_\+\+PID\+::\+Defaults}} \&}]{defaults,  }\item[{float}]{initial\+\_\+ilmi }\end{DoxyParamCaption})}
+
+Constructor for PID controller with EEPROM-\/backed gain. \mbox{\hyperlink{classParameters}{Parameters}} are initialized from defaults or EEPROM at runtime. 
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classAC__HELI__PID_aeade062a734fc346c61b904abc766bc8}\label{classAC__HELI__PID_aeade062a734fc346c61b904abc766bc8}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!CLASS\_NO\_COPY@{CLASS\_NO\_COPY}}
+\index{CLASS\_NO\_COPY@{CLASS\_NO\_COPY}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{CLASS\_NO\_COPY()}{CLASS\_NO\_COPY()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily AC\+\_\+\+HELI\+\_\+\+PID\+::\+CLASS\+\_\+\+NO\+\_\+\+COPY (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classAC__HELI__PID}{AC\+\_\+\+HELI\+\_\+\+PID}}}]{ }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{classAC__PID_a1681d03c5344952a3bf7116442479c84}\label{classAC__PID_a1681d03c5344952a3bf7116442479c84}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!CLASS\_NO\_COPY@{CLASS\_NO\_COPY}}
+\index{CLASS\_NO\_COPY@{CLASS\_NO\_COPY}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{CLASS\_NO\_COPY()}{CLASS\_NO\_COPY()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily AC\+\_\+\+PID\+::\+CLASS\+\_\+\+NO\+\_\+\+COPY (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classAC__PID}{AC\+\_\+\+PID}}}]{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_a7862871f2866d17a7c9a5003f0332bec}\label{classAC__PID_a7862871f2866d17a7c9a5003f0332bec}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!ff@{ff}}
+\index{ff@{ff}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{ff()}{ff()}}
+{\footnotesize\ttfamily AP\+\_\+\+Float\& AC\+\_\+\+PID\+::ff (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_a2c48b339d366881ef7dbc346c0f295b9}\label{classAC__PID_a2c48b339d366881ef7dbc346c0f295b9}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!filt\_D\_hz@{filt\_D\_hz}}
+\index{filt\_D\_hz@{filt\_D\_hz}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{filt\_D\_hz()}{filt\_D\_hz()}}
+{\footnotesize\ttfamily AP\+\_\+\+Float\& AC\+\_\+\+PID\+::filt\+\_\+\+D\+\_\+hz (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_a8dd90e1a037eff267210484c69dfe47f}\label{classAC__PID_a8dd90e1a037eff267210484c69dfe47f}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!filt\_E\_hz@{filt\_E\_hz}}
+\index{filt\_E\_hz@{filt\_E\_hz}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{filt\_E\_hz()}{filt\_E\_hz()}}
+{\footnotesize\ttfamily AP\+\_\+\+Float\& AC\+\_\+\+PID\+::filt\+\_\+\+E\+\_\+hz (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_af6d0c24e928e390cc5e54c81d0a5ee9f}\label{classAC__PID_af6d0c24e928e390cc5e54c81d0a5ee9f}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!filt\_T\_hz@{filt\_T\_hz}}
+\index{filt\_T\_hz@{filt\_T\_hz}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{filt\_T\_hz()}{filt\_T\_hz()}}
+{\footnotesize\ttfamily AP\+\_\+\+Float\& AC\+\_\+\+PID\+::filt\+\_\+\+T\+\_\+hz (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_a95fe2f5a70546d48d3f237c5cf29b0b6}\label{classAC__PID_a95fe2f5a70546d48d3f237c5cf29b0b6}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!get\_d@{get\_d}}
+\index{get\_d@{get\_d}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{get\_d()}{get\_d()}}
+{\footnotesize\ttfamily float AC\+\_\+\+PID\+::get\+\_\+d (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_afb6d08fe1ffeafb55a0236a7ef1b1af7}\label{classAC__PID_afb6d08fe1ffeafb55a0236a7ef1b1af7}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!get\_dff\_component@{get\_dff\_component}}
+\index{get\_dff\_component@{get\_dff\_component}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{get\_dff\_component()}{get\_dff\_component()}}
+{\footnotesize\ttfamily float AC\+\_\+\+PID\+::get\+\_\+dff\+\_\+component (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_ad78d03d125980bae0d247e9db48b7460}\label{classAC__PID_ad78d03d125980bae0d247e9db48b7460}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!get\_ff@{get\_ff}}
+\index{get\_ff@{get\_ff}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{get\_ff()}{get\_ff()}}
+{\footnotesize\ttfamily float AC\+\_\+\+PID\+::get\+\_\+ff (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_ad15c3a61a82256d99128d237e7c42985}\label{classAC__PID_ad15c3a61a82256d99128d237e7c42985}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!get\_ff\_component@{get\_ff\_component}}
+\index{get\_ff\_component@{get\_ff\_component}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{get\_ff\_component()}{get\_ff\_component()}}
+{\footnotesize\ttfamily float AC\+\_\+\+PID\+::get\+\_\+ff\+\_\+component (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_a34a04ee96110a3f80a111b3c1c598d1c}\label{classAC__PID_a34a04ee96110a3f80a111b3c1c598d1c}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!get\_filt\_D\_alpha@{get\_filt\_D\_alpha}}
+\index{get\_filt\_D\_alpha@{get\_filt\_D\_alpha}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{get\_filt\_D\_alpha()}{get\_filt\_D\_alpha()}}
+{\footnotesize\ttfamily float AC\+\_\+\+PID\+::get\+\_\+filt\+\_\+\+D\+\_\+alpha (\begin{DoxyParamCaption}\item[{float}]{dt }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_a18ed49cf4719b11a3963c9ada9b8ff46}\label{classAC__PID_a18ed49cf4719b11a3963c9ada9b8ff46}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!get\_filt\_E\_alpha@{get\_filt\_E\_alpha}}
+\index{get\_filt\_E\_alpha@{get\_filt\_E\_alpha}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{get\_filt\_E\_alpha()}{get\_filt\_E\_alpha()}}
+{\footnotesize\ttfamily float AC\+\_\+\+PID\+::get\+\_\+filt\+\_\+\+E\+\_\+alpha (\begin{DoxyParamCaption}\item[{float}]{dt }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_ab83edc5542b0d5e53e5e1cfe05f922ad}\label{classAC__PID_ab83edc5542b0d5e53e5e1cfe05f922ad}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!get\_filt\_T\_alpha@{get\_filt\_T\_alpha}}
+\index{get\_filt\_T\_alpha@{get\_filt\_T\_alpha}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{get\_filt\_T\_alpha()}{get\_filt\_T\_alpha()}}
+{\footnotesize\ttfamily float AC\+\_\+\+PID\+::get\+\_\+filt\+\_\+\+T\+\_\+alpha (\begin{DoxyParamCaption}\item[{float}]{dt }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_adb06fb6b336effbfc8b087ae0d8187bc}\label{classAC__PID_adb06fb6b336effbfc8b087ae0d8187bc}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!get\_i@{get\_i}}
+\index{get\_i@{get\_i}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{get\_i()}{get\_i()}}
+{\footnotesize\ttfamily float AC\+\_\+\+PID\+::get\+\_\+i (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_a79324d6af91b6fbe7d4203585d254bf3}\label{classAC__PID_a79324d6af91b6fbe7d4203585d254bf3}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!get\_p@{get\_p}}
+\index{get\_p@{get\_p}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{get\_p()}{get\_p()}}
+{\footnotesize\ttfamily float AC\+\_\+\+PID\+::get\+\_\+p (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_aa7eda4a6523484465de5c913fca0f611}\label{classAC__PID_aa7eda4a6523484465de5c913fca0f611}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!get\_pid\_info@{get\_pid\_info}}
+\index{get\_pid\_info@{get\_pid\_info}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{get\_pid\_info()}{get\_pid\_info()}}
+{\footnotesize\ttfamily const \mbox{\hyperlink{structAP__PIDInfo}{AP\+\_\+\+PIDInfo}}\& AC\+\_\+\+PID\+::get\+\_\+pid\+\_\+info (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_a80fe552ce9712d9ffe29273248a2cca0}\label{classAC__PID_a80fe552ce9712d9ffe29273248a2cca0}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!get\_slew\_rate@{get\_slew\_rate}}
+\index{get\_slew\_rate@{get\_slew\_rate}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{get\_slew\_rate()}{get\_slew\_rate()}}
+{\footnotesize\ttfamily float AC\+\_\+\+PID\+::get\+\_\+slew\+\_\+rate (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_a6550a7089832427fa7cc060b71cd9f87}\label{classAC__PID_a6550a7089832427fa7cc060b71cd9f87}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!imax@{imax}}
+\index{imax@{imax}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{imax()}{imax()}}
+{\footnotesize\ttfamily float AC\+\_\+\+PID\+::imax (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_a2d7be199fbc437ee472fad5a4308c668}\label{classAC__PID_a2d7be199fbc437ee472fad5a4308c668}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!kD@{kD}}
+\index{kD@{kD}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{kD()}{kD()}}
+{\footnotesize\ttfamily AP\+\_\+\+Float\& AC\+\_\+\+PID\+::kD (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_afa3cac30e8dac9152c88768b0e7be509}\label{classAC__PID_afa3cac30e8dac9152c88768b0e7be509}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!kDff@{kDff}}
+\index{kDff@{kDff}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{kDff()}{kDff()}}
+{\footnotesize\ttfamily AP\+\_\+\+Float\& AC\+\_\+\+PID\+::k\+Dff (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_af27f5e854a44864911720c12c3d1af0a}\label{classAC__PID_af27f5e854a44864911720c12c3d1af0a}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!kI@{kI}}
+\index{kI@{kI}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{kI()}{kI()}}
+{\footnotesize\ttfamily AP\+\_\+\+Float\& AC\+\_\+\+PID\+::kI (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_a8099e4239052cee9073bdb1e3f2a4102}\label{classAC__PID_a8099e4239052cee9073bdb1e3f2a4102}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!kIMAX@{kIMAX}}
+\index{kIMAX@{kIMAX}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{kIMAX()}{kIMAX()}}
+{\footnotesize\ttfamily AP\+\_\+\+Float\& AC\+\_\+\+PID\+::k\+IMAX (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_ac29a8c72a8618d87886599204dcb5b79}\label{classAC__PID_ac29a8c72a8618d87886599204dcb5b79}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!kP@{kP}}
+\index{kP@{kP}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{kP()}{kP()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily AP\+\_\+\+Float\& AC\+\_\+\+PID\+::kP (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_abefb82da2a23e66ea6aa6a60df750abb}\label{classAC__PID_abefb82da2a23e66ea6aa6a60df750abb}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!kP@{kP}}
+\index{kP@{kP}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{kP()}{kP()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily const AP\+\_\+\+Float\& AC\+\_\+\+PID\+::kP (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_a25c01244a266fea89b3cc09470612340}\label{classAC__PID_a25c01244a266fea89b3cc09470612340}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!kPDMAX@{kPDMAX}}
+\index{kPDMAX@{kPDMAX}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{kPDMAX()}{kPDMAX()}}
+{\footnotesize\ttfamily AP\+\_\+\+Float\& AC\+\_\+\+PID\+::k\+PDMAX (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_af40dd9513d3ca925d0486c5e420a8b4f}\label{classAC__PID_af40dd9513d3ca925d0486c5e420a8b4f}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!load\_gains@{load\_gains}}
+\index{load\_gains@{load\_gains}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{load\_gains()}{load\_gains()}}
+{\footnotesize\ttfamily void AC\+\_\+\+PID\+::load\+\_\+gains (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_ae3cafb1c7be7a0ce820b74035fb34d36}\label{classAC__PID_ae3cafb1c7be7a0ce820b74035fb34d36}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!pdmax@{pdmax}}
+\index{pdmax@{pdmax}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{pdmax()}{pdmax()}}
+{\footnotesize\ttfamily float AC\+\_\+\+PID\+::pdmax (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_ad6b79d1ca6b17dd3d51a43aa90119412}\label{classAC__PID_ad6b79d1ca6b17dd3d51a43aa90119412}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!relax\_integrator@{relax\_integrator}}
+\index{relax\_integrator@{relax\_integrator}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{relax\_integrator()}{relax\_integrator()}}
+{\footnotesize\ttfamily void AC\+\_\+\+PID\+::relax\+\_\+integrator (\begin{DoxyParamCaption}\item[{float}]{integrator,  }\item[{float}]{dt,  }\item[{float}]{time\+\_\+constant }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_a2fd30f6413ff1b18c387542450e15bb3}\label{classAC__PID_a2fd30f6413ff1b18c387542450e15bb3}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!reset\_filter@{reset\_filter}}
+\index{reset\_filter@{reset\_filter}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{reset\_filter()}{reset\_filter()}}
+{\footnotesize\ttfamily void AC\+\_\+\+PID\+::reset\+\_\+filter (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_aeee26e2bec3de02355b307b2b40ddbaa}\label{classAC__PID_aeee26e2bec3de02355b307b2b40ddbaa}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!reset\_I@{reset\_I}}
+\index{reset\_I@{reset\_I}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{reset\_I()}{reset\_I()}}
+{\footnotesize\ttfamily void AC\+\_\+\+PID\+::reset\+\_\+I (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_ac0065460e0b0ed3600b60494f6c2a44b}\label{classAC__PID_ac0065460e0b0ed3600b60494f6c2a44b}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!save\_gains@{save\_gains}}
+\index{save\_gains@{save\_gains}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{save\_gains()}{save\_gains()}}
+{\footnotesize\ttfamily void AC\+\_\+\+PID\+::save\+\_\+gains (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_a145ef8518ea98748f63f92c0ecb63432}\label{classAC__PID_a145ef8518ea98748f63f92c0ecb63432}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!set\_actual\_rate@{set\_actual\_rate}}
+\index{set\_actual\_rate@{set\_actual\_rate}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{set\_actual\_rate()}{set\_actual\_rate()}}
+{\footnotesize\ttfamily void AC\+\_\+\+PID\+::set\+\_\+actual\+\_\+rate (\begin{DoxyParamCaption}\item[{float}]{actual }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_aaf003f5e6b5ab5dd00e0646d045f3c91}\label{classAC__PID_aaf003f5e6b5ab5dd00e0646d045f3c91}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!set\_ff@{set\_ff}}
+\index{set\_ff@{set\_ff}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{set\_ff()}{set\_ff()}}
+{\footnotesize\ttfamily void AC\+\_\+\+PID\+::set\+\_\+ff (\begin{DoxyParamCaption}\item[{const float}]{v }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_ad06d51e09f6e224081c6b9e9166db62f}\label{classAC__PID_ad06d51e09f6e224081c6b9e9166db62f}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!set\_filt\_D\_hz@{set\_filt\_D\_hz}}
+\index{set\_filt\_D\_hz@{set\_filt\_D\_hz}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{set\_filt\_D\_hz()}{set\_filt\_D\_hz()}}
+{\footnotesize\ttfamily void AC\+\_\+\+PID\+::set\+\_\+filt\+\_\+\+D\+\_\+hz (\begin{DoxyParamCaption}\item[{const float}]{v }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_a37600fa9dade8e7fac11b09954621873}\label{classAC__PID_a37600fa9dade8e7fac11b09954621873}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!set\_filt\_E\_hz@{set\_filt\_E\_hz}}
+\index{set\_filt\_E\_hz@{set\_filt\_E\_hz}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{set\_filt\_E\_hz()}{set\_filt\_E\_hz()}}
+{\footnotesize\ttfamily void AC\+\_\+\+PID\+::set\+\_\+filt\+\_\+\+E\+\_\+hz (\begin{DoxyParamCaption}\item[{const float}]{v }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_a2bff92807c99a2a7459f4a8646132cef}\label{classAC__PID_a2bff92807c99a2a7459f4a8646132cef}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!set\_filt\_T\_hz@{set\_filt\_T\_hz}}
+\index{set\_filt\_T\_hz@{set\_filt\_T\_hz}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{set\_filt\_T\_hz()}{set\_filt\_T\_hz()}}
+{\footnotesize\ttfamily void AC\+\_\+\+PID\+::set\+\_\+filt\+\_\+\+T\+\_\+hz (\begin{DoxyParamCaption}\item[{const float}]{v }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_a8e44f05a8d51f6689aa6f7f8f440db71}\label{classAC__PID_a8e44f05a8d51f6689aa6f7f8f440db71}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!set\_imax@{set\_imax}}
+\index{set\_imax@{set\_imax}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{set\_imax()}{set\_imax()}}
+{\footnotesize\ttfamily void AC\+\_\+\+PID\+::set\+\_\+imax (\begin{DoxyParamCaption}\item[{const float}]{v }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_a0ae837f35a5f8886c192e0400b1c5b4c}\label{classAC__PID_a0ae837f35a5f8886c192e0400b1c5b4c}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!set\_integrator@{set\_integrator}}
+\index{set\_integrator@{set\_integrator}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{set\_integrator()}{set\_integrator()}}
+{\footnotesize\ttfamily void AC\+\_\+\+PID\+::set\+\_\+integrator (\begin{DoxyParamCaption}\item[{float}]{i }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_afddb485577a6eb83403ab884cb6bd4b6}\label{classAC__PID_afddb485577a6eb83403ab884cb6bd4b6}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!set\_kD@{set\_kD}}
+\index{set\_kD@{set\_kD}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{set\_kD()}{set\_kD()}}
+{\footnotesize\ttfamily void AC\+\_\+\+PID\+::set\+\_\+kD (\begin{DoxyParamCaption}\item[{const float}]{v }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_a0f250717e92d7a7a52bed50037079e66}\label{classAC__PID_a0f250717e92d7a7a52bed50037079e66}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!set\_kDff@{set\_kDff}}
+\index{set\_kDff@{set\_kDff}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{set\_kDff()}{set\_kDff()}}
+{\footnotesize\ttfamily void AC\+\_\+\+PID\+::set\+\_\+k\+Dff (\begin{DoxyParamCaption}\item[{const float}]{v }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_a04b5a90c5c7d2e91694e03f8351db9a9}\label{classAC__PID_a04b5a90c5c7d2e91694e03f8351db9a9}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!set\_kI@{set\_kI}}
+\index{set\_kI@{set\_kI}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{set\_kI()}{set\_kI()}}
+{\footnotesize\ttfamily void AC\+\_\+\+PID\+::set\+\_\+kI (\begin{DoxyParamCaption}\item[{const float}]{v }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_a5993c29eb78aaca2267f8865bb0e545c}\label{classAC__PID_a5993c29eb78aaca2267f8865bb0e545c}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!set\_kP@{set\_kP}}
+\index{set\_kP@{set\_kP}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{set\_kP()}{set\_kP()}}
+{\footnotesize\ttfamily void AC\+\_\+\+PID\+::set\+\_\+kP (\begin{DoxyParamCaption}\item[{const float}]{v }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_a77cbf62727e99b2a5b642bdaf6def9ca}\label{classAC__PID_a77cbf62727e99b2a5b642bdaf6def9ca}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!set\_notch\_sample\_rate@{set\_notch\_sample\_rate}}
+\index{set\_notch\_sample\_rate@{set\_notch\_sample\_rate}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{set\_notch\_sample\_rate()}{set\_notch\_sample\_rate()}}
+{\footnotesize\ttfamily void AC\+\_\+\+PID\+::set\+\_\+notch\+\_\+sample\+\_\+rate (\begin{DoxyParamCaption}\item[{float}]{sample\+\_\+rate }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_a40c49bd98b8ebbf8e0fe336b7c472a02}\label{classAC__PID_a40c49bd98b8ebbf8e0fe336b7c472a02}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!set\_pdmax@{set\_pdmax}}
+\index{set\_pdmax@{set\_pdmax}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{set\_pdmax()}{set\_pdmax()}}
+{\footnotesize\ttfamily void AC\+\_\+\+PID\+::set\+\_\+pdmax (\begin{DoxyParamCaption}\item[{const float}]{v }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_a5e8773f869d150a3430e894504e4b48c}\label{classAC__PID_a5e8773f869d150a3430e894504e4b48c}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!set\_slew\_limit@{set\_slew\_limit}}
+\index{set\_slew\_limit@{set\_slew\_limit}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{set\_slew\_limit()}{set\_slew\_limit()}}
+{\footnotesize\ttfamily void AC\+\_\+\+PID\+::set\+\_\+slew\+\_\+limit (\begin{DoxyParamCaption}\item[{const float}]{v }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_a972e2c0ce1da75eb7aa89ff3efabeba2}\label{classAC__PID_a972e2c0ce1da75eb7aa89ff3efabeba2}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!set\_slew\_limit\_scale@{set\_slew\_limit\_scale}}
+\index{set\_slew\_limit\_scale@{set\_slew\_limit\_scale}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{set\_slew\_limit\_scale()}{set\_slew\_limit\_scale()}}
+{\footnotesize\ttfamily void AC\+\_\+\+PID\+::set\+\_\+slew\+\_\+limit\+\_\+scale (\begin{DoxyParamCaption}\item[{int8\+\_\+t}]{scale }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_a99b88d4cb186e72cf06629d64f19acdf}\label{classAC__PID_a99b88d4cb186e72cf06629d64f19acdf}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!set\_target\_rate@{set\_target\_rate}}
+\index{set\_target\_rate@{set\_target\_rate}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{set\_target\_rate()}{set\_target\_rate()}}
+{\footnotesize\ttfamily void AC\+\_\+\+PID\+::set\+\_\+target\+\_\+rate (\begin{DoxyParamCaption}\item[{float}]{target }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_abc864269301546fb57a1047bf6b84254}\label{classAC__PID_abc864269301546fb57a1047bf6b84254}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!slew\_limit@{slew\_limit}}
+\index{slew\_limit@{slew\_limit}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{slew\_limit()}{slew\_limit()}}
+{\footnotesize\ttfamily AP\+\_\+\+Float\& AC\+\_\+\+PID\+::slew\+\_\+limit (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_af67fbcbf1148d7d636d922ce16bcdd44}\label{classAC__PID_af67fbcbf1148d7d636d922ce16bcdd44}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!update\_all@{update\_all}}
+\index{update\_all@{update\_all}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{update\_all()}{update\_all()}}
+{\footnotesize\ttfamily float AC\+\_\+\+PID\+::update\+\_\+all (\begin{DoxyParamCaption}\item[{float}]{target,  }\item[{float}]{measurement,  }\item[{float}]{dt,  }\item[{bool}]{limit = {\ttfamily false},  }\item[{float}]{pd\+\_\+scale = {\ttfamily 1.0f},  }\item[{float}]{i\+\_\+scale = {\ttfamily 1.0f} }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_ada1ceed7976fd7a1a31e740357aed775}\label{classAC__PID_ada1ceed7976fd7a1a31e740357aed775}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!update\_error@{update\_error}}
+\index{update\_error@{update\_error}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{update\_error()}{update\_error()}}
+{\footnotesize\ttfamily float AC\+\_\+\+PID\+::update\+\_\+error (\begin{DoxyParamCaption}\item[{float}]{error,  }\item[{float}]{dt,  }\item[{bool}]{limit = {\ttfamily false} }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_a183052e6b447c7f5709ab1c53b5a5cd1}\label{classAC__PID_a183052e6b447c7f5709ab1c53b5a5cd1}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!update\_i@{update\_i}}
+\index{update\_i@{update\_i}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{update\_i()}{update\_i()}}
+{\footnotesize\ttfamily void AC\+\_\+\+PID\+::update\+\_\+i (\begin{DoxyParamCaption}\item[{float}]{dt,  }\item[{bool}]{limit,  }\item[{float}]{i\+\_\+scale = {\ttfamily 1.0f} }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__HELI__PID_a47e972166cbba5b6a7343e6a84af362b}\label{classAC__HELI__PID_a47e972166cbba5b6a7343e6a84af362b}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!update\_leaky\_i@{update\_leaky\_i}}
+\index{update\_leaky\_i@{update\_leaky\_i}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{update\_leaky\_i()}{update\_leaky\_i()}}
+{\footnotesize\ttfamily void AC\+\_\+\+HELI\+\_\+\+PID\+::update\+\_\+leaky\+\_\+i (\begin{DoxyParamCaption}\item[{float}]{leak\+\_\+rate }\end{DoxyParamCaption})}
+
+
+
+update\+\_\+leaky\+\_\+i -\/ replacement for get\+\_\+i but output is leaked at leak\+\_\+rate 
+
+
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{classAC__PID_a4ba9bfd0a72ad2a4917cd9fc000650a6}\label{classAC__PID_a4ba9bfd0a72ad2a4917cd9fc000650a6}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!\_derivative@{\_derivative}}
+\index{\_derivative@{\_derivative}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{\_derivative}{\_derivative}}
+{\footnotesize\ttfamily float AC\+\_\+\+PID\+::\+\_\+derivative\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_ac2104a786797875b2567949ab356c1fc}\label{classAC__PID_ac2104a786797875b2567949ab356c1fc}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!\_error@{\_error}}
+\index{\_error@{\_error}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{\_error}{\_error}}
+{\footnotesize\ttfamily float AC\+\_\+\+PID\+::\+\_\+error\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_aa388023176106e729f3aeca11e9ad413}\label{classAC__PID_aa388023176106e729f3aeca11e9ad413}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!\_filt\_D\_hz@{\_filt\_D\_hz}}
+\index{\_filt\_D\_hz@{\_filt\_D\_hz}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{\_filt\_D\_hz}{\_filt\_D\_hz}}
+{\footnotesize\ttfamily AP\+\_\+\+Float AC\+\_\+\+PID\+::\+\_\+filt\+\_\+\+D\+\_\+hz\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_a6a214472970516fc3e8d5664baa1559f}\label{classAC__PID_a6a214472970516fc3e8d5664baa1559f}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!\_filt\_E\_hz@{\_filt\_E\_hz}}
+\index{\_filt\_E\_hz@{\_filt\_E\_hz}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{\_filt\_E\_hz}{\_filt\_E\_hz}}
+{\footnotesize\ttfamily AP\+\_\+\+Float AC\+\_\+\+PID\+::\+\_\+filt\+\_\+\+E\+\_\+hz\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_a584051c3084ca169524b54c75dfa8131}\label{classAC__PID_a584051c3084ca169524b54c75dfa8131}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!\_filt\_T\_hz@{\_filt\_T\_hz}}
+\index{\_filt\_T\_hz@{\_filt\_T\_hz}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{\_filt\_T\_hz}{\_filt\_T\_hz}}
+{\footnotesize\ttfamily AP\+\_\+\+Float AC\+\_\+\+PID\+::\+\_\+filt\+\_\+\+T\+\_\+hz\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_ae2a4d0318f173ec6db309ca9ff1804c8}\label{classAC__PID_ae2a4d0318f173ec6db309ca9ff1804c8}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!\_flags@{\_flags}}
+\index{\_flags@{\_flags}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{\_flags}{\_flags}}
+{\footnotesize\ttfamily struct \mbox{\hyperlink{structAC__PID_1_1ac__pid__flags}{AC\+\_\+\+PID\+::ac\+\_\+pid\+\_\+flags}} AC\+\_\+\+PID\+::\+\_\+flags\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_a5ccd5f780dfe4006679673501f293ecf}\label{classAC__PID_a5ccd5f780dfe4006679673501f293ecf}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!\_integrator@{\_integrator}}
+\index{\_integrator@{\_integrator}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{\_integrator}{\_integrator}}
+{\footnotesize\ttfamily float AC\+\_\+\+PID\+::\+\_\+integrator\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_a6903feb42ac7bb1dd85578df7b634ad1}\label{classAC__PID_a6903feb42ac7bb1dd85578df7b634ad1}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!\_kd@{\_kd}}
+\index{\_kd@{\_kd}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{\_kd}{\_kd}}
+{\footnotesize\ttfamily AP\+\_\+\+Float AC\+\_\+\+PID\+::\+\_\+kd\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_a47ded5d6470284eff4c2a13da6ba2f4e}\label{classAC__PID_a47ded5d6470284eff4c2a13da6ba2f4e}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!\_kdff@{\_kdff}}
+\index{\_kdff@{\_kdff}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{\_kdff}{\_kdff}}
+{\footnotesize\ttfamily AP\+\_\+\+Float AC\+\_\+\+PID\+::\+\_\+kdff\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_a4e68674f644b2ec0b7a632a9113df39f}\label{classAC__PID_a4e68674f644b2ec0b7a632a9113df39f}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!\_kff@{\_kff}}
+\index{\_kff@{\_kff}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{\_kff}{\_kff}}
+{\footnotesize\ttfamily AP\+\_\+\+Float AC\+\_\+\+PID\+::\+\_\+kff\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_ad0ceaca386b9885da68f35f20ab501dd}\label{classAC__PID_ad0ceaca386b9885da68f35f20ab501dd}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!\_ki@{\_ki}}
+\index{\_ki@{\_ki}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{\_ki}{\_ki}}
+{\footnotesize\ttfamily AP\+\_\+\+Float AC\+\_\+\+PID\+::\+\_\+ki\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_a3d04b89ad875923b8993c67dedd706a1}\label{classAC__PID_a3d04b89ad875923b8993c67dedd706a1}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!\_kimax@{\_kimax}}
+\index{\_kimax@{\_kimax}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{\_kimax}{\_kimax}}
+{\footnotesize\ttfamily AP\+\_\+\+Float AC\+\_\+\+PID\+::\+\_\+kimax\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_a5610a283eb3ae09966545da156e07d69}\label{classAC__PID_a5610a283eb3ae09966545da156e07d69}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!\_kp@{\_kp}}
+\index{\_kp@{\_kp}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{\_kp}{\_kp}}
+{\footnotesize\ttfamily AP\+\_\+\+Float AC\+\_\+\+PID\+::\+\_\+kp\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_af595b684ba1abce6c2adaf4775d81e19}\label{classAC__PID_af595b684ba1abce6c2adaf4775d81e19}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!\_kpdmax@{\_kpdmax}}
+\index{\_kpdmax@{\_kpdmax}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{\_kpdmax}{\_kpdmax}}
+{\footnotesize\ttfamily AP\+\_\+\+Float AC\+\_\+\+PID\+::\+\_\+kpdmax\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__HELI__PID_a5be610404d930903f172ac023d2a7eda}\label{classAC__HELI__PID_a5be610404d930903f172ac023d2a7eda}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!\_last\_requested\_rate@{\_last\_requested\_rate}}
+\index{\_last\_requested\_rate@{\_last\_requested\_rate}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{\_last\_requested\_rate}{\_last\_requested\_rate}}
+{\footnotesize\ttfamily float AC\+\_\+\+HELI\+\_\+\+PID\+::\+\_\+last\+\_\+requested\+\_\+rate\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAC__HELI__PID_a3bbdba4913e9a9f3a21fa7cf7cf97d93}\label{classAC__HELI__PID_a3bbdba4913e9a9f3a21fa7cf7cf97d93}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!\_leak\_min@{\_leak\_min}}
+\index{\_leak\_min@{\_leak\_min}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{\_leak\_min}{\_leak\_min}}
+{\footnotesize\ttfamily AP\+\_\+\+Float AC\+\_\+\+HELI\+\_\+\+PID\+::\+\_\+leak\+\_\+min\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAC__PID_a7e3ff5f49f28bce67519d223877c167d}\label{classAC__PID_a7e3ff5f49f28bce67519d223877c167d}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!\_pid\_info@{\_pid\_info}}
+\index{\_pid\_info@{\_pid\_info}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{\_pid\_info}{\_pid\_info}}
+{\footnotesize\ttfamily \mbox{\hyperlink{structAP__PIDInfo}{AP\+\_\+\+PIDInfo}} AC\+\_\+\+PID\+::\+\_\+pid\+\_\+info\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_aee4cd80da087864a21c3077721651e26}\label{classAC__PID_aee4cd80da087864a21c3077721651e26}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!\_slew\_limit\_scale@{\_slew\_limit\_scale}}
+\index{\_slew\_limit\_scale@{\_slew\_limit\_scale}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{\_slew\_limit\_scale}{\_slew\_limit\_scale}}
+{\footnotesize\ttfamily int8\+\_\+t AC\+\_\+\+PID\+::\+\_\+slew\+\_\+limit\+\_\+scale\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_a093d834e80fcdc0dcf4f5453f0566fbf}\label{classAC__PID_a093d834e80fcdc0dcf4f5453f0566fbf}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!\_slew\_limiter@{\_slew\_limiter}}
+\index{\_slew\_limiter@{\_slew\_limiter}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{\_slew\_limiter}{\_slew\_limiter}}
+{\footnotesize\ttfamily Slew\+Limiter AC\+\_\+\+PID\+::\+\_\+slew\+\_\+limiter \{\mbox{\hyperlink{classAC__PID_a91385ffeb729afa9669907925b6829f9}{\+\_\+slew\+\_\+rate\+\_\+max}}, \mbox{\hyperlink{classAC__PID_a4382e17c7a477f9ff17d9975174fdebf}{\+\_\+slew\+\_\+rate\+\_\+tau}}\}\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_a91385ffeb729afa9669907925b6829f9}\label{classAC__PID_a91385ffeb729afa9669907925b6829f9}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!\_slew\_rate\_max@{\_slew\_rate\_max}}
+\index{\_slew\_rate\_max@{\_slew\_rate\_max}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{\_slew\_rate\_max}{\_slew\_rate\_max}}
+{\footnotesize\ttfamily AP\+\_\+\+Float AC\+\_\+\+PID\+::\+\_\+slew\+\_\+rate\+\_\+max\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_a4382e17c7a477f9ff17d9975174fdebf}\label{classAC__PID_a4382e17c7a477f9ff17d9975174fdebf}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!\_slew\_rate\_tau@{\_slew\_rate\_tau}}
+\index{\_slew\_rate\_tau@{\_slew\_rate\_tau}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{\_slew\_rate\_tau}{\_slew\_rate\_tau}}
+{\footnotesize\ttfamily AP\+\_\+\+Float AC\+\_\+\+PID\+::\+\_\+slew\+\_\+rate\+\_\+tau\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_aa1f5824116c08a225484c24858bd80c0}\label{classAC__PID_aa1f5824116c08a225484c24858bd80c0}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!\_target@{\_target}}
+\index{\_target@{\_target}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{\_target}{\_target}}
+{\footnotesize\ttfamily float AC\+\_\+\+PID\+::\+\_\+target\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_a3d2eeae3d77fe29b585fe07c36e59da5}\label{classAC__PID_a3d2eeae3d77fe29b585fe07c36e59da5}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!\_target\_derivative@{\_target\_derivative}}
+\index{\_target\_derivative@{\_target\_derivative}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{\_target\_derivative}{\_target\_derivative}}
+{\footnotesize\ttfamily float AC\+\_\+\+PID\+::\+\_\+target\+\_\+derivative\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_a943022c1a7812806bc8042b26a02ec27}\label{classAC__PID_a943022c1a7812806bc8042b26a02ec27}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!default\_filt\_D\_hz@{default\_filt\_D\_hz}}
+\index{default\_filt\_D\_hz@{default\_filt\_D\_hz}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{default\_filt\_D\_hz}{default\_filt\_D\_hz}}
+{\footnotesize\ttfamily const float AC\+\_\+\+PID\+::default\+\_\+filt\+\_\+\+D\+\_\+hz\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_aaccfa5dd5f09014bc0776acc65ca30de}\label{classAC__PID_aaccfa5dd5f09014bc0776acc65ca30de}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!default\_filt\_E\_hz@{default\_filt\_E\_hz}}
+\index{default\_filt\_E\_hz@{default\_filt\_E\_hz}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{default\_filt\_E\_hz}{default\_filt\_E\_hz}}
+{\footnotesize\ttfamily const float AC\+\_\+\+PID\+::default\+\_\+filt\+\_\+\+E\+\_\+hz\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_a09b3dd581e20e54ef388e141011c4a39}\label{classAC__PID_a09b3dd581e20e54ef388e141011c4a39}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!default\_filt\_T\_hz@{default\_filt\_T\_hz}}
+\index{default\_filt\_T\_hz@{default\_filt\_T\_hz}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{default\_filt\_T\_hz}{default\_filt\_T\_hz}}
+{\footnotesize\ttfamily const float AC\+\_\+\+PID\+::default\+\_\+filt\+\_\+\+T\+\_\+hz\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__HELI__PID_ab2569a05fa866e87258dc1455bde0e02}\label{classAC__HELI__PID_ab2569a05fa866e87258dc1455bde0e02}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!default\_ilmi@{default\_ilmi}}
+\index{default\_ilmi@{default\_ilmi}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{default\_ilmi}{default\_ilmi}}
+{\footnotesize\ttfamily const float AC\+\_\+\+HELI\+\_\+\+PID\+::default\+\_\+ilmi\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classAC__PID_a03604a0e2b62610ce80744b050096eff}\label{classAC__PID_a03604a0e2b62610ce80744b050096eff}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!default\_kd@{default\_kd}}
+\index{default\_kd@{default\_kd}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{default\_kd}{default\_kd}}
+{\footnotesize\ttfamily const float AC\+\_\+\+PID\+::default\+\_\+kd\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_a8f7999d6bb185bf37ca30f34a78431ca}\label{classAC__PID_a8f7999d6bb185bf37ca30f34a78431ca}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!default\_kdff@{default\_kdff}}
+\index{default\_kdff@{default\_kdff}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{default\_kdff}{default\_kdff}}
+{\footnotesize\ttfamily const float AC\+\_\+\+PID\+::default\+\_\+kdff\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_ac3c5608cf7f1ef765c55f60936f6be3f}\label{classAC__PID_ac3c5608cf7f1ef765c55f60936f6be3f}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!default\_kff@{default\_kff}}
+\index{default\_kff@{default\_kff}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{default\_kff}{default\_kff}}
+{\footnotesize\ttfamily const float AC\+\_\+\+PID\+::default\+\_\+kff\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_acc0cb3011a8d22154ace36c0b4cb5d38}\label{classAC__PID_acc0cb3011a8d22154ace36c0b4cb5d38}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!default\_ki@{default\_ki}}
+\index{default\_ki@{default\_ki}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{default\_ki}{default\_ki}}
+{\footnotesize\ttfamily const float AC\+\_\+\+PID\+::default\+\_\+ki\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_ab6b080b945ba2b88616bab4e32341f39}\label{classAC__PID_ab6b080b945ba2b88616bab4e32341f39}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!default\_kimax@{default\_kimax}}
+\index{default\_kimax@{default\_kimax}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{default\_kimax}{default\_kimax}}
+{\footnotesize\ttfamily const float AC\+\_\+\+PID\+::default\+\_\+kimax\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_aec51ef9777acf98b53c36860aa2c4e6c}\label{classAC__PID_aec51ef9777acf98b53c36860aa2c4e6c}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!default\_kp@{default\_kp}}
+\index{default\_kp@{default\_kp}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{default\_kp}{default\_kp}}
+{\footnotesize\ttfamily const float AC\+\_\+\+PID\+::default\+\_\+kp\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__PID_a758e5b1e80e78667808a40bc2b24dab2}\label{classAC__PID_a758e5b1e80e78667808a40bc2b24dab2}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!default\_slew\_rate\_max@{default\_slew\_rate\_max}}
+\index{default\_slew\_rate\_max@{default\_slew\_rate\_max}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{default\_slew\_rate\_max}{default\_slew\_rate\_max}}
+{\footnotesize\ttfamily const float AC\+\_\+\+PID\+::default\+\_\+slew\+\_\+rate\+\_\+max\hspace{0.3cm}{\ttfamily [protected]}, {\ttfamily [inherited]}}
+
+\mbox{\Hypertarget{classAC__HELI__PID_ad8dbe1e8a1fb345fc15ae4b2767887f7}\label{classAC__HELI__PID_ad8dbe1e8a1fb345fc15ae4b2767887f7}} 
+\index{AC\_HELI\_PID@{AC\_HELI\_PID}!var\_info@{var\_info}}
+\index{var\_info@{var\_info}!AC\_HELI\_PID@{AC\_HELI\_PID}}
+\doxysubsubsection{\texorpdfstring{var\_info}{var\_info}}
+{\footnotesize\ttfamily const \mbox{\hyperlink{structAP__Param_1_1GroupInfo}{AP\+\_\+\+Param\+::\+Group\+Info}} AC\+\_\+\+HELI\+\_\+\+PID\+::var\+\_\+info\hspace{0.3cm}{\ttfamily [static]}}
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+/home/ywm/ardupilot/libraries/\+AC\+\_\+\+PID/\mbox{\hyperlink{AC__HELI__PID_8h}{AC\+\_\+\+HELI\+\_\+\+PID.\+h}}\item 
+/home/ywm/ardupilot/libraries/\+AC\+\_\+\+PID/\mbox{\hyperlink{AC__HELI__PID_8cpp}{AC\+\_\+\+HELI\+\_\+\+PID.\+cpp}}\end{DoxyCompactItemize}

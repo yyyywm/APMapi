@@ -1,0 +1,116 @@
+\hypertarget{AP__Compass__MMC3416_8cpp}{}\doxysection{/home/ywm/ardupilot/libraries/\+AP\+\_\+\+Compass/\+AP\+\_\+\+Compass\+\_\+\+MMC3416.cpp File Reference}
+\label{AP__Compass__MMC3416_8cpp}\index{/home/ywm/ardupilot/libraries/AP\_Compass/AP\_Compass\_MMC3416.cpp@{/home/ywm/ardupilot/libraries/AP\_Compass/AP\_Compass\_MMC3416.cpp}}
+{\ttfamily \#include \char`\"{}AP\+\_\+\+Compass\+\_\+\+MMC3416.\+h\char`\"{}}\newline
+{\ttfamily \#include $<$AP\+\_\+\+HAL/\+AP\+\_\+\+HAL.\+h$>$}\newline
+{\ttfamily \#include $<$utility$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Math/\+AP\+\_\+\+Math.\+h$>$}\newline
+{\ttfamily \#include $<$stdio.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Logger/\+AP\+\_\+\+Logger.\+h$>$}\newline
+\doxysubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{AP__Compass__MMC3416_8cpp_aaf7216ec693eb25caa5f3c849309de41}{REG\+\_\+\+PRODUCT\+\_\+\+ID}}~0x20
+\item 
+\#define \mbox{\hyperlink{AP__Compass__MMC3416_8cpp_a86cb685e5a700bbc44e89fa69bd7b757}{REG\+\_\+\+XOUT\+\_\+L}}~0x00
+\item 
+\#define \mbox{\hyperlink{AP__Compass__MMC3416_8cpp_a2306dddc82e5e58f23bd44c1086a5b6f}{REG\+\_\+\+STATUS}}~0x06
+\item 
+\#define \mbox{\hyperlink{AP__Compass__MMC3416_8cpp_ac348dddff23c89f4a3acafa03fec9159}{REG\+\_\+\+CONTROL0}}~0x07
+\item 
+\#define \mbox{\hyperlink{AP__Compass__MMC3416_8cpp_ac497fc4dc8f12dbebe7d44db99bab9fb}{REG\+\_\+\+CONTROL1}}~0x08
+\item 
+\#define \mbox{\hyperlink{AP__Compass__MMC3416_8cpp_a703e6f54d64ea06fe1052c2bcd1a8258}{REG\+\_\+\+CONTROL0\+\_\+\+REFILL}}~0x80
+\item 
+\#define \mbox{\hyperlink{AP__Compass__MMC3416_8cpp_a0c8d357495eb82bceeddf15b058783e7}{REG\+\_\+\+CONTROL0\+\_\+\+RESET}}~0x40
+\item 
+\#define \mbox{\hyperlink{AP__Compass__MMC3416_8cpp_a03eb4eb6b246f5f95aeb78c0f51e3e59}{REG\+\_\+\+CONTROL0\+\_\+\+SET}}~0x20
+\item 
+\#define \mbox{\hyperlink{AP__Compass__MMC3416_8cpp_aa5fc24843a158a0256ff14e4655cc788}{REG\+\_\+\+CONTROL0\+\_\+\+NB}}~0x10
+\item 
+\#define \mbox{\hyperlink{AP__Compass__MMC3416_8cpp_a348803c1d9b79fd8010b314d9957deec}{REG\+\_\+\+CONTROL0\+\_\+\+TM}}~0x01
+\item 
+\#define \mbox{\hyperlink{AP__Compass__MMC3416_8cpp_ac29e00eee6b4d221c2694abe217f2a9c}{MIN\+\_\+\+DELAY\+\_\+\+SET\+\_\+\+RESET}}~50
+\end{DoxyCompactItemize}
+\doxysubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+const AP\+\_\+\+HAL\+::\+HAL \& \mbox{\hyperlink{AP__Compass__MMC3416_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785}{hal}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Macro Definition Documentation}
+\mbox{\Hypertarget{AP__Compass__MMC3416_8cpp_ac29e00eee6b4d221c2694abe217f2a9c}\label{AP__Compass__MMC3416_8cpp_ac29e00eee6b4d221c2694abe217f2a9c}} 
+\index{AP\_Compass\_MMC3416.cpp@{AP\_Compass\_MMC3416.cpp}!MIN\_DELAY\_SET\_RESET@{MIN\_DELAY\_SET\_RESET}}
+\index{MIN\_DELAY\_SET\_RESET@{MIN\_DELAY\_SET\_RESET}!AP\_Compass\_MMC3416.cpp@{AP\_Compass\_MMC3416.cpp}}
+\doxysubsubsection{\texorpdfstring{MIN\_DELAY\_SET\_RESET}{MIN\_DELAY\_SET\_RESET}}
+{\footnotesize\ttfamily \#define MIN\+\_\+\+DELAY\+\_\+\+SET\+\_\+\+RESET~50}
+
+\mbox{\Hypertarget{AP__Compass__MMC3416_8cpp_ac348dddff23c89f4a3acafa03fec9159}\label{AP__Compass__MMC3416_8cpp_ac348dddff23c89f4a3acafa03fec9159}} 
+\index{AP\_Compass\_MMC3416.cpp@{AP\_Compass\_MMC3416.cpp}!REG\_CONTROL0@{REG\_CONTROL0}}
+\index{REG\_CONTROL0@{REG\_CONTROL0}!AP\_Compass\_MMC3416.cpp@{AP\_Compass\_MMC3416.cpp}}
+\doxysubsubsection{\texorpdfstring{REG\_CONTROL0}{REG\_CONTROL0}}
+{\footnotesize\ttfamily \#define REG\+\_\+\+CONTROL0~0x07}
+
+\mbox{\Hypertarget{AP__Compass__MMC3416_8cpp_aa5fc24843a158a0256ff14e4655cc788}\label{AP__Compass__MMC3416_8cpp_aa5fc24843a158a0256ff14e4655cc788}} 
+\index{AP\_Compass\_MMC3416.cpp@{AP\_Compass\_MMC3416.cpp}!REG\_CONTROL0\_NB@{REG\_CONTROL0\_NB}}
+\index{REG\_CONTROL0\_NB@{REG\_CONTROL0\_NB}!AP\_Compass\_MMC3416.cpp@{AP\_Compass\_MMC3416.cpp}}
+\doxysubsubsection{\texorpdfstring{REG\_CONTROL0\_NB}{REG\_CONTROL0\_NB}}
+{\footnotesize\ttfamily \#define REG\+\_\+\+CONTROL0\+\_\+\+NB~0x10}
+
+\mbox{\Hypertarget{AP__Compass__MMC3416_8cpp_a703e6f54d64ea06fe1052c2bcd1a8258}\label{AP__Compass__MMC3416_8cpp_a703e6f54d64ea06fe1052c2bcd1a8258}} 
+\index{AP\_Compass\_MMC3416.cpp@{AP\_Compass\_MMC3416.cpp}!REG\_CONTROL0\_REFILL@{REG\_CONTROL0\_REFILL}}
+\index{REG\_CONTROL0\_REFILL@{REG\_CONTROL0\_REFILL}!AP\_Compass\_MMC3416.cpp@{AP\_Compass\_MMC3416.cpp}}
+\doxysubsubsection{\texorpdfstring{REG\_CONTROL0\_REFILL}{REG\_CONTROL0\_REFILL}}
+{\footnotesize\ttfamily \#define REG\+\_\+\+CONTROL0\+\_\+\+REFILL~0x80}
+
+\mbox{\Hypertarget{AP__Compass__MMC3416_8cpp_a0c8d357495eb82bceeddf15b058783e7}\label{AP__Compass__MMC3416_8cpp_a0c8d357495eb82bceeddf15b058783e7}} 
+\index{AP\_Compass\_MMC3416.cpp@{AP\_Compass\_MMC3416.cpp}!REG\_CONTROL0\_RESET@{REG\_CONTROL0\_RESET}}
+\index{REG\_CONTROL0\_RESET@{REG\_CONTROL0\_RESET}!AP\_Compass\_MMC3416.cpp@{AP\_Compass\_MMC3416.cpp}}
+\doxysubsubsection{\texorpdfstring{REG\_CONTROL0\_RESET}{REG\_CONTROL0\_RESET}}
+{\footnotesize\ttfamily \#define REG\+\_\+\+CONTROL0\+\_\+\+RESET~0x40}
+
+\mbox{\Hypertarget{AP__Compass__MMC3416_8cpp_a03eb4eb6b246f5f95aeb78c0f51e3e59}\label{AP__Compass__MMC3416_8cpp_a03eb4eb6b246f5f95aeb78c0f51e3e59}} 
+\index{AP\_Compass\_MMC3416.cpp@{AP\_Compass\_MMC3416.cpp}!REG\_CONTROL0\_SET@{REG\_CONTROL0\_SET}}
+\index{REG\_CONTROL0\_SET@{REG\_CONTROL0\_SET}!AP\_Compass\_MMC3416.cpp@{AP\_Compass\_MMC3416.cpp}}
+\doxysubsubsection{\texorpdfstring{REG\_CONTROL0\_SET}{REG\_CONTROL0\_SET}}
+{\footnotesize\ttfamily \#define REG\+\_\+\+CONTROL0\+\_\+\+SET~0x20}
+
+\mbox{\Hypertarget{AP__Compass__MMC3416_8cpp_a348803c1d9b79fd8010b314d9957deec}\label{AP__Compass__MMC3416_8cpp_a348803c1d9b79fd8010b314d9957deec}} 
+\index{AP\_Compass\_MMC3416.cpp@{AP\_Compass\_MMC3416.cpp}!REG\_CONTROL0\_TM@{REG\_CONTROL0\_TM}}
+\index{REG\_CONTROL0\_TM@{REG\_CONTROL0\_TM}!AP\_Compass\_MMC3416.cpp@{AP\_Compass\_MMC3416.cpp}}
+\doxysubsubsection{\texorpdfstring{REG\_CONTROL0\_TM}{REG\_CONTROL0\_TM}}
+{\footnotesize\ttfamily \#define REG\+\_\+\+CONTROL0\+\_\+\+TM~0x01}
+
+\mbox{\Hypertarget{AP__Compass__MMC3416_8cpp_ac497fc4dc8f12dbebe7d44db99bab9fb}\label{AP__Compass__MMC3416_8cpp_ac497fc4dc8f12dbebe7d44db99bab9fb}} 
+\index{AP\_Compass\_MMC3416.cpp@{AP\_Compass\_MMC3416.cpp}!REG\_CONTROL1@{REG\_CONTROL1}}
+\index{REG\_CONTROL1@{REG\_CONTROL1}!AP\_Compass\_MMC3416.cpp@{AP\_Compass\_MMC3416.cpp}}
+\doxysubsubsection{\texorpdfstring{REG\_CONTROL1}{REG\_CONTROL1}}
+{\footnotesize\ttfamily \#define REG\+\_\+\+CONTROL1~0x08}
+
+\mbox{\Hypertarget{AP__Compass__MMC3416_8cpp_aaf7216ec693eb25caa5f3c849309de41}\label{AP__Compass__MMC3416_8cpp_aaf7216ec693eb25caa5f3c849309de41}} 
+\index{AP\_Compass\_MMC3416.cpp@{AP\_Compass\_MMC3416.cpp}!REG\_PRODUCT\_ID@{REG\_PRODUCT\_ID}}
+\index{REG\_PRODUCT\_ID@{REG\_PRODUCT\_ID}!AP\_Compass\_MMC3416.cpp@{AP\_Compass\_MMC3416.cpp}}
+\doxysubsubsection{\texorpdfstring{REG\_PRODUCT\_ID}{REG\_PRODUCT\_ID}}
+{\footnotesize\ttfamily \#define REG\+\_\+\+PRODUCT\+\_\+\+ID~0x20}
+
+\mbox{\Hypertarget{AP__Compass__MMC3416_8cpp_a2306dddc82e5e58f23bd44c1086a5b6f}\label{AP__Compass__MMC3416_8cpp_a2306dddc82e5e58f23bd44c1086a5b6f}} 
+\index{AP\_Compass\_MMC3416.cpp@{AP\_Compass\_MMC3416.cpp}!REG\_STATUS@{REG\_STATUS}}
+\index{REG\_STATUS@{REG\_STATUS}!AP\_Compass\_MMC3416.cpp@{AP\_Compass\_MMC3416.cpp}}
+\doxysubsubsection{\texorpdfstring{REG\_STATUS}{REG\_STATUS}}
+{\footnotesize\ttfamily \#define REG\+\_\+\+STATUS~0x06}
+
+\mbox{\Hypertarget{AP__Compass__MMC3416_8cpp_a86cb685e5a700bbc44e89fa69bd7b757}\label{AP__Compass__MMC3416_8cpp_a86cb685e5a700bbc44e89fa69bd7b757}} 
+\index{AP\_Compass\_MMC3416.cpp@{AP\_Compass\_MMC3416.cpp}!REG\_XOUT\_L@{REG\_XOUT\_L}}
+\index{REG\_XOUT\_L@{REG\_XOUT\_L}!AP\_Compass\_MMC3416.cpp@{AP\_Compass\_MMC3416.cpp}}
+\doxysubsubsection{\texorpdfstring{REG\_XOUT\_L}{REG\_XOUT\_L}}
+{\footnotesize\ttfamily \#define REG\+\_\+\+XOUT\+\_\+L~0x00}
+
+
+
+\doxysubsection{Variable Documentation}
+\mbox{\Hypertarget{AP__Compass__MMC3416_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785}\label{AP__Compass__MMC3416_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785}} 
+\index{AP\_Compass\_MMC3416.cpp@{AP\_Compass\_MMC3416.cpp}!hal@{hal}}
+\index{hal@{hal}!AP\_Compass\_MMC3416.cpp@{AP\_Compass\_MMC3416.cpp}}
+\doxysubsubsection{\texorpdfstring{hal}{hal}}
+{\footnotesize\ttfamily const AP\+\_\+\+HAL\+::\+HAL\& hal\hspace{0.3cm}{\ttfamily [extern]}}
+

@@ -1,0 +1,115 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.1" xml:lang="en-US">
+  <compounddef id="AP__CANDriver_8h" kind="file" language="C++">
+    <compoundname>AP_CANDriver.h</compoundname>
+    <includes local="no">AP_Common/AP_Common.h</includes>
+    <includes local="no">AP_HAL/AP_HAL.h</includes>
+    <includedby refid="AP__CANManager_8h" local="yes">/home/ywm/ardupilot/libraries/AP_CANManager/AP_CANManager.h</includedby>
+    <includedby refid="AP__CANSensor_8h" local="yes">/home/ywm/ardupilot/libraries/AP_CANManager/AP_CANSensor.h</includedby>
+    <incdepgraph>
+      <node id="1">
+        <label>/home/ywm/ardupilot/libraries/AP_CANManager/AP_CANDriver.h</label>
+        <link refid="AP__CANDriver_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>AP_Common/AP_Common.h</label>
+      </node>
+      <node id="3">
+        <label>AP_HAL/AP_HAL.h</label>
+      </node>
+    </incdepgraph>
+    <invincdepgraph>
+      <node id="1">
+        <label>/home/ywm/ardupilot/libraries/AP_CANManager/AP_CANDriver.h</label>
+        <link refid="AP__CANDriver_8h"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="3">
+        <label>/home/ywm/ardupilot/libraries/AP_Baro/AP_Baro.cpp</label>
+        <link refid="AP__Baro_8cpp"/>
+      </node>
+      <node id="5">
+        <label>/home/ywm/ardupilot/libraries/AP_CANManager/AP_CANManager.cpp</label>
+        <link refid="AP__CANManager_8cpp"/>
+      </node>
+      <node id="2">
+        <label>/home/ywm/ardupilot/libraries/AP_CANManager/AP_CANManager.h</label>
+        <link refid="AP__CANManager_8h"/>
+        <childnode refid="3" relation="include">
+        </childnode>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="6" relation="include">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>/home/ywm/ardupilot/libraries/AP_CANManager/AP_CANSensor.h</label>
+        <link refid="AP__CANSensor_8h"/>
+      </node>
+      <node id="4">
+        <label>/home/ywm/ardupilot/libraries/AP_CANManager/AP_CANIfaceParams.cpp</label>
+        <link refid="AP__CANIfaceParams_8cpp"/>
+      </node>
+    </invincdepgraph>
+    <innerclass refid="classAP__CANDriver" prot="public">AP_CANDriver</innerclass>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="comment">/*</highlight></codeline>
+<codeline lineno="2"><highlight class="comment"><sp/>*<sp/>This<sp/>file<sp/>is<sp/>free<sp/>software:<sp/>you<sp/>can<sp/>redistribute<sp/>it<sp/>and/or<sp/>modify<sp/>it</highlight></codeline>
+<codeline lineno="3"><highlight class="comment"><sp/>*<sp/>under<sp/>the<sp/>terms<sp/>of<sp/>the<sp/>GNU<sp/>General<sp/>Public<sp/>License<sp/>as<sp/>published<sp/>by<sp/>the</highlight></codeline>
+<codeline lineno="4"><highlight class="comment"><sp/>*<sp/>Free<sp/>Software<sp/>Foundation,<sp/>either<sp/>version<sp/>3<sp/>of<sp/>the<sp/>License,<sp/>or</highlight></codeline>
+<codeline lineno="5"><highlight class="comment"><sp/>*<sp/>(at<sp/>your<sp/>option)<sp/>any<sp/>later<sp/>version.</highlight></codeline>
+<codeline lineno="6"><highlight class="comment"><sp/>*</highlight></codeline>
+<codeline lineno="7"><highlight class="comment"><sp/>*<sp/>This<sp/>file<sp/>is<sp/>distributed<sp/>in<sp/>the<sp/>hope<sp/>that<sp/>it<sp/>will<sp/>be<sp/>useful,<sp/>but</highlight></codeline>
+<codeline lineno="8"><highlight class="comment"><sp/>*<sp/>WITHOUT<sp/>ANY<sp/>WARRANTY;<sp/>without<sp/>even<sp/>the<sp/>implied<sp/>warranty<sp/>of</highlight></codeline>
+<codeline lineno="9"><highlight class="comment"><sp/>*<sp/>MERCHANTABILITY<sp/>or<sp/>FITNESS<sp/>FOR<sp/>A<sp/>PARTICULAR<sp/>PURPOSE.</highlight></codeline>
+<codeline lineno="10"><highlight class="comment"><sp/>*<sp/>See<sp/>the<sp/>GNU<sp/>General<sp/>Public<sp/>License<sp/>for<sp/>more<sp/>details.</highlight></codeline>
+<codeline lineno="11"><highlight class="comment"><sp/>*</highlight></codeline>
+<codeline lineno="12"><highlight class="comment"><sp/>*<sp/>You<sp/>should<sp/>have<sp/>received<sp/>a<sp/>copy<sp/>of<sp/>the<sp/>GNU<sp/>General<sp/>Public<sp/>License<sp/>along</highlight></codeline>
+<codeline lineno="13"><highlight class="comment"><sp/>*<sp/>with<sp/>this<sp/>program.<sp/><sp/>If<sp/>not,<sp/>see<sp/>&lt;http://www.gnu.org/licenses/&gt;.</highlight></codeline>
+<codeline lineno="14"><highlight class="comment"><sp/>*</highlight></codeline>
+<codeline lineno="15"><highlight class="comment"><sp/>*<sp/>Code<sp/>by<sp/>Siddharth<sp/>Bharat<sp/>Purohit</highlight></codeline>
+<codeline lineno="16"><highlight class="comment"><sp/>*/</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight></codeline>
+<codeline lineno="18"><highlight class="normal"></highlight><highlight class="preprocessor">#pragma<sp/>once</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="19"><highlight class="normal"></highlight></codeline>
+<codeline lineno="20"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;AP_Common/AP_Common.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="21"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;AP_HAL/AP_HAL.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="22"><highlight class="normal"></highlight></codeline>
+<codeline lineno="23"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classAP__CANManager" kindref="compound">AP_CANManager</ref>;</highlight></codeline>
+<codeline lineno="24"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal">CANSensor;</highlight></codeline>
+<codeline lineno="25"><highlight class="normal"></highlight></codeline>
+<codeline lineno="26" refid="classAP__CANDriver" refkind="compound"><highlight class="normal"></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classAP__CANDriver" kindref="compound">AP_CANDriver</ref></highlight></codeline>
+<codeline lineno="27"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="28"><highlight class="normal"></highlight><highlight class="keyword">public</highlight><highlight class="normal">:</highlight></codeline>
+<codeline lineno="29"><highlight class="normal"></highlight></codeline>
+<codeline lineno="30" refid="classAP__CANDriver_1abfaa82cdff5a638357150f12c7078a0f" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">friend</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">class<sp/></highlight><highlight class="normal"><ref refid="classAP__CANManager" kindref="compound">AP_CANManager</ref>;</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"></highlight></codeline>
+<codeline lineno="32"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>init<sp/>method<sp/>for<sp/>protocol<sp/>drivers,<sp/>specify<sp/>driver<sp/>index</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="33" refid="classAP__CANDriver_1ad30998a78cbac9ef225f5ed0a7f3f2e3" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classAP__CANDriver_1ad30998a78cbac9ef225f5ed0a7f3f2e3" kindref="member">init</ref>(uint8_t<sp/>driver_index)<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="34"><highlight class="normal"></highlight></codeline>
+<codeline lineno="35"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>link<sp/>protocol<sp/>drivers<sp/>with<sp/>interfaces<sp/>by<sp/>adding<sp/>reference<sp/>to<sp/>CANIface</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="36" refid="classAP__CANDriver_1a2ca613b17f028510a9e0f84e5d891c18" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classAP__CANDriver_1a2ca613b17f028510a9e0f84e5d891c18" kindref="member">add_interface</ref>(AP_HAL::CANIface*<sp/>can_iface)<sp/>=<sp/>0;</highlight></codeline>
+<codeline lineno="37"><highlight class="normal"></highlight></codeline>
+<codeline lineno="38"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>add<sp/>an<sp/>11<sp/>bit<sp/>auxillary<sp/>driver</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="39" refid="classAP__CANDriver_1a8ceaa613d93ec77963fa9c848eea50ba" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classAP__CANDriver_1a8ceaa613d93ec77963fa9c848eea50ba" kindref="member">add_11bit_driver</ref>(CANSensor<sp/>*sensor)<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;<sp/>}</highlight></codeline>
+<codeline lineno="40"><highlight class="normal"></highlight></codeline>
+<codeline lineno="41"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>handler<sp/>for<sp/>outgoing<sp/>frames<sp/>for<sp/>auxillary<sp/>drivers</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="42" refid="classAP__CANDriver_1af72dea2a6ca8a104803c4550585b5485" refkind="member"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">virtual</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">bool</highlight><highlight class="normal"><sp/><ref refid="classAP__CANDriver_1af72dea2a6ca8a104803c4550585b5485" kindref="member">write_aux_frame</ref>(AP_HAL::CANFrame<sp/>&amp;out_frame,<sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>uint32_t<sp/>timeout_us)<sp/>{<sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;<sp/>}</highlight></codeline>
+<codeline lineno="43"><highlight class="normal">};</highlight></codeline>
+    </programlisting>
+    <location file="/home/ywm/ardupilot/libraries/AP_CANManager/AP_CANDriver.h"/>
+  </compounddef>
+</doxygen>

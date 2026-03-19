@@ -1,0 +1,3239 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.1" xml:lang="en-US">
+  <compounddef id="classAP__Param" kind="class" language="C++" prot="public">
+    <compoundname>AP_Param</compoundname>
+    <derivedcompoundref refid="classAP__ParamTBase" prot="public" virt="non-virtual">AP_ParamTBase&lt; float, AP_PARAM_FLOAT &gt;</derivedcompoundref>
+    <derivedcompoundref refid="classAP__ParamTBase" prot="public" virt="non-virtual">AP_ParamTBase&lt; T, PT &gt;</derivedcompoundref>
+    <derivedcompoundref refid="classAP__ParamV" prot="public" virt="non-virtual">AP_ParamV&lt; T, PT &gt;</derivedcompoundref>
+    <includes refid="AP__Param_8h" local="no">AP_Param.h</includes>
+    <innerclass refid="structAP__Param_1_1ConversionInfo" prot="public">AP_Param::ConversionInfo</innerclass>
+    <innerclass refid="structAP__Param_1_1defaults__list" prot="private">AP_Param::defaults_list</innerclass>
+    <innerclass refid="structAP__Param_1_1defaults__table__struct" prot="public">AP_Param::defaults_table_struct</innerclass>
+    <innerclass refid="structAP__Param_1_1EEPROM__header" prot="private">AP_Param::EEPROM_header</innerclass>
+    <innerclass refid="structAP__Param_1_1G2ObjectConversion" prot="public">AP_Param::G2ObjectConversion</innerclass>
+    <innerclass refid="structAP__Param_1_1GroupInfo" prot="public">AP_Param::GroupInfo</innerclass>
+    <innerclass refid="structAP__Param_1_1GroupNesting" prot="public">AP_Param::GroupNesting</innerclass>
+    <innerclass refid="structAP__Param_1_1Info" prot="public">AP_Param::Info</innerclass>
+    <innerclass refid="structAP__Param_1_1Param__header" prot="private">AP_Param::Param_header</innerclass>
+    <innerclass refid="structAP__Param_1_1param__override" prot="private">AP_Param::param_override</innerclass>
+    <innerclass refid="structAP__Param_1_1param__save" prot="private">AP_Param::param_save</innerclass>
+    <innerclass refid="structAP__Param_1_1ParamToken" prot="public">AP_Param::ParamToken</innerclass>
+    <innerclass refid="structAP__Param_1_1TopLevelObjectConversion" prot="public">AP_Param::TopLevelObjectConversion</innerclass>
+      <sectiondef kind="public-type">
+      <memberdef kind="enum" id="classAP__Param_1af3e53adc581e377a619c72d8993bb398" prot="public" static="no" strong="no">
+        <type></type>
+        <name>@33</name>
+        <enumvalue id="classAP__Param_1af3e53adc581e377a619c72d8993bb398a6bba41f9b2607ba13cbc7e9d2af77ce1" prot="public">
+          <name>CONVERT_FLAG_REVERSE</name>
+          <initializer>=1</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <enumvalue id="classAP__Param_1af3e53adc581e377a619c72d8993bb398aad41110b6b8762c01a081fe9532d905b" prot="public">
+          <name>CONVERT_FLAG_FORCE</name>
+          <initializer>=2</initializer>
+          <briefdescription>
+          </briefdescription>
+          <detaileddescription>
+          </detaileddescription>
+        </enumvalue>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="514" column="5" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" bodystart="514" bodyend="517"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="private-static-attrib">
+      <memberdef kind="variable" id="classAP__Param_1a9813f346572dded6abf5d5224cfb4cc0" prot="private" static="yes" mutable="no">
+        <type><ref refid="classAP__Param" kindref="compound">AP_Param</ref> *</type>
+        <definition>AP_Param * AP_Param::_singleton</definition>
+        <argsstring></argsstring>
+        <name>_singleton</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="626" column="21" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" bodystart="626" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__Param_1aca4fcb628da02437df78866dbf70a74c" prot="private" static="yes" mutable="no">
+        <type>uint16_t</type>
+        <definition>uint16_t AP_Param::sentinel_offset</definition>
+        <argsstring></argsstring>
+        <name>sentinel_offset</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="640" column="21" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" bodystart="638" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__Param_1a0370a4fb9960399f277d3c2e6d802733" prot="private" static="yes" mutable="no">
+        <type>const uint8_t</type>
+        <definition>const uint8_t AP_Param::_group_level_shift</definition>
+        <argsstring></argsstring>
+        <name>_group_level_shift</name>
+        <initializer>= 6</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="664" column="33" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" bodystart="664" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__Param_1a86cad5a37a5bc3fd4839a6f86f20becf" prot="private" static="yes" mutable="no">
+        <type>const uint8_t</type>
+        <definition>const uint8_t AP_Param::_group_bits</definition>
+        <argsstring></argsstring>
+        <name>_group_bits</name>
+        <initializer>= 18</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="665" column="33" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" bodystart="665" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__Param_1ac03ec4b34dce183496d1934841a52d4c" prot="private" static="yes" mutable="no">
+        <type>const uint16_t</type>
+        <definition>const uint16_t AP_Param::_sentinel_key</definition>
+        <argsstring></argsstring>
+        <name>_sentinel_key</name>
+        <initializer>= 0x1FF</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="667" column="33" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" bodystart="667" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__Param_1aed00b6d4f6328c7ed24daa3e4a3c6465" prot="private" static="yes" mutable="no">
+        <type>const uint8_t</type>
+        <definition>const uint8_t AP_Param::_sentinel_type</definition>
+        <argsstring></argsstring>
+        <name>_sentinel_type</name>
+        <initializer>= 0x1F</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="668" column="33" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" bodystart="668" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__Param_1a681590aad7da05a0a38f38e408356f7b" prot="private" static="yes" mutable="no">
+        <type>const uint8_t</type>
+        <definition>const uint8_t AP_Param::_sentinel_group</definition>
+        <argsstring></argsstring>
+        <name>_sentinel_group</name>
+        <initializer>= 0xFF</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="669" column="33" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" bodystart="669" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__Param_1ab1b4f2dd58e30b9baaa3cadee0168da8" prot="private" static="yes" mutable="no">
+        <type>uint16_t</type>
+        <definition>uint16_t AP_Param::_frame_type_flags</definition>
+        <argsstring></argsstring>
+        <name>_frame_type_flags</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="671" column="33" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" bodystart="671" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__Param_1addeb53bb442ad1ab602289b882773f0a" prot="private" static="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool AP_Param::done_all_default_params</definition>
+        <argsstring></argsstring>
+        <name>done_all_default_params</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="676" column="17" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" bodystart="676" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__Param_1adfdd76b9b1eadd87f6e0752afa5008f6" prot="private" static="yes" mutable="no">
+        <type>StorageAccess</type>
+        <definition>StorageAccess AP_Param::_storage</definition>
+        <argsstring></argsstring>
+        <name>_storage</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="812" column="33" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" bodystart="812" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__Param_1a895c87a8c9db5675d1e42f1dc30327d6" prot="private" static="yes" mutable="no">
+        <type>StorageAccess</type>
+        <definition>StorageAccess AP_Param::_storage_bak</definition>
+        <argsstring></argsstring>
+        <name>_storage_bak</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="813" column="33" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" bodystart="813" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__Param_1a3b242da463d8a82fbb0eefcfbdc474bc" prot="private" static="yes" mutable="no">
+        <type>uint16_t</type>
+        <definition>uint16_t AP_Param::_num_vars</definition>
+        <argsstring></argsstring>
+        <name>_num_vars</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="814" column="33" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" bodystart="814" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__Param_1a7debe51ad3b32841a6cc799d7debdec7" prot="private" static="yes" mutable="no">
+        <type>uint16_t</type>
+        <definition>uint16_t AP_Param::_parameter_count</definition>
+        <argsstring></argsstring>
+        <name>_parameter_count</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="815" column="33" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" bodystart="815" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__Param_1a5c89986e2c7b70ca9faa55fa34487956" prot="private" static="yes" mutable="no">
+        <type>uint16_t</type>
+        <definition>uint16_t AP_Param::_count_marker</definition>
+        <argsstring></argsstring>
+        <name>_count_marker</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="816" column="33" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" bodystart="816" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__Param_1a4e81de10838f6f4e2b654727e30203db" prot="private" static="yes" mutable="no">
+        <type>uint16_t</type>
+        <definition>uint16_t AP_Param::_count_marker_done</definition>
+        <argsstring></argsstring>
+        <name>_count_marker_done</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="817" column="33" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" bodystart="817" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__Param_1a00747751df8b073aafce21af31f5fc9a" prot="private" static="yes" mutable="no">
+        <type>HAL_Semaphore</type>
+        <definition>HAL_Semaphore AP_Param::_count_sem</definition>
+        <argsstring></argsstring>
+        <name>_count_sem</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="818" column="33" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" bodystart="818" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__Param_1a52741b2d0175669af7dd30c582e585e0" prot="private" static="yes" mutable="no">
+        <type>const struct <ref refid="structAP__Param_1_1Info" kindref="compound">Info</ref> *</type>
+        <definition>const AP_Param::Info * AP_Param::_var_info</definition>
+        <argsstring></argsstring>
+        <name>_var_info</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="819" column="30" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" bodystart="819" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__Param_1a3b89a9567e6ceded5198868a24678171" prot="private" static="yes" mutable="no">
+        <type>struct <ref refid="structAP__Param_1_1param__override" kindref="compound">param_override</ref> *</type>
+        <definition>struct AP_Param::param_override * AP_Param::param_overrides</definition>
+        <argsstring></argsstring>
+        <name>param_overrides</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="844" column="32" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" bodystart="844" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__Param_1a7255a21cea05e048842f77600da7da2c" prot="private" static="yes" mutable="no">
+        <type>uint16_t</type>
+        <definition>uint16_t AP_Param::num_param_overrides</definition>
+        <argsstring></argsstring>
+        <name>num_param_overrides</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="845" column="21" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" bodystart="845" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__Param_1a710d7200d1bb91614cf7e8b503355e60" prot="private" static="yes" mutable="no">
+        <type>uint16_t</type>
+        <definition>uint16_t AP_Param::param_overrides_len</definition>
+        <argsstring></argsstring>
+        <name>param_overrides_len</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="846" column="21" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" bodystart="846" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__Param_1a524a1a988a6ec4ad46b3449cb5be9353" prot="private" static="yes" mutable="no">
+        <type>uint16_t</type>
+        <definition>uint16_t AP_Param::num_read_only</definition>
+        <argsstring></argsstring>
+        <name>num_read_only</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="847" column="21" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" bodystart="847" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__Param_1ad231f509c710095f7faa1c6f0d40c9e6" prot="private" static="yes" mutable="no">
+        <type>const uint8_t</type>
+        <definition>const uint8_t AP_Param::k_EEPROM_magic0</definition>
+        <argsstring></argsstring>
+        <name>k_EEPROM_magic0</name>
+        <initializer>= 0x50</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="850" column="33" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" bodystart="850" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__Param_1a2a97874ec99c27b4f45cee2c0f8c711b" prot="private" static="yes" mutable="no">
+        <type>const uint8_t</type>
+        <definition>const uint8_t AP_Param::k_EEPROM_magic1</definition>
+        <argsstring></argsstring>
+        <name>k_EEPROM_magic1</name>
+        <initializer>= 0x41</initializer>
+        <briefdescription>
+<para>&quot;AP&quot; </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="851" column="33" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" bodystart="851" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__Param_1a65d7aa9104b38466ee5c519a2535ee96" prot="private" static="yes" mutable="no">
+        <type>const uint8_t</type>
+        <definition>const uint8_t AP_Param::k_EEPROM_revision</definition>
+        <argsstring></argsstring>
+        <name>k_EEPROM_revision</name>
+        <initializer>= 6</initializer>
+        <briefdescription>
+<para>current format revision </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="852" column="33" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" bodystart="852" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__Param_1ac483727d79b70fbaa288d017069cc3d7" prot="private" static="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool AP_Param::_hide_disabled_groups</definition>
+        <argsstring></argsstring>
+        <name>_hide_disabled_groups</name>
+        <initializer>= true</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="854" column="17" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" bodystart="854" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__Param_1ace033d6be45ad3882593a578f2cecbd6" prot="private" static="yes" mutable="no">
+        <type>ObjectBuffer_TS&lt; struct <ref refid="structAP__Param_1_1param__save" kindref="compound">param_save</ref> &gt;</type>
+        <definition>ObjectBuffer_TS&lt; AP_Param::param_save &gt; AP_Param::save_queue</definition>
+        <argsstring></argsstring>
+        <name>save_queue</name>
+        <initializer>{30}</initializer>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="862" column="28" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" bodystart="862" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__Param_1a321c11ecd1b776ea0191d41d1a0318ac" prot="private" static="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool AP_Param::registered_save_handler</definition>
+        <argsstring></argsstring>
+        <name>registered_save_handler</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="863" column="17" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" bodystart="863" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__Param_1af344002c9fe78380fbcfaa0b1e4f25ff" prot="private" static="yes" mutable="no">
+        <type><ref refid="structAP__Param_1_1defaults__list" kindref="compound">defaults_list</ref> *</type>
+        <definition>AP_Param::defaults_list * AP_Param::default_list</definition>
+        <argsstring></argsstring>
+        <name>default_list</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="874" column="26" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" bodystart="874" bodyend="-1"/>
+      </memberdef>
+      <memberdef kind="variable" id="classAP__Param_1a2837742da3f69c16b6dc40d657ca75d5" prot="private" static="yes" mutable="no">
+        <type>bool</type>
+        <definition>bool AP_Param::eeprom_full</definition>
+        <argsstring></argsstring>
+        <name>eeprom_full</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="877" column="17" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" bodystart="877" bodyend="-1"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-static-func">
+      <memberdef kind="function" id="classAP__Param_1acc939142d878b2e6153487e2837d9ea9" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_Param::setup</definition>
+        <argsstring>()</argsstring>
+        <name>setup</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="248" column="17" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="360" bodyend="397"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1af14eb5cbdfdabe644a526a181927de38" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_Param::initialised</definition>
+        <argsstring>(void)</argsstring>
+        <name>initialised</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="286" column="17" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="400" bodyend="403"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1a90f6be43b427d44475380211164f8292" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint32_t</type>
+        <definition>uint32_t AP_Param::group_id</definition>
+        <argsstring>(const struct GroupInfo *grpinfo, uint32_t base, uint8_t i, uint8_t shift)</argsstring>
+        <name>group_id</name>
+        <param>
+          <type>const struct <ref refid="structAP__Param_1_1GroupInfo" kindref="compound">GroupInfo</ref> *</type>
+          <declname>grpinfo</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>base</declname>
+        </param>
+        <param>
+          <type>uint8_t</type>
+          <declname>i</declname>
+        </param>
+        <param>
+          <type>uint8_t</type>
+          <declname>shift</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="294" column="21" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="199" bodyend="211"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1a6ad46b205eda30d7723692e545ff43c8" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classAP__Param" kindref="compound">AP_Param</ref> *</type>
+        <definition>AP_Param * AP_Param::find</definition>
+        <argsstring>(const char *name, enum ap_var_type *ptype, uint16_t *flags=nullptr)</argsstring>
+        <name>find</name>
+        <param>
+          <type>const char *</type>
+          <declname>name</declname>
+        </param>
+        <param>
+          <type>enum <ref refid="AP__Param_8h_1ad9ca22a1e508dceea20feda89a344f9a" kindref="member">ap_var_type</ref> *</type>
+          <declname>ptype</declname>
+        </param>
+        <param>
+          <type>uint16_t *</type>
+          <declname>flags</declname>
+          <defval>nullptr</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Find a variable by name.</para>
+<para>If the variable has no name, it cannot be found by this interface.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The full name of the variable to be found. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>flags</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>If non-null will be filled with parameter flags </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A pointer to the variable, or nullptr if it does not exist. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="328" column="22" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="918" bodyend="964"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1a2b48c93dbe81f66160ffcd23f1d89dc4" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_Param::set_default_by_name</definition>
+        <argsstring>(const char *name, float value)</argsstring>
+        <name>set_default_by_name</name>
+        <param>
+          <type>const char *</type>
+          <declname>name</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>set a default value by name</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The full name of the variable to be found. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The default value </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>true if the variable is found </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="335" column="17" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="2725" bodyend="2750"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1a0c15e6322af82416e599f89db54501e6" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_Param::set_defaults_from_table</definition>
+        <argsstring>(const struct defaults_table_struct *table, uint8_t count)</argsstring>
+        <name>set_defaults_from_table</name>
+        <param>
+          <type>const struct <ref refid="structAP__Param_1_1defaults__table__struct" kindref="compound">defaults_table_struct</ref> *</type>
+          <declname>table</declname>
+        </param>
+        <param>
+          <type>uint8_t</type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>set parameter defaults from a <ref refid="structAP__Param_1_1defaults__table__struct" kindref="compound">defaults_table_struct</ref></para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>table</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>pointer to array of <ref refid="structAP__Param_1_1defaults__table__struct" kindref="compound">defaults_table_struct</ref> structures </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>count</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>number of elements in table array </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="341" column="17" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="2756" bodyend="2763"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1a9b46d57505371f42cd66d103df3a55a8" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_Param::set_by_name</definition>
+        <argsstring>(const char *name, float value)</argsstring>
+        <name>set_by_name</name>
+        <param>
+          <type>const char *</type>
+          <declname>name</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>set a value by name</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The full name of the variable to be found. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The new value </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>true if the variable is found </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="348" column="17" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="2768" bodyend="2793"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1af71da19677d3ead309cbd69de9fee203" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_Param::get</definition>
+        <argsstring>(const char *name, float &amp;value)</argsstring>
+        <name>get</name>
+        <param>
+          <type>const char *</type>
+          <declname>name</declname>
+        </param>
+        <param>
+          <type>float &amp;</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>gat a value by name, used by scripting</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The full name of the variable to be found. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>A reference to the variable </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>true if the variable is found </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="355" column="17" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="2798" bodyend="2826"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1ac821b09bbf13b79a0a6b30c58deaf4a7" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_Param::set_and_save_by_name</definition>
+        <argsstring>(const char *name, float value)</argsstring>
+        <name>set_and_save_by_name</name>
+        <param>
+          <type>const char *</type>
+          <declname>name</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>set and save a value by name</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>name</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The full name of the variable to be found. </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>value</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The new value </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>true if the variable is found </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="362" column="17" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="2831" bodyend="2856"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1a6750042a4420be76bddcb6373a3054cf" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_Param::set_and_save_by_name_ifchanged</definition>
+        <argsstring>(const char *name, float value)</argsstring>
+        <name>set_and_save_by_name_ifchanged</name>
+        <param>
+          <type>const char *</type>
+          <declname>name</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="363" column="17" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="2861" bodyend="2886"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1acab771c52831e63c3985007ff9f59330" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classAP__Param" kindref="compound">AP_Param</ref> *</type>
+        <definition>AP_Param * AP_Param::find_by_index</definition>
+        <argsstring>(uint16_t idx, enum ap_var_type *ptype, ParamToken *token)</argsstring>
+        <name>find_by_index</name>
+        <param>
+          <type>uint16_t</type>
+          <declname>idx</declname>
+        </param>
+        <param>
+          <type>enum <ref refid="AP__Param_8h_1ad9ca22a1e508dceea20feda89a344f9a" kindref="member">ap_var_type</ref> *</type>
+          <declname>ptype</declname>
+        </param>
+        <param>
+          <type><ref refid="structAP__Param_1_1ParamToken" kindref="compound">ParamToken</ref> *</type>
+          <declname>token</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Find a variable by index.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>idx</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The index of the variable </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>A pointer to the variable, or nullptr if it does not exist. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="372" column="22" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="969" bodyend="979"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1a77eb057f369c0758d6b07156d653679f" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classAP__Param" kindref="compound">AP_Param</ref> *</type>
+        <definition>AP_Param * AP_Param::find_by_name</definition>
+        <argsstring>(const char *name, enum ap_var_type *ptype, ParamToken *token)</argsstring>
+        <name>find_by_name</name>
+        <param>
+          <type>const char *</type>
+          <declname>name</declname>
+        </param>
+        <param>
+          <type>enum <ref refid="AP__Param_8h_1ad9ca22a1e508dceea20feda89a344f9a" kindref="member">ap_var_type</ref> *</type>
+          <declname>ptype</declname>
+        </param>
+        <param>
+          <type><ref refid="structAP__Param_1_1ParamToken" kindref="compound">ParamToken</ref> *</type>
+          <declname>token</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="375" column="21" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="982" bodyend="1004"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1aa15dd4117be49f3d129f4c3c1799644b" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_Param::find_key_by_pointer_group</definition>
+        <argsstring>(const void *ptr, uint16_t vindex, const struct GroupInfo *group_info, ptrdiff_t offset, uint16_t &amp;key)</argsstring>
+        <name>find_key_by_pointer_group</name>
+        <param>
+          <type>const void *</type>
+          <declname>ptr</declname>
+        </param>
+        <param>
+          <type>uint16_t</type>
+          <declname>vindex</declname>
+        </param>
+        <param>
+          <type>const struct <ref refid="structAP__Param_1_1GroupInfo" kindref="compound">GroupInfo</ref> *</type>
+          <declname>group_info</declname>
+        </param>
+        <param>
+          <type>ptrdiff_t</type>
+          <declname>offset</declname>
+        </param>
+        <param>
+          <type>uint16_t &amp;</type>
+          <declname>key</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Find a variable by pointer</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>p</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to variable </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>key for variable </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="382" column="17" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="1009" bodyend="1043"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1ae37c408fb6a06737f2010ef54f7df704" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_Param::find_key_by_pointer</definition>
+        <argsstring>(const void *ptr, uint16_t &amp;key)</argsstring>
+        <name>find_key_by_pointer</name>
+        <param>
+          <type>const void *</type>
+          <declname>ptr</declname>
+        </param>
+        <param>
+          <type>uint16_t &amp;</type>
+          <declname>key</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="384" column="17" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="1049" bodyend="1071"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1a97a7b5f898c84c99cb57c76d4ddc870c" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_Param::find_top_level_key_by_pointer</definition>
+        <argsstring>(const void *ptr, uint16_t &amp;key)</argsstring>
+        <name>find_top_level_key_by_pointer</name>
+        <param>
+          <type>const void *</type>
+          <declname>ptr</declname>
+        </param>
+        <param>
+          <type>uint16_t &amp;</type>
+          <declname>key</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Find key of top level group variable by pointer</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>p</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Pointer to variable </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>key for variable </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="391" column="17" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="1076" bodyend="1089"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1a148701a80b7a045d03afe890265fcbfd" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_Param::flush</definition>
+        <argsstring>(void)</argsstring>
+        <name>flush</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>flush all pending parameter saves used on reboot </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="408" column="17" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="1297" bodyend="1305"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1afee4aee9498a8f9cbeb665a0016c4e11" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_Param::load_all</definition>
+        <argsstring>()</argsstring>
+        <name>load_all</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Load all variables from EEPROM</para>
+<para>This function performs a best-efforts attempt to load all of the variables from EEPROM. If some fail to load, their values will remain as they are.</para>
+<para><simplesect kind="return"><para>False if any variable failed to load </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="430" column="17" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="1558" bodyend="1592"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1abf8c94e91de30c4fcd20053e2b4e5c61" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AP_Param::get_eeprom_full</definition>
+        <argsstring>(void)</argsstring>
+        <name>get_eeprom_full</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="433" column="17" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" bodystart="433" bodyend="435"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1af6822850cbb6d43228cd60865aa40a51" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>uint16_t</type>
+        <definition>static uint16_t AP_Param::storage_used</definition>
+        <argsstring>()</argsstring>
+        <name>storage_used</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="438" column="21" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" bodystart="438" bodyend="438"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1aa5dc06750c34266bd8b3e67be31c407e" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>uint16_t</type>
+        <definition>static uint16_t AP_Param::storage_size</definition>
+        <argsstring>()</argsstring>
+        <name>storage_size</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="441" column="21" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" bodystart="441" bodyend="441"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1aea6b0a83f63168c9dd20c294c5d3597e" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_Param::reload_defaults_file</definition>
+        <argsstring>(bool last_pass)</argsstring>
+        <name>reload_defaults_file</name>
+        <param>
+          <type>bool</type>
+          <declname>last_pass</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>reoad the hal.util defaults file. Called after pointer parameters have been allocated </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="445" column="17" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="1599" bodyend="1627"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1aa77bffb8e31b126d527b6b65cb430e2c" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_Param::load_object_from_eeprom</definition>
+        <argsstring>(const void *object_pointer, const struct GroupInfo *group_info)</argsstring>
+        <name>load_object_from_eeprom</name>
+        <param>
+          <type>const void *</type>
+          <declname>object_pointer</declname>
+        </param>
+        <param>
+          <type>const struct <ref refid="structAP__Param_1_1GroupInfo" kindref="compound">GroupInfo</ref> *</type>
+          <declname>group_info</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="447" column="17" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="1675" bodyend="1731"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1acd4b14f793c37f162e298761d2155ca6" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_Param::set_value</definition>
+        <argsstring>(enum ap_var_type type, void *ptr, float def_value)</argsstring>
+        <name>set_value</name>
+        <param>
+          <type>enum <ref refid="AP__Param_8h_1ad9ca22a1e508dceea20feda89a344f9a" kindref="member">ap_var_type</ref></type>
+          <declname>type</declname>
+        </param>
+        <param>
+          <type>void *</type>
+          <declname>ptr</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>def_value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="450" column="25" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="1471" bodyend="1489"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1a5f6dcfce1c0a79cf5bd81283e22f3201" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_Param::setup_object_defaults</definition>
+        <argsstring>(const void *object_pointer, const struct GroupInfo *group_info)</argsstring>
+        <name>setup_object_defaults</name>
+        <param>
+          <type>const void *</type>
+          <declname>object_pointer</declname>
+        </param>
+        <param>
+          <type>const struct <ref refid="structAP__Param_1_1GroupInfo" kindref="compound">GroupInfo</ref> *</type>
+          <declname>group_info</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="458" column="25" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="1494" bodyend="1512"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1a072dc7b90b285f8905f9d6be909e2caf" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_Param::set_object_value</definition>
+        <argsstring>(const void *object_pointer, const struct GroupInfo *group_info, const char *name, float value)</argsstring>
+        <name>set_object_value</name>
+        <param>
+          <type>const void *</type>
+          <declname>object_pointer</declname>
+        </param>
+        <param>
+          <type>const struct <ref refid="structAP__Param_1_1GroupInfo" kindref="compound">GroupInfo</ref> *</type>
+          <declname>group_info</declname>
+        </param>
+        <param>
+          <type>const char *</type>
+          <declname>name</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="463" column="17" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="1516" bodyend="1534"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1a2f705bc582632a571fe8d587709fe3fe" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_Param::setup_sketch_defaults</definition>
+        <argsstring>(void)</argsstring>
+        <name>setup_sketch_defaults</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="469" column="25" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="1539" bodyend="1553"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1a857c14c819b6d550957d0f9c56c379d0" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_Param::find_old_parameter</definition>
+        <argsstring>(const struct ConversionInfo *info, AP_Param *value)</argsstring>
+        <name>find_old_parameter</name>
+        <param>
+          <type>const struct <ref refid="structAP__Param_1_1ConversionInfo" kindref="compound">ConversionInfo</ref> *</type>
+          <declname>info</declname>
+        </param>
+        <param>
+          <type><ref refid="classAP__Param" kindref="compound">AP_Param</ref> *</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="472" column="17" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="1965" bodyend="1981"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1ab0fc2976026f41763aa102cd2e67fbb0" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_Param::convert_old_parameters</definition>
+        <argsstring>(const struct ConversionInfo *conversion_table, uint8_t table_size, uint8_t flags=0)</argsstring>
+        <name>convert_old_parameters</name>
+        <param>
+          <type>const struct <ref refid="structAP__Param_1_1ConversionInfo" kindref="compound">ConversionInfo</ref> *</type>
+          <declname>conversion_table</declname>
+        </param>
+        <param>
+          <type>uint8_t</type>
+          <declname>table_size</declname>
+        </param>
+        <param>
+          <type>uint8_t</type>
+          <declname>flags</declname>
+          <defval>0</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="475" column="25" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="2043" bodyend="2046"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1a3238bb83904d0abba1667c71c2d377d3" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_Param::convert_old_parameters_scaled</definition>
+        <argsstring>(const ConversionInfo *conversion_table, uint8_t table_size, float scaler, uint8_t flags)</argsstring>
+        <name>convert_old_parameters_scaled</name>
+        <param>
+          <type>const <ref refid="structAP__Param_1_1ConversionInfo" kindref="compound">ConversionInfo</ref> *</type>
+          <declname>conversion_table</declname>
+        </param>
+        <param>
+          <type>uint8_t</type>
+          <declname>table_size</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>scaler</declname>
+        </param>
+        <param>
+          <type>uint8_t</type>
+          <declname>flags</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="477" column="25" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="2049" bodyend="2057"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1af7de5ba6240d13065d84c8122f7de6ca" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_Param::convert_g2_objects</definition>
+        <argsstring>(const void *g2, const G2ObjectConversion g2_conversions[], uint8_t num_conversions)</argsstring>
+        <name>convert_g2_objects</name>
+        <param>
+          <type>const void *</type>
+          <declname>g2</declname>
+        </param>
+        <param>
+          <type>const <ref refid="structAP__Param_1_1G2ObjectConversion" kindref="compound">G2ObjectConversion</ref></type>
+          <declname>g2_conversions</declname>
+          <array>[]</array>
+        </param>
+        <param>
+          <type>uint8_t</type>
+          <declname>num_conversions</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="486" column="25" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="2115" bodyend="2126"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1a42384b18d0008442985a90201a9c334f" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_Param::convert_toplevel_objects</definition>
+        <argsstring>(const TopLevelObjectConversion g2_conversions[], uint8_t num_conversions)</argsstring>
+        <name>convert_toplevel_objects</name>
+        <param>
+          <type>const <ref refid="structAP__Param_1_1TopLevelObjectConversion" kindref="compound">TopLevelObjectConversion</ref></type>
+          <declname>g2_conversions</declname>
+          <array>[]</array>
+        </param>
+        <param>
+          <type>uint8_t</type>
+          <declname>num_conversions</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="495" column="25" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="2128" bodyend="2134"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1a654a77016ef0dadc5426cbeda0c70662" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_Param::convert_old_parameter</definition>
+        <argsstring>(const struct ConversionInfo *info, float scaler, uint8_t flags=0)</argsstring>
+        <name>convert_old_parameter</name>
+        <param>
+          <type>const struct <ref refid="structAP__Param_1_1ConversionInfo" kindref="compound">ConversionInfo</ref> *</type>
+          <declname>info</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>scaler</declname>
+        </param>
+        <param>
+          <type>uint8_t</type>
+          <declname>flags</declname>
+          <defval>0</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="518" column="25" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="1986" bodyend="2038"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1aed8e1906246f0fd70c9a74a03ead772c" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_Param::convert_class</definition>
+        <argsstring>(uint16_t param_key, void *object_pointer, const struct AP_Param::GroupInfo *group_info, uint16_t old_index, bool is_top_level, bool recurse_sub_groups=false)</argsstring>
+        <name>convert_class</name>
+        <param>
+          <type>uint16_t</type>
+          <declname>param_key</declname>
+        </param>
+        <param>
+          <type>void *</type>
+          <declname>object_pointer</declname>
+        </param>
+        <param>
+          <type>const struct <ref refid="structAP__Param_1_1GroupInfo" kindref="compound">AP_Param::GroupInfo</ref> *</type>
+          <declname>group_info</declname>
+        </param>
+        <param>
+          <type>uint16_t</type>
+          <declname>old_index</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>is_top_level</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>recurse_sub_groups</declname>
+          <defval>false</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="522" column="25" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="2061" bodyend="2111"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1a7d77565ab07a7562f6ea1c3faf48fbc2" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_Param::get_param_by_index</definition>
+        <argsstring>(void *obj_ptr, uint32_t idx, ap_var_type old_ptype, void *pvalue)</argsstring>
+        <name>get_param_by_index</name>
+        <param>
+          <type>void *</type>
+          <declname>obj_ptr</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>idx</declname>
+        </param>
+        <param>
+          <type><ref refid="AP__Param_8h_1ad9ca22a1e508dceea20feda89a344f9a" kindref="member">ap_var_type</ref></type>
+          <declname>old_ptype</declname>
+        </param>
+        <param>
+          <type>void *</type>
+          <declname>pvalue</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="531" column="17" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="1096" bodyend="1104"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1a4a86ea5356adc75cd1cf80ec01f0dfa8" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_Param::erase_all</definition>
+        <argsstring>(void)</argsstring>
+        <name>erase_all</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Erase all variables in EEPROM. </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="535" column="25" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="177" bodyend="190"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1afe067264fc7cbb506e167509c22925ee" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classAP__Param" kindref="compound">AP_Param</ref> *</type>
+        <definition>AP_Param * AP_Param::first</definition>
+        <argsstring>(ParamToken *token, enum ap_var_type *ptype, float *default_val=nullptr)</argsstring>
+        <name>first</name>
+        <param>
+          <type><ref refid="structAP__Param_1_1ParamToken" kindref="compound">ParamToken</ref> *</type>
+          <declname>token</declname>
+        </param>
+        <param>
+          <type>enum <ref refid="AP__Param_8h_1ad9ca22a1e508dceea20feda89a344f9a" kindref="member">ap_var_type</ref> *</type>
+          <declname>ptype</declname>
+        </param>
+        <param>
+          <type>float *</type>
+          <declname>default_val</declname>
+          <defval>nullptr</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Returns the first variable</para>
+<para><simplesect kind="return"><para>The first variable in _var_info, or nullptr if there are none. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="542" column="27" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="1735" bodyend="1758"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1a50ff5d7a9df65e6c14a03aac0a3d8756" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classAP__Param" kindref="compound">AP_Param</ref> *</type>
+        <definition>static AP_Param* AP_Param::next</definition>
+        <argsstring>(ParamToken *token, enum ap_var_type *ptype)</argsstring>
+        <name>next</name>
+        <param>
+          <type><ref refid="structAP__Param_1_1ParamToken" kindref="compound">ParamToken</ref> *</type>
+          <declname>token</declname>
+        </param>
+        <param>
+          <type>enum <ref refid="AP__Param_8h_1ad9ca22a1e508dceea20feda89a344f9a" kindref="member">ap_var_type</ref> *</type>
+          <declname>ptype</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Returns the next variable in _var_info, recursing into groups as needed </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="546" column="27" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" bodystart="546" bodyend="546"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1acff23b9232dfd5b78184275ed96f609c" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classAP__Param" kindref="compound">AP_Param</ref> *</type>
+        <definition>AP_Param * AP_Param::next</definition>
+        <argsstring>(ParamToken *token, enum ap_var_type *ptype, bool skip_disabled, float *default_val=nullptr)</argsstring>
+        <name>next</name>
+        <param>
+          <type><ref refid="structAP__Param_1_1ParamToken" kindref="compound">ParamToken</ref> *</type>
+          <declname>token</declname>
+        </param>
+        <param>
+          <type>enum <ref refid="AP__Param_8h_1ad9ca22a1e508dceea20feda89a344f9a" kindref="member">ap_var_type</ref> *</type>
+          <declname>ptype</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>skip_disabled</declname>
+        </param>
+        <param>
+          <type>float *</type>
+          <declname>default_val</declname>
+          <defval>nullptr</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Returns the next variable in _var_info, recursing into groups as needed </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="547" column="27" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="1861" bodyend="1923"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1a20fe2630b34a4e17577491fed11473b0" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classAP__Param" kindref="compound">AP_Param</ref> *</type>
+        <definition>AP_Param * AP_Param::next_scalar</definition>
+        <argsstring>(ParamToken *token, enum ap_var_type *ptype, float *default_val=nullptr)</argsstring>
+        <name>next_scalar</name>
+        <param>
+          <type><ref refid="structAP__Param_1_1ParamToken" kindref="compound">ParamToken</ref> *</type>
+          <declname>token</declname>
+        </param>
+        <param>
+          <type>enum <ref refid="AP__Param_8h_1ad9ca22a1e508dceea20feda89a344f9a" kindref="member">ap_var_type</ref> *</type>
+          <declname>ptype</declname>
+        </param>
+        <param>
+          <type>float *</type>
+          <declname>default_val</declname>
+          <defval>nullptr</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Returns the next scalar variable in _var_info, recursing into groups as needed</para>
+<para>Returns the next scalar in _var_info, recursing into groups as needed </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="551" column="28" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="1927" bodyend="1942"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1a2e66d023b56a62888747cbfaaef729d9" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint8_t</type>
+        <definition>uint8_t AP_Param::type_size</definition>
+        <argsstring>(enum ap_var_type type)</argsstring>
+        <name>type_size</name>
+        <param>
+          <type>enum <ref refid="AP__Param_8h_1ad9ca22a1e508dceea20feda89a344f9a" kindref="member">ap_var_type</ref></type>
+          <declname>type</declname>
+        </param>
+        <briefdescription>
+<para>get the size of a type in bytes </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="554" column="19" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="698" bodyend="717"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1a302bc90e169dc8b9da53a8834e17e539" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_Param::check_var_info</definition>
+        <argsstring>(void)</argsstring>
+        <name>check_var_info</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="560" column="29" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="319" bodyend="356"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1a5433bb535f1d9d6fffadedd189d3db98" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>uint16_t</type>
+        <definition>static uint16_t AP_Param::get_persistent_key</definition>
+        <argsstring>(uint16_t key)</argsstring>
+        <name>get_persistent_key</name>
+        <param>
+          <type>uint16_t</type>
+          <declname>key</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="569" column="21" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" bodystart="569" bodyend="569"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1a0819a26c7b80edb7a245036d1303cc75" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint16_t</type>
+        <definition>uint16_t AP_Param::count_parameters</definition>
+        <argsstring>(void)</argsstring>
+        <name>count_parameters</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="576" column="21" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="2679" bodyend="2709"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1a38457dc775a3bbf8f9ae54cc0b35d3a6" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_Param::invalidate_count</definition>
+        <argsstring>(void)</argsstring>
+        <name>invalidate_count</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="579" column="17" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="2714" bodyend="2720"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1a7c96a1407d19e2007d65860877cf7a01" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AP_Param::set_hide_disabled_groups</definition>
+        <argsstring>(bool value)</argsstring>
+        <name>set_hide_disabled_groups</name>
+        <param>
+          <type>bool</type>
+          <declname>value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="581" column="17" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" bodystart="581" bodyend="581"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1a4d7af345dbbcabc337089cbebc2aea32" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AP_Param::set_frame_type_flags</definition>
+        <argsstring>(uint16_t flags_to_set)</argsstring>
+        <name>set_frame_type_flags</name>
+        <param>
+          <type>uint16_t</type>
+          <declname>flags_to_set</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="584" column="17" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" bodystart="584" bodyend="587"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1af535cde8cb54b9c361e199b2161980e7" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_Param::check_frame_type</definition>
+        <argsstring>(uint16_t flags)</argsstring>
+        <name>check_frame_type</name>
+        <param>
+          <type>uint16_t</type>
+          <declname>flags</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="590" column="17" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="219" bodyend="230"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1a4b7f04222ad75deec008e865328c6d3f" prot="public" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type><ref refid="classAP__Param" kindref="compound">AP_Param</ref> *</type>
+        <definition>static AP_Param* AP_Param::get_singleton</definition>
+        <argsstring>()</argsstring>
+        <name>get_singleton</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="609" column="21" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" bodystart="609" bodyend="609"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1a05dde147ada7d27fcff2cc6448996164" prot="public" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AP_Param::load_defaults_file</definition>
+        <argsstring>(const char *filename, bool last_pass)</argsstring>
+        <name>load_defaults_file</name>
+        <param>
+          <type>const char *</type>
+          <declname>filename</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>last_pass</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="618" column="17"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="public-func">
+      <memberdef kind="function" id="classAP__Param_1a3a9dcd30ce45afcca72e2687980cf238" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>AP_Param::AP_Param</definition>
+        <argsstring>(const struct Info *info)</argsstring>
+        <name>AP_Param</name>
+        <param>
+          <type>const struct <ref refid="structAP__Param_1_1Info" kindref="compound">Info</ref> *</type>
+          <declname>info</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="251" column="5" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" bodystart="251" bodyend="264"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1ad3c0e2e65fbfe7fbd09900b23f2c18e3" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type></type>
+        <definition>AP_Param::AP_Param</definition>
+        <argsstring>()</argsstring>
+        <name>AP_Param</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="267" column="5" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" bodystart="267" bodyend="267"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1a7ea9a0b102caf76cfcf7b7c6b39d26b2" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_Param::copy_name_info</definition>
+        <argsstring>(const struct AP_Param::Info *info, const struct GroupInfo *ginfo, const struct GroupNesting &amp;group_nesting, uint8_t idx, char *buffer, size_t bufferSize, bool force_scalar=false) const</argsstring>
+        <name>copy_name_info</name>
+        <param>
+          <type>const struct <ref refid="structAP__Param_1_1Info" kindref="compound">AP_Param::Info</ref> *</type>
+          <declname>info</declname>
+        </param>
+        <param>
+          <type>const struct <ref refid="structAP__Param_1_1GroupInfo" kindref="compound">GroupInfo</ref> *</type>
+          <declname>ginfo</declname>
+        </param>
+        <param>
+          <type>const struct <ref refid="structAP__Param_1_1GroupNesting" kindref="compound">GroupNesting</ref> &amp;</type>
+          <declname>group_nesting</declname>
+        </param>
+        <param>
+          <type>uint8_t</type>
+          <declname>idx</declname>
+        </param>
+        <param>
+          <type>char *</type>
+          <declname>buffer</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>bufferSize</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>force_scalar</declname>
+          <defval>false</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Copy the variable&apos;s name, prefixed by any containing group name, to a buffer.</para>
+<para>If the variable has no name, the buffer will contain an empty string.</para>
+<para>Note that if the combination of names is larger than the buffer, the result in the buffer will be truncated.</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>token</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>token giving current variable </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>buffer</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>The destination buffer </para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>bufferSize</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Total size of the destination buffer. </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="308" column="10" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="826" bodyend="850"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1aef8025ccab48c6288b895fc5656ff384" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_Param::copy_name_token</definition>
+        <argsstring>(const ParamToken &amp;token, char *buffer, size_t bufferSize, bool force_scalar=false) const</argsstring>
+        <name>copy_name_token</name>
+        <param>
+          <type>const <ref refid="structAP__Param_1_1ParamToken" kindref="compound">ParamToken</ref> &amp;</type>
+          <declname>token</declname>
+        </param>
+        <param>
+          <type>char *</type>
+          <declname>buffer</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>bufferSize</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>force_scalar</declname>
+          <defval>false</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Copy the variable&apos;s name, prefixed by any containing group name, to a buffer.</para>
+<para>Uses token to look up <ref refid="structAP__Param_1_1Info" kindref="compound">AP_Param::Info</ref> for the variable </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="317" column="10" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="811" bodyend="824"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1afdc8ffa1c4e29c3a535b332a5a6346bd" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_Param::notify</definition>
+        <argsstring>() const</argsstring>
+        <name>notify</name>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Notify <ref refid="classGCS" kindref="compound">GCS</ref> of current parameter value </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="396" column="10" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="1108" bodyend="1131"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1a00d58a1da53daf1234b84e7e5061ce72" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_Param::save_sync</definition>
+        <argsstring>(bool force_save, bool send_to_gcs)</argsstring>
+        <name>save_sync</name>
+        <param>
+          <type>bool</type>
+          <declname>force_save</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>send_to_gcs</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Save the current value of the variable to storage, synchronous API</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>force_save</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>If true then force save even if default</para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+<simplesect kind="return"><para>True if the variable was saved successfully. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="404" column="10" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="1137" bodyend="1243"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1a7dafa445dc17b3238fef6b6787c3948a" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_Param::save</definition>
+        <argsstring>(bool force_save=false)</argsstring>
+        <name>save</name>
+        <param>
+          <type>bool</type>
+          <declname>force_save</declname>
+          <defval>false</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Save the current value of the variable to storage, async interface</para>
+<para><parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>force_save</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>If true then force save even if default </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="414" column="10" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="1248" bodyend="1277"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1acc7389e0ddc7f46347692a18c43a8d80" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_Param::load</definition>
+        <argsstring>(void)</argsstring>
+        <name>load</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Load the variable from EEPROM.</para>
+<para><simplesect kind="return"><para>True if the variable was loaded successfully. </para>
+</simplesect>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="420" column="10" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="1309" bodyend="1369"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1a8e39a797c459da1df94a40bb92e8ea2b" prot="public" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_Param::set_float</definition>
+        <argsstring>(float value, enum ap_var_type var_type)</argsstring>
+        <name>set_float</name>
+        <param>
+          <type>float</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>enum <ref refid="AP__Param_8h_1ad9ca22a1e508dceea20feda89a344f9a" kindref="member">ap_var_type</ref></type>
+          <declname>var_type</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="455" column="10" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="2234" bodyend="2264"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1a515740f82c38439a6699834b449f4b15" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_Param::convert_parameter_width</definition>
+        <argsstring>(ap_var_type old_ptype, float scale_factor=1.0)</argsstring>
+        <name>convert_parameter_width</name>
+        <param>
+          <type><ref refid="AP__Param_8h_1ad9ca22a1e508dceea20feda89a344f9a" kindref="member">ap_var_type</ref></type>
+          <declname>old_ptype</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>scale_factor</declname>
+          <defval>1.0</defval>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="502" column="10" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" bodystart="502" bodyend="504"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1a39e4440056df7f38002bd908901a42aa" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_Param::convert_centi_parameter</definition>
+        <argsstring>(ap_var_type old_ptype)</argsstring>
+        <name>convert_centi_parameter</name>
+        <param>
+          <type><ref refid="AP__Param_8h_1ad9ca22a1e508dceea20feda89a344f9a" kindref="member">ap_var_type</ref></type>
+          <declname>old_ptype</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="505" column="10" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" bodystart="505" bodyend="507"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1a0ab2a37ef11043f0b50b8569174921d1" prot="public" static="no" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_Param::convert_bitmask_parameter_width</definition>
+        <argsstring>(ap_var_type old_ptype)</argsstring>
+        <name>convert_bitmask_parameter_width</name>
+        <param>
+          <type><ref refid="AP__Param_8h_1ad9ca22a1e508dceea20feda89a344f9a" kindref="member">ap_var_type</ref></type>
+          <declname>old_ptype</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="509" column="10" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" bodystart="509" bodyend="511"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1ad12ae5af0cf3c3e1990f4bfa0d089c47" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>float</type>
+        <definition>float AP_Param::cast_to_float</definition>
+        <argsstring>(enum ap_var_type type) const</argsstring>
+        <name>cast_to_float</name>
+        <param>
+          <type>enum <ref refid="AP__Param_8h_1ad9ca22a1e508dceea20feda89a344f9a" kindref="member">ap_var_type</ref></type>
+          <declname>type</declname>
+        </param>
+        <briefdescription>
+<para>cast a variable to a float given its type </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="557" column="29" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="1946" bodyend="1960"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1ada08756cc319a3205e7593c661294c18" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_Param::configured</definition>
+        <argsstring>(void) const</argsstring>
+        <name>configured</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="563" column="10" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="1426" bodyend="1430"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1aeff9ea9a11fd2a9893ee93d901665f6f" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_Param::is_read_only</definition>
+        <argsstring>(void) const</argsstring>
+        <name>is_read_only</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="566" column="10" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="1432" bodyend="1442"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1a43a87a4884b039252fbb1aefa1e34d7d" prot="public" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_Param::allow_set_via_mavlink</definition>
+        <argsstring>(uint16_t flags) const</argsstring>
+        <name>allow_set_via_mavlink</name>
+        <param>
+          <type>uint16_t</type>
+          <declname>flags</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="573" column="10" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="1446" bodyend="1468"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="protected-static-func">
+      <memberdef kind="function" id="classAP__Param_1a7ae462acc51f70f5d6140da016b1c75a" prot="protected" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_Param::add_default</definition>
+        <argsstring>(AP_Param *ap, float v)</argsstring>
+        <name>add_default</name>
+        <param>
+          <type><ref refid="classAP__Param" kindref="compound">AP_Param</ref> *</type>
+          <declname>ap</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>v</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="623" column="17" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="2904" bodyend="2933"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="private-static-func">
+      <memberdef kind="function" id="classAP__Param_1ae072ebef6a2e33123ebc2cc516dd0fa7" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_Param::check_group_info</definition>
+        <argsstring>(const struct GroupInfo *group_info, uint16_t *total_size, uint8_t max_bits, uint8_t prefix_length)</argsstring>
+        <name>check_group_info</name>
+        <param>
+          <type>const struct <ref refid="structAP__Param_1_1GroupInfo" kindref="compound">GroupInfo</ref> *</type>
+          <declname>group_info</declname>
+        </param>
+        <param>
+          <type>uint16_t *</type>
+          <declname>total_size</declname>
+        </param>
+        <param>
+          <type>uint8_t</type>
+          <declname>max_bits</declname>
+        </param>
+        <param>
+          <type>uint8_t</type>
+          <declname>prefix_length</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="693" column="33" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="233" bodyend="281"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1ad7f7c61cd4437ed0dfc2c4e98e280f3c" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_Param::duplicate_key</definition>
+        <argsstring>(uint16_t vindex, uint16_t key)</argsstring>
+        <name>duplicate_key</name>
+        <param>
+          <type>uint16_t</type>
+          <declname>vindex</declname>
+        </param>
+        <param>
+          <type>uint16_t</type>
+          <declname>key</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="695" column="33" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="284" bodyend="294"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1aa8b43d95bca6adbf5497e8102cf73857" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_Param::adjust_group_offset</definition>
+        <argsstring>(uint16_t vindex, const struct GroupInfo &amp;group_info, ptrdiff_t &amp;new_offset)</argsstring>
+        <name>adjust_group_offset</name>
+        <param>
+          <type>uint16_t</type>
+          <declname>vindex</declname>
+        </param>
+        <param>
+          <type>const struct <ref refid="structAP__Param_1_1GroupInfo" kindref="compound">GroupInfo</ref> &amp;</type>
+          <declname>group_info</declname>
+        </param>
+        <param>
+          <type>ptrdiff_t &amp;</type>
+          <declname>new_offset</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="697" column="17" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="411" bodyend="433"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1a1dcc7820ea51e29cfb762387a9212818" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_Param::get_base</definition>
+        <argsstring>(const struct Info &amp;info, ptrdiff_t &amp;base)</argsstring>
+        <name>get_base</name>
+        <param>
+          <type>const struct <ref refid="structAP__Param_1_1Info" kindref="compound">Info</ref> &amp;</type>
+          <declname>info</declname>
+        </param>
+        <param>
+          <type>ptrdiff_t &amp;</type>
+          <declname>base</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="698" column="17" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="438" bodyend="446"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1a69baa95e011c7a8c4a29625c558c5501" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>const struct <ref refid="structAP__Param_1_1GroupInfo" kindref="compound">GroupInfo</ref> *</type>
+        <definition>const struct AP_Param::GroupInfo * AP_Param::get_group_info</definition>
+        <argsstring>(const struct GroupInfo &amp;ginfo)</argsstring>
+        <name>get_group_info</name>
+        <param>
+          <type>const struct <ref refid="structAP__Param_1_1GroupInfo" kindref="compound">GroupInfo</ref> &amp;</type>
+          <declname>ginfo</declname>
+        </param>
+        <briefdescription>
+<para>get group_info pointer based on flags </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="701" column="33" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="299" bodyend="305"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1a16b6e877675ec1b0b9417d03300c5fe1" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>const struct <ref refid="structAP__Param_1_1GroupInfo" kindref="compound">GroupInfo</ref> *</type>
+        <definition>const struct AP_Param::GroupInfo * AP_Param::get_group_info</definition>
+        <argsstring>(const struct Info &amp;ginfo)</argsstring>
+        <name>get_group_info</name>
+        <param>
+          <type>const struct <ref refid="structAP__Param_1_1Info" kindref="compound">Info</ref> &amp;</type>
+          <declname>ginfo</declname>
+        </param>
+        <briefdescription>
+<para>get group_info pointer based on flags </para>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="704" column="33" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="310" bodyend="316"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1a681a15cfdd0c27cac69b2a26628e2a8c" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>const struct <ref refid="structAP__Param_1_1Info" kindref="compound">Info</ref> *</type>
+        <definition>const struct AP_Param::Info * AP_Param::find_by_header_group</definition>
+        <argsstring>(struct Param_header phdr, void **ptr, uint16_t vindex, const struct GroupInfo *group_info, uint32_t group_base, uint8_t group_shift, ptrdiff_t group_offset)</argsstring>
+        <name>find_by_header_group</name>
+        <param>
+          <type>struct <ref refid="structAP__Param_1_1Param__header" kindref="compound">Param_header</ref></type>
+          <declname>phdr</declname>
+        </param>
+        <param>
+          <type>void **</type>
+          <declname>ptr</declname>
+        </param>
+        <param>
+          <type>uint16_t</type>
+          <declname>vindex</declname>
+        </param>
+        <param>
+          <type>const struct <ref refid="structAP__Param_1_1GroupInfo" kindref="compound">GroupInfo</ref> *</type>
+          <declname>group_info</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>group_base</declname>
+        </param>
+        <param>
+          <type>uint8_t</type>
+          <declname>group_shift</declname>
+        </param>
+        <param>
+          <type>ptrdiff_t</type>
+          <declname>group_offset</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="726" column="30" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="459" bodyend="506"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1a12ecf37b37b5bb3f4c2d43b8ac382a9a" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>const struct <ref refid="structAP__Param_1_1Info" kindref="compound">Info</ref> *</type>
+        <definition>const struct AP_Param::Info * AP_Param::find_by_header</definition>
+        <argsstring>(struct Param_header phdr, void **ptr)</argsstring>
+        <name>find_by_header</name>
+        <param>
+          <type>struct <ref refid="structAP__Param_1_1Param__header" kindref="compound">Param_header</ref></type>
+          <declname>phdr</declname>
+        </param>
+        <param>
+          <type>void **</type>
+          <declname>ptr</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="733" column="30" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="510" bodyend="539"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1a6d02e2c94f578782f8f68ef0fec7a43d" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classAP__Param" kindref="compound">AP_Param</ref> *</type>
+        <definition>AP_Param * AP_Param::find_group</definition>
+        <argsstring>(const char *name, uint16_t vindex, ptrdiff_t group_offset, const struct GroupInfo *group_info, enum ap_var_type *ptype)</argsstring>
+        <name>find_group</name>
+        <param>
+          <type>const char *</type>
+          <declname>name</declname>
+        </param>
+        <param>
+          <type>uint16_t</type>
+          <declname>vindex</declname>
+        </param>
+        <param>
+          <type>ptrdiff_t</type>
+          <declname>group_offset</declname>
+        </param>
+        <param>
+          <type>const struct <ref refid="structAP__Param_1_1GroupInfo" kindref="compound">GroupInfo</ref> *</type>
+          <declname>group_info</declname>
+        </param>
+        <param>
+          <type>enum <ref refid="AP__Param_8h_1ad9ca22a1e508dceea20feda89a344f9a" kindref="member">ap_var_type</ref> *</type>
+          <declname>ptype</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="740" column="32" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="854" bodyend="912"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1ad46ced7803eebf255a2ec2343b542ae7" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_Param::write_sentinel</definition>
+        <argsstring>(uint16_t ofs)</argsstring>
+        <name>write_sentinel</name>
+        <param>
+          <type>uint16_t</type>
+          <declname>ofs</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="746" column="33" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="165" bodyend="173"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1a292ed97cd29eb839a301d85690d125bd" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>uint16_t</type>
+        <definition>uint16_t AP_Param::get_key</definition>
+        <argsstring>(const Param_header &amp;phdr)</argsstring>
+        <name>get_key</name>
+        <param>
+          <type>const <ref refid="structAP__Param_1_1Param__header" kindref="compound">Param_header</ref> &amp;</type>
+          <declname>phdr</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="747" column="33" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="722" bodyend="725"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1a0d927132804c19fa222b1fcb871e7009" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_Param::set_key</definition>
+        <argsstring>(Param_header &amp;phdr, uint16_t key)</argsstring>
+        <name>set_key</name>
+        <param>
+          <type><ref refid="structAP__Param_1_1Param__header" kindref="compound">Param_header</ref> &amp;</type>
+          <declname>phdr</declname>
+        </param>
+        <param>
+          <type>uint16_t</type>
+          <declname>key</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="748" column="33" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="730" bodyend="734"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1a20f0586925e8b7829756ece8f5b5ed46" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_Param::is_sentinel</definition>
+        <argsstring>(const Param_header &amp;phrd)</argsstring>
+        <name>is_sentinel</name>
+        <param>
+          <type>const <ref refid="structAP__Param_1_1Param__header" kindref="compound">Param_header</ref> &amp;</type>
+          <declname>phrd</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="749" column="33" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="739" bodyend="756"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1aa416fb587f072ed8d8039168d122ecb4" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_Param::scan</definition>
+        <argsstring>(const struct Param_header *phdr, uint16_t *pofs)</argsstring>
+        <name>scan</name>
+        <param>
+          <type>const struct <ref refid="structAP__Param_1_1Param__header" kindref="compound">Param_header</ref> *</type>
+          <declname>phdr</declname>
+        </param>
+        <param>
+          <type>uint16_t *</type>
+          <declname>pofs</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="750" column="33" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="763" bodyend="787"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1a6522413a505d2cc1fec14e2a735bb4ac" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_Param::eeprom_write_check</definition>
+        <argsstring>(const void *ptr, uint16_t ofs, uint8_t size)</argsstring>
+        <name>eeprom_write_check</name>
+        <param>
+          <type>const void *</type>
+          <declname>ptr</declname>
+        </param>
+        <param>
+          <type>uint16_t</type>
+          <declname>ofs</declname>
+        </param>
+        <param>
+          <type>uint8_t</type>
+          <declname>size</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="753" column="33" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="154" bodyend="160"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1acde50b6329cf5ed211f361d1b7d551ff" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type><ref refid="classAP__Param" kindref="compound">AP_Param</ref> *</type>
+        <definition>AP_Param * AP_Param::next_group</definition>
+        <argsstring>(const uint16_t vindex, const struct GroupInfo *group_info, bool *found_current, const uint32_t group_base, const uint8_t group_shift, const ptrdiff_t group_offset, ParamToken *token, enum ap_var_type *ptype, bool skip_disabled, float *default_val)</argsstring>
+        <name>next_group</name>
+        <param>
+          <type>const uint16_t</type>
+          <declname>vindex</declname>
+        </param>
+        <param>
+          <type>const struct <ref refid="structAP__Param_1_1GroupInfo" kindref="compound">GroupInfo</ref> *</type>
+          <declname>group_info</declname>
+        </param>
+        <param>
+          <type>bool *</type>
+          <declname>found_current</declname>
+        </param>
+        <param>
+          <type>const uint32_t</type>
+          <declname>group_base</declname>
+        </param>
+        <param>
+          <type>const uint8_t</type>
+          <declname>group_shift</declname>
+        </param>
+        <param>
+          <type>const ptrdiff_t</type>
+          <declname>group_offset</declname>
+        </param>
+        <param>
+          <type><ref refid="structAP__Param_1_1ParamToken" kindref="compound">ParamToken</ref> *</type>
+          <declname>token</declname>
+        </param>
+        <param>
+          <type>enum <ref refid="AP__Param_8h_1ad9ca22a1e508dceea20feda89a344f9a" kindref="member">ap_var_type</ref> *</type>
+          <declname>ptype</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>skip_disabled</declname>
+        </param>
+        <param>
+          <type>float *</type>
+          <declname>default_val</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>Returns the next variable in a group, recursing into groups as needed </para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="757" column="32" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="1762" bodyend="1857"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1ad825e45ce78bb289dc66b9abd879234f" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>float</type>
+        <definition>float AP_Param::get_default_value</definition>
+        <argsstring>(const AP_Param *object_ptr, const struct GroupInfo &amp;info)</argsstring>
+        <name>get_default_value</name>
+        <param>
+          <type>const <ref refid="classAP__Param" kindref="compound">AP_Param</ref> *</type>
+          <declname>object_ptr</declname>
+        </param>
+        <param>
+          <type>const struct <ref refid="structAP__Param_1_1GroupInfo" kindref="compound">GroupInfo</ref> &amp;</type>
+          <declname>info</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="770" column="18" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="2612" bodyend="2623"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1a4b36e763d3c44a79b1e6eef80163e384" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>float</type>
+        <definition>float AP_Param::get_default_value</definition>
+        <argsstring>(const AP_Param *object_ptr, const struct Info &amp;info)</argsstring>
+        <name>get_default_value</name>
+        <param>
+          <type>const <ref refid="classAP__Param" kindref="compound">AP_Param</ref> *</type>
+          <declname>object_ptr</declname>
+        </param>
+        <param>
+          <type>const struct <ref refid="structAP__Param_1_1Info" kindref="compound">Info</ref> &amp;</type>
+          <declname>info</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="771" column="18" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="2625" bodyend="2636"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1a5c3b89da059fd85b51ae8dd132298e87" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_Param::parse_param_line</definition>
+        <argsstring>(char *line, char **vname, float &amp;value, bool &amp;read_only)</argsstring>
+        <name>parse_param_line</name>
+        <param>
+          <type>char *</type>
+          <declname>line</declname>
+        </param>
+        <param>
+          <type>char **</type>
+          <declname>vname</declname>
+        </param>
+        <param>
+          <type>float &amp;</type>
+          <declname>value</declname>
+        </param>
+        <param>
+          <type>bool &amp;</type>
+          <declname>read_only</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="773" column="17" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="2270" bodyend="2312"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1a0a000ec3f57e6b5d36c7f5be2b5308c6" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AP_Param::count_defaults_in_file</definition>
+        <argsstring>(const char *filename, uint16_t &amp;num_defaults)</argsstring>
+        <name>count_defaults_in_file</name>
+        <param>
+          <type>const char *</type>
+          <declname>filename</declname>
+        </param>
+        <param>
+          <type>uint16_t &amp;</type>
+          <declname>num_defaults</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="778" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1ab943ce4b1f5e4e56aa9c69f918a2f945" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AP_Param::count_param_defaults</definition>
+        <argsstring>(const volatile char *ptr, int32_t length, uint16_t &amp;count)</argsstring>
+        <name>count_param_defaults</name>
+        <param>
+          <type>const volatile char *</type>
+          <declname>ptr</declname>
+        </param>
+        <param>
+          <type>int32_t</type>
+          <declname>length</declname>
+        </param>
+        <param>
+          <type>uint16_t &amp;</type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="779" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1a0944d61c1f5abc5310cc32fb366d409d" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AP_Param::read_param_defaults_file</definition>
+        <argsstring>(const char *filename, bool last_pass, uint16_t &amp;idx)</argsstring>
+        <name>read_param_defaults_file</name>
+        <param>
+          <type>const char *</type>
+          <declname>filename</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>last_pass</declname>
+        </param>
+        <param>
+          <type>uint16_t &amp;</type>
+          <declname>idx</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="780" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1a67ba06acf17bbd332aba80a7d0d9f454" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AP_Param::load_defaults_file_from_filesystem</definition>
+        <argsstring>(const char *filename, bool lastpass)</argsstring>
+        <name>load_defaults_file_from_filesystem</name>
+        <param>
+          <type>const char *</type>
+          <declname>filename</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>lastpass</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="783" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1a92d7dd32c31f66afe6440b6a8b944319" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AP_Param::load_defaults_file_from_romfs</definition>
+        <argsstring>(const char *filename, bool lastpass)</argsstring>
+        <name>load_defaults_file_from_romfs</name>
+        <param>
+          <type>const char *</type>
+          <declname>filename</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>lastpass</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="785" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1ac0b088767ba4584c1cafe4c7b27a8816" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AP_Param::load_param_defaults</definition>
+        <argsstring>(const volatile char *ptr, int32_t length, bool last_pass)</argsstring>
+        <name>load_param_defaults</name>
+        <param>
+          <type>const volatile char *</type>
+          <declname>ptr</declname>
+        </param>
+        <param>
+          <type>int32_t</type>
+          <declname>length</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>last_pass</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="788" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1a452c2a677727fd747bf7018f1cb2cc9c" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>static bool AP_Param::count_embedded_param_defaults</definition>
+        <argsstring>(uint16_t &amp;count)</argsstring>
+        <name>count_embedded_param_defaults</name>
+        <param>
+          <type>uint16_t &amp;</type>
+          <declname>count</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="793" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1aa2e0c1805fcdfbf18f46df2089fbe6dc" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>static void AP_Param::load_embedded_param_defaults</definition>
+        <argsstring>(bool last_pass)</argsstring>
+        <name>load_embedded_param_defaults</name>
+        <param>
+          <type>bool</type>
+          <declname>last_pass</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="794" column="17"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1a3200217e08f429f1b6c29c64138fe3a3" prot="private" static="yes" const="no" explicit="no" inline="yes" virt="non-virtual">
+        <type>const struct <ref refid="structAP__Param_1_1Info" kindref="compound">Info</ref> &amp;</type>
+        <definition>static const struct Info&amp; AP_Param::var_info</definition>
+        <argsstring>(uint16_t i)</argsstring>
+        <name>var_info</name>
+        <param>
+          <type>uint16_t</type>
+          <declname>i</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="831" column="28" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" bodystart="831" bodyend="833"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1af948e0c54ef5c3791b51dd28e87aedb0" prot="private" static="yes" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_Param::check_default</definition>
+        <argsstring>(AP_Param *ap, float *default_value)</argsstring>
+        <name>check_default</name>
+        <param>
+          <type><ref refid="classAP__Param" kindref="compound">AP_Param</ref> *</type>
+          <declname>ap</declname>
+        </param>
+        <param>
+          <type>float *</type>
+          <declname>default_value</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="875" column="17" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="2889" bodyend="2902"/>
+      </memberdef>
+      </sectiondef>
+      <sectiondef kind="private-func">
+      <memberdef kind="function" id="classAP__Param_1a6236c6d05bc7342b57cf69a21d9afd48" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>const struct <ref refid="structAP__Param_1_1Info" kindref="compound">Info</ref> *</type>
+        <definition>const struct AP_Param::Info * AP_Param::find_var_info_group</definition>
+        <argsstring>(const struct GroupInfo *group_info, uint16_t vindex, uint32_t group_base, uint8_t group_shift, ptrdiff_t group_offset, uint32_t *group_element, const struct GroupInfo *&amp;group_ret, struct GroupNesting &amp;group_nesting, uint8_t *idx) const</argsstring>
+        <name>find_var_info_group</name>
+        <param>
+          <type>const struct <ref refid="structAP__Param_1_1GroupInfo" kindref="compound">GroupInfo</ref> *</type>
+          <declname>group_info</declname>
+        </param>
+        <param>
+          <type>uint16_t</type>
+          <declname>vindex</declname>
+        </param>
+        <param>
+          <type>uint32_t</type>
+          <declname>group_base</declname>
+        </param>
+        <param>
+          <type>uint8_t</type>
+          <declname>group_shift</declname>
+        </param>
+        <param>
+          <type>ptrdiff_t</type>
+          <declname>group_offset</declname>
+        </param>
+        <param>
+          <type>uint32_t *</type>
+          <declname>group_element</declname>
+        </param>
+        <param>
+          <type>const struct <ref refid="structAP__Param_1_1GroupInfo" kindref="compound">GroupInfo</ref> *&amp;</type>
+          <declname>group_ret</declname>
+        </param>
+        <param>
+          <type>struct <ref refid="structAP__Param_1_1GroupNesting" kindref="compound">GroupNesting</ref> &amp;</type>
+          <declname>group_nesting</declname>
+        </param>
+        <param>
+          <type>uint8_t *</type>
+          <declname>idx</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="706" column="30" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="542" bodyend="610"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1a262ff617d4da618000056ee0766297a9" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>const struct <ref refid="structAP__Param_1_1Info" kindref="compound">Info</ref> *</type>
+        <definition>const struct AP_Param::Info * AP_Param::find_var_info</definition>
+        <argsstring>(uint32_t *group_element, const struct GroupInfo *&amp;group_ret, struct GroupNesting &amp;group_nesting, uint8_t *idx) const</argsstring>
+        <name>find_var_info</name>
+        <param>
+          <type>uint32_t *</type>
+          <declname>group_element</declname>
+        </param>
+        <param>
+          <type>const struct <ref refid="structAP__Param_1_1GroupInfo" kindref="compound">GroupInfo</ref> *&amp;</type>
+          <declname>group_ret</declname>
+        </param>
+        <param>
+          <type>struct <ref refid="structAP__Param_1_1GroupNesting" kindref="compound">GroupNesting</ref> &amp;</type>
+          <declname>group_nesting</declname>
+        </param>
+        <param>
+          <type>uint8_t *</type>
+          <declname>idx</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="716" column="30" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="613" bodyend="652"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1a51370aea2e46d709680f6475f5f3e7e5" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>const struct <ref refid="structAP__Param_1_1Info" kindref="compound">Info</ref> *</type>
+        <definition>const struct AP_Param::Info * AP_Param::find_var_info_token</definition>
+        <argsstring>(const ParamToken &amp;token, uint32_t *group_element, const struct GroupInfo *&amp;group_ret, struct GroupNesting &amp;group_nesting, uint8_t *idx) const</argsstring>
+        <name>find_var_info_token</name>
+        <param>
+          <type>const <ref refid="structAP__Param_1_1ParamToken" kindref="compound">ParamToken</ref> &amp;</type>
+          <declname>token</declname>
+        </param>
+        <param>
+          <type>uint32_t *</type>
+          <declname>group_element</declname>
+        </param>
+        <param>
+          <type>const struct <ref refid="structAP__Param_1_1GroupInfo" kindref="compound">GroupInfo</ref> *&amp;</type>
+          <declname>group_ret</declname>
+        </param>
+        <param>
+          <type>struct <ref refid="structAP__Param_1_1GroupNesting" kindref="compound">GroupNesting</ref> &amp;</type>
+          <declname>group_nesting</declname>
+        </param>
+        <param>
+          <type>uint8_t *</type>
+          <declname>idx</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="721" column="21" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="656" bodyend="695"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1a3d68d0bc512eb4c0d213119605dca549" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_Param::add_vector3f_suffix</definition>
+        <argsstring>(char *buffer, size_t buffer_size, uint8_t idx) const</argsstring>
+        <name>add_vector3f_suffix</name>
+        <param>
+          <type>char *</type>
+          <declname>buffer</declname>
+        </param>
+        <param>
+          <type>size_t</type>
+          <declname>buffer_size</declname>
+        </param>
+        <param>
+          <type>uint8_t</type>
+          <declname>idx</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+<para>add a _X, _Y, _Z suffix to the name of a Vector3f element <parameterlist kind="param"><parameteritem>
+<parameternamelist>
+<parametername>buffer</parametername>
+</parameternamelist>
+<parameterdescription>
+<para></para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>buffer_size</parametername>
+</parameternamelist>
+<parameterdescription>
+<para></para>
+</parameterdescription>
+</parameteritem>
+<parameteritem>
+<parameternamelist>
+<parametername>idx</parametername>
+</parameternamelist>
+<parameterdescription>
+<para>Suffix: 0 --&gt; _X; 1 --&gt; _Y; 2 --&gt; _Z; (other --&gt; undefined) </para>
+</parameterdescription>
+</parameteritem>
+</parameterlist>
+</para>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="736" column="33" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="795" bodyend="805"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1a791fd4e92df2597815723f0a291bef02" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_Param::configured_in_defaults_file</definition>
+        <argsstring>(bool &amp;read_only) const</argsstring>
+        <name>configured_in_defaults_file</name>
+        <param>
+          <type>bool &amp;</type>
+          <declname>read_only</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="797" column="10" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="1401" bodyend="1424"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1af2183e20ccd40e1642a7ced4e9667667" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_Param::configured_in_storage</definition>
+        <argsstring>(void) const</argsstring>
+        <name>configured_in_storage</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="800" column="10" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="1371" bodyend="1399"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1afba6df2010e9dad88afbb4ccbd1e03db" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>bool</type>
+        <definition>bool AP_Param::_convert_parameter_width</definition>
+        <argsstring>(ap_var_type old_ptype, float scale_factor, bool bitmask)</argsstring>
+        <name>_convert_parameter_width</name>
+        <param>
+          <type><ref refid="AP__Param_8h_1ad9ca22a1e508dceea20feda89a344f9a" kindref="member">ap_var_type</ref></type>
+          <declname>old_ptype</declname>
+        </param>
+        <param>
+          <type>float</type>
+          <declname>scale_factor</declname>
+        </param>
+        <param>
+          <type>bool</type>
+          <declname>bitmask</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="807" column="10" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="2140" bodyend="2229"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1a318d6cfc51013432dd40558ca6ee7e78" prot="private" static="no" const="yes" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_Param::send_parameter</definition>
+        <argsstring>(const char *name, enum ap_var_type param_header_type, uint8_t idx) const</argsstring>
+        <name>send_parameter</name>
+        <param>
+          <type>const char *</type>
+          <declname>name</declname>
+        </param>
+        <param>
+          <type>enum <ref refid="AP__Param_8h_1ad9ca22a1e508dceea20feda89a344f9a" kindref="member">ap_var_type</ref></type>
+          <declname>param_header_type</declname>
+        </param>
+        <param>
+          <type>uint8_t</type>
+          <declname>idx</declname>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="810" column="10" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="2639" bodyend="2672"/>
+      </memberdef>
+      <memberdef kind="function" id="classAP__Param_1a9c137901874e840a3e6e593e51bb53cd" prot="private" static="no" const="no" explicit="no" inline="no" virt="non-virtual">
+        <type>void</type>
+        <definition>void AP_Param::save_io_handler</definition>
+        <argsstring>(void)</argsstring>
+        <name>save_io_handler</name>
+        <param>
+          <type>void</type>
+        </param>
+        <briefdescription>
+        </briefdescription>
+        <detaileddescription>
+        </detaileddescription>
+        <inbodydescription>
+        </inbodydescription>
+        <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="866" column="10" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.cpp" bodystart="1282" bodyend="1292"/>
+      </memberdef>
+      </sectiondef>
+    <briefdescription>
+    </briefdescription>
+    <detaileddescription>
+<para>Base class for variables.</para>
+<para>Provides naming and lookup services for variables. </para>
+    </detaileddescription>
+    <inheritancegraph>
+      <node id="3">
+        <label>AP_ParamT&lt; float, AP_PARAM_FLOAT &gt;</label>
+        <link refid="classAP__ParamT_3_01float_00_01AP__PARAM__FLOAT_01_4"/>
+        <childnode refid="2" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="5">
+        <label>AP_ParamT&lt; T, PT &gt;</label>
+        <link refid="classAP__ParamT"/>
+        <childnode refid="4" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="1">
+        <label>AP_Param</label>
+        <link refid="classAP__Param"/>
+      </node>
+      <node id="2">
+        <label>AP_ParamTBase&lt; float, AP_PARAM_FLOAT &gt;</label>
+        <link refid="classAP__ParamTBase"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>AP_ParamV&lt; T, PT &gt;</label>
+        <link refid="classAP__ParamV"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+      <node id="4">
+        <label>AP_ParamTBase&lt; T, PT &gt;</label>
+        <link refid="classAP__ParamTBase"/>
+        <childnode refid="1" relation="public-inheritance">
+        </childnode>
+      </node>
+    </inheritancegraph>
+    <collaborationgraph>
+      <node id="4">
+        <label>AP_Param::GroupInfo</label>
+        <link refid="structAP__Param_1_1GroupInfo"/>
+        <childnode refid="4" relation="usage">
+          <edgelabel>group_info</edgelabel>
+          <edgelabel>group_info_ptr</edgelabel>
+        </childnode>
+      </node>
+      <node id="5">
+        <label>AP_Param::param_override</label>
+        <link refid="structAP__Param_1_1param__override"/>
+        <childnode refid="1" relation="usage">
+          <edgelabel>object_ptr</edgelabel>
+        </childnode>
+      </node>
+      <node id="1">
+        <label>AP_Param</label>
+        <link refid="classAP__Param"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>default_list</edgelabel>
+        </childnode>
+        <childnode refid="3" relation="usage">
+          <edgelabel>_var_info</edgelabel>
+        </childnode>
+        <childnode refid="1" relation="usage">
+          <edgelabel>_singleton</edgelabel>
+        </childnode>
+        <childnode refid="5" relation="usage">
+          <edgelabel>param_overrides</edgelabel>
+        </childnode>
+      </node>
+      <node id="2">
+        <label>AP_Param::defaults_list</label>
+        <link refid="structAP__Param_1_1defaults__list"/>
+        <childnode refid="2" relation="usage">
+          <edgelabel>next</edgelabel>
+        </childnode>
+        <childnode refid="1" relation="usage">
+          <edgelabel>ap</edgelabel>
+        </childnode>
+      </node>
+      <node id="3">
+        <label>AP_Param::Info</label>
+        <link refid="structAP__Param_1_1Info"/>
+        <childnode refid="4" relation="usage">
+          <edgelabel>group_info</edgelabel>
+          <edgelabel>group_info_ptr</edgelabel>
+        </childnode>
+      </node>
+    </collaborationgraph>
+    <location file="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" line="200" column="1" bodyfile="/home/ywm/ardupilot/libraries/AP_Param/AP_Param.h" bodystart="201" bodyend="878"/>
+    <listofallmembers>
+      <member refid="classAP__Param_1afba6df2010e9dad88afbb4ccbd1e03db" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>_convert_parameter_width</name></member>
+      <member refid="classAP__Param_1a5c89986e2c7b70ca9faa55fa34487956" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>_count_marker</name></member>
+      <member refid="classAP__Param_1a4e81de10838f6f4e2b654727e30203db" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>_count_marker_done</name></member>
+      <member refid="classAP__Param_1a00747751df8b073aafce21af31f5fc9a" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>_count_sem</name></member>
+      <member refid="classAP__Param_1ab1b4f2dd58e30b9baaa3cadee0168da8" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>_frame_type_flags</name></member>
+      <member refid="classAP__Param_1a86cad5a37a5bc3fd4839a6f86f20becf" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>_group_bits</name></member>
+      <member refid="classAP__Param_1a0370a4fb9960399f277d3c2e6d802733" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>_group_level_shift</name></member>
+      <member refid="classAP__Param_1ac483727d79b70fbaa288d017069cc3d7" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>_hide_disabled_groups</name></member>
+      <member refid="classAP__Param_1a3b242da463d8a82fbb0eefcfbdc474bc" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>_num_vars</name></member>
+      <member refid="classAP__Param_1a7debe51ad3b32841a6cc799d7debdec7" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>_parameter_count</name></member>
+      <member refid="classAP__Param_1a681590aad7da05a0a38f38e408356f7b" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>_sentinel_group</name></member>
+      <member refid="classAP__Param_1ac03ec4b34dce183496d1934841a52d4c" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>_sentinel_key</name></member>
+      <member refid="classAP__Param_1aed00b6d4f6328c7ed24daa3e4a3c6465" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>_sentinel_type</name></member>
+      <member refid="classAP__Param_1a9813f346572dded6abf5d5224cfb4cc0" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>_singleton</name></member>
+      <member refid="classAP__Param_1adfdd76b9b1eadd87f6e0752afa5008f6" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>_storage</name></member>
+      <member refid="classAP__Param_1a895c87a8c9db5675d1e42f1dc30327d6" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>_storage_bak</name></member>
+      <member refid="classAP__Param_1a52741b2d0175669af7dd30c582e585e0" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>_var_info</name></member>
+      <member refid="classAP__Param_1a7ae462acc51f70f5d6140da016b1c75a" prot="protected" virt="non-virtual"><scope>AP_Param</scope><name>add_default</name></member>
+      <member refid="classAP__Param_1a3d68d0bc512eb4c0d213119605dca549" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>add_vector3f_suffix</name></member>
+      <member refid="classAP__Param_1aa8b43d95bca6adbf5497e8102cf73857" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>adjust_group_offset</name></member>
+      <member refid="classAP__Param_1a43a87a4884b039252fbb1aefa1e34d7d" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>allow_set_via_mavlink</name></member>
+      <member refid="classAP__Param_1a3a9dcd30ce45afcca72e2687980cf238" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>AP_Param</name></member>
+      <member refid="classAP__Param_1ad3c0e2e65fbfe7fbd09900b23f2c18e3" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>AP_Param</name></member>
+      <member refid="classAP__Param_1ad12ae5af0cf3c3e1990f4bfa0d089c47" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>cast_to_float</name></member>
+      <member refid="classAP__Param_1af948e0c54ef5c3791b51dd28e87aedb0" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>check_default</name></member>
+      <member refid="classAP__Param_1af535cde8cb54b9c361e199b2161980e7" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>check_frame_type</name></member>
+      <member refid="classAP__Param_1ae072ebef6a2e33123ebc2cc516dd0fa7" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>check_group_info</name></member>
+      <member refid="classAP__Param_1a302bc90e169dc8b9da53a8834e17e539" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>check_var_info</name></member>
+      <member refid="classAP__Param_1ada08756cc319a3205e7593c661294c18" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>configured</name></member>
+      <member refid="classAP__Param_1a791fd4e92df2597815723f0a291bef02" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>configured_in_defaults_file</name></member>
+      <member refid="classAP__Param_1af2183e20ccd40e1642a7ced4e9667667" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>configured_in_storage</name></member>
+      <member refid="classAP__Param_1a0ab2a37ef11043f0b50b8569174921d1" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>convert_bitmask_parameter_width</name></member>
+      <member refid="classAP__Param_1a39e4440056df7f38002bd908901a42aa" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>convert_centi_parameter</name></member>
+      <member refid="classAP__Param_1aed8e1906246f0fd70c9a74a03ead772c" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>convert_class</name></member>
+      <member refid="classAP__Param_1af3e53adc581e377a619c72d8993bb398aad41110b6b8762c01a081fe9532d905b" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>CONVERT_FLAG_FORCE</name></member>
+      <member refid="classAP__Param_1af3e53adc581e377a619c72d8993bb398a6bba41f9b2607ba13cbc7e9d2af77ce1" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>CONVERT_FLAG_REVERSE</name></member>
+      <member refid="classAP__Param_1af7de5ba6240d13065d84c8122f7de6ca" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>convert_g2_objects</name></member>
+      <member refid="classAP__Param_1a654a77016ef0dadc5426cbeda0c70662" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>convert_old_parameter</name></member>
+      <member refid="classAP__Param_1ab0fc2976026f41763aa102cd2e67fbb0" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>convert_old_parameters</name></member>
+      <member refid="classAP__Param_1a3238bb83904d0abba1667c71c2d377d3" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>convert_old_parameters_scaled</name></member>
+      <member refid="classAP__Param_1a515740f82c38439a6699834b449f4b15" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>convert_parameter_width</name></member>
+      <member refid="classAP__Param_1a42384b18d0008442985a90201a9c334f" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>convert_toplevel_objects</name></member>
+      <member refid="classAP__Param_1a7ea9a0b102caf76cfcf7b7c6b39d26b2" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>copy_name_info</name></member>
+      <member refid="classAP__Param_1aef8025ccab48c6288b895fc5656ff384" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>copy_name_token</name></member>
+      <member refid="classAP__Param_1a0a000ec3f57e6b5d36c7f5be2b5308c6" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>count_defaults_in_file</name></member>
+      <member refid="classAP__Param_1a452c2a677727fd747bf7018f1cb2cc9c" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>count_embedded_param_defaults</name></member>
+      <member refid="classAP__Param_1ab943ce4b1f5e4e56aa9c69f918a2f945" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>count_param_defaults</name></member>
+      <member refid="classAP__Param_1a0819a26c7b80edb7a245036d1303cc75" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>count_parameters</name></member>
+      <member refid="classAP__Param_1af344002c9fe78380fbcfaa0b1e4f25ff" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>default_list</name></member>
+      <member refid="classAP__Param_1addeb53bb442ad1ab602289b882773f0a" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>done_all_default_params</name></member>
+      <member refid="classAP__Param_1ad7f7c61cd4437ed0dfc2c4e98e280f3c" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>duplicate_key</name></member>
+      <member refid="classAP__Param_1a2837742da3f69c16b6dc40d657ca75d5" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>eeprom_full</name></member>
+      <member refid="classAP__Param_1a6522413a505d2cc1fec14e2a735bb4ac" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>eeprom_write_check</name></member>
+      <member refid="classAP__Param_1a4a86ea5356adc75cd1cf80ec01f0dfa8" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>erase_all</name></member>
+      <member refid="classAP__Param_1a6ad46b205eda30d7723692e545ff43c8" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>find</name></member>
+      <member refid="classAP__Param_1a12ecf37b37b5bb3f4c2d43b8ac382a9a" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>find_by_header</name></member>
+      <member refid="classAP__Param_1a681a15cfdd0c27cac69b2a26628e2a8c" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>find_by_header_group</name></member>
+      <member refid="classAP__Param_1acab771c52831e63c3985007ff9f59330" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>find_by_index</name></member>
+      <member refid="classAP__Param_1a77eb057f369c0758d6b07156d653679f" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>find_by_name</name></member>
+      <member refid="classAP__Param_1a6d02e2c94f578782f8f68ef0fec7a43d" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>find_group</name></member>
+      <member refid="classAP__Param_1ae37c408fb6a06737f2010ef54f7df704" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>find_key_by_pointer</name></member>
+      <member refid="classAP__Param_1aa15dd4117be49f3d129f4c3c1799644b" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>find_key_by_pointer_group</name></member>
+      <member refid="classAP__Param_1a857c14c819b6d550957d0f9c56c379d0" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>find_old_parameter</name></member>
+      <member refid="classAP__Param_1a97a7b5f898c84c99cb57c76d4ddc870c" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>find_top_level_key_by_pointer</name></member>
+      <member refid="classAP__Param_1a262ff617d4da618000056ee0766297a9" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>find_var_info</name></member>
+      <member refid="classAP__Param_1a6236c6d05bc7342b57cf69a21d9afd48" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>find_var_info_group</name></member>
+      <member refid="classAP__Param_1a51370aea2e46d709680f6475f5f3e7e5" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>find_var_info_token</name></member>
+      <member refid="classAP__Param_1afe067264fc7cbb506e167509c22925ee" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>first</name></member>
+      <member refid="classAP__Param_1a148701a80b7a045d03afe890265fcbfd" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>flush</name></member>
+      <member refid="classAP__Param_1af71da19677d3ead309cbd69de9fee203" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>get</name></member>
+      <member refid="classAP__Param_1a1dcc7820ea51e29cfb762387a9212818" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>get_base</name></member>
+      <member refid="classAP__Param_1ad825e45ce78bb289dc66b9abd879234f" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>get_default_value</name></member>
+      <member refid="classAP__Param_1a4b36e763d3c44a79b1e6eef80163e384" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>get_default_value</name></member>
+      <member refid="classAP__Param_1abf8c94e91de30c4fcd20053e2b4e5c61" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>get_eeprom_full</name></member>
+      <member refid="classAP__Param_1a69baa95e011c7a8c4a29625c558c5501" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>get_group_info</name></member>
+      <member refid="classAP__Param_1a16b6e877675ec1b0b9417d03300c5fe1" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>get_group_info</name></member>
+      <member refid="classAP__Param_1a292ed97cd29eb839a301d85690d125bd" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>get_key</name></member>
+      <member refid="classAP__Param_1a7d77565ab07a7562f6ea1c3faf48fbc2" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>get_param_by_index</name></member>
+      <member refid="classAP__Param_1a5433bb535f1d9d6fffadedd189d3db98" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>get_persistent_key</name></member>
+      <member refid="classAP__Param_1a4b7f04222ad75deec008e865328c6d3f" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>get_singleton</name></member>
+      <member refid="classAP__Param_1a90f6be43b427d44475380211164f8292" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>group_id</name></member>
+      <member refid="classAP__Param_1af14eb5cbdfdabe644a526a181927de38" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>initialised</name></member>
+      <member refid="classAP__Param_1a38457dc775a3bbf8f9ae54cc0b35d3a6" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>invalidate_count</name></member>
+      <member refid="classAP__Param_1aeff9ea9a11fd2a9893ee93d901665f6f" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>is_read_only</name></member>
+      <member refid="classAP__Param_1a20f0586925e8b7829756ece8f5b5ed46" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>is_sentinel</name></member>
+      <member refid="classAP__Param_1ad231f509c710095f7faa1c6f0d40c9e6" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>k_EEPROM_magic0</name></member>
+      <member refid="classAP__Param_1a2a97874ec99c27b4f45cee2c0f8c711b" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>k_EEPROM_magic1</name></member>
+      <member refid="classAP__Param_1a65d7aa9104b38466ee5c519a2535ee96" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>k_EEPROM_revision</name></member>
+      <member refid="classAP__Param_1acc7389e0ddc7f46347692a18c43a8d80" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>load</name></member>
+      <member refid="classAP__Param_1afee4aee9498a8f9cbeb665a0016c4e11" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>load_all</name></member>
+      <member refid="classAP__Param_1a05dde147ada7d27fcff2cc6448996164" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>load_defaults_file</name></member>
+      <member refid="classAP__Param_1a67ba06acf17bbd332aba80a7d0d9f454" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>load_defaults_file_from_filesystem</name></member>
+      <member refid="classAP__Param_1a92d7dd32c31f66afe6440b6a8b944319" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>load_defaults_file_from_romfs</name></member>
+      <member refid="classAP__Param_1aa2e0c1805fcdfbf18f46df2089fbe6dc" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>load_embedded_param_defaults</name></member>
+      <member refid="classAP__Param_1aa77bffb8e31b126d527b6b65cb430e2c" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>load_object_from_eeprom</name></member>
+      <member refid="classAP__Param_1ac0b088767ba4584c1cafe4c7b27a8816" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>load_param_defaults</name></member>
+      <member refid="classAP__Param_1a50ff5d7a9df65e6c14a03aac0a3d8756" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>next</name></member>
+      <member refid="classAP__Param_1acff23b9232dfd5b78184275ed96f609c" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>next</name></member>
+      <member refid="classAP__Param_1acde50b6329cf5ed211f361d1b7d551ff" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>next_group</name></member>
+      <member refid="classAP__Param_1a20fe2630b34a4e17577491fed11473b0" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>next_scalar</name></member>
+      <member refid="classAP__Param_1afdc8ffa1c4e29c3a535b332a5a6346bd" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>notify</name></member>
+      <member refid="classAP__Param_1a7255a21cea05e048842f77600da7da2c" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>num_param_overrides</name></member>
+      <member refid="classAP__Param_1a524a1a988a6ec4ad46b3449cb5be9353" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>num_read_only</name></member>
+      <member refid="classAP__Param_1a3b89a9567e6ceded5198868a24678171" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>param_overrides</name></member>
+      <member refid="classAP__Param_1a710d7200d1bb91614cf7e8b503355e60" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>param_overrides_len</name></member>
+      <member refid="classAP__Param_1a5c3b89da059fd85b51ae8dd132298e87" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>parse_param_line</name></member>
+      <member refid="classAP__Param_1a0944d61c1f5abc5310cc32fb366d409d" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>read_param_defaults_file</name></member>
+      <member refid="classAP__Param_1a321c11ecd1b776ea0191d41d1a0318ac" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>registered_save_handler</name></member>
+      <member refid="classAP__Param_1aea6b0a83f63168c9dd20c294c5d3597e" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>reload_defaults_file</name></member>
+      <member refid="classAP__Param_1a7dafa445dc17b3238fef6b6787c3948a" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>save</name></member>
+      <member refid="classAP__Param_1a9c137901874e840a3e6e593e51bb53cd" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>save_io_handler</name></member>
+      <member refid="classAP__Param_1ace033d6be45ad3882593a578f2cecbd6" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>save_queue</name></member>
+      <member refid="classAP__Param_1a00d58a1da53daf1234b84e7e5061ce72" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>save_sync</name></member>
+      <member refid="classAP__Param_1aa416fb587f072ed8d8039168d122ecb4" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>scan</name></member>
+      <member refid="classAP__Param_1a318d6cfc51013432dd40558ca6ee7e78" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>send_parameter</name></member>
+      <member refid="classAP__Param_1aca4fcb628da02437df78866dbf70a74c" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>sentinel_offset</name></member>
+      <member refid="classAP__Param_1ac821b09bbf13b79a0a6b30c58deaf4a7" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>set_and_save_by_name</name></member>
+      <member refid="classAP__Param_1a6750042a4420be76bddcb6373a3054cf" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>set_and_save_by_name_ifchanged</name></member>
+      <member refid="classAP__Param_1a9b46d57505371f42cd66d103df3a55a8" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>set_by_name</name></member>
+      <member refid="classAP__Param_1a2b48c93dbe81f66160ffcd23f1d89dc4" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>set_default_by_name</name></member>
+      <member refid="classAP__Param_1a0c15e6322af82416e599f89db54501e6" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>set_defaults_from_table</name></member>
+      <member refid="classAP__Param_1a8e39a797c459da1df94a40bb92e8ea2b" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>set_float</name></member>
+      <member refid="classAP__Param_1a4d7af345dbbcabc337089cbebc2aea32" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>set_frame_type_flags</name></member>
+      <member refid="classAP__Param_1a7c96a1407d19e2007d65860877cf7a01" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>set_hide_disabled_groups</name></member>
+      <member refid="classAP__Param_1a0d927132804c19fa222b1fcb871e7009" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>set_key</name></member>
+      <member refid="classAP__Param_1a072dc7b90b285f8905f9d6be909e2caf" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>set_object_value</name></member>
+      <member refid="classAP__Param_1acd4b14f793c37f162e298761d2155ca6" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>set_value</name></member>
+      <member refid="classAP__Param_1acc939142d878b2e6153487e2837d9ea9" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>setup</name></member>
+      <member refid="classAP__Param_1a5f6dcfce1c0a79cf5bd81283e22f3201" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>setup_object_defaults</name></member>
+      <member refid="classAP__Param_1a2f705bc582632a571fe8d587709fe3fe" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>setup_sketch_defaults</name></member>
+      <member refid="classAP__Param_1aa5dc06750c34266bd8b3e67be31c407e" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>storage_size</name></member>
+      <member refid="classAP__Param_1af6822850cbb6d43228cd60865aa40a51" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>storage_used</name></member>
+      <member refid="classAP__Param_1a2e66d023b56a62888747cbfaaef729d9" prot="public" virt="non-virtual"><scope>AP_Param</scope><name>type_size</name></member>
+      <member refid="classAP__Param_1a3200217e08f429f1b6c29c64138fe3a3" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>var_info</name></member>
+      <member refid="classAP__Param_1ad46ced7803eebf255a2ec2343b542ae7" prot="private" virt="non-virtual"><scope>AP_Param</scope><name>write_sentinel</name></member>
+    </listofallmembers>
+  </compounddef>
+</doxygen>

@@ -1,0 +1,277 @@
+\hypertarget{AP__Compass__IST8310_8cpp}{}\doxysection{/home/ywm/ardupilot/libraries/\+AP\+\_\+\+Compass/\+AP\+\_\+\+Compass\+\_\+\+IST8310.cpp File Reference}
+\label{AP__Compass__IST8310_8cpp}\index{/home/ywm/ardupilot/libraries/AP\_Compass/AP\_Compass\_IST8310.cpp@{/home/ywm/ardupilot/libraries/AP\_Compass/AP\_Compass\_IST8310.cpp}}
+{\ttfamily \#include \char`\"{}AP\+\_\+\+Compass\+\_\+\+IST8310.\+h\char`\"{}}\newline
+{\ttfamily \#include $<$stdio.\+h$>$}\newline
+{\ttfamily \#include $<$utility$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+HAL/\+AP\+\_\+\+HAL.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+HAL/utility/sparse-\/endian.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Math/\+AP\+\_\+\+Math.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Board\+Config/\+AP\+\_\+\+Board\+Config.\+h$>$}\newline
+\doxysubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{AP__Compass__IST8310_8cpp_ac1aa3553161967944a625e602400d1a5}{WAI\+\_\+\+REG}}~0x0
+\item 
+\#define \mbox{\hyperlink{AP__Compass__IST8310_8cpp_a0b85963cace75e76ae726bcffb04eb70}{DEVICE\+\_\+\+ID}}~0x10
+\item 
+\#define \mbox{\hyperlink{AP__Compass__IST8310_8cpp_a62a04cef73a15ad567ca04de6d40c99e}{OUTPUT\+\_\+\+X\+\_\+\+L\+\_\+\+REG}}~0x3
+\item 
+\#define \mbox{\hyperlink{AP__Compass__IST8310_8cpp_aa98e88eb80752843516487d1d6b1e43f}{OUTPUT\+\_\+\+X\+\_\+\+H\+\_\+\+REG}}~0x4
+\item 
+\#define \mbox{\hyperlink{AP__Compass__IST8310_8cpp_af8ef40b4fd7a7adf2c9f05a872d72540}{OUTPUT\+\_\+\+Y\+\_\+\+L\+\_\+\+REG}}~0x5
+\item 
+\#define \mbox{\hyperlink{AP__Compass__IST8310_8cpp_af7c9713d29effd0b266de752cedcb52c}{OUTPUT\+\_\+\+Y\+\_\+\+H\+\_\+\+REG}}~0x6
+\item 
+\#define \mbox{\hyperlink{AP__Compass__IST8310_8cpp_afe85c2cd9c8ef0433ce2f67a2b53655e}{OUTPUT\+\_\+\+Z\+\_\+\+L\+\_\+\+REG}}~0x7
+\item 
+\#define \mbox{\hyperlink{AP__Compass__IST8310_8cpp_ae403b5b4f875e8c7d319156ef22dd925}{OUTPUT\+\_\+\+Z\+\_\+\+H\+\_\+\+REG}}~0x8
+\item 
+\#define \mbox{\hyperlink{AP__Compass__IST8310_8cpp_a069cc6f06fe85cc1af33131de0ad7b22}{CNTL1\+\_\+\+REG}}~0xA
+\item 
+\#define \mbox{\hyperlink{AP__Compass__IST8310_8cpp_ac6edf56c300d40acb5a9c18479c6a3a2}{CNTL1\+\_\+\+VAL\+\_\+\+SINGLE\+\_\+\+MEASUREMENT\+\_\+\+MODE}}~0x1
+\item 
+\#define \mbox{\hyperlink{AP__Compass__IST8310_8cpp_a76ceeb116bbe56dd090fedad593e0bac}{CNTL2\+\_\+\+REG}}~0xB
+\item 
+\#define \mbox{\hyperlink{AP__Compass__IST8310_8cpp_a750497559ad80cfd101001e534816847}{CNTL2\+\_\+\+VAL\+\_\+\+SRST}}~1
+\item 
+\#define \mbox{\hyperlink{AP__Compass__IST8310_8cpp_acb7a34050e530c49a29cacc469d24fef}{AVGCNTL\+\_\+\+REG}}~0x41
+\item 
+\#define \mbox{\hyperlink{AP__Compass__IST8310_8cpp_a2dba4e49e339b33f5b6df4bb6c920961}{AVGCNTL\+\_\+\+VAL\+\_\+\+XZ\+\_\+0}}~(0)
+\item 
+\#define \mbox{\hyperlink{AP__Compass__IST8310_8cpp_aa9df60ba21fe4e42a27f138772aff41a}{AVGCNTL\+\_\+\+VAL\+\_\+\+XZ\+\_\+2}}~(1)
+\item 
+\#define \mbox{\hyperlink{AP__Compass__IST8310_8cpp_a7650f900cd170e19150592f856fdd957}{AVGCNTL\+\_\+\+VAL\+\_\+\+XZ\+\_\+4}}~(2)
+\item 
+\#define \mbox{\hyperlink{AP__Compass__IST8310_8cpp_a6aee9d5cd2b9daf3fce979c2e9df51fd}{AVGCNTL\+\_\+\+VAL\+\_\+\+XZ\+\_\+8}}~(3)
+\item 
+\#define \mbox{\hyperlink{AP__Compass__IST8310_8cpp_a5cde63cdf38eb558117b35e23c3cc372}{AVGCNTL\+\_\+\+VAL\+\_\+\+XZ\+\_\+16}}~(4)
+\item 
+\#define \mbox{\hyperlink{AP__Compass__IST8310_8cpp_a30e3b6b02469eb6f158c80b3e7819e42}{AVGCNTL\+\_\+\+VAL\+\_\+\+Y\+\_\+0}}~(0 $<$$<$ 3)
+\item 
+\#define \mbox{\hyperlink{AP__Compass__IST8310_8cpp_a622a593484506a261e33fa6c7f4b9db3}{AVGCNTL\+\_\+\+VAL\+\_\+\+Y\+\_\+2}}~(1 $<$$<$ 3)
+\item 
+\#define \mbox{\hyperlink{AP__Compass__IST8310_8cpp_ab494c294733eec111b8bc22af539b011}{AVGCNTL\+\_\+\+VAL\+\_\+\+Y\+\_\+4}}~(2 $<$$<$ 3)
+\item 
+\#define \mbox{\hyperlink{AP__Compass__IST8310_8cpp_ad231d7a569801549aadaac8379616f99}{AVGCNTL\+\_\+\+VAL\+\_\+\+Y\+\_\+8}}~(3 $<$$<$ 3)
+\item 
+\#define \mbox{\hyperlink{AP__Compass__IST8310_8cpp_a4dd61f384132cf3dfd2182a6c306fd1e}{AVGCNTL\+\_\+\+VAL\+\_\+\+Y\+\_\+16}}~(4 $<$$<$ 3)
+\item 
+\#define \mbox{\hyperlink{AP__Compass__IST8310_8cpp_a0e17e7754164497ca9d172013a585155}{PDCNTL\+\_\+\+REG}}~0x42
+\item 
+\#define \mbox{\hyperlink{AP__Compass__IST8310_8cpp_a1c8917e922b588ada2062b6d84f90bb9}{PDCNTL\+\_\+\+VAL\+\_\+\+PULSE\+\_\+\+DURATION\+\_\+\+NORMAL}}~0x\+C0
+\item 
+\#define \mbox{\hyperlink{AP__Compass__IST8310_8cpp_a30516ab0d35888ae35ed4bb6bccea0a7}{SAMPLING\+\_\+\+PERIOD\+\_\+\+USEC}}~(10 $\ast$ AP\+\_\+\+USEC\+\_\+\+PER\+\_\+\+MSEC)
+\item 
+\#define \mbox{\hyperlink{AP__Compass__IST8310_8cpp_afe7597861b5381c925e6d2c29981196c}{IST8310\+\_\+\+RESOLUTION}}~0.\+3
+\end{DoxyCompactItemize}
+\doxysubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+static const int16\+\_\+t \mbox{\hyperlink{AP__Compass__IST8310_8cpp_ada34ce6d723bba7c794570d3af3d140f}{IST8310\+\_\+\+MAX\+\_\+\+VAL\+\_\+\+XY}} = (1600 / \mbox{\hyperlink{AP__Compass__IST8310_8cpp_afe7597861b5381c925e6d2c29981196c}{IST8310\+\_\+\+RESOLUTION}}) + 1
+\item 
+static const int16\+\_\+t \mbox{\hyperlink{AP__Compass__IST8310_8cpp_af14a69818d4549ba5a4d0c17e64f4838}{IST8310\+\_\+\+MIN\+\_\+\+VAL\+\_\+\+XY}} = -\/\mbox{\hyperlink{AP__Compass__IST8310_8cpp_ada34ce6d723bba7c794570d3af3d140f}{IST8310\+\_\+\+MAX\+\_\+\+VAL\+\_\+\+XY}}
+\item 
+static const int16\+\_\+t \mbox{\hyperlink{AP__Compass__IST8310_8cpp_a0c0195e739e00b9dbd655ffe137ba692}{IST8310\+\_\+\+MAX\+\_\+\+VAL\+\_\+Z}} = (2500 / \mbox{\hyperlink{AP__Compass__IST8310_8cpp_afe7597861b5381c925e6d2c29981196c}{IST8310\+\_\+\+RESOLUTION}}) + 1
+\item 
+static const int16\+\_\+t \mbox{\hyperlink{AP__Compass__IST8310_8cpp_aeed3ec64f67fd822ef3680ac4db5c224}{IST8310\+\_\+\+MIN\+\_\+\+VAL\+\_\+Z}} = -\/\mbox{\hyperlink{AP__Compass__IST8310_8cpp_a0c0195e739e00b9dbd655ffe137ba692}{IST8310\+\_\+\+MAX\+\_\+\+VAL\+\_\+Z}}
+\item 
+const AP\+\_\+\+HAL\+::\+HAL \& \mbox{\hyperlink{AP__Compass__IST8310_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785}{hal}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Macro Definition Documentation}
+\mbox{\Hypertarget{AP__Compass__IST8310_8cpp_acb7a34050e530c49a29cacc469d24fef}\label{AP__Compass__IST8310_8cpp_acb7a34050e530c49a29cacc469d24fef}} 
+\index{AP\_Compass\_IST8310.cpp@{AP\_Compass\_IST8310.cpp}!AVGCNTL\_REG@{AVGCNTL\_REG}}
+\index{AVGCNTL\_REG@{AVGCNTL\_REG}!AP\_Compass\_IST8310.cpp@{AP\_Compass\_IST8310.cpp}}
+\doxysubsubsection{\texorpdfstring{AVGCNTL\_REG}{AVGCNTL\_REG}}
+{\footnotesize\ttfamily \#define AVGCNTL\+\_\+\+REG~0x41}
+
+\mbox{\Hypertarget{AP__Compass__IST8310_8cpp_a2dba4e49e339b33f5b6df4bb6c920961}\label{AP__Compass__IST8310_8cpp_a2dba4e49e339b33f5b6df4bb6c920961}} 
+\index{AP\_Compass\_IST8310.cpp@{AP\_Compass\_IST8310.cpp}!AVGCNTL\_VAL\_XZ\_0@{AVGCNTL\_VAL\_XZ\_0}}
+\index{AVGCNTL\_VAL\_XZ\_0@{AVGCNTL\_VAL\_XZ\_0}!AP\_Compass\_IST8310.cpp@{AP\_Compass\_IST8310.cpp}}
+\doxysubsubsection{\texorpdfstring{AVGCNTL\_VAL\_XZ\_0}{AVGCNTL\_VAL\_XZ\_0}}
+{\footnotesize\ttfamily \#define AVGCNTL\+\_\+\+VAL\+\_\+\+XZ\+\_\+0~(0)}
+
+\mbox{\Hypertarget{AP__Compass__IST8310_8cpp_a5cde63cdf38eb558117b35e23c3cc372}\label{AP__Compass__IST8310_8cpp_a5cde63cdf38eb558117b35e23c3cc372}} 
+\index{AP\_Compass\_IST8310.cpp@{AP\_Compass\_IST8310.cpp}!AVGCNTL\_VAL\_XZ\_16@{AVGCNTL\_VAL\_XZ\_16}}
+\index{AVGCNTL\_VAL\_XZ\_16@{AVGCNTL\_VAL\_XZ\_16}!AP\_Compass\_IST8310.cpp@{AP\_Compass\_IST8310.cpp}}
+\doxysubsubsection{\texorpdfstring{AVGCNTL\_VAL\_XZ\_16}{AVGCNTL\_VAL\_XZ\_16}}
+{\footnotesize\ttfamily \#define AVGCNTL\+\_\+\+VAL\+\_\+\+XZ\+\_\+16~(4)}
+
+\mbox{\Hypertarget{AP__Compass__IST8310_8cpp_aa9df60ba21fe4e42a27f138772aff41a}\label{AP__Compass__IST8310_8cpp_aa9df60ba21fe4e42a27f138772aff41a}} 
+\index{AP\_Compass\_IST8310.cpp@{AP\_Compass\_IST8310.cpp}!AVGCNTL\_VAL\_XZ\_2@{AVGCNTL\_VAL\_XZ\_2}}
+\index{AVGCNTL\_VAL\_XZ\_2@{AVGCNTL\_VAL\_XZ\_2}!AP\_Compass\_IST8310.cpp@{AP\_Compass\_IST8310.cpp}}
+\doxysubsubsection{\texorpdfstring{AVGCNTL\_VAL\_XZ\_2}{AVGCNTL\_VAL\_XZ\_2}}
+{\footnotesize\ttfamily \#define AVGCNTL\+\_\+\+VAL\+\_\+\+XZ\+\_\+2~(1)}
+
+\mbox{\Hypertarget{AP__Compass__IST8310_8cpp_a7650f900cd170e19150592f856fdd957}\label{AP__Compass__IST8310_8cpp_a7650f900cd170e19150592f856fdd957}} 
+\index{AP\_Compass\_IST8310.cpp@{AP\_Compass\_IST8310.cpp}!AVGCNTL\_VAL\_XZ\_4@{AVGCNTL\_VAL\_XZ\_4}}
+\index{AVGCNTL\_VAL\_XZ\_4@{AVGCNTL\_VAL\_XZ\_4}!AP\_Compass\_IST8310.cpp@{AP\_Compass\_IST8310.cpp}}
+\doxysubsubsection{\texorpdfstring{AVGCNTL\_VAL\_XZ\_4}{AVGCNTL\_VAL\_XZ\_4}}
+{\footnotesize\ttfamily \#define AVGCNTL\+\_\+\+VAL\+\_\+\+XZ\+\_\+4~(2)}
+
+\mbox{\Hypertarget{AP__Compass__IST8310_8cpp_a6aee9d5cd2b9daf3fce979c2e9df51fd}\label{AP__Compass__IST8310_8cpp_a6aee9d5cd2b9daf3fce979c2e9df51fd}} 
+\index{AP\_Compass\_IST8310.cpp@{AP\_Compass\_IST8310.cpp}!AVGCNTL\_VAL\_XZ\_8@{AVGCNTL\_VAL\_XZ\_8}}
+\index{AVGCNTL\_VAL\_XZ\_8@{AVGCNTL\_VAL\_XZ\_8}!AP\_Compass\_IST8310.cpp@{AP\_Compass\_IST8310.cpp}}
+\doxysubsubsection{\texorpdfstring{AVGCNTL\_VAL\_XZ\_8}{AVGCNTL\_VAL\_XZ\_8}}
+{\footnotesize\ttfamily \#define AVGCNTL\+\_\+\+VAL\+\_\+\+XZ\+\_\+8~(3)}
+
+\mbox{\Hypertarget{AP__Compass__IST8310_8cpp_a30e3b6b02469eb6f158c80b3e7819e42}\label{AP__Compass__IST8310_8cpp_a30e3b6b02469eb6f158c80b3e7819e42}} 
+\index{AP\_Compass\_IST8310.cpp@{AP\_Compass\_IST8310.cpp}!AVGCNTL\_VAL\_Y\_0@{AVGCNTL\_VAL\_Y\_0}}
+\index{AVGCNTL\_VAL\_Y\_0@{AVGCNTL\_VAL\_Y\_0}!AP\_Compass\_IST8310.cpp@{AP\_Compass\_IST8310.cpp}}
+\doxysubsubsection{\texorpdfstring{AVGCNTL\_VAL\_Y\_0}{AVGCNTL\_VAL\_Y\_0}}
+{\footnotesize\ttfamily \#define AVGCNTL\+\_\+\+VAL\+\_\+\+Y\+\_\+0~(0 $<$$<$ 3)}
+
+\mbox{\Hypertarget{AP__Compass__IST8310_8cpp_a4dd61f384132cf3dfd2182a6c306fd1e}\label{AP__Compass__IST8310_8cpp_a4dd61f384132cf3dfd2182a6c306fd1e}} 
+\index{AP\_Compass\_IST8310.cpp@{AP\_Compass\_IST8310.cpp}!AVGCNTL\_VAL\_Y\_16@{AVGCNTL\_VAL\_Y\_16}}
+\index{AVGCNTL\_VAL\_Y\_16@{AVGCNTL\_VAL\_Y\_16}!AP\_Compass\_IST8310.cpp@{AP\_Compass\_IST8310.cpp}}
+\doxysubsubsection{\texorpdfstring{AVGCNTL\_VAL\_Y\_16}{AVGCNTL\_VAL\_Y\_16}}
+{\footnotesize\ttfamily \#define AVGCNTL\+\_\+\+VAL\+\_\+\+Y\+\_\+16~(4 $<$$<$ 3)}
+
+\mbox{\Hypertarget{AP__Compass__IST8310_8cpp_a622a593484506a261e33fa6c7f4b9db3}\label{AP__Compass__IST8310_8cpp_a622a593484506a261e33fa6c7f4b9db3}} 
+\index{AP\_Compass\_IST8310.cpp@{AP\_Compass\_IST8310.cpp}!AVGCNTL\_VAL\_Y\_2@{AVGCNTL\_VAL\_Y\_2}}
+\index{AVGCNTL\_VAL\_Y\_2@{AVGCNTL\_VAL\_Y\_2}!AP\_Compass\_IST8310.cpp@{AP\_Compass\_IST8310.cpp}}
+\doxysubsubsection{\texorpdfstring{AVGCNTL\_VAL\_Y\_2}{AVGCNTL\_VAL\_Y\_2}}
+{\footnotesize\ttfamily \#define AVGCNTL\+\_\+\+VAL\+\_\+\+Y\+\_\+2~(1 $<$$<$ 3)}
+
+\mbox{\Hypertarget{AP__Compass__IST8310_8cpp_ab494c294733eec111b8bc22af539b011}\label{AP__Compass__IST8310_8cpp_ab494c294733eec111b8bc22af539b011}} 
+\index{AP\_Compass\_IST8310.cpp@{AP\_Compass\_IST8310.cpp}!AVGCNTL\_VAL\_Y\_4@{AVGCNTL\_VAL\_Y\_4}}
+\index{AVGCNTL\_VAL\_Y\_4@{AVGCNTL\_VAL\_Y\_4}!AP\_Compass\_IST8310.cpp@{AP\_Compass\_IST8310.cpp}}
+\doxysubsubsection{\texorpdfstring{AVGCNTL\_VAL\_Y\_4}{AVGCNTL\_VAL\_Y\_4}}
+{\footnotesize\ttfamily \#define AVGCNTL\+\_\+\+VAL\+\_\+\+Y\+\_\+4~(2 $<$$<$ 3)}
+
+\mbox{\Hypertarget{AP__Compass__IST8310_8cpp_ad231d7a569801549aadaac8379616f99}\label{AP__Compass__IST8310_8cpp_ad231d7a569801549aadaac8379616f99}} 
+\index{AP\_Compass\_IST8310.cpp@{AP\_Compass\_IST8310.cpp}!AVGCNTL\_VAL\_Y\_8@{AVGCNTL\_VAL\_Y\_8}}
+\index{AVGCNTL\_VAL\_Y\_8@{AVGCNTL\_VAL\_Y\_8}!AP\_Compass\_IST8310.cpp@{AP\_Compass\_IST8310.cpp}}
+\doxysubsubsection{\texorpdfstring{AVGCNTL\_VAL\_Y\_8}{AVGCNTL\_VAL\_Y\_8}}
+{\footnotesize\ttfamily \#define AVGCNTL\+\_\+\+VAL\+\_\+\+Y\+\_\+8~(3 $<$$<$ 3)}
+
+\mbox{\Hypertarget{AP__Compass__IST8310_8cpp_a069cc6f06fe85cc1af33131de0ad7b22}\label{AP__Compass__IST8310_8cpp_a069cc6f06fe85cc1af33131de0ad7b22}} 
+\index{AP\_Compass\_IST8310.cpp@{AP\_Compass\_IST8310.cpp}!CNTL1\_REG@{CNTL1\_REG}}
+\index{CNTL1\_REG@{CNTL1\_REG}!AP\_Compass\_IST8310.cpp@{AP\_Compass\_IST8310.cpp}}
+\doxysubsubsection{\texorpdfstring{CNTL1\_REG}{CNTL1\_REG}}
+{\footnotesize\ttfamily \#define CNTL1\+\_\+\+REG~0xA}
+
+\mbox{\Hypertarget{AP__Compass__IST8310_8cpp_ac6edf56c300d40acb5a9c18479c6a3a2}\label{AP__Compass__IST8310_8cpp_ac6edf56c300d40acb5a9c18479c6a3a2}} 
+\index{AP\_Compass\_IST8310.cpp@{AP\_Compass\_IST8310.cpp}!CNTL1\_VAL\_SINGLE\_MEASUREMENT\_MODE@{CNTL1\_VAL\_SINGLE\_MEASUREMENT\_MODE}}
+\index{CNTL1\_VAL\_SINGLE\_MEASUREMENT\_MODE@{CNTL1\_VAL\_SINGLE\_MEASUREMENT\_MODE}!AP\_Compass\_IST8310.cpp@{AP\_Compass\_IST8310.cpp}}
+\doxysubsubsection{\texorpdfstring{CNTL1\_VAL\_SINGLE\_MEASUREMENT\_MODE}{CNTL1\_VAL\_SINGLE\_MEASUREMENT\_MODE}}
+{\footnotesize\ttfamily \#define CNTL1\+\_\+\+VAL\+\_\+\+SINGLE\+\_\+\+MEASUREMENT\+\_\+\+MODE~0x1}
+
+\mbox{\Hypertarget{AP__Compass__IST8310_8cpp_a76ceeb116bbe56dd090fedad593e0bac}\label{AP__Compass__IST8310_8cpp_a76ceeb116bbe56dd090fedad593e0bac}} 
+\index{AP\_Compass\_IST8310.cpp@{AP\_Compass\_IST8310.cpp}!CNTL2\_REG@{CNTL2\_REG}}
+\index{CNTL2\_REG@{CNTL2\_REG}!AP\_Compass\_IST8310.cpp@{AP\_Compass\_IST8310.cpp}}
+\doxysubsubsection{\texorpdfstring{CNTL2\_REG}{CNTL2\_REG}}
+{\footnotesize\ttfamily \#define CNTL2\+\_\+\+REG~0xB}
+
+\mbox{\Hypertarget{AP__Compass__IST8310_8cpp_a750497559ad80cfd101001e534816847}\label{AP__Compass__IST8310_8cpp_a750497559ad80cfd101001e534816847}} 
+\index{AP\_Compass\_IST8310.cpp@{AP\_Compass\_IST8310.cpp}!CNTL2\_VAL\_SRST@{CNTL2\_VAL\_SRST}}
+\index{CNTL2\_VAL\_SRST@{CNTL2\_VAL\_SRST}!AP\_Compass\_IST8310.cpp@{AP\_Compass\_IST8310.cpp}}
+\doxysubsubsection{\texorpdfstring{CNTL2\_VAL\_SRST}{CNTL2\_VAL\_SRST}}
+{\footnotesize\ttfamily \#define CNTL2\+\_\+\+VAL\+\_\+\+SRST~1}
+
+\mbox{\Hypertarget{AP__Compass__IST8310_8cpp_a0b85963cace75e76ae726bcffb04eb70}\label{AP__Compass__IST8310_8cpp_a0b85963cace75e76ae726bcffb04eb70}} 
+\index{AP\_Compass\_IST8310.cpp@{AP\_Compass\_IST8310.cpp}!DEVICE\_ID@{DEVICE\_ID}}
+\index{DEVICE\_ID@{DEVICE\_ID}!AP\_Compass\_IST8310.cpp@{AP\_Compass\_IST8310.cpp}}
+\doxysubsubsection{\texorpdfstring{DEVICE\_ID}{DEVICE\_ID}}
+{\footnotesize\ttfamily \#define DEVICE\+\_\+\+ID~0x10}
+
+\mbox{\Hypertarget{AP__Compass__IST8310_8cpp_afe7597861b5381c925e6d2c29981196c}\label{AP__Compass__IST8310_8cpp_afe7597861b5381c925e6d2c29981196c}} 
+\index{AP\_Compass\_IST8310.cpp@{AP\_Compass\_IST8310.cpp}!IST8310\_RESOLUTION@{IST8310\_RESOLUTION}}
+\index{IST8310\_RESOLUTION@{IST8310\_RESOLUTION}!AP\_Compass\_IST8310.cpp@{AP\_Compass\_IST8310.cpp}}
+\doxysubsubsection{\texorpdfstring{IST8310\_RESOLUTION}{IST8310\_RESOLUTION}}
+{\footnotesize\ttfamily \#define IST8310\+\_\+\+RESOLUTION~0.\+3}
+
+\mbox{\Hypertarget{AP__Compass__IST8310_8cpp_aa98e88eb80752843516487d1d6b1e43f}\label{AP__Compass__IST8310_8cpp_aa98e88eb80752843516487d1d6b1e43f}} 
+\index{AP\_Compass\_IST8310.cpp@{AP\_Compass\_IST8310.cpp}!OUTPUT\_X\_H\_REG@{OUTPUT\_X\_H\_REG}}
+\index{OUTPUT\_X\_H\_REG@{OUTPUT\_X\_H\_REG}!AP\_Compass\_IST8310.cpp@{AP\_Compass\_IST8310.cpp}}
+\doxysubsubsection{\texorpdfstring{OUTPUT\_X\_H\_REG}{OUTPUT\_X\_H\_REG}}
+{\footnotesize\ttfamily \#define OUTPUT\+\_\+\+X\+\_\+\+H\+\_\+\+REG~0x4}
+
+\mbox{\Hypertarget{AP__Compass__IST8310_8cpp_a62a04cef73a15ad567ca04de6d40c99e}\label{AP__Compass__IST8310_8cpp_a62a04cef73a15ad567ca04de6d40c99e}} 
+\index{AP\_Compass\_IST8310.cpp@{AP\_Compass\_IST8310.cpp}!OUTPUT\_X\_L\_REG@{OUTPUT\_X\_L\_REG}}
+\index{OUTPUT\_X\_L\_REG@{OUTPUT\_X\_L\_REG}!AP\_Compass\_IST8310.cpp@{AP\_Compass\_IST8310.cpp}}
+\doxysubsubsection{\texorpdfstring{OUTPUT\_X\_L\_REG}{OUTPUT\_X\_L\_REG}}
+{\footnotesize\ttfamily \#define OUTPUT\+\_\+\+X\+\_\+\+L\+\_\+\+REG~0x3}
+
+\mbox{\Hypertarget{AP__Compass__IST8310_8cpp_af7c9713d29effd0b266de752cedcb52c}\label{AP__Compass__IST8310_8cpp_af7c9713d29effd0b266de752cedcb52c}} 
+\index{AP\_Compass\_IST8310.cpp@{AP\_Compass\_IST8310.cpp}!OUTPUT\_Y\_H\_REG@{OUTPUT\_Y\_H\_REG}}
+\index{OUTPUT\_Y\_H\_REG@{OUTPUT\_Y\_H\_REG}!AP\_Compass\_IST8310.cpp@{AP\_Compass\_IST8310.cpp}}
+\doxysubsubsection{\texorpdfstring{OUTPUT\_Y\_H\_REG}{OUTPUT\_Y\_H\_REG}}
+{\footnotesize\ttfamily \#define OUTPUT\+\_\+\+Y\+\_\+\+H\+\_\+\+REG~0x6}
+
+\mbox{\Hypertarget{AP__Compass__IST8310_8cpp_af8ef40b4fd7a7adf2c9f05a872d72540}\label{AP__Compass__IST8310_8cpp_af8ef40b4fd7a7adf2c9f05a872d72540}} 
+\index{AP\_Compass\_IST8310.cpp@{AP\_Compass\_IST8310.cpp}!OUTPUT\_Y\_L\_REG@{OUTPUT\_Y\_L\_REG}}
+\index{OUTPUT\_Y\_L\_REG@{OUTPUT\_Y\_L\_REG}!AP\_Compass\_IST8310.cpp@{AP\_Compass\_IST8310.cpp}}
+\doxysubsubsection{\texorpdfstring{OUTPUT\_Y\_L\_REG}{OUTPUT\_Y\_L\_REG}}
+{\footnotesize\ttfamily \#define OUTPUT\+\_\+\+Y\+\_\+\+L\+\_\+\+REG~0x5}
+
+\mbox{\Hypertarget{AP__Compass__IST8310_8cpp_ae403b5b4f875e8c7d319156ef22dd925}\label{AP__Compass__IST8310_8cpp_ae403b5b4f875e8c7d319156ef22dd925}} 
+\index{AP\_Compass\_IST8310.cpp@{AP\_Compass\_IST8310.cpp}!OUTPUT\_Z\_H\_REG@{OUTPUT\_Z\_H\_REG}}
+\index{OUTPUT\_Z\_H\_REG@{OUTPUT\_Z\_H\_REG}!AP\_Compass\_IST8310.cpp@{AP\_Compass\_IST8310.cpp}}
+\doxysubsubsection{\texorpdfstring{OUTPUT\_Z\_H\_REG}{OUTPUT\_Z\_H\_REG}}
+{\footnotesize\ttfamily \#define OUTPUT\+\_\+\+Z\+\_\+\+H\+\_\+\+REG~0x8}
+
+\mbox{\Hypertarget{AP__Compass__IST8310_8cpp_afe85c2cd9c8ef0433ce2f67a2b53655e}\label{AP__Compass__IST8310_8cpp_afe85c2cd9c8ef0433ce2f67a2b53655e}} 
+\index{AP\_Compass\_IST8310.cpp@{AP\_Compass\_IST8310.cpp}!OUTPUT\_Z\_L\_REG@{OUTPUT\_Z\_L\_REG}}
+\index{OUTPUT\_Z\_L\_REG@{OUTPUT\_Z\_L\_REG}!AP\_Compass\_IST8310.cpp@{AP\_Compass\_IST8310.cpp}}
+\doxysubsubsection{\texorpdfstring{OUTPUT\_Z\_L\_REG}{OUTPUT\_Z\_L\_REG}}
+{\footnotesize\ttfamily \#define OUTPUT\+\_\+\+Z\+\_\+\+L\+\_\+\+REG~0x7}
+
+\mbox{\Hypertarget{AP__Compass__IST8310_8cpp_a0e17e7754164497ca9d172013a585155}\label{AP__Compass__IST8310_8cpp_a0e17e7754164497ca9d172013a585155}} 
+\index{AP\_Compass\_IST8310.cpp@{AP\_Compass\_IST8310.cpp}!PDCNTL\_REG@{PDCNTL\_REG}}
+\index{PDCNTL\_REG@{PDCNTL\_REG}!AP\_Compass\_IST8310.cpp@{AP\_Compass\_IST8310.cpp}}
+\doxysubsubsection{\texorpdfstring{PDCNTL\_REG}{PDCNTL\_REG}}
+{\footnotesize\ttfamily \#define PDCNTL\+\_\+\+REG~0x42}
+
+\mbox{\Hypertarget{AP__Compass__IST8310_8cpp_a1c8917e922b588ada2062b6d84f90bb9}\label{AP__Compass__IST8310_8cpp_a1c8917e922b588ada2062b6d84f90bb9}} 
+\index{AP\_Compass\_IST8310.cpp@{AP\_Compass\_IST8310.cpp}!PDCNTL\_VAL\_PULSE\_DURATION\_NORMAL@{PDCNTL\_VAL\_PULSE\_DURATION\_NORMAL}}
+\index{PDCNTL\_VAL\_PULSE\_DURATION\_NORMAL@{PDCNTL\_VAL\_PULSE\_DURATION\_NORMAL}!AP\_Compass\_IST8310.cpp@{AP\_Compass\_IST8310.cpp}}
+\doxysubsubsection{\texorpdfstring{PDCNTL\_VAL\_PULSE\_DURATION\_NORMAL}{PDCNTL\_VAL\_PULSE\_DURATION\_NORMAL}}
+{\footnotesize\ttfamily \#define PDCNTL\+\_\+\+VAL\+\_\+\+PULSE\+\_\+\+DURATION\+\_\+\+NORMAL~0x\+C0}
+
+\mbox{\Hypertarget{AP__Compass__IST8310_8cpp_a30516ab0d35888ae35ed4bb6bccea0a7}\label{AP__Compass__IST8310_8cpp_a30516ab0d35888ae35ed4bb6bccea0a7}} 
+\index{AP\_Compass\_IST8310.cpp@{AP\_Compass\_IST8310.cpp}!SAMPLING\_PERIOD\_USEC@{SAMPLING\_PERIOD\_USEC}}
+\index{SAMPLING\_PERIOD\_USEC@{SAMPLING\_PERIOD\_USEC}!AP\_Compass\_IST8310.cpp@{AP\_Compass\_IST8310.cpp}}
+\doxysubsubsection{\texorpdfstring{SAMPLING\_PERIOD\_USEC}{SAMPLING\_PERIOD\_USEC}}
+{\footnotesize\ttfamily \#define SAMPLING\+\_\+\+PERIOD\+\_\+\+USEC~(10 $\ast$ AP\+\_\+\+USEC\+\_\+\+PER\+\_\+\+MSEC)}
+
+\mbox{\Hypertarget{AP__Compass__IST8310_8cpp_ac1aa3553161967944a625e602400d1a5}\label{AP__Compass__IST8310_8cpp_ac1aa3553161967944a625e602400d1a5}} 
+\index{AP\_Compass\_IST8310.cpp@{AP\_Compass\_IST8310.cpp}!WAI\_REG@{WAI\_REG}}
+\index{WAI\_REG@{WAI\_REG}!AP\_Compass\_IST8310.cpp@{AP\_Compass\_IST8310.cpp}}
+\doxysubsubsection{\texorpdfstring{WAI\_REG}{WAI\_REG}}
+{\footnotesize\ttfamily \#define WAI\+\_\+\+REG~0x0}
+
+
+
+\doxysubsection{Variable Documentation}
+\mbox{\Hypertarget{AP__Compass__IST8310_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785}\label{AP__Compass__IST8310_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785}} 
+\index{AP\_Compass\_IST8310.cpp@{AP\_Compass\_IST8310.cpp}!hal@{hal}}
+\index{hal@{hal}!AP\_Compass\_IST8310.cpp@{AP\_Compass\_IST8310.cpp}}
+\doxysubsubsection{\texorpdfstring{hal}{hal}}
+{\footnotesize\ttfamily const AP\+\_\+\+HAL\+::\+HAL\& hal\hspace{0.3cm}{\ttfamily [extern]}}
+
+\mbox{\Hypertarget{AP__Compass__IST8310_8cpp_ada34ce6d723bba7c794570d3af3d140f}\label{AP__Compass__IST8310_8cpp_ada34ce6d723bba7c794570d3af3d140f}} 
+\index{AP\_Compass\_IST8310.cpp@{AP\_Compass\_IST8310.cpp}!IST8310\_MAX\_VAL\_XY@{IST8310\_MAX\_VAL\_XY}}
+\index{IST8310\_MAX\_VAL\_XY@{IST8310\_MAX\_VAL\_XY}!AP\_Compass\_IST8310.cpp@{AP\_Compass\_IST8310.cpp}}
+\doxysubsubsection{\texorpdfstring{IST8310\_MAX\_VAL\_XY}{IST8310\_MAX\_VAL\_XY}}
+{\footnotesize\ttfamily const int16\+\_\+t IST8310\+\_\+\+MAX\+\_\+\+VAL\+\_\+\+XY = (1600 / \mbox{\hyperlink{AP__Compass__IST8310_8cpp_afe7597861b5381c925e6d2c29981196c}{IST8310\+\_\+\+RESOLUTION}}) + 1\hspace{0.3cm}{\ttfamily [static]}}
+
+\mbox{\Hypertarget{AP__Compass__IST8310_8cpp_a0c0195e739e00b9dbd655ffe137ba692}\label{AP__Compass__IST8310_8cpp_a0c0195e739e00b9dbd655ffe137ba692}} 
+\index{AP\_Compass\_IST8310.cpp@{AP\_Compass\_IST8310.cpp}!IST8310\_MAX\_VAL\_Z@{IST8310\_MAX\_VAL\_Z}}
+\index{IST8310\_MAX\_VAL\_Z@{IST8310\_MAX\_VAL\_Z}!AP\_Compass\_IST8310.cpp@{AP\_Compass\_IST8310.cpp}}
+\doxysubsubsection{\texorpdfstring{IST8310\_MAX\_VAL\_Z}{IST8310\_MAX\_VAL\_Z}}
+{\footnotesize\ttfamily const int16\+\_\+t IST8310\+\_\+\+MAX\+\_\+\+VAL\+\_\+Z = (2500 / \mbox{\hyperlink{AP__Compass__IST8310_8cpp_afe7597861b5381c925e6d2c29981196c}{IST8310\+\_\+\+RESOLUTION}}) + 1\hspace{0.3cm}{\ttfamily [static]}}
+
+\mbox{\Hypertarget{AP__Compass__IST8310_8cpp_af14a69818d4549ba5a4d0c17e64f4838}\label{AP__Compass__IST8310_8cpp_af14a69818d4549ba5a4d0c17e64f4838}} 
+\index{AP\_Compass\_IST8310.cpp@{AP\_Compass\_IST8310.cpp}!IST8310\_MIN\_VAL\_XY@{IST8310\_MIN\_VAL\_XY}}
+\index{IST8310\_MIN\_VAL\_XY@{IST8310\_MIN\_VAL\_XY}!AP\_Compass\_IST8310.cpp@{AP\_Compass\_IST8310.cpp}}
+\doxysubsubsection{\texorpdfstring{IST8310\_MIN\_VAL\_XY}{IST8310\_MIN\_VAL\_XY}}
+{\footnotesize\ttfamily const int16\+\_\+t IST8310\+\_\+\+MIN\+\_\+\+VAL\+\_\+\+XY = -\/\mbox{\hyperlink{AP__Compass__IST8310_8cpp_ada34ce6d723bba7c794570d3af3d140f}{IST8310\+\_\+\+MAX\+\_\+\+VAL\+\_\+\+XY}}\hspace{0.3cm}{\ttfamily [static]}}
+
+\mbox{\Hypertarget{AP__Compass__IST8310_8cpp_aeed3ec64f67fd822ef3680ac4db5c224}\label{AP__Compass__IST8310_8cpp_aeed3ec64f67fd822ef3680ac4db5c224}} 
+\index{AP\_Compass\_IST8310.cpp@{AP\_Compass\_IST8310.cpp}!IST8310\_MIN\_VAL\_Z@{IST8310\_MIN\_VAL\_Z}}
+\index{IST8310\_MIN\_VAL\_Z@{IST8310\_MIN\_VAL\_Z}!AP\_Compass\_IST8310.cpp@{AP\_Compass\_IST8310.cpp}}
+\doxysubsubsection{\texorpdfstring{IST8310\_MIN\_VAL\_Z}{IST8310\_MIN\_VAL\_Z}}
+{\footnotesize\ttfamily const int16\+\_\+t IST8310\+\_\+\+MIN\+\_\+\+VAL\+\_\+Z = -\/\mbox{\hyperlink{AP__Compass__IST8310_8cpp_a0c0195e739e00b9dbd655ffe137ba692}{IST8310\+\_\+\+MAX\+\_\+\+VAL\+\_\+Z}}\hspace{0.3cm}{\ttfamily [static]}}
+

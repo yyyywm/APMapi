@@ -1,0 +1,76 @@
+\hypertarget{AP__AHRS__Backend_8h}{}\doxysection{/home/ywm/ardupilot/libraries/\+AP\+\_\+\+AHRS/\+AP\+\_\+\+AHRS\+\_\+\+Backend.h File Reference}
+\label{AP__AHRS__Backend_8h}\index{/home/ywm/ardupilot/libraries/AP\_AHRS/AP\_AHRS\_Backend.h@{/home/ywm/ardupilot/libraries/AP\_AHRS/AP\_AHRS\_Backend.h}}
+{\ttfamily \#include $<$AP\+\_\+\+Math/\+AP\+\_\+\+Math.\+h$>$}\newline
+{\ttfamily \#include $<$inttypes.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Airspeed/\+AP\+\_\+\+Airspeed.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Inertial\+Sensor/\+AP\+\_\+\+Inertial\+Sensor.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Common/\+Location.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Nav\+EKF/\+AP\+\_\+\+Nav\+EKF\+\_\+\+Source.\+h$>$}\newline
+\doxysubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{classAP__AHRS__Backend}{AP\+\_\+\+AHRS\+\_\+\+Backend}}
+\item 
+struct \mbox{\hyperlink{structAP__AHRS__Backend_1_1Estimates}{AP\+\_\+\+AHRS\+\_\+\+Backend\+::\+Estimates}}
+\end{DoxyCompactItemize}
+\doxysubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{AP__AHRS__Backend_8h_abb6a68205ef997ce848fafe7f22beb87}{AP\+\_\+\+AHRS\+\_\+\+TRIM\+\_\+\+LIMIT}}~10.\+0f
+\item 
+\#define \mbox{\hyperlink{AP__AHRS__Backend_8h_a78434e72f5bc3e062c8dc4b63c81aba5}{AP\+\_\+\+AHRS\+\_\+\+RP\+\_\+\+P\+\_\+\+MIN}}~0.\+05f
+\item 
+\#define \mbox{\hyperlink{AP__AHRS__Backend_8h_a75ff8b796b436311fd8309f62f81242e}{AP\+\_\+\+AHRS\+\_\+\+YAW\+\_\+\+P\+\_\+\+MIN}}~0.\+05f
+\end{DoxyCompactItemize}
+\doxysubsection*{Enumerations}
+\begin{DoxyCompactItemize}
+\item 
+enum class \mbox{\hyperlink{AP__AHRS__Backend_8h_abb4caec8fb8ae46a29b81a5304fd20b6}{GPSUse}} \+: uint8\+\_\+t \{ \mbox{\hyperlink{AP__AHRS__Backend_8h_abb4caec8fb8ae46a29b81a5304fd20b6abcfaccebf745acfd5e75351095a5394a}{Disable}} = 0
+, \mbox{\hyperlink{AP__AHRS__Backend_8h_abb4caec8fb8ae46a29b81a5304fd20b6a2faec1f9f8cc7f8f40d521c4dd574f49}{Enable}} = 1
+, \mbox{\hyperlink{AP__AHRS__Backend_8h_abb4caec8fb8ae46a29b81a5304fd20b6a9605b58fbbae3ec411d864a08b2a26e3}{Enable\+With\+Height}} = 2
+ \}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Macro Definition Documentation}
+\mbox{\Hypertarget{AP__AHRS__Backend_8h_a78434e72f5bc3e062c8dc4b63c81aba5}\label{AP__AHRS__Backend_8h_a78434e72f5bc3e062c8dc4b63c81aba5}} 
+\index{AP\_AHRS\_Backend.h@{AP\_AHRS\_Backend.h}!AP\_AHRS\_RP\_P\_MIN@{AP\_AHRS\_RP\_P\_MIN}}
+\index{AP\_AHRS\_RP\_P\_MIN@{AP\_AHRS\_RP\_P\_MIN}!AP\_AHRS\_Backend.h@{AP\_AHRS\_Backend.h}}
+\doxysubsubsection{\texorpdfstring{AP\_AHRS\_RP\_P\_MIN}{AP\_AHRS\_RP\_P\_MIN}}
+{\footnotesize\ttfamily \#define AP\+\_\+\+AHRS\+\_\+\+RP\+\_\+\+P\+\_\+\+MIN~0.\+05f}
+
+\mbox{\Hypertarget{AP__AHRS__Backend_8h_abb6a68205ef997ce848fafe7f22beb87}\label{AP__AHRS__Backend_8h_abb6a68205ef997ce848fafe7f22beb87}} 
+\index{AP\_AHRS\_Backend.h@{AP\_AHRS\_Backend.h}!AP\_AHRS\_TRIM\_LIMIT@{AP\_AHRS\_TRIM\_LIMIT}}
+\index{AP\_AHRS\_TRIM\_LIMIT@{AP\_AHRS\_TRIM\_LIMIT}!AP\_AHRS\_Backend.h@{AP\_AHRS\_Backend.h}}
+\doxysubsubsection{\texorpdfstring{AP\_AHRS\_TRIM\_LIMIT}{AP\_AHRS\_TRIM\_LIMIT}}
+{\footnotesize\ttfamily \#define AP\+\_\+\+AHRS\+\_\+\+TRIM\+\_\+\+LIMIT~10.\+0f}
+
+\mbox{\Hypertarget{AP__AHRS__Backend_8h_a75ff8b796b436311fd8309f62f81242e}\label{AP__AHRS__Backend_8h_a75ff8b796b436311fd8309f62f81242e}} 
+\index{AP\_AHRS\_Backend.h@{AP\_AHRS\_Backend.h}!AP\_AHRS\_YAW\_P\_MIN@{AP\_AHRS\_YAW\_P\_MIN}}
+\index{AP\_AHRS\_YAW\_P\_MIN@{AP\_AHRS\_YAW\_P\_MIN}!AP\_AHRS\_Backend.h@{AP\_AHRS\_Backend.h}}
+\doxysubsubsection{\texorpdfstring{AP\_AHRS\_YAW\_P\_MIN}{AP\_AHRS\_YAW\_P\_MIN}}
+{\footnotesize\ttfamily \#define AP\+\_\+\+AHRS\+\_\+\+YAW\+\_\+\+P\+\_\+\+MIN~0.\+05f}
+
+
+
+\doxysubsection{Enumeration Type Documentation}
+\mbox{\Hypertarget{AP__AHRS__Backend_8h_abb4caec8fb8ae46a29b81a5304fd20b6}\label{AP__AHRS__Backend_8h_abb4caec8fb8ae46a29b81a5304fd20b6}} 
+\index{AP\_AHRS\_Backend.h@{AP\_AHRS\_Backend.h}!GPSUse@{GPSUse}}
+\index{GPSUse@{GPSUse}!AP\_AHRS\_Backend.h@{AP\_AHRS\_Backend.h}}
+\doxysubsubsection{\texorpdfstring{GPSUse}{GPSUse}}
+{\footnotesize\ttfamily enum \mbox{\hyperlink{AP__AHRS__Backend_8h_abb4caec8fb8ae46a29b81a5304fd20b6}{GPSUse}} \+: uint8\+\_\+t\hspace{0.3cm}{\ttfamily [strong]}}
+
+\begin{DoxyEnumFields}{Enumerator}
+\raisebox{\heightof{T}}[0pt][0pt]{\index{Disable@{Disable}!AP\_AHRS\_Backend.h@{AP\_AHRS\_Backend.h}}\index{AP\_AHRS\_Backend.h@{AP\_AHRS\_Backend.h}!Disable@{Disable}}}\mbox{\Hypertarget{AP__AHRS__Backend_8h_abb4caec8fb8ae46a29b81a5304fd20b6abcfaccebf745acfd5e75351095a5394a}\label{AP__AHRS__Backend_8h_abb4caec8fb8ae46a29b81a5304fd20b6abcfaccebf745acfd5e75351095a5394a}} 
+Disable&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{Enable@{Enable}!AP\_AHRS\_Backend.h@{AP\_AHRS\_Backend.h}}\index{AP\_AHRS\_Backend.h@{AP\_AHRS\_Backend.h}!Enable@{Enable}}}\mbox{\Hypertarget{AP__AHRS__Backend_8h_abb4caec8fb8ae46a29b81a5304fd20b6a2faec1f9f8cc7f8f40d521c4dd574f49}\label{AP__AHRS__Backend_8h_abb4caec8fb8ae46a29b81a5304fd20b6a2faec1f9f8cc7f8f40d521c4dd574f49}} 
+Enable&\\
+\hline
+
+\raisebox{\heightof{T}}[0pt][0pt]{\index{EnableWithHeight@{EnableWithHeight}!AP\_AHRS\_Backend.h@{AP\_AHRS\_Backend.h}}\index{AP\_AHRS\_Backend.h@{AP\_AHRS\_Backend.h}!EnableWithHeight@{EnableWithHeight}}}\mbox{\Hypertarget{AP__AHRS__Backend_8h_abb4caec8fb8ae46a29b81a5304fd20b6a9605b58fbbae3ec411d864a08b2a26e3}\label{AP__AHRS__Backend_8h_abb4caec8fb8ae46a29b81a5304fd20b6a9605b58fbbae3ec411d864a08b2a26e3}} 
+Enable\+With\+Height&\\
+\hline
+
+\end{DoxyEnumFields}

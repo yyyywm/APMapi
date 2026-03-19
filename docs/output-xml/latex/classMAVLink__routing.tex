@@ -1,0 +1,161 @@
+\hypertarget{classMAVLink__routing}{}\doxysection{MAVLink\+\_\+routing Class Reference}
+\label{classMAVLink__routing}\index{MAVLink\_routing@{MAVLink\_routing}}
+
+
+{\ttfamily \#include $<$MAVLink\+\_\+routing.\+h$>$}
+
+\doxysubsection*{Classes}
+\begin{DoxyCompactItemize}
+\item 
+struct \mbox{\hyperlink{structMAVLink__routing_1_1route}{route}}
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classMAVLink__routing_a70445297c4b6c68bcad5f90469d5017b}{MAVLink\+\_\+routing}} (void)
+\item 
+bool \mbox{\hyperlink{classMAVLink__routing_ac4d7db814b4d1ca312d4c0b1c28f4bfe}{check\+\_\+and\+\_\+forward}} (uint8\+\_\+t framing\+\_\+status, class \mbox{\hyperlink{classGCS__MAVLINK}{GCS\+\_\+\+MAVLINK}} \&link, const mavlink\+\_\+message\+\_\+t \&msg)
+\item 
+void \mbox{\hyperlink{classMAVLink__routing_a4057d57d583e0111f02a5465bbb441a6}{send\+\_\+to\+\_\+components}} (uint32\+\_\+t msgid, const char $\ast$pkt, uint8\+\_\+t pkt\+\_\+len)
+\item 
+bool \mbox{\hyperlink{classMAVLink__routing_a8af5bcd0789c598b02b39c0b07f25a97}{find\+\_\+by\+\_\+mavtype}} (uint8\+\_\+t mavtype, uint8\+\_\+t \&sysid, uint8\+\_\+t \&compid, mavlink\+\_\+channel\+\_\+t \&channel)
+\item 
+bool \mbox{\hyperlink{classMAVLink__routing_ad587aec2eaec3e41c4f5571b3d9e1ef6}{find\+\_\+by\+\_\+mavtype\+\_\+and\+\_\+compid}} (uint8\+\_\+t mavtype, uint8\+\_\+t compid, uint8\+\_\+t \&sysid, mavlink\+\_\+channel\+\_\+t \&channel) const
+\end{DoxyCompactItemize}
+\doxysubsection*{Private Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+void \mbox{\hyperlink{classMAVLink__routing_ab6bfbd350546b4c7e8ac77fa4fddaba8}{learn\+\_\+route}} (\mbox{\hyperlink{classGCS__MAVLINK}{GCS\+\_\+\+MAVLINK}} \&link, const mavlink\+\_\+message\+\_\+t \&msg)
+\item 
+void \mbox{\hyperlink{classMAVLink__routing_a7964fc4b34f06e9f787dfcaf801d2fad}{get\+\_\+targets}} (const mavlink\+\_\+message\+\_\+t \&msg, int16\+\_\+t \&sysid, int16\+\_\+t \&compid)
+\item 
+void \mbox{\hyperlink{classMAVLink__routing_abdb0c7075ff68eb2e220c7ad52dbf4bc}{handle\+\_\+heartbeat}} (\mbox{\hyperlink{classGCS__MAVLINK}{GCS\+\_\+\+MAVLINK}} \&link, const mavlink\+\_\+message\+\_\+t \&msg)
+\item 
+void \mbox{\hyperlink{classMAVLink__routing_a6e81a180cabe458c7130903a971bb44c}{send\+\_\+to\+\_\+components}} (const char $\ast$pkt, const mavlink\+\_\+msg\+\_\+entry\+\_\+t $\ast$entry, uint8\+\_\+t pkt\+\_\+len)
+\item 
+bool \mbox{\hyperlink{classMAVLink__routing_a579331ea30274c441e1b7a667f7901b7}{forward}} (\mbox{\hyperlink{classGCS__MAVLINK}{GCS\+\_\+\+MAVLINK}} \&in\+\_\+link, const mavlink\+\_\+message\+\_\+t \&msg)
+\end{DoxyCompactItemize}
+\doxysubsection*{Private Attributes}
+\begin{DoxyCompactItemize}
+\item 
+uint8\+\_\+t \mbox{\hyperlink{classMAVLink__routing_a9231c86969ec228e394041b0ef6696ca}{num\+\_\+routes}}
+\item 
+struct \mbox{\hyperlink{structMAVLink__routing_1_1route}{MAVLink\+\_\+routing\+::route}} \mbox{\hyperlink{classMAVLink__routing_a1fa42b09b980d2c3b9908e3dd9b5278f}{routes}} \mbox{[}\mbox{\hyperlink{MAVLink__routing_8h_aac32e60b8c366b9f3588cb185bd6a35b}{MAVLINK\+\_\+\+MAX\+\_\+\+ROUTES}}\mbox{]}
+\item 
+uint8\+\_\+t \mbox{\hyperlink{classMAVLink__routing_a37c8980fd223a9004cc3d8fb3b6b8332}{no\+\_\+route\+\_\+mask}}
+\item 
+bool \mbox{\hyperlink{classMAVLink__routing_aec0c6f82c091b6aa26c741d410b866a6}{gopro\+\_\+status\+\_\+check}}
+\end{DoxyCompactItemize}
+\doxysubsection*{Friends}
+\begin{DoxyCompactItemize}
+\item 
+class \mbox{\hyperlink{classMAVLink__routing_a938d13051a90f44e24992d17c7377050}{GCS\+\_\+\+MAVLINK}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\mbox{\Hypertarget{classMAVLink__routing_a70445297c4b6c68bcad5f90469d5017b}\label{classMAVLink__routing_a70445297c4b6c68bcad5f90469d5017b}} 
+\index{MAVLink\_routing@{MAVLink\_routing}!MAVLink\_routing@{MAVLink\_routing}}
+\index{MAVLink\_routing@{MAVLink\_routing}!MAVLink\_routing@{MAVLink\_routing}}
+\doxysubsubsection{\texorpdfstring{MAVLink\_routing()}{MAVLink\_routing()}}
+{\footnotesize\ttfamily MAVLink\+\_\+routing\+::\+MAVLink\+\_\+routing (\begin{DoxyParamCaption}\item[{void}]{ }\end{DoxyParamCaption})}
+
+
+
+\doxysubsection{Member Function Documentation}
+\mbox{\Hypertarget{classMAVLink__routing_ac4d7db814b4d1ca312d4c0b1c28f4bfe}\label{classMAVLink__routing_ac4d7db814b4d1ca312d4c0b1c28f4bfe}} 
+\index{MAVLink\_routing@{MAVLink\_routing}!check\_and\_forward@{check\_and\_forward}}
+\index{check\_and\_forward@{check\_and\_forward}!MAVLink\_routing@{MAVLink\_routing}}
+\doxysubsubsection{\texorpdfstring{check\_and\_forward()}{check\_and\_forward()}}
+{\footnotesize\ttfamily bool MAVLink\+\_\+routing\+::check\+\_\+and\+\_\+forward (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{framing\+\_\+status,  }\item[{class \mbox{\hyperlink{classGCS__MAVLINK}{GCS\+\_\+\+MAVLINK}} \&}]{link,  }\item[{const mavlink\+\_\+message\+\_\+t \&}]{msg }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{classMAVLink__routing_a8af5bcd0789c598b02b39c0b07f25a97}\label{classMAVLink__routing_a8af5bcd0789c598b02b39c0b07f25a97}} 
+\index{MAVLink\_routing@{MAVLink\_routing}!find\_by\_mavtype@{find\_by\_mavtype}}
+\index{find\_by\_mavtype@{find\_by\_mavtype}!MAVLink\_routing@{MAVLink\_routing}}
+\doxysubsubsection{\texorpdfstring{find\_by\_mavtype()}{find\_by\_mavtype()}}
+{\footnotesize\ttfamily bool MAVLink\+\_\+routing\+::find\+\_\+by\+\_\+mavtype (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{mavtype,  }\item[{uint8\+\_\+t \&}]{sysid,  }\item[{uint8\+\_\+t \&}]{compid,  }\item[{mavlink\+\_\+channel\+\_\+t \&}]{channel }\end{DoxyParamCaption})}
+
+\mbox{\Hypertarget{classMAVLink__routing_ad587aec2eaec3e41c4f5571b3d9e1ef6}\label{classMAVLink__routing_ad587aec2eaec3e41c4f5571b3d9e1ef6}} 
+\index{MAVLink\_routing@{MAVLink\_routing}!find\_by\_mavtype\_and\_compid@{find\_by\_mavtype\_and\_compid}}
+\index{find\_by\_mavtype\_and\_compid@{find\_by\_mavtype\_and\_compid}!MAVLink\_routing@{MAVLink\_routing}}
+\doxysubsubsection{\texorpdfstring{find\_by\_mavtype\_and\_compid()}{find\_by\_mavtype\_and\_compid()}}
+{\footnotesize\ttfamily bool MAVLink\+\_\+routing\+::find\+\_\+by\+\_\+mavtype\+\_\+and\+\_\+compid (\begin{DoxyParamCaption}\item[{uint8\+\_\+t}]{mavtype,  }\item[{uint8\+\_\+t}]{compid,  }\item[{uint8\+\_\+t \&}]{sysid,  }\item[{mavlink\+\_\+channel\+\_\+t \&}]{channel }\end{DoxyParamCaption}) const}
+
+\mbox{\Hypertarget{classMAVLink__routing_a579331ea30274c441e1b7a667f7901b7}\label{classMAVLink__routing_a579331ea30274c441e1b7a667f7901b7}} 
+\index{MAVLink\_routing@{MAVLink\_routing}!forward@{forward}}
+\index{forward@{forward}!MAVLink\_routing@{MAVLink\_routing}}
+\doxysubsubsection{\texorpdfstring{forward()}{forward()}}
+{\footnotesize\ttfamily bool MAVLink\+\_\+routing\+::forward (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classGCS__MAVLINK}{GCS\+\_\+\+MAVLINK}} \&}]{in\+\_\+link,  }\item[{const mavlink\+\_\+message\+\_\+t \&}]{msg }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classMAVLink__routing_a7964fc4b34f06e9f787dfcaf801d2fad}\label{classMAVLink__routing_a7964fc4b34f06e9f787dfcaf801d2fad}} 
+\index{MAVLink\_routing@{MAVLink\_routing}!get\_targets@{get\_targets}}
+\index{get\_targets@{get\_targets}!MAVLink\_routing@{MAVLink\_routing}}
+\doxysubsubsection{\texorpdfstring{get\_targets()}{get\_targets()}}
+{\footnotesize\ttfamily void MAVLink\+\_\+routing\+::get\+\_\+targets (\begin{DoxyParamCaption}\item[{const mavlink\+\_\+message\+\_\+t \&}]{msg,  }\item[{int16\+\_\+t \&}]{sysid,  }\item[{int16\+\_\+t \&}]{compid }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classMAVLink__routing_abdb0c7075ff68eb2e220c7ad52dbf4bc}\label{classMAVLink__routing_abdb0c7075ff68eb2e220c7ad52dbf4bc}} 
+\index{MAVLink\_routing@{MAVLink\_routing}!handle\_heartbeat@{handle\_heartbeat}}
+\index{handle\_heartbeat@{handle\_heartbeat}!MAVLink\_routing@{MAVLink\_routing}}
+\doxysubsubsection{\texorpdfstring{handle\_heartbeat()}{handle\_heartbeat()}}
+{\footnotesize\ttfamily void MAVLink\+\_\+routing\+::handle\+\_\+heartbeat (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classGCS__MAVLINK}{GCS\+\_\+\+MAVLINK}} \&}]{link,  }\item[{const mavlink\+\_\+message\+\_\+t \&}]{msg }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classMAVLink__routing_ab6bfbd350546b4c7e8ac77fa4fddaba8}\label{classMAVLink__routing_ab6bfbd350546b4c7e8ac77fa4fddaba8}} 
+\index{MAVLink\_routing@{MAVLink\_routing}!learn\_route@{learn\_route}}
+\index{learn\_route@{learn\_route}!MAVLink\_routing@{MAVLink\_routing}}
+\doxysubsubsection{\texorpdfstring{learn\_route()}{learn\_route()}}
+{\footnotesize\ttfamily void MAVLink\+\_\+routing\+::learn\+\_\+route (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classGCS__MAVLINK}{GCS\+\_\+\+MAVLINK}} \&}]{link,  }\item[{const mavlink\+\_\+message\+\_\+t \&}]{msg }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classMAVLink__routing_a6e81a180cabe458c7130903a971bb44c}\label{classMAVLink__routing_a6e81a180cabe458c7130903a971bb44c}} 
+\index{MAVLink\_routing@{MAVLink\_routing}!send\_to\_components@{send\_to\_components}}
+\index{send\_to\_components@{send\_to\_components}!MAVLink\_routing@{MAVLink\_routing}}
+\doxysubsubsection{\texorpdfstring{send\_to\_components()}{send\_to\_components()}\hspace{0.1cm}{\footnotesize\ttfamily [1/2]}}
+{\footnotesize\ttfamily void MAVLink\+\_\+routing\+::send\+\_\+to\+\_\+components (\begin{DoxyParamCaption}\item[{const char $\ast$}]{pkt,  }\item[{const mavlink\+\_\+msg\+\_\+entry\+\_\+t $\ast$}]{entry,  }\item[{uint8\+\_\+t}]{pkt\+\_\+len }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classMAVLink__routing_a4057d57d583e0111f02a5465bbb441a6}\label{classMAVLink__routing_a4057d57d583e0111f02a5465bbb441a6}} 
+\index{MAVLink\_routing@{MAVLink\_routing}!send\_to\_components@{send\_to\_components}}
+\index{send\_to\_components@{send\_to\_components}!MAVLink\_routing@{MAVLink\_routing}}
+\doxysubsubsection{\texorpdfstring{send\_to\_components()}{send\_to\_components()}\hspace{0.1cm}{\footnotesize\ttfamily [2/2]}}
+{\footnotesize\ttfamily void MAVLink\+\_\+routing\+::send\+\_\+to\+\_\+components (\begin{DoxyParamCaption}\item[{uint32\+\_\+t}]{msgid,  }\item[{const char $\ast$}]{pkt,  }\item[{uint8\+\_\+t}]{pkt\+\_\+len }\end{DoxyParamCaption})}
+
+
+
+\doxysubsection{Friends And Related Function Documentation}
+\mbox{\Hypertarget{classMAVLink__routing_a938d13051a90f44e24992d17c7377050}\label{classMAVLink__routing_a938d13051a90f44e24992d17c7377050}} 
+\index{MAVLink\_routing@{MAVLink\_routing}!GCS\_MAVLINK@{GCS\_MAVLINK}}
+\index{GCS\_MAVLINK@{GCS\_MAVLINK}!MAVLink\_routing@{MAVLink\_routing}}
+\doxysubsubsection{\texorpdfstring{GCS\_MAVLINK}{GCS\_MAVLINK}}
+{\footnotesize\ttfamily friend class \mbox{\hyperlink{classGCS__MAVLINK}{GCS\+\_\+\+MAVLINK}}\hspace{0.3cm}{\ttfamily [friend]}}
+
+
+
+\doxysubsection{Member Data Documentation}
+\mbox{\Hypertarget{classMAVLink__routing_aec0c6f82c091b6aa26c741d410b866a6}\label{classMAVLink__routing_aec0c6f82c091b6aa26c741d410b866a6}} 
+\index{MAVLink\_routing@{MAVLink\_routing}!gopro\_status\_check@{gopro\_status\_check}}
+\index{gopro\_status\_check@{gopro\_status\_check}!MAVLink\_routing@{MAVLink\_routing}}
+\doxysubsubsection{\texorpdfstring{gopro\_status\_check}{gopro\_status\_check}}
+{\footnotesize\ttfamily bool MAVLink\+\_\+routing\+::gopro\+\_\+status\+\_\+check\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classMAVLink__routing_a37c8980fd223a9004cc3d8fb3b6b8332}\label{classMAVLink__routing_a37c8980fd223a9004cc3d8fb3b6b8332}} 
+\index{MAVLink\_routing@{MAVLink\_routing}!no\_route\_mask@{no\_route\_mask}}
+\index{no\_route\_mask@{no\_route\_mask}!MAVLink\_routing@{MAVLink\_routing}}
+\doxysubsubsection{\texorpdfstring{no\_route\_mask}{no\_route\_mask}}
+{\footnotesize\ttfamily uint8\+\_\+t MAVLink\+\_\+routing\+::no\+\_\+route\+\_\+mask\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classMAVLink__routing_a9231c86969ec228e394041b0ef6696ca}\label{classMAVLink__routing_a9231c86969ec228e394041b0ef6696ca}} 
+\index{MAVLink\_routing@{MAVLink\_routing}!num\_routes@{num\_routes}}
+\index{num\_routes@{num\_routes}!MAVLink\_routing@{MAVLink\_routing}}
+\doxysubsubsection{\texorpdfstring{num\_routes}{num\_routes}}
+{\footnotesize\ttfamily uint8\+\_\+t MAVLink\+\_\+routing\+::num\+\_\+routes\hspace{0.3cm}{\ttfamily [private]}}
+
+\mbox{\Hypertarget{classMAVLink__routing_a1fa42b09b980d2c3b9908e3dd9b5278f}\label{classMAVLink__routing_a1fa42b09b980d2c3b9908e3dd9b5278f}} 
+\index{MAVLink\_routing@{MAVLink\_routing}!routes@{routes}}
+\index{routes@{routes}!MAVLink\_routing@{MAVLink\_routing}}
+\doxysubsubsection{\texorpdfstring{routes}{routes}}
+{\footnotesize\ttfamily struct \mbox{\hyperlink{structMAVLink__routing_1_1route}{MAVLink\+\_\+routing\+::route}} MAVLink\+\_\+routing\+::routes\mbox{[}\mbox{\hyperlink{MAVLink__routing_8h_aac32e60b8c366b9f3588cb185bd6a35b}{MAVLINK\+\_\+\+MAX\+\_\+\+ROUTES}}\mbox{]}\hspace{0.3cm}{\ttfamily [private]}}
+
+
+
+The documentation for this class was generated from the following files\+:\begin{DoxyCompactItemize}
+\item 
+/home/ywm/ardupilot/libraries/\+GCS\+\_\+\+MAVLink/\mbox{\hyperlink{MAVLink__routing_8h}{MAVLink\+\_\+routing.\+h}}\item 
+/home/ywm/ardupilot/libraries/\+GCS\+\_\+\+MAVLink/\mbox{\hyperlink{MAVLink__routing_8cpp}{MAVLink\+\_\+routing.\+cpp}}\end{DoxyCompactItemize}

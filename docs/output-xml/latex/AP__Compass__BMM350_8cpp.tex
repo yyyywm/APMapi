@@ -1,0 +1,539 @@
+\hypertarget{AP__Compass__BMM350_8cpp}{}\doxysection{/home/ywm/ardupilot/libraries/\+AP\+\_\+\+Compass/\+AP\+\_\+\+Compass\+\_\+\+BMM350.cpp File Reference}
+\label{AP__Compass__BMM350_8cpp}\index{/home/ywm/ardupilot/libraries/AP\_Compass/AP\_Compass\_BMM350.cpp@{/home/ywm/ardupilot/libraries/AP\_Compass/AP\_Compass\_BMM350.cpp}}
+{\ttfamily \#include \char`\"{}AP\+\_\+\+Compass\+\_\+\+BMM350.\+h\char`\"{}}\newline
+{\ttfamily \#include $<$AP\+\_\+\+HAL/\+AP\+\_\+\+HAL.\+h$>$}\newline
+{\ttfamily \#include $<$utility$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+HAL/utility/sparse-\/endian.\+h$>$}\newline
+{\ttfamily \#include $<$AP\+\_\+\+Math/\+AP\+\_\+\+Math.\+h$>$}\newline
+\doxysubsection*{Macros}
+\begin{DoxyCompactItemize}
+\item 
+\#define \mbox{\hyperlink{AP__Compass__BMM350_8cpp_aa37290de5abddc9e03f3def7956f1efd}{BMM350\+\_\+\+REG\+\_\+\+CHIP\+\_\+\+ID}}~0x00
+\item 
+\#define \mbox{\hyperlink{AP__Compass__BMM350_8cpp_a62b539441e1904d6af23a925af25d56f}{BMM350\+\_\+\+REG\+\_\+\+PMU\+\_\+\+CMD\+\_\+\+AGGR\+\_\+\+SET}}~0x04
+\item 
+\#define \mbox{\hyperlink{AP__Compass__BMM350_8cpp_a4c0349f6841af44c25a2394cc003fbbf}{BMM350\+\_\+\+REG\+\_\+\+PMU\+\_\+\+CMD\+\_\+\+AXIS\+\_\+\+EN}}~0x05
+\item 
+\#define \mbox{\hyperlink{AP__Compass__BMM350_8cpp_aebd2e8e0239ba6e408451383048c806a}{BMM350\+\_\+\+REG\+\_\+\+PMU\+\_\+\+CMD}}~0x06
+\item 
+\#define \mbox{\hyperlink{AP__Compass__BMM350_8cpp_ac7e4a40d715b20cf21d491c011aac1ce}{BMM350\+\_\+\+REG\+\_\+\+PMU\+\_\+\+CMD\+\_\+\+STATUS\+\_\+0}}~0x07
+\item 
+\#define \mbox{\hyperlink{AP__Compass__BMM350_8cpp_a2559625fb8eb48f3112a599e809733cc}{BMM350\+\_\+\+REG\+\_\+\+INT\+\_\+\+CTRL}}~0x2E
+\item 
+\#define \mbox{\hyperlink{AP__Compass__BMM350_8cpp_ab2d3fc447bfe63521bfd9778c51a97d5}{BMM350\+\_\+\+REG\+\_\+\+MAG\+\_\+\+X\+\_\+\+XLSB}}~0x31
+\item 
+\#define \mbox{\hyperlink{AP__Compass__BMM350_8cpp_a4d87978cdf14cbd657e9b039fac51f1c}{BMM350\+\_\+\+REG\+\_\+\+OTP\+\_\+\+CMD}}~0x50
+\item 
+\#define \mbox{\hyperlink{AP__Compass__BMM350_8cpp_a753c2ea2aba125845fc71cc97a347d33}{BMM350\+\_\+\+REG\+\_\+\+OTP\+\_\+\+DATA\+\_\+\+MSB}}~0x52
+\item 
+\#define \mbox{\hyperlink{AP__Compass__BMM350_8cpp_a6e4da4ce9304c36efb45c1edbb912cb5}{BMM350\+\_\+\+REG\+\_\+\+OTP\+\_\+\+DATA\+\_\+\+LSB}}~0x53
+\item 
+\#define \mbox{\hyperlink{AP__Compass__BMM350_8cpp_ac139a22855f33c5abb6b1255c7b13894}{BMM350\+\_\+\+REG\+\_\+\+OTP\+\_\+\+STATUS}}~0x55
+\item 
+\#define \mbox{\hyperlink{AP__Compass__BMM350_8cpp_aede7208c2a357fbf433290be94425971}{BMM350\+\_\+\+REG\+\_\+\+CMD}}~0x7E
+\item 
+\#define \mbox{\hyperlink{AP__Compass__BMM350_8cpp_ab745b6625587bf4ba00898d2e9c39e6e}{BMM350\+\_\+\+OTP\+\_\+\+CMD\+\_\+\+DIR\+\_\+\+READ}}~(0x01$<$$<$5U)
+\item 
+\#define \mbox{\hyperlink{AP__Compass__BMM350_8cpp_af207e1336a48b8dc38cd63995146bf17}{BMM350\+\_\+\+OTP\+\_\+\+CMD\+\_\+\+PWR\+\_\+\+OFF\+\_\+\+OTP}}~(0x04$<$$<$5U)
+\item 
+\#define \mbox{\hyperlink{AP__Compass__BMM350_8cpp_a3c69f1703fd0b6a8e08ecc8ddf58a99b}{BMM350\+\_\+\+OTP\+\_\+\+STATUS\+\_\+\+ERROR\+\_\+\+MASK}}~0x\+E0
+\item 
+\#define \mbox{\hyperlink{AP__Compass__BMM350_8cpp_ad431890fe2de957ee7cfaad94ec348f3}{BMM350\+\_\+\+OTP\+\_\+\+STATUS\+\_\+\+CMD\+\_\+\+DONE}}~0x01
+\item 
+\#define \mbox{\hyperlink{AP__Compass__BMM350_8cpp_ad586f69492ebe161be3e8a315ae638b2}{BMM350\+\_\+\+TEMP\+\_\+\+OFF\+\_\+\+SENS}}~0x0D
+\item 
+\#define \mbox{\hyperlink{AP__Compass__BMM350_8cpp_a1ba4c1bcd1223d99502eee27c5086ee0}{BMM350\+\_\+\+MAG\+\_\+\+OFFSET\+\_\+X}}~0x0E
+\item 
+\#define \mbox{\hyperlink{AP__Compass__BMM350_8cpp_aedf3c1a9821083a40a21c907d5e49ee5}{BMM350\+\_\+\+MAG\+\_\+\+OFFSET\+\_\+Y}}~0x0F
+\item 
+\#define \mbox{\hyperlink{AP__Compass__BMM350_8cpp_a43cb96496881b7c77a9c61cf25c5d51f}{BMM350\+\_\+\+MAG\+\_\+\+OFFSET\+\_\+Z}}~0x10
+\item 
+\#define \mbox{\hyperlink{AP__Compass__BMM350_8cpp_a46e04eca578756bdb6cc582372d29bfe}{BMM350\+\_\+\+MAG\+\_\+\+SENS\+\_\+X}}~0x10
+\item 
+\#define \mbox{\hyperlink{AP__Compass__BMM350_8cpp_a0dee290c125475a0a6ea57bc1ee3843c}{BMM350\+\_\+\+MAG\+\_\+\+SENS\+\_\+Y}}~0x11
+\item 
+\#define \mbox{\hyperlink{AP__Compass__BMM350_8cpp_ae0f02a782be062c2e9fa62ba7d321ebc}{BMM350\+\_\+\+MAG\+\_\+\+SENS\+\_\+Z}}~0x11
+\item 
+\#define \mbox{\hyperlink{AP__Compass__BMM350_8cpp_a18cf1d7eb8563e1c45562c25b7f38a56}{BMM350\+\_\+\+MAG\+\_\+\+TCO\+\_\+X}}~0x12
+\item 
+\#define \mbox{\hyperlink{AP__Compass__BMM350_8cpp_abfd177a6103d010b039fd542eca778b1}{BMM350\+\_\+\+MAG\+\_\+\+TCO\+\_\+Y}}~0x13
+\item 
+\#define \mbox{\hyperlink{AP__Compass__BMM350_8cpp_a2fe82bfa8a8e65a297e874eead7da4b7}{BMM350\+\_\+\+MAG\+\_\+\+TCO\+\_\+Z}}~0x14
+\item 
+\#define \mbox{\hyperlink{AP__Compass__BMM350_8cpp_ad43bd9f42500e1c4a063cb34c29d37e2}{BMM350\+\_\+\+MAG\+\_\+\+TCS\+\_\+X}}~0x12
+\item 
+\#define \mbox{\hyperlink{AP__Compass__BMM350_8cpp_abf20d5e6d2bd2bbc00a3a7dd345678ed}{BMM350\+\_\+\+MAG\+\_\+\+TCS\+\_\+Y}}~0x13
+\item 
+\#define \mbox{\hyperlink{AP__Compass__BMM350_8cpp_a5fdf8ab469c6e83aa2cfda244dca1f76}{BMM350\+\_\+\+MAG\+\_\+\+TCS\+\_\+Z}}~0x14
+\item 
+\#define \mbox{\hyperlink{AP__Compass__BMM350_8cpp_a2975836f7149a3088b42272a247a2fbd}{BMM350\+\_\+\+MAG\+\_\+\+DUT\+\_\+\+T\+\_\+0}}~0x18
+\item 
+\#define \mbox{\hyperlink{AP__Compass__BMM350_8cpp_a90719321d7926c55c8cbe16466372634}{BMM350\+\_\+\+CROSS\+\_\+\+X\+\_\+Y}}~0x15
+\item 
+\#define \mbox{\hyperlink{AP__Compass__BMM350_8cpp_a3a8a04f6a76674ee427fc5afe20235dc}{BMM350\+\_\+\+CROSS\+\_\+\+Y\+\_\+X}}~0x15
+\item 
+\#define \mbox{\hyperlink{AP__Compass__BMM350_8cpp_a8d9371c5f819dd55c88718c41e1dc418}{BMM350\+\_\+\+CROSS\+\_\+\+Z\+\_\+X}}~0x16
+\item 
+\#define \mbox{\hyperlink{AP__Compass__BMM350_8cpp_a2054d97a9c0bf3f42c7f4ceadc9a0d12}{BMM350\+\_\+\+CROSS\+\_\+\+Z\+\_\+Y}}~0x16
+\item 
+\#define \mbox{\hyperlink{AP__Compass__BMM350_8cpp_a708a4221e4b0bfd80ce4cf2aae251fce}{BMM350\+\_\+\+SENS\+\_\+\+CORR\+\_\+Y}}~0.\+01f
+\item 
+\#define \mbox{\hyperlink{AP__Compass__BMM350_8cpp_a4fd88b813ee682f35c3fe5b25d4a607e}{BMM350\+\_\+\+TCS\+\_\+\+CORR\+\_\+Z}}~0.\+0001f
+\item 
+\#define \mbox{\hyperlink{AP__Compass__BMM350_8cpp_a2ec61988ec69b36e98f5e671fd65aa20}{BMM350\+\_\+\+CMD\+\_\+\+SOFTRESET}}~0x\+B6
+\item 
+\#define \mbox{\hyperlink{AP__Compass__BMM350_8cpp_ad27577d0d1bd807e41c101875d6e240e}{BMM350\+\_\+\+INT\+\_\+\+MODE\+\_\+\+PULSED}}~(0$<$$<$0U)
+\item 
+\#define \mbox{\hyperlink{AP__Compass__BMM350_8cpp_a2067b989478ac8f69534d19b8e45a018}{BMM350\+\_\+\+INT\+\_\+\+POL\+\_\+\+ACTIVE\+\_\+\+HIGH}}~(1$<$$<$1U)
+\item 
+\#define \mbox{\hyperlink{AP__Compass__BMM350_8cpp_ad17a8b24970a384fed0432315485cecb}{BMM350\+\_\+\+INT\+\_\+\+OD\+\_\+\+PUSHPULL}}~(1$<$$<$2U)
+\item 
+\#define \mbox{\hyperlink{AP__Compass__BMM350_8cpp_a1bcc902b6de9faf211cda86f22586de9}{BMM350\+\_\+\+INT\+\_\+\+OUTPUT\+\_\+\+DISABLE}}~(0$<$$<$3U)
+\item 
+\#define \mbox{\hyperlink{AP__Compass__BMM350_8cpp_a5242d7bf1e59a77644643c10d97c793a}{BMM350\+\_\+\+INT\+\_\+\+DRDY\+\_\+\+EN}}~(1$<$$<$7U)
+\item 
+\#define \mbox{\hyperlink{AP__Compass__BMM350_8cpp_a9d882970fdba8ab79b9544b9414e9303}{BMM350\+\_\+\+AVERAGING\+\_\+4}}~(0x02 $<$$<$ 4U)
+\item 
+\#define \mbox{\hyperlink{AP__Compass__BMM350_8cpp_a3fde63d389824400ecb8b21cd0b9bf48}{BMM350\+\_\+\+AVERAGING\+\_\+8}}~(0x03 $<$$<$ 4U)
+\item 
+\#define \mbox{\hyperlink{AP__Compass__BMM350_8cpp_a114d58443240de9820bedee286d52840}{BMM350\+\_\+\+ODR\+\_\+100\+HZ}}~0x04
+\item 
+\#define \mbox{\hyperlink{AP__Compass__BMM350_8cpp_af6b2398a97a92ba1478b94676c29b2fc}{BMM350\+\_\+\+ODR\+\_\+50\+HZ}}~0x05
+\item 
+\#define \mbox{\hyperlink{AP__Compass__BMM350_8cpp_a454607f7e0938ba60441b414271ba5c3}{BMM350\+\_\+\+PMU\+\_\+\+CMD\+\_\+\+SUSPEND\+\_\+\+MODE}}~0x00
+\item 
+\#define \mbox{\hyperlink{AP__Compass__BMM350_8cpp_ad0cdf08f0d5cdd2486c10fd846f5a12c}{BMM350\+\_\+\+PMU\+\_\+\+CMD\+\_\+\+NORMAL\+\_\+\+MODE}}~0x01
+\item 
+\#define \mbox{\hyperlink{AP__Compass__BMM350_8cpp_ac27220650c8205bb2ad811cb50b550e3}{BMM350\+\_\+\+PMU\+\_\+\+CMD\+\_\+\+UPD\+\_\+\+OAE}}~0x02
+\item 
+\#define \mbox{\hyperlink{AP__Compass__BMM350_8cpp_a36bd612f224eb34995a2584d6282f264}{BMM350\+\_\+\+PMU\+\_\+\+CMD\+\_\+\+FGR}}~0x05
+\item 
+\#define \mbox{\hyperlink{AP__Compass__BMM350_8cpp_a440bb096f7e076a22cd05d635196e990}{BMM350\+\_\+\+PMU\+\_\+\+CMD\+\_\+\+BR}}~0x07
+\item 
+\#define \mbox{\hyperlink{AP__Compass__BMM350_8cpp_a0b36f8708afc147fe640522f3b81bfd2}{BMM350\+\_\+\+OTP\+\_\+\+DATA\+\_\+\+LENGTH}}~32U
+\item 
+\#define \mbox{\hyperlink{AP__Compass__BMM350_8cpp_aa49b77c08ed1f204b36d764fe87e3286}{BMM350\+\_\+\+CHIP\+\_\+\+ID}}~0x33
+\item 
+\#define \mbox{\hyperlink{AP__Compass__BMM350_8cpp_a83e0446db1c8dfef543614e39a45cc69}{BMM350\+\_\+\+XY\+\_\+\+SENSITIVE}}~14.\+55f
+\item 
+\#define \mbox{\hyperlink{AP__Compass__BMM350_8cpp_a5326918fdd221e8d442ad108f4f70528}{BMM350\+\_\+\+Z\+\_\+\+SENSITIVE}}~9.\+0f
+\item 
+\#define \mbox{\hyperlink{AP__Compass__BMM350_8cpp_adac62ad7fbd13a6b616e2b53f3042ba3}{BMM350\+\_\+\+TEMP\+\_\+\+SENSITIVE}}~0.\+00204f
+\item 
+\#define \mbox{\hyperlink{AP__Compass__BMM350_8cpp_af300b593b0784d4c848394f8d8eee87c}{BMM350\+\_\+\+XY\+\_\+\+INA\+\_\+\+GAIN}}~19.\+46f
+\item 
+\#define \mbox{\hyperlink{AP__Compass__BMM350_8cpp_a1a856832882e156eeb260d931a30e2da}{BMM350\+\_\+\+Z\+\_\+\+INA\+\_\+\+GAIN}}~31.\+0f
+\item 
+\#define \mbox{\hyperlink{AP__Compass__BMM350_8cpp_a6ed7184854221872ac784f734be2455e}{BMM350\+\_\+\+ADC\+\_\+\+GAIN}}~(1.\+0f / 1.\+5f)
+\item 
+\#define \mbox{\hyperlink{AP__Compass__BMM350_8cpp_a6999db69e4625d3d399d6e89acd7803c}{BMM350\+\_\+\+LUT\+\_\+\+GAIN}}~0.\+714607238769531f
+\item 
+\#define \mbox{\hyperlink{AP__Compass__BMM350_8cpp_a51e4cca194f64eef54b630e91cc4cff3}{BMM350\+\_\+\+POWER}}~((float)(1000000.\+0 / 1048576.\+0))
+\item 
+\#define \mbox{\hyperlink{AP__Compass__BMM350_8cpp_a2a1aa391b3c1b9e48ae665f3ca5a4fc0}{BMM350\+\_\+\+XY\+\_\+\+SCALE}}~(\mbox{\hyperlink{AP__Compass__BMM350_8cpp_a51e4cca194f64eef54b630e91cc4cff3}{BMM350\+\_\+\+POWER}} / (\mbox{\hyperlink{AP__Compass__BMM350_8cpp_a83e0446db1c8dfef543614e39a45cc69}{BMM350\+\_\+\+XY\+\_\+\+SENSITIVE}} $\ast$ \mbox{\hyperlink{AP__Compass__BMM350_8cpp_af300b593b0784d4c848394f8d8eee87c}{BMM350\+\_\+\+XY\+\_\+\+INA\+\_\+\+GAIN}} $\ast$ \mbox{\hyperlink{AP__Compass__BMM350_8cpp_a6ed7184854221872ac784f734be2455e}{BMM350\+\_\+\+ADC\+\_\+\+GAIN}} $\ast$ \mbox{\hyperlink{AP__Compass__BMM350_8cpp_a6999db69e4625d3d399d6e89acd7803c}{BMM350\+\_\+\+LUT\+\_\+\+GAIN}}))
+\item 
+\#define \mbox{\hyperlink{AP__Compass__BMM350_8cpp_a6bdc453be24862bbde71a26d8336c8d8}{BMM350\+\_\+\+Z\+\_\+\+SCALE}}~(\mbox{\hyperlink{AP__Compass__BMM350_8cpp_a51e4cca194f64eef54b630e91cc4cff3}{BMM350\+\_\+\+POWER}} / (\mbox{\hyperlink{AP__Compass__BMM350_8cpp_a5326918fdd221e8d442ad108f4f70528}{BMM350\+\_\+\+Z\+\_\+\+SENSITIVE}} $\ast$ \mbox{\hyperlink{AP__Compass__BMM350_8cpp_a1a856832882e156eeb260d931a30e2da}{BMM350\+\_\+\+Z\+\_\+\+INA\+\_\+\+GAIN}} $\ast$ \mbox{\hyperlink{AP__Compass__BMM350_8cpp_a6ed7184854221872ac784f734be2455e}{BMM350\+\_\+\+ADC\+\_\+\+GAIN}} $\ast$ \mbox{\hyperlink{AP__Compass__BMM350_8cpp_a6999db69e4625d3d399d6e89acd7803c}{BMM350\+\_\+\+LUT\+\_\+\+GAIN}}))
+\item 
+\#define \mbox{\hyperlink{AP__Compass__BMM350_8cpp_af8aace869393d9a2ef87293b4830b551}{BMM350\+\_\+\+TEMP\+\_\+\+SCALE}}~(1.\+0f / (\mbox{\hyperlink{AP__Compass__BMM350_8cpp_adac62ad7fbd13a6b616e2b53f3042ba3}{BMM350\+\_\+\+TEMP\+\_\+\+SENSITIVE}} $\ast$ \mbox{\hyperlink{AP__Compass__BMM350_8cpp_a6ed7184854221872ac784f734be2455e}{BMM350\+\_\+\+ADC\+\_\+\+GAIN}} $\ast$ \mbox{\hyperlink{AP__Compass__BMM350_8cpp_a6999db69e4625d3d399d6e89acd7803c}{BMM350\+\_\+\+LUT\+\_\+\+GAIN}} $\ast$ 1048576))
+\end{DoxyCompactItemize}
+\doxysubsection*{Variables}
+\begin{DoxyCompactItemize}
+\item 
+const AP\+\_\+\+HAL\+::\+HAL \& \mbox{\hyperlink{AP__Compass__BMM350_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785}{hal}}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Macro Definition Documentation}
+\mbox{\Hypertarget{AP__Compass__BMM350_8cpp_a6ed7184854221872ac784f734be2455e}\label{AP__Compass__BMM350_8cpp_a6ed7184854221872ac784f734be2455e}} 
+\index{AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}!BMM350\_ADC\_GAIN@{BMM350\_ADC\_GAIN}}
+\index{BMM350\_ADC\_GAIN@{BMM350\_ADC\_GAIN}!AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}}
+\doxysubsubsection{\texorpdfstring{BMM350\_ADC\_GAIN}{BMM350\_ADC\_GAIN}}
+{\footnotesize\ttfamily \#define BMM350\+\_\+\+ADC\+\_\+\+GAIN~(1.\+0f / 1.\+5f)}
+
+\mbox{\Hypertarget{AP__Compass__BMM350_8cpp_a9d882970fdba8ab79b9544b9414e9303}\label{AP__Compass__BMM350_8cpp_a9d882970fdba8ab79b9544b9414e9303}} 
+\index{AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}!BMM350\_AVERAGING\_4@{BMM350\_AVERAGING\_4}}
+\index{BMM350\_AVERAGING\_4@{BMM350\_AVERAGING\_4}!AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}}
+\doxysubsubsection{\texorpdfstring{BMM350\_AVERAGING\_4}{BMM350\_AVERAGING\_4}}
+{\footnotesize\ttfamily \#define BMM350\+\_\+\+AVERAGING\+\_\+4~(0x02 $<$$<$ 4U)}
+
+\mbox{\Hypertarget{AP__Compass__BMM350_8cpp_a3fde63d389824400ecb8b21cd0b9bf48}\label{AP__Compass__BMM350_8cpp_a3fde63d389824400ecb8b21cd0b9bf48}} 
+\index{AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}!BMM350\_AVERAGING\_8@{BMM350\_AVERAGING\_8}}
+\index{BMM350\_AVERAGING\_8@{BMM350\_AVERAGING\_8}!AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}}
+\doxysubsubsection{\texorpdfstring{BMM350\_AVERAGING\_8}{BMM350\_AVERAGING\_8}}
+{\footnotesize\ttfamily \#define BMM350\+\_\+\+AVERAGING\+\_\+8~(0x03 $<$$<$ 4U)}
+
+\mbox{\Hypertarget{AP__Compass__BMM350_8cpp_aa49b77c08ed1f204b36d764fe87e3286}\label{AP__Compass__BMM350_8cpp_aa49b77c08ed1f204b36d764fe87e3286}} 
+\index{AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}!BMM350\_CHIP\_ID@{BMM350\_CHIP\_ID}}
+\index{BMM350\_CHIP\_ID@{BMM350\_CHIP\_ID}!AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}}
+\doxysubsubsection{\texorpdfstring{BMM350\_CHIP\_ID}{BMM350\_CHIP\_ID}}
+{\footnotesize\ttfamily \#define BMM350\+\_\+\+CHIP\+\_\+\+ID~0x33}
+
+\mbox{\Hypertarget{AP__Compass__BMM350_8cpp_a2ec61988ec69b36e98f5e671fd65aa20}\label{AP__Compass__BMM350_8cpp_a2ec61988ec69b36e98f5e671fd65aa20}} 
+\index{AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}!BMM350\_CMD\_SOFTRESET@{BMM350\_CMD\_SOFTRESET}}
+\index{BMM350\_CMD\_SOFTRESET@{BMM350\_CMD\_SOFTRESET}!AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}}
+\doxysubsubsection{\texorpdfstring{BMM350\_CMD\_SOFTRESET}{BMM350\_CMD\_SOFTRESET}}
+{\footnotesize\ttfamily \#define BMM350\+\_\+\+CMD\+\_\+\+SOFTRESET~0x\+B6}
+
+\mbox{\Hypertarget{AP__Compass__BMM350_8cpp_a90719321d7926c55c8cbe16466372634}\label{AP__Compass__BMM350_8cpp_a90719321d7926c55c8cbe16466372634}} 
+\index{AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}!BMM350\_CROSS\_X\_Y@{BMM350\_CROSS\_X\_Y}}
+\index{BMM350\_CROSS\_X\_Y@{BMM350\_CROSS\_X\_Y}!AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}}
+\doxysubsubsection{\texorpdfstring{BMM350\_CROSS\_X\_Y}{BMM350\_CROSS\_X\_Y}}
+{\footnotesize\ttfamily \#define BMM350\+\_\+\+CROSS\+\_\+\+X\+\_\+Y~0x15}
+
+\mbox{\Hypertarget{AP__Compass__BMM350_8cpp_a3a8a04f6a76674ee427fc5afe20235dc}\label{AP__Compass__BMM350_8cpp_a3a8a04f6a76674ee427fc5afe20235dc}} 
+\index{AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}!BMM350\_CROSS\_Y\_X@{BMM350\_CROSS\_Y\_X}}
+\index{BMM350\_CROSS\_Y\_X@{BMM350\_CROSS\_Y\_X}!AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}}
+\doxysubsubsection{\texorpdfstring{BMM350\_CROSS\_Y\_X}{BMM350\_CROSS\_Y\_X}}
+{\footnotesize\ttfamily \#define BMM350\+\_\+\+CROSS\+\_\+\+Y\+\_\+X~0x15}
+
+\mbox{\Hypertarget{AP__Compass__BMM350_8cpp_a8d9371c5f819dd55c88718c41e1dc418}\label{AP__Compass__BMM350_8cpp_a8d9371c5f819dd55c88718c41e1dc418}} 
+\index{AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}!BMM350\_CROSS\_Z\_X@{BMM350\_CROSS\_Z\_X}}
+\index{BMM350\_CROSS\_Z\_X@{BMM350\_CROSS\_Z\_X}!AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}}
+\doxysubsubsection{\texorpdfstring{BMM350\_CROSS\_Z\_X}{BMM350\_CROSS\_Z\_X}}
+{\footnotesize\ttfamily \#define BMM350\+\_\+\+CROSS\+\_\+\+Z\+\_\+X~0x16}
+
+\mbox{\Hypertarget{AP__Compass__BMM350_8cpp_a2054d97a9c0bf3f42c7f4ceadc9a0d12}\label{AP__Compass__BMM350_8cpp_a2054d97a9c0bf3f42c7f4ceadc9a0d12}} 
+\index{AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}!BMM350\_CROSS\_Z\_Y@{BMM350\_CROSS\_Z\_Y}}
+\index{BMM350\_CROSS\_Z\_Y@{BMM350\_CROSS\_Z\_Y}!AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}}
+\doxysubsubsection{\texorpdfstring{BMM350\_CROSS\_Z\_Y}{BMM350\_CROSS\_Z\_Y}}
+{\footnotesize\ttfamily \#define BMM350\+\_\+\+CROSS\+\_\+\+Z\+\_\+Y~0x16}
+
+\mbox{\Hypertarget{AP__Compass__BMM350_8cpp_a5242d7bf1e59a77644643c10d97c793a}\label{AP__Compass__BMM350_8cpp_a5242d7bf1e59a77644643c10d97c793a}} 
+\index{AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}!BMM350\_INT\_DRDY\_EN@{BMM350\_INT\_DRDY\_EN}}
+\index{BMM350\_INT\_DRDY\_EN@{BMM350\_INT\_DRDY\_EN}!AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}}
+\doxysubsubsection{\texorpdfstring{BMM350\_INT\_DRDY\_EN}{BMM350\_INT\_DRDY\_EN}}
+{\footnotesize\ttfamily \#define BMM350\+\_\+\+INT\+\_\+\+DRDY\+\_\+\+EN~(1$<$$<$7U)}
+
+\mbox{\Hypertarget{AP__Compass__BMM350_8cpp_ad27577d0d1bd807e41c101875d6e240e}\label{AP__Compass__BMM350_8cpp_ad27577d0d1bd807e41c101875d6e240e}} 
+\index{AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}!BMM350\_INT\_MODE\_PULSED@{BMM350\_INT\_MODE\_PULSED}}
+\index{BMM350\_INT\_MODE\_PULSED@{BMM350\_INT\_MODE\_PULSED}!AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}}
+\doxysubsubsection{\texorpdfstring{BMM350\_INT\_MODE\_PULSED}{BMM350\_INT\_MODE\_PULSED}}
+{\footnotesize\ttfamily \#define BMM350\+\_\+\+INT\+\_\+\+MODE\+\_\+\+PULSED~(0$<$$<$0U)}
+
+\mbox{\Hypertarget{AP__Compass__BMM350_8cpp_ad17a8b24970a384fed0432315485cecb}\label{AP__Compass__BMM350_8cpp_ad17a8b24970a384fed0432315485cecb}} 
+\index{AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}!BMM350\_INT\_OD\_PUSHPULL@{BMM350\_INT\_OD\_PUSHPULL}}
+\index{BMM350\_INT\_OD\_PUSHPULL@{BMM350\_INT\_OD\_PUSHPULL}!AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}}
+\doxysubsubsection{\texorpdfstring{BMM350\_INT\_OD\_PUSHPULL}{BMM350\_INT\_OD\_PUSHPULL}}
+{\footnotesize\ttfamily \#define BMM350\+\_\+\+INT\+\_\+\+OD\+\_\+\+PUSHPULL~(1$<$$<$2U)}
+
+\mbox{\Hypertarget{AP__Compass__BMM350_8cpp_a1bcc902b6de9faf211cda86f22586de9}\label{AP__Compass__BMM350_8cpp_a1bcc902b6de9faf211cda86f22586de9}} 
+\index{AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}!BMM350\_INT\_OUTPUT\_DISABLE@{BMM350\_INT\_OUTPUT\_DISABLE}}
+\index{BMM350\_INT\_OUTPUT\_DISABLE@{BMM350\_INT\_OUTPUT\_DISABLE}!AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}}
+\doxysubsubsection{\texorpdfstring{BMM350\_INT\_OUTPUT\_DISABLE}{BMM350\_INT\_OUTPUT\_DISABLE}}
+{\footnotesize\ttfamily \#define BMM350\+\_\+\+INT\+\_\+\+OUTPUT\+\_\+\+DISABLE~(0$<$$<$3U)}
+
+\mbox{\Hypertarget{AP__Compass__BMM350_8cpp_a2067b989478ac8f69534d19b8e45a018}\label{AP__Compass__BMM350_8cpp_a2067b989478ac8f69534d19b8e45a018}} 
+\index{AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}!BMM350\_INT\_POL\_ACTIVE\_HIGH@{BMM350\_INT\_POL\_ACTIVE\_HIGH}}
+\index{BMM350\_INT\_POL\_ACTIVE\_HIGH@{BMM350\_INT\_POL\_ACTIVE\_HIGH}!AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}}
+\doxysubsubsection{\texorpdfstring{BMM350\_INT\_POL\_ACTIVE\_HIGH}{BMM350\_INT\_POL\_ACTIVE\_HIGH}}
+{\footnotesize\ttfamily \#define BMM350\+\_\+\+INT\+\_\+\+POL\+\_\+\+ACTIVE\+\_\+\+HIGH~(1$<$$<$1U)}
+
+\mbox{\Hypertarget{AP__Compass__BMM350_8cpp_a6999db69e4625d3d399d6e89acd7803c}\label{AP__Compass__BMM350_8cpp_a6999db69e4625d3d399d6e89acd7803c}} 
+\index{AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}!BMM350\_LUT\_GAIN@{BMM350\_LUT\_GAIN}}
+\index{BMM350\_LUT\_GAIN@{BMM350\_LUT\_GAIN}!AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}}
+\doxysubsubsection{\texorpdfstring{BMM350\_LUT\_GAIN}{BMM350\_LUT\_GAIN}}
+{\footnotesize\ttfamily \#define BMM350\+\_\+\+LUT\+\_\+\+GAIN~0.\+714607238769531f}
+
+\mbox{\Hypertarget{AP__Compass__BMM350_8cpp_a2975836f7149a3088b42272a247a2fbd}\label{AP__Compass__BMM350_8cpp_a2975836f7149a3088b42272a247a2fbd}} 
+\index{AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}!BMM350\_MAG\_DUT\_T\_0@{BMM350\_MAG\_DUT\_T\_0}}
+\index{BMM350\_MAG\_DUT\_T\_0@{BMM350\_MAG\_DUT\_T\_0}!AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}}
+\doxysubsubsection{\texorpdfstring{BMM350\_MAG\_DUT\_T\_0}{BMM350\_MAG\_DUT\_T\_0}}
+{\footnotesize\ttfamily \#define BMM350\+\_\+\+MAG\+\_\+\+DUT\+\_\+\+T\+\_\+0~0x18}
+
+\mbox{\Hypertarget{AP__Compass__BMM350_8cpp_a1ba4c1bcd1223d99502eee27c5086ee0}\label{AP__Compass__BMM350_8cpp_a1ba4c1bcd1223d99502eee27c5086ee0}} 
+\index{AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}!BMM350\_MAG\_OFFSET\_X@{BMM350\_MAG\_OFFSET\_X}}
+\index{BMM350\_MAG\_OFFSET\_X@{BMM350\_MAG\_OFFSET\_X}!AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}}
+\doxysubsubsection{\texorpdfstring{BMM350\_MAG\_OFFSET\_X}{BMM350\_MAG\_OFFSET\_X}}
+{\footnotesize\ttfamily \#define BMM350\+\_\+\+MAG\+\_\+\+OFFSET\+\_\+X~0x0E}
+
+\mbox{\Hypertarget{AP__Compass__BMM350_8cpp_aedf3c1a9821083a40a21c907d5e49ee5}\label{AP__Compass__BMM350_8cpp_aedf3c1a9821083a40a21c907d5e49ee5}} 
+\index{AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}!BMM350\_MAG\_OFFSET\_Y@{BMM350\_MAG\_OFFSET\_Y}}
+\index{BMM350\_MAG\_OFFSET\_Y@{BMM350\_MAG\_OFFSET\_Y}!AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}}
+\doxysubsubsection{\texorpdfstring{BMM350\_MAG\_OFFSET\_Y}{BMM350\_MAG\_OFFSET\_Y}}
+{\footnotesize\ttfamily \#define BMM350\+\_\+\+MAG\+\_\+\+OFFSET\+\_\+Y~0x0F}
+
+\mbox{\Hypertarget{AP__Compass__BMM350_8cpp_a43cb96496881b7c77a9c61cf25c5d51f}\label{AP__Compass__BMM350_8cpp_a43cb96496881b7c77a9c61cf25c5d51f}} 
+\index{AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}!BMM350\_MAG\_OFFSET\_Z@{BMM350\_MAG\_OFFSET\_Z}}
+\index{BMM350\_MAG\_OFFSET\_Z@{BMM350\_MAG\_OFFSET\_Z}!AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}}
+\doxysubsubsection{\texorpdfstring{BMM350\_MAG\_OFFSET\_Z}{BMM350\_MAG\_OFFSET\_Z}}
+{\footnotesize\ttfamily \#define BMM350\+\_\+\+MAG\+\_\+\+OFFSET\+\_\+Z~0x10}
+
+\mbox{\Hypertarget{AP__Compass__BMM350_8cpp_a46e04eca578756bdb6cc582372d29bfe}\label{AP__Compass__BMM350_8cpp_a46e04eca578756bdb6cc582372d29bfe}} 
+\index{AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}!BMM350\_MAG\_SENS\_X@{BMM350\_MAG\_SENS\_X}}
+\index{BMM350\_MAG\_SENS\_X@{BMM350\_MAG\_SENS\_X}!AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}}
+\doxysubsubsection{\texorpdfstring{BMM350\_MAG\_SENS\_X}{BMM350\_MAG\_SENS\_X}}
+{\footnotesize\ttfamily \#define BMM350\+\_\+\+MAG\+\_\+\+SENS\+\_\+X~0x10}
+
+\mbox{\Hypertarget{AP__Compass__BMM350_8cpp_a0dee290c125475a0a6ea57bc1ee3843c}\label{AP__Compass__BMM350_8cpp_a0dee290c125475a0a6ea57bc1ee3843c}} 
+\index{AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}!BMM350\_MAG\_SENS\_Y@{BMM350\_MAG\_SENS\_Y}}
+\index{BMM350\_MAG\_SENS\_Y@{BMM350\_MAG\_SENS\_Y}!AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}}
+\doxysubsubsection{\texorpdfstring{BMM350\_MAG\_SENS\_Y}{BMM350\_MAG\_SENS\_Y}}
+{\footnotesize\ttfamily \#define BMM350\+\_\+\+MAG\+\_\+\+SENS\+\_\+Y~0x11}
+
+\mbox{\Hypertarget{AP__Compass__BMM350_8cpp_ae0f02a782be062c2e9fa62ba7d321ebc}\label{AP__Compass__BMM350_8cpp_ae0f02a782be062c2e9fa62ba7d321ebc}} 
+\index{AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}!BMM350\_MAG\_SENS\_Z@{BMM350\_MAG\_SENS\_Z}}
+\index{BMM350\_MAG\_SENS\_Z@{BMM350\_MAG\_SENS\_Z}!AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}}
+\doxysubsubsection{\texorpdfstring{BMM350\_MAG\_SENS\_Z}{BMM350\_MAG\_SENS\_Z}}
+{\footnotesize\ttfamily \#define BMM350\+\_\+\+MAG\+\_\+\+SENS\+\_\+Z~0x11}
+
+\mbox{\Hypertarget{AP__Compass__BMM350_8cpp_a18cf1d7eb8563e1c45562c25b7f38a56}\label{AP__Compass__BMM350_8cpp_a18cf1d7eb8563e1c45562c25b7f38a56}} 
+\index{AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}!BMM350\_MAG\_TCO\_X@{BMM350\_MAG\_TCO\_X}}
+\index{BMM350\_MAG\_TCO\_X@{BMM350\_MAG\_TCO\_X}!AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}}
+\doxysubsubsection{\texorpdfstring{BMM350\_MAG\_TCO\_X}{BMM350\_MAG\_TCO\_X}}
+{\footnotesize\ttfamily \#define BMM350\+\_\+\+MAG\+\_\+\+TCO\+\_\+X~0x12}
+
+\mbox{\Hypertarget{AP__Compass__BMM350_8cpp_abfd177a6103d010b039fd542eca778b1}\label{AP__Compass__BMM350_8cpp_abfd177a6103d010b039fd542eca778b1}} 
+\index{AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}!BMM350\_MAG\_TCO\_Y@{BMM350\_MAG\_TCO\_Y}}
+\index{BMM350\_MAG\_TCO\_Y@{BMM350\_MAG\_TCO\_Y}!AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}}
+\doxysubsubsection{\texorpdfstring{BMM350\_MAG\_TCO\_Y}{BMM350\_MAG\_TCO\_Y}}
+{\footnotesize\ttfamily \#define BMM350\+\_\+\+MAG\+\_\+\+TCO\+\_\+Y~0x13}
+
+\mbox{\Hypertarget{AP__Compass__BMM350_8cpp_a2fe82bfa8a8e65a297e874eead7da4b7}\label{AP__Compass__BMM350_8cpp_a2fe82bfa8a8e65a297e874eead7da4b7}} 
+\index{AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}!BMM350\_MAG\_TCO\_Z@{BMM350\_MAG\_TCO\_Z}}
+\index{BMM350\_MAG\_TCO\_Z@{BMM350\_MAG\_TCO\_Z}!AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}}
+\doxysubsubsection{\texorpdfstring{BMM350\_MAG\_TCO\_Z}{BMM350\_MAG\_TCO\_Z}}
+{\footnotesize\ttfamily \#define BMM350\+\_\+\+MAG\+\_\+\+TCO\+\_\+Z~0x14}
+
+\mbox{\Hypertarget{AP__Compass__BMM350_8cpp_ad43bd9f42500e1c4a063cb34c29d37e2}\label{AP__Compass__BMM350_8cpp_ad43bd9f42500e1c4a063cb34c29d37e2}} 
+\index{AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}!BMM350\_MAG\_TCS\_X@{BMM350\_MAG\_TCS\_X}}
+\index{BMM350\_MAG\_TCS\_X@{BMM350\_MAG\_TCS\_X}!AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}}
+\doxysubsubsection{\texorpdfstring{BMM350\_MAG\_TCS\_X}{BMM350\_MAG\_TCS\_X}}
+{\footnotesize\ttfamily \#define BMM350\+\_\+\+MAG\+\_\+\+TCS\+\_\+X~0x12}
+
+\mbox{\Hypertarget{AP__Compass__BMM350_8cpp_abf20d5e6d2bd2bbc00a3a7dd345678ed}\label{AP__Compass__BMM350_8cpp_abf20d5e6d2bd2bbc00a3a7dd345678ed}} 
+\index{AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}!BMM350\_MAG\_TCS\_Y@{BMM350\_MAG\_TCS\_Y}}
+\index{BMM350\_MAG\_TCS\_Y@{BMM350\_MAG\_TCS\_Y}!AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}}
+\doxysubsubsection{\texorpdfstring{BMM350\_MAG\_TCS\_Y}{BMM350\_MAG\_TCS\_Y}}
+{\footnotesize\ttfamily \#define BMM350\+\_\+\+MAG\+\_\+\+TCS\+\_\+Y~0x13}
+
+\mbox{\Hypertarget{AP__Compass__BMM350_8cpp_a5fdf8ab469c6e83aa2cfda244dca1f76}\label{AP__Compass__BMM350_8cpp_a5fdf8ab469c6e83aa2cfda244dca1f76}} 
+\index{AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}!BMM350\_MAG\_TCS\_Z@{BMM350\_MAG\_TCS\_Z}}
+\index{BMM350\_MAG\_TCS\_Z@{BMM350\_MAG\_TCS\_Z}!AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}}
+\doxysubsubsection{\texorpdfstring{BMM350\_MAG\_TCS\_Z}{BMM350\_MAG\_TCS\_Z}}
+{\footnotesize\ttfamily \#define BMM350\+\_\+\+MAG\+\_\+\+TCS\+\_\+Z~0x14}
+
+\mbox{\Hypertarget{AP__Compass__BMM350_8cpp_a114d58443240de9820bedee286d52840}\label{AP__Compass__BMM350_8cpp_a114d58443240de9820bedee286d52840}} 
+\index{AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}!BMM350\_ODR\_100HZ@{BMM350\_ODR\_100HZ}}
+\index{BMM350\_ODR\_100HZ@{BMM350\_ODR\_100HZ}!AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}}
+\doxysubsubsection{\texorpdfstring{BMM350\_ODR\_100HZ}{BMM350\_ODR\_100HZ}}
+{\footnotesize\ttfamily \#define BMM350\+\_\+\+ODR\+\_\+100\+HZ~0x04}
+
+\mbox{\Hypertarget{AP__Compass__BMM350_8cpp_af6b2398a97a92ba1478b94676c29b2fc}\label{AP__Compass__BMM350_8cpp_af6b2398a97a92ba1478b94676c29b2fc}} 
+\index{AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}!BMM350\_ODR\_50HZ@{BMM350\_ODR\_50HZ}}
+\index{BMM350\_ODR\_50HZ@{BMM350\_ODR\_50HZ}!AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}}
+\doxysubsubsection{\texorpdfstring{BMM350\_ODR\_50HZ}{BMM350\_ODR\_50HZ}}
+{\footnotesize\ttfamily \#define BMM350\+\_\+\+ODR\+\_\+50\+HZ~0x05}
+
+\mbox{\Hypertarget{AP__Compass__BMM350_8cpp_ab745b6625587bf4ba00898d2e9c39e6e}\label{AP__Compass__BMM350_8cpp_ab745b6625587bf4ba00898d2e9c39e6e}} 
+\index{AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}!BMM350\_OTP\_CMD\_DIR\_READ@{BMM350\_OTP\_CMD\_DIR\_READ}}
+\index{BMM350\_OTP\_CMD\_DIR\_READ@{BMM350\_OTP\_CMD\_DIR\_READ}!AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}}
+\doxysubsubsection{\texorpdfstring{BMM350\_OTP\_CMD\_DIR\_READ}{BMM350\_OTP\_CMD\_DIR\_READ}}
+{\footnotesize\ttfamily \#define BMM350\+\_\+\+OTP\+\_\+\+CMD\+\_\+\+DIR\+\_\+\+READ~(0x01$<$$<$5U)}
+
+\mbox{\Hypertarget{AP__Compass__BMM350_8cpp_af207e1336a48b8dc38cd63995146bf17}\label{AP__Compass__BMM350_8cpp_af207e1336a48b8dc38cd63995146bf17}} 
+\index{AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}!BMM350\_OTP\_CMD\_PWR\_OFF\_OTP@{BMM350\_OTP\_CMD\_PWR\_OFF\_OTP}}
+\index{BMM350\_OTP\_CMD\_PWR\_OFF\_OTP@{BMM350\_OTP\_CMD\_PWR\_OFF\_OTP}!AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}}
+\doxysubsubsection{\texorpdfstring{BMM350\_OTP\_CMD\_PWR\_OFF\_OTP}{BMM350\_OTP\_CMD\_PWR\_OFF\_OTP}}
+{\footnotesize\ttfamily \#define BMM350\+\_\+\+OTP\+\_\+\+CMD\+\_\+\+PWR\+\_\+\+OFF\+\_\+\+OTP~(0x04$<$$<$5U)}
+
+\mbox{\Hypertarget{AP__Compass__BMM350_8cpp_a0b36f8708afc147fe640522f3b81bfd2}\label{AP__Compass__BMM350_8cpp_a0b36f8708afc147fe640522f3b81bfd2}} 
+\index{AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}!BMM350\_OTP\_DATA\_LENGTH@{BMM350\_OTP\_DATA\_LENGTH}}
+\index{BMM350\_OTP\_DATA\_LENGTH@{BMM350\_OTP\_DATA\_LENGTH}!AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}}
+\doxysubsubsection{\texorpdfstring{BMM350\_OTP\_DATA\_LENGTH}{BMM350\_OTP\_DATA\_LENGTH}}
+{\footnotesize\ttfamily \#define BMM350\+\_\+\+OTP\+\_\+\+DATA\+\_\+\+LENGTH~32U}
+
+\mbox{\Hypertarget{AP__Compass__BMM350_8cpp_ad431890fe2de957ee7cfaad94ec348f3}\label{AP__Compass__BMM350_8cpp_ad431890fe2de957ee7cfaad94ec348f3}} 
+\index{AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}!BMM350\_OTP\_STATUS\_CMD\_DONE@{BMM350\_OTP\_STATUS\_CMD\_DONE}}
+\index{BMM350\_OTP\_STATUS\_CMD\_DONE@{BMM350\_OTP\_STATUS\_CMD\_DONE}!AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}}
+\doxysubsubsection{\texorpdfstring{BMM350\_OTP\_STATUS\_CMD\_DONE}{BMM350\_OTP\_STATUS\_CMD\_DONE}}
+{\footnotesize\ttfamily \#define BMM350\+\_\+\+OTP\+\_\+\+STATUS\+\_\+\+CMD\+\_\+\+DONE~0x01}
+
+\mbox{\Hypertarget{AP__Compass__BMM350_8cpp_a3c69f1703fd0b6a8e08ecc8ddf58a99b}\label{AP__Compass__BMM350_8cpp_a3c69f1703fd0b6a8e08ecc8ddf58a99b}} 
+\index{AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}!BMM350\_OTP\_STATUS\_ERROR\_MASK@{BMM350\_OTP\_STATUS\_ERROR\_MASK}}
+\index{BMM350\_OTP\_STATUS\_ERROR\_MASK@{BMM350\_OTP\_STATUS\_ERROR\_MASK}!AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}}
+\doxysubsubsection{\texorpdfstring{BMM350\_OTP\_STATUS\_ERROR\_MASK}{BMM350\_OTP\_STATUS\_ERROR\_MASK}}
+{\footnotesize\ttfamily \#define BMM350\+\_\+\+OTP\+\_\+\+STATUS\+\_\+\+ERROR\+\_\+\+MASK~0x\+E0}
+
+\mbox{\Hypertarget{AP__Compass__BMM350_8cpp_a440bb096f7e076a22cd05d635196e990}\label{AP__Compass__BMM350_8cpp_a440bb096f7e076a22cd05d635196e990}} 
+\index{AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}!BMM350\_PMU\_CMD\_BR@{BMM350\_PMU\_CMD\_BR}}
+\index{BMM350\_PMU\_CMD\_BR@{BMM350\_PMU\_CMD\_BR}!AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}}
+\doxysubsubsection{\texorpdfstring{BMM350\_PMU\_CMD\_BR}{BMM350\_PMU\_CMD\_BR}}
+{\footnotesize\ttfamily \#define BMM350\+\_\+\+PMU\+\_\+\+CMD\+\_\+\+BR~0x07}
+
+\mbox{\Hypertarget{AP__Compass__BMM350_8cpp_a36bd612f224eb34995a2584d6282f264}\label{AP__Compass__BMM350_8cpp_a36bd612f224eb34995a2584d6282f264}} 
+\index{AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}!BMM350\_PMU\_CMD\_FGR@{BMM350\_PMU\_CMD\_FGR}}
+\index{BMM350\_PMU\_CMD\_FGR@{BMM350\_PMU\_CMD\_FGR}!AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}}
+\doxysubsubsection{\texorpdfstring{BMM350\_PMU\_CMD\_FGR}{BMM350\_PMU\_CMD\_FGR}}
+{\footnotesize\ttfamily \#define BMM350\+\_\+\+PMU\+\_\+\+CMD\+\_\+\+FGR~0x05}
+
+\mbox{\Hypertarget{AP__Compass__BMM350_8cpp_ad0cdf08f0d5cdd2486c10fd846f5a12c}\label{AP__Compass__BMM350_8cpp_ad0cdf08f0d5cdd2486c10fd846f5a12c}} 
+\index{AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}!BMM350\_PMU\_CMD\_NORMAL\_MODE@{BMM350\_PMU\_CMD\_NORMAL\_MODE}}
+\index{BMM350\_PMU\_CMD\_NORMAL\_MODE@{BMM350\_PMU\_CMD\_NORMAL\_MODE}!AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}}
+\doxysubsubsection{\texorpdfstring{BMM350\_PMU\_CMD\_NORMAL\_MODE}{BMM350\_PMU\_CMD\_NORMAL\_MODE}}
+{\footnotesize\ttfamily \#define BMM350\+\_\+\+PMU\+\_\+\+CMD\+\_\+\+NORMAL\+\_\+\+MODE~0x01}
+
+\mbox{\Hypertarget{AP__Compass__BMM350_8cpp_a454607f7e0938ba60441b414271ba5c3}\label{AP__Compass__BMM350_8cpp_a454607f7e0938ba60441b414271ba5c3}} 
+\index{AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}!BMM350\_PMU\_CMD\_SUSPEND\_MODE@{BMM350\_PMU\_CMD\_SUSPEND\_MODE}}
+\index{BMM350\_PMU\_CMD\_SUSPEND\_MODE@{BMM350\_PMU\_CMD\_SUSPEND\_MODE}!AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}}
+\doxysubsubsection{\texorpdfstring{BMM350\_PMU\_CMD\_SUSPEND\_MODE}{BMM350\_PMU\_CMD\_SUSPEND\_MODE}}
+{\footnotesize\ttfamily \#define BMM350\+\_\+\+PMU\+\_\+\+CMD\+\_\+\+SUSPEND\+\_\+\+MODE~0x00}
+
+\mbox{\Hypertarget{AP__Compass__BMM350_8cpp_ac27220650c8205bb2ad811cb50b550e3}\label{AP__Compass__BMM350_8cpp_ac27220650c8205bb2ad811cb50b550e3}} 
+\index{AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}!BMM350\_PMU\_CMD\_UPD\_OAE@{BMM350\_PMU\_CMD\_UPD\_OAE}}
+\index{BMM350\_PMU\_CMD\_UPD\_OAE@{BMM350\_PMU\_CMD\_UPD\_OAE}!AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}}
+\doxysubsubsection{\texorpdfstring{BMM350\_PMU\_CMD\_UPD\_OAE}{BMM350\_PMU\_CMD\_UPD\_OAE}}
+{\footnotesize\ttfamily \#define BMM350\+\_\+\+PMU\+\_\+\+CMD\+\_\+\+UPD\+\_\+\+OAE~0x02}
+
+\mbox{\Hypertarget{AP__Compass__BMM350_8cpp_a51e4cca194f64eef54b630e91cc4cff3}\label{AP__Compass__BMM350_8cpp_a51e4cca194f64eef54b630e91cc4cff3}} 
+\index{AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}!BMM350\_POWER@{BMM350\_POWER}}
+\index{BMM350\_POWER@{BMM350\_POWER}!AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}}
+\doxysubsubsection{\texorpdfstring{BMM350\_POWER}{BMM350\_POWER}}
+{\footnotesize\ttfamily \#define BMM350\+\_\+\+POWER~((float)(1000000.\+0 / 1048576.\+0))}
+
+\mbox{\Hypertarget{AP__Compass__BMM350_8cpp_aa37290de5abddc9e03f3def7956f1efd}\label{AP__Compass__BMM350_8cpp_aa37290de5abddc9e03f3def7956f1efd}} 
+\index{AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}!BMM350\_REG\_CHIP\_ID@{BMM350\_REG\_CHIP\_ID}}
+\index{BMM350\_REG\_CHIP\_ID@{BMM350\_REG\_CHIP\_ID}!AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}}
+\doxysubsubsection{\texorpdfstring{BMM350\_REG\_CHIP\_ID}{BMM350\_REG\_CHIP\_ID}}
+{\footnotesize\ttfamily \#define BMM350\+\_\+\+REG\+\_\+\+CHIP\+\_\+\+ID~0x00}
+
+\mbox{\Hypertarget{AP__Compass__BMM350_8cpp_aede7208c2a357fbf433290be94425971}\label{AP__Compass__BMM350_8cpp_aede7208c2a357fbf433290be94425971}} 
+\index{AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}!BMM350\_REG\_CMD@{BMM350\_REG\_CMD}}
+\index{BMM350\_REG\_CMD@{BMM350\_REG\_CMD}!AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}}
+\doxysubsubsection{\texorpdfstring{BMM350\_REG\_CMD}{BMM350\_REG\_CMD}}
+{\footnotesize\ttfamily \#define BMM350\+\_\+\+REG\+\_\+\+CMD~0x7E}
+
+\mbox{\Hypertarget{AP__Compass__BMM350_8cpp_a2559625fb8eb48f3112a599e809733cc}\label{AP__Compass__BMM350_8cpp_a2559625fb8eb48f3112a599e809733cc}} 
+\index{AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}!BMM350\_REG\_INT\_CTRL@{BMM350\_REG\_INT\_CTRL}}
+\index{BMM350\_REG\_INT\_CTRL@{BMM350\_REG\_INT\_CTRL}!AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}}
+\doxysubsubsection{\texorpdfstring{BMM350\_REG\_INT\_CTRL}{BMM350\_REG\_INT\_CTRL}}
+{\footnotesize\ttfamily \#define BMM350\+\_\+\+REG\+\_\+\+INT\+\_\+\+CTRL~0x2E}
+
+\mbox{\Hypertarget{AP__Compass__BMM350_8cpp_ab2d3fc447bfe63521bfd9778c51a97d5}\label{AP__Compass__BMM350_8cpp_ab2d3fc447bfe63521bfd9778c51a97d5}} 
+\index{AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}!BMM350\_REG\_MAG\_X\_XLSB@{BMM350\_REG\_MAG\_X\_XLSB}}
+\index{BMM350\_REG\_MAG\_X\_XLSB@{BMM350\_REG\_MAG\_X\_XLSB}!AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}}
+\doxysubsubsection{\texorpdfstring{BMM350\_REG\_MAG\_X\_XLSB}{BMM350\_REG\_MAG\_X\_XLSB}}
+{\footnotesize\ttfamily \#define BMM350\+\_\+\+REG\+\_\+\+MAG\+\_\+\+X\+\_\+\+XLSB~0x31}
+
+\mbox{\Hypertarget{AP__Compass__BMM350_8cpp_a4d87978cdf14cbd657e9b039fac51f1c}\label{AP__Compass__BMM350_8cpp_a4d87978cdf14cbd657e9b039fac51f1c}} 
+\index{AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}!BMM350\_REG\_OTP\_CMD@{BMM350\_REG\_OTP\_CMD}}
+\index{BMM350\_REG\_OTP\_CMD@{BMM350\_REG\_OTP\_CMD}!AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}}
+\doxysubsubsection{\texorpdfstring{BMM350\_REG\_OTP\_CMD}{BMM350\_REG\_OTP\_CMD}}
+{\footnotesize\ttfamily \#define BMM350\+\_\+\+REG\+\_\+\+OTP\+\_\+\+CMD~0x50}
+
+\mbox{\Hypertarget{AP__Compass__BMM350_8cpp_a6e4da4ce9304c36efb45c1edbb912cb5}\label{AP__Compass__BMM350_8cpp_a6e4da4ce9304c36efb45c1edbb912cb5}} 
+\index{AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}!BMM350\_REG\_OTP\_DATA\_LSB@{BMM350\_REG\_OTP\_DATA\_LSB}}
+\index{BMM350\_REG\_OTP\_DATA\_LSB@{BMM350\_REG\_OTP\_DATA\_LSB}!AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}}
+\doxysubsubsection{\texorpdfstring{BMM350\_REG\_OTP\_DATA\_LSB}{BMM350\_REG\_OTP\_DATA\_LSB}}
+{\footnotesize\ttfamily \#define BMM350\+\_\+\+REG\+\_\+\+OTP\+\_\+\+DATA\+\_\+\+LSB~0x53}
+
+\mbox{\Hypertarget{AP__Compass__BMM350_8cpp_a753c2ea2aba125845fc71cc97a347d33}\label{AP__Compass__BMM350_8cpp_a753c2ea2aba125845fc71cc97a347d33}} 
+\index{AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}!BMM350\_REG\_OTP\_DATA\_MSB@{BMM350\_REG\_OTP\_DATA\_MSB}}
+\index{BMM350\_REG\_OTP\_DATA\_MSB@{BMM350\_REG\_OTP\_DATA\_MSB}!AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}}
+\doxysubsubsection{\texorpdfstring{BMM350\_REG\_OTP\_DATA\_MSB}{BMM350\_REG\_OTP\_DATA\_MSB}}
+{\footnotesize\ttfamily \#define BMM350\+\_\+\+REG\+\_\+\+OTP\+\_\+\+DATA\+\_\+\+MSB~0x52}
+
+\mbox{\Hypertarget{AP__Compass__BMM350_8cpp_ac139a22855f33c5abb6b1255c7b13894}\label{AP__Compass__BMM350_8cpp_ac139a22855f33c5abb6b1255c7b13894}} 
+\index{AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}!BMM350\_REG\_OTP\_STATUS@{BMM350\_REG\_OTP\_STATUS}}
+\index{BMM350\_REG\_OTP\_STATUS@{BMM350\_REG\_OTP\_STATUS}!AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}}
+\doxysubsubsection{\texorpdfstring{BMM350\_REG\_OTP\_STATUS}{BMM350\_REG\_OTP\_STATUS}}
+{\footnotesize\ttfamily \#define BMM350\+\_\+\+REG\+\_\+\+OTP\+\_\+\+STATUS~0x55}
+
+\mbox{\Hypertarget{AP__Compass__BMM350_8cpp_aebd2e8e0239ba6e408451383048c806a}\label{AP__Compass__BMM350_8cpp_aebd2e8e0239ba6e408451383048c806a}} 
+\index{AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}!BMM350\_REG\_PMU\_CMD@{BMM350\_REG\_PMU\_CMD}}
+\index{BMM350\_REG\_PMU\_CMD@{BMM350\_REG\_PMU\_CMD}!AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}}
+\doxysubsubsection{\texorpdfstring{BMM350\_REG\_PMU\_CMD}{BMM350\_REG\_PMU\_CMD}}
+{\footnotesize\ttfamily \#define BMM350\+\_\+\+REG\+\_\+\+PMU\+\_\+\+CMD~0x06}
+
+\mbox{\Hypertarget{AP__Compass__BMM350_8cpp_a62b539441e1904d6af23a925af25d56f}\label{AP__Compass__BMM350_8cpp_a62b539441e1904d6af23a925af25d56f}} 
+\index{AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}!BMM350\_REG\_PMU\_CMD\_AGGR\_SET@{BMM350\_REG\_PMU\_CMD\_AGGR\_SET}}
+\index{BMM350\_REG\_PMU\_CMD\_AGGR\_SET@{BMM350\_REG\_PMU\_CMD\_AGGR\_SET}!AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}}
+\doxysubsubsection{\texorpdfstring{BMM350\_REG\_PMU\_CMD\_AGGR\_SET}{BMM350\_REG\_PMU\_CMD\_AGGR\_SET}}
+{\footnotesize\ttfamily \#define BMM350\+\_\+\+REG\+\_\+\+PMU\+\_\+\+CMD\+\_\+\+AGGR\+\_\+\+SET~0x04}
+
+\mbox{\Hypertarget{AP__Compass__BMM350_8cpp_a4c0349f6841af44c25a2394cc003fbbf}\label{AP__Compass__BMM350_8cpp_a4c0349f6841af44c25a2394cc003fbbf}} 
+\index{AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}!BMM350\_REG\_PMU\_CMD\_AXIS\_EN@{BMM350\_REG\_PMU\_CMD\_AXIS\_EN}}
+\index{BMM350\_REG\_PMU\_CMD\_AXIS\_EN@{BMM350\_REG\_PMU\_CMD\_AXIS\_EN}!AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}}
+\doxysubsubsection{\texorpdfstring{BMM350\_REG\_PMU\_CMD\_AXIS\_EN}{BMM350\_REG\_PMU\_CMD\_AXIS\_EN}}
+{\footnotesize\ttfamily \#define BMM350\+\_\+\+REG\+\_\+\+PMU\+\_\+\+CMD\+\_\+\+AXIS\+\_\+\+EN~0x05}
+
+\mbox{\Hypertarget{AP__Compass__BMM350_8cpp_ac7e4a40d715b20cf21d491c011aac1ce}\label{AP__Compass__BMM350_8cpp_ac7e4a40d715b20cf21d491c011aac1ce}} 
+\index{AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}!BMM350\_REG\_PMU\_CMD\_STATUS\_0@{BMM350\_REG\_PMU\_CMD\_STATUS\_0}}
+\index{BMM350\_REG\_PMU\_CMD\_STATUS\_0@{BMM350\_REG\_PMU\_CMD\_STATUS\_0}!AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}}
+\doxysubsubsection{\texorpdfstring{BMM350\_REG\_PMU\_CMD\_STATUS\_0}{BMM350\_REG\_PMU\_CMD\_STATUS\_0}}
+{\footnotesize\ttfamily \#define BMM350\+\_\+\+REG\+\_\+\+PMU\+\_\+\+CMD\+\_\+\+STATUS\+\_\+0~0x07}
+
+\mbox{\Hypertarget{AP__Compass__BMM350_8cpp_a708a4221e4b0bfd80ce4cf2aae251fce}\label{AP__Compass__BMM350_8cpp_a708a4221e4b0bfd80ce4cf2aae251fce}} 
+\index{AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}!BMM350\_SENS\_CORR\_Y@{BMM350\_SENS\_CORR\_Y}}
+\index{BMM350\_SENS\_CORR\_Y@{BMM350\_SENS\_CORR\_Y}!AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}}
+\doxysubsubsection{\texorpdfstring{BMM350\_SENS\_CORR\_Y}{BMM350\_SENS\_CORR\_Y}}
+{\footnotesize\ttfamily \#define BMM350\+\_\+\+SENS\+\_\+\+CORR\+\_\+Y~0.\+01f}
+
+\mbox{\Hypertarget{AP__Compass__BMM350_8cpp_a4fd88b813ee682f35c3fe5b25d4a607e}\label{AP__Compass__BMM350_8cpp_a4fd88b813ee682f35c3fe5b25d4a607e}} 
+\index{AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}!BMM350\_TCS\_CORR\_Z@{BMM350\_TCS\_CORR\_Z}}
+\index{BMM350\_TCS\_CORR\_Z@{BMM350\_TCS\_CORR\_Z}!AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}}
+\doxysubsubsection{\texorpdfstring{BMM350\_TCS\_CORR\_Z}{BMM350\_TCS\_CORR\_Z}}
+{\footnotesize\ttfamily \#define BMM350\+\_\+\+TCS\+\_\+\+CORR\+\_\+Z~0.\+0001f}
+
+\mbox{\Hypertarget{AP__Compass__BMM350_8cpp_ad586f69492ebe161be3e8a315ae638b2}\label{AP__Compass__BMM350_8cpp_ad586f69492ebe161be3e8a315ae638b2}} 
+\index{AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}!BMM350\_TEMP\_OFF\_SENS@{BMM350\_TEMP\_OFF\_SENS}}
+\index{BMM350\_TEMP\_OFF\_SENS@{BMM350\_TEMP\_OFF\_SENS}!AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}}
+\doxysubsubsection{\texorpdfstring{BMM350\_TEMP\_OFF\_SENS}{BMM350\_TEMP\_OFF\_SENS}}
+{\footnotesize\ttfamily \#define BMM350\+\_\+\+TEMP\+\_\+\+OFF\+\_\+\+SENS~0x0D}
+
+\mbox{\Hypertarget{AP__Compass__BMM350_8cpp_af8aace869393d9a2ef87293b4830b551}\label{AP__Compass__BMM350_8cpp_af8aace869393d9a2ef87293b4830b551}} 
+\index{AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}!BMM350\_TEMP\_SCALE@{BMM350\_TEMP\_SCALE}}
+\index{BMM350\_TEMP\_SCALE@{BMM350\_TEMP\_SCALE}!AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}}
+\doxysubsubsection{\texorpdfstring{BMM350\_TEMP\_SCALE}{BMM350\_TEMP\_SCALE}}
+{\footnotesize\ttfamily \#define BMM350\+\_\+\+TEMP\+\_\+\+SCALE~(1.\+0f / (\mbox{\hyperlink{AP__Compass__BMM350_8cpp_adac62ad7fbd13a6b616e2b53f3042ba3}{BMM350\+\_\+\+TEMP\+\_\+\+SENSITIVE}} $\ast$ \mbox{\hyperlink{AP__Compass__BMM350_8cpp_a6ed7184854221872ac784f734be2455e}{BMM350\+\_\+\+ADC\+\_\+\+GAIN}} $\ast$ \mbox{\hyperlink{AP__Compass__BMM350_8cpp_a6999db69e4625d3d399d6e89acd7803c}{BMM350\+\_\+\+LUT\+\_\+\+GAIN}} $\ast$ 1048576))}
+
+\mbox{\Hypertarget{AP__Compass__BMM350_8cpp_adac62ad7fbd13a6b616e2b53f3042ba3}\label{AP__Compass__BMM350_8cpp_adac62ad7fbd13a6b616e2b53f3042ba3}} 
+\index{AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}!BMM350\_TEMP\_SENSITIVE@{BMM350\_TEMP\_SENSITIVE}}
+\index{BMM350\_TEMP\_SENSITIVE@{BMM350\_TEMP\_SENSITIVE}!AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}}
+\doxysubsubsection{\texorpdfstring{BMM350\_TEMP\_SENSITIVE}{BMM350\_TEMP\_SENSITIVE}}
+{\footnotesize\ttfamily \#define BMM350\+\_\+\+TEMP\+\_\+\+SENSITIVE~0.\+00204f}
+
+\mbox{\Hypertarget{AP__Compass__BMM350_8cpp_af300b593b0784d4c848394f8d8eee87c}\label{AP__Compass__BMM350_8cpp_af300b593b0784d4c848394f8d8eee87c}} 
+\index{AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}!BMM350\_XY\_INA\_GAIN@{BMM350\_XY\_INA\_GAIN}}
+\index{BMM350\_XY\_INA\_GAIN@{BMM350\_XY\_INA\_GAIN}!AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}}
+\doxysubsubsection{\texorpdfstring{BMM350\_XY\_INA\_GAIN}{BMM350\_XY\_INA\_GAIN}}
+{\footnotesize\ttfamily \#define BMM350\+\_\+\+XY\+\_\+\+INA\+\_\+\+GAIN~19.\+46f}
+
+\mbox{\Hypertarget{AP__Compass__BMM350_8cpp_a2a1aa391b3c1b9e48ae665f3ca5a4fc0}\label{AP__Compass__BMM350_8cpp_a2a1aa391b3c1b9e48ae665f3ca5a4fc0}} 
+\index{AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}!BMM350\_XY\_SCALE@{BMM350\_XY\_SCALE}}
+\index{BMM350\_XY\_SCALE@{BMM350\_XY\_SCALE}!AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}}
+\doxysubsubsection{\texorpdfstring{BMM350\_XY\_SCALE}{BMM350\_XY\_SCALE}}
+{\footnotesize\ttfamily \#define BMM350\+\_\+\+XY\+\_\+\+SCALE~(\mbox{\hyperlink{AP__Compass__BMM350_8cpp_a51e4cca194f64eef54b630e91cc4cff3}{BMM350\+\_\+\+POWER}} / (\mbox{\hyperlink{AP__Compass__BMM350_8cpp_a83e0446db1c8dfef543614e39a45cc69}{BMM350\+\_\+\+XY\+\_\+\+SENSITIVE}} $\ast$ \mbox{\hyperlink{AP__Compass__BMM350_8cpp_af300b593b0784d4c848394f8d8eee87c}{BMM350\+\_\+\+XY\+\_\+\+INA\+\_\+\+GAIN}} $\ast$ \mbox{\hyperlink{AP__Compass__BMM350_8cpp_a6ed7184854221872ac784f734be2455e}{BMM350\+\_\+\+ADC\+\_\+\+GAIN}} $\ast$ \mbox{\hyperlink{AP__Compass__BMM350_8cpp_a6999db69e4625d3d399d6e89acd7803c}{BMM350\+\_\+\+LUT\+\_\+\+GAIN}}))}
+
+\mbox{\Hypertarget{AP__Compass__BMM350_8cpp_a83e0446db1c8dfef543614e39a45cc69}\label{AP__Compass__BMM350_8cpp_a83e0446db1c8dfef543614e39a45cc69}} 
+\index{AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}!BMM350\_XY\_SENSITIVE@{BMM350\_XY\_SENSITIVE}}
+\index{BMM350\_XY\_SENSITIVE@{BMM350\_XY\_SENSITIVE}!AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}}
+\doxysubsubsection{\texorpdfstring{BMM350\_XY\_SENSITIVE}{BMM350\_XY\_SENSITIVE}}
+{\footnotesize\ttfamily \#define BMM350\+\_\+\+XY\+\_\+\+SENSITIVE~14.\+55f}
+
+\mbox{\Hypertarget{AP__Compass__BMM350_8cpp_a1a856832882e156eeb260d931a30e2da}\label{AP__Compass__BMM350_8cpp_a1a856832882e156eeb260d931a30e2da}} 
+\index{AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}!BMM350\_Z\_INA\_GAIN@{BMM350\_Z\_INA\_GAIN}}
+\index{BMM350\_Z\_INA\_GAIN@{BMM350\_Z\_INA\_GAIN}!AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}}
+\doxysubsubsection{\texorpdfstring{BMM350\_Z\_INA\_GAIN}{BMM350\_Z\_INA\_GAIN}}
+{\footnotesize\ttfamily \#define BMM350\+\_\+\+Z\+\_\+\+INA\+\_\+\+GAIN~31.\+0f}
+
+\mbox{\Hypertarget{AP__Compass__BMM350_8cpp_a6bdc453be24862bbde71a26d8336c8d8}\label{AP__Compass__BMM350_8cpp_a6bdc453be24862bbde71a26d8336c8d8}} 
+\index{AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}!BMM350\_Z\_SCALE@{BMM350\_Z\_SCALE}}
+\index{BMM350\_Z\_SCALE@{BMM350\_Z\_SCALE}!AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}}
+\doxysubsubsection{\texorpdfstring{BMM350\_Z\_SCALE}{BMM350\_Z\_SCALE}}
+{\footnotesize\ttfamily \#define BMM350\+\_\+\+Z\+\_\+\+SCALE~(\mbox{\hyperlink{AP__Compass__BMM350_8cpp_a51e4cca194f64eef54b630e91cc4cff3}{BMM350\+\_\+\+POWER}} / (\mbox{\hyperlink{AP__Compass__BMM350_8cpp_a5326918fdd221e8d442ad108f4f70528}{BMM350\+\_\+\+Z\+\_\+\+SENSITIVE}} $\ast$ \mbox{\hyperlink{AP__Compass__BMM350_8cpp_a1a856832882e156eeb260d931a30e2da}{BMM350\+\_\+\+Z\+\_\+\+INA\+\_\+\+GAIN}} $\ast$ \mbox{\hyperlink{AP__Compass__BMM350_8cpp_a6ed7184854221872ac784f734be2455e}{BMM350\+\_\+\+ADC\+\_\+\+GAIN}} $\ast$ \mbox{\hyperlink{AP__Compass__BMM350_8cpp_a6999db69e4625d3d399d6e89acd7803c}{BMM350\+\_\+\+LUT\+\_\+\+GAIN}}))}
+
+\mbox{\Hypertarget{AP__Compass__BMM350_8cpp_a5326918fdd221e8d442ad108f4f70528}\label{AP__Compass__BMM350_8cpp_a5326918fdd221e8d442ad108f4f70528}} 
+\index{AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}!BMM350\_Z\_SENSITIVE@{BMM350\_Z\_SENSITIVE}}
+\index{BMM350\_Z\_SENSITIVE@{BMM350\_Z\_SENSITIVE}!AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}}
+\doxysubsubsection{\texorpdfstring{BMM350\_Z\_SENSITIVE}{BMM350\_Z\_SENSITIVE}}
+{\footnotesize\ttfamily \#define BMM350\+\_\+\+Z\+\_\+\+SENSITIVE~9.\+0f}
+
+
+
+\doxysubsection{Variable Documentation}
+\mbox{\Hypertarget{AP__Compass__BMM350_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785}\label{AP__Compass__BMM350_8cpp_ae08c3ca4ba26b63cda0bb3e3c6c02785}} 
+\index{AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}!hal@{hal}}
+\index{hal@{hal}!AP\_Compass\_BMM350.cpp@{AP\_Compass\_BMM350.cpp}}
+\doxysubsubsection{\texorpdfstring{hal}{hal}}
+{\footnotesize\ttfamily const AP\+\_\+\+HAL\+::\+HAL\& hal\hspace{0.3cm}{\ttfamily [extern]}}
+

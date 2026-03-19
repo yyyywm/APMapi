@@ -1,0 +1,281 @@
+<?xml version='1.0' encoding='UTF-8' standalone='no'?>
+<doxygen xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="compound.xsd" version="1.9.1" xml:lang="en-US">
+  <compounddef id="AC__PI__2D_8cpp" kind="file" language="C++">
+    <compoundname>AC_PI_2D.cpp</compoundname>
+    <includes local="no">AP_Math/AP_Math.h</includes>
+    <includes refid="AC__PI__2D_8h" local="yes">AC_PI_2D.h</includes>
+    <incdepgraph>
+      <node id="18">
+        <label>float.h</label>
+      </node>
+      <node id="13">
+        <label>StorageManager/StorageManager.h</label>
+      </node>
+      <node id="8">
+        <label>stdint.h</label>
+      </node>
+      <node id="19">
+        <label>stdlib.h</label>
+      </node>
+      <node id="3">
+        <label>AC_PI_2D.h</label>
+        <link refid="AC__PI__2D_8h"/>
+        <childnode refid="4" relation="include">
+        </childnode>
+        <childnode refid="5" relation="include">
+        </childnode>
+        <childnode refid="19" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+      </node>
+      <node id="9">
+        <label>cmath</label>
+      </node>
+      <node id="17">
+        <label>AP_Filesystem/AP_Filesystem_config.h</label>
+      </node>
+      <node id="1">
+        <label>/home/ywm/ardupilot/libraries/AC_PID/AC_PI_2D.cpp</label>
+        <link refid="AC__PI__2D_8cpp"/>
+        <childnode refid="2" relation="include">
+        </childnode>
+        <childnode refid="3" relation="include">
+        </childnode>
+      </node>
+      <node id="15">
+        <label>AP_Param_config.h</label>
+        <link refid="AP__Param__config_8h"/>
+        <childnode refid="16" relation="include">
+        </childnode>
+        <childnode refid="17" relation="include">
+        </childnode>
+      </node>
+      <node id="6">
+        <label>stddef.h</label>
+      </node>
+      <node id="7">
+        <label>string.h</label>
+      </node>
+      <node id="5">
+        <label>AP_Param/AP_Param.h</label>
+        <link refid="AP__Param_8h"/>
+        <childnode refid="6" relation="include">
+        </childnode>
+        <childnode refid="7" relation="include">
+        </childnode>
+        <childnode refid="8" relation="include">
+        </childnode>
+        <childnode refid="9" relation="include">
+        </childnode>
+        <childnode refid="10" relation="include">
+        </childnode>
+        <childnode refid="11" relation="include">
+        </childnode>
+        <childnode refid="12" relation="include">
+        </childnode>
+        <childnode refid="13" relation="include">
+        </childnode>
+        <childnode refid="14" relation="include">
+        </childnode>
+        <childnode refid="15" relation="include">
+        </childnode>
+        <childnode refid="18" relation="include">
+        </childnode>
+      </node>
+      <node id="2">
+        <label>AP_Math/AP_Math.h</label>
+      </node>
+      <node id="4">
+        <label>AP_Common/AP_Common.h</label>
+      </node>
+      <node id="14">
+        <label>AP_Scripting/AP_Scripting_config.h</label>
+      </node>
+      <node id="11">
+        <label>AP_HAL/AP_HAL.h</label>
+      </node>
+      <node id="10">
+        <label>type_traits</label>
+      </node>
+      <node id="12">
+        <label>AP_HAL/utility/RingBuffer.h</label>
+      </node>
+      <node id="16">
+        <label>AP_HAL/AP_HAL_Boards.h</label>
+      </node>
+    </incdepgraph>
+    <briefdescription>
+<para>2-axis PI controller </para>
+    </briefdescription>
+    <detaileddescription>
+    </detaileddescription>
+    <programlisting>
+<codeline lineno="1"><highlight class="normal"></highlight></codeline>
+<codeline lineno="4"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&lt;AP_Math/AP_Math.h&gt;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="5"><highlight class="normal"></highlight><highlight class="preprocessor">#include<sp/>&quot;<ref refid="AC__PI__2D_8h" kindref="compound">AC_PI_2D.h</ref>&quot;</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="6"><highlight class="normal"></highlight></codeline>
+<codeline lineno="7"><highlight class="normal"></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/><ref refid="structAP__Param_1_1GroupInfo" kindref="compound">AP_Param::GroupInfo</ref><sp/><ref refid="classAC__PI__2D_1a63b11b3eeaf28f3fbc71c442e1b6b49c" kindref="member">AC_PI_2D::var_info</ref>[]<sp/>=<sp/>{</highlight></codeline>
+<codeline lineno="8"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>@Param:<sp/>P</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="9"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>@DisplayName:<sp/>PI<sp/>Proportional<sp/>Gain</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="10"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>@Description:<sp/>P<sp/>Gain<sp/>which<sp/>produces<sp/>an<sp/>output<sp/>value<sp/>that<sp/>is<sp/>proportional<sp/>to<sp/>the<sp/>current<sp/>error<sp/>value</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="11"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="AP__Param_8h_1ae6f6624e36fa425cd5697c9fb76ce8f7" kindref="member">AP_GROUPINFO_FLAGS_DEFAULT_POINTER</ref>(</highlight><highlight class="stringliteral">&quot;P&quot;</highlight><highlight class="normal">,<sp/><sp/><sp/><sp/>0,<sp/><ref refid="classAC__PI__2D" kindref="compound">AC_PI_2D</ref>,<sp/>_kp,<sp/>default_kp),</highlight></codeline>
+<codeline lineno="12"><highlight class="normal"></highlight></codeline>
+<codeline lineno="13"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>@Param:<sp/>I</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="14"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>@DisplayName:<sp/>PI<sp/>Integral<sp/>Gain</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="15"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>@Description:<sp/>I<sp/>Gain<sp/>which<sp/>produces<sp/>an<sp/>output<sp/>that<sp/>is<sp/>proportional<sp/>to<sp/>both<sp/>the<sp/>magnitude<sp/>and<sp/>the<sp/>duration<sp/>of<sp/>the<sp/>error</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="16"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="AP__Param_8h_1ae6f6624e36fa425cd5697c9fb76ce8f7" kindref="member">AP_GROUPINFO_FLAGS_DEFAULT_POINTER</ref>(</highlight><highlight class="stringliteral">&quot;I&quot;</highlight><highlight class="normal">,<sp/><sp/><sp/><sp/>1,<sp/><ref refid="classAC__PI__2D" kindref="compound">AC_PI_2D</ref>,<sp/>_ki,<sp/>default_ki),</highlight></codeline>
+<codeline lineno="17"><highlight class="normal"></highlight></codeline>
+<codeline lineno="18"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>@Param:<sp/>IMAX</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="19"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>@DisplayName:<sp/>PI<sp/>Integral<sp/>Maximum</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="20"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>@Description:<sp/>The<sp/>maximum/minimum<sp/>value<sp/>that<sp/>the<sp/>I<sp/>term<sp/>can<sp/>output</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="21"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="AP__Param_8h_1ae6f6624e36fa425cd5697c9fb76ce8f7" kindref="member">AP_GROUPINFO_FLAGS_DEFAULT_POINTER</ref>(</highlight><highlight class="stringliteral">&quot;IMAX&quot;</highlight><highlight class="normal">,<sp/>2,<sp/><ref refid="classAC__PI__2D" kindref="compound">AC_PI_2D</ref>,<sp/>_imax,<sp/>default_imax),</highlight></codeline>
+<codeline lineno="22"><highlight class="normal"></highlight></codeline>
+<codeline lineno="23"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>@Param:<sp/>FILT_HZ</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="24"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>@DisplayName:<sp/>PI<sp/>Input<sp/>filter<sp/>frequency<sp/>in<sp/>Hz</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="25"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>@Description:<sp/>Input<sp/>filter<sp/>frequency<sp/>in<sp/>Hz</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="26"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>@Units:<sp/>Hz</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="27"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="AP__Param_8h_1ae6f6624e36fa425cd5697c9fb76ce8f7" kindref="member">AP_GROUPINFO_FLAGS_DEFAULT_POINTER</ref>(</highlight><highlight class="stringliteral">&quot;FILT_HZ&quot;</highlight><highlight class="normal">,<sp/>3,<sp/><ref refid="classAC__PI__2D" kindref="compound">AC_PI_2D</ref>,<sp/>_filt_hz,<sp/>default_filt_hz),</highlight></codeline>
+<codeline lineno="28"><highlight class="normal"></highlight></codeline>
+<codeline lineno="29"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="AP__Param_8h_1a0f9acb038a5283b964b862aea8cc5051" kindref="member">AP_GROUPEND</ref></highlight></codeline>
+<codeline lineno="30"><highlight class="normal">};</highlight></codeline>
+<codeline lineno="31"><highlight class="normal"></highlight></codeline>
+<codeline lineno="32"><highlight class="normal"></highlight><highlight class="comment">//<sp/>Constructor</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="33"><highlight class="normal"><ref refid="classAC__PI__2D_1a40eafe56cc5a4246045cb97e1ec751ce" kindref="member">AC_PI_2D::AC_PI_2D</ref>(</highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/>initial_p,<sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/>initial_i,<sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/>initial_imax,<sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/>initial_filt_hz,<sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/>dt)<sp/>:</highlight></codeline>
+<codeline lineno="34"><highlight class="normal"><sp/><sp/><sp/><sp/>_dt(dt),</highlight></codeline>
+<codeline lineno="35"><highlight class="normal"><sp/><sp/><sp/><sp/>default_kp(initial_p),</highlight></codeline>
+<codeline lineno="36"><highlight class="normal"><sp/><sp/><sp/><sp/>default_ki(initial_i),</highlight></codeline>
+<codeline lineno="37"><highlight class="normal"><sp/><sp/><sp/><sp/>default_imax(initial_imax),</highlight></codeline>
+<codeline lineno="38"><highlight class="normal"><sp/><sp/><sp/><sp/>default_filt_hz(initial_filt_hz)</highlight></codeline>
+<codeline lineno="39"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="40"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>load<sp/>parameter<sp/>values<sp/>from<sp/>eeprom</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="41"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAP__Param_1a5f6dcfce1c0a79cf5bd81283e22f3201" kindref="member">AP_Param::setup_object_defaults</ref>(</highlight><highlight class="keyword">this</highlight><highlight class="normal">,<sp/>var_info);</highlight></codeline>
+<codeline lineno="42"><highlight class="normal"></highlight></codeline>
+<codeline lineno="43"><highlight class="normal"><sp/><sp/><sp/><sp/>filt_hz(initial_filt_hz);</highlight></codeline>
+<codeline lineno="44"><highlight class="normal"></highlight></codeline>
+<codeline lineno="45"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>reset<sp/>input<sp/>filter<sp/>to<sp/>first<sp/>value<sp/>received</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="46"><highlight class="normal"><sp/><sp/><sp/><sp/>_flags._reset_filter<sp/>=<sp/></highlight><highlight class="keyword">true</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="47"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="48"><highlight class="normal"></highlight></codeline>
+<codeline lineno="49"><highlight class="normal"></highlight><highlight class="comment">//<sp/>set_dt<sp/>-<sp/>set<sp/>time<sp/>step<sp/>in<sp/>seconds</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="50"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classAC__PI__2D_1a2d3227639a76856e0300fc7ac919c38e" kindref="member">AC_PI_2D::set_dt</ref>(</highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/>dt)</highlight></codeline>
+<codeline lineno="51"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="52"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>set<sp/>dt<sp/>and<sp/>calculate<sp/>the<sp/>input<sp/>filter<sp/>alpha</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="53"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAC__PI__2D_1aeee0d60f051ead6b135b4cd8133bda43" kindref="member">_dt</ref><sp/>=<sp/>dt;</highlight></codeline>
+<codeline lineno="54"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAC__PI__2D_1ad06c3792dacb8c3ebfdffca3697ed727" kindref="member">calc_filt_alpha</ref>();</highlight></codeline>
+<codeline lineno="55"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="56"><highlight class="normal"></highlight></codeline>
+<codeline lineno="57"><highlight class="normal"></highlight><highlight class="comment">//<sp/>filt_hz<sp/>-<sp/>set<sp/>input<sp/>filter<sp/>hz</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="58"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classAC__PI__2D_1a6ec6280971dbdd650e548af418d64ff9" kindref="member">AC_PI_2D::filt_hz</ref>(</highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/>hz)</highlight></codeline>
+<codeline lineno="59"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="60"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAC__PI__2D_1ac7a22c2f785f448ccff791422318181f" kindref="member">_filt_hz</ref>.set(fabsf(hz));</highlight></codeline>
+<codeline lineno="61"><highlight class="normal"></highlight></codeline>
+<codeline lineno="62"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>sanity<sp/>check<sp/>_filt_hz</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="63"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAC__PI__2D_1ac7a22c2f785f448ccff791422318181f" kindref="member">_filt_hz</ref>.set(MAX(<ref refid="classAC__PI__2D_1ac7a22c2f785f448ccff791422318181f" kindref="member">_filt_hz</ref>,<sp/><ref refid="AC__PI__2D_8h_1ae49e696abd8a1d3e782c08e3b4f07c20" kindref="member">AC_PI_2D_FILT_HZ_MIN</ref>));</highlight></codeline>
+<codeline lineno="64"><highlight class="normal"></highlight></codeline>
+<codeline lineno="65"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>calculate<sp/>the<sp/>input<sp/>filter<sp/>alpha</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="66"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAC__PI__2D_1ad06c3792dacb8c3ebfdffca3697ed727" kindref="member">calc_filt_alpha</ref>();</highlight></codeline>
+<codeline lineno="67"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="68"><highlight class="normal"></highlight></codeline>
+<codeline lineno="69"><highlight class="normal"></highlight><highlight class="comment">//<sp/>set_input<sp/>-<sp/>set<sp/>input<sp/>to<sp/>PID<sp/>controller</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="70"><highlight class="normal"></highlight><highlight class="comment">//<sp/><sp/>input<sp/>is<sp/>filtered<sp/>before<sp/>the<sp/>PID<sp/>controllers<sp/>are<sp/>run</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="71"><highlight class="normal"></highlight><highlight class="comment">//<sp/><sp/>this<sp/>should<sp/>be<sp/>called<sp/>before<sp/>any<sp/>other<sp/>calls<sp/>to<sp/>get_p,<sp/>get_i<sp/>or<sp/>get_d</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="72"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classAC__PI__2D_1a2aeddba42e425e6e02264165220b11d8" kindref="member">AC_PI_2D::set_input</ref>(</highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/>Vector2f<sp/>&amp;input)</highlight></codeline>
+<codeline lineno="73"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="74"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>don&apos;t<sp/>process<sp/>inf<sp/>or<sp/>NaN</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="75"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!isfinite(input.x)<sp/>||<sp/>!isfinite(input.y))<sp/>{</highlight></codeline>
+<codeline lineno="76"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="77"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="78"><highlight class="normal"></highlight></codeline>
+<codeline lineno="79"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>reset<sp/>input<sp/>filter<sp/>to<sp/>value<sp/>received</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="80"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(<ref refid="classAC__PI__2D_1a8e649d621a060e0948acbef4f7c8f8f0" kindref="member">_flags</ref>.<ref refid="structAC__PI__2D_1_1ac__pid__flags_1af1dae55896efdfdfc43086ace5853da4" kindref="member">_reset_filter</ref>)<sp/>{</highlight></codeline>
+<codeline lineno="81"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classAC__PI__2D_1a8e649d621a060e0948acbef4f7c8f8f0" kindref="member">_flags</ref>.<ref refid="structAC__PI__2D_1_1ac__pid__flags_1af1dae55896efdfdfc43086ace5853da4" kindref="member">_reset_filter</ref><sp/>=<sp/></highlight><highlight class="keyword">false</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="82"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classAC__PI__2D_1a61567565a920eda04e6ec618011d71bd" kindref="member">_input</ref><sp/>=<sp/>input;</highlight></codeline>
+<codeline lineno="83"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="84"><highlight class="normal"></highlight></codeline>
+<codeline lineno="85"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>update<sp/>filter<sp/>and<sp/>calculate<sp/>derivative</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="86"><highlight class="normal"><sp/><sp/><sp/><sp/>Vector2f<sp/>input_filt_change<sp/>=<sp/>(input<sp/>-<sp/><ref refid="classAC__PI__2D_1a61567565a920eda04e6ec618011d71bd" kindref="member">_input</ref>)<sp/>*<sp/><ref refid="classAC__PI__2D_1a79c3977639ebecf14dea2d999ff878c2" kindref="member">_filt_alpha</ref>;</highlight></codeline>
+<codeline lineno="87"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAC__PI__2D_1a61567565a920eda04e6ec618011d71bd" kindref="member">_input</ref><sp/>=<sp/><ref refid="classAC__PI__2D_1a61567565a920eda04e6ec618011d71bd" kindref="member">_input</ref><sp/>+<sp/>input_filt_change;</highlight></codeline>
+<codeline lineno="88"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="89"><highlight class="normal"></highlight></codeline>
+<codeline lineno="90"><highlight class="normal">Vector2f<sp/><ref refid="classAC__PI__2D_1a6a0aff37e315bd5b68ec0e21e0ee2f7f" kindref="member">AC_PI_2D::get_p</ref>()</highlight><highlight class="keyword"><sp/>const</highlight></codeline>
+<codeline lineno="91"><highlight class="keyword"></highlight><highlight class="normal">{</highlight></codeline>
+<codeline lineno="92"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>(<ref refid="classAC__PI__2D_1a61567565a920eda04e6ec618011d71bd" kindref="member">_input</ref><sp/>*<sp/><ref refid="classAC__PI__2D_1a183566e831d85d1cb517165d2855be57" kindref="member">_kp</ref>);</highlight></codeline>
+<codeline lineno="93"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="94"><highlight class="normal"></highlight></codeline>
+<codeline lineno="95"><highlight class="normal">Vector2f<sp/><ref refid="classAC__PI__2D_1af464bd8936fccc9a0b11ab183e9ca384" kindref="member">AC_PI_2D::get_i</ref>()</highlight></codeline>
+<codeline lineno="96"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="97"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!is_zero(<ref refid="classAC__PI__2D_1a830de4abedf77afc6d33897fe7950e73" kindref="member">_ki</ref>)<sp/>&amp;&amp;<sp/>!is_zero(<ref refid="classAC__PI__2D_1aeee0d60f051ead6b135b4cd8133bda43" kindref="member">_dt</ref>))<sp/>{</highlight></codeline>
+<codeline lineno="98"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classAC__PI__2D_1a8d522f27cf3da1bd28bc5f4081e35db5" kindref="member">_integrator</ref><sp/>+=<sp/>(<ref refid="classAC__PI__2D_1a61567565a920eda04e6ec618011d71bd" kindref="member">_input</ref><sp/>*<sp/><ref refid="classAC__PI__2D_1a830de4abedf77afc6d33897fe7950e73" kindref="member">_ki</ref>)<sp/>*<sp/><ref refid="classAC__PI__2D_1aeee0d60f051ead6b135b4cd8133bda43" kindref="member">_dt</ref>;</highlight></codeline>
+<codeline lineno="99"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/>integrator_length<sp/>=<sp/><ref refid="classAC__PI__2D_1a8d522f27cf3da1bd28bc5f4081e35db5" kindref="member">_integrator</ref>.length();</highlight></codeline>
+<codeline lineno="100"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>((integrator_length<sp/>&gt;<sp/><ref refid="classAC__PI__2D_1adba04aa40cde76fe9f82dab6c35cb304" kindref="member">_imax</ref>)<sp/>&amp;&amp;<sp/>(is_positive(integrator_length)))<sp/>{</highlight></codeline>
+<codeline lineno="101"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classAC__PI__2D_1a8d522f27cf3da1bd28bc5f4081e35db5" kindref="member">_integrator</ref><sp/>*=<sp/>(<ref refid="classAC__PI__2D_1adba04aa40cde76fe9f82dab6c35cb304" kindref="member">_imax</ref><sp/>/<sp/>integrator_length);</highlight></codeline>
+<codeline lineno="102"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="103"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classAC__PI__2D_1a8d522f27cf3da1bd28bc5f4081e35db5" kindref="member">_integrator</ref>;</highlight></codeline>
+<codeline lineno="104"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="105"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>Vector2f{};</highlight></codeline>
+<codeline lineno="106"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="107"><highlight class="normal"></highlight></codeline>
+<codeline lineno="108"><highlight class="normal"></highlight><highlight class="comment">//<sp/>get_i_shrink<sp/>-<sp/>get_i<sp/>but<sp/>do<sp/>not<sp/>allow<sp/>integrator<sp/>to<sp/>grow<sp/>in<sp/>length<sp/>(it<sp/>may<sp/>shrink)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="109"><highlight class="normal">Vector2f<sp/><ref refid="classAC__PI__2D_1ae8bc307e280fa7d11b67742491223fb1" kindref="member">AC_PI_2D::get_i_shrink</ref>()</highlight></codeline>
+<codeline lineno="110"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="111"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(!is_zero(<ref refid="classAC__PI__2D_1a830de4abedf77afc6d33897fe7950e73" kindref="member">_ki</ref>)<sp/>&amp;&amp;<sp/>!is_zero(<ref refid="classAC__PI__2D_1aeee0d60f051ead6b135b4cd8133bda43" kindref="member">_dt</ref>))<sp/>{</highlight></codeline>
+<codeline lineno="112"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/>integrator_length_orig<sp/>=<sp/>MIN(<ref refid="classAC__PI__2D_1a8d522f27cf3da1bd28bc5f4081e35db5" kindref="member">_integrator</ref>.length(),<ref refid="classAC__PI__2D_1adba04aa40cde76fe9f82dab6c35cb304" kindref="member">_imax</ref>);</highlight></codeline>
+<codeline lineno="113"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classAC__PI__2D_1a8d522f27cf3da1bd28bc5f4081e35db5" kindref="member">_integrator</ref><sp/>+=<sp/>(<ref refid="classAC__PI__2D_1a61567565a920eda04e6ec618011d71bd" kindref="member">_input</ref><sp/>*<sp/><ref refid="classAC__PI__2D_1a830de4abedf77afc6d33897fe7950e73" kindref="member">_ki</ref>)<sp/>*<sp/><ref refid="classAC__PI__2D_1aeee0d60f051ead6b135b4cd8133bda43" kindref="member">_dt</ref>;</highlight></codeline>
+<codeline lineno="114"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/>integrator_length_new<sp/>=<sp/><ref refid="classAC__PI__2D_1a8d522f27cf3da1bd28bc5f4081e35db5" kindref="member">_integrator</ref>.length();</highlight></codeline>
+<codeline lineno="115"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>((integrator_length_new<sp/>&gt;<sp/>integrator_length_orig)<sp/>&amp;&amp;<sp/>is_positive(integrator_length_new))<sp/>{</highlight></codeline>
+<codeline lineno="116"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classAC__PI__2D_1a8d522f27cf3da1bd28bc5f4081e35db5" kindref="member">_integrator</ref><sp/>*=<sp/>(integrator_length_orig<sp/>/<sp/>integrator_length_new);</highlight></codeline>
+<codeline lineno="117"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="118"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classAC__PI__2D_1a8d522f27cf3da1bd28bc5f4081e35db5" kindref="member">_integrator</ref>;</highlight></codeline>
+<codeline lineno="119"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="120"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/>Vector2f{};</highlight></codeline>
+<codeline lineno="121"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="122"><highlight class="normal"></highlight></codeline>
+<codeline lineno="123"><highlight class="normal">Vector2f<sp/><ref refid="classAC__PI__2D_1aca9b20442f46d13eff1ad8e1824c0067" kindref="member">AC_PI_2D::get_pi</ref>()</highlight></codeline>
+<codeline lineno="124"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="125"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal"><sp/><ref refid="classAC__PI__2D_1a6a0aff37e315bd5b68ec0e21e0ee2f7f" kindref="member">get_p</ref>()<sp/>+<sp/><ref refid="classAC__PI__2D_1af464bd8936fccc9a0b11ab183e9ca384" kindref="member">get_i</ref>();</highlight></codeline>
+<codeline lineno="126"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="127"><highlight class="normal"></highlight></codeline>
+<codeline lineno="128"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classAC__PI__2D_1a79b0a3e6c7983d886d523906cd26a511" kindref="member">AC_PI_2D::reset_I</ref>()</highlight></codeline>
+<codeline lineno="129"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="130"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAC__PI__2D_1a8d522f27cf3da1bd28bc5f4081e35db5" kindref="member">_integrator</ref>.zero();</highlight></codeline>
+<codeline lineno="131"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="132"><highlight class="normal"></highlight></codeline>
+<codeline lineno="133"><highlight class="normal"></highlight><highlight class="comment">//<sp/>Loads<sp/>controller<sp/>configuration<sp/>from<sp/>EEPROM,<sp/>including<sp/>gains<sp/>and<sp/>filter<sp/>frequencies.<sp/>(not<sp/>used)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="134"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classAC__PI__2D_1ad0f558dbeb7217747bd8b72f8a4af60a" kindref="member">AC_PI_2D::load_gains</ref>()</highlight></codeline>
+<codeline lineno="135"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="136"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAC__PI__2D_1a183566e831d85d1cb517165d2855be57" kindref="member">_kp</ref>.load();</highlight></codeline>
+<codeline lineno="137"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAC__PI__2D_1a830de4abedf77afc6d33897fe7950e73" kindref="member">_ki</ref>.load();</highlight></codeline>
+<codeline lineno="138"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAC__PI__2D_1adba04aa40cde76fe9f82dab6c35cb304" kindref="member">_imax</ref>.load();</highlight></codeline>
+<codeline lineno="139"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAC__PI__2D_1adba04aa40cde76fe9f82dab6c35cb304" kindref="member">_imax</ref>.set(fabsf(<ref refid="classAC__PI__2D_1adba04aa40cde76fe9f82dab6c35cb304" kindref="member">_imax</ref>));</highlight></codeline>
+<codeline lineno="140"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAC__PI__2D_1ac7a22c2f785f448ccff791422318181f" kindref="member">_filt_hz</ref>.load();</highlight></codeline>
+<codeline lineno="141"><highlight class="normal"></highlight></codeline>
+<codeline lineno="142"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>calculate<sp/>the<sp/>input<sp/>filter<sp/>alpha</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="143"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAC__PI__2D_1ad06c3792dacb8c3ebfdffca3697ed727" kindref="member">calc_filt_alpha</ref>();</highlight></codeline>
+<codeline lineno="144"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="145"><highlight class="normal"></highlight></codeline>
+<codeline lineno="146"><highlight class="normal"></highlight><highlight class="comment">//<sp/>Saves<sp/>controller<sp/>configuration<sp/>from<sp/>EEPROM,<sp/>including<sp/>gains<sp/>and<sp/>filter<sp/>frequencies.<sp/>(not<sp/>used)</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="147"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classAC__PI__2D_1ae3a206bce6d42169087b806b36398e92" kindref="member">AC_PI_2D::save_gains</ref>()</highlight></codeline>
+<codeline lineno="148"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="149"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAC__PI__2D_1a183566e831d85d1cb517165d2855be57" kindref="member">_kp</ref>.save();</highlight></codeline>
+<codeline lineno="150"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAC__PI__2D_1a830de4abedf77afc6d33897fe7950e73" kindref="member">_ki</ref>.save();</highlight></codeline>
+<codeline lineno="151"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAC__PI__2D_1adba04aa40cde76fe9f82dab6c35cb304" kindref="member">_imax</ref>.save();</highlight></codeline>
+<codeline lineno="152"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAC__PI__2D_1ac7a22c2f785f448ccff791422318181f" kindref="member">_filt_hz</ref>.save();</highlight></codeline>
+<codeline lineno="153"><highlight class="normal">}</highlight></codeline>
+<codeline lineno="154"><highlight class="normal"></highlight></codeline>
+<codeline lineno="155"><highlight class="normal"></highlight><highlight class="comment">//<sp/>calc_filt_alpha<sp/>-<sp/>recalculate<sp/>the<sp/>input<sp/>filter<sp/>alpha</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="156"><highlight class="normal"></highlight><highlight class="keywordtype">void</highlight><highlight class="normal"><sp/><ref refid="classAC__PI__2D_1ad06c3792dacb8c3ebfdffca3697ed727" kindref="member">AC_PI_2D::calc_filt_alpha</ref>()</highlight></codeline>
+<codeline lineno="157"><highlight class="normal">{</highlight></codeline>
+<codeline lineno="158"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">if</highlight><highlight class="normal"><sp/>(is_zero(<ref refid="classAC__PI__2D_1ac7a22c2f785f448ccff791422318181f" kindref="member">_filt_hz</ref>))<sp/>{</highlight></codeline>
+<codeline lineno="159"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/><ref refid="classAC__PI__2D_1a79c3977639ebecf14dea2d999ff878c2" kindref="member">_filt_alpha</ref><sp/>=<sp/>1.0f;</highlight></codeline>
+<codeline lineno="160"><highlight class="normal"><sp/><sp/><sp/><sp/><sp/><sp/><sp/><sp/></highlight><highlight class="keywordflow">return</highlight><highlight class="normal">;</highlight></codeline>
+<codeline lineno="161"><highlight class="normal"><sp/><sp/><sp/><sp/>}</highlight></codeline>
+<codeline lineno="162"><highlight class="normal"><sp/><sp/></highlight></codeline>
+<codeline lineno="163"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="comment">//<sp/>calculate<sp/>alpha</highlight><highlight class="normal"></highlight></codeline>
+<codeline lineno="164"><highlight class="normal"><sp/><sp/><sp/><sp/></highlight><highlight class="keyword">const</highlight><highlight class="normal"><sp/></highlight><highlight class="keywordtype">float</highlight><highlight class="normal"><sp/>rc<sp/>=<sp/>1/(M_2PI*<ref refid="classAC__PI__2D_1ac7a22c2f785f448ccff791422318181f" kindref="member">_filt_hz</ref>);</highlight></codeline>
+<codeline lineno="165"><highlight class="normal"><sp/><sp/><sp/><sp/><ref refid="classAC__PI__2D_1a79c3977639ebecf14dea2d999ff878c2" kindref="member">_filt_alpha</ref><sp/>=<sp/><ref refid="classAC__PI__2D_1aeee0d60f051ead6b135b4cd8133bda43" kindref="member">_dt</ref><sp/>/<sp/>(<ref refid="classAC__PI__2D_1aeee0d60f051ead6b135b4cd8133bda43" kindref="member">_dt</ref><sp/>+<sp/>rc);</highlight></codeline>
+<codeline lineno="166"><highlight class="normal">}</highlight></codeline>
+    </programlisting>
+    <location file="/home/ywm/ardupilot/libraries/AC_PID/AC_PI_2D.cpp"/>
+  </compounddef>
+</doxygen>
